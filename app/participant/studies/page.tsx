@@ -253,7 +253,18 @@ export default async function StudyDiscoveryPage({
                 key={study.id}
                 className="flex flex-col group hover:border-primary/50 transition-all shadow-sm hover:shadow-md relative overflow-hidden"
               >
-                <StudyBanner theme={study.bannerTheme} className="h-24" />
+                {study.coverImageUrl ? (
+                  <div className="relative h-24 w-full overflow-hidden bg-muted">
+                    <img
+                      src={study.coverImageUrl}
+                      alt=""
+                      className="h-full w-full object-cover object-center"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <StudyBanner theme={study.bannerTheme} className="h-24" />
+                )}
                 {/* Category Top Banner */}
                 <div className="px-6 pt-5 pb-0 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full truncate max-w-[180px]">

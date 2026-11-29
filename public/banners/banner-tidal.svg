@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tidal-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#082f49" />
+      <stop offset="40%" stop-color="#1e3a8a" />
+      <stop offset="80%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <radialGradient id="tidal-glow-1" cx="85%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#082f49" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="tidal-glow-2" cx="15%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="tidal-wave-1" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="tidal-wave-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#tidal-bg)" />
+  <rect width="1200" height="675" fill="url(#tidal-glow-1)" />
+  <rect width="1200" height="675" fill="url(#tidal-glow-2)" />
+
+  <path d="M-80,510 C240,410 420,610 770,470 C1010,380 1170,510 1310,440 L1310,675 L-80,675 Z" fill="url(#tidal-wave-1)" />
+  <path d="M-40,360 C210,240 500,460 830,300 C1070,190 1210,320 1350,260 L1350,675 L-40,675 Z" fill="url(#tidal-wave-2)" />
+
+  <!-- Geometric Rings -->
+  <circle cx="1000" cy="200" r="330" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.14" />
+  <circle cx="1000" cy="200" r="230" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.2" stroke-dasharray="8,10" />
+  <circle cx="1000" cy="200" r="140" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.35" />
+
+  <circle cx="190" cy="550" r="270" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.1" />
+  <circle cx="190" cy="550" r="170" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.16" />
+
+  <!-- Accent Nodes -->
+  <circle cx="900" cy="140" r="5" fill="#38bdf8" fill-opacity="0.8" />
+  <circle cx="1110" cy="270" r="3" fill="#ffffff" fill-opacity="0.6" />
+  <circle cx="740" cy="240" r="4" fill="#a5f3fc" fill-opacity="0.6" />
+  <line x1="740" y1="240" x2="900" y2="140" stroke="#ffffff" stroke-width="1" stroke-opacity="0.15" />
+
+  <rect y="525" width="1200" height="150" fill="black" opacity="0.2" />
+</svg>

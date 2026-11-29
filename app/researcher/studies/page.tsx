@@ -74,7 +74,18 @@ export default async function ResearcherStudiesPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {studies.map((study) => (
             <Card key={study.id} className="flex flex-col overflow-hidden hover:border-emerald-500/40 transition-colors">
-              <StudyBanner theme={study.bannerTheme} className="h-20" />
+              {study.coverImageUrl ? (
+                <div className="relative h-20 w-full overflow-hidden bg-muted">
+                  <img
+                    src={study.coverImageUrl}
+                    alt=""
+                    className="h-full w-full object-cover object-center"
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <StudyBanner theme={study.bannerTheme} className="h-20" />
+              )}
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <Badge variant={statusVariant(study.status) as "success" | "secondary" | "warning"}>

@@ -14,6 +14,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { Button, ButtonLink } from "../../components/ui/Button";
+import { StudyBanner } from "../../components/studies/StudyBanner";
 import { cacheOfflineForm, getCachedOfflineForm, queueOfflineSubmission, updateOfflineSubmission, getOfflineSubmissions, deleteOfflineSubmission, type OfflineSubmissionStatus } from "@/lib/offlineQueue";
 
 type QuestionOption = {
@@ -409,11 +410,12 @@ export default function PublicFormFillingPage({
         </div>
         {/* Form Header Card */}
         <div className="rounded-xl border bg-card shadow-sm overflow-hidden relative">
-          <div className="h-3 bg-gradient-to-r from-emerald-500 to-teal-500" />
-          {form.coverImageUrl && (
+          {form.coverImageUrl ? (
             <div className="relative overflow-hidden bg-muted" style={{ aspectRatio: form.coverImageAspect?.replace(":", " / ") || "16 / 9" }}>
               <Image src={form.coverImageUrl} alt="Form cover" fill sizes="(max-width: 768px) 100vw, 672px" className="object-cover" unoptimized />
             </div>
+          ) : (
+            <StudyBanner theme="canopy" className="h-24 sm:h-32 w-full" />
           )}
           <div className="p-6 space-y-3">
             <div className="flex items-center justify-between">

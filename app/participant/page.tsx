@@ -289,7 +289,18 @@ export default async function ParticipantDashboard() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {availableStudies.slice(0, 3).map((study) => (
               <Card key={study.id} className="overflow-hidden hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors">
-                <StudyBanner theme={study.bannerTheme} className="h-20" />
+                {study.coverImageUrl ? (
+                  <div className="relative h-20 w-full overflow-hidden bg-muted">
+                    <img
+                      src={study.coverImageUrl}
+                      alt=""
+                      className="h-full w-full object-cover object-center"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <StudyBanner theme={study.bannerTheme} className="h-20" />
+                )}
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between gap-2 mb-1">
                     {study.rewardCredits > 0 ? (

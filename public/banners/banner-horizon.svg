@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="horizon-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c0519" />
+      <stop offset="40%" stop-color="#881337" />
+      <stop offset="75%" stop-color="#c2410c" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <radialGradient id="horizon-glow-1" cx="85%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.4" />
+      <stop offset="60%" stop-color="#f97316" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#4c0519" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="horizon-glow-2" cx="15%" cy="80%" r="45%">
+      <stop offset="0%" stop-color="#fda4af" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#881337" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="horizon-wave-1" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#fdba74" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="horizon-wave-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#9f1239" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#horizon-bg)" />
+  <rect width="1200" height="675" fill="url(#horizon-glow-1)" />
+  <rect width="1200" height="675" fill="url(#horizon-glow-2)" />
+
+  <path d="M-80,480 C260,380 430,590 780,450 C1020,360 1180,490 1320,410 L1320,675 L-80,675 Z" fill="url(#horizon-wave-1)" />
+  <path d="M-50,340 C220,210 510,430 840,290 C1080,180 1220,300 1360,240 L1360,675 L-50,675 Z" fill="url(#horizon-wave-2)" />
+
+  <!-- Geometric Orbital Rings -->
+  <circle cx="980" cy="220" r="340" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.12" />
+  <circle cx="980" cy="220" r="240" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.2" stroke-dasharray="10,12" />
+  <circle cx="980" cy="220" r="150" fill="none" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.35" />
+
+  <circle cx="200" cy="560" r="280" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.12" />
+  <circle cx="200" cy="560" r="180" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.16" />
+
+  <!-- Accent Nodes -->
+  <circle cx="880" cy="160" r="5" fill="#fde047" fill-opacity="0.8" />
+  <circle cx="1080" cy="290" r="4" fill="#ffffff" fill-opacity="0.6" />
+  <circle cx="720" cy="260" r="4" fill="#fed7aa" fill-opacity="0.5" />
+  <line x1="720" y1="260" x2="880" y2="160" stroke="#ffffff" stroke-width="1" stroke-opacity="0.15" />
+
+  <rect y="525" width="1200" height="150" fill="black" opacity="0.2" />
+</svg>
