@@ -8,8 +8,8 @@ export async function GET(req: NextRequest) {
     if (!session?.userId) {
       return NextResponse.json({ error: "Sign in to access the Academy" }, { status: 401 });
     }
-    if (user?.role !== "RESEARCHER" || !user.isVerified) {
-      return NextResponse.json({ error: "Researcher access required" }, { status: 403 });
+    if (!user || !user.isVerified) {
+      return NextResponse.json({ error: "Verified account required" }, { status: 403 });
     }
 
     const { searchParams } = new URL(req.url);
@@ -43,8 +43,8 @@ export async function POST(req: NextRequest) {
     if (!session?.userId) {
       return NextResponse.json({ error: "Sign in to access the Academy" }, { status: 401 });
     }
-    if (user?.role !== "RESEARCHER" || !user.isVerified) {
-      return NextResponse.json({ error: "Researcher access required" }, { status: 403 });
+    if (!user || !user.isVerified) {
+      return NextResponse.json({ error: "Verified account required" }, { status: 403 });
     }
 
     const body = await req.json();

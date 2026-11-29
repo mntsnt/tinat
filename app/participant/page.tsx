@@ -7,7 +7,7 @@ import {
 } from "../components/ui/Card";
 import { Button, ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
-import { CheckCircle, BookOpen, Compass, ArrowRight, ClipboardList } from "lucide-react";
+import { CheckCircle, BookOpen, Compass, ArrowRight, ClipboardList, GraduationCap } from "lucide-react";
 import { StudyBanner } from "../components/studies/StudyBanner";
 import { checkIsUserCollector } from "@/lib/collector/status";
 
@@ -145,6 +145,38 @@ export default async function ParticipantDashboard() {
             </Card>
           </Link>
         ))}
+      </div>
+
+      {/* Tinat Academy Feature for Participants */}
+      <div className="mb-8">
+        <Link href="/academy" className="group block">
+          <Card className="border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-card to-teal-500/5 hover:border-emerald-500/60 transition-all p-1 shadow-xs">
+            <CardContent className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <div className="rounded-xl bg-emerald-600/15 p-2.5 text-emerald-700 dark:text-emerald-300 shrink-0">
+                  <GraduationCap className="h-6 w-6" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline" className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[10px] uppercase font-bold">
+                      Open Health Education
+                    </Badge>
+                    <span className="text-xs text-muted-foreground">13 Interactive Modules &bull; Free &amp; Self-Paced</span>
+                  </div>
+                  <h3 className="font-bold text-base text-foreground mt-1 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                    Tinat Academy: Learn Health &amp; Clinical Research
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1 max-w-2xl leading-relaxed">
+                    Explore healthcare research methodology, ethical participant rights, epidemiology, and health data literacy with real Ethiopian case studies.
+                  </p>
+                </div>
+              </div>
+              <Button size="sm" className="shrink-0 gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold">
+                Explore Academy <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
       </div>
 
       {/* Main Grid */}
