@@ -148,17 +148,6 @@ export async function GET(request: Request) {
         chapaData
       );
 
-      await prisma.studyPayment.update({
-        where: {
-          txRef,
-        },
-        data: {
-          status: "FAILED",
-          chapaRef:
-            chapaData.data?.reference || null,
-        },
-      });
-
       return NextResponse.redirect(
         new URL(
           `/researcher/studies/${payment.studyId}?payment=failed`,
@@ -188,17 +177,6 @@ export async function GET(request: Request) {
         }
       );
 
-      await prisma.studyPayment.update({
-        where: {
-          txRef,
-        },
-        data: {
-          status: "FAILED",
-          chapaRef:
-            chapaData.data?.reference || null,
-        },
-      });
-
       return NextResponse.redirect(
         new URL(
           `/researcher/studies/${payment.studyId}?payment=failed`,
@@ -211,28 +189,43 @@ export async function GET(request: Request) {
     // PAYMENT SUCCESS
     // ---------------------------------------------
 
-      await prisma.$transaction(async (tx) => {
-        // Mark payment as successful
-        await tx.studyPayment.update({
-          where: { txRef },
+      const claimed = await prisma.$transaction(async (tx) => {
+        const reservation = await tx.studyPayment.updateMany({
+          where: {
+            txRef,
+            status: { in: ["PENDING", "FAILED"] },
+          },
           data: {
             status: "SUCCESS",
             chapaRef: chapaData.data?.reference || null,
           },
         });
 
-        // Activate study and increment creditsPaid safely
+        if (reservation.count !== 1) {
+          return false;
+        }
+
         await tx.study.update({
           where: { id: payment.studyId },
           data: {
             status: "ACTIVE",
-            // Increment creditsPaid by the funded amount (rounded to int)
             creditsPaid: {
               increment: Math.round(payment.amount),
             },
           },
         });
+
+        return true;
       });
+
+      if (!claimed) {
+        return NextResponse.redirect(
+          new URL(
+            `/researcher/studies/${payment.studyId}?payment=success`,
+            baseUrl
+          )
+        );
+      }
 
       // Log payment success and study activation
       await logActivity({

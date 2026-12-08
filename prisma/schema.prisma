@@ -156,7 +156,7 @@ model Study {
   collectorPayouts              CollectorPayout[]
   ratings                       StudyRating[]
   translations                  StudyTranslation[]
-  assignedParticipants         StudyParticipant[]             @relation("StudyAssignedParticipants")
+  assignedParticipants          StudyParticipant[]             @relation("StudyAssignedParticipants")
 
   @@index([isPrivate, status])
 }
@@ -587,42 +587,42 @@ model AskQuestion {
 }
 
 model ResearchProject {
-  id               String               @id @default(cuid())
-  title            String
-  slug             String?              @unique
-  description      String?
-  researchQuestion String?
-  objective        String?
-  category         String
-  studyDesign      String
-  researchArea     String?
-  institution      String?
-  projectLeadId    String
-  startDate        DateTime?
-  endDate          DateTime?
-  status           ProjectStatus        @default(ACTIVE)
-  currentPhase     ProjectPhase         @default(PLANNING)
-  visibility       ProjectVisibility    @default(TEAM)
-  customPhases     String[]             @default([])
-  isArchived       Boolean              @default(false)
-  inviteToken      String?              @unique
-  createdAt        DateTime             @default(now())
-  updatedAt        DateTime             @updatedAt
-  aiConversations  AIConversation[]
-  activities       ProjectActivity[]
-  chatMessages     ProjectChatMessage[]
-  decisions        ProjectDecision[]
-  discussions      ProjectDiscussion[]
-  files            ProjectFile[]
-  invitations      ProjectInvitation[]
-  linkedStudies    ProjectLinkedStudy[]
-  members          ProjectMember[]
-  milestones       ProjectMilestone[]
-  notes            ProjectNote[]
+  id                   String                       @id @default(cuid())
+  title                String
+  slug                 String?                      @unique
+  description          String?
+  researchQuestion     String?
+  objective            String?
+  category             String
+  studyDesign          String
+  researchArea         String?
+  institution          String?
+  projectLeadId        String
+  startDate            DateTime?
+  endDate              DateTime?
+  status               ProjectStatus                @default(ACTIVE)
+  currentPhase         ProjectPhase                 @default(PLANNING)
+  visibility           ProjectVisibility            @default(TEAM)
+  customPhases         String[]                     @default([])
+  isArchived           Boolean                      @default(false)
+  inviteToken          String?                      @unique
+  createdAt            DateTime                     @default(now())
+  updatedAt            DateTime                     @updatedAt
+  aiConversations      AIConversation[]
+  activities           ProjectActivity[]
+  chatMessages         ProjectChatMessage[]
+  decisions            ProjectDecision[]
+  discussions          ProjectDiscussion[]
+  files                ProjectFile[]
+  invitations          ProjectInvitation[]
+  linkedStudies        ProjectLinkedStudy[]
+  members              ProjectMember[]
+  milestones           ProjectMilestone[]
+  notes                ProjectNote[]
   literatureReferences ProjectLiteratureReference[]
-  outputs          ProjectOutput[]
-  tasks            ProjectTask[]
-  lead             User                 @relation("ProjectLead", fields: [projectLeadId], references: [id], onDelete: Cascade)
+  outputs              ProjectOutput[]
+  tasks                ProjectTask[]
+  lead                 User                         @relation("ProjectLead", fields: [projectLeadId], references: [id], onDelete: Cascade)
 
   @@index([projectLeadId])
   @@index([status])
@@ -1165,6 +1165,7 @@ enum CollectorFundingStatus {
 
 enum WithdrawalStatus {
   PENDING
+  PROCESSING
   APPROVED
   REJECTED
   COMPLETED
@@ -1463,30 +1464,29 @@ model PlatformConsentRecord {
   @@index([documentHash])
 }
 
-
 // ==========================================
 // TINAT ACADEMY: USER STATE & CREDENTIALS
 // ==========================================
 
 model AcademyProgress {
-  id           String    @id @default(cuid())
-  userId       String
-  moduleSlug   String
-  lessonSlug   String
-  completed    Boolean   @default(false)
-  completedAt  DateTime?
-  lastReadAt   DateTime  @default(now())
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  id          String    @id @default(cuid())
+  userId      String
+  moduleSlug  String
+  lessonSlug  String
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+  lastReadAt  DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
-  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, moduleSlug, lessonSlug])
   @@index([userId, moduleSlug])
 }
 
 model AcademyQuizAttempt {
-  id             String    @id @default(cuid())
+  id             String   @id @default(cuid())
   userId         String?
   moduleSlug     String
   score          Float
@@ -1494,9 +1494,9 @@ model AcademyQuizAttempt {
   correctCount   Int
   passed         Boolean
   answersPayload Json
-  createdAt      DateTime  @default(now())
+  createdAt      DateTime @default(now())
 
-  user           User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, moduleSlug])
 }
@@ -1510,7 +1510,7 @@ model AcademyNote {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, lessonSlug])
 }
@@ -1520,13 +1520,13 @@ model AcademyCertificate {
   verificationCode String   @unique @default(cuid())
   userId           String
   learnerName      String
-  type             String   // "MODULE" | "PATH"
+  type             String // "MODULE" | "PATH"
   targetSlug       String
   title            String
   issueDate        DateTime @default(now())
   averageScore     Float
 
-  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([verificationCode])
   @@index([userId])

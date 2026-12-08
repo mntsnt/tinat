@@ -28,6 +28,7 @@ import {
   StaggerContainer,
   StaggerItem,
   HoverScale,
+  FloatingCard,
   AnimatedNumber,
 } from "./components/landing/LandingMotion";
 
@@ -155,9 +156,9 @@ export default async function Home() {
             </FadeIn>
 
             {/* Right Column: Active Study Snapshot Card */}
-            <div className="relative z-10">
-              <div className="rounded-2xl border border-emerald-900/10 bg-card p-5 shadow-xl shadow-emerald-950/[0.05] sm:p-6 dark:border-emerald-100/10">
-                  <div className="flex items-center justify-between mb-5 pb-3 border-b border-border">
+            <FloatingCard className="relative z-10" delay={0.12}>
+              <div className="group rounded-2xl border border-emerald-900/10 bg-card p-4 shadow-xl shadow-emerald-950/[0.05] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-950/[0.08] sm:p-6 dark:border-emerald-100/10">
+                  <div className="mb-4 flex flex-col gap-2 border-b border-border pb-3 sm:mb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-2">
                       <div className="rounded-md bg-emerald-500/10 p-1.5 text-emerald-700 dark:text-emerald-400">
                         <Activity className="h-4 w-4" />
@@ -166,7 +167,7 @@ export default async function Home() {
                         Live Study on Tinat
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">
+                    <span className="inline-flex self-start items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-800 sm:self-auto dark:text-emerald-300">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
                       Active &bull; Accepting Responses
                     </span>
@@ -180,7 +181,7 @@ export default async function Home() {
                       fill
                       priority
                       sizes="(max-width: 768px) 100vw, 550px"
-                      className="object-cover object-top"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
                     <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white pointer-events-none">
@@ -237,7 +238,7 @@ export default async function Home() {
                             Est. Time
                           </p>
                         </div>
-                      </div>
+                        </div>
 
                       <ButtonLink
                         href={`/participant/studies/${featuredStudy.id}`}
@@ -258,7 +259,7 @@ export default async function Home() {
                     </div>
                   )}
               </div>
-            </div>
+            </FloatingCard>
           </div>
         </div>
       </section>

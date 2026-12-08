@@ -745,30 +745,44 @@ export function DataVisualizationStudio({
     if (!containerRef.current) return;
     const printWindow = window.open("", "_blank");
     if (!printWindow) return;
-    printWindow.document.write(`
-      <html>
-        <head>
-          <title>${studyTitle} - Visual Figures</title>
-          <style>
-            body { font-family: system-ui, -apple-system, sans-serif; padding: 30px; color: #111; }
-            h1 { font-size: 20px; margin-bottom: 4px; }
-            p { font-size: 13px; color: #666; margin-top: 0; }
-            .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
-            .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; page-break-inside: avoid; }
-            .title { font-weight: 600; font-size: 14px; margin-bottom: 12px; }
-            svg { max-width: 100%; height: auto; }
-          </style>
-        </head>
-        <body>
-          <h1>${studyTitle}</h1>
-          <p>Tinat Medical Platform • Data Visualization Studio • Sample Size N = ${totalN} • Generated: ${new Date().toLocaleDateString()}</p>
-          <div class="grid">
-            ${containerRef.current.innerHTML}
-          </div>
-        </body>
-      </html>
-    `);
-    printWindow.document.close();
+    const doc = printWindow.document;
+    doc.head.replaceChildren();
+    doc.body.replaceChildren();
+
+    const title = doc.createElement("title");
+    title.textContent = `${studyTitle} - Visual Figures`;
+    doc.head.appendChild(title);
+
+    const style = doc.createElement("style");
+    style.textContent = `
+      body { font-family: system-ui, -apple-system, sans-serif; padding: 30px; color: #111; }
+      h1 { font-size: 20px; margin-bottom: 4px; }
+      p { font-size: 13px; color: #666; margin-top: 0; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+      .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; page-break-inside: avoid; }
+      .title { font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+      svg { max-width: 100%; height: auto; }
+    `;
+    doc.head.appendChild(style);
+
+    const heading = doc.createElement("h1");
+    heading.textContent = studyTitle;
+    doc.body.appendChild(heading);
+
+    const summary = doc.createElement("p");
+    summary.textContent = `Tinat Medical Platform • Data Visualization Studio • Sample Size N = ${totalN} • Generated: ${new Date().toLocaleDateString()}`;
+    doc.body.appendChild(summary);
+
+    const grid = doc.createElement("div");
+    grid.className = "grid";
+    Array.from(containerRef.current.children).forEach((chart) => {
+      const card = doc.createElement("div");
+      card.className = "card";
+      card.appendChild(doc.importNode(chart, true));
+      grid.appendChild(card);
+    });
+    doc.body.appendChild(grid);
+
     printWindow.focus();
     setTimeout(() => {
       printWindow.print();

@@ -164,6 +164,7 @@ export type CollectorFundingStatus = (typeof CollectorFundingStatus)[keyof typeo
 
 export const WithdrawalStatus = {
   PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
   APPROVED: 'APPROVED',
   REJECTED: 'REJECTED',
   COMPLETED: 'COMPLETED'

@@ -56,10 +56,17 @@ export async function PATCH(request: Request, { params }: Params) {
       );
     }
 
-    if (withdrawal.status !== "PENDING") {
+    if (withdrawal.status !== "PENDING" && withdrawal.status !== "PROCESSING") {
       return NextResponse.json(
         { error: "This withdrawal has already been processed." },
         { status: 400 }
+      );
+    }
+
+    if (action === "REJECT" && withdrawal.status === "PROCESSING") {
+      return NextResponse.json(
+        { error: "This withdrawal is awaiting payout reconciliation and cannot be refunded or rejected yet." },
+        { status: 409 }
       );
     }
 
@@ -76,24 +83,37 @@ export async function PATCH(request: Request, { params }: Params) {
         );
       }
 
-      const [updatedWallet, , updatedWithdrawal] = await prisma.$transaction([
-        prisma.wallet.update({
+      const [updatedWallet, , updatedWithdrawal] = await prisma.$transaction(async (tx) => {
+        const claimed = await tx.withdrawal.updateMany({
+          where: { id, status: "PENDING" },
+          data: { status: "REJECTED" },
+        });
+        if (claimed.count !== 1) {
+          throw new Error("WITHDRAWAL_ALREADY_PROCESSED");
+        }
+
+        const updatedWallet = await tx.wallet.update({
           where: { id: wallet.id },
           data: { balance: { increment: withdrawal.amount } },
-        }),
-        prisma.tinatCreditTransaction.create({
+        });
+        await tx.tinatCreditTransaction.create({
           data: {
             walletId: wallet.id,
             amount: withdrawal.amount,
             type: "REFUND",
             reason: `Withdrawal rejected: ${withdrawal.id}`,
           },
-        }),
-        prisma.withdrawal.update({
+        });
+        const updatedWithdrawal = await tx.withdrawal.findUniqueOrThrow({
           where: { id },
-          data: { status: "REJECTED" },
-        }),
-      ]);
+        });
+        return [updatedWallet, undefined, updatedWithdrawal] as const;
+      }).catch((error) => {
+        if (error instanceof Error && error.message === "WITHDRAWAL_ALREADY_PROCESSED") {
+          throw error;
+        }
+        throw error;
+      });
 
       await logActivity({
         userId: admin.id,
@@ -126,29 +146,57 @@ export async function PATCH(request: Request, { params }: Params) {
         );
       }
 
+      const reserved = await prisma.withdrawal.updateMany({
+        where: { id, status: "PENDING" },
+        data: { status: "PROCESSING" },
+      });
+      if (reserved.count !== 1) {
+        return NextResponse.json(
+          { error: "This withdrawal has already been processed." },
+          { status: 400 }
+        );
+      }
+
       // Bank code: 855 is Telebirr, 801 is CBE/Awash
       const bankCode = withdrawal.method === "TELEBIRR" ? "855" : "801";
-      const transferReference = `pay-${withdrawal.id.slice(-10)}-${Date.now()}`;
+      const transferReference = `pay-${withdrawal.id.slice(-16)}`;
 
-      const chapaRes = await fetch("https://api.chapa.co/v1/transfers", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${secretKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          account_name: withdrawal.user.name || "Tinat User",
-          account_number: withdrawal.accountInfo,
-          amount: withdrawal.amount,
-          currency: "ETB",
-          reference: transferReference,
-          bank_code: bankCode,
-        }),
-      });
+      let chapaRes: Response;
+      try {
+        chapaRes = await fetch("https://api.chapa.co/v1/transfers", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${secretKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            account_name: withdrawal.user.name || "Tinat User",
+            account_number: withdrawal.accountInfo,
+            amount: withdrawal.amount,
+            currency: "ETB",
+            reference: transferReference,
+            bank_code: bankCode,
+          }),
+        });
+      } catch (error) {
+        await prisma.withdrawal.updateMany({
+          where: { id, status: "PROCESSING" },
+          data: { status: "PROCESSING" },
+        });
+        console.error("[Chapa Transfer Network Error]", error);
+        return NextResponse.json(
+          { error: "Payment gateway is temporarily unavailable. The withdrawal remains pending.", requiresManualOption: true },
+          { status: 502 }
+        );
+      }
 
       const chapaData = await chapaRes.json().catch(() => ({}));
 
       if (!chapaRes.ok || chapaData.status !== "success") {
+        await prisma.withdrawal.updateMany({
+          where: { id, status: "PROCESSING" },
+          data: { status: "PROCESSING" },
+        });
         let errorDetail = "Chapa could not process the payout.";
         if (typeof chapaData.message === "string") {
           errorDetail = chapaData.message;
@@ -169,11 +217,14 @@ export async function PATCH(request: Request, { params }: Params) {
         );
       }
 
-      // Mark withdrawal as approved upon successful Chapa transfer
-      const updatedWithdrawal = await prisma.withdrawal.update({
+      const updatedWithdrawal = await prisma.withdrawal.findUniqueOrThrow({
         where: { id },
+      });
+      await prisma.withdrawal.updateMany({
+        where: { id, status: "PROCESSING" },
         data: { status: "APPROVED" },
       });
+      Object.assign(updatedWithdrawal, { status: "APPROVED" });
 
       await logActivity({
         userId: admin.id,
@@ -193,9 +244,18 @@ export async function PATCH(request: Request, { params }: Params) {
     // 7. APPROVE_MANUAL (DIRECT TELEBIRR / BANK OVERRIDE)
     // -----------------------------------------
     if (action === "APPROVE_MANUAL") {
-      const updatedWithdrawal = await prisma.withdrawal.update({
-        where: { id },
+      const claimed = await prisma.withdrawal.updateMany({
+        where: { id, status: "PENDING" },
         data: { status: "APPROVED" },
+      });
+      if (claimed.count !== 1) {
+        return NextResponse.json(
+          { error: "This withdrawal has already been processed." },
+          { status: 400 }
+        );
+      }
+      const updatedWithdrawal = await prisma.withdrawal.findUniqueOrThrow({
+        where: { id },
       });
 
       await logActivity({
@@ -215,6 +275,12 @@ export async function PATCH(request: Request, { params }: Params) {
     return NextResponse.json({ error: "Invalid action." }, { status: 400 });
   } catch (error) {
     console.error("Withdrawal processing error:", error);
+    if (error instanceof Error && error.message === "WITHDRAWAL_ALREADY_PROCESSED") {
+      return NextResponse.json(
+        { error: "This withdrawal has already been processed." },
+        { status: 400 }
+      );
+    }
     return NextResponse.json(
       { error: "Failed to process withdrawal." },
       { status: 500 }
