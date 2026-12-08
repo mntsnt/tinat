@@ -151,15 +151,32 @@ export default function StatisticalCalculatorPage() {
     if (method === "correlation") { setXs("1, 2, 3, 4, 5"); setYs("2, 4, 5, 4, 6"); }
   }
 
+  function resultTitle(index: number) {
+    const titles: Record<Method, string[]> = {
+      descriptive: ["Mean", "Median", "Mode", "Range", "IQR", "Variance", "Standard deviation"],
+      proportion: ["Proportion"],
+      incidence: ["Incidence rate"],
+      prevalence: ["Prevalence"],
+      confidence: ["Proportion confidence interval"],
+      "relative-risk": ["Relative risk"],
+      "odds-ratio": ["Odds ratio"],
+      "arr-nnt": ["Absolute risk reduction", "Number needed to treat"],
+      diagnostic: ["Sensitivity", "Specificity", "Positive predictive value", "Negative predictive value"],
+      "chi-square": ["Chi-square statistic"],
+      correlation: ["Pearson correlation"],
+    };
+    return titles[method][index] || "Result";
+  }
+
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 md:px-8 md:py-12">
-      <div className="mb-7">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Research tool</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">Statistical Calculator</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Perform common descriptive and epidemiologic calculations. Review assumptions and consult a statistician for study planning or publication analysis.</p>
+    <div className="mx-auto w-full max-w-6xl px-4 py-5 md:px-6 md:py-6">
+      <div className="mb-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Research tool</p>
+        <h1 className="mt-1 text-xl font-bold tracking-tight text-foreground">Statistical Calculator</h1>
+        <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">Perform common descriptive and epidemiologic calculations. Review assumptions and consult a statistician for study planning or publication analysis.</p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
         <Card className="h-fit">
           <CardHeader><CardTitle className="text-base">Calculation</CardTitle></CardHeader>
           <CardContent className="space-y-1">
@@ -213,7 +230,7 @@ export default function StatisticalCalculatorPage() {
                 <Card key={index} className={result.value === null ? "border-amber-500/40" : ""}>
                   <CardHeader>
                     <CardTitle className="flex items-center justify-between gap-3 text-base">
-                      <span>{["Mean", "Median", "Mode", "Range", "IQR", "Variance", "Standard deviation"][index] || "Result"}</span>
+                      <span>{resultTitle(index)}</span>
                       {result.value !== null && <span className="text-primary">{Number(result.value).toFixed(6).replace(/\.?0+$/, "")}</span>}
                     </CardTitle>
                   </CardHeader>

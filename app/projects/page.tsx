@@ -187,15 +187,15 @@ export default function ProjectsPage() {
   }, [projects]);
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8">
+    <div className="mx-auto w-full max-w-[1600px] px-4 py-5 md:px-6 md:py-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
         <div>
           <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-wider mb-1">
             <FolderKanban className="w-4 h-4" />
             Research Projects
           </div>
-          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-xl font-bold tracking-tight text-foreground">
             Your research workspace
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -212,7 +212,7 @@ export default function ProjectsPage() {
       </div>
 
       {/* Stats Bar */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
         <StatCard label="Active" value={stats.active} icon={<Activity className="h-4 w-4" />} color="emerald" />
         <StatCard label="Team members" value={stats.teamMembers} icon={<Users className="h-4 w-4" />} color="blue" />
         <StatCard label="Completed" value={stats.completed} icon={<CircleCheck className="h-4 w-4" />} color="violet" />
@@ -347,7 +347,7 @@ function ProjectCard({ project }: { project: ProjectSummary }) {
   return (
     <Link
       href={`/projects/${project.id}`}
-      className="group flex flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-muted/20"
+      className="group flex flex-col rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40"
     >
       {/* Header row */}
       <div className="flex items-start justify-between gap-2 mb-3">

@@ -115,6 +115,27 @@ export default function FieldCollectionPage() {
     typeof navigator !== "undefined" && navigator.onLine ? "SYNCED" : "OFFLINE"
   );
 
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    setSidebarOpen(desktopQuery.matches);
+    setMobileDrawerOpen(false);
+    const handleDesktopChange = (event: MediaQueryListEvent) => {
+      setSidebarOpen(event.matches);
+      setMobileDrawerOpen(false);
+    };
+    desktopQuery.addEventListener("change", handleDesktopChange);
+    return () => desktopQuery.removeEventListener("change", handleDesktopChange);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileDrawerOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileDrawerOpen]);
+
   const t = {
     en: {
       consent: "Participant Informed Consent",

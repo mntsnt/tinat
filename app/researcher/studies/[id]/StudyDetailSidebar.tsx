@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { TinatLogo } from "@/app/components/ui/TinatLogo";
@@ -22,7 +22,6 @@ import {
   LogOut,
   ChevronDown,
   Settings,
-  UserRound,
   ChevronUp,
   MoreHorizontal,
   PanelLeftClose,
@@ -61,24 +60,13 @@ export function StudyDetailSidebar({
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(() => {
-    if (typeof window !== "undefined") {
-      try {
-        return localStorage.getItem("tinat_study_sidebar_collapsed") === "true";
-      } catch {
-        return false;
-      }
-    }
-    return false;
-  });
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [moreSectionsOpen, setMoreSectionsOpen] = useState(
     () => !PRIMARY_STUDY_VIEW_IDS.has(activeView)
   );
 
   const toggleCollapse = () => {
-    setIsAnimating(true);
     setIsCollapsed((prev) => {
       const next = !prev;
       try {
@@ -86,8 +74,13 @@ export function StudyDetailSidebar({
       } catch {}
       return next;
     });
-    setTimeout(() => setIsAnimating(false), 250);
   };
+
+  useEffect(() => {
+    try {
+      setIsCollapsed(localStorage.getItem("tinat_study_sidebar_collapsed") === "true");
+    } catch {}
+  }, []);
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -110,12 +103,27 @@ export function StudyDetailSidebar({
   useEffect(() => {
     if (!mobileOpen) return;
     closeButtonRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [mobileOpen]);
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    const handleDesktopChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false);
+    };
+    if (desktopQuery.matches) setMobileOpen(false);
+    desktopQuery.addEventListener("change", handleDesktopChange);
+    return () => desktopQuery.removeEventListener("change", handleDesktopChange);
+  }, []);
 
   useEffect(() => {
     if (!PRIMARY_STUDY_VIEW_IDS.has(activeView)) setMoreSectionsOpen(true);
@@ -125,7 +133,8 @@ export function StudyDetailSidebar({
     setLoggingOut(true);
     try {
       await fetch("/api/auth/logout", { method: "POST" });
-      window.location.href = "/login";
+      router.push("/login");
+      router.refresh();
     } catch {
       setLoggingOut(false);
     }
@@ -476,7 +485,7 @@ export function StudyDetailSidebar({
       </aside>
 
       {/* ── MOBILE TOP BAR & DRAWER ── */}
-      <div className="md:hidden flex shrink-0 items-center justify-between px-3 py-2 border-b border-border bg-card/95 backdrop-blur-md sticky top-0 z-40 gap-2">
+      <div className="md:hidden flex h-14 shrink-0 items-center justify-between px-3 border-b border-border bg-card/95 backdrop-blur-md sticky top-0 z-40 gap-2">
         <Link href="/researcher/studies" className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground min-w-0">
           <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
           <span className="truncate max-w-[120px] sm:max-w-[200px] font-semibold text-foreground">{studyTitle}</span>
@@ -501,7 +510,7 @@ export function StudyDetailSidebar({
             onClick={() => setMobileOpen(true)}
             aria-expanded={mobileOpen}
             aria-label="Open study menu"
-            className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+            className="flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -525,7 +534,7 @@ export function StudyDetailSidebar({
               <button
                 ref={closeButtonRef}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md p-1.5 text-muted-foreground hover:bg-muted"
+                className="flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
               >
                 <X className="w-4 h-4" />
               </button>

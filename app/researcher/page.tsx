@@ -63,11 +63,11 @@ export default async function ResearcherDashboard() {
   }
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6">
       {/* Page Header */}
-      <div className="mb-6 flex items-center justify-between gap-4 flex-wrap">
+      <div className="mb-5 flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-xl font-bold tracking-tight text-foreground">
             {studies.length === 0 ? "Welcome" : "Welcome back"}, {user.name.split(" ")[0]}
           </h1>
           <p className="text-sm text-muted-foreground mt-1">

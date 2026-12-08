@@ -227,6 +227,25 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
   const [recordTab, setRecordTab] = useState<"milestones" | "notes" | "discussions" | "decisions" | "outputs" | "bibliography">("milestones");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const handleDesktopChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setSidebarOpen(false);
+    };
+    if (desktopQuery.matches) setSidebarOpen(false);
+    desktopQuery.addEventListener("change", handleDesktopChange);
+    return () => desktopQuery.removeEventListener("change", handleDesktopChange);
+  }, []);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [sidebarOpen]);
+
   // Tab sub-states
   const [taskView, setTaskView] = useState<"kanban" | "list">("kanban");
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
@@ -1071,7 +1090,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
           <button
             type="button"
             onClick={() => setSidebarOpen((prev) => !prev)}
-            className="lg:hidden p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+            className="lg:hidden flex h-10 w-10 items-center justify-center rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
             aria-label="Toggle navigation menu"
           >
             {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -1159,7 +1178,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
         {/* DEDICATED LEFT NAVIGATION SIDEBAR */}
         <aside
           className={`fixed lg:static inset-y-0 left-0 z-40 w-60 sm:w-64 shrink-0 flex flex-col border-r border-border bg-card transition-transform duration-200 lg:translate-x-0 ${
-            sidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
+            sidebarOpen ? "translate-x-0" : "-translate-x-full"
           }`}
           aria-label="Project workspace sidebar"
         >
@@ -1171,7 +1190,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="lg:hidden p-1 text-muted-foreground hover:text-foreground"
+              className="lg:hidden flex h-10 w-10 items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground"
               aria-label="Close sidebar"
             >
               <X className="h-4 w-4" />
@@ -1203,14 +1222,14 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   }}
                   className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-colors ${
                     isActive
-                      ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                      ? "bg-primary/10 text-primary font-semibold"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Icon
                       className={`h-4 w-4 shrink-0 transition-colors ${
-                        isActive ? "text-primary-foreground" : "text-muted-foreground"
+                        isActive ? "text-primary" : "text-muted-foreground"
                       }`}
                     />
                     <span className="truncate">{tab.label}</span>
@@ -1219,7 +1238,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     <span
                       className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                         isActive
-                          ? "bg-primary-foreground/20 text-primary-foreground"
+                          ? "bg-primary/10 text-primary"
                           : "bg-muted text-muted-foreground"
                       }`}
                     >
@@ -1262,7 +1281,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   onClick={() => setActiveTab(tab.id as any)}
                   className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-2xs"
+                      ? "bg-primary/10 text-primary"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
@@ -1271,7 +1290,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   {tab.count !== undefined && tab.count > 0 && (
                     <span
                       className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
-                        isActive ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground"
+                        isActive ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
                       }`}
                     >
                       {tab.count}
@@ -1283,7 +1302,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
           </div>
           {/* Row: Hero Project Title, Study Badges & Lifecycle Progress */}
           {activeTab !== "ai" && activeTab !== "chat" ? (
-            <div className="shrink-0 border-b border-border/60 bg-card/60 backdrop-blur-xs px-4 py-3 sm:px-6 lg:px-8 space-y-3">
+            <div className="shrink-0 border-b border-border/60 bg-card/60 px-4 py-3 sm:px-6 lg:px-8 space-y-3">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">

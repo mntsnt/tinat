@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Bell,
@@ -9,10 +8,8 @@ import {
   CheckCheck,
   ClipboardList,
   Sparkles,
-  ShieldCheck,
   AlertCircle,
   ExternalLink,
-  Clock,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -159,7 +156,7 @@ export function DashboardNotificationBell() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 rounded-xl border border-border bg-card shadow-2xl z-50 overflow-hidden animate-in fade-in-95 slide-in-from-top-2 duration-150">
+        <div className="fixed inset-x-3 top-14 z-50 overflow-hidden rounded-xl border border-border bg-card shadow-2xl animate-in fade-in-95 slide-in-from-top-2 duration-150 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/30">
             <div className="flex items-center gap-2">

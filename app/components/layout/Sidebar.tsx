@@ -19,6 +19,8 @@ import {
   Settings,
   UserRound,
   Wrench,
+  Calculator,
+  ChartSpline,
 } from "lucide-react";
 
 export type SidebarLink = {
@@ -37,7 +39,13 @@ interface SidebarProps {
   roleColor?: "participant" | "researcher" | "admin";
 }
 
-const RESEARCHER_TOOL_PATHS: string[] = ["/academy", "/ai", "/forms", "/ask"];
+const RESEARCHER_TOOL_PATHS: string[] = [
+  "/academy",
+  "/ai",
+  "/forms",
+  "/ask",
+  "/research-tools",
+];
 
 export function Sidebar({
   links,
@@ -53,29 +61,18 @@ export function Sidebar({
   const dashboardHref = roleColor === "admin" ? "/admin" : roleColor === "researcher" ? "/researcher" : "/participant";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(() => {
-    if (typeof window !== "undefined") {
-      try {
-        return localStorage.getItem("tinat_sidebar_collapsed") === "true";
-      } catch {
-        return false;
-      }
-    }
-    return false;
-  });
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const [researchToolsOpen, setResearchToolsOpen] = useState(false);
   const isResearchToolsRoute =
     roleColor === "researcher" &&
     RESEARCHER_TOOL_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  const [researchToolsOpen, setResearchToolsOpen] = useState(isResearchToolsRoute);
 
   useEffect(() => {
     try {
       const stored = localStorage.getItem("tinat_sidebar_collapsed") === "true";
-      if (stored !== isCollapsed) {
-        setIsCollapsed(stored);
-      }
+      setIsCollapsed(stored);
     } catch {
       // ignore
     }
@@ -167,6 +164,30 @@ export function Sidebar({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
 
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    const handleDesktopChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false);
+    };
+    if (desktopQuery.matches) setMobileOpen(false);
+    desktopQuery.addEventListener("change", handleDesktopChange);
+    return () => desktopQuery.removeEventListener("change", handleDesktopChange);
+  }, []);
+
   useEffect(() => {
     if (isResearchToolsRoute) setResearchToolsOpen(true);
   }, [isResearchToolsRoute]);
@@ -179,7 +200,8 @@ export function Sidebar({
     setLoggingOut(true);
     try {
       await fetch("/api/auth/logout", { method: "POST" });
-      window.location.href = "/login";
+      router.push("/login");
+      router.refresh();
     } catch {
       setLoggingOut(false);
     }
@@ -212,7 +234,8 @@ export function Sidebar({
           if (mobile) closeMobileMenu();
         }}
         className={cn(
-          "group flex min-h-9 items-center rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors border-l-2",
+          "group flex items-center rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors border-l-2",
+          mobile ? "min-h-11" : "min-h-9",
           collapsed ? "justify-center gap-0" : "gap-2.5",
           isActive
             ? colors.active
@@ -237,8 +260,16 @@ export function Sidebar({
 
   function renderNavLinks(mobile = false) {
     const collapsed = !mobile && isCollapsed;
-    const researcherTools = links.filter((link) => RESEARCHER_TOOL_PATHS.includes(link.href));
-    const primaryLinks = links.filter((link) => !RESEARCHER_TOOL_PATHS.includes(link.href));
+    const isResearcherToolLink = (link: SidebarLink) =>
+      RESEARCHER_TOOL_PATHS.some(
+        (path) => link.href === path || link.href.startsWith(`${path}/`)
+      );
+    const researcherTools = [
+      ...links.filter(isResearcherToolLink),
+      { title: "Sample Size Calculator", href: "/research-tools/sample-size-calculator", icon: <Calculator /> },
+      { title: "Statistical Calculator", href: "/research-tools/statistical-calculator", icon: <ChartSpline /> },
+    ];
+    const primaryLinks = links.filter((link) => !isResearcherToolLink(link));
     const toolsNavigationId = mobile
       ? "researcher-tools-navigation-mobile"
       : "researcher-tools-navigation";
@@ -437,7 +468,7 @@ export function Sidebar({
       </aside>
 
       {/* Mobile Top Bar */}
-      <div className="md:hidden flex shrink-0 items-center justify-between px-3.5 py-2.5 border-b border-border bg-card/80 backdrop-blur-md sticky top-0 z-40">
+      <div className="md:hidden flex h-14 shrink-0 items-center justify-between px-3.5 border-b border-border bg-card/95 backdrop-blur-md sticky top-0 z-40">
         <Link href={dashboardHref} className="flex items-center gap-2 min-w-0">
           <TinatLogo size={22} variant="color" />
           <span className="font-semibold text-sm text-foreground truncate">
@@ -451,7 +482,7 @@ export function Sidebar({
             onClick={() => setMobileOpen(true)}
             aria-expanded={mobileOpen}
             aria-controls="dashboard-mobile-navigation"
-            className="rounded-md p-1.5 transition-colors hover:bg-muted active:scale-95 text-foreground"
+            className="flex h-10 w-10 items-center justify-center rounded-md transition-colors hover:bg-muted active:scale-95 text-foreground"
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />
@@ -485,7 +516,7 @@ export function Sidebar({
                 ref={closeButtonRef}
                 onClick={closeMobileMenu}
                 aria-label="Close menu"
-                className="rounded-md p-2 transition-colors hover:bg-muted active:scale-95"
+                className="flex h-11 w-11 items-center justify-center rounded-md transition-colors hover:bg-muted active:scale-95"
               >
                 <X className="w-5 h-5" />
               </button>

@@ -7,6 +7,7 @@ import { Badge } from "../../../components/ui/Badge";
 import { getButtonClasses } from "../../../components/ui/Button";
 import { AdminStudyStatusControls } from "./AdminStudyStatusControls";
 import { AdminEthicsReviewPanel } from "./AdminEthicsReviewPanel";
+import { AdminStudyAnnouncementDeck } from "./AdminStudyAnnouncementDeck";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -80,7 +81,18 @@ export default async function AdminStudyDetailPage({ params }: Props) {
                 <span className="text-sm text-muted-foreground">ID: {study.id}</span>
               </div>
             </div>
-            <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <AdminStudyAnnouncementDeck
+                studyId={study.id}
+                title={study.title}
+                category={study.category}
+                researcherName={study.researcher.name}
+                institution={study.researcher.institution}
+                rewardCredits={study.rewardCredits}
+                participantTarget={study.participantTarget}
+                status={study.status}
+                createdAt={study.createdAt}
+              />
               <AdminStudyStatusControls studyId={study.id} status={study.status} budgetValid={budgetValid} />
             </div>
           </div>

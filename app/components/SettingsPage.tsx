@@ -42,7 +42,7 @@ type UserData = {
 };
 
 const inputClassName =
-  "w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary/50 focus:ring-2 focus:ring-primary/10";
+  "w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary/50 focus:ring-2 focus:ring-primary/10";
 
 export default function SettingsPage({ user }: { user: UserData }) {
   const router = useRouter();
@@ -264,7 +264,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
           <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Account
           </p>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-xl font-bold tracking-tight text-foreground">
             Settings
           </h1>
           <p className="mt-1 max-w-2xl text-xs sm:text-sm text-muted-foreground">

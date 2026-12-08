@@ -191,7 +191,7 @@ export default function NewProjectPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background py-8 px-4">
+    <div className="min-h-screen bg-background py-5 px-4 md:py-6">
       <div className="max-w-2xl mx-auto">
         {/* Back Link */}
         <Link

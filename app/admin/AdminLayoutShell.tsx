@@ -42,7 +42,7 @@ export function AdminLayoutShell({ children, links, user }: AdminLayoutShellProp
         } flex flex-col`}
       >
         <DashboardTopNav />
-        <div className={`flex-1 min-w-0 flex flex-col ${isFixedLayout ? "min-h-0 overflow-hidden" : ""}`}>
+        <div className={`mx-auto w-full max-w-[1600px] flex-1 min-w-0 flex flex-col ${isFixedLayout ? "min-h-0 overflow-hidden" : ""}`}>
           {children}
         </div>
       </main>

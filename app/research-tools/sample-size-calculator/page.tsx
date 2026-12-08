@@ -52,12 +52,14 @@ export default function SampleSizeCalculatorPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 md:px-8 md:py-12">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Research planning</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight">Sample Size Calculator</h1>
-      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Calculate planning estimates for common health research designs. These approximations require competent study assumptions; consult a statistician for cluster trials, repeated measures or complex designs.</p>
+    <div className="mx-auto w-full max-w-6xl px-4 py-5 md:px-6 md:py-6">
+      <div className="mb-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Research planning</p>
+        <h1 className="mt-1 text-xl font-bold tracking-tight text-foreground">Sample Size Calculator</h1>
+        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">Calculate planning estimates for common health research designs. Consult a statistician for cluster trials, repeated measures, or complex designs.</p>
+      </div>
 
-      <div className="mt-7 grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
         <Card className="h-fit">
           <CardHeader><CardTitle className="text-base">Method</CardTitle></CardHeader>
           <CardContent className="space-y-1">

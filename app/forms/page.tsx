@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ClipboardList,
   Plus,
@@ -15,7 +16,6 @@ import {
   PlayCircle,
   PauseCircle,
   Search,
-  ArrowRight,
 } from "lucide-react";
 import { Button, ButtonLink, buttonVariants } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
@@ -177,11 +177,11 @@ export default function FormsDashboardPage() {
   ];
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6">
       {/* Page Header */}
-      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-xl font-bold tracking-tight text-foreground">
             Tinat Forms
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -195,7 +195,7 @@ export default function FormsDashboardPage() {
       </div>
 
       {/* Stat Cards Row (identical design to participant dashboard) */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-5">
         {statsCards.map((card) => (
           <Card key={card.label} className="hover:border-primary/40 transition-colors h-full">
             <CardContent className="p-4">
@@ -239,7 +239,7 @@ export default function FormsDashboardPage() {
       ) : forms.length === 0 ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-primary/5 dark:bg-primary/20 flex items-center justify-center mb-4">
+            <div className="w-11 h-11 rounded-lg bg-primary/5 dark:bg-primary/20 flex items-center justify-center mb-4">
               <ClipboardList className="w-7 h-7 text-primary" />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-1">No Tinat Forms yet</h3>
@@ -269,12 +269,12 @@ export default function FormsDashboardPage() {
               >
                 {form.coverImageUrl ? (
                   <div className="relative h-28 w-full overflow-hidden bg-muted">
-                    <img
+                    <Image
                       src={form.coverImageUrl}
                       alt=""
-                      className="h-full w-full object-cover object-center"
-                      loading="lazy"
-                      decoding="async"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover object-center"
                     />
                   </div>
                 ) : (

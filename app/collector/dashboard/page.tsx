@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { ClipboardList, CheckCircle, XCircle, ChevronRight, Bell, ShieldCheck, Banknote, Wallet, ArrowUpRight } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { ClipboardList, CheckCircle, ChevronRight, Bell, ShieldCheck, Banknote, Wallet, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -12,11 +12,7 @@ export default function CollectorDashboardPage() {
   const [totalPaidCents, setTotalPaidCents] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       const [studiesRes, invRes] = await Promise.all([
         fetch("/api/collector/studies"),
@@ -41,7 +37,11 @@ export default function CollectorDashboardPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [router]);
+
+  useEffect(() => {
+    void fetchData();
+  }, [fetchData]);
 
   const respondToInvitation = async (id: string, status: string) => {
     try {
@@ -79,9 +79,9 @@ export default function CollectorDashboardPage() {
   if (isLoading) return <div className="p-6 text-center text-muted-foreground">Loading Data Collection Dashboard...</div>;
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6">
+      <div className="mb-5">
+        <h1 className="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground">
           <ClipboardList className="w-6 h-6 text-emerald-600" />
           Field Data Collection
         </h1>
@@ -91,7 +91,7 @@ export default function CollectorDashboardPage() {
       </div>
 
       {/* Field Collector ETB Wallet Deck */}
-      <div className="mb-8 rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 via-card to-card p-5 md:p-6 shadow-sm">
+      <div className="mb-8 rounded-xl border border-border bg-card p-5 md:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-emerald-600 text-white shadow-sm">
@@ -119,8 +119,8 @@ export default function CollectorDashboardPage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-5">
-          <div className="p-4 rounded-xl bg-muted/40 border border-border">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mt-5">
+          <div className="p-3 sm:p-4 rounded-lg bg-muted/40 border border-border">
             <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
               Accrued / Payable
             </span>
@@ -130,7 +130,7 @@ export default function CollectorDashboardPage() {
             <p className="text-[11px] text-muted-foreground mt-1">Pending disbursement</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-muted/40 border border-border">
+          <div className="p-3 sm:p-4 rounded-lg bg-muted/40 border border-border">
             <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
               Lifetime Earned
             </span>
@@ -140,7 +140,7 @@ export default function CollectorDashboardPage() {
             <p className="text-[11px] text-muted-foreground mt-1">Total field earnings</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-muted/40 border border-border">
+          <div className="p-3 sm:p-4 rounded-lg bg-muted/40 border border-border">
             <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
               Total Paid Out
             </span>
@@ -150,7 +150,7 @@ export default function CollectorDashboardPage() {
             <p className="text-[11px] text-muted-foreground mt-1">Settled direct payouts</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-muted/40 border border-border">
+          <div className="p-3 sm:p-4 rounded-lg bg-muted/40 border border-border">
             <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
               Surveys Collected
             </span>

@@ -14,10 +14,8 @@ import {
   Loader2,
   ChevronDown,
   Activity,
-  Bot,
   User,
   AlertTriangle,
-  ArrowRight,
   TrendingUp,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -288,34 +286,34 @@ export default function AdminAIPage() {
   return (
     <div className="flex flex-col h-full bg-background text-foreground overflow-hidden">
       {/* Top Telemetry & Control Bar */}
-      <header className="border-b border-border bg-card/60 backdrop-blur-md shrink-0 px-4 py-3 sm:px-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <header className="border-b border-border bg-card/60 shrink-0 px-3 py-2 sm:px-6 sm:py-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
               <Sparkles className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold text-foreground">Tinat Admin AI</h1>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300">
+            <div className="min-w-0">
+              <div className="flex min-w-0 items-center gap-2">
+                <h1 className="truncate text-sm font-bold text-foreground sm:text-base">Tinat Admin AI</h1>
+                <span className="hidden items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300 sm:inline-flex">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
                   Live Database Grounding
                 </span>
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="hidden text-xs text-muted-foreground md:block">
                 Operational copilot with full visibility into users, studies, forms, and system health
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 self-end sm:self-auto">
+          <div className="flex items-center gap-2 self-end sm:self-auto">
             {/* Model Selector */}
             <div className="relative">
               <select
                 value={selectedModel}
                 onChange={(e) => setSelectedModel(e.target.value as AIModelId)}
                 aria-label="Select AI Model"
-                className="h-8 pl-2.5 pr-7 text-xs font-medium rounded-lg border border-border bg-background text-foreground hover:bg-muted transition cursor-pointer appearance-none focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="h-8 max-w-[190px] pl-2.5 pr-7 text-xs font-medium rounded-lg border border-border bg-background text-foreground hover:bg-muted transition cursor-pointer appearance-none focus:outline-none focus:ring-1 focus:ring-emerald-500 sm:max-w-none"
               >
                 {AVAILABLE_MODELS.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -352,9 +350,9 @@ export default function AdminAIPage() {
 
         {/* Live Platform Pulse Cards */}
         {showPulseBar && (
-          <div className="flex sm:grid sm:grid-cols-4 gap-2.5 pt-2.5 mt-2.5 border-t border-border/60 overflow-x-auto pb-1 snap-x no-scrollbar">
+          <div className="grid grid-cols-2 gap-2 pt-2 mt-2 border-t border-border/60 sm:grid-cols-4 sm:gap-2.5 sm:pt-2.5 sm:mt-2.5">
             {/* Users Metric */}
-            <div className="min-w-[170px] sm:min-w-0 snap-start shrink-0 sm:shrink rounded-xl border border-border/80 bg-background/50 p-2.5 flex items-center justify-between">
+            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-xl sm:p-2.5">
               <div>
                 <p className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                   Total Users
@@ -372,7 +370,7 @@ export default function AdminAIPage() {
             </div>
 
             {/* Studies Metric */}
-            <div className="min-w-[170px] sm:min-w-0 snap-start shrink-0 sm:shrink rounded-xl border border-border/80 bg-background/50 p-2.5 flex items-center justify-between">
+            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-xl sm:p-2.5">
               <div>
                 <p className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                   Active Studies
@@ -390,7 +388,7 @@ export default function AdminAIPage() {
             </div>
 
             {/* Forms Metric */}
-            <div className="min-w-[170px] sm:min-w-0 snap-start shrink-0 sm:shrink rounded-xl border border-border/80 bg-background/50 p-2.5 flex items-center justify-between">
+            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-xl sm:p-2.5">
               <div>
                 <p className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                   Tinat Forms
@@ -408,7 +406,7 @@ export default function AdminAIPage() {
             </div>
 
             {/* Action Items Metric */}
-            <div className="min-w-[170px] sm:min-w-0 snap-start shrink-0 sm:shrink rounded-xl border border-border/80 bg-background/50 p-2.5 flex items-center justify-between">
+            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-xl sm:p-2.5">
               <div>
                 <p className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                   Pending Review
@@ -431,7 +429,7 @@ export default function AdminAIPage() {
       </header>
 
       {/* Chat Messages Scroll Container */}
-      <div className="flex-1 min-h-0 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8 space-y-5">
+      <div className="flex-1 min-h-0 overflow-y-auto px-3 py-4 sm:px-6 sm:py-6 lg:px-8 space-y-5">
         {messages.length === 0 ? (
           /* Empty / Welcome State */
           <div className="max-w-2xl mx-auto py-8 text-center space-y-6">
@@ -489,7 +487,7 @@ export default function AdminAIPage() {
                   )}
 
                   <div
-                    className={`relative max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed ${
+                    className={`relative max-w-[calc(100%-40px)] rounded-2xl p-3 text-sm leading-relaxed sm:max-w-[85%] sm:p-4 ${
                       isUser
                         ? "bg-emerald-700 text-white dark:bg-emerald-600 rounded-br-xs shadow-xs"
                         : "bg-card border border-border text-foreground rounded-bl-xs shadow-xs"

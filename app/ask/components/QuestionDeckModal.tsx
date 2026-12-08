@@ -22,17 +22,8 @@ import {
 } from "lucide-react";
 
 export type DeckTheme =
-  | "tinat"
-  | "dark"
-  | "gradient"
-  | "minimal"
-  | "editorial"
-  | "pop"
-  | "crimson"
-  | "sunset"
-  | "mint"
-  | "glass"
-  | "custom";
+  | "day"
+  | "night";
 
 export type DeckFormat = "story" | "square" | "portrait" | "landscape";
 
@@ -69,143 +60,31 @@ interface ThemeConfig {
 
 const THEMES: ThemeConfig[] = [
   {
-    id: "tinat",
-    name: "Tinat Emerald",
-    bgGradient: ["#022c22", "#064e3b", "#022c22"],
-    textColor: "#ecfdf5",
-    questionCardBg: "#042f2e",
-    questionTextColor: "#ffffff",
-    answerTextColor: "#a7f3d0",
-    badgeBg: "#10b981",
-    badgeText: "#ffffff",
-    accentColor: "#10b981",
-    previewBg: "from-emerald-950 via-teal-900 to-emerald-950",
-    fontFamily: "sans",
-  },
-  {
-    id: "dark",
-    name: "Obsidian",
-    bgGradient: ["#09090b", "#18181b", "#09090b"],
-    textColor: "#fafafa",
-    questionCardBg: "#1c1917",
-    questionTextColor: "#f4f4f5",
-    answerTextColor: "#e4e4e7",
-    badgeBg: "#f97316",
-    badgeText: "#ffffff",
-    accentColor: "#f97316",
-    previewBg: "from-zinc-950 via-zinc-900 to-zinc-950",
-    fontFamily: "sans",
-  },
-  {
-    id: "gradient",
-    name: "Aurora",
-    bgGradient: ["#4338ca", "#6d28d9", "#be185d"],
-    textColor: "#ffffff",
-    questionCardBg: "rgba(255, 255, 255, 0.96)",
-    questionTextColor: "#1e1b4b",
-    answerTextColor: "#ffffff",
-    badgeBg: "rgba(255, 255, 255, 0.25)",
-    badgeText: "#ffffff",
-    accentColor: "#fbbf24",
-    previewBg: "from-indigo-600 via-purple-600 to-pink-600",
-    fontFamily: "sans",
-  },
-  {
-    id: "minimal",
-    name: "Clean Slate",
-    bgGradient: ["#f8fafc", "#e2e8f0"],
-    textColor: "#0f172a",
-    questionCardBg: "#ffffff",
-    questionTextColor: "#0f172a",
+    id: "day",
+    name: "Day",
+    bgGradient: ["#f7f5ef"],
+    textColor: "#172033",
+    questionCardBg: "rgba(247, 245, 239, 0)",
+    questionTextColor: "#172033",
     answerTextColor: "#334155",
-    badgeBg: "#0f172a",
+    badgeBg: "#d97706",
     badgeText: "#ffffff",
-    accentColor: "#059669",
-    previewBg: "from-slate-100 to-slate-200 text-slate-900",
+    accentColor: "#d97706",
+    previewBg: "from-[#f7f5ef] to-[#ede8dc] text-slate-900",
     fontFamily: "sans",
   },
   {
-    id: "editorial",
-    name: "Editorial",
-    bgGradient: ["#fbf8f3", "#f4eee0"],
-    textColor: "#292524",
-    questionCardBg: "#ffffff",
-    questionTextColor: "#1c1917",
-    answerTextColor: "#44403c",
-    badgeBg: "#78350f",
-    badgeText: "#ffffff",
-    accentColor: "#b45309",
-    previewBg: "from-[#fbf8f3] to-[#f4eee0] text-stone-900",
-    fontFamily: "serif",
-  },
-  {
-    id: "pop",
-    name: "Cyber Pop",
-    bgGradient: ["#050814", "#0f172a", "#1e1035"],
-    textColor: "#38bdf8",
-    questionCardBg: "#0369a1",
-    questionTextColor: "#f0f9ff",
-    answerTextColor: "#e0e7ff",
-    badgeBg: "#ec4899",
-    badgeText: "#ffffff",
-    accentColor: "#f43f5e",
-    previewBg: "from-sky-950 via-indigo-950 to-fuchsia-950",
-    fontFamily: "sans",
-  },
-  {
-    id: "crimson",
-    name: "Ruby Crimson",
-    bgGradient: ["#3b0712", "#4c0519", "#1c040b"],
-    textColor: "#ffe4e6",
-    questionCardBg: "rgba(255, 255, 255, 0.95)",
-    questionTextColor: "#4c0519",
-    answerTextColor: "#ffe4e6",
-    badgeBg: "#e11d48",
-    badgeText: "#ffffff",
-    accentColor: "#fbbf24",
-    previewBg: "from-rose-950 via-rose-900 to-rose-950",
-    fontFamily: "sans",
-  },
-  {
-    id: "sunset",
-    name: "Warm Sunset",
-    bgGradient: ["#7c2d12", "#c2410c", "#ea580c"],
-    textColor: "#fff7ed",
-    questionCardBg: "rgba(255, 255, 255, 0.96)",
-    questionTextColor: "#7c2d12",
-    answerTextColor: "#fff7ed",
-    badgeBg: "#ea580c",
-    badgeText: "#ffffff",
-    accentColor: "#fde047",
-    previewBg: "from-orange-900 via-amber-700 to-orange-600",
-    fontFamily: "sans",
-  },
-  {
-    id: "mint",
-    name: "Clean Mint",
-    bgGradient: ["#042f2e", "#115e59", "#134e4a"],
-    textColor: "#f0fdf4",
-    questionCardBg: "rgba(255, 255, 255, 0.96)",
-    questionTextColor: "#064e3b",
-    answerTextColor: "#ecfdf5",
-    badgeBg: "#10b981",
-    badgeText: "#ffffff",
-    accentColor: "#34d399",
-    previewBg: "from-emerald-950 via-teal-900 to-emerald-950",
-    fontFamily: "sans",
-  },
-  {
-    id: "glass",
-    name: "Glass Modern",
-    bgGradient: ["#020617", "#0f172a", "#1e1b4b"],
+    id: "night",
+    name: "Night",
+    bgGradient: ["#111827"],
     textColor: "#f8fafc",
-    questionCardBg: "rgba(255, 255, 255, 0.12)",
-    questionTextColor: "#ffffff",
+    questionCardBg: "rgba(17, 24, 39, 0)",
+    questionTextColor: "#f8fafc",
     answerTextColor: "#cbd5e1",
-    badgeBg: "#6366f1",
-    badgeText: "#ffffff",
-    accentColor: "#818cf8",
-    previewBg: "from-slate-950 via-slate-900 to-indigo-950",
+    badgeBg: "#f59e0b",
+    badgeText: "#111827",
+    accentColor: "#f59e0b",
+    previewBg: "from-slate-950 to-slate-900 text-white",
     fontFamily: "sans",
   },
 ];
@@ -233,7 +112,7 @@ export function QuestionDeckModal({
 }: QuestionDeckModalProps) {
   // Format / Dimensions: story (9:16), square (1:1), portrait (4:5), landscape (16:9)
   const [format, setFormat] = useState<DeckFormat>("story");
-  const [selectedTheme, setSelectedTheme] = useState<DeckTheme>("tinat");
+  const [selectedTheme, setSelectedTheme] = useState<DeckTheme>("day");
 
   // Custom theme colors
   const [customBgStart, setCustomBgStart] = useState("#064e3b");
@@ -267,7 +146,11 @@ export function QuestionDeckModal({
         const preset: DeckPreset = JSON.parse(saved);
         setHasSavedPreset(true);
         if (preset.format) setFormat(preset.format);
-        if (preset.themeId) setSelectedTheme(preset.themeId);
+        if (preset.themeId === "day" || preset.themeId === "night") {
+          setSelectedTheme(preset.themeId);
+        } else {
+          setSelectedTheme("day");
+        }
         if (preset.customBgStart) setCustomBgStart(preset.customBgStart);
         if (preset.customBgEnd) setCustomBgEnd(preset.customBgEnd);
         if (preset.customAccent) setCustomAccent(preset.customAccent);
@@ -311,7 +194,7 @@ export function QuestionDeckModal({
     try {
       localStorage.removeItem(PRESET_STORAGE_KEY);
       setHasSavedPreset(false);
-      setPresetFeedback("Preset cleared. Reverted to Tinat default.");
+      setPresetFeedback("Preset cleared. Reverted to Day.");
       setTimeout(() => setPresetFeedback(null), 3000);
     } catch (e) {
       console.error("Could not clear deck preset", e);
@@ -320,22 +203,7 @@ export function QuestionDeckModal({
 
   // Determine current active theme configuration
   const activeTheme: ThemeConfig =
-    selectedTheme === "custom"
-      ? {
-          id: "custom",
-          name: "Custom Palette",
-          bgGradient: [customBgStart, customBgEnd],
-          textColor: "#ffffff",
-          questionCardBg: "rgba(255, 255, 255, 0.95)",
-          questionTextColor: "#09090b",
-          answerTextColor: "#ffffff",
-          badgeBg: customAccent,
-          badgeText: "#ffffff",
-          accentColor: customAccent,
-          previewBg: "from-emerald-900 to-zinc-950",
-          fontFamily: "sans",
-        }
-      : THEMES.find((t) => t.id === selectedTheme) || THEMES[0];
+    THEMES.find((t) => t.id === selectedTheme) || THEMES[0];
 
   const renderCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -384,19 +252,27 @@ export function QuestionDeckModal({
       ctx.fillRect(0, 0, width, height);
     }
 
-    // 2. Ambient radial overlay for studio lighting
-    const radial = ctx.createRadialGradient(
-      width / 2,
-      height * 0.35,
-      120,
-      width / 2,
-      height * 0.35,
-      width * 0.85
-    );
-    radial.addColorStop(0, "rgba(255, 255, 255, 0.08)");
-    radial.addColorStop(1, "rgba(0, 0, 0, 0.22)");
-    ctx.fillStyle = radial;
-    ctx.fillRect(0, 0, width, height);
+    // 2. Minimal technical grid
+    ctx.save();
+    ctx.strokeStyle =
+      activeTheme.id === "night"
+        ? "rgba(248, 250, 252, 0.055)"
+        : "rgba(23, 32, 51, 0.065)";
+    ctx.lineWidth = 1;
+    const gridSize = format === "landscape" ? 56 : 72;
+    for (let x = 0; x < width; x += gridSize) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+      ctx.stroke();
+    }
+    for (let y = 0; y < height; y += gridSize) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+    }
+    ctx.restore();
 
     const marginX = cfg.marginX;
     const cardWidth = width - marginX * 2;
@@ -450,9 +326,9 @@ export function QuestionDeckModal({
       const handleFontSize = format === "landscape" ? 22 : 26;
       ctx.font = `500 ${handleFontSize}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
       ctx.fillStyle =
-        activeTheme.id === "minimal" || activeTheme.id === "editorial"
-          ? "rgba(0, 0, 0, 0.6)"
-          : "rgba(255, 255, 255, 0.7)";
+        activeTheme.id === "day"
+          ? "rgba(23, 32, 51, 0.62)"
+          : "rgba(248, 250, 252, 0.68)";
       let handleText = `@${recipient.username}`;
       while (ctx.measureText(handleText).width > maxHeaderWidth && handleText.length > 4) {
         handleText = handleText.slice(0, -2) + "…";
@@ -480,38 +356,32 @@ export function QuestionDeckModal({
     const badgeMargin = showAnonBadge ? (format === "landscape" ? 16 : 20) : 0;
     const questionCardHeight = questionPadding * 2 + badgeHeight + badgeMargin + questionTextHeight;
 
-    // Draw question card with subtle elevation shadow
+    // Draw a restrained top rule instead of a card container
     ctx.save();
-    ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
-    ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 12;
-
-    drawRoundedRect(
-      ctx,
-      marginX,
-      questionCardY,
-      cardWidth,
-      questionCardHeight,
-      format === "landscape" ? 24 : 30,
-      activeTheme.questionCardBg,
-      activeTheme.id === "minimal" ? "rgba(0, 0, 0, 0.08)" : "rgba(255, 255, 255, 0.18)"
-    );
+    ctx.strokeStyle =
+      activeTheme.id === "night"
+        ? "rgba(248, 250, 252, 0.30)"
+        : "rgba(23, 32, 51, 0.30)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(marginX, questionCardY);
+    ctx.lineTo(marginX + cardWidth, questionCardY);
+    ctx.stroke();
     ctx.restore();
 
     const badgeX = marginX + questionPadding;
     const badgeY = questionCardY + questionPadding;
 
     if (showAnonBadge) {
-      const badgeW = format === "landscape" ? 220 : 250;
-      drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeHeight, badgeHeight / 2, activeTheme.badgeBg);
-
       ctx.save();
-      const badgeFontSize = format === "landscape" ? 17 : 19;
+      ctx.fillStyle = activeTheme.accentColor;
+      ctx.fillRect(badgeX, badgeY + badgeHeight / 2 - 8, 12, 12);
+      const badgeFontSize = format === "landscape" ? 16 : 18;
       ctx.font = `bold ${badgeFontSize}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
-      ctx.fillStyle = activeTheme.badgeText;
-      ctx.textAlign = "center";
+      ctx.fillStyle = activeTheme.textColor;
+      ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText("CONFIDENTIAL QUESTION", badgeX + badgeW / 2, badgeY + badgeHeight / 2);
+      ctx.fillText("TINAT ASK", badgeX + 26, badgeY + badgeHeight / 2);
       ctx.restore();
     }
 
@@ -560,64 +430,34 @@ export function QuestionDeckModal({
 
       let pillFontSize = format === "landscape" ? 18 : 22;
       ctx.font = `bold ${pillFontSize}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
-      let textWidth = ctx.measureText(pillText).width;
+      const textWidth = ctx.measureText(pillText).width;
 
       const maxPillWidth = cardWidth;
-      const horizontalPadding = format === "landscape" ? 36 : 46;
-      let calculatedWidth = textWidth + horizontalPadding * 2;
-
-      // If text is wider than available width, dynamically scale font to fit comfortably
-      if (calculatedWidth > maxPillWidth) {
-        const shrinkFactor = (maxPillWidth - horizontalPadding * 2) / textWidth;
+      if (textWidth > maxPillWidth) {
+        const shrinkFactor = maxPillWidth / textWidth;
         pillFontSize = Math.max(14, Math.floor(pillFontSize * shrinkFactor));
         ctx.font = `bold ${pillFontSize}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
-        textWidth = ctx.measureText(pillText).width;
-        calculatedWidth = textWidth + horizontalPadding * 2;
       }
 
-      const pillWidth = Math.min(maxPillWidth, calculatedWidth);
-      const pillHeight = format === "landscape" ? 48 : 58;
-      const pillX = (width - pillWidth) / 2;
-
-      const pillBg =
-        activeTheme.id === "minimal"
-          ? "rgba(15, 23, 42, 0.88)"
-          : activeTheme.id === "editorial"
-          ? "rgba(41, 37, 36, 0.90)"
-          : "rgba(0, 0, 0, 0.55)";
-      const pillStroke =
-        activeTheme.id === "minimal" || activeTheme.id === "editorial"
-          ? "rgba(255, 255, 255, 0.22)"
-          : "rgba(255, 255, 255, 0.25)";
-
-      // Draw subtle shadow for floating sticker effect
+      // Draw a minimal footer rule and link
       ctx.save();
-      ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
-      ctx.shadowBlur = 18;
-      ctx.shadowOffsetY = 8;
-
-      drawRoundedRect(
-        ctx,
-        pillX,
-        footerY,
-        pillWidth,
-        pillHeight,
-        pillHeight / 2,
-        pillBg,
-        pillStroke
-      );
-      ctx.restore();
-
-      // Draw centered text with calculated safe padding
-      ctx.save();
+      ctx.strokeStyle =
+        activeTheme.id === "night"
+          ? "rgba(248, 250, 252, 0.30)"
+          : "rgba(23, 32, 51, 0.30)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(marginX, footerY - 18);
+      ctx.lineTo(marginX + cardWidth, footerY - 18);
+      ctx.stroke();
       ctx.font = `bold ${pillFontSize}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
+      ctx.fillStyle = activeTheme.textColor;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
       ctx.fillText(
         pillText,
-        width / 2,
-        footerY + pillHeight / 2
+        marginX,
+        footerY + 18
       );
       ctx.restore();
     }
@@ -639,38 +479,6 @@ export function QuestionDeckModal({
   }, [isOpen, renderCanvas]);
 
   if (!isOpen) return null;
-
-  function drawRoundedRect(
-    ctx: CanvasRenderingContext2D,
-    x: number,
-    y: number,
-    w: number,
-    h: number,
-    radius: number,
-    fillColor: string,
-    strokeColor?: string
-  ) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(x + radius, y);
-    ctx.lineTo(x + w - radius, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-    ctx.lineTo(x + w, y + h - radius);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-    ctx.lineTo(x + radius, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-    ctx.lineTo(x, y + radius);
-    ctx.quadraticCurveTo(x, y, x + radius, y);
-    ctx.closePath();
-    ctx.fillStyle = fillColor;
-    ctx.fill();
-    if (strokeColor) {
-      ctx.strokeStyle = strokeColor;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
 
   function wrapText(
     ctx: CanvasRenderingContext2D,
@@ -793,8 +601,8 @@ export function QuestionDeckModal({
       : `tinat.app/ask/${recipient.username}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-5xl bg-card border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/70 animate-in fade-in duration-200">
+      <div className="relative w-full max-w-5xl bg-card border border-border rounded-lg overflow-hidden flex flex-col max-h-[94vh]">
         {/* Top Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-muted/40">
           <div className="flex items-center gap-2.5">
@@ -914,11 +722,11 @@ export function QuestionDeckModal({
                   Color Palettes
                 </label>
                 <span className="text-[11px] text-muted-foreground">
-                  {THEMES.length} styles + custom
+                  {THEMES.length} styles
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {THEMES.map((theme) => {
                   const isSelected = selectedTheme === theme.id;
                   return (
@@ -940,70 +748,7 @@ export function QuestionDeckModal({
                   );
                 })}
 
-                {/* Custom Color Mode Button */}
-                <button
-                  type="button"
-                  onClick={() => setSelectedTheme("custom")}
-                  className={`flex items-center gap-2 p-2 rounded-xl border text-left text-xs font-medium transition-all ${
-                    selectedTheme === "custom"
-                      ? "border-emerald-600 ring-2 ring-emerald-500/20 bg-muted/70 text-foreground"
-                      : "border-border hover:bg-muted/30 text-muted-foreground"
-                  }`}
-                >
-                  <span
-                    className="w-4 h-4 rounded-full border border-border shrink-0 shadow-sm"
-                    style={{ background: customAccent }}
-                  />
-                  <span className="truncate font-semibold">Custom Studio</span>
-                </button>
               </div>
-
-              {/* Custom Color Editor when 'custom' is active */}
-              {selectedTheme === "custom" && (
-                <div className="mt-3 p-3 rounded-xl border border-border bg-card space-y-3">
-                  <div className="text-xs font-semibold text-foreground">Custom Studio Colors</div>
-                  <div className="grid grid-cols-3 gap-3">
-                    <label className="space-y-1 block">
-                      <span className="text-[11px] text-muted-foreground block">Gradient Top</span>
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="color"
-                          value={customBgStart}
-                          onChange={(e) => setCustomBgStart(e.target.value)}
-                          className="w-8 h-8 rounded border border-border cursor-pointer bg-transparent"
-                        />
-                        <span className="text-xs font-mono text-foreground">{customBgStart}</span>
-                      </div>
-                    </label>
-
-                    <label className="space-y-1 block">
-                      <span className="text-[11px] text-muted-foreground block">Gradient Bottom</span>
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="color"
-                          value={customBgEnd}
-                          onChange={(e) => setCustomBgEnd(e.target.value)}
-                          className="w-8 h-8 rounded border border-border cursor-pointer bg-transparent"
-                        />
-                        <span className="text-xs font-mono text-foreground">{customBgEnd}</span>
-                      </div>
-                    </label>
-
-                    <label className="space-y-1 block">
-                      <span className="text-[11px] text-muted-foreground block">Accent Badge</span>
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="color"
-                          value={customAccent}
-                          onChange={(e) => setCustomAccent(e.target.value)}
-                          className="w-8 h-8 rounded border border-border cursor-pointer bg-transparent"
-                        />
-                        <span className="text-xs font-mono text-foreground">{customAccent}</span>
-                      </div>
-                    </label>
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Quality & Elements Controls */}
@@ -1190,7 +935,7 @@ export function QuestionDeckModal({
           </div>
 
           {/* Live Preview Column */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center p-5 bg-muted/20 rounded-2xl border border-border order-1 lg:order-2 min-h-[380px]">
+          <div className="lg:col-span-5 flex flex-col items-center justify-center p-5 bg-muted/20 rounded-lg border border-border order-1 lg:order-2 min-h-[380px]">
             <div className="flex items-center justify-between w-full mb-3 px-1">
               <span className="text-xs font-bold text-foreground">Live Render Preview</span>
               <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
@@ -1199,7 +944,7 @@ export function QuestionDeckModal({
             </div>
 
             <div
-              className={`relative overflow-hidden rounded-2xl shadow-2xl border border-border/80 transition-all ${
+              className={`relative overflow-hidden rounded-lg border border-border/80 transition-all ${
                 format === "story"
                   ? "aspect-[9/16] w-full max-w-[270px] sm:max-w-[290px]"
                   : format === "square"

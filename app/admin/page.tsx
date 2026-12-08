@@ -9,7 +9,6 @@ import {
   Compass,
   Database,
   Mail,
-  MapPin,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -60,7 +59,6 @@ export default async function AdminDashboard() {
     totalUsers,
     participantCount,
     researcherCount,
-    collectorCount,
     totalStudies,
     activeStudies,
     totalResponses,
@@ -90,7 +88,6 @@ export default async function AdminDashboard() {
     safeQuery(prisma.user.count(), 0),
     safeQuery(prisma.user.count({ where: { role: "PARTICIPANT" } }), 0),
     safeQuery(prisma.user.count({ where: { role: "RESEARCHER" } }), 0),
-    safeQuery(prisma.user.count({ where: { role: "DATA_COLLECTOR" } }), 0),
     safeQuery(prisma.study.count(), 0),
     safeQuery(prisma.study.count({ where: { status: "ACTIVE" } }), 0),
     safeQuery(prisma.response.count(), 0),
@@ -231,13 +228,13 @@ export default async function AdminDashboard() {
   }
 
   return (
-    <div className="w-full space-y-6 px-4 py-6 md:px-7 md:py-8">
+    <div className="w-full space-y-5 px-4 py-5 md:px-6 md:py-6">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Tinat platform control
           </p>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">Operations overview</h1>
+          <h1 className="text-xl font-bold tracking-tight text-foreground">Operations overview</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             A clear view of platform activity, system health, and items needing administrative attention.
           </p>
@@ -284,7 +281,7 @@ export default async function AdminDashboard() {
       {/* Nationwide Geographic Reach Quick Access */}
       <Link
         href="/admin/geographic"
-        className="group relative block overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-xs transition-all hover:border-emerald-500/40 hover:bg-muted/30"
+        className="group block rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3.5">
@@ -292,7 +289,7 @@ export default async function AdminDashboard() {
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-sm font-bold text-foreground">
                   Nationwide Geographic Reach
                 </h3>

@@ -38,11 +38,11 @@ export function ProjectsLayoutShell({
     : false;
 
   if (isProjectWorkspace) {
-    return <div className="fixed inset-0 overflow-hidden bg-background">{children}</div>;
+    return     <div className="fixed inset-0 h-[100dvh] max-h-[100dvh] overflow-hidden bg-background">{children}</div>;
   }
 
   return (
-    <div className="fixed inset-0 flex flex-col md:flex-row overflow-hidden bg-background">
+    <div className="fixed inset-0 h-[100dvh] max-h-[100dvh] flex flex-col md:flex-row overflow-hidden bg-background">
       <Sidebar
         links={links}
         roleTitle={roleTitle}
@@ -54,7 +54,7 @@ export function ProjectsLayoutShell({
       />
       <main className="min-h-0 min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable] bg-muted/10 flex flex-col">
         <DashboardTopNav />
-        <div className="flex-1 min-w-0 flex flex-col">
+        <div className="mx-auto w-full max-w-[1600px] flex-1 min-w-0 flex flex-col">
           {children}
         </div>
       </main>

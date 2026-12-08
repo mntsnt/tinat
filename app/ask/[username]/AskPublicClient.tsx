@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   Lock,
   MessageCircleQuestion,
-  Share2,
 } from "lucide-react";
 
 interface PublicQuestion {
@@ -86,11 +85,11 @@ export function AskPublicClient({ profile, publicQuestions }: AskPublicClientPro
     .toUpperCase();
 
   return (
-    <div className="min-h-screen bg-background flex flex-col justify-between">
+    <div className="min-h-[100dvh] bg-background flex flex-col justify-between">
       {/* Top Navbar */}
-      <header className="h-14 border-b border-border/70 bg-card/60 backdrop-blur-md px-4 flex items-center justify-between">
+      <header className="h-14 border-b border-border bg-card px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-2xs">
+          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-600 text-white">
             <Sparkles className="h-3.5 w-3.5" />
           </div>
           <span className="text-xs font-bold tracking-tight text-foreground">Tinat Ask</span>
@@ -105,11 +104,11 @@ export function AskPublicClient({ profile, publicQuestions }: AskPublicClientPro
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-lg w-full mx-auto px-4 py-8 sm:py-12 space-y-6">
+      <main className="flex-1 max-w-lg w-full mx-auto px-4 py-5 sm:py-6 space-y-5">
         {/* Recipient Profile Card */}
         <div className="text-center space-y-3">
           <div className="relative inline-block">
-            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xl sm:text-2xl font-bold shadow-md ring-4 ring-background mx-auto">
+            <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xl font-bold mx-auto">
               {initials}
             </div>
             <div
@@ -142,7 +141,7 @@ export function AskPublicClient({ profile, publicQuestions }: AskPublicClientPro
 
         {/* Question Submission / Post-Submission Box */}
         {!submitted ? (
-          <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4 transition-all">
+          <div className="rounded-lg border border-border bg-card p-4 space-y-4">
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div>
                 <label htmlFor="ask-question" className="sr-only">
@@ -207,8 +206,8 @@ export function AskPublicClient({ profile, publicQuestions }: AskPublicClientPro
           </div>
         ) : (
           /* Clean Confirmation State */
-          <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-7 space-y-5 text-center shadow-2xs animate-in fade-in zoom-in-95 duration-200">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto shadow-2xs">
+          <div className="rounded-lg border border-border bg-card p-5 space-y-4 text-center">
+            <div className="w-11 h-11 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" />
             </div>
 
@@ -256,7 +255,7 @@ export function AskPublicClient({ profile, publicQuestions }: AskPublicClientPro
               {publicQuestions.map((q) => (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-border/80 bg-card p-4 space-y-2.5 shadow-2xs"
+                  className="rounded-lg border border-border bg-card p-4 space-y-2.5"
                 >
                   <div className="p-3 rounded-xl bg-muted/30 border border-border/40">
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-0.5">

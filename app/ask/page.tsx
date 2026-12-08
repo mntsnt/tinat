@@ -6,13 +6,11 @@ import { AskDashboardClient } from "./components/AskDashboardClient";
 import {
   Sparkles,
   ShieldCheck,
-  Share2,
   Lock,
   ArrowRight,
   MessageCircleQuestion,
   Smartphone,
   Eye,
-  CheckCircle2,
 } from "lucide-react";
 
 export const metadata: Metadata = {

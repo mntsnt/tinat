@@ -120,7 +120,7 @@ export function AskDashboardClient({
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [editDisplayName, setEditDisplayName] = useState(profile?.displayName || "");
   const [editBio, setEditBio] = useState(profile?.bio || "");
-  const [editTheme, setEditTheme] = useState<DeckTheme>((profile?.theme as DeckTheme) || "tinat");
+  const [editTheme, setEditTheme] = useState<DeckTheme>((profile?.theme as DeckTheme) === "night" ? "night" : "day");
   const [editAllowPublic, setEditAllowPublic] = useState(profile?.allowPublicAnswers ?? true);
   const [isSavingProfile, setIsSavingProfile] = useState(false);
 
@@ -174,7 +174,7 @@ export function AskDashboardClient({
           username: setupUsername.trim().toLowerCase(),
           displayName: setupDisplayName.trim(),
           bio: setupBio.trim(),
-          theme: "tinat",
+          theme: "day",
           isEnabled: true,
           allowPublicAnswers: true,
         }),
@@ -506,7 +506,7 @@ export function AskDashboardClient({
               onClick={() => {
                 setEditDisplayName(profile.displayName || profile.username);
                 setEditBio(profile.bio || "");
-                setEditTheme((profile.theme as DeckTheme) || "tinat");
+                setEditTheme((profile.theme as DeckTheme) === "night" ? "night" : "day");
                 setEditAllowPublic(profile.allowPublicAnswers);
                 setEditModalOpen(true);
               }}

@@ -18,7 +18,7 @@ type CollectorLayoutShellProps = {
 
 export function CollectorLayoutShell({ children, links, user }: CollectorLayoutShellProps) {
   return (
-    <div className="fixed inset-0 flex flex-col md:flex-row overflow-hidden bg-background">
+    <div className="fixed inset-0 h-[100dvh] max-h-[100dvh] flex flex-col md:flex-row overflow-hidden bg-background">
       <Sidebar
         links={links}
         roleTitle="Data Collector"
@@ -30,7 +30,7 @@ export function CollectorLayoutShell({ children, links, user }: CollectorLayoutS
       />
       <main className="min-h-0 min-w-0 flex-1 bg-muted/10 flex flex-col overflow-y-auto [scrollbar-gutter:stable]">
         <DashboardTopNav />
-        <div className="min-h-0 flex-1 min-w-0 flex flex-col">
+        <div className="mx-auto w-full max-w-[1600px] min-h-0 flex-1 min-w-0 flex flex-col">
           {children}
         </div>
       </main>

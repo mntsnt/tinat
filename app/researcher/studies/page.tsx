@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Image from "next/image";
 import { getSession } from "../../../lib/auth";
 import { prisma } from "../../../lib/prisma";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "../../components/ui/Card";
@@ -39,8 +40,8 @@ export default async function ResearcherStudiesPage() {
   }
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8">
-      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6">
+      <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-foreground">My studies</h1>
           <p className="text-muted-foreground mt-1">Track response progress and open a study to manage it.</p>
@@ -56,7 +57,7 @@ export default async function ResearcherStudiesPage() {
       {studies.length === 0 ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-primary/5 dark:bg-emerald-950/20 flex items-center justify-center mb-4">
+            <div className="w-11 h-11 rounded-lg bg-primary/5 dark:bg-emerald-950/20 flex items-center justify-center mb-4">
               <BookOpen className="w-7 h-7 text-primary" />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-1">Create your first study</h3>
@@ -75,11 +76,12 @@ export default async function ResearcherStudiesPage() {
             <Card key={study.id} className="flex min-w-0 flex-col overflow-hidden transition-colors hover:border-primary/40">
               {study.coverImageUrl ? (
                 <div className="relative h-16 w-full overflow-hidden bg-muted">
-                  <img
+                  <Image
                     src={study.coverImageUrl}
                     alt=""
-                    className="h-full w-full object-cover object-center"
-                    loading="lazy"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-center"
                   />
                 </div>
               ) : (

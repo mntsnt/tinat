@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getSession } from "../../lib/auth";
 import { prisma } from "../../lib/prisma";
@@ -88,10 +89,10 @@ export default async function ParticipantDashboard() {
   ];
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+        <h1 className="text-xl font-bold tracking-tight text-foreground">
           {user.participantLinks.length === 0 ? "Welcome" : "Welcome back"}, {user.name.split(" ")[0]}
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
@@ -101,7 +102,7 @@ export default async function ParticipantDashboard() {
 
       {/* Collector Banner */}
       {isCollector && (
-        <div className="mb-8 rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mb-8 rounded-lg border border-border bg-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-emerald-600 text-white">
               <ClipboardList className="w-5 h-5" />
@@ -124,7 +125,7 @@ export default async function ParticipantDashboard() {
       )}
 
       {/* Stat Cards */}
-      <div className="grid gap-4 sm:grid-cols-3 mb-8">
+      <div className="grid gap-3 sm:grid-cols-3 mb-6">
         {statsCards.map((card) => (
           <Link key={card.label} href={card.href}>
             <Card className="hover:border-primary/40 transition-colors cursor-pointer h-full">
@@ -150,7 +151,7 @@ export default async function ParticipantDashboard() {
       {/* Tinat Academy Feature for Participants */}
       <div className="mb-8">
         <Link href="/academy" className="group block">
-          <Card className="border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-card to-teal-500/5 hover:border-emerald-500/60 transition-all p-1 shadow-xs">
+          <Card className="border-border hover:border-primary/40 transition-colors p-1">
             <CardContent className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
                 <div className="rounded-xl bg-emerald-600/15 p-2.5 text-emerald-700 dark:text-emerald-300 shrink-0">
@@ -291,11 +292,12 @@ export default async function ParticipantDashboard() {
               <Card key={study.id} className="overflow-hidden hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors">
                 {study.coverImageUrl ? (
                   <div className="relative h-20 w-full overflow-hidden bg-muted">
-                    <img
+                    <Image
                       src={study.coverImageUrl}
                       alt=""
-                      className="h-full w-full object-cover object-center"
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-center"
                     />
                   </div>
                 ) : (

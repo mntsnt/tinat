@@ -49,7 +49,7 @@ export function AdminCharts({ growthData, data }: Props) {
       </CardHeader>
       <CardContent>
         {hasTrend ? (
-          <div className="h-[290px] w-full">
+          <div className="h-[230px] w-full sm:h-[290px]">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={effectiveData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
                 <defs>
