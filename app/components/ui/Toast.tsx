@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {/* Toast Overlay Container */}
       <div
         aria-live="polite"
-        className="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-3 sm:px-0"
+        className="fixed bottom-4 left-4 right-4 z-[9999] flex w-auto max-w-sm flex-col gap-2.5 pointer-events-none sm:left-auto sm:w-96"
       >
         {toasts.map((t) => {
           const isSuccess = t.type === "success";

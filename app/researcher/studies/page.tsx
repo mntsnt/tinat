@@ -1,12 +1,9 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { getSession } from "../../../lib/auth";
 import { prisma } from "../../../lib/prisma";
-import StudyStatusButton from "../../components/StudyStatusButton";
-import { StudyDeleteButton } from "../../components/StudyDeleteButton";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "../../components/ui/Card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
-import { Button, ButtonLink } from "../../components/ui/Button";
+import { ButtonLink } from "../../components/ui/Button";
 import { BookOpen, FilePlus, ArrowRight } from "lucide-react";
 import { StudyBanner } from "../../components/studies/StudyBanner";
 
@@ -45,13 +42,15 @@ export default async function ResearcherStudiesPage() {
     <div className="w-full px-4 py-6 md:px-7 md:py-8">
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">My Studies</h1>
-          <p className="text-muted-foreground mt-1">Manage and track your research studies.</p>
+          <h1 className="text-xl font-bold tracking-tight text-foreground">My studies</h1>
+          <p className="text-muted-foreground mt-1">Track response progress and open a study to manage it.</p>
         </div>
-        <ButtonLink href="/researcher/studies/new" className="gap-2">
-          <FilePlus className="w-4 h-4" />
-          Create New Study
-        </ButtonLink>
+        {studies.length > 0 && (
+          <ButtonLink href="/researcher/studies/new" className="gap-2">
+            <FilePlus className="w-4 h-4" />
+            Create study
+          </ButtonLink>
+        )}
       </div>
 
       {studies.length === 0 ? (
@@ -60,22 +59,22 @@ export default async function ResearcherStudiesPage() {
             <div className="w-14 h-14 rounded-2xl bg-primary/5 dark:bg-emerald-950/20 flex items-center justify-center mb-4">
               <BookOpen className="w-7 h-7 text-primary" />
             </div>
-            <h3 className="text-lg font-semibold text-foreground mb-1">No studies yet</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-1">Create your first study</h3>
             <p className="text-sm text-muted-foreground mb-6 max-w-sm">
-              Create your first study to start gathering data from participants.
+              Set up a questionnaire and choose how to collect responses from one workspace.
             </p>
             <ButtonLink href="/researcher/studies/new" className="gap-2">
               <FilePlus className="w-4 h-4" />
-              Create Your First Study
+              Create study
             </ButtonLink>
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {studies.map((study) => (
-            <Card key={study.id} className="flex flex-col overflow-hidden hover:border-emerald-500/40 transition-colors">
+            <Card key={study.id} className="flex min-w-0 flex-col overflow-hidden transition-colors hover:border-primary/40">
               {study.coverImageUrl ? (
-                <div className="relative h-20 w-full overflow-hidden bg-muted">
+                <div className="relative h-16 w-full overflow-hidden bg-muted">
                   <img
                     src={study.coverImageUrl}
                     alt=""
@@ -84,67 +83,42 @@ export default async function ResearcherStudiesPage() {
                   />
                 </div>
               ) : (
-                <StudyBanner theme={study.bannerTheme} className="h-20" />
+                <StudyBanner theme={study.bannerTheme} className="h-16" />
               )}
-              <CardHeader className="pb-3">
-                <div className="flex items-start justify-between gap-2 mb-2">
+              <CardHeader className="pb-2">
+                <div className="mb-2 flex items-center justify-between gap-2">
                   <Badge variant={statusVariant(study.status) as "success" | "secondary" | "warning"}>
                     {study.status}
                   </Badge>
-                  <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
-                      +{study.rewardCredits > 0 ? study.rewardCredits : 5} TC
-                    </span>
-                    {study.collectorsNeeded > 0 && (
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300">
-                        {study.collectorsNeeded} {study.collectorPayRateCents > 0 ? "collectors (ETB)" : "collectors (Volunteer)"}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                {study.category && (
-                  <div className="mb-1">
-                    <span className="text-[11px] font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded">
+                  {study.category && (
+                    <span className="truncate rounded bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
                       {study.category}
                     </span>
-                  </div>
-                )}
-                <CardTitle className="text-sm leading-snug line-clamp-2">
+                  )}
+                </div>
+                <CardTitle className="line-clamp-2 text-sm leading-snug">
                   {study.title}
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 pb-3">
-                <p className="text-xs text-muted-foreground line-clamp-2 mb-4">
+                <p className="mb-4 line-clamp-2 text-xs text-muted-foreground">
                   {study.description || "No description provided."}
                 </p>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="flex flex-col rounded-lg bg-muted/60 p-2.5">
-                    <span className="text-muted-foreground">Questions</span>
-                    <span className="font-bold text-foreground text-base mt-0.5">
-                      {study._count.questions}
-                    </span>
-                  </div>
-                  <div className="flex flex-col rounded-lg bg-muted/60 p-2.5">
-                    <span className="text-muted-foreground">Responses</span>
-                    <span className="font-bold text-foreground text-base mt-0.5">
-                      {study._count.responses}
-                      {study.participantTarget > 0 && (
-                        <span className="text-xs font-normal text-muted-foreground">
-                          /{study.participantTarget}
-                        </span>
-                      )}
-                    </span>
-                  </div>
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span className="text-muted-foreground">{study._count.questions} questions</span>
+                  <span className="font-medium text-foreground">
+                    {study._count.responses}
+                    {study.participantTarget > 0 && (
+                      <span className="font-normal text-muted-foreground"> / {study.participantTarget}</span>
+                    )}{" "}
+                    <span className="text-muted-foreground">responses</span>
+                  </span>
                 </div>
               </CardContent>
-              <CardFooter className="flex items-center justify-between gap-2 border-t border-border pt-3 mt-auto">
-                <StudyStatusButton studyId={study.id} currentStatus={study.status} />
-                <div className="flex items-center gap-1.5">
-                  <StudyDeleteButton studyId={study.id} studyTitle={study.title} />
-                  <ButtonLink href={`/researcher/studies/${study.id}`} variant="ghost" size="sm" className="gap-1 text-xs">
-                    Details <ArrowRight className="w-3.5 h-3.5" />
-                  </ButtonLink>
-                </div>
+              <CardFooter className="mt-auto border-t border-border pt-3">
+                <ButtonLink href={`/researcher/studies/${study.id}`} variant="ghost" size="sm" className="w-full justify-between">
+                  Open study <ArrowRight className="w-3.5 h-3.5" />
+                </ButtonLink>
               </CardFooter>
             </Card>
           ))}

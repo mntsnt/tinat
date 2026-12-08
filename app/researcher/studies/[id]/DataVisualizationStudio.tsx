@@ -89,6 +89,7 @@ type NumberStats = {
   max: number;
   mean: string;
   median: number;
+  values: number[];
   totalAnswers: number;
 };
 
@@ -159,6 +160,208 @@ function chiSquarePValue(chiSq: number, df: number): number {
   return Math.max(0.0001, Math.min(1.0, 1 - normalCdf(z)));
 }
 
+function NumericDistributionChart({ values }: { values: number[] }) {
+  const [chartType, setChartType] = useState<"histogram" | "box">("histogram");
+
+  const histogram = useMemo(() => {
+    const min = values[0];
+    const max = values[values.length - 1];
+    const binCount = min === max ? 1 : Math.min(10, Math.max(3, Math.ceil(Math.sqrt(values.length))));
+    const binWidth = binCount === 1 ? 0 : (max - min) / binCount;
+    const bins = Array.from({ length: binCount }, (_, index) => ({
+      start: min + index * binWidth,
+      end: index === binCount - 1 ? max : min + (index + 1) * binWidth,
+      count: 0,
+    }));
+
+    values.forEach((value) => {
+      const index = binWidth === 0 ? 0 : Math.min(binCount - 1, Math.floor((value - min) / binWidth));
+      bins[index].count++;
+    });
+
+    return bins;
+  }, [values]);
+
+  const boxSummary = useMemo(() => {
+    const quantile = (probability: number) => {
+      const position = (values.length - 1) * probability;
+      const lower = Math.floor(position);
+      const upper = Math.ceil(position);
+      return values[lower] + (values[upper] - values[lower]) * (position - lower);
+    };
+    const q1 = quantile(0.25);
+    const median = quantile(0.5);
+    const q3 = quantile(0.75);
+    const iqr = q3 - q1;
+    const lowerFence = q1 - 1.5 * iqr;
+    const upperFence = q3 + 1.5 * iqr;
+    const lowerWhisker = values.find((value) => value >= lowerFence) ?? values[0];
+    const upperWhisker = [...values].reverse().find((value) => value <= upperFence) ?? values[values.length - 1];
+
+    const outliers = values.filter((value) => value < lowerWhisker || value > upperWhisker);
+    return { q1, median, q3, lowerWhisker, upperWhisker, outliers };
+  }, [values]);
+
+  const min = values[0];
+  const max = values[values.length - 1];
+  const range = max - min;
+  const x = (value: number) => 32 + (range === 0 ? 0.5 : (value - min) / range) * 536;
+  const maxFrequency = Math.max(...histogram.map((item) => item.count), 1);
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between gap-3">
+        <h4 className="text-xs font-semibold text-foreground">Numeric distribution</h4>
+        <div className="flex rounded-lg border border-border bg-muted/50 p-0.5 text-[11px]">
+          {(["histogram", "box"] as const).map((type) => (
+            <button
+              key={type}
+              type="button"
+              aria-pressed={chartType === type}
+              onClick={() => setChartType(type)}
+              className={`rounded-md px-2 py-1 capitalize ${
+                chartType === type
+                  ? "bg-background font-semibold text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {type === "box" ? "Box plot" : type}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {chartType === "histogram" ? (
+        <svg
+          role="img"
+          aria-label={`Histogram of ${values.length} numeric responses`}
+          viewBox="0 0 600 220"
+          className="h-52 w-full text-muted-foreground"
+        >
+          <line x1="42" y1="180" x2="588" y2="180" stroke="currentColor" strokeOpacity="0.35" />
+          {histogram.map((bin, index) => {
+            const slotWidth = 546 / histogram.length;
+            const barHeight = (bin.count / maxFrequency) * 145;
+            return (
+              <g key={index}>
+                <title>{`${bin.start.toPrecision(4)} to ${bin.end.toPrecision(4)}: ${bin.count} responses`}</title>
+                <rect
+                  x={42 + index * slotWidth + 2}
+                  y={180 - barHeight}
+                  width={Math.max(1, slotWidth - 4)}
+                  height={barHeight}
+                  rx="3"
+                  fill="#10b981"
+                />
+              </g>
+            );
+          })}
+          <text x="42" y="202" fontSize="11" fill="currentColor">{min}</text>
+          <text x="588" y="202" textAnchor="end" fontSize="11" fill="currentColor">{max}</text>
+          <text x="12" y="34" fontSize="10" fill="currentColor">Count</text>
+        </svg>
+      ) : range === 0 ? (
+        <p className="rounded-lg border border-border bg-muted/30 p-4 text-center text-xs text-muted-foreground">
+          All {values.length} responses have the same value ({min}); a box plot is not informative without variation.
+        </p>
+      ) : (
+        <svg
+          role="img"
+          aria-label={`Box plot of ${values.length} numeric responses`}
+          viewBox="0 0 600 100"
+          className="h-32 w-full text-muted-foreground"
+        >
+          <line x1={x(boxSummary.lowerWhisker)} y1="48" x2={x(boxSummary.upperWhisker)} y2="48" stroke="#10b981" strokeWidth="2" />
+          <line x1={x(boxSummary.lowerWhisker)} y1="34" x2={x(boxSummary.lowerWhisker)} y2="62" stroke="#10b981" strokeWidth="2" />
+          <line x1={x(boxSummary.upperWhisker)} y1="34" x2={x(boxSummary.upperWhisker)} y2="62" stroke="#10b981" strokeWidth="2" />
+          <rect
+            x={x(boxSummary.q1)}
+            y="28"
+            width={Math.max(2, x(boxSummary.q3) - x(boxSummary.q1))}
+            height="40"
+            rx="3"
+            fill="#10b981"
+            fillOpacity="0.25"
+            stroke="#10b981"
+            strokeWidth="2"
+          />
+          <line x1={x(boxSummary.median)} y1="28" x2={x(boxSummary.median)} y2="68" stroke="#10b981" strokeWidth="3" />
+          {boxSummary.outliers.map((value, index) => (
+            <circle key={`${value}-${index}`} cx={x(value)} cy={48 + (index % 2 === 0 ? -5 : 5)} r="3" fill="#f97316">
+              <title>{`Potential outlier: ${value}`}</title>
+            </circle>
+          ))}
+          {[min, boxSummary.q1, boxSummary.median, boxSummary.q3, max].map((value, index) => (
+            <text key={`${value}-${index}`} x={x(value)} y="90" textAnchor="middle" fontSize="10" fill="currentColor">
+              {Number(value.toFixed(2))}
+            </text>
+          ))}
+        </svg>
+      )}
+      <p className="text-[10px] text-muted-foreground">
+        {chartType === "histogram"
+          ? "Bars show the number of responses within each value range."
+          : "Box shows the interquartile range; whiskers extend to the most extreme values within 1.5×IQR."}
+      </p>
+    </div>
+  );
+}
+
+function ResponseVolumeChart({ data }: { data: Array<{ date: string; count: number }> }) {
+  if (data.length < 2) return null;
+
+  const width = 640;
+  const height = 220;
+  const left = 44;
+  const right = 16;
+  const top = 16;
+  const bottom = 34;
+  const maxCount = Math.max(...data.map((point) => point.count), 1);
+  const points = data.map((point, index) => ({
+    ...point,
+    x: left + (index / (data.length - 1)) * (width - left - right),
+    y: height - bottom - (point.count / maxCount) * (height - top - bottom),
+  }));
+  const line = points.map((point) => `${point.x},${point.y}`).join(" ");
+
+  return (
+    <Card className="border-border shadow-xs">
+      <CardHeader className="pb-2">
+        <CardTitle className="text-sm">Responses over time</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <svg
+          role="img"
+          aria-label="Daily submitted response counts over time"
+          viewBox={`0 0 ${width} ${height}`}
+          className="h-52 w-full text-muted-foreground"
+        >
+          {[0, 0.5, 1].map((fraction) => {
+            const y = height - bottom - fraction * (height - top - bottom);
+            return (
+              <g key={fraction}>
+                <line x1={left} y1={y} x2={width - right} y2={y} stroke="currentColor" strokeOpacity="0.15" />
+                <text x={left - 8} y={y + 4} textAnchor="end" fontSize="10" fill="currentColor">
+                  {Math.round(maxCount * fraction)}
+                </text>
+              </g>
+            );
+          })}
+          <polyline points={line} fill="none" stroke="#10b981" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+          {points.map((point) => (
+            <circle key={point.date} cx={point.x} cy={point.y} r="4" fill="#10b981">
+              <title>{`${point.date}: ${point.count} responses`}</title>
+            </circle>
+          ))}
+          <text x={left} y={height - 8} fontSize="10" fill="currentColor">{data[0].date}</text>
+          <text x={width - right} y={height - 8} textAnchor="end" fontSize="10" fill="currentColor">{data[data.length - 1].date}</text>
+        </svg>
+        <p className="text-[10px] text-muted-foreground">Daily response counts for the current cohort filter.</p>
+      </CardContent>
+    </Card>
+  );
+}
+
 export function DataVisualizationStudio({
   studyTitle,
   questions,
@@ -223,6 +426,29 @@ export function DataVisualizationStudio({
 
   const totalN = filteredResponses.length;
   const rawN = responses.length;
+  const responseTrend = useMemo(() => {
+    const counts = new Map<string, number>();
+    filteredResponses.forEach((response) => {
+      const submittedAt =
+        response.submittedAt instanceof Date
+          ? response.submittedAt
+          : new Date(response.submittedAt);
+      if (Number.isNaN(submittedAt.getTime())) return;
+      const date = submittedAt.toISOString().slice(0, 10);
+      counts.set(date, (counts.get(date) || 0) + 1);
+    });
+    const dates = Array.from(counts.keys()).sort();
+    if (dates.length === 0) return [];
+
+    const firstDay = Date.parse(`${dates[0]}T00:00:00Z`);
+    const lastDay = Date.parse(`${dates[dates.length - 1]}T00:00:00Z`);
+    const dailyCounts: Array<{ date: string; count: number }> = [];
+    for (let day = firstDay; day <= lastDay; day += 24 * 60 * 60 * 1000) {
+      const date = new Date(day).toISOString().slice(0, 10);
+      dailyCounts.push({ date, count: counts.get(date) || 0 });
+    }
+    return dailyCounts;
+  }, [filteredResponses]);
 
   // Question Answer Statistics Extractor
   function getQuestionStats(q: QuestionData): QuestionStats {
@@ -361,6 +587,7 @@ export function DataVisualizationStudio({
         max,
         mean: mean.toFixed(1),
         median,
+        values: numbers,
         totalAnswers: numbers.length,
       };
     }
@@ -706,8 +933,10 @@ export function DataVisualizationStudio({
 
       {/* ── TAB 1: Figures & Charts Breakdown ──────────────────── */}
       {activeTab === "charts" && (
-        <div ref={containerRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {questions.map((q, idx) => {
+        <div ref={containerRef} className="space-y-6">
+          <ResponseVolumeChart data={responseTrend} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {questions.map((q, idx) => {
             const stats = getQuestionStats(q);
 
             // Categorical & Multi-Choice Charts (Bar Graph & Donut/Pie with Image Export)
@@ -846,13 +1075,17 @@ export function DataVisualizationStudio({
                         <div className="text-lg font-bold text-foreground mt-0.5">{stats.max}</div>
                       </div>
                     </div>
+                    <div className="mt-4">
+                      <NumericDistributionChart values={stats.values} />
+                    </div>
                   </CardContent>
                 </Card>
               );
             }
 
             return null;
-          })}
+            })}
+          </div>
         </div>
       )}
 
@@ -949,6 +1182,9 @@ export function DataVisualizationStudio({
                 </div>
 
                 {/* Contingency Table */}
+                <p className="mb-2 text-xs text-muted-foreground">
+                  Cell shading shows each response as a share of its row.
+                </p>
                 <div className="overflow-x-auto rounded-xl border border-border">
                   <table className="w-full text-sm text-left border-collapse">
                     <thead className="bg-muted/50 border-b border-border text-xs uppercase font-semibold text-muted-foreground">
@@ -975,7 +1211,14 @@ export function DataVisualizationStudio({
                             const rowTotal = contingencyResult.rowTotals[r] || 1;
                             const pct = Math.round((count / rowTotal) * 100);
                             return (
-                              <td key={c} className="p-3 text-center border-r border-border font-mono">
+                              <td
+                                key={c}
+                                className="p-3 text-center border-r border-border font-mono"
+                                style={{
+                                  backgroundColor:
+                                    count > 0 ? `rgba(16, 185, 129, ${0.08 + (pct / 100) * 0.42})` : undefined,
+                                }}
+                              >
                                 <span className="font-bold text-foreground">{count}</span>
                                 <span className="text-xs text-muted-foreground block">({pct}%)</span>
                               </td>

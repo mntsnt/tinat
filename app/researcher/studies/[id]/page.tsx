@@ -310,10 +310,10 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
         </Card>
       </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid items-start gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Overview</CardTitle>
+            <CardTitle>At a glance</CardTitle>
           </CardHeader>
           <CardContent>
             <dl className="grid grid-cols-2 gap-4">
@@ -328,53 +328,47 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                 <dt className="text-sm text-muted-foreground mb-1">Questions</dt>
                 <dd className="text-2xl font-bold text-foreground">{study.questions.length}</dd>
               </div>
-              <div className="bg-muted/50 p-4 rounded-lg border border-border">
-                <dt className="text-sm text-muted-foreground mb-1">Reward per participant</dt>
-                <dd className="text-2xl font-bold text-foreground">{study.rewardCredits} TC</dd>
-              </div>
-              <div className="bg-muted/50 p-4 rounded-lg border border-border">
-                <dt className="text-sm text-muted-foreground mb-1">Participant Target</dt>
-                <dd className="text-2xl font-bold text-foreground">{study.participantTarget > 0 ? study.participantTarget : "No limit"}</dd>
-              </div>
             </dl>
             
             {fieldCollectedResponses > 0 && (
-              <div className="mt-6 border-t border-border pt-4">
-                <h4 className="text-sm font-semibold mb-3">Collection Breakdown</h4>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-muted/30 p-3 rounded-lg border border-border">
-                    <dt className="text-xs text-muted-foreground mb-1">Self Responses</dt>
-                    <dd className="text-lg font-bold">{selfResponses}</dd>
-                  </div>
-                  <div className="bg-muted/30 p-3 rounded-lg border border-border">
-                    <dt className="text-xs text-muted-foreground mb-1">Field Collected</dt>
-                    <dd className="text-lg font-bold">{fieldCollectedResponses}</dd>
-                  </div>
-                </div>
-                
-                {Object.keys(collectorStats).length > 0 && (
-                  <div className="mt-4">
-                    <dt className="text-xs text-muted-foreground mb-2">By Data Collector:</dt>
-                    <div className="space-y-2">
+              <details className="mt-6 border-t border-border pt-4">
+                <summary className="cursor-pointer text-sm font-semibold text-foreground">
+                  Collection breakdown
+                </summary>
+                <div className="mt-3">
+                  <dl className="grid grid-cols-2 gap-4">
+                    <div className="bg-muted/30 p-3 rounded-lg border border-border">
+                      <dt className="text-xs text-muted-foreground mb-1">Self Responses</dt>
+                      <dd className="text-lg font-bold">{selfResponses}</dd>
+                    </div>
+                    <div className="bg-muted/30 p-3 rounded-lg border border-border">
+                      <dt className="text-xs text-muted-foreground mb-1">Field Collected</dt>
+                      <dd className="text-lg font-bold">{fieldCollectedResponses}</dd>
+                    </div>
+                  </dl>
+
+                  {Object.keys(collectorStats).length > 0 && (
+                    <dl className="mt-4 space-y-2">
+                      <dt className="text-xs text-muted-foreground">By data collector</dt>
                       {Object.entries(collectorStats).map(([name, count]) => (
                         <div key={name} className="flex justify-between text-sm items-center bg-muted/20 px-3 py-2 rounded">
-                          <span className="font-medium text-foreground">{name}</span>
-                          <span className="text-muted-foreground">{count} responses</span>
+                          <dt className="font-medium text-foreground">{name}</dt>
+                          <dd className="text-muted-foreground">{count} responses</dd>
                         </div>
                       ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+                    </dl>
+                  )}
+                </div>
+              </details>
             )}
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Participation & Rewards</CardTitle>
-          </CardHeader>
-          <CardContent>
+        <details className="rounded-xl border border-border bg-card">
+          <summary className="cursor-pointer p-6 text-base font-semibold text-foreground">
+            Participation &amp; rewards
+          </summary>
+          <div className="px-6 pb-6">
             <dl className="space-y-4">
               <div className="flex justify-between items-center pb-4 border-b border-border">
                 <dt className="text-sm text-muted-foreground">Participant Reward</dt>
@@ -408,8 +402,8 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                 </div>
               </div>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </details>
       </div>
         </div>
       )}

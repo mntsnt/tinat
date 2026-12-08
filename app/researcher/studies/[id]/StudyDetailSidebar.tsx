@@ -20,12 +20,13 @@ import {
   Menu,
   X,
   LogOut,
+  ChevronDown,
   Settings,
   UserRound,
   ChevronUp,
+  MoreHorizontal,
   PanelLeftClose,
   PanelLeftOpen,
-  Activity,
 } from "lucide-react";
 
 interface StudyDetailSidebarProps {
@@ -41,6 +42,8 @@ interface StudyDetailSidebarProps {
   userEmail?: string;
   avatarUrl?: string | null;
 }
+
+const PRIMARY_STUDY_VIEW_IDS = new Set(["overview", "visualizations", "responses"]);
 
 export function StudyDetailSidebar({
   studyId,
@@ -70,6 +73,9 @@ export function StudyDetailSidebar({
   });
   const [isAnimating, setIsAnimating] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [moreSectionsOpen, setMoreSectionsOpen] = useState(
+    () => !PRIMARY_STUDY_VIEW_IDS.has(activeView)
+  );
 
   const toggleCollapse = () => {
     setIsAnimating(true);
@@ -110,6 +116,10 @@ export function StudyDetailSidebar({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!PRIMARY_STUDY_VIEW_IDS.has(activeView)) setMoreSectionsOpen(true);
+  }, [activeView]);
 
   async function handleLogout() {
     setLoggingOut(true);
@@ -181,6 +191,66 @@ export function StudyDetailSidebar({
 
   function renderNavItems(mobile = false) {
     const collapsed = !mobile && isCollapsed;
+    const primaryItems = navItems.filter((item) => PRIMARY_STUDY_VIEW_IDS.has(item.id));
+    const moreItems = navItems.filter((item) => !PRIMARY_STUDY_VIEW_IDS.has(item.id));
+    const hasMoreActive = moreItems.some((item) => item.id === activeView);
+    const moreSectionsId = mobile
+      ? "study-more-sections-navigation-mobile"
+      : "study-more-sections-navigation";
+
+    function renderNavItem(item: (typeof navItems)[number]) {
+      const isActive = activeView === item.id;
+      const Icon = item.icon;
+
+      return (
+        <Link
+          key={item.id}
+          href={`/researcher/studies/${studyId}?view=${item.id}`}
+          onClick={() => {
+            if (mobile) setMobileOpen(false);
+          }}
+          title={collapsed ? item.label : undefined}
+          className={cn(
+            "group relative flex min-h-9 items-center rounded-lg px-2.5 py-2 text-xs font-medium transition-all",
+            collapsed ? "justify-center" : "justify-between gap-2.5",
+            isActive
+              ? "border-l-2 border-emerald-600 bg-emerald-500/10 text-emerald-900 font-semibold dark:border-emerald-400 dark:text-emerald-300"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          )}
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Icon
+              className={cn(
+                "h-4 w-4 shrink-0 transition-colors",
+                isActive
+                  ? "text-emerald-600 dark:text-emerald-400"
+                  : "text-muted-foreground group-hover:text-foreground"
+              )}
+            />
+            {!collapsed && <span className="truncate">{item.label}</span>}
+          </div>
+
+          {!collapsed && item.badge !== null && (
+            <span
+              className={cn(
+                "shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none",
+                isActive
+                  ? "bg-emerald-600 text-white dark:bg-emerald-500"
+                  : "bg-muted text-muted-foreground"
+              )}
+            >
+              {item.badge}
+            </span>
+          )}
+
+          {collapsed && item.badge !== null && (
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[9px] font-bold text-white">
+              {item.badge}
+            </span>
+          )}
+        </Link>
+      );
+    }
 
     return (
       <nav className="flex-1 space-y-1 overflow-y-auto px-2.5 py-2">
@@ -189,59 +259,38 @@ export function StudyDetailSidebar({
             Study Sections
           </p>
         )}
-        {navItems.map((item) => {
-          const isActive = activeView === item.id;
-          const Icon = item.icon;
-
-          return (
-            <Link
-              key={item.id}
-              href={`/researcher/studies/${studyId}?view=${item.id}`}
-              onClick={() => {
-                if (mobile) setMobileOpen(false);
-              }}
-              title={collapsed ? item.label : undefined}
+        {primaryItems.map(renderNavItem)}
+        <button
+          type="button"
+          aria-expanded={moreSectionsOpen}
+          aria-controls={moreSectionsId}
+          aria-label={collapsed ? "More study sections" : undefined}
+          title={collapsed ? "More study sections" : undefined}
+          onClick={() => setMoreSectionsOpen((open) => !open)}
+          className={cn(
+            "group flex min-h-9 w-full items-center rounded-lg px-2.5 py-2 text-xs font-medium transition-all",
+            collapsed ? "justify-center" : "justify-between gap-2.5",
+            hasMoreActive
+              ? "border-l-2 border-emerald-600 bg-emerald-500/10 font-semibold text-emerald-900 dark:border-emerald-400 dark:text-emerald-300"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          )}
+        >
+          <span className="flex min-w-0 items-center gap-2.5">
+            <MoreHorizontal className="h-4 w-4 shrink-0" />
+            {!collapsed && <span className="truncate">More study sections</span>}
+          </span>
+          {!collapsed && (
+            <ChevronDown
               className={cn(
-                "group relative flex min-h-9 items-center rounded-lg px-2.5 py-2 text-xs font-medium transition-all",
-                collapsed ? "justify-center" : "justify-between gap-2.5",
-                isActive
-                  ? "border-l-2 border-emerald-600 bg-emerald-500/10 text-emerald-900 font-semibold dark:border-emerald-400 dark:text-emerald-300"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                "h-3.5 w-3.5 shrink-0 transition-transform",
+                moreSectionsOpen && "rotate-180"
               )}
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <Icon
-                  className={cn(
-                    "h-4 w-4 shrink-0 transition-colors",
-                    isActive
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : "text-muted-foreground group-hover:text-foreground"
-                  )}
-                />
-                {!collapsed && <span className="truncate">{item.label}</span>}
-              </div>
-
-              {!collapsed && item.badge !== null && (
-                <span
-                  className={cn(
-                    "rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none shrink-0",
-                    isActive
-                      ? "bg-emerald-600 text-white dark:bg-emerald-500"
-                      : "bg-muted text-muted-foreground"
-                  )}
-                >
-                  {item.badge}
-                </span>
-              )}
-
-              {collapsed && item.badge !== null && (
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[9px] font-bold text-white">
-                  {item.badge}
-                </span>
-              )}
-            </Link>
-          );
-        })}
+            />
+          )}
+        </button>
+        <div id={moreSectionsId} hidden={!moreSectionsOpen} className="space-y-1">
+          {moreItems.map(renderNavItem)}
+        </div>
       </nav>
     );
   }

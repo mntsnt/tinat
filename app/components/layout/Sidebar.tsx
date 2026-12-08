@@ -11,12 +11,14 @@ import {
   Menu,
   X,
   LogOut,
+  ChevronDown,
   ChevronRight,
   ChevronUp,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
   UserRound,
+  Wrench,
 } from "lucide-react";
 
 export type SidebarLink = {
@@ -34,6 +36,8 @@ interface SidebarProps {
   avatarUrl?: string | null;
   roleColor?: "participant" | "researcher" | "admin";
 }
+
+const RESEARCHER_TOOL_PATHS: string[] = ["/academy", "/ai", "/forms", "/ask"];
 
 export function Sidebar({
   links,
@@ -61,6 +65,10 @@ export function Sidebar({
   });
   const [isAnimating, setIsAnimating] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [researchToolsOpen, setResearchToolsOpen] = useState(false);
+  const isResearchToolsRoute =
+    roleColor === "researcher" &&
+    RESEARCHER_TOOL_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
 
   useEffect(() => {
     try {
@@ -159,6 +167,10 @@ export function Sidebar({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (isResearchToolsRoute) setResearchToolsOpen(true);
+  }, [isResearchToolsRoute]);
+
   function closeMobileMenu() {
     setMobileOpen(false);
   }
@@ -180,55 +192,91 @@ export function Sidebar({
     .toUpperCase()
     .slice(0, 2);
 
+  function renderNavLink(link: SidebarLink, mobile: boolean) {
+    const collapsed = !mobile && isCollapsed;
+    const isExact = pathname === link.href;
+    const isPrefix = link.href !== "/" && (pathname.startsWith(link.href + "/") || pathname.startsWith(link.href + "?"));
+    const isFieldCollection = link.href === "/collector/dashboard" && (pathname === "/collector/dashboard" || pathname.startsWith("/collector/"));
+    let isActive = isExact || isPrefix || isFieldCollection;
+
+    if (!isExact && !isFieldCollection && links.some((l) => l.href !== link.href && (pathname === l.href || pathname.startsWith(l.href + "/")))) {
+      isActive = false;
+    }
+
+    return (
+      <Link
+        key={link.href}
+        href={link.href}
+        title={collapsed ? link.title : undefined}
+        onClick={() => {
+          if (mobile) closeMobileMenu();
+        }}
+        className={cn(
+          "group flex min-h-9 items-center rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors border-l-2",
+          collapsed ? "justify-center gap-0" : "gap-2.5",
+          isActive
+            ? colors.active
+            : "border-transparent text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+        )}
+      >
+        <span
+          className={cn(
+            "flex-shrink-0 w-5 h-5 [&>svg]:w-4 [&>svg]:h-4 flex items-center justify-center",
+            isActive ? "" : "opacity-70 group-hover:opacity-100"
+          )}
+        >
+          {link.icon}
+        </span>
+        {!collapsed && <span className="flex-1 truncate">{link.title}</span>}
+        {!collapsed && (
+          <ChevronRight className={cn("w-3.5 h-3.5 shrink-0 transition-opacity", isActive ? "opacity-60" : "opacity-0")} />
+        )}
+      </Link>
+    );
+  }
+
   function renderNavLinks(mobile = false) {
     const collapsed = !mobile && isCollapsed;
-    
+    const researcherTools = links.filter((link) => RESEARCHER_TOOL_PATHS.includes(link.href));
+    const primaryLinks = links.filter((link) => !RESEARCHER_TOOL_PATHS.includes(link.href));
+    const toolsNavigationId = mobile
+      ? "researcher-tools-navigation-mobile"
+      : "researcher-tools-navigation";
+
     return (
-    <nav className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-3">
-      {links.map((link) => {
-        const isExact = pathname === link.href;
-        const isPrefix = link.href !== "/" && (pathname.startsWith(link.href + "/") || pathname.startsWith(link.href + "?"));
-        const isFieldCollection = link.href === "/collector/dashboard" && (pathname === "/collector/dashboard" || pathname.startsWith("/collector/"));
-        let isActive = isExact || isPrefix || isFieldCollection;
-
-        if (!isExact && !isFieldCollection && links.some((l) => l.href !== link.href && (pathname === l.href || pathname.startsWith(l.href + "/")))) {
-          isActive = false;
-        }
-
-        return (
-          <Link
-            key={link.href}
-            href={link.href}
-            title={collapsed ? link.title : undefined}
-            onClick={() => {
-              if (mobile) closeMobileMenu();
-            }}
-            className={cn(
-              "group flex min-h-9 items-center rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors border-l-2",
-              collapsed ? "justify-center gap-0" : "gap-2.5",
-              isActive
-                ? colors.active
-                : "border-transparent text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-            )}
-          >
-            <span
+      <nav className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-3">
+        {(roleColor === "researcher" ? primaryLinks : links).map((link) =>
+          renderNavLink(link, mobile)
+        )}
+        {roleColor === "researcher" && researcherTools.length > 0 && (
+          <>
+            <div className="mx-2 my-2 border-t border-border" />
+            <button
+              type="button"
+              aria-expanded={researchToolsOpen}
+              aria-controls={toolsNavigationId}
+              aria-label={collapsed ? "Research tools" : undefined}
+              title={collapsed ? "Research tools" : undefined}
+              onClick={() => setResearchToolsOpen((open) => !open)}
               className={cn(
-                "flex-shrink-0 w-5 h-5 [&>svg]:w-4 [&>svg]:h-4 flex items-center justify-center",
-                isActive ? "" : "opacity-70 group-hover:opacity-100"
+                "flex min-h-9 w-full items-center rounded-md px-2.5 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground",
+                collapsed ? "justify-center" : "gap-2.5"
               )}
             >
-              {link.icon}
-            </span>
-            {!collapsed && (
-              <>
-                <span className="flex-1 truncate">{link.title}</span>
-                <ChevronRight className={cn("w-3.5 h-3.5 shrink-0 transition-opacity", isActive ? "opacity-60" : "opacity-0")} />
-              </>
-            )}
-          </Link>
-        );
-      })}
-    </nav>
+              <Wrench className="h-4 w-4 shrink-0" />
+              {!collapsed && <span className="flex-1 text-left">Research tools</span>}
+              {!collapsed && (
+                <ChevronDown
+                  className={cn("h-3.5 w-3.5 shrink-0 transition-transform", researchToolsOpen && "rotate-180")}
+                />
+              )}
+            </button>
+            <div id={toolsNavigationId} hidden={!researchToolsOpen} className="space-y-0.5">
+              {researcherTools.map((link) => renderNavLink(link, mobile))}
+            </div>
+          </>
+        )}
+      </nav>
     );
   }
 

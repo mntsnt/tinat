@@ -151,6 +151,9 @@ function CreateStudyForm() {
     }
     return null;
   });
+  const [literatureSectionOpen, setLiteratureSectionOpen] = useState(
+    () => Boolean(literatureArxiv && literatureTitle)
+  );
 
   const [showLiteratureSearch, setShowLiteratureSearch] = useState(false);
   const [literatureSearchQuery, setLiteratureSearchQuery] = useState("");
@@ -561,37 +564,33 @@ function CreateStudyForm() {
         </Card>
 
         {/* Optional Literature Grounding Card */}
-        <Card>
-          <CardHeader className="pb-3">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                  <BookOpen className="w-4 h-4" />
-                </div>
-                <div>
-                  <CardTitle className="text-base font-semibold">
-                    Literature Grounding <span className="text-xs font-normal text-muted-foreground">(Optional)</span>
-                  </CardTitle>
-                </div>
-              </div>
+        <details
+          className="rounded-xl border border-border bg-card"
+          open={literatureSectionOpen}
+          onToggle={(event) => setLiteratureSectionOpen(event.currentTarget.open)}
+        >
+          <summary className="cursor-pointer p-6 text-base font-semibold text-foreground">
+            Literature grounding <span className="text-xs font-normal text-muted-foreground">(Optional)</span>
+          </summary>
+          <div className="px-6 pb-6">
+            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-muted-foreground">
+              If you wish to ground your study with prior empirical research, you can optionally select a preprint from the ScholarXIV arXiv database.
+              </p>
               {!attachedLiterature && !showLiteratureSearch && (
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={() => setShowLiteratureSearch(true)}
-                  className="text-xs self-start sm:self-auto border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10"
+                  className="self-start border-emerald-500/30 text-xs text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-300 sm:self-auto"
                 >
-                  <Search className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
-                  Select from ScholarXIV Database
+                  <Search className="mr-1.5 h-3.5 w-3.5 text-emerald-600" />
+                  Select literature
                 </Button>
               )}
             </div>
-            <CardDescription className="text-xs mt-1">
-              If you wish to ground your study with prior empirical research, you can optionally select a preprint from the ScholarXIV arXiv database.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 pt-1">
+            <div className="space-y-4">
             {attachedLiterature ? (
               <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3">
                 <div className="flex items-start justify-between gap-3">
@@ -733,17 +732,18 @@ function CreateStudyForm() {
                 No literature selected. Your study will be created as an independent clinical or health questionnaire.
               </p>
             )}
-          </CardContent>
-        </Card>
+            </div>
+          </div>
+        </details>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Study banner</CardTitle>
-            <CardDescription>
-              Choose a visual theme for your study. You can change this choice before creating the study.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+        <details className="rounded-xl border border-border bg-card">
+          <summary className="cursor-pointer p-6 text-base font-semibold text-foreground">
+            Customize study appearance <span className="text-xs font-normal text-muted-foreground">(Optional)</span>
+          </summary>
+          <div className="px-6 pb-6">
+            <p className="mb-4 text-xs text-muted-foreground">
+              Choose a banner or cover image. You can change this later.
+            </p>
             <div className="mb-5">
               <ImageUploadField
                 label="Study cover image"
@@ -793,8 +793,8 @@ function CreateStudyForm() {
                 })}
               </div>
             </fieldset>
-          </CardContent>
-        </Card>
+          </div>
+        </details>
 
         {/* Participant Target & Platform Rewards */}
         <Card>
@@ -1092,17 +1092,23 @@ function CreateStudyForm() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg flex items-center gap-2">
-              <Users className="w-5 h-5 text-emerald-600" />
-              Field Data Collection
-            </CardTitle>
-            <CardDescription>
-              Choose how on-the-ground enumerators collect survey responses.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
+        <details className="rounded-xl border border-border bg-card">
+          <summary className="group flex cursor-pointer list-none items-center justify-between gap-3 p-6 font-semibold text-foreground">
+            <span className="flex items-center gap-2">
+              <Users className="h-5 w-5 text-emerald-600" />
+              Field data collection
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
+                {fieldMode === "NONE" ? "Online only" : fieldMode === "FREE" ? "Volunteer" : "Paid"}
+              </span>
+              <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
+            </span>
+          </summary>
+          <div className="space-y-6 px-6 pb-6">
+            <p className="text-xs text-muted-foreground">
+              Optional: add volunteer or paid field enumerators for in-person data collection.
+            </p>
             {/* Field Options: Online Only vs Free (Volunteer) vs Paid (Compensated) */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {/* Option 1: Online Only */}
@@ -1283,8 +1289,8 @@ function CreateStudyForm() {
                 </p>
               </div>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </details>
 
         {/* Questions Section */}
         <div>
