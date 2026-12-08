@@ -1,0 +1,18 @@
+# Tinat
+
+Tinat is a health research and data collection platform for Ethiopia.
+
+## Public pages
+
+- / — Tinat health research and survey data collection platform
+- /academy — Free open-access health research and public-health methodology courses
+- /transparency — Public platform governance and research metrics
+- /privacy — Data privacy notice
+- /terms — Terms of use
+- /charter — Community charter
+- /code-of-conduct — Community conduct rules
+- /dpa — Data processing terms
+
+## What Tinat provides
+
+Tinat helps researchers publish health studies, recruit verified participants, conduct digital surveys, assign and compensate field enumerators, and export coded research datasets. Tinat Academy provides practical training in epidemiology, biostatistics, research design, ethics, sampling, questionnaire development, and academic reporting.

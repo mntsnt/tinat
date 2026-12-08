@@ -8,8 +8,52 @@ import { ClientShell } from "./components/layout/ClientShell";
 import { OfflineServiceWorker } from "./components/OfflineServiceWorker";
 
 export const metadata: Metadata = {
-  title: "Tinat | Health Research Ecosystem",
-  description: "Participate in research. Contribute knowledge. Earn Tinat Credits.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://tinat.app.aletcloud.com"),
+  title: {
+    default: "Health Research & Data Collection in Ethiopia | Tinat",
+    template: "%s | Tinat",
+  },
+  description:
+    "Tinat helps researchers publish health studies, collect reliable survey data, manage field enumerators, and export coded datasets across Ethiopia.",
+  applicationName: "Tinat",
+  keywords: [
+    "health research",
+    "public health research",
+    "Ethiopia research platform",
+    "survey data collection",
+    "field data collection",
+    "epidemiology",
+    "research participants",
+  ],
+  authors: [{ name: "Tinat" }],
+  creator: "Tinat",
+  publisher: "Tinat",
+  category: "Health Research",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Tinat",
+    title: "Health Research & Data Collection in Ethiopia | Tinat",
+    description:
+      "Publish health studies, collect reliable survey data, and manage field data collection across Ethiopia.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Health Research & Data Collection in Ethiopia | Tinat",
+    description:
+      "Publish health studies, collect reliable survey data, and manage field data collection across Ethiopia.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico?v=3", sizes: "any" },
@@ -44,6 +88,25 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning className="min-h-full flex flex-col bg-background text-foreground ">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "@id": "https://tinat.app.aletcloud.com/#organization",
+              name: "Tinat",
+              url: "https://tinat.app.aletcloud.com",
+              logo: "https://tinat.app.aletcloud.com/tinat-mark.png",
+              description:
+                "A health research platform for publishing studies, recruiting participants, collecting field data, and managing research projects in Ethiopia.",
+              sameAs: [
+                "https://x.com/tinat_app",
+                "https://linkedin.com/company/tinatapp",
+              ],
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <OfflineServiceWorker />
         <ThemeProvider
           attribute="class"

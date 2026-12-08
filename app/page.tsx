@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { ButtonLink } from "./components/ui/Button";
 import {
   ArrowRight,
@@ -26,7 +27,6 @@ import {
   FadeIn,
   StaggerContainer,
   StaggerItem,
-  FloatingCard,
   HoverScale,
   AnimatedNumber,
 } from "./components/landing/LandingMotion";
@@ -34,6 +34,18 @@ import {
 type FeaturedStudy = Prisma.StudyGetPayload<{
   include: { _count: { select: { responses: true; questions: true } } };
 }>;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    languages: {
+      en: "/",
+    },
+  },
+  openGraph: {
+    url: "/",
+  },
+};
 
 export default async function Home() {
   const session = await getSession();
@@ -142,10 +154,9 @@ export default async function Home() {
               </div>
             </FadeIn>
 
-            {/* Right Column: Floating Active Study Snapshot Card */}
-            <FloatingCard delay={0.15} className="relative z-10">
-              <HoverScale>
-                <div className="rounded-2xl border border-emerald-900/10 bg-card p-5 shadow-xl shadow-emerald-950/[0.05] sm:p-6 dark:border-emerald-100/10">
+            {/* Right Column: Active Study Snapshot Card */}
+            <div className="relative z-10">
+              <div className="rounded-2xl border border-emerald-900/10 bg-card p-5 shadow-xl shadow-emerald-950/[0.05] sm:p-6 dark:border-emerald-100/10">
                   <div className="flex items-center justify-between mb-5 pb-3 border-b border-border">
                     <div className="flex items-center gap-2">
                       <div className="rounded-md bg-emerald-500/10 p-1.5 text-emerald-700 dark:text-emerald-400">
@@ -246,9 +257,8 @@ export default async function Home() {
                       </ButtonLink>
                     </div>
                   )}
-                </div>
-              </HoverScale>
-            </FloatingCard>
+              </div>
+            </div>
           </div>
         </div>
       </section>

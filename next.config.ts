@@ -63,6 +63,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        destination: "https://tinat.app.aletcloud.com/:path*",
+        permanent: true,
+        has: [
+          {
+            type: "header",
+            key: "x-forwarded-proto",
+            value: "http",
+          },
+        ],
+      },
+      {
         source: "/api/auth/admin/studies/:id/status",
         destination: "/api/admin/studies/:id/status",
         permanent: false,
