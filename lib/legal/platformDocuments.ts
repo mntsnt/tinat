@@ -2,7 +2,7 @@ import { createHash } from "crypto";
 
 export const PLATFORM_DOCUMENT_VERSIONS = {
   TERMS: "2026-11-03",
-  PRIVACY: "2026-11-03",
+  PRIVACY: "2026-12-10",
   SUMMARY: "2026-11-03",
 } as const;
 
@@ -66,46 +66,108 @@ export const TERMS_OF_USE_SECTIONS: DocumentSection[] = [
 export const PRIVACY_NOTICE_SECTIONS: DocumentSection[] = [
   {
     id: "privacy-overview",
-    title: "1. Overview & Commitment to Health Data Privacy",
+    title: "1. About This Notice and Who Is Responsible",
     paragraphs: [
-      "Tinat respects the privacy and confidentiality of all research participants and researchers. We process personal and research data in strict compliance with the Ethiopian Personal Data Protection Proclamation No. 1321/2024 and international research ethics standards (Declaration of Helsinki, CIOMS).",
-      "We adhere to the principles of lawful processing, purpose specification, data minimization, accuracy, storage limitation, and cryptographic security.",
+      "Updated 10 December 2026. This notice explains how Tinat collects, uses, stores, and shares personal information when you visit tinat.et, create an account, use research or collaboration features, or take part in a study on the platform.",
+      "For account, authentication, security, and platform-operation information, Tinat determines why and how the information is used. For information collected in a particular research study, the researcher or institution sponsoring that study determines the research purpose and is responsible for the study protocol and study-specific consent information; Tinat provides the platform and processes study data to support that study. Read the study's consent notice before participating.",
+      "Tinat aims to handle personal information in accordance with applicable data-protection requirements, including Ethiopia's Personal Data Protection Proclamation No. 1321/2024. This notice supplements, and does not replace, the information provided by a study's researcher.",
     ],
   },
   {
     id: "privacy-collection",
     title: "2. Information We Collect",
     paragraphs: [
-      "We collect: (a) Account Information (name, email address, hashed password, role); (b) Identity Verification Data (Fayda eSignet authentication creates a salted, one-way cryptographic hash of your subject identifier; raw National ID numbers and biometric photos are never stored); (c) Research Answers (submitted voluntarily through questionnaires); (d) Technical Logs (truncated IP hashes and device metadata for rate limiting and fraud prevention).",
+      "The information we collect depends on how you use Tinat. It may include:",
+    ],
+    bullets: [
+      "Account and profile information: name, username, email address, password hash, user role, phone number, institution, field and year of study, biography, profile image URL, and account-verification status.",
+      "Research and collaboration content: study titles, descriptions, objectives, questionnaires and questions, project details, files, comments, messages, and other content you choose to submit or upload.",
+      "Study participation information: consent choices, questionnaire answers, respondent code, study and collection method, language, and submission time. Answers may contain health, demographic, or other sensitive information depending on the study and what you choose to provide.",
+      "Service and security information: session and consent records, activity and audit logs, request timestamps, IP addresses or derived IP hashes, device fingerprints, and information used to detect abuse and protect accounts.",
+      "Tinat Credits records: non-cash credit balances and transaction history used to administer platform rewards and maintain an audit trail.",
     ],
   },
   {
-    id: "privacy-isolation",
-    title: "3. Separation of Identity from Research Answers (Pseudonymization)",
+    id: "privacy-use",
+    title: "3. How We Use Information",
     paragraphs: [
-      "Under Proclamation No. 1321/2024, research answers on Tinat are confidential and coded (pseudonymized), not anonymous. When you submit answers to a study, your submission is linked to a randomly generated, unguessable Respondent Code.",
-      "Researchers and exported datasets only receive the coded Respondent Code. The mapping between your account identity and your research answers is held in an isolated ParticipantLink database table accessible only by automated reward distribution and audited security routines.",
+      "We use information to create and secure accounts; authenticate users; provide study, survey, project, and collaboration tools; record study consent and responses; administer non-cash Tinat Credits; send verification, account, and service messages; respond to support and data-rights requests; prevent fraud and abuse; maintain audit records; and meet legal or regulatory obligations.",
+      "We use study information for the study purposes described by its researcher and consent notice. We do not sell personal information.",
+    ],
+  },
+  {
+    id: "privacy-google-sign-in",
+    title: "4. Google Sign-In",
+    paragraphs: [
+      "If you choose Google Sign-In, Tinat uses Google's OpenID Connect sign-in flow with the openid, email, and profile permissions. Tinat receives your email address and its verification status, name, and profile image, and uses these details to create or access your Tinat account. Tinat does not receive your Google password and does not request access to Gmail, Google Drive, or Google Contacts.",
+      "Google processes information involved in its sign-in service under Google's own privacy terms. Tinat stores the account information needed to operate your Tinat account.",
+    ],
+  },
+  {
+    id: "privacy-research-data",
+    title: "5. Research Responses and Confidentiality",
+    paragraphs: [
+      "Tinat separates a participant's account from study responses using a randomly generated respondent code. This is pseudonymization, not a guarantee of anonymity. Researchers working on a study can access the responses needed for that study, and details in an answer—including free text or unusual combinations of information—may identify you. Do not include information that identifies you unless the study requests it and its consent notice explains why.",
+      "Study exports are designed to remove direct account identifiers and may apply safeguards such as respondent coding, age banding, geographic generalization, and suppression of small categories. Free-text answers can still contain identifying details; they are flagged for review and should be checked by the researcher before wider release. Review the study-specific consent notice for how its team will use and share its data.",
+    ],
+  },
+  {
+    id: "privacy-ai",
+    title: "6. AI-Assisted Research Features",
+    paragraphs: [
+      "External AI features are available only when enabled by the service operator and used by an authenticated user. Depending on the feature and selected model, Tinat may send the user's prompt or conversation and study details or derived statistics to Google Gemini or NVIDIA for text-based research assistance, such as summarizing findings or analyzing survey results.",
+      "Study context sent for analysis can include study titles and objectives, question text, response totals and distributions, subgroup summaries, and a limited number of free-text excerpts. The analysis pipeline is designed to omit participant account identifiers; it applies pattern-based redaction to email addresses and phone numbers in excerpts, but this may not catch every identifier. Such content may still be sensitive or identifying. Use these features only with data you are authorized to share and in keeping with the study's consent and institutional requirements.",
+      "Tinat's Gemini integration generates text; the platform does not provide Google-powered image generation. External AI providers process submitted information under their own terms and privacy practices. Do not submit participant-identifying information or confidential material to an external AI feature unless you have authorization to do so.",
+      "AI-generated summaries and suggestions may be incomplete or inaccurate and should be reviewed by a qualified researcher before use.",
     ],
   },
   {
     id: "privacy-sharing",
-    title: "4. Data Sharing & De-Identified Exports",
+    title: "7. When Information Is Shared",
     paragraphs: [
-      "We never sell, rent, or monetize personal data. Research datasets exported by researchers undergo automated de-identification safeguards including age banding, geographical generalization, and small-cell suppression (counts below 5 are suppressed to prevent deductive re-identification).",
+      "We share study responses with the researcher or institution responsible for the relevant study so they can conduct the study described in its consent notice. Responses are associated with respondent codes in research workflows, but answer content may itself identify a participant.",
+      "We may share the minimum information needed with service providers that support hosting, database operations, email delivery, Google sign-in, or external AI features when enabled. These providers process information to provide their services to Tinat. We may also disclose information when required by law, to protect users and the platform, or to investigate security or misuse concerns.",
+      "Study details or profile information you choose to make public may be visible to visitors or other users. We do not sell personal information to advertisers or data brokers.",
+    ],
+  },
+  {
+    id: "privacy-fayda",
+    title: "8. Fayda Identity Verification",
+    paragraphs: [
+      "Researchers may be asked to verify their identity using a signed Fayda QR payload. The verification endpoint processes the submitted payload to verify the credential and extract the Fayda Identification Number (FAN). Tinat stores a SHA-256 hash of the FAN, verification status, and verification date to prevent duplicate verification and confirm account status.",
+      "The verification endpoint does not store the submitted QR payload, card photograph, or plain FAN. The stored hash is still a persistent identifier and is treated as personal information.",
+    ],
+  },
+  {
+    id: "privacy-cookies-security",
+    title: "9. Cookies and Security",
+    paragraphs: [
+      "Tinat uses essential cookies to maintain your signed-in session and protect the Google sign-in process. The session cookie is configured to expire after seven days. Temporary OAuth state and redirect cookies are used during sign-in and expire after about ten minutes. These cookies support core account functionality.",
+      "We use measures such as password hashing, access controls, and HTTPS in production to help protect information. No online service can guarantee absolute security, so please use a strong, unique password and contact us if you suspect account misuse.",
+    ],
+  },
+  {
+    id: "privacy-retention",
+    title: "10. How Long We Keep Information",
+    paragraphs: [
+      "We retain account, study, and collaboration information for as long as needed to provide the service, administer the study, resolve disputes, maintain audit records, and meet applicable legal or research obligations. Study-specific retention may also be described in the researcher's consent notice.",
+      "Configured retention windows are 90 days from response submission for IP-hash and device-fingerprint fields, 30 days after a verification code expires, and 60 days from creation for invitations marked expired or declined. The retention cleanup process removes these fields or records after the applicable cutoff; timing can depend on when that process runs. Some non-cash credit-ledger records and de-identified or pseudonymized research records may be retained after an account-erasure request where needed for legal, audit, or research-integrity purposes.",
     ],
   },
   {
     id: "privacy-rights",
-    title: "5. Your Rights as a Data Subject",
+    title: "11. Your Choices and Data Rights",
     paragraphs: [
-      "Under Ethiopian data protection law, you have the right to: (a) request access to your personal data; (b) request rectification of inaccurate personal details; (c) withdraw from any study at any time without penalty or loss of earned credits; (d) request deletion of your account and personal identifiers through our Data Subject Request (DSR) portal.",
+      "You may request access to or a copy of your account information, correct profile details, withdraw optional consent, or request account erasure. In account settings, Tinat provides a JSON data export and controls for submitting data-rights requests. You may also contact us using the details below.",
+      "Tinat aims to process erasure requests within 30 days. Some records may need to be retained as described above; where this applies, direct account identifiers are handled separately from records retained for a lawful purpose. You may stop participating in a study, subject to the study's consent notice and any limitations on withdrawing information already used or shared.",
     ],
   },
   {
-    id: "privacy-security",
-    title: "6. Cryptographic Security & Retention",
+    id: "privacy-contact",
+    title: "12. Contact and Updates",
     paragraphs: [
-      "All network traffic is encrypted using TLS 1.3. Passwords and sensitive identifiers are hashed using industry-standard salted algorithms (bcrypt, SHA-256). Technical IP logs and rate-limiting hashes are automatically scrubbed on a regular retention schedule.",
+      "For privacy questions or to exercise a data right, email contact.tinatapp@gmail.com. Include enough information for us to identify your account and understand your request, but do not send passwords or identity documents by email.",
+      "We may update this notice when Tinat's features or data practices change. The latest version and its effective date will be published on this page. If a change requires renewed consent, Tinat will ask you to review the updated notice.",
     ],
   },
 ];
