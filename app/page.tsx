@@ -276,6 +276,20 @@ export default async function Home() {
             data. Participants use Tinat to find available studies and submit
             responses.
           </p>
+          <div className="mt-6">
+            <h3 className="text-base font-semibold text-foreground">
+              AI use and safety
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              When enabled, Tinat uses Google Gemini for text-based health
+              research assistance, such as summarizing findings and analyzing
+              survey data. Tinat does not provide AI image-generation features
+              and does not use Google APIs to create or distribute AI-generated
+              intimate imagery, including non-consensual intimate imagery
+              (NCII). Tinat’s AI features must not be used to create or
+              facilitate NCII.
+            </p>
+          </div>
         </div>
       </section>
 
