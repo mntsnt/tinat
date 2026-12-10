@@ -97,7 +97,7 @@ export default async function Home() {
             <FadeIn direction="up" delay={0.05} distance={24} className="relative z-10 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-xs dark:border-emerald-300/20 dark:bg-emerald-950/50 dark:text-emerald-300">
                 <Stethoscope className="h-3.5 w-3.5" />
-                Health Research &amp; Data Collection
+                Tinat | Health Research &amp; Data Collection
               </div>
 
               <h1 className="max-w-xl text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl text-foreground">
