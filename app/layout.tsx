@@ -6,9 +6,10 @@ import { ThemeProvider } from "./components/ThemeProvider";
 import { ConfirmProvider } from "./components/ui/ConfirmDialog";
 import { ClientShell } from "./components/layout/ClientShell";
 import { OfflineServiceWorker } from "./components/OfflineServiceWorker";
+import { SITE_URL } from "@/lib/siteUrl";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://tinat.app.aletcloud.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Health Research & Data Collection in Ethiopia | Tinat",
     template: "%s | Tinat",
@@ -94,10 +95,10 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "@id": "https://tinat.app.aletcloud.com/#organization",
+              "@id": `${SITE_URL}/#organization`,
               name: "Tinat",
-              url: "https://tinat.app.aletcloud.com",
-              logo: "https://tinat.app.aletcloud.com/tinat-mark.png",
+              url: SITE_URL,
+              logo: `${SITE_URL}/tinat-mark.png`,
               description:
                 "A health research platform for publishing studies, recruiting participants, collecting field data, and managing research projects in Ethiopia.",
               sameAs: [

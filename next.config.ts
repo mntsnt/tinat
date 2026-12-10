@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        destination: "https://tinat.app.aletcloud.com/:path*",
+        destination: "https://tinat.et/:path*",
         permanent: true,
         has: [
           {
@@ -74,6 +74,14 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      ...["www.tinat.et", "tinat.org", "www.tinat.org", "tinat.app.aletcloud.com"].map(
+        (host) => ({
+          source: "/:path*",
+          destination: "https://tinat.et/:path*",
+          permanent: true,
+          has: [{ type: "host" as const, value: host }],
+        })
+      ),
       {
         source: "/api/auth/admin/studies/:id/status",
         destination: "/api/admin/studies/:id/status",

@@ -34,7 +34,7 @@ export default function OpenGraphImage() {
             Publish studies and collect responses across Ethiopia.
           </div>
         </div>
-        <div style={{ fontSize: 24, color: "#a7f3d0" }}>tinat.app.aletcloud.com</div>
+        <div style={{ fontSize: 24, color: "#a7f3d0" }}>tinat.et</div>
       </div>
     ),
     size,
