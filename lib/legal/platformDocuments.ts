@@ -1,7 +1,7 @@
 import { createHash } from "crypto";
 
 export const PLATFORM_DOCUMENT_VERSIONS = {
-  TERMS: "2026-11-03",
+  TERMS: "2026-12-10",
   PRIVACY: "2026-12-10",
   SUMMARY: "2026-11-03",
 } as const;
@@ -18,47 +18,96 @@ export const TERMS_OF_USE_SECTIONS: DocumentSection[] = [
     id: "terms-acceptance",
     title: "1. Acceptance of Terms",
     paragraphs: [
-      "By creating an account, signing in, or accessing the Tinat research platform (\"Tinat\", \"we\", \"us\", or \"our\"), you agree to be bound by these Terms of Use. If you do not agree to all terms, you must not access or use the platform.",
-      "Tinat provides academic, clinical, and public health research software infrastructure operated in compliance with the laws of Ethiopia.",
+      "Updated 10 December 2026. These Terms of Use apply when you visit tinat.et, create an account, sign in, publish or participate in a study, or use any Tinat feature. By using Tinat, you agree to these terms. If you do not agree, do not use the platform.",
+      "These terms should be read together with the Tinat Privacy Notice and, when you participate in a study, that study's own consent notice and instructions.",
     ],
   },
   {
     id: "terms-purpose",
     title: "2. Platform Purpose & Scope",
     paragraphs: [
-      "Tinat is an observational research, survey design, and scientific collaboration platform built for universities, researchers, medical students, clinicians, and NGOs. Tinat facilitates participant recruitment, questionnaire design, and data organization under researcher-directed protocols.",
-      "Tinat is not a medical provider. The platform does not provide medical advice, clinical diagnosis, treatment recommendations, or emergency response services. Clinical drug trials and invasive medical device experiments are strictly prohibited on the platform.",
+      "Tinat is an online health research and data collection platform for Ethiopia. Researchers and organizations can create studies, recruit participants, collect survey responses online or through field enumerators, collaborate on research projects, and organize or export coded research data. Participants can review available studies and submit responses.",
+      "Tinat provides software and is not a medical provider, research ethics committee, or emergency service. Tinat does not provide medical advice, diagnosis, or treatment. Do not rely on Tinat or AI-generated content for medical decisions. Clinical drug trials and invasive medical-device experiments are not supported on the platform.",
     ],
   },
   {
     id: "terms-eligibility",
     title: "3. User Eligibility & Roles",
     paragraphs: [
-      "You must be at least 18 years old to create an account or participate in research on Tinat. Studies directly recruiting minors under 18 years of age are not supported.",
-      "Users may register as Participants or Researchers. Account holders must provide accurate, current information. Impersonation of other individuals, institutions, or health authorities is grounds for immediate termination.",
+      "You must be at least 18 years old to create an account or participate in a study on Tinat. Studies recruiting people under 18 are not supported.",
+      "Users may act as Participants, Researchers, or other roles made available by Tinat. You must provide accurate account information, keep your login credentials secure, and promptly notify Tinat if you believe your account has been accessed without authorization. You are responsible for activity performed through your account.",
+    ],
+  },
+  {
+    id: "terms-research",
+    title: "4. Researcher Responsibilities",
+    paragraphs: [
+      "Researchers are responsible for the studies they create and conduct. Before collecting data, obtain any required ethics approval, permissions, and informed consent; describe the study accurately; and collect and use information only for lawful, disclosed research purposes. Researchers must follow applicable laws, institutional requirements, and the study's approved protocol.",
+      "Researchers must safeguard study data, restrict access to authorized team members, use exports responsibly, and set appropriate retention and deletion practices. Tinat provides tools to support research workflows but does not independently approve a study or guarantee that a researcher's study is lawful or ethically approved.",
+    ],
+  },
+  {
+    id: "terms-participation",
+    title: "5. Participant Responsibilities",
+    paragraphs: [
+      "Study participation is voluntary. Review the study description and consent notice before responding. You may stop participating, subject to the study-specific notice and any limitations on withdrawing information that has already been used or shared.",
+      "Submit truthful responses and do not submit information about another person unless you are authorized to provide it and the study permits it. Do not use another person's identity or submit automated, duplicate, or misleading responses.",
     ],
   },
   {
     id: "terms-credits",
-    title: "4. Tinat Credits (TC) & Non-Monetary Tokenomics",
+    title: "6. Tinat Credits (TC)",
     paragraphs: [
       "Tinat Credits (TC) are non-monetary platform tokens used exclusively to recognize and reward voluntary research participation and study funding. Tinat Credits have zero cash value, cannot be redeemed for fiat currency (including Telebirr, CBE, or bank transfers), cannot be transferred between users, and cannot be purchased with money.",
-      "All credit transactions are recorded in an atomic double-entry ledger. Credits do not constitute a deposit, bank account, e-money, or financial instrument under National Bank of Ethiopia regulations.",
+      "Credit balances and transactions are recorded to administer the platform and maintain an audit history. Credits are not cash, a bank deposit, e-money, or a financial instrument, and Tinat does not promise that credits can be exchanged for money or goods.",
+    ],
+  },
+  {
+    id: "terms-ai",
+    title: "7. Google Services and AI Features",
+    paragraphs: [
+      "Tinat offers Google Sign-In. If you choose it, Google's sign-in service processes information as described in Google's own terms and privacy materials. Tinat also uses Google Gemini for text-based research assistance when external AI features are enabled. Depending on the feature and selected model, prompts, study details, and derived study statistics may be sent to Google Gemini or another configured AI provider. See the Privacy Notice for details about the information involved.",
+      "AI-generated summaries and suggestions may be incomplete or inaccurate. Researchers are responsible for reviewing outputs and verifying them before relying on or publishing them. Tinat's Google integration does not provide image generation. You must not use Tinat or Google-powered features to create, facilitate, or distribute AI-generated non-consensual intimate imagery (NCII), or to violate the Google APIs Terms of Service.",
     ],
   },
   {
     id: "terms-conduct",
-    title: "5. Prohibited Conduct",
+    title: "8. Prohibited Conduct",
     paragraphs: [
-      "Users agree not to: (a) submit fraudulent, automated, or duplicate survey responses; (b) attempt to deanonymize, re-identify, or contact research participants outside authorized study protocols; (c) upload malware, malicious scripts, or unauthorized tracking software; (d) bypass or tamper with security checks, rate limits, or verification protocols; (e) harvest biometric facial data or voiceprints.",
+      "You must not: (a) submit fraudulent, automated, duplicate, or knowingly false study responses; (b) attempt to identify, contact, or profile participants outside the approved study protocol; (c) access accounts, data, or systems without authorization; (d) upload malware or use unauthorized tracking; (e) bypass security checks, rate limits, or identity verification; (f) collect or process another person's sensitive information without proper authorization and consent; (g) use Tinat or its AI features to create, facilitate, or distribute NCII; or (h) violate applicable law, research ethics requirements, or third-party rights.",
+      "Tinat may investigate suspected violations and take action, including removing content, restricting features, suspending access, or terminating an account, consistent with applicable law.",
+    ],
+  },
+  {
+    id: "terms-content",
+    title: "9. User Content and Public Information",
+    paragraphs: [
+      "You are responsible for the content you submit, publish, or upload and must have the rights and permissions needed to do so. Do not upload confidential, identifying, or sensitive information unless you are authorized to use it for the stated purpose and have provided any required notice and consent.",
+      "Some studies, profiles, or other information may be visible to the public or other Tinat users when you publish or configure them that way. Check the visibility settings and study consent information before publishing or submitting content. Tinat handles personal information as described in the Privacy Notice.",
+    ],
+  },
+  {
+    id: "terms-service",
+    title: "10. Service Changes, Suspension, and Termination",
+    paragraphs: [
+      "Tinat may change, suspend, or discontinue features to maintain or improve the service, comply with law, or protect users and the platform. We may restrict or terminate access when we reasonably believe an account has violated these terms, created a safety or security risk, or used Tinat unlawfully.",
+      "You may stop using Tinat and request account erasure through the data-rights controls described in the Privacy Notice. Some records may be retained where required for legal, audit, or research-integrity purposes.",
     ],
   },
   {
     id: "terms-liability",
-    title: "6. Limitation of Liability & Termination",
+    title: "11. Disclaimers and Limitation of Liability",
     paragraphs: [
-      "To the maximum extent permitted by applicable law, Tinat and its operators shall not be liable for any indirect, incidental, special, or consequential damages resulting from your use of the platform.",
-      "Tinat reserves the right to suspend or terminate accounts that violate these Terms of Use or applicable Ethiopian research regulations.",
+      "Tinat is provided on an \"as available\" basis. To the maximum extent permitted by applicable law, Tinat does not warrant uninterrupted service, error-free results, or the accuracy or suitability of user-submitted study content or AI-generated outputs.",
+      "To the maximum extent permitted by applicable law, Tinat and its operators are not liable for indirect, incidental, special, or consequential damages resulting from use of the platform. Nothing in these terms limits liability where such a limitation is prohibited by law.",
+    ],
+  },
+  {
+    id: "terms-contact",
+    title: "12. Updates and Contact",
+    paragraphs: [
+      "Tinat may update these terms as its services or requirements change. The latest version and effective date will be published on this page. If an update requires renewed acceptance, you will be asked to review it before continuing to use affected features.",
+      "For questions about these terms, contact contact.tinatapp@gmail.com.",
     ],
   },
 ];
