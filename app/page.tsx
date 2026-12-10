@@ -257,6 +257,28 @@ export default async function Home() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="about-tinat"
+        className="border-b border-border bg-card/40 py-10 sm:py-12"
+      >
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2
+            id="about-tinat"
+            className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+          >
+            What Tinat does
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Tinat is an online health research and data collection platform for
+            Ethiopia. Researchers and organizations use Tinat to create health
+            studies, recruit participants, collect survey responses online or
+            through field enumerators, and organize and export coded research
+            data. Participants use Tinat to find available studies and submit
+            responses.
+          </p>
+        </div>
+      </section>
+
       {/* Platform Activity Stats */}
       <section className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <FadeIn direction="up" delay={0.1} distance={20} className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xs">
