@@ -19,8 +19,6 @@ import {
 } from "lucide-react";
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth";
-import { redirect } from "next/navigation";
 import { HEALTH_CATEGORIES } from "@/lib/healthCategories";
 import { LandingFaq } from "./components/landing/LandingFaq";
 import {
@@ -49,11 +47,6 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const session = await getSession();
-  if (session) {
-    redirect("/dashboard");
-  }
-
   let stats: { totalUsers: number; activeStudies: number; totalResponses: number } | null = null;
   let featuredStudy: FeaturedStudy | null = null;
 
