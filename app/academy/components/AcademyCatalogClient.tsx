@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Search,
   Clock,
@@ -140,13 +141,15 @@ export function AcademyCatalogClient({ paths, modules }: AcademyCatalogClientPro
             <Card className="flex h-full flex-col justify-between overflow-hidden transition-all duration-200 group-hover:border-foreground/40 group-hover:shadow-md">
               {module.coverImage && (
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-                  <img
+                  <Image
                     src={module.coverImage}
                     alt={module.title}
+                    fill
+                    sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 900px) calc(50vw - 1rem), 360px"
+                    quality={75}
                     className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                    loading={idx < 3 ? "eager" : "lazy"}
-                    decoding="async"
-                    fetchPriority={idx < 3 ? "high" : "low"}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    fetchPriority={idx === 0 ? "high" : "auto"}
                   />
                   <div className="absolute top-2.5 left-2.5 rounded-md border border-border/50 bg-background/90 px-2 py-0.5 text-[11px] font-semibold text-foreground backdrop-blur-xs">
                     MODULE {module.number}

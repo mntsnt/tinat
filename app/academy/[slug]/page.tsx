@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -77,12 +78,14 @@ export default async function AcademyModuleOverviewPage({ params }: Props) {
     >
       {academyModule.coverImage && (
         <div className="relative mb-6 aspect-[21/9] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-xs sm:aspect-[24/9]">
-          <img
+          <Image
             src={academyModule.coverImage}
             alt={academyModule.title}
-            className="h-full w-full object-cover object-center"
+            fill
+            sizes="(max-width: 1280px) calc(100vw - 2rem), 1152px"
+            quality={75}
+            className="object-cover object-center"
             loading="eager"
-            decoding="async"
             fetchPriority="high"
           />
         </div>
