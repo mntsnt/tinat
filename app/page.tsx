@@ -138,7 +138,6 @@ export default async function Home() {
               {/* Feature Chips */}
               <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2">
                 {[
-                  "Platform-Determined TC Rewards",
                   "Ground Field Enumerators (ETB)",
                   "Collaborative Workspaces & Kanban",
                   "Independent Tinat Forms",
