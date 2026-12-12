@@ -165,16 +165,16 @@ export function AdminEthicsBoardClient({
         </div>
 
         {members.length === 0 ? (
-          <div className="p-8 rounded-2xl border border-border bg-card text-center text-xs text-muted-foreground">
+          <div className="p-8 rounded-md border border-border bg-card text-center text-xs text-muted-foreground">
             No board members appointed yet. Click above to record appointments.
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {members.map((m) => (
-              <div key={m.id} className="p-4 rounded-xl border border-border bg-card space-y-2 text-xs">
+              <div key={m.id} className="p-4 rounded-md border border-border bg-card space-y-2 text-xs">
                 <div className="flex items-start justify-between">
                   <span className="font-semibold text-sm text-foreground">{m.name}</span>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-emerald-500/10 text-emerald-600">
                     Active
                   </span>
                 </div>
@@ -216,13 +216,13 @@ export function AdminEthicsBoardClient({
         </div>
 
         {decisions.length === 0 ? (
-          <div className="p-8 rounded-2xl border border-border bg-card text-center text-xs text-muted-foreground">
+          <div className="p-8 rounded-md border border-border bg-card text-center text-xs text-muted-foreground">
             No formal resolutions published yet.
           </div>
         ) : (
           <div className="space-y-3">
             {decisions.map((d) => (
-              <div key={d.id} className="p-4 rounded-xl border border-border bg-card text-xs space-y-2">
+              <div key={d.id} className="p-4 rounded-md border border-border bg-card text-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-sm text-foreground">{d.title}</span>
                   <span className="text-muted-foreground flex items-center gap-1 text-[11px]">
@@ -242,7 +242,7 @@ export function AdminEthicsBoardClient({
       {/* APPOINT MEMBER MODAL */}
       {showMemberModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4 text-xs">
+          <div className="w-full max-w-md rounded-md border border-border bg-card p-6 shadow-2xl space-y-4 text-xs">
             <h3 className="text-base font-bold text-foreground">Appoint Ethics Advisory Board Member</h3>
             {error && (
               <div className="p-2 rounded bg-destructive/10 text-destructive font-medium">{error}</div>
@@ -307,7 +307,7 @@ export function AdminEthicsBoardClient({
       {/* PUBLISH RESOLUTION MODAL */}
       {showDecisionModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4 text-xs">
+          <div className="w-full max-w-lg rounded-md border border-border bg-card p-6 shadow-2xl space-y-4 text-xs">
             <h3 className="text-base font-bold text-foreground">Publish Advisory Board Resolution</h3>
             {error && (
               <div className="p-2 rounded bg-destructive/10 text-destructive font-medium">{error}</div>

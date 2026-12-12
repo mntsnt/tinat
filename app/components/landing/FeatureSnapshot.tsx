@@ -167,7 +167,7 @@ export function FeatureSnapshot() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
             <Layers className="w-3.5 h-3.5" />
             Core Capabilities
           </div>
@@ -187,7 +187,7 @@ export function FeatureSnapshot() {
               type="button"
               aria-pressed={activeCategory === tab.id}
               onClick={() => setActiveCategory(tab.id)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+              className={`px-4 py-2 rounded-md text-xs sm:text-sm font-medium transition-all ${
                 activeCategory === tab.id
                   ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
                   : "bg-card border border-border text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -205,14 +205,14 @@ export function FeatureSnapshot() {
             return (
               <div
                 key={feat.id}
-                className="group relative rounded-2xl border border-border bg-card p-6 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between"
+                className="group relative rounded-md border border-border bg-card p-6 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
+                    <div className="p-2.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-sm bg-muted text-muted-foreground">
                       {feat.badge}
                     </span>
                   </div>

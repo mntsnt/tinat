@@ -88,7 +88,7 @@ export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
   return (
     <div className="space-y-4">
       {/* Search and Filters Bar */}
-      <div className="rounded-2xl border border-border bg-card p-4 shadow-xs space-y-3">
+      <div className="rounded-md border border-border bg-card p-4 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
           {/* Search Input Box */}
           <div className="relative flex-1 max-w-xl">
@@ -98,7 +98,7 @@ export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search users by name, email, institution, or field..."
-              className="w-full h-10 rounded-xl border border-border bg-background/80 pl-10 pr-9 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+              className="w-full h-10 rounded-md border border-border bg-background/80 pl-10 pr-9 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
             />
             {searchQuery && (
               <button
@@ -117,7 +117,7 @@ export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
             <button
               type="button"
               onClick={() => setVerifiedOnly(!verifiedOnly)}
-              className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-md border text-xs font-semibold transition-all ${
                 verifiedOnly
                   ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 shadow-xs"
                   : "border-border bg-background text-muted-foreground hover:text-foreground"
@@ -125,7 +125,7 @@ export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
             >
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
               <span>Verified Only</span>
-              <span className="ml-0.5 rounded-full bg-emerald-500/20 px-1.5 py-0.2 text-[10px] font-mono">
+              <span className="ml-0.5 rounded-sm bg-emerald-500/20 px-1.5 py-0.2 text-[10px] font-mono">
                 {counts.verified}
               </span>
             </button>
@@ -203,7 +203,7 @@ export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
       {filteredUsers.length === 0 ? (
         <Card className="bg-muted/30 border border-dashed border-border">
           <CardContent className="flex flex-col items-center justify-center py-16 text-center space-y-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+            <div className="flex h-12 w-12 items-center justify-center rounded-md bg-muted text-muted-foreground">
               <Search className="h-6 w-6" />
             </div>
             <div>
@@ -224,7 +224,7 @@ export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
                   setRoleFilter("ALL");
                   setVerifiedOnly(false);
                 }}
-                className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-border bg-background text-xs font-semibold text-foreground hover:bg-muted transition"
+                className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-border bg-background text-xs font-semibold text-foreground hover:bg-muted transition"
               >
                 Clear All Filters
               </button>
@@ -232,7 +232,7 @@ export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
           </CardContent>
         </Card>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+        <div className="overflow-hidden rounded-md border border-border bg-card shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead className="bg-muted/40 text-xs uppercase text-muted-foreground font-semibold border-b border-border">
@@ -268,7 +268,7 @@ export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
                           {user.faydaVerified && (
                             <span
                               title={`Fayda Verified`}
-                              className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 rounded-full px-2 py-0.5 border border-emerald-500/25 text-[10px] font-bold"
+                              className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 rounded-sm px-2 py-0.5 border border-emerald-500/25 text-[10px] font-bold"
                             >
                               <ShieldCheck className="w-3.5 h-3.5" />
                               <span>Verified</span>

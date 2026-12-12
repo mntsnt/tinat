@@ -242,7 +242,7 @@ export function StudyDetailSidebar({
           {!collapsed && item.badge !== null && (
             <span
               className={cn(
-                "shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none",
+                "shrink-0 rounded-sm px-1.5 py-0.5 text-[10px] font-bold leading-none",
                 isActive
                   ? "bg-emerald-600 text-white dark:bg-emerald-500"
                   : "bg-muted text-muted-foreground"
@@ -314,7 +314,7 @@ export function StudyDetailSidebar({
             role="menu"
             aria-label="Account options"
             className={cn(
-              "absolute z-[100] rounded-xl border border-border bg-card p-1.5 shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-150",
+              "absolute z-[100] rounded-md border border-border bg-card p-1.5 shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-150",
               collapsed
                 ? "left-full bottom-1 ml-2.5 w-52"
                 : "bottom-full left-2 right-2 mb-2"
@@ -460,7 +460,7 @@ export function StudyDetailSidebar({
               </span>
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.2 text-[10px] font-bold uppercase",
+                  "rounded-sm px-1.5 py-0.2 text-[10px] font-bold uppercase",
                   studyStatus === "ACTIVE"
                     ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                     : studyStatus === "COMPLETED"
@@ -493,7 +493,7 @@ export function StudyDetailSidebar({
         <div className="flex items-center gap-1.5 shrink-0">
           <span
             className={cn(
-              "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase",
+              "rounded-sm px-2 py-0.5 text-[10px] font-bold uppercase",
               studyStatus === "ACTIVE"
                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                 : studyStatus === "COMPLETED"

@@ -15,7 +15,7 @@ export default function ResearchEthicsCharterPage() {
       <div className="space-y-8">
         {/* Header */}
         <div className="border-b border-border pb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold mb-3">
             <BookOpen className="w-3.5 h-3.5" />
             Ethical Framework & Charter
           </div>
@@ -62,7 +62,7 @@ export default function ResearchEthicsCharterPage() {
           <p>
             Tinat verification is an administrative review gate designed to confirm protocol compliance and technical safeguards. It does <strong>not</strong> replace formal institutional ethics review.
           </p>
-          <div className="p-4 rounded-xl border border-border bg-muted/40 text-foreground space-y-2">
+          <div className="p-4 rounded-md border border-border bg-muted/40 text-foreground space-y-2">
             <p className="font-semibold">Mandatory Review Rules:</p>
             <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
               <li>Every study requires verified approval from an accredited Institutional Review Board (IRB), National Research Ethics Review Committee (NRERC), or Ethiopian Public Health Institute (EPHI).</li>

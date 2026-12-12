@@ -30,10 +30,10 @@ export function AcademyCertificateCard({
   const isPath = certificate.type === "PATH";
 
   return (
-    <div className="rounded-xl border-2 border-emerald-600/30 bg-gradient-to-br from-emerald-50/70 via-card to-teal-50/50 p-6 shadow-sm dark:from-emerald-950/30 dark:via-card dark:to-teal-950/20 print:border-emerald-700 print:shadow-none">
+    <div className="rounded-md border-2 border-emerald-600/30 bg-gradient-to-br from-emerald-50/70 via-card to-teal-50/50 p-6 shadow-sm dark:from-emerald-950/30 dark:via-card dark:to-teal-950/20 print:border-emerald-700 print:shadow-none">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-emerald-600/20 pb-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-emerald-600 text-white shadow-xs">
             <Award className="h-6 w-6" />
           </div>
           <div>

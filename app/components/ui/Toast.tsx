@@ -68,7 +68,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 shadow-xl backdrop-blur-md transition-all duration-200 animate-in fade-in slide-in-from-bottom-3 ${
+              className={`pointer-events-auto flex items-start gap-3 rounded-md border p-3.5 shadow-xl backdrop-blur-md transition-all duration-200 animate-in fade-in slide-in-from-bottom-3 ${
                 isSuccess
                   ? "bg-emerald-950/90 border-emerald-500/30 text-white dark:bg-emerald-950/95"
                   : isError

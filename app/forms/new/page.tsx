@@ -304,7 +304,7 @@ export default function NewFormPage() {
       )}
 
       {/* Form Header Card */}
-      <div className="rounded-xl border bg-card shadow-sm overflow-hidden relative">
+      <div className="rounded-md border bg-card shadow-sm overflow-hidden relative">
         <div className="h-3 bg-gradient-to-r from-emerald-500 to-teal-500" />
         <div className="p-6 space-y-4">
           <input
@@ -346,7 +346,7 @@ export default function NewFormPage() {
             <div
               key={question.id}
               onFocus={() => setActiveQuestionId(question.id)}
-              className={`rounded-xl border bg-card shadow-sm transition-all overflow-hidden relative ${
+              className={`rounded-md border bg-card shadow-sm transition-all overflow-hidden relative ${
                 isActive
                   ? "border-emerald-500 ring-1 ring-emerald-500/30"
                   : "hover:border-border"
@@ -419,8 +419,8 @@ export default function NewFormPage() {
                   {/* Yes / No Preview */}
                   {question.type === "YES_NO" && (
                     <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                      <span className="px-4 py-1.5 rounded-full border bg-muted/30">Yes</span>
-                      <span className="px-4 py-1.5 rounded-full border bg-muted/30">No</span>
+                      <span className="px-4 py-1.5 rounded-sm border bg-muted/30">Yes</span>
+                      <span className="px-4 py-1.5 rounded-sm border bg-muted/30">No</span>
                     </div>
                   )}
 
@@ -598,7 +598,7 @@ export default function NewFormPage() {
         <Button
           onClick={addQuestion}
           variant="outline"
-          className="rounded-full border-dashed border-2 hover:border-emerald-500 hover:text-emerald-600 px-6 py-5 flex items-center gap-2 w-full sm:w-auto"
+          className="rounded-sm border-dashed border-2 hover:border-emerald-500 hover:text-emerald-600 px-6 py-5 flex items-center gap-2 w-full sm:w-auto"
         >
           <Plus className="h-4 w-4" />
           <span>Add Another Question</span>
@@ -606,7 +606,7 @@ export default function NewFormPage() {
         <Button
           onClick={handlePublish}
           disabled={saving}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-8 py-5 rounded-full shadow-sm flex items-center gap-2 w-full sm:w-auto"
+          className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-8 py-5 rounded-sm shadow-sm flex items-center gap-2 w-full sm:w-auto"
         >
           <Sparkles className="h-4 w-4" />
           <span>{saving ? "Publishing..." : "Publish & Share Form"}</span>
@@ -616,7 +616,7 @@ export default function NewFormPage() {
       {/* Post-Publish Success Modal */}
       {createdFormId && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-card border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-6 text-center animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-card border rounded-md max-w-md w-full p-6 shadow-2xl space-y-6 text-center animate-in fade-in zoom-in-95 duration-200">
             <div className="inline-flex p-4 rounded-full bg-emerald-500/10 text-emerald-600">
               <Sparkles className="h-10 w-10" />
             </div>

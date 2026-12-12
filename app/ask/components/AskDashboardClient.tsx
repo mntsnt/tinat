@@ -356,9 +356,9 @@ export function AskDashboardClient({
   if (!profile) {
     return (
       <div className="max-w-xl mx-auto px-4 py-12 sm:py-16">
-        <div className="bg-card border border-border/80 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6">
+        <div className="bg-card border border-border/80 rounded-md shadow-sm p-6 sm:p-8 space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto mb-2">
+            <div className="w-12 h-12 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto mb-2">
               <Sparkles className="w-6 h-6" />
             </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
@@ -374,7 +374,7 @@ export function AskDashboardClient({
               <label className="text-xs font-semibold text-foreground block mb-1">
                 Your Link Handle
               </label>
-              <div className="flex rounded-xl border border-input overflow-hidden bg-background focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-500">
+              <div className="flex rounded-md border border-input overflow-hidden bg-background focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-500">
                 <span className="bg-muted/60 px-3 py-2 text-xs text-muted-foreground font-mono flex items-center border-r border-border">
                   tinat.et/ask/
                 </span>
@@ -404,7 +404,7 @@ export function AskDashboardClient({
                 value={setupDisplayName}
                 onChange={(e) => setSetupDisplayName(e.target.value)}
                 placeholder="Dr. Mintesnot / Mintesnot L."
-                className="w-full rounded-xl border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                 required
                 maxLength={50}
               />
@@ -419,13 +419,13 @@ export function AskDashboardClient({
                 value={setupBio}
                 onChange={(e) => setSetupBio(e.target.value)}
                 placeholder="Ask me about my research, field surveys, or public health topics."
-                className="w-full rounded-xl border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
                 maxLength={200}
               />
             </div>
 
             {setupError && (
-              <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/20 text-xs text-destructive font-medium">
+              <div className="p-3 rounded-md bg-destructive/10 border border-destructive/20 text-xs text-destructive font-medium">
                 {setupError}
               </div>
             )}
@@ -433,7 +433,7 @@ export function AskDashboardClient({
             <button
               type="submit"
               disabled={isSavingSetup || setupUsername.length < 3}
-              className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {isSavingSetup ? (
                 <>
@@ -466,11 +466,11 @@ export function AskDashboardClient({
   return (
     <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
       {/* 1. Sleek Header & Profile Card */}
-      <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-6 shadow-2xs space-y-4 sm:space-y-5">
+      <div className="rounded-md border border-border/80 bg-card p-4 sm:p-6 shadow-2xs space-y-4 sm:space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           {/* Profile Identity */}
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-xl bg-emerald-600 text-white font-bold text-base flex items-center justify-center shadow-xs shrink-0">
+            <div className="w-12 h-12 rounded-md bg-emerald-600 text-white font-bold text-base flex items-center justify-center shadow-xs shrink-0">
               {initials}
             </div>
 
@@ -480,7 +480,7 @@ export function AskDashboardClient({
                   {profile.displayName || profile.username}
                 </h1>
                 <span
-                  className={`text-[9.5px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 ${
+                  className={`text-[9.5px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider shrink-0 ${
                     profile.isEnabled
                       ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
                       : "bg-amber-500/10 text-amber-600 border border-amber-500/20"
@@ -510,7 +510,7 @@ export function AskDashboardClient({
                 setEditAllowPublic(profile.allowPublicAnswers);
                 setEditModalOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border/80 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border/80 text-xs font-medium text-foreground hover:bg-muted transition-colors"
             >
               <Settings className="w-3.5 h-3.5 text-muted-foreground" />
               Settings
@@ -518,7 +518,7 @@ export function AskDashboardClient({
 
             <button
               onClick={handleToggleStatus}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors ${
                 profile.isEnabled
                   ? "border-amber-500/30 text-amber-600 hover:bg-amber-500/10"
                   : "border-emerald-500/30 text-emerald-600 hover:bg-emerald-500/10"
@@ -531,7 +531,7 @@ export function AskDashboardClient({
             <Link
               href={`/ask/${profile.username}`}
               target="_blank"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-2xs transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-2xs transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">View Public</span> Page
@@ -546,7 +546,7 @@ export function AskDashboardClient({
             <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider shrink-0 hidden sm:inline">
               Ask Link:
             </span>
-            <div className="flex items-center gap-1.5 rounded-xl border border-border/80 bg-muted/30 px-3 py-1.5 text-xs font-mono text-foreground min-w-0 max-w-full sm:max-w-md">
+            <div className="flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/30 px-3 py-1.5 text-xs font-mono text-foreground min-w-0 max-w-full sm:max-w-md">
               <span className="truncate">{askUrl}</span>
               <button
                 onClick={handleCopyLink}
@@ -606,7 +606,7 @@ export function AskDashboardClient({
 
       {/* 2. Compact 4-Metric Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-        <div className="rounded-xl border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
+        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
           <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
             Inbox (Unanswered)
           </span>
@@ -615,7 +615,7 @@ export function AskDashboardClient({
           </div>
         </div>
 
-        <div className="rounded-xl border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
+        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
           <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
             Answered
           </span>
@@ -624,7 +624,7 @@ export function AskDashboardClient({
           </div>
         </div>
 
-        <div className="rounded-xl border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
+        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
           <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
             Public Showcased
           </span>
@@ -633,7 +633,7 @@ export function AskDashboardClient({
           </div>
         </div>
 
-        <div className="rounded-xl border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
+        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
           <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
             Total Received
           </span>
@@ -647,7 +647,7 @@ export function AskDashboardClient({
       <div className="space-y-4">
         {/* Modern Segmented Control Header */}
         <div className="flex items-center justify-between border-b border-border/80 pb-2">
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-muted/40 border border-border/60">
+          <div className="flex items-center gap-1.5 p-1 rounded-md bg-muted/40 border border-border/60">
             <button
               onClick={() => setTab("unanswered")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
@@ -659,7 +659,7 @@ export function AskDashboardClient({
               <Inbox className="w-3.5 h-3.5" />
               <span>Inbox</span>
               {stats.unanswered > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
+                <span className="px-1.5 py-0.2 rounded-sm bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
                   {stats.unanswered}
                 </span>
               )}
@@ -676,7 +676,7 @@ export function AskDashboardClient({
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Answered</span>
               {stats.answered > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground text-[10px] font-bold">
+                <span className="px-1.5 py-0.2 rounded-sm bg-muted text-muted-foreground text-[10px] font-bold">
                   {stats.answered}
                 </span>
               )}
@@ -712,8 +712,8 @@ export function AskDashboardClient({
               Loading questions...
             </div>
           ) : questions.length === 0 ? (
-            <div className="py-14 text-center space-y-2.5 rounded-2xl border border-dashed border-border/80 bg-card p-6">
-              <div className="w-10 h-10 rounded-xl bg-muted/60 flex items-center justify-center text-muted-foreground mx-auto">
+            <div className="py-14 text-center space-y-2.5 rounded-md border border-dashed border-border/80 bg-card p-6">
+              <div className="w-10 h-10 rounded-md bg-muted/60 flex items-center justify-center text-muted-foreground mx-auto">
                 <MessageCircleQuestion className="w-5 h-5" />
               </div>
               <h3 className="text-sm font-semibold text-foreground">
@@ -727,7 +727,7 @@ export function AskDashboardClient({
               {tab === "unanswered" && (
                 <button
                   onClick={handleCopyLink}
-                  className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-xs hover:bg-emerald-700 transition-all"
+                  className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-emerald-600 text-white text-xs font-semibold shadow-xs hover:bg-emerald-700 transition-all"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   Copy Ask Link
@@ -741,7 +741,7 @@ export function AskDashboardClient({
               return (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-3 transition-colors hover:border-emerald-500/30"
+                  className="rounded-md border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-3 transition-colors hover:border-emerald-500/30"
                 >
                   {/* Question Header */}
                   <div className="flex items-center justify-between text-[11px] text-muted-foreground">
@@ -753,7 +753,7 @@ export function AskDashboardClient({
                   </div>
 
                   {/* Question Body */}
-                  <div className="p-3.5 rounded-xl bg-muted/30 border border-border/50 text-sm font-medium text-foreground leading-relaxed">
+                  <div className="p-3.5 rounded-md bg-muted/30 border border-border/50 text-sm font-medium text-foreground leading-relaxed">
                     &ldquo;{q.questionText}&rdquo;
                   </div>
 
@@ -777,7 +777,7 @@ export function AskDashboardClient({
                         value={answerDraft}
                         onChange={(e) => setAnswerDraft(e.target.value)}
                         placeholder="Write your answer clearly..."
-                        className="w-full rounded-xl border border-input p-3 bg-background text-base sm:text-xs leading-relaxed text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
+                        className="w-full rounded-md border border-input p-3 bg-background text-base sm:text-xs leading-relaxed text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
                         maxLength={1000}
                         autoFocus
                       />
@@ -932,7 +932,7 @@ export function AskDashboardClient({
       {/* 5. Profile Edit Modal */}
       {editModalOpen && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-3">
-          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xl space-y-4 animate-in slide-in-from-bottom-3">
+          <div className="w-full max-w-md rounded-md border border-border bg-card p-5 sm:p-6 shadow-xl space-y-4 animate-in slide-in-from-bottom-3">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <h3 className="text-sm font-bold text-foreground">Ask Profile Settings</h3>
               <button
@@ -952,7 +952,7 @@ export function AskDashboardClient({
                   type="text"
                   value={editDisplayName}
                   onChange={(e) => setEditDisplayName(e.target.value)}
-                  className="w-full rounded-xl border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   required
                   maxLength={50}
                 />
@@ -964,12 +964,12 @@ export function AskDashboardClient({
                   rows={2}
                   value={editBio}
                   onChange={(e) => setEditBio(e.target.value)}
-                  className="w-full rounded-xl border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
+                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
                   maxLength={200}
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl border border-border/80 bg-muted/20">
+              <div className="flex items-center justify-between p-3 rounded-md border border-border/80 bg-muted/20">
                 <div>
                   <p className="text-xs font-semibold text-foreground">Public Answers</p>
                   <p className="text-[11px] text-muted-foreground">

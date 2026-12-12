@@ -29,7 +29,7 @@ export function StudyShareLink({ studyId }: StudyShareLinkProps) {
   };
 
   return (
-    <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 sm:p-5">
+    <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-4 sm:p-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">

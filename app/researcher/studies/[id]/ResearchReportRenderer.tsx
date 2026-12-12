@@ -789,7 +789,7 @@ function ReportTableCard({
   }
 
   return (
-    <div className="my-4 w-full overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+    <div className="my-4 w-full overflow-hidden rounded-md border border-border bg-card shadow-xs">
       {/* Table Card Header Toolbar */}
       <div className="flex items-center justify-between border-b border-border/70 bg-muted/30 px-3.5 py-2">
         <div className="flex items-center gap-2">
@@ -952,7 +952,7 @@ export function ResearchReportRenderer({
             return (
               <div
                 key={idx}
-                className="my-3 py-3 px-4 rounded-xl border border-border/80 bg-muted/20 text-center font-serif text-sm sm:text-base text-foreground overflow-x-auto shadow-2xs"
+                className="my-3 py-3 px-4 rounded-md border border-border/80 bg-muted/20 text-center font-serif text-sm sm:text-base text-foreground overflow-x-auto shadow-2xs"
               >
                 {renderMathInline(block.math, `block_math_${idx}`)}
               </div>
@@ -1008,7 +1008,7 @@ export function ResearchReportRenderer({
             return (
               <pre
                 key={idx}
-                className="my-3 overflow-x-auto rounded-xl border border-border bg-muted/40 p-3.5 font-mono text-xs text-foreground shadow-xs"
+                className="my-3 overflow-x-auto rounded-md border border-border bg-muted/40 p-3.5 font-mono text-xs text-foreground shadow-xs"
               >
                 <code>{block.code}</code>
               </pre>

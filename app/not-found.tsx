@@ -4,7 +4,7 @@ import { Home, ArrowLeft } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 py-16 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-black text-white font-bold text-2xl shadow-md mb-6">
+      <div className="flex h-12 w-12 items-center justify-center rounded-md bg-black text-white font-bold text-2xl shadow-md mb-6">
         T
       </div>
 

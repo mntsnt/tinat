@@ -63,7 +63,7 @@ export function PolicyAcceptanceBanner({
   return (
     <div className="space-y-4 my-6">
       {/* Lawyer Review Alert */}
-      <div className="p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-200 flex items-start gap-3">
+      <div className="p-4 rounded-md border border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-200 flex items-start gap-3">
         <AlertTriangle className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />
         <div className="text-xs sm:text-sm">
           <strong className="font-semibold block mb-0.5">
@@ -77,7 +77,7 @@ export function PolicyAcceptanceBanner({
 
       {/* Acceptance state for logged in researchers/users */}
       {isAuthenticated && policyKey !== "privacy" && (
-        <div className="p-4 rounded-xl border border-border bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 rounded-md border border-border bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             {acceptedAt ? (
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />

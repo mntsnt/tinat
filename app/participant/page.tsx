@@ -154,7 +154,7 @@ export default async function ParticipantDashboard() {
           <Card className="border-border hover:border-primary/40 transition-colors p-1">
             <CardContent className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <div className="rounded-xl bg-emerald-600/15 p-2.5 text-emerald-700 dark:text-emerald-300 shrink-0">
+                <div className="rounded-md bg-emerald-600/15 p-2.5 text-emerald-700 dark:text-emerald-300 shrink-0">
                   <GraduationCap className="h-6 w-6" />
                 </div>
                 <div>

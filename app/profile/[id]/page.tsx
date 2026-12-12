@@ -125,7 +125,7 @@ export default async function ProfilePage({
                       {user.name}
                     </h1>
                     {user.username && (
-                      <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 font-mono bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
+                      <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 font-mono bg-emerald-500/10 px-2.5 py-0.5 rounded-sm">
                         @{user.username}
                       </span>
                     )}
@@ -284,7 +284,7 @@ export default async function ProfilePage({
         )}
 
         {user.role !== "RESEARCHER" && (
-          <section className="mt-8 rounded-xl border border-border bg-card p-5 sm:p-6">
+          <section className="mt-8 rounded-md border border-border bg-card p-5 sm:p-6">
             <div className="flex items-start gap-3">
               <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-700 dark:text-emerald-400">
                 <UserRound className="h-5 w-5" />

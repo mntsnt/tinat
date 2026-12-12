@@ -201,7 +201,7 @@ function VerifyEmailContent() {
           <TinatLogo size={30} showText variant="color" />
         </Link>
         <div className="flex items-center gap-3">
-          <span className="hidden items-center gap-1.5 rounded-full border border-emerald-700/15 bg-background/70 px-3 py-1.5 text-xs font-medium text-emerald-800 dark:border-emerald-300/20 dark:text-emerald-300 sm:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-sm border border-emerald-700/15 bg-background/70 px-3 py-1.5 text-xs font-medium text-emerald-800 dark:border-emerald-300/20 dark:text-emerald-300 sm:inline-flex">
             <ShieldCheck className="h-3.5 w-3.5" />
             Secure account verification
           </span>
@@ -211,7 +211,7 @@ function VerifyEmailContent() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-8 px-4 pb-10 pt-2 sm:px-6 lg:min-h-[calc(100vh-78px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:px-8">
         <section className="hidden lg:block">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-3.5 py-1.5 text-xs font-semibold text-primary">
+          <div className="inline-flex items-center gap-2 rounded-sm border border-primary/15 bg-primary/5 px-3.5 py-1.5 text-xs font-semibold text-primary">
             <MailCheck className="h-4 w-4" />
             YOUR ACCOUNT, ONE LAST STEP
           </div>
@@ -222,9 +222,9 @@ function VerifyEmailContent() {
             Verify your email to secure your account and continue to Tinat&apos;s health research community.
           </p>
 
-          <div className="mt-8 rounded-2xl border border-border/80 bg-card/90 p-5 shadow-lg shadow-emerald-950/[0.04]">
+          <div className="mt-8 rounded-md border border-border/80 bg-card/90 p-5 shadow-lg shadow-emerald-950/[0.04]">
             <div className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                 <KeyRound className="h-5 w-5" />
               </span>
               <div>
@@ -242,7 +242,7 @@ function VerifyEmailContent() {
         </section>
 
         <div className="mx-auto w-full max-w-xl">
-          <Card className="overflow-hidden rounded-2xl border-border/80 bg-card/95 shadow-xl shadow-emerald-950/[0.07]">
+          <Card className="overflow-hidden rounded-md border-border/80 bg-card/95 shadow-xl shadow-emerald-950/[0.07]">
             <div className="h-1 w-full bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-400" />
 
             {!success && (
@@ -253,7 +253,7 @@ function VerifyEmailContent() {
 
             {tokenVerifying && !success ? (
               <div role="status" className="px-6 py-14 text-center sm:px-10">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-md bg-primary/10 text-primary">
                   <Loader2 className="h-7 w-7 animate-spin" />
                 </span>
                 <h2 className="mt-5 text-xl font-bold tracking-tight text-foreground">
@@ -266,10 +266,10 @@ function VerifyEmailContent() {
             ) : success ? (
               <div>
                 <CardHeader className="items-center px-6 pb-3 pt-9 text-center sm:px-10">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                     <CheckCircle2 className="h-9 w-9" />
                   </span>
-                  <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                  <span className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Email confirmed
                   </span>
@@ -294,7 +294,7 @@ function VerifyEmailContent() {
                 <CardFooter className="flex-col px-6 pb-8 pt-5 sm:px-10">
                   <Button
                     onClick={() => router.replace(loginHref)}
-                    className="h-11 w-full rounded-xl"
+                    className="h-11 w-full rounded-md"
                   >
                     Continue to sign in
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -304,7 +304,7 @@ function VerifyEmailContent() {
             ) : (
               <div>
                 <CardHeader className="items-start px-6 pb-4 pt-5 text-left sm:px-8">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-md bg-primary/10 text-primary">
                     <MailCheck className="h-5 w-5" />
                   </span>
                   <CardTitle className="mt-2 text-2xl font-bold tracking-tight text-foreground">
@@ -318,7 +318,7 @@ function VerifyEmailContent() {
                 <form onSubmit={handleVerify}>
                   <CardContent className="space-y-5 px-6 sm:px-8">
                     {deliveryWarning && (
-                      <div role="status" className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/5 p-3.5 text-sm text-amber-800 dark:text-amber-300">
+                      <div role="status" className="flex items-start gap-2.5 rounded-md border border-amber-500/25 bg-amber-500/5 p-3.5 text-sm text-amber-800 dark:text-amber-300">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                         <p className="leading-5">
                           Tinat couldn&apos;t deliver your first email yet. Check your spam folder, or request a new code below.
@@ -327,14 +327,14 @@ function VerifyEmailContent() {
                     )}
 
                     {resendSuccess && (
-                      <div role="status" className="flex items-start gap-2.5 rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-3.5 text-sm text-emerald-800 dark:text-emerald-300">
+                      <div role="status" className="flex items-start gap-2.5 rounded-md border border-emerald-500/25 bg-emerald-500/5 p-3.5 text-sm text-emerald-800 dark:text-emerald-300">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                         <p className="leading-5">A fresh verification code is on its way to your inbox.</p>
                       </div>
                     )}
 
                     {error && (
-                      <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-destructive/20 bg-destructive/5 p-3.5 text-sm text-destructive">
+                      <div role="alert" className="flex items-start gap-2.5 rounded-md border border-destructive/20 bg-destructive/5 p-3.5 text-sm text-destructive">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                         <p className="leading-5">{error}</p>
                       </div>
@@ -348,7 +348,7 @@ function VerifyEmailContent() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="h-11 rounded-xl"
+                      className="h-11 rounded-md"
                     />
 
                     <div>
@@ -366,7 +366,7 @@ function VerifyEmailContent() {
                         placeholder="000000"
                         value={code}
                         onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                        className="flex h-14 w-full rounded-xl border border-input bg-background px-3 py-2 text-center font-mono text-2xl font-bold tracking-[0.65em] text-foreground placeholder:text-muted-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors"
+                        className="flex h-14 w-full rounded-md border border-input bg-background px-3 py-2 text-center font-mono text-2xl font-bold tracking-[0.65em] text-foreground placeholder:text-muted-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors"
                         required
                       />
                       <p id="verification-code-help" className="mt-2 text-xs leading-5 text-muted-foreground">
@@ -376,7 +376,7 @@ function VerifyEmailContent() {
                   </CardContent>
 
                   <CardFooter className="flex-col gap-5 px-6 pb-7 pt-1 sm:px-8">
-                    <Button type="submit" className="h-11 w-full rounded-xl" isLoading={loading}>
+                    <Button type="submit" className="h-11 w-full rounded-md" isLoading={loading}>
                       {loading ? "Verifying..." : "Verify email"}
                       {!loading && <ArrowRight className="ml-2 h-4 w-4" />}
                     </Button>

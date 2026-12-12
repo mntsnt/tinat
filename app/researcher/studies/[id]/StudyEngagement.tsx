@@ -71,7 +71,7 @@ export function StudyEngagement({
   }
 
   return (
-    <section className="rounded-xl border border-border bg-card p-4 sm:p-5" aria-label="Study discussion and reactions">
+    <section className="rounded-md border border-border bg-card p-4 sm:p-5" aria-label="Study discussion and reactions">
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <button
           type="button"

@@ -50,7 +50,7 @@ export function Footer() {
               Ethiopia&apos;s academic research platform for verified health surveys, observational data collection, and collaborative investigations.
             </p>
             <div className="pt-2 flex items-center gap-3 text-xs text-muted-foreground dark:text-neutral-400">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-medium">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 Active Platform
               </span>
@@ -175,7 +175,7 @@ export function Footer() {
         </div>
 
         {/* Medical & Institutional Disclaimer Notice */}
-        <div className="py-4 px-5 rounded-xl border border-border bg-card text-muted-foreground dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400 mb-8 text-xs leading-relaxed flex flex-col sm:flex-row items-start sm:items-center gap-3 shadow-sm">
+        <div className="py-4 px-5 rounded-md border border-border bg-card text-muted-foreground dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400 mb-8 text-xs leading-relaxed flex flex-col sm:flex-row items-start sm:items-center gap-3 shadow-sm">
           <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
           <p>
             <strong className="text-foreground dark:text-neutral-200">Ethical Research Invariant:</strong> Tinat facilitates academic health surveys, questionnaires, and observational research. Tinat does not provide medical diagnosis, treatment, or clinical trials. Platform verification does not replace independent Institutional Review Board (IRB) approval.

@@ -819,7 +819,7 @@ export function DataVisualizationStudio({
   return (
     <div className="space-y-6">
       {/* ── Studio Header & Sub-Navigation ──────────────────────── */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-2xl bg-card border border-border shadow-xs">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-md bg-card border border-border shadow-xs">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="h-7 w-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">
@@ -864,7 +864,7 @@ export function DataVisualizationStudio({
             <summary className="cursor-pointer list-none rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
               Advanced analysis
             </summary>
-            <div className="absolute right-0 z-10 mt-2 flex min-w-52 flex-col gap-1 rounded-xl border border-border bg-card p-2 shadow-lg">
+            <div className="absolute right-0 z-10 mt-2 flex min-w-52 flex-col gap-1 rounded-md border border-border bg-card p-2 shadow-lg">
               <button
                 onClick={() => setActiveTab("contingency")}
                 className="flex items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
@@ -883,7 +883,7 @@ export function DataVisualizationStudio({
           </details>
 
           {activeTab === "charts" && (
-            <div className="flex items-center p-1 rounded-xl bg-muted/60 border border-border text-xs font-medium">
+            <div className="flex items-center p-1 rounded-md bg-muted/60 border border-border text-xs font-medium">
               <button
                 onClick={() => setMetricDisplay("percent")}
                 className={`px-2.5 py-1.5 rounded-lg transition-all ${
@@ -921,7 +921,7 @@ export function DataVisualizationStudio({
 
       {/* ── Active Cohort Filter Pill ──────────────────────────── */}
       {filterQuestionId && filterValue && (
-        <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs">
+        <div className="flex items-center justify-between p-3 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs">
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>
@@ -1003,7 +1003,7 @@ export function DataVisualizationStudio({
 
                   <CardContent className="pt-4 space-y-4">
                     {/* Summary Statistics */}
-                    <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-muted/30 border border-border">
+                    <div className="grid grid-cols-2 gap-3 p-3 rounded-md bg-muted/30 border border-border">
                       <div className="text-center">
                         <span className="text-[10px] uppercase font-bold text-muted-foreground">Cohort Mean (μ)</span>
                         <div className="text-xl font-bold text-foreground mt-0.5">{stats.mean}</div>
@@ -1071,7 +1071,7 @@ export function DataVisualizationStudio({
                   </CardHeader>
 
                   <CardContent className="pt-4">
-                    <div className="grid grid-cols-4 gap-2.5 p-3 rounded-xl bg-muted/30 border border-border text-center">
+                    <div className="grid grid-cols-4 gap-2.5 p-3 rounded-md bg-muted/30 border border-border text-center">
                       <div>
                         <span className="text-[10px] uppercase font-bold text-muted-foreground">Min</span>
                         <div className="text-lg font-bold text-foreground mt-0.5">{stats.min}</div>
@@ -1160,7 +1160,7 @@ export function DataVisualizationStudio({
               <>
                 {/* Significance Summary Banner */}
                 <div
-                  className={`p-4 rounded-xl border flex items-start gap-3.5 ${
+                  className={`p-4 rounded-md border flex items-start gap-3.5 ${
                     contingencyResult.isSignificant
                       ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-200"
                       : "bg-muted/40 border-border text-foreground"
@@ -1199,7 +1199,7 @@ export function DataVisualizationStudio({
                 <p className="mb-2 text-xs text-muted-foreground">
                   Cell shading shows each response as a share of its row.
                 </p>
-                <div className="overflow-x-auto rounded-xl border border-border">
+                <div className="overflow-x-auto rounded-md border border-border">
                   <table className="w-full text-sm text-left border-collapse">
                     <thead className="bg-muted/50 border-b border-border text-xs uppercase font-semibold text-muted-foreground">
                       <tr>
@@ -1292,7 +1292,7 @@ export function DataVisualizationStudio({
 
           <CardContent className="pt-6 space-y-6">
             {/* Simulation Controls */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-muted/30 border border-border">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-md bg-muted/30 border border-border">
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs font-semibold">
                   <span>Anticipated Effect Size (Cohen&rsquo;s d):</span>
@@ -1363,7 +1363,7 @@ export function DataVisualizationStudio({
 
             {/* Verdict Card */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-3 rounded-xl border border-border bg-card text-center">
+              <div className="p-3 rounded-md border border-border bg-card text-center">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground">Current Statistical Power</span>
                 <div
                   className={`text-2xl font-bold mt-1 ${
@@ -1379,13 +1379,13 @@ export function DataVisualizationStudio({
                 <span className="text-[10px] text-muted-foreground">with N = {rawN} participants</span>
               </div>
 
-              <div className="p-3 rounded-xl border border-border bg-card text-center">
+              <div className="p-3 rounded-md border border-border bg-card text-center">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground">Required Sample Size (N)</span>
                 <div className="text-2xl font-bold text-primary mt-1">{powerCurveData.requiredN}</div>
                 <span className="text-[10px] text-muted-foreground">for {Math.round(targetPower * 100)}% power at d = {effectSize}</span>
               </div>
 
-              <div className="p-3 rounded-xl border border-border bg-card text-center">
+              <div className="p-3 rounded-md border border-border bg-card text-center">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground">Study Power Status</span>
                 <div className="text-sm font-bold mt-2">
                   {rawN >= powerCurveData.requiredN ? (
@@ -1407,7 +1407,7 @@ export function DataVisualizationStudio({
             </div>
 
             {/* Interactive SVG Power Curve */}
-            <div className="p-4 rounded-xl border border-border bg-card">
+            <div className="p-4 rounded-md border border-border bg-card">
               <h4 className="text-xs font-bold text-foreground mb-3 flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-primary" />
                 Power vs. Sample Size Curve (α = {alphaLevel}, d = {effectSize})

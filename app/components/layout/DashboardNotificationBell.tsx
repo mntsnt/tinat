@@ -156,7 +156,7 @@ export function DashboardNotificationBell() {
       </button>
 
       {isOpen && (
-        <div className="fixed inset-x-3 top-14 z-50 overflow-hidden rounded-xl border border-border bg-card shadow-2xl animate-in fade-in-95 slide-in-from-top-2 duration-150 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96">
+        <div className="fixed inset-x-3 top-14 z-50 overflow-hidden rounded-md border border-border bg-card shadow-2xl animate-in fade-in-95 slide-in-from-top-2 duration-150 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/30">
             <div className="flex items-center gap-2">
@@ -164,7 +164,7 @@ export function DashboardNotificationBell() {
                 Notifications
               </span>
               {unreadCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                   {unreadCount} new
                 </span>
               )}

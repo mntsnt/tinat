@@ -80,7 +80,7 @@ export function AdminModerationList({ initialReports }: { initialReports: Report
   return (
     <div className="space-y-4">
       {reports.length === 0 ? (
-        <div className="p-8 rounded-2xl border border-border bg-card text-center text-xs text-muted-foreground">
+        <div className="p-8 rounded-md border border-border bg-card text-center text-xs text-muted-foreground">
           No moderation reports currently recorded.
         </div>
       ) : (
@@ -95,7 +95,7 @@ export function AdminModerationList({ initialReports }: { initialReports: Report
           return (
             <div
               key={report.id}
-              className={`rounded-2xl border p-5 transition-all space-y-4 ${
+              className={`rounded-md border p-5 transition-all space-y-4 ${
                 isOverdue
                   ? "border-destructive/40 bg-destructive/5"
                   : report.status === "RESOLVED"
@@ -106,7 +106,7 @@ export function AdminModerationList({ initialReports }: { initialReports: Report
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-3">
                 <div className="flex items-center gap-2">
                   <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-sm text-xs font-semibold ${
                       report.status === "OPEN"
                         ? "bg-blue-500/10 text-blue-600 dark:text-blue-400"
                         : report.status === "INVESTIGATING"
@@ -153,7 +153,7 @@ export function AdminModerationList({ initialReports }: { initialReports: Report
                   )}
                 </div>
 
-                <div className="space-y-2 p-3 rounded-xl border border-border bg-muted/20 text-xs">
+                <div className="space-y-2 p-3 rounded-md border border-border bg-muted/20 text-xs">
                   <div>
                     <span className="text-muted-foreground block">Reporter:</span>
                     <span className="font-medium text-foreground">
@@ -204,7 +204,7 @@ export function AdminModerationList({ initialReports }: { initialReports: Report
 
               {/* Action Sub-Panel */}
               {isActionOpen && (
-                <div className="p-4 rounded-xl border border-primary/30 bg-primary/5 space-y-3 mt-3">
+                <div className="p-4 rounded-md border border-primary/30 bg-primary/5 space-y-3 mt-3">
                   <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider">
                     Moderation Triage & Decision
                   </h4>

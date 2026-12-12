@@ -636,8 +636,8 @@ export default function FieldCollectionPage() {
   if (!study) {
     return (
       <div className="relative h-full w-full flex flex-col items-center justify-center p-6 text-center bg-background">
-        <div className="max-w-md w-full space-y-4 rounded-3xl border border-border bg-card p-8 shadow-xl">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+        <div className="max-w-md w-full space-y-4 rounded-md border border-border bg-card p-8 shadow-xl">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-md bg-destructive/10 text-destructive">
             <AlertCircle className="h-7 w-7" />
           </div>
           <h1 className="text-lg font-bold text-foreground">Study Unavailable</h1>
@@ -647,7 +647,7 @@ export default function FieldCollectionPage() {
           <button
             type="button"
             onClick={() => router.push("/collector/dashboard")}
-            className="w-full rounded-xl bg-emerald-600 py-3 text-xs font-semibold text-white hover:bg-emerald-700 transition"
+            className="w-full rounded-md bg-emerald-600 py-3 text-xs font-semibold text-white hover:bg-emerald-700 transition"
           >
             Return to Dashboard
           </button>
@@ -673,7 +673,7 @@ export default function FieldCollectionPage() {
   if (isSuccess) {
     return (
       <div className="relative h-full w-full flex flex-col items-center justify-center bg-background p-4 sm:p-6">
-        <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-2xl text-center space-y-6 animate-in zoom-in-95 duration-200">
+        <div className="w-full max-w-lg rounded-md border border-border bg-card p-6 sm:p-8 shadow-2xl text-center space-y-6 animate-in zoom-in-95 duration-200">
           <div className="relative mx-auto w-20 h-20">
             <div className="absolute -inset-3 rounded-full bg-emerald-500/20 blur-xl animate-pulse" />
             <div className="relative w-20 h-20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center shadow-xs">
@@ -690,7 +690,7 @@ export default function FieldCollectionPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-border/70 bg-muted/30 p-3.5 text-xs text-foreground font-mono">
+          <div className="rounded-md border border-border/70 bg-muted/30 p-3.5 text-xs text-foreground font-mono">
             <span>Study: {study.title}</span>
           </div>
 
@@ -698,7 +698,7 @@ export default function FieldCollectionPage() {
             <button
               type="button"
               onClick={handleStartAnother}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 py-3.5 text-xs sm:text-sm font-bold text-white hover:from-emerald-700 hover:to-teal-700 transition shadow-md shadow-emerald-500/20 active:scale-[0.99]"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 py-3.5 text-xs sm:text-sm font-bold text-white hover:from-emerald-700 hover:to-teal-700 transition shadow-md shadow-emerald-500/20 active:scale-[0.99]"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Collect Next Household Interview</span>
@@ -706,7 +706,7 @@ export default function FieldCollectionPage() {
             <button
               type="button"
               onClick={() => router.push("/collector/dashboard")}
-              className="w-full rounded-xl border border-border bg-background py-3 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted transition"
+              className="w-full rounded-md border border-border bg-background py-3 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted transition"
             >
               Return to Dashboard
             </button>
@@ -731,7 +731,7 @@ export default function FieldCollectionPage() {
               <ChevronLeft className="w-4 h-4" />
               <span>Dashboard</span>
             </button>
-            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-3 py-1 rounded-sm border border-emerald-500/20">
               Field Collection Mode
             </span>
           </header>
@@ -739,7 +739,7 @@ export default function FieldCollectionPage() {
           {/* Scrollable Consent Body */}
           <main className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-10 space-y-6 max-w-2xl mx-auto w-full touch-pan-y overscroll-y-auto [scrollbar-gutter:stable]">
             <div className="text-center space-y-3">
-              <div className="w-16 h-16 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center mx-auto shadow-xs">
+              <div className="w-16 h-16 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-md flex items-center justify-center mx-auto shadow-xs">
                 <ShieldCheck className="w-8 h-8" />
               </div>
               <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground">
@@ -750,7 +750,7 @@ export default function FieldCollectionPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-muted/20 p-5 space-y-3 text-xs sm:text-sm text-foreground/90 leading-relaxed">
+            <div className="rounded-md border border-border bg-muted/20 p-5 space-y-3 text-xs sm:text-sm text-foreground/90 leading-relaxed">
               <p className="font-bold text-foreground">
                 Study: {study.title}
               </p>
@@ -764,18 +764,18 @@ export default function FieldCollectionPage() {
             </div>
 
             {/* Study Sections Overview */}
-            <div className="rounded-2xl border border-border p-4 bg-background space-y-2.5">
+            <div className="rounded-md border border-border p-4 bg-background space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-foreground uppercase tracking-wider block">
                   Questionnaire Sections ({sections.length} Parts &bull; {questions.length} Indicators)
                 </span>
-                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
                   Real-Time Logic Active
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {sections.map((s, idx) => (
-                  <div key={idx} className="flex items-center gap-2 p-2 rounded-xl bg-muted/40 border border-border/60">
+                  <div key={idx} className="flex items-center gap-2 p-2 rounded-md bg-muted/40 border border-border/60">
                     <span className="font-bold text-emerald-600 shrink-0">{s.part}</span>
                     <span className="text-muted-foreground truncate">{s.title}</span>
                   </div>
@@ -783,7 +783,7 @@ export default function FieldCollectionPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-900 dark:text-amber-200 flex gap-3">
+            <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-900 dark:text-amber-200 flex gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-amber-600" />
               <p className="leading-relaxed">
                 Ensure verbal or written consent is explicitly granted by the household head or authorized representative before recording data.
@@ -800,7 +800,7 @@ export default function FieldCollectionPage() {
                   setConsentGiven(true);
                   setCurrentStep(0);
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 py-3.5 text-xs sm:text-sm font-bold text-white hover:from-emerald-700 hover:to-teal-700 transition shadow-md shadow-emerald-500/20 active:scale-[0.99]"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 py-3.5 text-xs sm:text-sm font-bold text-white hover:from-emerald-700 hover:to-teal-700 transition shadow-md shadow-emerald-500/20 active:scale-[0.99]"
               >
                 <span>{t.agree}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -828,7 +828,7 @@ export default function FieldCollectionPage() {
               <span>Back to Edit</span>
             </button>
             <div className="flex items-center gap-2">
-              <span className="text-xs sm:text-sm font-bold text-emerald-600 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+              <span className="text-xs sm:text-sm font-bold text-emerald-600 bg-emerald-500/10 px-3 py-1 rounded-sm border border-emerald-500/20">
                 {answeredCount} / {questions.length} Verified ({progressPercent}%)
               </span>
             </div>
@@ -846,7 +846,7 @@ export default function FieldCollectionPage() {
             </div>
 
             {errorMessage && (
-              <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3.5 text-xs text-destructive font-medium flex items-center gap-2">
+              <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3.5 text-xs text-destructive font-medium flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -862,7 +862,7 @@ export default function FieldCollectionPage() {
                 }).length;
 
                 return (
-                  <div key={sIdx} className="rounded-2xl border border-border bg-muted/15 p-4 sm:p-5 space-y-3">
+                  <div key={sIdx} className="rounded-md border border-border bg-muted/15 p-4 sm:p-5 space-y-3">
                     <div className="flex items-center justify-between gap-3 border-b border-border/70 pb-3">
                       <div>
                         <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
@@ -872,7 +872,7 @@ export default function FieldCollectionPage() {
                           {section.title}
                         </h3>
                       </div>
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-muted border border-border text-foreground shrink-0">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-sm bg-muted border border-border text-foreground shrink-0">
                         {sectionAnswered} / {sectionQuestions.length}
                       </span>
                     </div>
@@ -905,7 +905,7 @@ export default function FieldCollectionPage() {
                           <div
                             key={question.id}
                             onClick={() => setCurrentStep(globalIndex)}
-                            className={`group cursor-pointer rounded-xl border p-3.5 transition flex flex-col justify-between gap-2 shadow-xs ${
+                            className={`group cursor-pointer rounded-md border p-3.5 transition flex flex-col justify-between gap-2 shadow-xs ${
                               skipStatus.skipped
                                 ? "border-dashed border-border/60 bg-muted/30 opacity-75"
                                 : "border-border/80 bg-card hover:border-emerald-500/50"
@@ -971,7 +971,7 @@ export default function FieldCollectionPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(questions.length - 1)}
-              className="rounded-xl border border-border bg-background px-5 py-3 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted transition"
+              className="rounded-md border border-border bg-background px-5 py-3 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted transition"
             >
               Back
             </button>
@@ -979,7 +979,7 @@ export default function FieldCollectionPage() {
               type="button"
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 py-3.5 text-xs sm:text-sm font-bold text-white transition shadow-md shadow-emerald-500/20 ${
+              className={`flex-1 inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 py-3.5 text-xs sm:text-sm font-bold text-white transition shadow-md shadow-emerald-500/20 ${
                 isSubmitting ? "opacity-50 cursor-wait" : "hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99]"
               }`}
             >
@@ -1087,7 +1087,7 @@ export default function FieldCollectionPage() {
                 </div>
 
                 {/* Compact Grid of Question Chips */}
-                <div className="grid grid-cols-5 gap-1.5 p-1.5 rounded-xl bg-muted/30 border border-border/50">
+                <div className="grid grid-cols-5 gap-1.5 p-1.5 rounded-md bg-muted/30 border border-border/50">
                   {sectionQuestions.map((sq: any, offset: number) => {
                     const idx = section.start + offset;
                     const isCurrent = currentStep === idx;
@@ -1140,7 +1140,7 @@ export default function FieldCollectionPage() {
           <button
             type="button"
             onClick={() => setCurrentStep(questions.length)}
-            className="w-full py-2.5 rounded-xl border border-border bg-background text-xs font-bold text-foreground hover:bg-muted transition flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-md border border-border bg-background text-xs font-bold text-foreground hover:bg-muted transition flex items-center justify-center gap-1.5"
           >
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>Review All Responses ({answeredCount}/{questions.length})</span>
@@ -1160,7 +1160,7 @@ export default function FieldCollectionPage() {
             <button
               type="button"
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="hidden lg:flex p-2 text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted transition"
+              className="hidden lg:flex p-2 text-muted-foreground hover:text-foreground rounded-md hover:bg-muted transition"
               title={sidebarOpen ? "Hide Outline Sidebar" : "Show Outline Sidebar"}
             >
               {sidebarOpen ? <PanelLeftClose className="w-5 h-5" /> : <PanelLeftOpen className="w-5 h-5 text-emerald-600" />}
@@ -1170,7 +1170,7 @@ export default function FieldCollectionPage() {
             <button
               type="button"
               onClick={handlePrev}
-              className="p-2 -ml-1 text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted transition shrink-0"
+              className="p-2 -ml-1 text-muted-foreground hover:text-foreground rounded-md hover:bg-muted transition shrink-0"
               aria-label="Previous question"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -1203,7 +1203,7 @@ export default function FieldCollectionPage() {
 
           {/* Right: Step Counter, Exit */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div className="hidden sm:inline-flex items-center rounded-full border border-border bg-muted/50 px-2.5 py-1 text-[11px] font-semibold text-muted-foreground" role="status" aria-live="polite">
+            <div className="hidden sm:inline-flex items-center rounded-sm border border-border bg-muted/50 px-2.5 py-1 text-[11px] font-semibold text-muted-foreground" role="status" aria-live="polite">
               {syncStatus === "SYNCED" ? "Synced" : syncStatus === "OFFLINE" ? "Offline" : syncStatus === "PENDING" ? "Pending" : syncStatus === "SYNCING" ? "Syncing" : "Sync failed"}
             </div>
             {syncStatus === "FAILED" && (
@@ -1211,7 +1211,7 @@ export default function FieldCollectionPage() {
                 Retry
               </button>
             )}
-            <div className="hidden md:flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-500/20">
+            <div className="hidden md:flex items-center gap-1 px-3 py-1 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-500/20">
               <span>{answeredCount}</span>
               <span className="text-muted-foreground font-normal">/</span>
               <span className="text-muted-foreground font-normal">{questions.length} Verified</span>
@@ -1228,7 +1228,7 @@ export default function FieldCollectionPage() {
                 }
               }}
               title="Exit to Dashboard"
-              className="inline-flex items-center gap-1.5 p-2 text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted transition shrink-0"
+              className="inline-flex items-center gap-1.5 p-2 text-muted-foreground hover:text-foreground rounded-md hover:bg-muted transition shrink-0"
             >
               <LogOut className="w-4 h-4" />
               <span className="hidden sm:inline text-xs font-semibold">Exit</span>
@@ -1248,7 +1248,7 @@ export default function FieldCollectionPage() {
         <main className="flex-1 min-h-0 overflow-y-auto px-4 py-5 sm:px-10 sm:py-8 touch-pan-y overscroll-y-auto pb-32 [scrollbar-gutter:stable]">
           <div className="max-w-3xl xl:max-w-4xl mx-auto space-y-6">
             {errorMessage && (
-              <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive flex items-center gap-2">
+              <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -1290,12 +1290,12 @@ export default function FieldCollectionPage() {
             {/* REAL-TIME LOGIC SKIP BANNER OR QUESTION INPUT              */}
             {/* ========================================================== */}
             {currentSkip.skipped ? (
-              <div className="rounded-3xl border-2 border-dashed border-amber-500/30 bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent p-6 sm:p-8 text-center space-y-4 max-w-xl mx-auto my-6 animate-in zoom-in-95 duration-200 shadow-sm">
-                <div className="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto shadow-xs">
+              <div className="rounded-md border-2 border-dashed border-amber-500/30 bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent p-6 sm:p-8 text-center space-y-4 max-w-xl mx-auto my-6 animate-in zoom-in-95 duration-200 shadow-sm">
+                <div className="w-14 h-14 rounded-md bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto shadow-xs">
                   <Sparkles className="w-7 h-7" />
                 </div>
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-500/20 px-3 py-1 rounded-full border border-amber-500/30 inline-block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-500/20 px-3 py-1 rounded-sm border border-amber-500/30 inline-block">
                     Real-Time Logic Branch
                   </span>
                   <h3 className="text-base sm:text-lg font-bold text-foreground">
@@ -1309,7 +1309,7 @@ export default function FieldCollectionPage() {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-500/20 hover:from-emerald-700 hover:to-teal-700 transition active:scale-[0.98]"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-500/20 hover:from-emerald-700 hover:to-teal-700 transition active:scale-[0.98]"
                   >
                     <span>Continue to Next Active Indicator</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1362,7 +1362,7 @@ export default function FieldCollectionPage() {
                           onClick={() =>
                             setAnswers((prev) => ({ ...prev, [q.id]: opt.value }))
                           }
-                          className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3.5 ${
+                          className={`w-full text-left p-4 rounded-md border-2 transition-all flex items-center justify-between gap-3.5 ${
                             isSelected
                               ? "border-emerald-600 bg-emerald-500/10 text-emerald-950 dark:text-emerald-100 shadow-xs ring-1 ring-emerald-600"
                               : "border-border bg-card text-foreground hover:border-emerald-500/40 hover:bg-muted/30 active:scale-[0.99]"
@@ -1406,7 +1406,7 @@ export default function FieldCollectionPage() {
                           onClick={() =>
                             setAnswers((prev) => ({ ...prev, [q.id]: option.value }))
                           }
-                          className={`p-5 sm:p-6 rounded-2xl border-2 transition-all text-center flex flex-col items-center justify-center gap-2.5 ${
+                          className={`p-5 sm:p-6 rounded-md border-2 transition-all text-center flex flex-col items-center justify-center gap-2.5 ${
                             isSelected
                               ? "border-emerald-600 bg-emerald-500/10 text-emerald-950 dark:text-emerald-100 shadow-sm ring-1 ring-emerald-600"
                               : "border-border bg-card text-foreground hover:border-emerald-500/40 active:scale-[0.98]"
@@ -1451,7 +1451,7 @@ export default function FieldCollectionPage() {
                         return (
                           <label
                             key={opt.id}
-                            className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border-2 p-4 font-semibold transition-all ${
+                            className={`flex cursor-pointer items-start gap-3.5 rounded-md border-2 p-4 font-semibold transition-all ${
                               checked
                                 ? "border-emerald-600 bg-emerald-500/10 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-600"
                                 : "border-border bg-card text-foreground hover:border-emerald-500/40 hover:bg-muted/30"
@@ -1485,7 +1485,7 @@ export default function FieldCollectionPage() {
                   <div className="max-w-md mx-auto space-y-5">
                     {/* Census auto-sync notice on Q13 and Q14 */}
                     {(q.order === 12 || q.order === 13) && answers[q.id] !== undefined && (
-                      <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+                      <div className="p-3 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
                         <Sparkles className="w-4 h-4 shrink-0 text-emerald-600" />
                         <span>Pre-filled from Household Roster (Q12). You can adjust if needed.</span>
                       </div>
@@ -1500,7 +1500,7 @@ export default function FieldCollectionPage() {
                             setAnswers((prev) => ({ ...prev, [q.id]: cur - 1 }));
                           }
                         }}
-                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-card text-foreground hover:bg-muted active:scale-95 transition"
+                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-border bg-card text-foreground hover:bg-muted active:scale-95 transition"
                       >
                         <Minus className="w-5 h-5" />
                       </button>
@@ -1515,7 +1515,7 @@ export default function FieldCollectionPage() {
                             [q.id]: e.target.value === "" ? "" : Number(e.target.value),
                           }))
                         }
-                        className="flex-1 p-4 text-center text-2xl sm:text-3xl font-mono font-bold rounded-2xl border-2 border-border focus:border-emerald-600 focus:outline-none bg-background text-foreground"
+                        className="flex-1 p-4 text-center text-2xl sm:text-3xl font-mono font-bold rounded-md border-2 border-border focus:border-emerald-600 focus:outline-none bg-background text-foreground"
                         placeholder="0"
                       />
 
@@ -1525,7 +1525,7 @@ export default function FieldCollectionPage() {
                           const cur = Number(answers[q.id]) || 0;
                           setAnswers((prev) => ({ ...prev, [q.id]: cur + 1 }));
                         }}
-                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-card text-foreground hover:bg-muted active:scale-95 transition"
+                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-border bg-card text-foreground hover:bg-muted active:scale-95 transition"
                       >
                         <Plus className="w-5 h-5" />
                       </button>
@@ -1538,7 +1538,7 @@ export default function FieldCollectionPage() {
                           type="button"
                           key={preset}
                           onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: preset }))}
-                          className={`h-10 w-11 rounded-xl border text-xs font-bold transition ${
+                          className={`h-10 w-11 rounded-md border text-xs font-bold transition ${
                             answers[q.id] === preset
                               ? "border-emerald-600 bg-emerald-600 text-white shadow-xs"
                               : "border-border bg-card text-foreground hover:bg-muted"
@@ -1565,7 +1565,7 @@ export default function FieldCollectionPage() {
                             type="button"
                             key={value}
                             onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: value }))}
-                            className={`h-12 w-12 sm:h-14 sm:w-14 rounded-2xl border-2 font-bold text-sm sm:text-base transition-all ${
+                            className={`h-12 w-12 sm:h-14 sm:w-14 rounded-md border-2 font-bold text-sm sm:text-base transition-all ${
                               isSelected
                                 ? "border-emerald-600 bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
                                 : "border-border bg-card text-foreground hover:border-emerald-500/40 hover:bg-muted/40"
@@ -1594,7 +1594,7 @@ export default function FieldCollectionPage() {
                       onChange={(e) =>
                         setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))
                       }
-                      className="w-full p-4 text-xs sm:text-sm rounded-2xl border-2 border-border bg-background text-foreground focus:border-emerald-600 focus:outline-none transition pr-10"
+                      className="w-full p-4 text-xs sm:text-sm rounded-md border-2 border-border bg-background text-foreground focus:border-emerald-600 focus:outline-none transition pr-10"
                       placeholder="Enter response here..."
                     />
                     {answers[q.id] && (
@@ -1618,7 +1618,7 @@ export default function FieldCollectionPage() {
                         setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))
                       }
                       rows={4}
-                      className="w-full p-4 text-xs sm:text-sm rounded-2xl border-2 border-border focus:border-emerald-600 focus:outline-none bg-background text-foreground resize-none transition"
+                      className="w-full p-4 text-xs sm:text-sm rounded-md border-2 border-border focus:border-emerald-600 focus:outline-none bg-background text-foreground resize-none transition"
                       placeholder="Enter detailed field observations or notes..."
                     />
                   </div>
@@ -1632,7 +1632,7 @@ export default function FieldCollectionPage() {
                       onChange={(e) =>
                         setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))
                       }
-                      className="w-full p-4 text-xs sm:text-sm rounded-2xl border-2 border-border bg-background text-foreground focus:border-emerald-600 focus:outline-none"
+                      className="w-full p-4 text-xs sm:text-sm rounded-md border-2 border-border bg-background text-foreground focus:border-emerald-600 focus:outline-none"
                     >
                       <option value="">-- Select an option --</option>
                       {q.options?.map((opt: any) => (
@@ -1653,7 +1653,7 @@ export default function FieldCollectionPage() {
                       onChange={(e) =>
                         setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))
                       }
-                      className="w-full p-4 text-xs sm:text-sm rounded-2xl border-2 border-border bg-background text-foreground focus:border-emerald-600 focus:outline-none"
+                      className="w-full p-4 text-xs sm:text-sm rounded-md border-2 border-border bg-background text-foreground focus:border-emerald-600 focus:outline-none"
                     />
                   </div>
                 )}
@@ -1665,7 +1665,7 @@ export default function FieldCollectionPage() {
                       const grid = answers[q.id] || {};
                       const rowAnswer = grid[row.value];
                       return (
-                        <fieldset key={row.id} className="space-y-2 rounded-2xl border border-border p-4 bg-muted/20">
+                        <fieldset key={row.id} className="space-y-2 rounded-md border border-border p-4 bg-muted/20">
                           <legend className="px-2 text-xs sm:text-sm font-bold text-foreground break-words">
                             {row.text}
                           </legend>
@@ -1678,7 +1678,7 @@ export default function FieldCollectionPage() {
                               return (
                                 <label
                                   key={opt.id}
-                                  className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-2.5 text-xs font-medium transition ${
+                                  className={`flex cursor-pointer items-start gap-2.5 rounded-md border p-2.5 text-xs font-medium transition ${
                                     checked
                                       ? "border-emerald-600 bg-emerald-500/10 text-emerald-950 dark:text-emerald-100"
                                       : "border-border bg-card text-foreground"
@@ -1732,7 +1732,7 @@ export default function FieldCollectionPage() {
             <button
               type="button"
               onClick={handlePrev}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-xl border border-border text-xs sm:text-sm font-semibold bg-background text-foreground hover:bg-muted active:scale-[0.98] transition"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-md border border-border text-xs sm:text-sm font-semibold bg-background text-foreground hover:bg-muted active:scale-[0.98] transition"
               aria-label="Previous question"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -1765,7 +1765,7 @@ export default function FieldCollectionPage() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition"
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-md text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition"
                 >
                   <span>{t.skip}</span>
                   <SkipForward className="w-3.5 h-3.5" />
@@ -1776,7 +1776,7 @@ export default function FieldCollectionPage() {
                 type="button"
                 onClick={handleNext}
                 disabled={!canAdvance}
-                className={`inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-md ${
+                className={`inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-2.5 sm:py-3 rounded-md font-bold text-xs sm:text-sm transition-all shadow-md ${
                   canAdvance
                     ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-700 hover:to-teal-700 active:scale-[0.98] shadow-emerald-600/20"
                     : "bg-muted text-muted-foreground cursor-not-allowed border border-border/50"
@@ -1835,7 +1835,7 @@ export default function FieldCollectionPage() {
                               setCurrentStep(idx);
                               setMobileDrawerOpen(false);
                             }}
-                            className={`h-9 rounded-xl text-xs font-bold flex items-center justify-center transition ${
+                            className={`h-9 rounded-md text-xs font-bold flex items-center justify-center transition ${
                               isCurrent
                                 ? "bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-500"
                                 : skipCheck.skipped
@@ -1861,9 +1861,9 @@ export default function FieldCollectionPage() {
       {/* Exit Confirmation Dialog */}
       {showExitConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-sm rounded-3xl border border-border bg-card p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-sm rounded-md border border-border bg-card p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600">
+              <span className="flex h-10 w-10 items-center justify-center rounded-md bg-amber-500/10 text-amber-600">
                 <AlertCircle className="w-5 h-5" />
               </span>
               <div>
@@ -1880,14 +1880,14 @@ export default function FieldCollectionPage() {
               <button
                 type="button"
                 onClick={() => setShowExitConfirm(false)}
-                className="rounded-xl border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted transition"
+                className="rounded-md border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted transition"
               >
                 Stay
               </button>
               <button
                 type="button"
                 onClick={() => router.push("/collector/dashboard")}
-                className="rounded-xl bg-destructive px-4 py-2 text-xs font-semibold text-white hover:bg-destructive/90 transition"
+                className="rounded-md bg-destructive px-4 py-2 text-xs font-semibold text-white hover:bg-destructive/90 transition"
               >
                 Exit to Dashboard
               </button>

@@ -304,10 +304,10 @@ export function ProjectTeamChat({
       }
     >
       {/* Sleek Unified Channel Bar & Controls */}
-      <div className="mb-2.5 shrink-0 rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-4">
+      <div className="mb-2.5 shrink-0 rounded-md border border-border bg-card p-3 shadow-sm sm:p-4">
         <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
               <MessagesSquare className="h-5 w-5" />
             </span>
             <div className="min-w-0">
@@ -391,7 +391,7 @@ export function ProjectTeamChat({
                 <span className="capitalize">#{channel.label}</span>
                 {msgCount > 0 && (
                   <span
-                    className={`ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                    className={`ml-1 rounded-sm px-1.5 py-0.5 text-[10px] font-bold ${
                       isActive
                         ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950"
                         : "bg-muted-foreground/15 text-muted-foreground"
@@ -439,7 +439,7 @@ export function ProjectTeamChat({
         }`}
       >
         {/* Chat Box (Messages + Typing Bar) */}
-        <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+        <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-md border border-border bg-card shadow-sm">
           {/* Active Channel Subheader */}
           <div className="flex shrink-0 items-center justify-between border-b border-border bg-muted/20 px-4 py-2 text-xs">
             <div className="flex items-center gap-2 min-w-0">
@@ -453,7 +453,7 @@ export function ProjectTeamChat({
             </div>
             <span
               title="Private project room"
-              className="flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full"
+              className="flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-sm"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
               Private room
@@ -475,7 +475,7 @@ export function ProjectTeamChat({
               </div>
             ) : visibleMessages.length === 0 ? (
               <div className="flex h-full min-h-60 flex-col items-center justify-center px-4 text-center">
-                <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-md border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                   <MessagesSquare className="h-5 w-5" />
                 </span>
                 <h3 className="text-sm font-semibold text-foreground">Welcome to #{selectedChannel.label}</h3>
@@ -534,7 +534,7 @@ export function ProjectTeamChat({
                             </time>
                           </div>
                           <div
-                            className={`w-fit max-w-full whitespace-pre-wrap break-words rounded-xl border px-4 py-3 text-sm leading-6 ${
+                            className={`w-fit max-w-full whitespace-pre-wrap break-words rounded-md border px-4 py-3 text-sm leading-6 ${
                               isOwnMessage
                                 ? "border-emerald-600/20 bg-emerald-50/60 text-foreground dark:bg-emerald-950/20 dark:border-emerald-800/40"
                                 : "border-border bg-muted/40 text-foreground"
@@ -560,7 +560,7 @@ export function ProjectTeamChat({
             <label htmlFor="project-chat-message" className="sr-only">
               Message #{selectedChannel.label}
             </label>
-            <div className="flex items-end gap-2 rounded-xl border border-input bg-muted/20 p-2 shadow-sm transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/15">
+            <div className="flex items-end gap-2 rounded-md border border-input bg-muted/20 p-2 shadow-sm transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/15">
               <textarea
                 ref={draftInputRef}
                 id="project-chat-message"
@@ -606,7 +606,7 @@ export function ProjectTeamChat({
               className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs lg:hidden"
               onClick={() => setDirectoryOpen(false)}
             />
-            <aside className="fixed inset-x-0 bottom-0 z-50 flex h-[min(70dvh,32rem)] max-h-[82dvh] min-h-0 flex-col overflow-hidden rounded-t-2xl border border-border bg-card shadow-2xl lg:static lg:h-auto lg:max-h-none lg:rounded-xl lg:shadow-sm animate-in slide-in-from-bottom duration-200">
+            <aside className="fixed inset-x-0 bottom-0 z-50 flex h-[min(70dvh,32rem)] max-h-[82dvh] min-h-0 flex-col overflow-hidden rounded-t-2xl border border-border bg-card shadow-2xl lg:static lg:h-auto lg:max-h-none lg:rounded-md lg:shadow-sm animate-in slide-in-from-bottom duration-200">
             <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-emerald-600" />
@@ -682,12 +682,12 @@ export function ProjectTeamChat({
                               {member.name || "Collaborator"}
                             </p>
                             {isCurrent && (
-                              <span className="shrink-0 rounded-full bg-emerald-500/10 px-1.5 py-0.2 text-[9px] font-medium text-emerald-700 dark:text-emerald-300">
+                              <span className="shrink-0 rounded-sm bg-emerald-500/10 px-1.5 py-0.2 text-[9px] font-medium text-emerald-700 dark:text-emerald-300">
                                 You
                               </span>
                             )}
                             {isLead && (
-                              <span className="shrink-0 rounded-full bg-primary/10 px-1.5 py-0.2 text-[9px] font-medium text-primary">
+                              <span className="shrink-0 rounded-sm bg-primary/10 px-1.5 py-0.2 text-[9px] font-medium text-primary">
                                 Lead
                               </span>
                             )}

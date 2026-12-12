@@ -97,7 +97,7 @@ export default async function StudyPage(props: Props) {
     if (!isOwner && !isAdmin && !isAssignedCollector && !isAssignedParticipant) {
       return (
         <div className="container mx-auto px-4 py-16 flex flex-col items-center text-center">
-          <div className="bg-muted/40 border border-border p-8 rounded-2xl max-w-md w-full shadow-sm space-y-4">
+          <div className="bg-muted/40 border border-border p-8 rounded-md max-w-md w-full shadow-sm space-y-4">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
               <Lock className="h-6 w-6" />
             </div>

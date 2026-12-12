@@ -104,7 +104,7 @@ export function InteractiveWalletCard({
       {/* 3D Perspective Card Container */}
       <div
         ref={cardRef}
-        className="relative w-full max-w-[430px] aspect-[1.586/1] rounded-2xl p-5 sm:p-6 text-white overflow-hidden border border-emerald-500/35 bg-[#06140e] select-none cursor-default"
+        className="relative w-full max-w-[430px] aspect-[1.586/1] rounded-md p-5 sm:p-6 text-white overflow-hidden border border-emerald-500/35 bg-[#06140e] select-none cursor-default"
         style={{
           ...transformStyle,
           willChange: "transform, box-shadow",
@@ -164,7 +164,7 @@ export function InteractiveWalletCard({
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-[9px] uppercase tracking-wider font-semibold text-emerald-300 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30">
+              <span className="inline-flex items-center gap-1 text-[9px] uppercase tracking-wider font-semibold text-emerald-300 px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 Verified
               </span>

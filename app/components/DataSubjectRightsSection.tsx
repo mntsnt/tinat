@@ -132,7 +132,7 @@ export function DataSubjectRightsSection({ userId }: { userId: string }) {
       {/* Grid of Rights */}
       <div className="grid gap-4 sm:grid-cols-2">
         {/* Right to Data Portability */}
-        <div className="rounded-xl border border-border bg-card p-4 flex flex-col justify-between space-y-3">
+        <div className="rounded-md border border-border bg-card p-4 flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 font-semibold text-sm text-foreground">
               <Download className="w-4 h-4 text-primary" />
@@ -156,7 +156,7 @@ export function DataSubjectRightsSection({ userId }: { userId: string }) {
         </div>
 
         {/* Right to Erasure */}
-        <div className="rounded-xl border border-border bg-card p-4 flex flex-col justify-between space-y-3">
+        <div className="rounded-md border border-border bg-card p-4 flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 font-semibold text-sm text-foreground">
               <Trash2 className="w-4 h-4 text-red-600" />
@@ -180,7 +180,7 @@ export function DataSubjectRightsSection({ userId }: { userId: string }) {
       </div>
 
       {/* Requests History */}
-      <div className="rounded-xl border border-border bg-card p-4 space-y-3">
+      <div className="rounded-md border border-border bg-card p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 font-semibold text-sm text-foreground">
             <FileText className="w-4 h-4 text-muted-foreground" />
@@ -235,7 +235,7 @@ export function DataSubjectRightsSection({ userId }: { userId: string }) {
       {/* Erasure Modal */}
       {deleteModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-md rounded-md border border-border bg-card p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-2 text-red-600 font-bold text-base">
               <AlertTriangle className="w-5 h-5 shrink-0" />
               Request Account Erasure

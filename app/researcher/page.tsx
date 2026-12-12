@@ -190,7 +190,7 @@ export default async function ResearcherDashboard() {
                 </CardFooter>
               </Card>
             ))}
-            <details className="rounded-xl border border-border bg-card p-4 lg:col-span-3">
+            <details className="rounded-md border border-border bg-card p-4 lg:col-span-3">
               <summary className="cursor-pointer text-sm font-medium text-foreground">
                 Financial overview
               </summary>

@@ -125,7 +125,7 @@ const markdownComponents = {
     </strong>
   ),
   table: ({ children, ...props }: any) => (
-    <div className="overflow-x-auto my-3 rounded-xl border border-border">
+    <div className="overflow-x-auto my-3 rounded-md border border-border">
       <table className="min-w-full divide-y divide-border text-xs" {...props}>
         {children}
       </table>
@@ -365,7 +365,7 @@ export default function ResearcherLiteraturePage() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <span className="flex h-10 w-10 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <BookOpen className="h-5 w-5" />
             </span>
             <div>
@@ -382,14 +382,14 @@ export default function ResearcherLiteraturePage() {
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/researcher/studies/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-700 transition"
+            className="inline-flex items-center gap-2 rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-700 transition"
           >
             <Plus className="h-4 w-4" />
             <span>Create Study</span>
           </Link>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted transition"
+            className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted transition"
           >
             <Compass className="h-4 w-4 text-muted-foreground" />
             <span>Projects</span>
@@ -411,7 +411,7 @@ export default function ResearcherLiteraturePage() {
           <Search className="h-4 w-4" />
           <span>Search & Preprints</span>
           {papers.length > 0 && (
-            <span className="ml-1.5 rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
+            <span className="ml-1.5 rounded-sm bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
               {papers.length}
             </span>
           )}
@@ -431,7 +431,7 @@ export default function ResearcherLiteraturePage() {
         >
           <BookmarkCheck className="h-4 w-4" />
           <span>My Saved Literature</span>
-          <span className="ml-1.5 rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
+          <span className="ml-1.5 rounded-sm bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
             {savedReferences.length}
           </span>
         </button>
@@ -440,7 +440,7 @@ export default function ResearcherLiteraturePage() {
       {activeTab === "search" ? (
         <div className="space-y-5">
           {/* Search Box Card */}
-          <div className="rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-xs">
+          <div className="rounded-md border border-border bg-card p-4 sm:p-5 shadow-xs">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -456,7 +456,7 @@ export default function ResearcherLiteraturePage() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search by topic, paper title, author, keyword, or hypothesis..."
-                    className="w-full rounded-xl border border-input bg-background pl-10 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                    className="w-full rounded-md border border-input bg-background pl-10 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
                   />
                   {query && (
                     <button
@@ -473,7 +473,7 @@ export default function ResearcherLiteraturePage() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60"
                 >
                   {isLoading ? (
                     <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -549,7 +549,7 @@ export default function ResearcherLiteraturePage() {
                       setQuery(topic);
                       void executeSearch(0, topic, category);
                     }}
-                    className="rounded-full border border-border/70 bg-muted/40 px-2.5 py-1 text-[11px] font-medium text-foreground transition hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300"
+                    className="rounded-sm border border-border/70 bg-muted/40 px-2.5 py-1 text-[11px] font-medium text-foreground transition hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300"
                   >
                     {topic}
                   </button>
@@ -559,7 +559,7 @@ export default function ResearcherLiteraturePage() {
           </div>
 
           {error && (
-            <div className="flex items-center gap-2.5 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
+            <div className="flex items-center gap-2.5 rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -567,7 +567,7 @@ export default function ResearcherLiteraturePage() {
 
           {/* Results List */}
           {isLoading ? (
-            <div className="flex h-56 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border p-8 text-center">
+            <div className="flex h-56 flex-col items-center justify-center gap-3 rounded-md border border-dashed border-border p-8 text-center">
               <LoaderCircle className="h-8 w-8 animate-spin text-emerald-600" />
               <p className="text-sm font-medium text-foreground">Searching ScholarXIV & arXiv preprints...</p>
               <p className="text-xs text-muted-foreground max-w-sm">
@@ -590,7 +590,7 @@ export default function ResearcherLiteraturePage() {
                 return (
                   <article
                     key={paper.arxivId}
-                    className="group rounded-2xl border border-border bg-card p-5 sm:p-6 transition hover:border-emerald-500/30 hover:shadow-xs"
+                    className="group rounded-md border border-border bg-card p-5 sm:p-6 transition hover:border-emerald-500/30 hover:shadow-xs"
                   >
                     {/* Header meta */}
                     <div className="flex flex-wrap items-center gap-2 mb-2 text-xs text-muted-foreground">
@@ -767,7 +767,7 @@ export default function ResearcherLiteraturePage() {
                   type="button"
                   disabled={isLoading || currentPage === 0}
                   onClick={() => void executeSearch(Math.max(0, currentPage - 1))}
-                  className="rounded-xl border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 transition"
+                  className="rounded-md border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 transition"
                 >
                   Previous Page
                 </button>
@@ -781,14 +781,14 @@ export default function ResearcherLiteraturePage() {
                     const next = pagination.nextPage !== null ? pagination.nextPage : currentPage + 1;
                     void executeSearch(next);
                   }}
-                  className="rounded-xl border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 transition"
+                  className="rounded-md border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 transition"
                 >
                   Next Page
                 </button>
               </div>
             </div>
           ) : hasSearched ? (
-            <div className="flex h-56 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border p-8 text-center">
+            <div className="flex h-56 flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border p-8 text-center">
               <Search className="h-8 w-8 text-muted-foreground/50" />
               <h3 className="text-sm font-semibold text-foreground">No preprints found</h3>
               <p className="text-xs text-muted-foreground max-w-sm">
@@ -817,7 +817,7 @@ export default function ResearcherLiteraturePage() {
               Loading saved references...
             </div>
           ) : savedReferences.length === 0 ? (
-            <div className="flex h-56 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border p-8 text-center">
+            <div className="flex h-56 flex-col items-center justify-center gap-3 rounded-md border border-dashed border-border p-8 text-center">
               <Bookmark className="h-8 w-8 text-muted-foreground/50" />
               <h3 className="text-sm font-semibold text-foreground">No saved references yet</h3>
               <p className="text-xs text-muted-foreground max-w-sm">
@@ -826,7 +826,7 @@ export default function ResearcherLiteraturePage() {
               <button
                 type="button"
                 onClick={() => setActiveTab("search")}
-                className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
               >
                 <Search className="h-3.5 w-3.5" />
                 <span>Search ScholarXIV</span>
@@ -837,7 +837,7 @@ export default function ResearcherLiteraturePage() {
               {savedReferences.map((ref) => (
                 <article
                   key={ref.id}
-                  className="rounded-2xl border border-border bg-card p-5 sm:p-6 transition hover:shadow-xs"
+                  className="rounded-md border border-border bg-card p-5 sm:p-6 transition hover:shadow-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -927,7 +927,7 @@ export default function ResearcherLiteraturePage() {
       {/* Citation Modal */}
       {citeModalPaper && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-xl rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-xl rounded-md border border-border bg-card p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
                 <Quote className="h-5 w-5 text-emerald-600" />
@@ -982,7 +982,7 @@ export default function ResearcherLiteraturePage() {
 
             {/* Output Box */}
             <div className="relative">
-              <pre className="max-h-56 overflow-y-auto rounded-xl border border-border bg-muted/30 p-4 text-xs font-mono text-foreground whitespace-pre-wrap leading-relaxed select-all">
+              <pre className="max-h-56 overflow-y-auto rounded-md border border-border bg-muted/30 p-4 text-xs font-mono text-foreground whitespace-pre-wrap leading-relaxed select-all">
                 {getActiveCitationText(citeModalPaper)}
               </pre>
             </div>
@@ -994,7 +994,7 @@ export default function ResearcherLiteraturePage() {
               <button
                 type="button"
                 onClick={() => copyCitationText(getActiveCitationText(citeModalPaper))}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition shadow-xs"
               >
                 {copiedFormat ? (
                   <>
@@ -1016,12 +1016,12 @@ export default function ResearcherLiteraturePage() {
       {/* AI Study Design Insights Modal */}
       {insightsPaper && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-black/70 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl border border-border bg-card shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
+          <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-md border border-border bg-card shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
             {/* Modal Header */}
             <div className="p-5 sm:p-6 border-b border-border bg-muted/20 space-y-3.5 shrink-0">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-purple-500 text-white shadow-lg shadow-purple-500/20">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-gradient-to-tr from-purple-600 via-indigo-600 to-purple-500 text-white shadow-lg shadow-purple-500/20">
                     <Sparkles className="h-5 w-5" />
                   </span>
                   <div>
@@ -1029,7 +1029,7 @@ export default function ResearcherLiteraturePage() {
                       <h3 className="text-base sm:text-lg font-bold text-foreground">
                         AI Study Design Insights
                       </h3>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-purple-500/10 px-2 py-0.5 text-[10px] font-semibold text-purple-700 dark:text-purple-300 border border-purple-500/20">
+                      <span className="inline-flex items-center gap-1 rounded-sm bg-purple-500/10 px-2 py-0.5 text-[10px] font-semibold text-purple-700 dark:text-purple-300 border border-purple-500/20">
                         ScholarXIV AI
                       </span>
                     </div>
@@ -1044,7 +1044,7 @@ export default function ResearcherLiteraturePage() {
                     href={`https://arxiv.org/abs/${insightsPaper.arxivId}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hidden sm:inline-flex items-center gap-1 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
+                    className="hidden sm:inline-flex items-center gap-1 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
                     title="Open on arXiv"
                   >
                     <span>arXiv:{insightsPaper.arxivId}</span>
@@ -1053,7 +1053,7 @@ export default function ResearcherLiteraturePage() {
                   <button
                     type="button"
                     onClick={() => setInsightsPaper(null)}
-                    className="rounded-xl p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition"
+                    className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition"
                     aria-label="Close modal"
                   >
                     <X className="h-5 w-5" />
@@ -1062,7 +1062,7 @@ export default function ResearcherLiteraturePage() {
               </div>
 
               {/* Paper Reference Banner */}
-              <div className="rounded-2xl border border-border/80 bg-background/80 p-3 sm:p-3.5 space-y-1.5">
+              <div className="rounded-md border border-border/80 bg-background/80 p-3 sm:p-3.5 space-y-1.5">
                 <p className="text-xs sm:text-sm font-semibold text-foreground line-clamp-2">
                   {insightsPaper.title}
                 </p>
@@ -1091,7 +1091,7 @@ export default function ResearcherLiteraturePage() {
                 <button
                   type="button"
                   onClick={() => setActiveInsightsTab("overview")}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold whitespace-nowrap transition ${
                     activeInsightsTab === "overview"
                       ? "bg-purple-600 text-white shadow-xs"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -1103,7 +1103,7 @@ export default function ResearcherLiteraturePage() {
                 <button
                   type="button"
                   onClick={() => setActiveInsightsTab("questions")}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold whitespace-nowrap transition ${
                     activeInsightsTab === "questions"
                       ? "bg-purple-600 text-white shadow-xs"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -1113,7 +1113,7 @@ export default function ResearcherLiteraturePage() {
                   <span>Survey Questions</span>
                   {insightsData.recommendedQuestions?.length > 0 && (
                     <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                      className={`text-[10px] px-1.5 py-0.2 rounded-sm font-bold ${
                         activeInsightsTab === "questions"
                           ? "bg-white/20 text-white"
                           : "bg-muted text-muted-foreground"
@@ -1126,7 +1126,7 @@ export default function ResearcherLiteraturePage() {
                 <button
                   type="button"
                   onClick={() => setActiveInsightsTab("rationale")}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold whitespace-nowrap transition ${
                     activeInsightsTab === "rationale"
                       ? "bg-purple-600 text-white shadow-xs"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -1138,7 +1138,7 @@ export default function ResearcherLiteraturePage() {
                 <button
                   type="button"
                   onClick={() => setActiveInsightsTab("field")}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold whitespace-nowrap transition ${
                     activeInsightsTab === "field"
                       ? "bg-purple-600 text-white shadow-xs"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -1156,7 +1156,7 @@ export default function ResearcherLiteraturePage() {
                 <div className="flex flex-col items-center justify-center py-12 px-4 text-center space-y-6">
                   <div className="relative">
                     <div className="absolute -inset-4 rounded-full bg-purple-500/20 blur-xl animate-pulse" />
-                    <div className="relative flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white shadow-xl shadow-purple-500/25">
+                    <div className="relative flex h-16 w-16 items-center justify-center rounded-md bg-gradient-to-tr from-purple-600 to-indigo-600 text-white shadow-xl shadow-purple-500/25">
                       <LoaderCircle className="h-8 w-8 animate-spin" />
                     </div>
                   </div>
@@ -1171,7 +1171,7 @@ export default function ResearcherLiteraturePage() {
                   </div>
 
                   {/* Progress steps animation */}
-                  <div className="w-full max-w-sm rounded-2xl border border-border bg-muted/20 p-4 space-y-3 text-left">
+                  <div className="w-full max-w-sm rounded-md border border-border bg-muted/20 p-4 space-y-3 text-left">
                     <div className="flex items-center gap-3 text-xs">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
                         <Check className="h-3.5 w-3.5" />
@@ -1215,7 +1215,7 @@ export default function ResearcherLiteraturePage() {
                                 `${insightsData.studyRationale}\n\nContextual Note:\n${insightsData.contextualNote}`
                             )
                           }
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
                         >
                           {copiedInsightsKey === "synthesis" ? (
                             <>
@@ -1232,12 +1232,12 @@ export default function ResearcherLiteraturePage() {
                       </div>
 
                       {insightsData.aiContent ? (
-                        <div className="rounded-2xl border border-border/80 bg-muted/20 p-5 shadow-xs text-foreground">
+                        <div className="rounded-md border border-border/80 bg-muted/20 p-5 shadow-xs text-foreground">
                           <ArtifactRenderer content={insightsData.aiContent} />
                         </div>
                       ) : (
                         <div className="space-y-3">
-                          <div className="rounded-2xl border border-border bg-card p-4 space-y-2">
+                          <div className="rounded-md border border-border bg-card p-4 space-y-2">
                             <h5 className="text-xs font-bold text-foreground flex items-center gap-2">
                               <Lightbulb className="h-4 w-4 text-amber-500" />
                               Theoretical Framework & Empirical Findings
@@ -1246,7 +1246,7 @@ export default function ResearcherLiteraturePage() {
                               {insightsData.studyRationale}
                             </p>
                           </div>
-                          <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4 space-y-2 text-emerald-950 dark:text-emerald-100">
+                          <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-4 space-y-2 text-emerald-950 dark:text-emerald-100">
                             <h5 className="text-xs font-bold flex items-center gap-2">
                               <Globe className="h-4 w-4 text-emerald-600" />
                               Field Implementation Notes
@@ -1275,7 +1275,7 @@ export default function ResearcherLiteraturePage() {
                           <button
                             type="button"
                             onClick={() => copyAllQuestions(insightsData.recommendedQuestions)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
                           >
                             {copiedInsightsKey === "all-questions" ? (
                               <>
@@ -1299,7 +1299,7 @@ export default function ResearcherLiteraturePage() {
                             return (
                               <div
                                 key={i}
-                                className="rounded-2xl border border-border bg-card p-4 space-y-3 hover:border-purple-500/30 transition shadow-xs"
+                                className="rounded-md border border-border bg-card p-4 space-y-3 hover:border-purple-500/30 transition shadow-xs"
                               >
                                 <div className="flex items-start justify-between gap-3">
                                   <div className="flex items-center gap-2 flex-wrap">
@@ -1349,7 +1349,7 @@ export default function ResearcherLiteraturePage() {
                                 </p>
 
                                 {/* Visual Preview of Question Controls */}
-                                <div className="rounded-xl border border-border/70 bg-muted/20 p-3 pt-2.5">
+                                <div className="rounded-md border border-border/70 bg-muted/20 p-3 pt-2.5">
                                   <p className="text-[10px] uppercase tracking-wider font-bold text-muted-foreground mb-2">
                                     Question Preview:
                                   </p>
@@ -1364,7 +1364,7 @@ export default function ResearcherLiteraturePage() {
                                         {[1, 2, 3, 4, 5].map((val) => (
                                           <div
                                             key={val}
-                                            className="flex h-9 items-center justify-center rounded-xl border border-border bg-card text-xs font-semibold text-foreground/80"
+                                            className="flex h-9 items-center justify-center rounded-md border border-border bg-card text-xs font-semibold text-foreground/80"
                                           >
                                             {val}
                                           </div>
@@ -1376,7 +1376,7 @@ export default function ResearcherLiteraturePage() {
                                       {q.options.map((opt: string, optIdx: number) => (
                                         <div
                                           key={optIdx}
-                                          className="flex items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2 text-xs text-foreground/90"
+                                          className="flex items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 text-xs text-foreground/90"
                                         >
                                           <span className="h-3.5 w-3.5 rounded-full border-2 border-muted-foreground/40 shrink-0" />
                                           <span>{opt}</span>
@@ -1384,7 +1384,7 @@ export default function ResearcherLiteraturePage() {
                                       ))}
                                     </div>
                                   ) : (
-                                    <div className="rounded-xl border border-dashed border-border bg-card px-3 py-3 text-xs text-muted-foreground italic">
+                                    <div className="rounded-md border border-dashed border-border bg-card px-3 py-3 text-xs text-muted-foreground italic">
                                       Participant provides descriptive local response here...
                                     </div>
                                   )}
@@ -1405,10 +1405,10 @@ export default function ResearcherLiteraturePage() {
                   {activeInsightsTab === "rationale" && (
                     <div className="space-y-4">
                       {/* Study Rationale */}
-                      <div className="rounded-2xl border border-border bg-card p-5 space-y-3 shadow-xs">
+                      <div className="rounded-md border border-border bg-card p-5 space-y-3 shadow-xs">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-amber-500/10 text-amber-600">
                               <Lightbulb className="h-4 w-4" />
                             </span>
                             <div>
@@ -1423,7 +1423,7 @@ export default function ResearcherLiteraturePage() {
                           <button
                             type="button"
                             onClick={() => copyInsightItem("rationale", insightsData.studyRationale)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
                           >
                             {copiedInsightsKey === "rationale" ? (
                               <>
@@ -1439,7 +1439,7 @@ export default function ResearcherLiteraturePage() {
                           </button>
                         </div>
 
-                        <div className="rounded-xl border-l-4 border-amber-500 bg-amber-500/5 p-4 text-xs leading-relaxed text-foreground italic">
+                        <div className="rounded-md border-l-4 border-amber-500 bg-amber-500/5 p-4 text-xs leading-relaxed text-foreground italic">
                           "{insightsData.studyRationale}"
                         </div>
                       </div>
@@ -1447,7 +1447,7 @@ export default function ResearcherLiteraturePage() {
                       {/* Formatted Citations */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {/* APA Citation */}
-                        <div className="rounded-2xl border border-border bg-card p-4 space-y-2.5 shadow-xs">
+                        <div className="rounded-md border border-border bg-card p-4 space-y-2.5 shadow-xs">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold text-foreground">APA Citation (7th Ed.)</span>
                             <button
@@ -1473,13 +1473,13 @@ export default function ResearcherLiteraturePage() {
                               )}
                             </button>
                           </div>
-                          <pre className="rounded-xl border border-border bg-muted/30 p-3 text-xs font-mono text-foreground whitespace-pre-wrap leading-relaxed select-all">
+                          <pre className="rounded-md border border-border bg-muted/30 p-3 text-xs font-mono text-foreground whitespace-pre-wrap leading-relaxed select-all">
                             {insightsData.apaCitation || generateApaCitation(insightsPaper)}
                           </pre>
                         </div>
 
                         {/* BibTeX Citation */}
-                        <div className="rounded-2xl border border-border bg-card p-4 space-y-2.5 shadow-xs">
+                        <div className="rounded-md border border-border bg-card p-4 space-y-2.5 shadow-xs">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold text-foreground">BibTeX Citation</span>
                             <button
@@ -1505,7 +1505,7 @@ export default function ResearcherLiteraturePage() {
                               )}
                             </button>
                           </div>
-                          <pre className="rounded-xl border border-border bg-muted/30 p-3 text-xs font-mono text-foreground whitespace-pre-wrap leading-relaxed select-all max-h-36 overflow-y-auto">
+                          <pre className="rounded-md border border-border bg-muted/30 p-3 text-xs font-mono text-foreground whitespace-pre-wrap leading-relaxed select-all max-h-36 overflow-y-auto">
                             {insightsData.bibtexCitation || generateBibtex(insightsPaper)}
                           </pre>
                         </div>
@@ -1517,9 +1517,9 @@ export default function ResearcherLiteraturePage() {
                   {activeInsightsTab === "field" && (
                     <div className="space-y-4">
                       {/* Contextual Note Card */}
-                      <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-5 space-y-2 text-emerald-950 dark:text-emerald-100 shadow-xs">
+                      <div className="rounded-md border border-emerald-500/30 bg-emerald-500/5 p-5 space-y-2 text-emerald-950 dark:text-emerald-100 shadow-xs">
                         <div className="flex items-center gap-2">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-600">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-600">
                             <Globe className="h-4 w-4" />
                           </span>
                           <h4 className="text-xs font-bold uppercase tracking-wider">
@@ -1533,7 +1533,7 @@ export default function ResearcherLiteraturePage() {
 
                       {/* Structured Field Protocol Checklist */}
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <div className="rounded-2xl border border-border bg-card p-4 space-y-2 shadow-xs">
+                        <div className="rounded-md border border-border bg-card p-4 space-y-2 shadow-xs">
                           <div className="flex items-center gap-2 text-xs font-bold text-foreground">
                             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600">
                               1
@@ -1545,7 +1545,7 @@ export default function ResearcherLiteraturePage() {
                           </p>
                         </div>
 
-                        <div className="rounded-2xl border border-border bg-card p-4 space-y-2 shadow-xs">
+                        <div className="rounded-md border border-border bg-card p-4 space-y-2 shadow-xs">
                           <div className="flex items-center gap-2 text-xs font-bold text-foreground">
                             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600">
                               2
@@ -1557,7 +1557,7 @@ export default function ResearcherLiteraturePage() {
                           </p>
                         </div>
 
-                        <div className="rounded-2xl border border-border bg-card p-4 space-y-2 shadow-xs">
+                        <div className="rounded-md border border-border bg-card p-4 space-y-2 shadow-xs">
                           <div className="flex items-center gap-2 text-xs font-bold text-foreground">
                             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600">
                               3
@@ -1590,14 +1590,14 @@ export default function ResearcherLiteraturePage() {
                 <button
                   type="button"
                   onClick={() => setInsightsPaper(null)}
-                  className="rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted transition"
+                  className="rounded-md border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted transition"
                 >
                   Close
                 </button>
                 <button
                   type="button"
                   onClick={() => handleStartStudyWithPaper(insightsPaper)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 text-xs font-semibold text-white hover:from-emerald-700 hover:to-teal-700 transition shadow-md shadow-emerald-500/15"
+                  className="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 text-xs font-semibold text-white hover:from-emerald-700 hover:to-teal-700 transition shadow-md shadow-emerald-500/15"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Create Study With This Context</span>

@@ -7,7 +7,7 @@ const AI_MARKDOWN_CLASS =
 
 const markdownTableComponents = {
   table: ({ node, ...props }: any) => (
-    <div className="my-4 w-full overflow-x-auto rounded-xl border border-border bg-card shadow-xs">
+    <div className="my-4 w-full overflow-x-auto rounded-md border border-border bg-card shadow-xs">
       <table className="w-full min-w-full divide-y divide-border border-collapse text-left text-sm" {...props} />
     </div>
   ),
@@ -196,7 +196,7 @@ export function ArtifactRenderer({ content }: { content: string }) {
 
         if (rows.length === 0) {
           return (
-            <div key={index} className="rounded-xl border border-border bg-muted/30 px-4 py-5 text-sm text-muted-foreground">
+            <div key={index} className="rounded-md border border-border bg-muted/30 px-4 py-5 text-sm text-muted-foreground">
               {part.title}: no rows to display.
             </div>
           );
@@ -208,7 +208,7 @@ export function ArtifactRenderer({ content }: { content: string }) {
           <section
             key={index}
             aria-label={part.title}
-            className="overflow-hidden rounded-xl border border-border bg-background shadow-sm"
+            className="overflow-hidden rounded-md border border-border bg-background shadow-sm"
           >
             <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-3">
               <div className="flex min-w-0 items-center gap-3">

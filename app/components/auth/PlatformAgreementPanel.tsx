@@ -81,7 +81,7 @@ export function PlatformAgreementPanel({
     <div className={`space-y-3 ${className}`}>
       {/* Diff / Update Banner if re-acceptance */}
       {diffHighlights && diffHighlights.length > 0 && (
-        <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs space-y-1.5">
+        <div className="p-3.5 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs space-y-1.5">
           <div className="flex items-center gap-2 font-bold text-sm">
             <Info className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             Platform Legal Agreement Updates
@@ -99,7 +99,7 @@ export function PlatformAgreementPanel({
 
       <div
         role="note"
-        className="flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-900 dark:text-amber-200"
+        className="flex items-start gap-2.5 rounded-md border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-900 dark:text-amber-200"
       >
         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
         <span>
@@ -157,7 +157,7 @@ export function PlatformAgreementPanel({
         tabIndex={0}
         role="region"
         aria-label="Platform legal agreements: Terms of Use, Privacy Notice, and Data Usage"
-        className="h-72 sm:h-80 overflow-y-auto rounded-xl border border-border bg-card p-4 sm:p-5 text-xs text-foreground leading-relaxed space-y-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 shadow-inner"
+        className="h-72 sm:h-80 overflow-y-auto rounded-md border border-border bg-card p-4 sm:p-5 text-xs text-foreground leading-relaxed space-y-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 shadow-inner"
       >
         {/* SECTION A: TERMS OF USE */}
         <div ref={termsRef} id="panel-terms" className="space-y-4">

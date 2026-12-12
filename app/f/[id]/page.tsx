@@ -263,7 +263,7 @@ export default function PublicFormFillingPage({
   if (error && !form) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center p-4">
-        <div className="max-w-md w-full bg-card border rounded-2xl p-8 text-center space-y-4 shadow-sm">
+        <div className="max-w-md w-full bg-card border rounded-md p-8 text-center space-y-4 shadow-sm">
           <div className="inline-flex p-3 rounded-full bg-destructive/10 text-destructive">
             <AlertCircle className="h-8 w-8" />
           </div>
@@ -285,7 +285,7 @@ export default function PublicFormFillingPage({
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4 flex flex-col items-center">
         <div className="max-w-lg w-full space-y-6">
           {/* Confirmation Card */}
-          <div className="bg-card border rounded-2xl shadow-sm p-8 text-center space-y-4 overflow-hidden relative">
+          <div className="bg-card border rounded-md shadow-sm p-8 text-center space-y-4 overflow-hidden relative">
             <div className="h-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 absolute top-0 left-0 right-0" />
             <div className="inline-flex p-3 rounded-full bg-emerald-500/10 text-emerald-600 mt-2">
               <CheckCircle2 className="h-10 w-10" />
@@ -309,7 +309,7 @@ export default function PublicFormFillingPage({
           </div>
 
           {/* Growth / Referral Recommendation Card */}
-          <div className="bg-gradient-to-br from-emerald-950/20 via-card to-card border border-emerald-500/30 rounded-2xl shadow-sm p-6 space-y-5">
+          <div className="bg-gradient-to-br from-emerald-950/20 via-card to-card border border-emerald-500/30 rounded-md shadow-sm p-6 space-y-5">
             <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
               <Sparkles className="h-5 w-5" />
               <span className="text-xs font-semibold uppercase tracking-wider">
@@ -399,7 +399,7 @@ export default function PublicFormFillingPage({
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-8 sm:py-12 px-4">
       <form onSubmit={handleSubmit} className="max-w-2xl mx-auto space-y-4">
         <div className="flex justify-end" role="status" aria-live="polite">
-          <span className="rounded-full border border-border bg-card px-3 py-1 text-[11px] font-semibold text-muted-foreground">
+          <span className="rounded-sm border border-border bg-card px-3 py-1 text-[11px] font-semibold text-muted-foreground">
             {syncStatus === "SYNCED" ? "Synced" : syncStatus === "OFFLINE" ? "Offline" : syncStatus === "PENDING" ? "Pending" : syncStatus === "SYNCING" ? "Syncing" : "Sync failed"}
           </span>
           {syncStatus === "FAILED" && (
@@ -409,7 +409,7 @@ export default function PublicFormFillingPage({
           )}
         </div>
         {/* Form Header Card */}
-        <div className="rounded-xl border bg-card shadow-sm overflow-hidden relative">
+        <div className="rounded-md border bg-card shadow-sm overflow-hidden relative">
           {form.coverImageUrl ? (
             <div className="relative overflow-hidden bg-muted" style={{ aspectRatio: form.coverImageAspect?.replace(":", " / ") || "16 / 9" }}>
               <Image src={form.coverImageUrl} alt="Form cover" fill sizes="(max-width: 768px) 100vw, 672px" className="object-cover" unoptimized />
@@ -446,7 +446,7 @@ export default function PublicFormFillingPage({
 
         {/* Paused Form Notice */}
         {form.status !== "ACTIVE" && (
-          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-sm font-medium flex items-center gap-2">
+          <div className="p-4 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-sm font-medium flex items-center gap-2">
             <AlertCircle className="h-5 w-5 shrink-0 text-amber-600" />
             <span>This form is currently paused by the creator and is not accepting new responses.</span>
           </div>
@@ -454,7 +454,7 @@ export default function PublicFormFillingPage({
 
         {/* Global Error Banner */}
         {error && (
-          <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm font-medium flex items-center gap-2">
+          <div className="p-4 rounded-md bg-destructive/10 border border-destructive/20 text-destructive text-sm font-medium flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -467,7 +467,7 @@ export default function PublicFormFillingPage({
           return (
             <div
               key={q.id}
-              className="rounded-xl border bg-card shadow-sm p-6 space-y-4 transition-all"
+              className="rounded-md border bg-card shadow-sm p-6 space-y-4 transition-all"
             >
               <div className="space-y-1">
                 <div className="flex items-start justify-between gap-2">

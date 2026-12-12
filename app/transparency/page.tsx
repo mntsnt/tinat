@@ -78,7 +78,7 @@ export default async function PublicTransparencyPage() {
           <ArrowLeft className="w-4 h-4" /> Back to Home
         </ButtonLink>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold mb-3">
           <Scale className="w-3.5 h-3.5" />
           Public Accountability & Governance
         </div>
@@ -90,7 +90,7 @@ export default async function PublicTransparencyPage() {
           ethics review gating, and platform token accounting under Ethiopian Proclamation No. 1321/2024.
         </p>
         {metricsUnavailable && (
-          <p className="mt-4 max-w-2xl rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-700 dark:text-amber-300">
+          <p className="mt-4 max-w-2xl rounded-md border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-700 dark:text-amber-300">
             Live metrics are temporarily unavailable. The values shown on this page are not confirmed operational totals.
           </p>
         )}
@@ -98,7 +98,7 @@ export default async function PublicTransparencyPage() {
 
       {/* Main Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="p-6 rounded-2xl border border-border bg-card space-y-2">
+        <div className="p-6 rounded-md border border-border bg-card space-y-2">
           <div className="flex items-center justify-between text-xs text-muted-foreground font-medium">
             <span>Research Studies</span>
             <FileCheck className="w-4 h-4 text-emerald-600" />
@@ -109,7 +109,7 @@ export default async function PublicTransparencyPage() {
           </div>
         </div>
 
-        <div className="p-6 rounded-2xl border border-border bg-card space-y-2">
+        <div className="p-6 rounded-md border border-border bg-card space-y-2">
           <div className="flex items-center justify-between text-xs text-muted-foreground font-medium">
             <span>Total Participants</span>
             <Users className="w-4 h-4 text-emerald-600" />
@@ -120,7 +120,7 @@ export default async function PublicTransparencyPage() {
           </div>
         </div>
 
-        <div className="p-6 rounded-2xl border border-border bg-card space-y-2">
+        <div className="p-6 rounded-md border border-border bg-card space-y-2">
           <div className="flex items-center justify-between text-xs text-muted-foreground font-medium">
             <span>Ethics Approvals</span>
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -131,7 +131,7 @@ export default async function PublicTransparencyPage() {
           </div>
         </div>
 
-        <div className="p-6 rounded-2xl border border-border bg-card space-y-2">
+        <div className="p-6 rounded-md border border-border bg-card space-y-2">
           <div className="flex items-center justify-between text-xs text-muted-foreground font-medium">
             <span>Credits Issued</span>
             <Coins className="w-4 h-4 text-emerald-600" />
@@ -147,7 +147,7 @@ export default async function PublicTransparencyPage() {
 
       {/* Regulatory & Safety Invariants */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-6 rounded-2xl border border-border bg-card space-y-3">
+        <div className="p-6 rounded-md border border-border bg-card space-y-3">
           <h3 className="text-base font-bold text-foreground flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-emerald-600" />
             Data Protection Safeguards (Proclamation 1321/2024)
@@ -165,7 +165,7 @@ export default async function PublicTransparencyPage() {
           </ul>
         </div>
 
-        <div className="p-6 rounded-2xl border border-border bg-card space-y-3">
+        <div className="p-6 rounded-md border border-border bg-card space-y-3">
           <h3 className="text-base font-bold text-foreground flex items-center gap-2">
             <Scale className="w-5 h-5 text-emerald-600" />
             Financial Consumer Protection Policy
@@ -173,14 +173,14 @@ export default async function PublicTransparencyPage() {
           <p className="text-xs text-muted-foreground leading-relaxed">
             {CREDITS_DISCLAIMER}
           </p>
-          <div className="p-3 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-xs text-emerald-800 dark:text-emerald-300">
+          <div className="p-3 rounded-md border border-emerald-500/20 bg-emerald-500/5 text-xs text-emerald-800 dark:text-emerald-300">
             &#10003; <strong>Zero Real-Money Risk:</strong> All external payment gateways (Chapa, Telebirr, CBE) remain disabled behind verified feature flags. Tinat does not accept cash deposits or execute fiat payouts.
           </div>
         </div>
       </div>
 
       {/* Moderation & Governance SLAs */}
-      <div className="p-6 rounded-2xl border border-border bg-card space-y-4">
+      <div className="p-6 rounded-md border border-border bg-card space-y-4">
         <div className="flex items-center justify-between border-b border-border pb-3">
           <div>
             <h3 className="text-base font-bold text-foreground flex items-center gap-2">
@@ -191,21 +191,21 @@ export default async function PublicTransparencyPage() {
               Reports submitted by participants are triaged under our 7-day governance SLA.
             </p>
           </div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-muted text-muted-foreground">
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-sm bg-muted text-muted-foreground">
             7-Day SLA
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div className="p-3 rounded-xl border border-border bg-muted/20">
+          <div className="p-3 rounded-md border border-border bg-muted/20">
             <span className="text-muted-foreground block">Total Reports Received:</span>
             <span className="text-lg font-bold text-foreground">{totalReports}</span>
           </div>
-          <div className="p-3 rounded-xl border border-border bg-muted/20">
+          <div className="p-3 rounded-md border border-border bg-muted/20">
             <span className="text-muted-foreground block">Resolved & Documented:</span>
             <span className="text-lg font-bold text-emerald-600">{resolvedReports}</span>
           </div>
-          <div className="p-3 rounded-xl border border-border bg-muted/20">
+          <div className="p-3 rounded-md border border-border bg-muted/20">
             <span className="text-muted-foreground block">Resolution Compliance:</span>
             <span className="text-lg font-bold text-foreground">
             {totalReports > 0
@@ -232,7 +232,7 @@ export default async function PublicTransparencyPage() {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {boardMembers.map((member) => (
-                  <div key={member.id} className="p-4 rounded-xl border border-border bg-card text-xs space-y-1">
+                  <div key={member.id} className="p-4 rounded-md border border-border bg-card text-xs space-y-1">
                     <div className="font-semibold text-foreground text-sm">{member.name}</div>
                     <div className="text-emerald-700 dark:text-emerald-400 font-medium">{member.role}</div>
                     <div className="text-muted-foreground">{member.title} &middot; {member.institution}</div>
@@ -251,7 +251,7 @@ export default async function PublicTransparencyPage() {
 
               <div className="space-y-3">
                 {boardDecisions.map((decision) => (
-                  <div key={decision.id} className="p-4 rounded-xl border border-border bg-card text-xs space-y-1.5">
+                  <div key={decision.id} className="p-4 rounded-md border border-border bg-card text-xs space-y-1.5">
                     <div className="flex items-center justify-between">
                       <h4 className="font-semibold text-foreground text-sm">{decision.title}</h4>
                       <span className="text-muted-foreground">

@@ -16,7 +16,7 @@ export function AcademyLecture({ academyModule }: { academyModule: AcademyModule
   return (
     <div className="space-y-5">
       <>
-          <section className="overflow-hidden rounded-2xl border border-border bg-card">
+          <section className="overflow-hidden rounded-md border border-border bg-card">
             <div className="border-b border-border bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 px-5 py-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
                 <PlayCircle className="h-4 w-4" /> Mini lecture
@@ -34,7 +34,7 @@ export function AcademyLecture({ academyModule }: { academyModule: AcademyModule
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl border border-border bg-muted/30 p-4">
+              <div className="rounded-md border border-border bg-muted/30 p-4">
                 <p className="flex items-center gap-2 text-sm font-bold"><Lightbulb className="h-4 w-4 text-amber-500" /> Worked example</p>
                 <p className="mt-2 text-xs font-semibold text-primary">{lecture.workedExample.title}</p>
                 <p className="mt-2 text-sm leading-6">{lecture.workedExample.prompt}</p>
@@ -43,7 +43,7 @@ export function AcademyLecture({ academyModule }: { academyModule: AcademyModule
             </div>
           </section>
 
-          <section className="rounded-2xl border border-border bg-card p-5">
+          <section className="rounded-md border border-border bg-card p-5">
             <div className="mb-4">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Visual pathway</p>
               <h2 className="mt-1 text-lg font-bold">How the ideas connect</h2>
@@ -57,7 +57,7 @@ export function AcademyLecture({ academyModule }: { academyModule: AcademyModule
                   <button
                     type="button"
                     onClick={() => setOpenLesson(index)}
-                    className={`relative h-full w-full rounded-xl border p-3 text-left transition-all ${
+                    className={`relative h-full w-full rounded-md border p-3 text-left transition-all ${
                       openLesson === index
                         ? "border-primary bg-primary/10 shadow-sm"
                         : "border-border bg-muted/20 hover:border-primary/40"
@@ -71,7 +71,7 @@ export function AcademyLecture({ academyModule }: { academyModule: AcademyModule
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-2xl border border-border bg-card">
+          <section className="overflow-hidden rounded-md border border-border bg-card">
             <div className="border-b border-border px-5 py-4">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Guided lessons</p>
             </div>
@@ -91,7 +91,7 @@ export function AcademyLecture({ academyModule }: { academyModule: AcademyModule
                   {openLesson === index && (
                     <div className="px-5 pb-5 pl-[68px]">
                       <p className="max-w-2xl text-sm leading-7 text-muted-foreground">{lecture.lessonContent[index]}</p>
-                      <div className="mt-4 rounded-xl border border-primary/15 bg-primary/5 p-4">
+                      <div className="mt-4 rounded-md border border-primary/15 bg-primary/5 p-4">
                         <p className="text-xs font-bold uppercase tracking-wider text-primary">Try it</p>
                         <p className="mt-1 text-sm leading-6">
                           {index === academyModule.lessons.length - 1

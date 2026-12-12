@@ -129,7 +129,7 @@ export function AdminEthicsReviewPanel({
   };
 
   return (
-    <div className="rounded-xl border border-border bg-card p-6 space-y-6">
+    <div className="rounded-md border border-border bg-card p-6 space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
         <div>
@@ -144,12 +144,12 @@ export function AdminEthicsReviewPanel({
 
         <div>
           {ethicsExempt ? (
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400">
+            <span className="inline-flex items-center px-3 py-1 rounded-sm text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400">
               Admin Exemption Granted
             </span>
           ) : ethicsApproval ? (
             <span
-              className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${
+              className={`inline-flex items-center px-3 py-1 rounded-sm text-xs font-semibold ${
                 ethicsApproval.status === "VERIFIED"
                   ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                   : ethicsApproval.status === "REJECTED"
@@ -162,7 +162,7 @@ export function AdminEthicsReviewPanel({
               Status: {ethicsApproval.status}
             </span>
           ) : (
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-muted text-muted-foreground">
+            <span className="inline-flex items-center px-3 py-1 rounded-sm text-xs font-semibold bg-muted text-muted-foreground">
               No Document Uploaded
             </span>
           )}
@@ -184,7 +184,7 @@ export function AdminEthicsReviewPanel({
 
       {/* Details or Exemption State */}
       {ethicsExempt ? (
-        <div className="p-4 rounded-xl border border-blue-500/20 bg-blue-500/5 text-xs space-y-2">
+        <div className="p-4 rounded-md border border-blue-500/20 bg-blue-500/5 text-xs space-y-2">
           <strong className="block text-foreground text-sm font-semibold">Exemption Details:</strong>
           <p className="text-muted-foreground">{ethicsExemptionReason}</p>
         </div>
@@ -382,7 +382,7 @@ export function AdminEthicsReviewPanel({
           </div>
         </div>
       ) : (
-        <div className="p-4 rounded-xl border border-muted bg-muted/20 text-xs text-muted-foreground flex items-center justify-between">
+        <div className="p-4 rounded-md border border-muted bg-muted/20 text-xs text-muted-foreground flex items-center justify-between">
           <span>The researcher has not yet uploaded an Institutional Ethics Approval document.</span>
           <Button
             size="sm"
@@ -397,7 +397,7 @@ export function AdminEthicsReviewPanel({
 
       {/* Admin Exemption Modal */}
       {showExemptModal && (
-        <div className="p-4 rounded-xl border border-border bg-card space-y-3 shadow-lg">
+        <div className="p-4 rounded-md border border-border bg-card space-y-3 shadow-lg">
           <strong className="block text-sm font-semibold text-foreground">
             Grant Administrative Ethics Exemption
           </strong>

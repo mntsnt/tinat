@@ -232,7 +232,7 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
       <div className="space-y-5">
         {/* Scenario/Excerpt Box if present */}
         {activeQuestion.scenario && (
-          <div className="rounded-xl border border-sky-600/20 bg-sky-50/60 dark:bg-sky-950/20 p-4 text-xs sm:text-sm text-sky-950 dark:text-sky-200">
+          <div className="rounded-md border border-sky-600/20 bg-sky-50/60 dark:bg-sky-950/20 p-4 text-xs sm:text-sm text-sky-950 dark:text-sky-200">
             <strong className="block font-bold mb-1 uppercase tracking-wider text-[10px] text-sky-700 dark:text-sky-400">
               CLINICAL / FIELD SCENARIO
             </strong>
@@ -241,7 +241,7 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
         )}
 
         {activeQuestion.excerpt && (
-          <div className="rounded-xl border border-border bg-muted/40 p-4 text-xs sm:text-sm font-serif italic text-foreground">
+          <div className="rounded-md border border-border bg-muted/40 p-4 text-xs sm:text-sm font-serif italic text-foreground">
             <strong className="block not-italic font-sans font-bold mb-1 uppercase tracking-wider text-[10px] text-muted-foreground">
               PUBLISHED EXCERPT FOR CRITICAL APPRAISAL
             </strong>
@@ -283,7 +283,7 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
                     type="button"
                     onClick={() => handleSelectOption(activeQuestion.id, opt.id, isMulti)}
                     className={cn(
-                      "w-full text-left rounded-xl border p-3.5 text-xs sm:text-sm transition-all flex items-start gap-3 cursor-pointer",
+                      "w-full text-left rounded-md border p-3.5 text-xs sm:text-sm transition-all flex items-start gap-3 cursor-pointer",
                       cardStyle
                     )}
                   >

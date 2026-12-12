@@ -106,15 +106,15 @@ export function HouseholdRosterComponent({
   return (
     <div className="space-y-4">
       {/* Header Deck: Total Members & Male/Female Breakdown */}
-      <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-card to-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+      <div className="rounded-md border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-card to-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+          <div className="flex h-11 w-11 items-center justify-center rounded-md bg-emerald-600 text-white shadow-xs">
             <Users className="w-5 h-5" />
           </div>
           <div>
             <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
               <span>Dynamic Household Roster</span>
-              <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+              <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-sm border border-emerald-500/20">
                 Live Census Table
               </span>
             </h4>
@@ -126,14 +126,14 @@ export function HouseholdRosterComponent({
 
         {/* Live Counters */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="px-3 py-1.5 rounded-xl bg-background border border-border text-xs font-bold text-foreground flex items-center gap-1.5 shadow-xs">
+          <span className="px-3 py-1.5 rounded-md bg-background border border-border text-xs font-bold text-foreground flex items-center gap-1.5 shadow-xs">
             <span>Total:</span>
             <span className="text-emerald-600 text-sm">{roster.total}</span>
           </span>
-          <span className="px-2.5 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs font-semibold text-sky-700 dark:text-sky-300">
+          <span className="px-2.5 py-1.5 rounded-md bg-sky-500/10 border border-sky-500/20 text-xs font-semibold text-sky-700 dark:text-sky-300">
             {roster.maleCount} Male
           </span>
-          <span className="px-2.5 py-1.5 rounded-xl bg-pink-500/10 border border-pink-500/20 text-xs font-semibold text-pink-700 dark:text-pink-300">
+          <span className="px-2.5 py-1.5 rounded-md bg-pink-500/10 border border-pink-500/20 text-xs font-semibold text-pink-700 dark:text-pink-300">
             {roster.femaleCount} Female
           </span>
         </div>
@@ -144,7 +144,7 @@ export function HouseholdRosterComponent({
         {roster.members.map((member, index) => (
           <div
             key={member.id}
-            className="rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-xs transition hover:border-border/80 space-y-3"
+            className="rounded-md border border-border bg-card p-4 sm:p-5 shadow-xs transition hover:border-border/80 space-y-3"
           >
             {/* Card Top: Member Badge & Role Dropdown */}
             <div className="flex items-center justify-between gap-3 border-b border-border/50 pb-3">
@@ -185,7 +185,7 @@ export function HouseholdRosterComponent({
                   <User className="w-3 h-3 text-emerald-600" />
                   <span>Sex</span>
                 </label>
-                <div className="grid grid-cols-2 gap-1.5 p-0.5 rounded-xl border border-border bg-muted/20">
+                <div className="grid grid-cols-2 gap-1.5 p-0.5 rounded-md border border-border bg-muted/20">
                   <button
                     type="button"
                     onClick={() => updateMember(index, "sex", "Male")}
@@ -223,7 +223,7 @@ export function HouseholdRosterComponent({
                   max={120}
                   value={member.age}
                   onChange={(e) => updateMember(index, "age", Number(e.target.value) || 0)}
-                  className="w-full h-9 px-3 rounded-xl border border-border bg-background text-xs font-bold text-foreground focus:outline-none focus:border-emerald-600 text-center font-mono"
+                  className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs font-bold text-foreground focus:outline-none focus:border-emerald-600 text-center font-mono"
                   placeholder="Age"
                 />
               </div>
@@ -237,7 +237,7 @@ export function HouseholdRosterComponent({
                 <select
                   value={member.maritalStatus}
                   onChange={(e) => updateMember(index, "maritalStatus", e.target.value)}
-                  className="w-full h-9 px-2.5 rounded-xl border border-border bg-background text-xs font-semibold text-foreground focus:outline-none focus:border-emerald-600"
+                  className="w-full h-9 px-2.5 rounded-md border border-border bg-background text-xs font-semibold text-foreground focus:outline-none focus:border-emerald-600"
                 >
                   {MARITAL_STATUSES.map((m) => (
                     <option key={m} value={m}>
@@ -256,7 +256,7 @@ export function HouseholdRosterComponent({
                 <select
                   value={member.education}
                   onChange={(e) => updateMember(index, "education", e.target.value)}
-                  className="w-full h-9 px-2.5 rounded-xl border border-border bg-background text-xs font-semibold text-foreground focus:outline-none focus:border-emerald-600 truncate"
+                  className="w-full h-9 px-2.5 rounded-md border border-border bg-background text-xs font-semibold text-foreground focus:outline-none focus:border-emerald-600 truncate"
                 >
                   {EDUCATION_LEVELS.map((ed) => (
                     <option key={ed} value={ed}>
@@ -275,7 +275,7 @@ export function HouseholdRosterComponent({
         <button
           type="button"
           onClick={addMember}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-emerald-500/50 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition shadow-xs"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-dashed border-emerald-500/50 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition shadow-xs"
         >
           <UserPlus className="w-4 h-4" />
           <span>Add Family Member #{roster.members.length + 1}</span>

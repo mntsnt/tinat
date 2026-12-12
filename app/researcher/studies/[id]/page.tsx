@@ -184,14 +184,14 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
           <div className="mb-6 space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
               {study.category && (
-                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-sm">
                   {study.category}
                 </span>
               )}
-              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-sm">
                 Data Collection Study &bull; Participant Reward: {study.rewardCredits} TC
               </span>
-              <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 ${
+              <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-sm inline-flex items-center gap-1 ${
                 study.isPrivate
                   ? "text-amber-800 dark:text-amber-300 bg-amber-500/15"
                   : "text-emerald-700 dark:text-emerald-300 bg-emerald-500/10"
@@ -200,7 +200,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                 {study.isPrivate ? "Private Study" : "Public Study"}
               </span>
               {study.collectorsNeeded > 0 && (
-                <span className="text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2.5 py-0.5 rounded-sm">
                   Field Collection: {study.collectorsNeeded} {study.collectorPayRateCents > 0 ? "collectors (Paid ETB)" : "collectors (Volunteer)"}
                 </span>
               )}
@@ -364,7 +364,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
           </CardContent>
         </Card>
 
-        <details className="rounded-xl border border-border bg-card">
+        <details className="rounded-md border border-border bg-card">
           <summary className="cursor-pointer p-6 text-base font-semibold text-foreground">
             Participation &amp; rewards
           </summary>
@@ -571,7 +571,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                       <div className="space-y-3">
                         <div className="relative pt-1">
                           <div className="flex mb-2 items-center justify-between">
-                            <div><span className="text-sm font-semibold inline-block py-1 px-2 uppercase rounded-full text-success bg-emerald-200">Yes</span></div>
+                            <div><span className="text-sm font-semibold inline-block py-1 px-2 uppercase rounded-sm text-success bg-emerald-200">Yes</span></div>
                             <div className="text-right"><span className="text-sm font-semibold inline-block text-success">{yes} ({percentage(yes)}%)</span></div>
                           </div>
                           <div className="overflow-hidden h-2 mb-4 text-xs flex rounded bg-success/20">
@@ -580,7 +580,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                         </div>
                         <div className="relative pt-1">
                           <div className="flex mb-2 items-center justify-between">
-                            <div><span className="text-sm font-semibold inline-block py-1 px-2 uppercase rounded-full text-rose-600 bg-rose-200">No</span></div>
+                            <div><span className="text-sm font-semibold inline-block py-1 px-2 uppercase rounded-sm text-rose-600 bg-rose-200">No</span></div>
                             <div className="text-right"><span className="text-sm font-semibold inline-block text-rose-600">{no} ({percentage(no)}%)</span></div>
                           </div>
                           <div className="overflow-hidden h-2 mb-4 text-xs flex rounded bg-rose-100">
@@ -721,7 +721,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
               <h2 className="text-2xl font-bold tracking-tight text-foreground">Participant Reviews ({study.ratings.length})</h2>
               <p className="text-sm text-muted-foreground mt-1">Verified feedback from participants who completed this study.</p>
             </div>
-            <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 px-3.5 py-1.5 rounded-full">
+            <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 px-3.5 py-1.5 rounded-sm">
               <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
               <span className="text-sm font-bold text-amber-600 dark:text-amber-400">
                 {(study.ratings.reduce((acc, r) => acc + r.rating, 0) / study.ratings.length).toFixed(1)} / 5.0
@@ -795,7 +795,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                       <span className="font-semibold text-primary">{comment.user.name.charAt(0).toUpperCase()}</span>
                     )}
                   </Link>
-                  <div className="flex-1 bg-muted/30 rounded-2xl rounded-tl-none p-4 border border-border">
+                  <div className="flex-1 bg-muted/30 rounded-md rounded-tl-none p-4 border border-border">
                     <div className="flex items-baseline justify-between gap-4 mb-2">
                       <div className="flex items-center gap-2">
                         <Link
@@ -806,11 +806,11 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                           {comment.user.name}
                         </Link>
                         {comment.user.role === "RESEARCHER" ? (
-                          <span className="text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                          <span className="text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-sm border border-emerald-500/20">
                             Researcher
                           </span>
                         ) : (
-                          <span className="text-[10px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 px-2 py-0.5 rounded-full border border-teal-500/20">
+                          <span className="text-[10px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 px-2 py-0.5 rounded-sm border border-teal-500/20">
                             Participant
                           </span>
                         )}
@@ -837,7 +837,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                             reply.user.name.charAt(0).toUpperCase()
                           )}
                         </Link>
-                        <div className="flex-1 bg-card rounded-2xl rounded-tl-none p-3.5 border border-border shadow-xs">
+                        <div className="flex-1 bg-card rounded-md rounded-tl-none p-3.5 border border-border shadow-xs">
                           <div className="flex items-baseline justify-between gap-3 mb-1.5">
                             <div className="flex items-center gap-1.5">
                               <Link
@@ -848,11 +848,11 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                                 {reply.user.name}
                               </Link>
                               {reply.user.role === "RESEARCHER" ? (
-                                <span className="text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.2 rounded-full border border-emerald-500/20">
+                                <span className="text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.2 rounded-sm border border-emerald-500/20">
                                   Researcher
                                 </span>
                               ) : (
-                                <span className="text-[10px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 px-2 py-0.2 rounded-full border border-teal-500/20">
+                                <span className="text-[10px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 px-2 py-0.2 rounded-sm border border-teal-500/20">
                                   Participant
                                 </span>
                               )}

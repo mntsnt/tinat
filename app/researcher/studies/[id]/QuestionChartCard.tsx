@@ -690,7 +690,7 @@ export function QuestionChartCard({
               <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
                 Figure {figureIndex} • {typeLabel}
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+              <span className="text-[10px] px-2 py-0.5 rounded-sm bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
                 N = {totalAnswers}
               </span>
             </div>
@@ -775,7 +775,7 @@ export function QuestionChartCard({
               </button>
 
               {showExportMenu && (
-                <div className="absolute right-0 top-full mt-1.5 z-30 w-44 rounded-xl border border-border bg-card p-1.5 shadow-lg space-y-1">
+                <div className="absolute right-0 top-full mt-1.5 z-30 w-44 rounded-md border border-border bg-card p-1.5 shadow-lg space-y-1">
                   <button
                     type="button"
                     onClick={() => handleExportImage("png")}
@@ -820,7 +820,7 @@ export function QuestionChartCard({
                     onClick={() => onStratify?.(questionId, item.label)}
                     onMouseEnter={() => setHoveredIndex(idx)}
                     onMouseLeave={() => setHoveredIndex(null)}
-                    className={`group p-2.5 rounded-xl cursor-pointer transition-all border ${
+                    className={`group p-2.5 rounded-md cursor-pointer transition-all border ${
                       isThisFilter
                         ? "bg-emerald-500/10 border-emerald-500/40 shadow-xs"
                         : hoveredIndex === idx

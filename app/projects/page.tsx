@@ -264,7 +264,7 @@ export default function ProjectsPage() {
           ))}
         </div>
       ) : error ? (
-        <div className="p-6 rounded-xl border border-destructive/30 bg-destructive/5 text-center">
+        <div className="p-6 rounded-md border border-destructive/30 bg-destructive/5 text-center">
           <AlertCircle className="w-7 h-7 text-destructive mx-auto mb-2" />
           <h3 className="text-sm font-semibold text-foreground">Unable to load projects</h3>
           <p className="text-sm text-muted-foreground mt-1">{error}</p>
@@ -355,7 +355,7 @@ function ProjectCard({ project }: { project: ProjectSummary }) {
           {project.studyDesign?.replace(/_/g, " ") || project.category || "Research"}
         </span>
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusColors[statusLabel] ?? statusColors.ARCHIVED}`}>
+          <span className={`rounded-sm px-2 py-0.5 text-[10px] font-semibold ${statusColors[statusLabel] ?? statusColors.ARCHIVED}`}>
             {statusLabel.charAt(0) + statusLabel.slice(1).toLowerCase()}
           </span>
           {project.visibility === "PUBLIC" ? (
@@ -393,7 +393,7 @@ function ProjectCard({ project }: { project: ProjectSummary }) {
         {/* Footer */}
         <div className="flex items-center justify-between pt-3 border-t border-border">
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${healthColor}`}>
+            <span className={`text-[10px] font-medium px-2 py-0.5 rounded-sm border ${healthColor}`}>
               {progress.health.label}
             </span>
             <div className="flex items-center gap-1">

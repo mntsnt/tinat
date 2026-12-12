@@ -289,13 +289,13 @@ export default function AdminAIPage() {
       <header className="border-b border-border bg-card/60 shrink-0 px-3 py-2 sm:px-6 sm:py-3">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+            <div className="p-2 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <div className="flex min-w-0 items-center gap-2">
                 <h1 className="truncate text-sm font-bold text-foreground sm:text-base">Tinat Admin AI</h1>
-                <span className="hidden items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300 sm:inline-flex">
+                <span className="hidden items-center gap-1 rounded-sm bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300 sm:inline-flex">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
                   Live Database Grounding
                 </span>
@@ -352,7 +352,7 @@ export default function AdminAIPage() {
         {showPulseBar && (
           <div className="grid grid-cols-2 gap-2 pt-2 mt-2 border-t border-border/60 sm:grid-cols-4 sm:gap-2.5 sm:pt-2.5 sm:mt-2.5">
             {/* Users Metric */}
-            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-xl sm:p-2.5">
+            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-md sm:p-2.5">
               <div>
                 <p className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                   Total Users
@@ -370,7 +370,7 @@ export default function AdminAIPage() {
             </div>
 
             {/* Studies Metric */}
-            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-xl sm:p-2.5">
+            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-md sm:p-2.5">
               <div>
                 <p className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                   Active Studies
@@ -388,7 +388,7 @@ export default function AdminAIPage() {
             </div>
 
             {/* Forms Metric */}
-            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-xl sm:p-2.5">
+            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-md sm:p-2.5">
               <div>
                 <p className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                   Tinat Forms
@@ -406,7 +406,7 @@ export default function AdminAIPage() {
             </div>
 
             {/* Action Items Metric */}
-            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-xl sm:p-2.5">
+            <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-md sm:p-2.5">
               <div>
                 <p className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                   Pending Review
@@ -433,7 +433,7 @@ export default function AdminAIPage() {
         {messages.length === 0 ? (
           /* Empty / Welcome State */
           <div className="max-w-2xl mx-auto py-8 text-center space-y-6">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-xs">
+            <div className="w-12 h-12 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-xs">
               <Sparkles className="w-6 h-6" />
             </div>
 
@@ -453,7 +453,7 @@ export default function AdminAIPage() {
                   key={idx}
                   onClick={() => sendMessage(item.prompt)}
                   disabled={isGenerating}
-                  className="group rounded-xl border border-border bg-card p-3.5 hover:border-emerald-500/40 hover:bg-muted/50 transition-all text-left shadow-xs flex items-start gap-3 cursor-pointer"
+                  className="group rounded-md border border-border bg-card p-3.5 hover:border-emerald-500/40 hover:bg-muted/50 transition-all text-left shadow-xs flex items-start gap-3 cursor-pointer"
                 >
                   <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                     <item.icon className="w-4 h-4" />
@@ -487,7 +487,7 @@ export default function AdminAIPage() {
                   )}
 
                   <div
-                    className={`relative max-w-[calc(100%-40px)] rounded-2xl p-3 text-sm leading-relaxed sm:max-w-[85%] sm:p-4 ${
+                    className={`relative max-w-[calc(100%-40px)] rounded-md p-3 text-sm leading-relaxed sm:max-w-[85%] sm:p-4 ${
                       isUser
                         ? "bg-emerald-700 text-white dark:bg-emerald-600 rounded-br-xs shadow-xs"
                         : "bg-card border border-border text-foreground rounded-bl-xs shadow-xs"
@@ -542,7 +542,7 @@ export default function AdminAIPage() {
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                   <Sparkles className="w-4 h-4 animate-spin" />
                 </div>
-                <div className="bg-card border border-border rounded-2xl rounded-bl-xs p-3.5 shadow-xs flex items-center gap-2.5 text-xs text-muted-foreground">
+                <div className="bg-card border border-border rounded-md rounded-bl-xs p-3.5 shadow-xs flex items-center gap-2.5 text-xs text-muted-foreground">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600" />
                   <span>Querying platform telemetry &amp; synthesizing analysis...</span>
                 </div>
@@ -571,7 +571,7 @@ export default function AdminAIPage() {
                   key={idx}
                   onClick={() => sendMessage(suggestion)}
                   disabled={isGenerating}
-                  className="px-2.5 py-1 rounded-full border border-border bg-background hover:bg-muted text-muted-foreground hover:text-foreground whitespace-nowrap transition cursor-pointer"
+                  className="px-2.5 py-1 rounded-sm border border-border bg-background hover:bg-muted text-muted-foreground hover:text-foreground whitespace-nowrap transition cursor-pointer"
                 >
                   {suggestion}
                 </button>
@@ -580,7 +580,7 @@ export default function AdminAIPage() {
           )}
 
           {/* Input Box */}
-          <div className="relative flex items-end gap-2 rounded-2xl border border-border bg-background p-2 shadow-xs focus-within:border-emerald-500/60 focus-within:ring-2 focus-within:ring-emerald-500/20 transition">
+          <div className="relative flex items-end gap-2 rounded-md border border-border bg-background p-2 shadow-xs focus-within:border-emerald-500/60 focus-within:ring-2 focus-within:ring-emerald-500/20 transition">
             <textarea
               ref={textareaRef}
               value={input}
@@ -595,7 +595,7 @@ export default function AdminAIPage() {
               onClick={() => sendMessage()}
               disabled={!input.trim() || isGenerating}
               aria-label="Send Message"
-              className="h-9 w-9 rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-40 disabled:hover:bg-emerald-700 flex items-center justify-center shrink-0 transition shadow-xs dark:bg-emerald-600 dark:hover:bg-emerald-700 cursor-pointer"
+              className="h-9 w-9 rounded-md bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-40 disabled:hover:bg-emerald-700 flex items-center justify-center shrink-0 transition shadow-xs dark:bg-emerald-600 dark:hover:bg-emerald-700 cursor-pointer"
             >
               {isGenerating ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

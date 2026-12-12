@@ -77,7 +77,7 @@ export default async function AcademyModuleOverviewPage({ params }: Props) {
       }
     >
       {academyModule.coverImage && (
-        <div className="relative mb-6 aspect-[21/9] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-xs sm:aspect-[24/9]">
+        <div className="relative mb-6 aspect-[21/9] w-full overflow-hidden rounded-md border border-border bg-muted shadow-xs sm:aspect-[24/9]">
           <Image
             src={academyModule.coverImage}
             alt={academyModule.title}

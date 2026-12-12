@@ -35,7 +35,7 @@ export default async function AcademyPage() {
       }
     >
       {certificates.length > 0 && (
-        <section className="mb-8 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5">
+        <section className="mb-8 rounded-md border border-emerald-500/30 bg-emerald-500/5 p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
               <Award className="h-4 w-4 text-emerald-600" />

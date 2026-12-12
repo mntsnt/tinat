@@ -430,7 +430,7 @@ function CreateStudyForm() {
           </div>
           <Link
             href="/researcher/literature"
-            className="inline-flex items-center gap-2 self-start rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-3.5 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 transition shadow-xs"
+            className="inline-flex items-center gap-2 self-start rounded-md border border-emerald-500/30 bg-emerald-500/5 px-3.5 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 transition shadow-xs"
           >
             <BookOpen className="w-4 h-4 text-emerald-600" />
             <span>Literature</span>
@@ -439,7 +439,7 @@ function CreateStudyForm() {
       </div>
 
       {faydaVerified === false && (
-        <div className="rounded-xl p-4 bg-amber-500/10 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 leading-relaxed flex items-start justify-between gap-4 mb-6">
+        <div className="rounded-md p-4 bg-amber-500/10 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 leading-relaxed flex items-start justify-between gap-4 mb-6">
           <div className="flex items-start gap-3">
             <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div>
@@ -588,7 +588,7 @@ function CreateStudyForm() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-border bg-muted/20 p-4 space-y-3">
+            <div className="rounded-md border border-border bg-muted/20 p-4 space-y-3">
               <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
                 <ShieldAlert className="w-4 h-4 text-amber-600" />
                 Participant Safety &amp; Sensitive Topics Screening
@@ -645,7 +645,7 @@ function CreateStudyForm() {
 
         {/* Optional Literature Grounding Card */}
         <details
-          className="rounded-xl border border-border bg-card"
+          className="rounded-md border border-border bg-card"
           open={literatureSectionOpen}
           onToggle={(event) => setLiteratureSectionOpen(event.currentTarget.open)}
         >
@@ -672,7 +672,7 @@ function CreateStudyForm() {
             </div>
             <div className="space-y-4">
             {attachedLiterature ? (
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3">
+              <div className="rounded-md border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
@@ -732,7 +732,7 @@ function CreateStudyForm() {
                 </div>
               </div>
             ) : showLiteratureSearch ? (
-              <div className="rounded-xl border border-border bg-muted/20 p-4 space-y-4">
+              <div className="rounded-md border border-border bg-muted/20 p-4 space-y-4">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">
                     Search ScholarXIV Database
@@ -816,7 +816,7 @@ function CreateStudyForm() {
           </div>
         </details>
 
-        <details className="rounded-xl border border-border bg-card">
+        <details className="rounded-md border border-border bg-card">
           <summary className="cursor-pointer p-6 text-base font-semibold text-foreground">
             Customize study appearance <span className="text-xs font-normal text-muted-foreground">(Optional)</span>
           </summary>
@@ -848,7 +848,7 @@ function CreateStudyForm() {
                       aria-label={`Choose ${banner.name} banner`}
                       aria-pressed={isSelected}
                       onClick={() => setBannerTheme(banner.id)}
-                      className={`group rounded-xl border-2 p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                      className={`group rounded-md border-2 p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                         isSelected
                           ? "border-emerald-600 bg-emerald-500/5"
                           : "border-border hover:border-emerald-500/50"
@@ -894,11 +894,11 @@ function CreateStudyForm() {
                   <label className="block text-sm font-medium text-foreground">
                     Platform-Determined Participant Reward
                   </label>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
                     <Sparkles className="w-3 h-3" /> Auto-Standardized
                   </span>
                 </div>
-                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 flex items-center justify-between">
+                <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-4 flex items-center justify-between">
                   <div>
                     <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                       +{rewardCredits} <span className="text-xs font-semibold text-muted-foreground uppercase">TC / response</span>
@@ -942,7 +942,7 @@ function CreateStudyForm() {
 
                   {/* Integrated Sample Size Assistant */}
                   {showSampleSizeHelper && (
-                    <div className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3 animate-in fade-in duration-150">
+                    <div className="mt-3 rounded-md border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3 animate-in fade-in duration-150">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                           <Calculator className="h-4 w-4" /> Integrated Sample Size Estimator
@@ -1025,7 +1025,7 @@ function CreateStudyForm() {
                   )}
                 </div>
 
-                <div className="rounded-xl border border-border bg-muted/20 p-3.5 space-y-2">
+                <div className="rounded-md border border-border bg-muted/20 p-3.5 space-y-2">
                   <label className="flex items-center gap-2.5 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1063,7 +1063,7 @@ function CreateStudyForm() {
               <button
                 type="button"
                 onClick={() => setIsPrivate(false)}
-                className={`flex flex-col text-left p-4 rounded-xl border transition-all ${
+                className={`flex flex-col text-left p-4 rounded-md border transition-all ${
                   !isPrivate
                     ? "border-emerald-600 bg-emerald-500/10 dark:bg-emerald-950/30 ring-1 ring-emerald-600"
                     : "border-border bg-card hover:bg-muted/50"
@@ -1088,7 +1088,7 @@ function CreateStudyForm() {
               <button
                 type="button"
                 onClick={() => setIsPrivate(true)}
-                className={`flex flex-col text-left p-4 rounded-xl border transition-all ${
+                className={`flex flex-col text-left p-4 rounded-md border transition-all ${
                   isPrivate
                     ? "border-amber-600 bg-amber-500/10 dark:bg-amber-950/30 ring-1 ring-amber-600"
                     : "border-border bg-card hover:bg-muted/50"
@@ -1112,7 +1112,7 @@ function CreateStudyForm() {
 
             {/* Private Study Assignment Helper */}
             {isPrivate && (
-              <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 space-y-3 animate-in fade-in duration-200">
+              <div className="rounded-md border border-amber-500/20 bg-amber-500/5 p-4 space-y-3 animate-in fade-in duration-200">
                 <div className="flex items-start gap-3">
                   <Lock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
@@ -1172,14 +1172,14 @@ function CreateStudyForm() {
           </CardContent>
         </Card>
 
-        <details className="rounded-xl border border-border bg-card">
+        <details className="rounded-md border border-border bg-card">
           <summary className="group flex cursor-pointer list-none items-center justify-between gap-3 p-6 font-semibold text-foreground">
             <span className="flex items-center gap-2">
               <Users className="h-5 w-5 text-emerald-600" />
               Field data collection
             </span>
             <span className="flex items-center gap-2">
-              <span className="rounded-full bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
+              <span className="rounded-sm bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
                 {fieldMode === "NONE" ? "Online only" : fieldMode === "FREE" ? "Volunteer" : "Paid"}
               </span>
               <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
@@ -1198,7 +1198,7 @@ function CreateStudyForm() {
                   setFieldMode("NONE");
                   setCollectorsNeeded(0);
                 }}
-                className={`flex flex-col text-left p-4 rounded-xl border transition-all ${
+                className={`flex flex-col text-left p-4 rounded-md border transition-all ${
                   fieldMode === "NONE"
                     ? "border-emerald-600 bg-emerald-500/10 dark:bg-emerald-950/30 ring-1 ring-emerald-600"
                     : "border-border bg-card hover:bg-muted/50"
@@ -1224,7 +1224,7 @@ function CreateStudyForm() {
                   if (collectorsNeeded <= 0) setCollectorsNeeded(3);
                   setCollectorPayRate("0.00");
                 }}
-                className={`flex flex-col text-left p-4 rounded-xl border transition-all ${
+                className={`flex flex-col text-left p-4 rounded-md border transition-all ${
                   fieldMode === "FREE"
                     ? "border-emerald-600 bg-emerald-500/10 dark:bg-emerald-950/30 ring-1 ring-emerald-600"
                     : "border-border bg-card hover:bg-muted/50"
@@ -1253,7 +1253,7 @@ function CreateStudyForm() {
                   if (collectorsNeeded <= 0) setCollectorsNeeded(3);
                   if (Number(collectorPayRate) <= 0) setCollectorPayRate("50.00");
                 }}
-                className={`flex flex-col text-left p-4 rounded-xl border transition-all ${
+                className={`flex flex-col text-left p-4 rounded-md border transition-all ${
                   fieldMode === "PAID"
                     ? "border-emerald-600 bg-emerald-500/10 dark:bg-emerald-950/30 ring-1 ring-emerald-600"
                     : "border-border bg-card hover:bg-muted/50"
@@ -1277,7 +1277,7 @@ function CreateStudyForm() {
 
             {/* Sub-form when Free is selected */}
             {fieldMode === "FREE" && (
-              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 space-y-4 animate-in fade-in duration-200">
+              <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-4 space-y-4 animate-in fade-in duration-200">
                 <div className="flex items-start gap-3">
                   <HeartHandshake className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
@@ -1351,7 +1351,7 @@ function CreateStudyForm() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 flex items-center justify-between gap-4">
+                <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-4 flex items-center justify-between gap-4">
                   <div>
                     <p className="font-semibold text-foreground text-sm">Maximum collector budget</p>
                     <p className="text-xs text-muted-foreground">
@@ -1550,7 +1550,7 @@ function CreateStudyForm() {
         </div>
 
         {/* Medical Research Disclaimer */}
-        <div className="rounded-xl p-4 bg-muted/40 border border-border text-xs text-muted-foreground leading-relaxed flex items-start gap-3">
+        <div className="rounded-md p-4 bg-muted/40 border border-border text-xs text-muted-foreground leading-relaxed flex items-start gap-3">
           <AlertCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
           <div>
             <span className="font-semibold text-foreground">Health Research Protocol Notice: </span>

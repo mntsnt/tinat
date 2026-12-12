@@ -107,7 +107,7 @@ export default async function AskPage() {
     <div className="flex-1 max-w-4xl mx-auto px-4 py-10 sm:py-16 space-y-10 sm:space-y-14">
       {/* Hero Section */}
       <div className="text-center space-y-5">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-2xs">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-2xs">
           <Sparkles className="w-3.5 h-3.5" />
           Tinat Ask &bull; Direct Q&A &amp; Visual Decks
         </div>
@@ -127,13 +127,13 @@ export default async function AskPage() {
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/register?redirect=/ask"
-            className="w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-900/10 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-7 py-3 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-900/10 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
           >
             Create Your Ask Link <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             href="/login?redirect=/ask"
-            className="w-full sm:w-auto px-6 py-3 rounded-xl border border-border bg-card font-medium text-sm text-foreground hover:bg-muted transition-all flex items-center justify-center"
+            className="w-full sm:w-auto px-6 py-3 rounded-md border border-border bg-card font-medium text-sm text-foreground hover:bg-muted transition-all flex items-center justify-center"
           >
             Log In
           </Link>
@@ -159,8 +159,8 @@ export default async function AskPage() {
       {/* Feature Highlights Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 pt-2">
         {/* Card 1 */}
-        <div className="bg-card border border-border/80 rounded-2xl p-5 space-y-3 shadow-2xs hover:border-emerald-500/30 transition-colors">
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+        <div className="bg-card border border-border/80 rounded-md p-5 space-y-3 shadow-2xs hover:border-emerald-500/30 transition-colors">
+          <div className="w-9 h-9 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <MessageCircleQuestion className="w-4.5 h-4.5" />
           </div>
           <h3 className="text-sm font-bold text-foreground">Direct &amp; Frictionless</h3>
@@ -170,8 +170,8 @@ export default async function AskPage() {
         </div>
 
         {/* Card 2 */}
-        <div className="bg-card border border-border/80 rounded-2xl p-5 space-y-3 shadow-2xs hover:border-emerald-500/30 transition-colors">
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+        <div className="bg-card border border-border/80 rounded-md p-5 space-y-3 shadow-2xs hover:border-emerald-500/30 transition-colors">
+          <div className="w-9 h-9 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <Sparkles className="w-4.5 h-4.5" />
           </div>
           <h3 className="text-sm font-bold text-foreground">Visual Question Decks</h3>
@@ -181,8 +181,8 @@ export default async function AskPage() {
         </div>
 
         {/* Card 3 */}
-        <div className="bg-card border border-border/80 rounded-2xl p-5 space-y-3 shadow-2xs hover:border-emerald-500/30 transition-colors">
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+        <div className="bg-card border border-border/80 rounded-md p-5 space-y-3 shadow-2xs hover:border-emerald-500/30 transition-colors">
+          <div className="w-9 h-9 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <Eye className="w-4.5 h-4.5" />
           </div>
           <h3 className="text-sm font-bold text-foreground">Curated Showcase</h3>

@@ -251,7 +251,7 @@ export default function NewProjectPage() {
         )}
 
         {/* Card */}
-        <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
+        <div className="rounded-md border border-border bg-card p-5 sm:p-6">
           {/* STEP 1 */}
           {step === 1 && (
             <div className="space-y-6">

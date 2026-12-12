@@ -1008,7 +1008,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
   if (error || !project) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <div className="max-w-md w-full p-5 rounded-xl border border-destructive/30 bg-card text-center">
+        <div className="max-w-md w-full p-5 rounded-md border border-destructive/30 bg-card text-center">
           <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
           <h2 className="text-lg font-semibold text-foreground">Workspace Unavailable</h2>
           <p className="text-xs text-muted-foreground mt-1">{error || "Project not found or access denied."}</p>
@@ -1114,7 +1114,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
         <div className="flex shrink-0 items-center gap-2">
           {/* Live Project Health Pill */}
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+            className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs font-semibold ${
               progress.healthStatus === "ON_TRACK"
                 ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                 : progress.healthStatus === "ATTENTION_NEEDED"
@@ -1236,7 +1236,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   </div>
                   {tab.count !== null && (
                     <span
-                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                      className={`rounded-sm px-1.5 py-0.5 text-[10px] font-bold ${
                         isActive
                           ? "bg-primary/10 text-primary"
                           : "bg-muted text-muted-foreground"
@@ -1289,7 +1289,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   <span>{tab.label}</span>
                   {tab.count !== undefined && tab.count > 0 && (
                     <span
-                      className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+                      className={`rounded-sm px-1.5 py-0.2 text-[10px] font-bold ${
                         isActive ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
                       }`}
                     >
@@ -1409,7 +1409,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <span className="hidden sm:inline">
                   Phase: <strong className="text-foreground">{currentPhase.replace(/_/g, " ")}</strong>
                 </span>
-                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-bold text-primary">
+                <span className="rounded-sm bg-primary/10 px-2 py-0.5 text-[11px] font-bold text-primary">
                   {Math.round(phaseProgress)}%
                 </span>
               </div>
@@ -1517,7 +1517,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   {project.milestones?.slice(0, 4).map((m: any) => (
                     <div
                       key={m.id}
-                      className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 text-xs"
+                      className="flex items-center justify-between p-3 rounded-md bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 text-xs"
                     >
                       <div className="flex items-center gap-3">
                         <button
@@ -1591,7 +1591,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-2">
-                <div className="flex items-center p-1 rounded-xl bg-slate-200/60 dark:bg-slate-800 text-xs font-semibold">
+                <div className="flex items-center p-1 rounded-md bg-slate-200/60 dark:bg-slate-800 text-xs font-semibold">
                   <button
                     onClick={() => setTaskView("kanban")}
                     className={`px-3 py-1.5 rounded-lg transition-all ${
@@ -1622,7 +1622,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     setTaskStatus("TODO");
                     setShowTaskModal(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold shadow-xs cursor-pointer transition-all active:scale-98"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold shadow-xs cursor-pointer transition-all active:scale-98"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Research Task</span>
@@ -1667,7 +1667,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           <span className="font-semibold text-xs text-foreground">
                             {col.label}
                           </span>
-                          <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground">
+                          <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-sm bg-muted text-muted-foreground">
                             {tasksInCol.length}
                           </span>
                         </div>
@@ -1826,7 +1826,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           {task.assignee?.name || "Unassigned"}
                         </span>
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-sm ${
                             task.status === "COMPLETED"
                               ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
                               : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
@@ -1839,7 +1839,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   ))}
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-border p-12 text-center bg-card">
+                <div className="rounded-md border border-dashed border-border p-12 text-center bg-card">
                   <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-3">
                     <CheckSquare className="w-6 h-6" />
                   </div>
@@ -1854,7 +1854,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         setTaskStatus("TODO");
                         setShowTaskModal(true);
                       }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold shadow-xs cursor-pointer transition-all"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold shadow-xs cursor-pointer transition-all"
                     >
                       <Plus className="w-4 h-4" />
                       <span>Create First Task</span>
@@ -1880,7 +1880,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               {auth?.canManageTeam && (
                 <button
                   onClick={() => setShowInviteModal(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold"
                 >
                   <Users className="w-3.5 h-3.5" />
                   Invite Collaborator
@@ -1967,7 +1967,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <button
                   key={f.id}
                   onClick={() => setFileFolderFilter(f.id)}
-                  className={`px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-md border transition-all whitespace-nowrap ${
                     fileFolderFilter === f.id
                       ? "bg-primary text-primary-foreground border-primary font-semibold"
                       : "bg-background text-foreground border-border hover:bg-muted/40"
@@ -1980,7 +1980,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
             {/* Sensitive Data Notice */}
             {fileFolderFilter === "DATA" && (
-              <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 flex items-start gap-3 text-xs text-amber-800 dark:text-amber-200">
+              <div className="p-4 rounded-md bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 flex items-start gap-3 text-xs text-amber-800 dark:text-amber-200">
                 <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-sm">Protected Health Information (PHI) Notice</h4>
@@ -2273,7 +2273,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                     onClick={() => handleDiscussionReaction(discussion.id, Boolean(discussion.reactions?.length))}
                                     aria-pressed={Boolean(discussion.reactions?.length)}
                                     aria-label={`${discussion.reactions?.length ? "Remove reaction from" : "React to"} ${discussion.title}; ${discussion._count?.reactions ?? 0} reactions`}
-                                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
+                                    className={`inline-flex items-center gap-1 rounded-sm px-2.5 py-1 text-xs font-medium transition-colors ${
                                       discussion.reactions?.length
                                         ? "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
                                         : "bg-muted/70 text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
@@ -2293,7 +2293,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             {activeDiscussion === discussion.id && (
                               <div className="space-y-3 border-t border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/30">
                                 {discussion.replies?.map((reply: ProjectDiscussionReplyView) => (
-                                  <div key={reply.id} className="rounded-xl border border-border/60 bg-card p-3.5">
+                                  <div key={reply.id} className="rounded-md border border-border/60 bg-card p-3.5">
                                     <ArtifactRenderer content={reply.content} />
                                     <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-2.5">
                                       <p className="text-xs text-slate-500">{reply.author?.name || "Team member"} · {new Date(reply.createdAt).toLocaleString()}</p>
@@ -2302,7 +2302,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                         onClick={() => handleReplyReaction(discussion.id, reply.id, Boolean(reply.reactions?.length))}
                                         aria-pressed={Boolean(reply.reactions?.length)}
                                         aria-label={`${reply.reactions?.length ? "Remove reaction from" : "React to"} reply; ${reply._count?.reactions ?? 0} reactions`}
-                                        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs transition-colors ${
+                                        className={`inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs transition-colors ${
                                           reply.reactions?.length
                                             ? "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
                                             : "text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
@@ -2420,7 +2420,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               {auth?.canManageStudies && (
                 <button
                   onClick={() => setShowStudyModal(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Connect Study
@@ -2430,20 +2430,20 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
             <div className={activeTab === "records" ? "hidden" : "grid grid-cols-1 md:grid-cols-2 gap-4"}>
               {project.linkedStudies?.length === 0 ? (
-                <div className="col-span-full p-6 text-center text-slate-400 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+                <div className="col-span-full p-6 text-center text-slate-400 rounded-md border border-dashed border-slate-200 dark:border-slate-800">
                   No data-collection studies linked to this project yet. Connect a study to see live participant metrics.
                 </div>
               ) : (
                 project.linkedStudies?.map((ls: any) => (
                   <div
                     key={ls.id}
-                    className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs"
+                    className="p-5 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="font-bold text-sm text-slate-900 dark:text-white">
                         {ls.study.title}
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
                         {ls.study.status}
                       </span>
                     </div>
@@ -2452,7 +2452,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       {ls.study.description || "Tinat participant data collection study"}
                     </p>
 
-                    <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 text-center mb-3">
+                    <div className="grid grid-cols-2 gap-3 p-3 rounded-md bg-slate-50 dark:bg-slate-800/40 text-center mb-3">
                       <div>
                         <div className="text-base font-bold text-primary dark:text-primary">
                           {ls.study._count?.responses || 0}
@@ -2495,11 +2495,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 : "flex h-full min-h-0 flex-1 flex-col"
             }
           >
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-md border border-border bg-card shadow-sm">
               {/* Header Bar */}
               <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/20 px-4 py-2.5 sm:px-6">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                     <Sparkles className="h-4 w-4" />
                   </span>
                   <div>
@@ -2598,7 +2598,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4 sm:p-6 lg:p-8">
                 {aiHistory.length === 0 ? (
                   <div className="flex h-full min-h-[300px] flex-col items-center justify-center p-6 text-center text-muted-foreground">
-                    <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10">
+                    <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-md border border-primary/20 bg-primary/10">
                       <Sparkles className="h-7 w-7 text-primary" />
                     </span>
                     <h4 className="text-base font-semibold text-foreground sm:text-lg">
@@ -2613,7 +2613,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           key={act.id}
                           disabled={aiLoading}
                           onClick={() => handleAskAI(undefined, act.id)}
-                          className="rounded-xl border border-border bg-card p-3.5 text-left transition hover:border-primary/40 hover:bg-muted/60 disabled:opacity-50"
+                          className="rounded-md border border-border bg-card p-3.5 text-left transition hover:border-primary/40 hover:bg-muted/60 disabled:opacity-50"
                         >
                           <div className="text-xs font-semibold text-foreground">{act.label}</div>
                           <div className="mt-0.5 text-[11px] text-muted-foreground">{act.desc}</div>
@@ -2628,7 +2628,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     return (
                       <div
                         key={idx}
-                        className={`mx-auto w-full max-w-5xl rounded-2xl border p-4 text-sm leading-7 sm:p-5 ${
+                        className={`mx-auto w-full max-w-5xl rounded-md border p-4 text-sm leading-7 sm:p-5 ${
                           isError
                             ? "border-destructive/30 bg-destructive/5 text-foreground shadow-2xs dark:bg-destructive/10"
                             : item.role === "assistant"
@@ -2687,7 +2687,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   })
                 )}
                 {aiLoading && (
-                  <div className="mx-auto flex w-full max-w-5xl items-center gap-2 rounded-xl border border-border bg-muted/50 p-4 text-sm text-muted-foreground" role="status">
+                  <div className="mx-auto flex w-full max-w-5xl items-center gap-2 rounded-md border border-border bg-muted/50 p-4 text-sm text-muted-foreground" role="status">
                     <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
                     <span>Analyzing project data and formulating research response...</span>
                   </div>
@@ -2718,12 +2718,12 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     }}
                     disabled={aiLoading}
                     aria-label="Ask a question about this project"
-                    className="min-h-[56px] max-h-36 min-w-0 flex-1 resize-y rounded-xl border border-input bg-card px-4 py-3 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    className="min-h-[56px] max-h-36 min-w-0 flex-1 resize-y rounded-md border border-input bg-card px-4 py-3 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   />
                   <button
                     type="submit"
                     disabled={aiLoading || !aiPrompt.trim()}
-                    className="inline-flex h-[56px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-3.5 sm:px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
+                    className="inline-flex h-[56px] shrink-0 items-center justify-center gap-1.5 rounded-md bg-primary px-3.5 sm:px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
                   >
                     <Send className="h-4 w-4" />
                     <span className="hidden sm:inline">Send</span>
@@ -2750,14 +2750,14 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {(actionError || actionNotice) && (
         <div className="fixed bottom-4 right-4 z-[60] flex max-w-md flex-col gap-2">
           {actionError && (
-            <div role="alert" className="flex items-start gap-4 rounded-xl border border-destructive/20 bg-card p-4 text-sm text-foreground shadow-lg">
+            <div role="alert" className="flex items-start gap-4 rounded-md border border-destructive/20 bg-card p-4 text-sm text-foreground shadow-lg">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <span className="flex-1 leading-5">{actionError}</span>
               <button type="button" onClick={() => setActionError(null)} className="shrink-0 font-semibold text-muted-foreground underline underline-offset-2">Dismiss</button>
             </div>
           )}
           {actionNotice && (
-            <div role="status" className="flex items-start gap-3 rounded-xl border border-amber-500/25 bg-card p-4 text-sm text-foreground shadow-lg">
+            <div role="status" className="flex items-start gap-3 rounded-md border border-amber-500/25 bg-card p-4 text-sm text-foreground shadow-lg">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
               <span className="flex-1 leading-5">
                 {actionNotice.message}
@@ -2828,7 +2828,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Task Modal */}
       {showTaskModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
+          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
             <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
               Add Research Task
             </h3>
@@ -2930,13 +2930,13 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <button
                   type="button"
                   onClick={() => setShowTaskModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-primary text-primary-foreground font-semibold"
+                  className="px-5 py-2 rounded-md bg-primary text-primary-foreground font-semibold"
                 >
                   Create Task
                 </button>
@@ -2949,7 +2949,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Invite Modal */}
       {showInviteModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
+          <div className="bg-white dark:bg-slate-900 rounded-md max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
             <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
               Invite Collaborator to Workspace
             </h3>
@@ -2996,13 +2996,13 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <button
                   type="button"
                   onClick={() => setShowInviteModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-primary text-primary-foreground font-semibold"
+                  className="px-5 py-2 rounded-md bg-primary text-primary-foreground font-semibold"
                 >
                   Send Invitation
                 </button>
@@ -3015,7 +3015,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Decision Modal */}
       {showDecisionModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
+          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
             <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
               Log Methodological Decision
             </h3>
@@ -3058,13 +3058,13 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <button
                   type="button"
                   onClick={() => setShowDecisionModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-primary text-primary-foreground font-semibold"
+                  className="px-5 py-2 rounded-md bg-primary text-primary-foreground font-semibold"
                 >
                   Record Decision
                 </button>
@@ -3077,7 +3077,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Note Modal */}
       {showNoteModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
+          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
             <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
               Create Research Note
             </h3>
@@ -3115,7 +3115,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   required
                   value={noteContent}
                   onChange={(e) => setNoteContent(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-mono"
+                  className="w-full px-3.5 py-2 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-mono"
                 />
               </div>
 
@@ -3123,13 +3123,13 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <button
                   type="button"
                   onClick={() => setShowNoteModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-primary text-primary-foreground font-semibold"
+                  className="px-5 py-2 rounded-md bg-primary text-primary-foreground font-semibold"
                 >
                   Save Note
                 </button>
@@ -3142,7 +3142,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Discussion Modal */}
       {showDiscussionModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
+          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
             <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
               Start Methodological Discussion
             </h3>
@@ -3185,13 +3185,13 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <button
                   type="button"
                   onClick={() => setShowDiscussionModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-primary text-primary-foreground font-semibold"
+                  className="px-5 py-2 rounded-md bg-primary text-primary-foreground font-semibold"
                 >
                   Post Thread
                 </button>
@@ -3204,7 +3204,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Connect Study Modal */}
       {showStudyModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
+          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
             <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
               Connect Tinat Study
             </h3>
@@ -3212,7 +3212,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               <div>
                 <label className="block font-medium mb-1">Select Study Owned by You *</label>
                 {availableStudies.length === 0 ? (
-                  <p className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-500">
+                  <p className="p-3 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500">
                     No available studies found. You can create a new data-collection study in the Study Manager.
                   </p>
                 ) : (
@@ -3247,14 +3247,14 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <button
                   type="button"
                   onClick={() => setShowStudyModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={!selectedStudyToLink}
-                  className="px-5 py-2 rounded-xl bg-primary disabled:opacity-50 text-primary-foreground font-semibold"
+                  className="px-5 py-2 rounded-md bg-primary disabled:opacity-50 text-primary-foreground font-semibold"
                 >
                   Connect Study
                 </button>
@@ -3267,7 +3267,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             {/* MODAL: UPLOAD FILE */}
       {showFileModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-xl border border-border bg-card p-6 shadow-2xl">
+          <div className="w-full max-w-lg rounded-md border border-border bg-card p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-border pb-3 mb-4">
               <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
                 <Upload className="w-4 h-4 text-primary" />
@@ -3370,7 +3370,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Output Modal */}
       {showOutputModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
+          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
             <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
               Add Deliverable / Manuscript
             </h3>
@@ -3428,13 +3428,13 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <button
                   type="button"
                   onClick={() => setShowOutputModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-primary text-primary-foreground font-semibold"
+                  className="px-5 py-2 rounded-md bg-primary text-primary-foreground font-semibold"
                 >
                   Register Deliverable
                 </button>

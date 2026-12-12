@@ -141,7 +141,7 @@ export function BecomeCollectorButton({
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 duration-150">
+          <div className="relative w-full max-w-md rounded-md border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 duration-150">
             <button
               type="button"
               onClick={() => setModalOpen(false)}
@@ -151,7 +151,7 @@ export function BecomeCollectorButton({
             </button>
 
             <div className="flex items-center gap-2 mb-2">
-              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <div className="p-2 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                 <ClipboardList className="w-5 h-5" />
               </div>
               <div>
@@ -164,7 +164,7 @@ export function BecomeCollectorButton({
               </div>
             </div>
 
-            <div className="my-4 rounded-xl border border-border bg-muted/30 p-3.5 text-xs space-y-1.5">
+            <div className="my-4 rounded-md border border-border bg-muted/30 p-3.5 text-xs space-y-1.5">
               <div className="font-semibold text-foreground line-clamp-1">{studyTitle}</div>
               {category && (
                 <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">

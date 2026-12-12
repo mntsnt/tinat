@@ -22,7 +22,7 @@ export function AcademyQuiz({ academyModule }: { academyModule: AcademyModule })
   const passingScore = Math.ceil((lecture.quiz.length * 2) / 3);
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-border bg-card">
+    <section className="overflow-hidden rounded-md border border-border bg-card">
       <div className="border-b border-border bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 px-5 py-4">
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
           <Award className="h-4 w-4" /> Module quiz
@@ -56,7 +56,7 @@ export function AcademyQuiz({ academyModule }: { academyModule: AcademyModule })
               return (
                 <label
                   key={option}
-                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm transition-colors ${resultStyle} ${
+                  className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 text-sm transition-colors ${resultStyle} ${
                     submitted ? "cursor-default" : ""
                   }`}
                 >

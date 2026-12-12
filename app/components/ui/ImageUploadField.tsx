@@ -155,7 +155,7 @@ export function ImageUploadField({
       {value ? (
         <div className="space-y-2">
           <div
-            className="relative overflow-hidden rounded-xl border border-border bg-muted shadow-xs"
+            className="relative overflow-hidden rounded-md border border-border bg-muted shadow-xs"
             style={{ aspectRatio: selectedAspect.replace(":", " / ") }}
           >
             <Image
@@ -213,7 +213,7 @@ export function ImageUploadField({
                 type="button"
                 onClick={() => setIsPresetsOpen((prev) => !prev)}
                 className={cn(
-                  "flex flex-col items-center justify-center rounded-xl border border-dashed p-6 text-center transition-all cursor-pointer",
+                  "flex flex-col items-center justify-center rounded-md border border-dashed p-6 text-center transition-all cursor-pointer",
                   isPresetsOpen
                     ? "border-emerald-500 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-500/30"
                     : "border-border bg-muted/20 hover:border-emerald-500/50 hover:bg-muted/40 text-muted-foreground hover:text-foreground"
@@ -232,7 +232,7 @@ export function ImageUploadField({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/20 p-6 text-center transition-all hover:border-emerald-500/50 hover:bg-muted/40 text-muted-foreground hover:text-foreground cursor-pointer"
+              className="flex flex-col items-center justify-center rounded-md border border-dashed border-border bg-muted/20 p-6 text-center transition-all hover:border-emerald-500/50 hover:bg-muted/40 text-muted-foreground hover:text-foreground cursor-pointer"
             >
               <div className="mb-2 rounded-full bg-primary/10 p-2.5 text-primary">
                 <Upload className="h-5 w-5" />
@@ -250,7 +250,7 @@ export function ImageUploadField({
 
       {/* Preset Library Grid */}
       {showPresets && (isPresetsOpen || !value) && (
-        <div className="rounded-xl border border-border bg-card p-4 space-y-3">
+        <div className="rounded-md border border-border bg-card p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-emerald-600" />

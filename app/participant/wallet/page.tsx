@@ -149,7 +149,7 @@ export default async function ParticipantWalletPage() {
         <div className="flex items-center gap-2">
           <Link
             href="/participant/studies"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Earn Credits
@@ -157,7 +157,7 @@ export default async function ParticipantWalletPage() {
           {isCollector && (
             <Link
               href="/collector/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground shadow-xs hover:bg-muted transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground shadow-xs hover:bg-muted transition-colors"
             >
               <ClipboardList className="w-3.5 h-3.5 text-emerald-500" />
               Field Portal
@@ -181,7 +181,7 @@ export default async function ParticipantWalletPage() {
         {/* Right Column: Minimal Balance Summary & Quick Actions */}
         <div className="lg:col-span-7 space-y-4">
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-border bg-card p-4 shadow-2xs">
+            <div className="rounded-md border border-border bg-card p-4 shadow-2xs">
               <div className="flex items-center gap-2 text-muted-foreground mb-1 text-xs">
                 <Coins className="w-3.5 h-3.5 text-emerald-500" />
                 <span>Available TC</span>
@@ -194,7 +194,7 @@ export default async function ParticipantWalletPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-border bg-card p-4 shadow-2xs">
+            <div className="rounded-md border border-border bg-card p-4 shadow-2xs">
               <div className="flex items-center gap-2 text-muted-foreground mb-1 text-xs">
                 <TrendingUp className="w-3.5 h-3.5 text-primary" />
                 <span>Lifetime Earned</span>
@@ -207,7 +207,7 @@ export default async function ParticipantWalletPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-border bg-card p-4 shadow-2xs">
+            <div className="rounded-md border border-border bg-card p-4 shadow-2xs">
               <div className="flex items-center gap-2 text-muted-foreground mb-1 text-xs">
                 <CheckCircle2 className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
                 <span>Submissions</span>
@@ -223,7 +223,7 @@ export default async function ParticipantWalletPage() {
 
           {/* Active Field Collector Compensation Bar (if collector) */}
           {isCollector && (
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-md border border-emerald-500/30 bg-emerald-500/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-emerald-600 text-white">
                   <Banknote className="w-4 h-4" />
@@ -252,7 +252,7 @@ export default async function ParticipantWalletPage() {
           )}
 
           {/* Quick Info & Action Bar */}
-          <div className="rounded-xl border border-border bg-muted/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="rounded-md border border-border bg-muted/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 text-muted-foreground">
               <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
               <span>

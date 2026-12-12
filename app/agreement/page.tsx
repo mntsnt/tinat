@@ -209,7 +209,7 @@ function AgreementContent() {
             </>
           ) : (
             <div className="flex justify-center mb-3">
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6" />
               </div>
             </div>

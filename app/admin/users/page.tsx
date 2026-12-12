@@ -61,7 +61,7 @@ export default async function AdminUsersPage() {
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               User Management
             </h1>
-            <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="rounded-sm border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
               {users.length} Registered
             </span>
           </div>

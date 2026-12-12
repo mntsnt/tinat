@@ -141,7 +141,7 @@ function RegisterContent() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {/* Card 1: Researcher */}
-            <div className="rounded-xl border border-border bg-card p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-emerald-600/50 transition-colors">
+            <div className="rounded-md border border-border bg-card p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-emerald-600/50 transition-colors">
               <div className="space-y-4">
                 <div className="w-10 h-10 rounded-lg bg-muted text-foreground flex items-center justify-center">
                   <Search className="w-6 h-6" />
@@ -168,7 +168,7 @@ function RegisterContent() {
             </div>
 
             {/* Card 2: Participant */}
-            <div className="rounded-xl border border-border bg-card p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-emerald-600/50 transition-colors">
+            <div className="rounded-md border border-border bg-card p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-emerald-600/50 transition-colors">
               <div className="space-y-4">
                 <div className="w-10 h-10 rounded-lg bg-muted text-foreground flex items-center justify-center">
                   <Users className="w-6 h-6" />
@@ -355,7 +355,7 @@ function RegisterContent() {
 
             {/* Error Message */}
             {error && (
-              <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/20 text-xs font-medium text-destructive">
+              <div className="p-3 rounded-md bg-destructive/10 border border-destructive/20 text-xs font-medium text-destructive">
                 {error}
               </div>
             )}
@@ -446,7 +446,7 @@ function RegisterContent() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-md border border-border bg-card p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
               <div>
                 <p className="text-xs font-medium text-muted-foreground">{EXAMPLE_STUDY.category}</p>

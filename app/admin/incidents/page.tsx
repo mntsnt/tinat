@@ -176,7 +176,7 @@ export default function AdminIncidentsPage() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm">
+      <div className="rounded-md border border-border bg-card overflow-hidden shadow-sm">
         <div className="p-4 border-b border-border bg-muted/30 flex items-center justify-between">
           <span className="text-xs font-semibold text-foreground uppercase tracking-wider">
             Active &amp; Historical Incidents ({incidents.length})
@@ -254,7 +254,7 @@ export default function AdminIncidentsPage() {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-lg rounded-md border border-border bg-card p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-2 text-red-600 font-bold text-base">
               <ShieldAlert className="w-5 h-5 shrink-0" />
               Log Security Incident / Breach

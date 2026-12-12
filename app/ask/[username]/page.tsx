@@ -56,7 +56,7 @@ export default async function AskUserProfilePage({ params }: Props) {
   if (!profile || !profile.isEnabled) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center text-muted-foreground mb-4">
+        <div className="w-16 h-16 rounded-md bg-muted flex items-center justify-center text-muted-foreground mb-4">
           <HelpCircle className="w-8 h-8" />
         </div>
         <h1 className="text-2xl font-bold tracking-tight mb-2">
@@ -68,13 +68,13 @@ export default async function AskUserProfilePage({ params }: Props) {
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
             href="/ask"
-            className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow hover:bg-primary/90 transition-all flex items-center justify-center gap-2"
+            className="px-5 py-2.5 rounded-md bg-primary text-primary-foreground font-semibold text-sm shadow hover:bg-primary/90 transition-all flex items-center justify-center gap-2"
           >
             Create Your Own Ask Page <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             href="/"
-            className="px-5 py-2.5 rounded-xl border border-border bg-card font-medium text-sm hover:bg-muted transition-all"
+            className="px-5 py-2.5 rounded-md border border-border bg-card font-medium text-sm hover:bg-muted transition-all"
           >
             Go to Home
           </Link>

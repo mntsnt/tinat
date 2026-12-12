@@ -310,7 +310,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
               <p className="text-xs text-muted-foreground font-medium">Active Collectors</p>
               <p className="text-2xl font-bold text-foreground mt-0.5">{collectors.length}</p>
             </div>
-            <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <div className="p-2.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <Users className="w-5 h-5" />
             </div>
           </CardContent>
@@ -322,7 +322,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
               <p className="text-xs text-muted-foreground font-medium">Pending Applications</p>
               <p className="text-2xl font-bold text-foreground mt-0.5">{pendingApps.length}</p>
             </div>
-            <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <div className="p-2.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400">
               <Clock className="w-5 h-5" />
             </div>
           </CardContent>
@@ -336,7 +336,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
                 {collectors.reduce((sum, c) => sum + c.responsesGathered, 0)}
               </p>
             </div>
-            <div className="p-2.5 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400">
+            <div className="p-2.5 rounded-md bg-teal-500/10 text-teal-600 dark:text-teal-400">
               <ClipboardList className="w-5 h-5" />
             </div>
           </CardContent>
@@ -347,7 +347,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
         <Card className="border-emerald-500/20 bg-emerald-500/5">
           <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+              <div className="p-2 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
                 <Users className="w-5 h-5" />
               </div>
               <div>
@@ -357,7 +357,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white self-start sm:self-auto">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-bold bg-emerald-600 text-white self-start sm:self-auto">
               0.00 ETB · Free
             </span>
           </CardContent>
@@ -591,7 +591,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
             </div>
           )}
           {pendingApps.length === 0 ? (
-            <div className="py-8 text-center text-sm text-muted-foreground border border-dashed border-border rounded-xl">
+            <div className="py-8 text-center text-sm text-muted-foreground border border-dashed border-border rounded-md">
               <Check className="w-8 h-8 text-emerald-500/40 mx-auto mb-1.5" />
               <p className="font-semibold text-foreground">No pending applications</p>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -599,7 +599,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-border rounded-xl border border-border overflow-hidden">
+            <div className="divide-y divide-border rounded-md border border-border overflow-hidden">
               {pendingApps.map((app) => (
                 <div key={app.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-muted/30 transition-colors">
                   <div className="space-y-1.5 min-w-0">
@@ -687,7 +687,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
         </CardHeader>
         <CardContent>
           {collectors.length === 0 ? (
-            <div className="py-8 text-center text-sm text-muted-foreground border border-dashed border-border rounded-xl">
+            <div className="py-8 text-center text-sm text-muted-foreground border border-dashed border-border rounded-md">
               <Users className="w-8 h-8 opacity-40 mx-auto mb-1.5" />
               <p className="font-semibold text-foreground">No collectors assigned yet</p>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -695,7 +695,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
               </p>
             </div>
           ) : (
-            <div className="rounded-xl border border-border overflow-x-auto">
+            <div className="rounded-md border border-border overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-muted/50 text-muted-foreground uppercase tracking-wider font-semibold border-b border-border">
                   <tr>
@@ -737,14 +737,14 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
                         })}
                       </td>
                       <td className="py-3.5 px-4 text-center">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                           {c.responsesGathered} responses
                         </span>
                       </td>
                       <td className="py-3.5 px-4 min-w-64">
                         {collectorFunding?.budgetCents === 0 ? (
                           <div className="space-y-1 text-xs">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                            <span className="inline-flex items-center gap-1 rounded-sm bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                               Free / Volunteer
                             </span>
                             <p className="text-muted-foreground text-[11px]">No cash compensation required</p>

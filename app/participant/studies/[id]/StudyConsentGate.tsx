@@ -131,7 +131,7 @@ export function StudyConsentGate({
 
   if (!consentForm) {
     return (
-      <div className="p-6 rounded-xl border border-destructive/20 bg-destructive/10 text-destructive text-sm text-center">
+      <div className="p-6 rounded-md border border-destructive/20 bg-destructive/10 text-destructive text-sm text-center">
         {error || "Unable to retrieve consent documentation for this study."}
       </div>
     );
@@ -143,7 +143,7 @@ export function StudyConsentGate({
     <div className="space-y-6 max-w-2xl mx-auto">
       {/* Sensitive Topics & Distress Support Notice */}
       {containsSensitiveTopics && (
-        <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 space-y-2">
+        <div className="p-4 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 space-y-2">
           <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm">
             <PhoneCall className="w-4 h-4 text-amber-600 shrink-0" />
             <span>Support Resources &amp; Sensitive Research Notice</span>
@@ -169,7 +169,7 @@ export function StudyConsentGate({
       <Card className="border-border shadow-sm">
         <CardHeader className="border-b border-border/60 pb-5">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <div className="p-2.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -185,7 +185,7 @@ export function StudyConsentGate({
 
         <CardContent className="space-y-5 pt-6 text-xs sm:text-sm">
           {/* Study Summary */}
-          <div className="p-3.5 rounded-xl border border-border bg-muted/20 text-foreground space-y-2">
+          <div className="p-3.5 rounded-md border border-border bg-muted/20 text-foreground space-y-2">
             <div className="font-semibold text-foreground text-sm">
               {keyInformation.studyTitle}
             </div>
@@ -208,7 +208,7 @@ export function StudyConsentGate({
 
           {/* Explicit Affirmation Checkboxes */}
           <div className="space-y-3 pt-2">
-            <label className="flex items-start gap-3 p-3.5 rounded-xl border border-border hover:bg-muted/30 cursor-pointer transition-colors">
+            <label className="flex items-start gap-3 p-3.5 rounded-md border border-border hover:bg-muted/30 cursor-pointer transition-colors">
               <input
                 type="checkbox"
                 className="mt-0.5 h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
@@ -220,7 +220,7 @@ export function StudyConsentGate({
               </span>
             </label>
 
-            <label className="flex items-start gap-3 p-3.5 rounded-xl border border-border hover:bg-muted/30 cursor-pointer transition-colors">
+            <label className="flex items-start gap-3 p-3.5 rounded-md border border-border hover:bg-muted/30 cursor-pointer transition-colors">
               <input
                 type="checkbox"
                 className="mt-0.5 h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"

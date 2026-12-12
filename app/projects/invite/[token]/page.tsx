@@ -98,7 +98,7 @@ export default function ProjectInvitePage({
   if (error || !invitation) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
-        <div className="max-w-md w-full p-6 rounded-2xl border border-rose-200 dark:border-rose-900 bg-white dark:bg-slate-900 text-center shadow-xs">
+        <div className="max-w-md w-full p-6 rounded-md border border-rose-200 dark:border-rose-900 bg-white dark:bg-slate-900 text-center shadow-xs">
           <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">Invitation Unavailable</h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
@@ -106,7 +106,7 @@ export default function ProjectInvitePage({
           </p>
           <Link
             href="/projects"
-            className="mt-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold"
+            className="mt-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold"
           >
             Go to Projects
           </Link>
@@ -119,7 +119,7 @@ export default function ProjectInvitePage({
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
-      <div className="max-w-xl w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xl">
+      <div className="max-w-xl w-full rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xl">
         {actionDone === "ACCEPTED" ? (
           <div className="text-center py-6">
             <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-3" />
@@ -133,7 +133,7 @@ export default function ProjectInvitePage({
             <p className="text-xs text-slate-500 mt-1">You have declined this project collaboration request.</p>
             <Link
               href="/projects"
-              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold"
+              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold"
             >
               Back to Projects
             </Link>
@@ -168,7 +168,7 @@ export default function ProjectInvitePage({
             )}
 
             {/* Invitation Details Card */}
-            <div className="mt-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+            <div className="mt-6 p-4 rounded-md bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-slate-400">Invited By:</span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">
@@ -197,7 +197,7 @@ export default function ProjectInvitePage({
                 type="button"
                 disabled={acting}
                 onClick={() => handleAction("DECLINE")}
-                className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors"
+                className="px-4 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors"
               >
                 Decline
               </button>
@@ -205,7 +205,7 @@ export default function ProjectInvitePage({
                 type="button"
                 disabled={acting}
                 onClick={() => handleAction("ACCEPT")}
-                className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center gap-1.5"
+                className="px-6 py-2.5 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center gap-1.5"
               >
                 {acting ? (
                   <>

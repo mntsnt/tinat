@@ -44,7 +44,7 @@ function PaperDetails({ paper }: { paper: ScholarXivPaper }) {
           <span>{new Date(paper.publishedAt).toLocaleDateString()}</span>
         )}
         {paper.primaryCategory && (
-          <span className="rounded-full bg-muted px-2 py-0.5">
+          <span className="rounded-sm bg-muted px-2 py-0.5">
             {paper.primaryCategory}
           </span>
         )}

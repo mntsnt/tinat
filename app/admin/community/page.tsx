@@ -238,7 +238,7 @@ export default function AdminCommunityPage() {
     <div className="mx-auto flex h-full min-h-0 w-full max-w-[1500px] flex-col overflow-hidden px-3 py-3 sm:px-5 sm:py-4">
       <header className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+          <span className="flex h-10 w-10 items-center justify-center rounded-md border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
             <Users className="h-5 w-5" />
           </span>
           <div>
@@ -275,7 +275,7 @@ export default function AdminCommunityPage() {
         </div>
       )}
 
-      <nav aria-label="Operations channels" className="mb-3 flex overflow-x-auto no-scrollbar gap-2 rounded-xl border border-border bg-card p-2 sm:grid sm:grid-cols-3 lg:grid-cols-5 shrink-0">
+      <nav aria-label="Operations channels" className="mb-3 flex overflow-x-auto no-scrollbar gap-2 rounded-md border border-border bg-card p-2 sm:grid sm:grid-cols-3 lg:grid-cols-5 shrink-0">
         {channels.map((channel, index) => {
           const Icon = channel.icon;
           const isActive = activeChannel === channel.id;
@@ -325,7 +325,7 @@ export default function AdminCommunityPage() {
       </nav>
 
       <div className="relative grid min-h-0 flex-1 gap-4 overflow-hidden lg:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-emerald-700/15 bg-card shadow-sm">
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-md border border-emerald-700/15 bg-card shadow-sm">
           <div className="flex shrink-0 items-center gap-3 border-b border-border px-4 py-3 sm:px-5">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-700 text-white dark:bg-emerald-600">
               <selectedChannel.icon className="h-4 w-4" />
@@ -355,7 +355,7 @@ export default function AdminCommunityPage() {
               </div>
             ) : visibleMessages.length === 0 ? (
               <div className="flex h-full min-h-60 flex-col items-center justify-center px-4 text-center">
-                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-md border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                   <MessagesSquare className="h-6 w-6" />
                 </span>
                 <h3 className="text-base font-semibold text-foreground">Welcome to #{selectedChannel.label}</h3>
@@ -463,7 +463,7 @@ export default function AdminCommunityPage() {
             onClick={() => setDirectoryOpen(false)}
           />
         )}
-        <aside className={`${isDirectoryOpen ? "fixed inset-x-0 bottom-0 z-30 h-[min(70dvh,32rem)] max-h-[82dvh] flex rounded-t-2xl shadow-2xl animate-in slide-in-from-bottom duration-200" : "hidden"} min-h-0 flex-col overflow-hidden border border-border bg-card lg:relative lg:inset-auto lg:z-auto lg:h-auto lg:max-h-none lg:flex lg:rounded-xl lg:shadow-none`}>
+        <aside className={`${isDirectoryOpen ? "fixed inset-x-0 bottom-0 z-30 h-[min(70dvh,32rem)] max-h-[82dvh] flex rounded-t-2xl shadow-2xl animate-in slide-in-from-bottom duration-200" : "hidden"} min-h-0 flex-col overflow-hidden border border-border bg-card lg:relative lg:inset-auto lg:z-auto lg:h-auto lg:max-h-none lg:flex lg:rounded-md lg:shadow-none`}>
           <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3.5">
             <div className="flex items-center gap-2.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><Users className="h-4 w-4" /></span>
@@ -522,7 +522,7 @@ export default function AdminCommunityPage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
                           <p className="truncate text-xs font-semibold text-foreground">{member.name}</p>
-                          {isCurrent && <span className="shrink-0 rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-medium text-emerald-700 dark:text-emerald-300">You</span>}
+                          {isCurrent && <span className="shrink-0 rounded-sm bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-medium text-emerald-700 dark:text-emerald-300">You</span>}
                         </div>
                         <p className="mt-1 truncate text-[10px] text-muted-foreground">{member.institution || "Tinat administrator"}</p>
                         {member.fieldOfStudy && <p className="mt-1 truncate text-[10px] text-muted-foreground">{member.fieldOfStudy}</p>}

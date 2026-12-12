@@ -277,7 +277,7 @@ export default function FormResponsesPage({
 
       {/* Empty State */}
       {responses.length === 0 ? (
-        <div className="border border-dashed rounded-xl p-12 text-center bg-muted/20">
+        <div className="border border-dashed rounded-md p-12 text-center bg-muted/20">
           <div className="inline-flex p-3 rounded-full bg-emerald-500/10 text-emerald-600 mb-3">
             <Users className="h-8 w-8" />
           </div>
@@ -474,7 +474,7 @@ export default function FormResponsesPage({
             />
           </div>
 
-          <div className="border rounded-xl overflow-hidden bg-card">
+          <div className="border rounded-md overflow-hidden bg-card">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-muted/50 border-b font-medium text-muted-foreground">

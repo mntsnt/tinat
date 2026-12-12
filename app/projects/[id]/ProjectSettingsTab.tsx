@@ -221,7 +221,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
 
       {feedback && (
         <div
-          className={`p-3.5 rounded-xl text-xs flex items-center gap-2.5 transition-all ${
+          className={`p-3.5 rounded-md text-xs flex items-center gap-2.5 transition-all ${
             feedback.type === "success"
               ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
               : "bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30"
@@ -238,7 +238,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
 
       {/* ── CARD 1: GENERAL METADATA ── */}
       <form onSubmit={handleSaveSettings} className="space-y-6">
-        <div className="rounded-xl border border-border bg-card p-5 sm:p-6 shadow-xs space-y-5">
+        <div className="rounded-md border border-border bg-card p-5 sm:p-6 shadow-xs space-y-5">
           <div className="border-b border-border/60 pb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -450,7 +450,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
         </div>
 
         {/* ── CARD 2: RESEARCH LIFECYCLE & PHASE CONTROLS ── */}
-        <div className="rounded-xl border border-border bg-card p-5 sm:p-6 shadow-xs space-y-5">
+        <div className="rounded-md border border-border bg-card p-5 sm:p-6 shadow-xs space-y-5">
           <div className="border-b border-border/60 pb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -555,7 +555,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
 
       {/* ── CARD 3: DANGER ZONE & ADMINISTRATIVE ACTIONS ── */}
       {canManage && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/5 p-5 sm:p-6 shadow-xs space-y-5">
+        <div className="rounded-md border border-rose-500/30 bg-rose-500/5 p-5 sm:p-6 shadow-xs space-y-5">
           <div className="border-b border-rose-500/20 pb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400" />

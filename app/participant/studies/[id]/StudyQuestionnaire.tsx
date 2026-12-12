@@ -812,7 +812,7 @@ export default function StudyQuestionnaire({
 
       {/* Offline Status Alert */}
       {(isOffline || queuedCount > 0) && (
-        <div className="p-3.5 mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-2.5">
+        <div className="p-3.5 mb-6 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
           <div>
             <span className="font-semibold block">
@@ -836,7 +836,7 @@ export default function StudyQuestionnaire({
 
       {/* Draft Restored Notice */}
       {draftRestored && !submitted && (
-        <div className="p-3 mb-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs flex items-center justify-between">
+        <div className="p-3 mb-6 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>Resumed your previously saved draft responses on this device.</span>
@@ -883,7 +883,7 @@ export default function StudyQuestionnaire({
         <>
           {/* Progress & Live Auto-Save Status Bar */}
           {!submitted && study.questions.length > 0 && (
-            <div className="mb-4 rounded-xl border border-border bg-card p-3 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+            <div className="mb-4 rounded-md border border-border bg-card p-3 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-foreground">
                   Questionnaire Progress:
@@ -911,7 +911,7 @@ export default function StudyQuestionnaire({
           {/* STUDY HEADER BANNER (Hidden or simplified in Low-Bandwidth Mode) */}
           {!lowBandwidth && study.bannerTheme ? (
             <div className="mb-6">
-              <div className="relative mb-6 rounded-2xl overflow-hidden border border-border">
+              <div className="relative mb-6 rounded-md overflow-hidden border border-border">
                 <StudyBanner theme={study.bannerTheme} className="h-28 sm:h-36 w-full" />
                 <div className="p-4 sm:p-5 bg-card">
                   <div className="flex items-center gap-2 mb-1">
@@ -930,7 +930,7 @@ export default function StudyQuestionnaire({
               </div>
             </div>
           ) : (
-            <div className="p-4 mb-6 rounded-xl border border-border bg-card">
+            <div className="p-4 mb-6 rounded-md border border-border bg-card">
               <div className="flex items-center gap-2 mb-1">
                 {study.category && <Badge variant="secondary">{study.category}</Badge>}
                 <Badge variant="outline">
@@ -1024,7 +1024,7 @@ export default function StudyQuestionnaire({
 
           {/* Sensitive Topics & Distress Support Notice */}
           {study.containsSensitiveTopics && (
-            <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 mb-6 space-y-1.5 text-xs">
+            <div className="p-4 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 mb-6 space-y-1.5 text-xs">
               <div className="flex items-center gap-2 font-semibold">
                 <PhoneCall className="w-4 h-4 text-amber-600" />
                 <span>Participant Distress & Support Helpline Notice</span>
@@ -1042,7 +1042,7 @@ export default function StudyQuestionnaire({
           {!submitted && (
             <form onSubmit={handleSubmit} className="space-y-6">
               {study.coverImageUrl && (
-                <div className="relative overflow-hidden rounded-xl border border-border bg-muted" style={{ aspectRatio: study.coverImageAspect?.replace(":", " / ") || "16 / 9" }}>
+                <div className="relative overflow-hidden rounded-md border border-border bg-muted" style={{ aspectRatio: study.coverImageAspect?.replace(":", " / ") || "16 / 9" }}>
                   <Image src={study.coverImageUrl} alt={`${activeTitle} cover`} fill sizes="(max-width: 768px) 100vw, 900px" className="object-cover" unoptimized />
                 </div>
               )}
@@ -1085,7 +1085,7 @@ export default function StudyQuestionnaire({
               })}
 
               {/* Confidentiality & Coded Linkage Notice */}
-              <div className="p-4 rounded-xl bg-card border border-border text-xs leading-relaxed space-y-1.5 text-muted-foreground">
+              <div className="p-4 rounded-md bg-card border border-border text-xs leading-relaxed space-y-1.5 text-muted-foreground">
                 <div className="font-semibold text-foreground flex items-center gap-1.5 text-sm">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   Confidential & Coded Linkage (Not Anonymous)

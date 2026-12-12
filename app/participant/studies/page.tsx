@@ -267,7 +267,7 @@ export default async function StudyDiscoveryPage({
                 )}
                 {/* Category Top Banner */}
                 <div className="px-6 pt-5 pb-0 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full truncate max-w-[180px]">
+                  <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-sm truncate max-w-[180px]">
                     {study.category || "Health Research"}
                   </span>
 
@@ -276,12 +276,12 @@ export default async function StudyDiscoveryPage({
                       +{study.rewardCredits > 0 ? study.rewardCredits : 5} TC
                     </Badge>
                     {study.isPrivate && (
-                      <span className="text-[10px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="text-[10px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-sm flex items-center gap-1">
                         <Lock className="w-3 h-3" /> Private (Assigned)
                       </span>
                     )}
                     {study.collectorsNeeded > 0 && (
-                      <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded-sm flex items-center gap-1">
                         <Users className="w-3 h-3" /> Field
                       </span>
                     )}
@@ -413,7 +413,7 @@ export default async function StudyDiscoveryPage({
       )}
 
       {/* Health Protocol Notice */}
-      <div className="mt-12 p-4 rounded-xl bg-muted/40 border border-border flex items-start gap-3 text-xs text-muted-foreground">
+      <div className="mt-12 p-4 rounded-md bg-muted/40 border border-border flex items-start gap-3 text-xs text-muted-foreground">
         <AlertCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
         <div>
           <span className="font-semibold text-foreground">Medical Research Notice: </span>

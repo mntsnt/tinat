@@ -621,7 +621,7 @@ export function QuestionDeckModal({
 
           <div className="flex items-center gap-2">
             {presetFeedback && (
-              <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 animate-in fade-in">
+              <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-sm bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 animate-in fade-in">
                 <Check className="w-3 h-3" />
                 {presetFeedback}
               </span>
@@ -659,7 +659,7 @@ export function QuestionDeckModal({
                 <button
                   type="button"
                   onClick={() => setFormat("story")}
-                  className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border text-xs font-medium transition-all ${
+                  className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-md border text-xs font-medium transition-all ${
                     format === "story"
                       ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 shadow-sm"
                       : "border-border hover:bg-muted/50 text-muted-foreground"
@@ -673,7 +673,7 @@ export function QuestionDeckModal({
                 <button
                   type="button"
                   onClick={() => setFormat("square")}
-                  className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border text-xs font-medium transition-all ${
+                  className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-md border text-xs font-medium transition-all ${
                     format === "square"
                       ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 shadow-sm"
                       : "border-border hover:bg-muted/50 text-muted-foreground"
@@ -687,7 +687,7 @@ export function QuestionDeckModal({
                 <button
                   type="button"
                   onClick={() => setFormat("portrait")}
-                  className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border text-xs font-medium transition-all ${
+                  className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-md border text-xs font-medium transition-all ${
                     format === "portrait"
                       ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 shadow-sm"
                       : "border-border hover:bg-muted/50 text-muted-foreground"
@@ -701,7 +701,7 @@ export function QuestionDeckModal({
                 <button
                   type="button"
                   onClick={() => setFormat("landscape")}
-                  className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border text-xs font-medium transition-all ${
+                  className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded-md border text-xs font-medium transition-all ${
                     format === "landscape"
                       ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 shadow-sm"
                       : "border-border hover:bg-muted/50 text-muted-foreground"
@@ -734,7 +734,7 @@ export function QuestionDeckModal({
                       key={theme.id}
                       type="button"
                       onClick={() => setSelectedTheme(theme.id)}
-                      className={`flex items-center gap-2 p-2 rounded-xl border text-left text-xs font-medium transition-all ${
+                      className={`flex items-center gap-2 p-2 rounded-md border text-left text-xs font-medium transition-all ${
                         isSelected
                           ? "border-emerald-600 ring-2 ring-emerald-500/20 bg-muted/70 text-foreground"
                           : "border-border hover:bg-muted/30 text-muted-foreground"
@@ -763,7 +763,7 @@ export function QuestionDeckModal({
                   <button
                     type="button"
                     onClick={() => setUltraHd(true)}
-                    className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
+                    className={`p-2.5 rounded-md border text-left text-xs transition-all ${
                       ultraHd
                         ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold shadow-sm"
                         : "border-border hover:bg-muted text-muted-foreground"
@@ -776,7 +776,7 @@ export function QuestionDeckModal({
                   <button
                     type="button"
                     onClick={() => setUltraHd(false)}
-                    className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
+                    className={`p-2.5 rounded-md border text-left text-xs transition-all ${
                       !ultraHd
                         ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold shadow-sm"
                         : "border-border hover:bg-muted text-muted-foreground"
@@ -829,13 +829,13 @@ export function QuestionDeckModal({
             </div>
 
             {/* Preset Saver & Memory Card */}
-            <div className="p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-3.5 rounded-md border border-emerald-500/20 bg-emerald-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
                   <Bookmark className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span className="text-xs font-bold text-foreground">Save as My Default Style</span>
                   {hasSavedPreset && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-sm bg-emerald-600 text-white">
                       <Check className="w-2.5 h-2.5" />
                       Active Preset
                     </span>
@@ -876,7 +876,7 @@ export function QuestionDeckModal({
                   type="button"
                   onClick={handleDownload}
                   disabled={downloading}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow hover:bg-emerald-700 transition-all disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow hover:bg-emerald-700 transition-all disabled:opacity-50"
                 >
                   <Download className="w-4 h-4" />
                   {downloading ? "Exporting..." : `Download ${ultraHd ? "4K PNG" : "PNG"}`}
@@ -885,7 +885,7 @@ export function QuestionDeckModal({
                 <button
                   type="button"
                   onClick={handleCopyImage}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-border font-medium text-xs sm:text-sm hover:bg-muted transition-all"
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-border font-medium text-xs sm:text-sm hover:bg-muted transition-all"
                 >
                   {copiedImage ? (
                     <>
@@ -903,7 +903,7 @@ export function QuestionDeckModal({
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-border font-medium text-xs sm:text-sm hover:bg-muted transition-all"
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-border font-medium text-xs sm:text-sm hover:bg-muted transition-all"
                 >
                   <Share2 className="w-4 h-4" />
                   Share Deck
@@ -938,7 +938,7 @@ export function QuestionDeckModal({
           <div className="lg:col-span-5 flex flex-col items-center justify-center p-5 bg-muted/20 rounded-lg border border-border order-1 lg:order-2 min-h-[380px]">
             <div className="flex items-center justify-between w-full mb-3 px-1">
               <span className="text-xs font-bold text-foreground">Live Render Preview</span>
-              <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+              <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
                 {ultraHd ? "Ultra HD 4K" : "HD 1080p"}
               </span>
             </div>

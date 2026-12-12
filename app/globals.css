@@ -42,7 +42,7 @@ html {
   --input: #e4e4e7;
   --ring: #059669;
 
-  --radius: 0.375rem;
+  --radius: 0.25rem;
 }
 
 :root[class~="dark"], .dark {
@@ -111,13 +111,13 @@ html {
   --color-ring: var(--ring);
 
   --radius-xs: 0.125rem;
-  --radius-sm: calc(var(--radius) - 0.25rem);
-  --radius-md: calc(var(--radius) - 0.125rem);
-  --radius-lg: var(--radius);
-  --radius-xl: 0.5rem;
-  --radius-2xl: 0.625rem;
-  --radius-3xl: 0.75rem;
-  --radius-4xl: 0.875rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.3125rem;
+  --radius-3xl: 0.375rem;
+  --radius-4xl: 0.375rem;
 
   --font-sans: var(--font-figtree), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-outfit), var(--font-plus-jakarta), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
@@ -174,8 +174,9 @@ html {
 
 @layer utilities {
   .rounded-full:not([class*="w-"]):not([class*="h-"]),
-  .rounded-full[class~="w-full"]:not([class*="h-"]) {
-    border-radius: var(--radius-lg);
+  .rounded-full[class~="w-full"]:not([class*="h-"]),
+  .rounded-full[class*="px-"]:not([class~="aspect-square"]):not([class*="min-w-4"]) {
+    border-radius: var(--radius-sm);
   }
 }
 

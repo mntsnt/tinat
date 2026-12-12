@@ -125,7 +125,7 @@ export function GeographicReachClient({
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               Geographic Reach
             </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
               10 Regional Hubs Across Ethiopia
             </span>
@@ -135,7 +135,7 @@ export function GeographicReachClient({
         {/* Filter Pills & Actions */}
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
           {/* Segmented Filter Pills */}
-          <div className="inline-flex rounded-xl border border-border bg-card p-1 shadow-xs">
+          <div className="inline-flex rounded-md border border-border bg-card p-1 shadow-xs">
             <button
               type="button"
               onClick={() => setFilterMode("all")}
@@ -172,7 +172,7 @@ export function GeographicReachClient({
           </div>
 
           {/* Mobile Tab Switcher */}
-          <div className="flex lg:hidden rounded-xl border border-border bg-muted/40 p-1">
+          <div className="flex lg:hidden rounded-md border border-border bg-muted/40 p-1">
             <button
               type="button"
               onClick={() => setMobileTab("map")}
@@ -200,7 +200,7 @@ export function GeographicReachClient({
           {/* Quick link button on desktop */}
           <Link
             href="/admin/users"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-xs hover:bg-muted transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-xs hover:bg-muted transition-colors"
           >
             <Users className="h-3.5 w-3.5 text-muted-foreground" />
             User Directory
@@ -212,7 +212,7 @@ export function GeographicReachClient({
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 overflow-hidden">
         {/* Left Column: Interactive Dotted Ethiopia Map Canvas (8 cols on desktop) */}
         <div
-          className={`lg:col-span-8 flex flex-col h-full min-h-0 rounded-2xl border border-border/80 bg-[#070b0e] text-white shadow-xl overflow-hidden relative ${
+          className={`lg:col-span-8 flex flex-col h-full min-h-0 rounded-md border border-border/80 bg-[#070b0e] text-white shadow-xl overflow-hidden relative ${
             mobileTab === "list" ? "hidden lg:flex" : "flex"
           }`}
         >
@@ -455,7 +455,7 @@ export function GeographicReachClient({
                   <span className="text-xs font-bold text-white">
                     {activePoint.name}
                   </span>
-                  <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.2 text-[10px] font-semibold text-emerald-400">
+                  <span className="rounded-sm bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.2 text-[10px] font-semibold text-emerald-400">
                     {activePoint.region}
                   </span>
                 </div>
@@ -497,7 +497,7 @@ export function GeographicReachClient({
 
         {/* Right Column: Regional Hubs Directory & Breakdown (4 cols on desktop) */}
         <div
-          className={`lg:col-span-4 flex flex-col h-full min-h-0 rounded-2xl border border-border bg-card shadow-xs overflow-hidden ${
+          className={`lg:col-span-4 flex flex-col h-full min-h-0 rounded-md border border-border bg-card shadow-xs overflow-hidden ${
             mobileTab === "map" ? "hidden lg:flex" : "flex"
           }`}
         >
@@ -512,7 +512,7 @@ export function GeographicReachClient({
                   University teaching hospitals & research centers
                 </p>
               </div>
-              <span className="rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="rounded-sm bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
                 {locationsWithData.length} Hubs
               </span>
             </div>
@@ -525,7 +525,7 @@ export function GeographicReachClient({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search city, region, or hospital..."
-                className="w-full rounded-xl border border-border bg-background py-1.5 pl-8 pr-3 text-xs placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
+                className="w-full rounded-md border border-border bg-background py-1.5 pl-8 pr-3 text-xs placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
               />
             </div>
           </div>
@@ -545,7 +545,7 @@ export function GeographicReachClient({
                   id={`hub-item-${loc.id}`}
                   type="button"
                   onClick={() => selectHub(loc.id)}
-                  className={`w-full text-left p-3 rounded-xl border transition-all pt-2.5 ${
+                  className={`w-full text-left p-3 rounded-md border transition-all pt-2.5 ${
                     isSelected
                       ? "border-emerald-500/50 bg-emerald-500/10 shadow-xs"
                       : "border-transparent hover:border-border hover:bg-muted/40"

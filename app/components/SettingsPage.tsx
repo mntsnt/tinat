@@ -281,7 +281,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
               contentScrollRef.current.scrollTop += e.deltaY;
             }
           }}
-          className="w-full lg:w-60 shrink-0 flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible rounded-xl border border-border bg-card p-1.5 shadow-xs select-none self-start"
+          className="w-full lg:w-60 shrink-0 flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible rounded-md border border-border bg-card p-1.5 shadow-xs select-none self-start"
         >
           {[
             { id: "account", label: "Account overview", icon: CircleUserRound },
@@ -323,7 +323,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
         >
           <section
             id="account"
-            className="scroll-mt-6 overflow-hidden rounded-xl border border-border bg-card"
+            className="scroll-mt-6 overflow-hidden rounded-md border border-border bg-card"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
               <div>
@@ -332,7 +332,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
                   Your Tinat account at a glance.
                 </p>
               </div>
-              <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
+              <span className="rounded-sm bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
                 {roleLabel}
               </span>
             </div>
@@ -382,11 +382,11 @@ export default function SettingsPage({ user }: { user: UserData }) {
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <h3 className="truncate text-base font-semibold text-foreground">{user.name}</h3>
                   {user.username && (
-                    <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full font-mono">
+                    <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-sm font-mono">
                       @{user.username}
                     </span>
                   )}
-                  <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                  <span className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-0.5 text-xs font-medium ${
                     user.isVerified
                       ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                       : "bg-amber-500/10 text-amber-700 dark:text-amber-400"
@@ -468,7 +468,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
 
           <section
             id="profile"
-            className="scroll-mt-6 rounded-xl border border-border bg-card"
+            className="scroll-mt-6 rounded-md border border-border bg-card"
           >
             <div className="border-b border-border px-5 py-4 sm:px-6">
               <h2 className="text-sm font-semibold text-foreground">Profile information</h2>
@@ -606,7 +606,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
           <div className="grid gap-5 md:grid-cols-2">
             <section
               id="security"
-              className="scroll-mt-6 rounded-xl border border-border bg-card p-5 sm:p-6"
+              className="scroll-mt-6 rounded-md border border-border bg-card p-5 sm:p-6"
             >
               <div className="flex items-start gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">
@@ -631,7 +631,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
 
             <section
               id="appearance"
-              className="scroll-mt-6 rounded-xl border border-border bg-card p-5 sm:p-6"
+              className="scroll-mt-6 rounded-md border border-border bg-card p-5 sm:p-6"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
@@ -653,7 +653,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
           {user.faydaVerified !== undefined && (
             <section
               id="verification"
-              className="scroll-mt-6 rounded-xl border border-border bg-card p-5 sm:p-6"
+              className="scroll-mt-6 rounded-md border border-border bg-card p-5 sm:p-6"
             >
               <FaydaVerification
                 isVerified={user.faydaVerified}

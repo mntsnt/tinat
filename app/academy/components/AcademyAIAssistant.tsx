@@ -170,7 +170,7 @@ export function AcademyAIAssistant({
             messages.map((message, index) => (
               <div
                 key={`${message.role}-${index}`}
-                className={`max-w-[94%] rounded-xl px-3.5 py-3 ${
+                className={`max-w-[94%] rounded-md px-3.5 py-3 ${
                   message.role === "user"
                     ? "ml-auto bg-primary text-primary-foreground"
                     : "mr-auto border border-border bg-card text-foreground"

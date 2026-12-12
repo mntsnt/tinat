@@ -86,7 +86,7 @@ export default async function ModuleCompletedPage({ params }: Props) {
             )}
           </div>
         ) : (
-          <div className="flex flex-col justify-between gap-4 rounded-xl border border-dashed border-border bg-card p-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-md border border-dashed border-border bg-card p-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
               <Award className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
               <div>

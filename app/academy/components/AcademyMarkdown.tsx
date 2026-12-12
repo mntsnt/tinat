@@ -21,7 +21,7 @@ export function AcademyMarkdown({
         components={{
           img: ({ src, alt, title }) => (
             <figure className="my-6 block not-prose">
-              <div className="overflow-hidden rounded-xl border border-border bg-card p-2 sm:p-4 shadow-xs">
+              <div className="overflow-hidden rounded-md border border-border bg-card p-2 sm:p-4 shadow-xs">
                 <img
                   src={src}
                   alt={alt || "Tinat Academy illustration"}

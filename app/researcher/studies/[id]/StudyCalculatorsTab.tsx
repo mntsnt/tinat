@@ -186,7 +186,7 @@ export function StudyCalculatorsTab({
           </p>
         </div>
 
-        <div className="flex rounded-xl bg-muted p-1 border border-border">
+        <div className="flex rounded-md bg-muted p-1 border border-border">
           <button
             type="button"
             onClick={() => setActiveSubTab("sample-size")}
@@ -324,7 +324,7 @@ export function StudyCalculatorsTab({
               </div>
 
               {/* Formula & Methodological Transparency */}
-              <div className="rounded-xl border border-border bg-muted/30 p-3.5 text-xs space-y-1.5 font-mono">
+              <div className="rounded-md border border-border bg-muted/30 p-3.5 text-xs space-y-1.5 font-mono">
                 <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-bold">
                   Calculated Formula:
                 </p>
@@ -391,7 +391,7 @@ export function StudyCalculatorsTab({
               </CardContent>
             </Card>
 
-            <div className="rounded-xl border border-border bg-card p-4 text-xs text-muted-foreground space-y-1">
+            <div className="rounded-md border border-border bg-card p-4 text-xs text-muted-foreground space-y-1">
               <strong className="block text-foreground font-semibold">IRB Compliance Tip:</strong>
               <p className="leading-relaxed">
                 Include the exact parameters ($P={(p*100).toFixed(0)}\%$, $d={(margin*100).toFixed(1)}\%$, $95\%$ CI) in your Ethical Review protocol submission.
@@ -454,7 +454,7 @@ export function StudyCalculatorsTab({
               {statsResults ? (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {/* Mean */}
-                  <div className="rounded-xl border border-border bg-card p-4">
+                  <div className="rounded-md border border-border bg-card p-4">
                     <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
                       Sample Mean (x̄)
                     </p>
@@ -465,7 +465,7 @@ export function StudyCalculatorsTab({
                   </div>
 
                   {/* Median */}
-                  <div className="rounded-xl border border-border bg-card p-4">
+                  <div className="rounded-md border border-border bg-card p-4">
                     <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
                       Median (50th %ile)
                     </p>
@@ -476,7 +476,7 @@ export function StudyCalculatorsTab({
                   </div>
 
                   {/* Standard Deviation */}
-                  <div className="rounded-xl border border-border bg-card p-4">
+                  <div className="rounded-md border border-border bg-card p-4">
                     <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
                       Standard Deviation ($s$)
                     </p>
@@ -489,7 +489,7 @@ export function StudyCalculatorsTab({
                   </div>
 
                   {/* Range & IQR */}
-                  <div className="rounded-xl border border-border bg-card p-4">
+                  <div className="rounded-md border border-border bg-card p-4">
                     <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
                       Dispersion (Range &amp; IQR)
                     </p>
@@ -502,7 +502,7 @@ export function StudyCalculatorsTab({
                   </div>
                 </div>
               ) : (
-                <div className="p-8 text-center text-xs text-muted-foreground rounded-xl border border-dashed">
+                <div className="p-8 text-center text-xs text-muted-foreground rounded-md border border-dashed">
                   No numeric response values found for this selection. Try selecting another question or entering custom numbers.
                 </div>
               )}

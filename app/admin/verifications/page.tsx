@@ -109,10 +109,10 @@ export default function AdminVerificationsPage() {
               <div>
                 <div className="flex items-center gap-3 mb-2">
                   <h3 className="text-lg font-bold text-foreground">{v.user.name}</h3>
-                  <span className="px-2 py-1 bg-muted text-muted-foreground text-xs font-semibold rounded-full">
+                  <span className="px-2 py-1 bg-muted text-muted-foreground text-xs font-semibold rounded-sm">
                     {v.verificationType}
                   </span>
-                  <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
+                  <span className={`px-2 py-1 text-xs font-semibold rounded-sm ${
                     v.status === "VERIFIED" ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" :
                     v.status === "PENDING" ? "bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300" : "bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300"
                   }`}>

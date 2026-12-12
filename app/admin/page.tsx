@@ -240,7 +240,7 @@ export default async function AdminDashboard() {
           </p>
         </div>
         <div
-          className={`flex items-center gap-2 self-start rounded-full border px-3 py-1.5 text-xs font-medium sm:self-auto ${
+          className={`flex items-center gap-2 self-start rounded-sm border px-3 py-1.5 text-xs font-medium sm:self-auto ${
             databaseHealth.status === "online"
               ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
               : "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
@@ -285,7 +285,7 @@ export default async function AdminDashboard() {
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <Compass className="h-5 w-5" />
             </div>
             <div>
@@ -293,7 +293,7 @@ export default async function AdminDashboard() {
                 <h3 className="text-sm font-bold text-foreground">
                   Nationwide Geographic Reach
                 </h3>
-                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
                   10 Regional Medical Hubs
                 </span>
               </div>
@@ -304,7 +304,7 @@ export default async function AdminDashboard() {
           </div>
 
           <div className="flex items-center gap-2 self-end sm:self-center">
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-foreground group-hover:border-emerald-500/40 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-foreground group-hover:border-emerald-500/40 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
               Open Interactive Reach Map
               <ArrowRight className="h-3.5 w-3.5" />
             </span>

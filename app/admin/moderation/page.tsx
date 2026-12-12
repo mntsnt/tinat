@@ -56,7 +56,7 @@ export default async function AdminModerationPage() {
 
       {/* SLA Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl border border-border bg-card space-y-1">
+        <div className="p-5 rounded-md border border-border bg-card space-y-1">
           <div className="flex items-center justify-between text-xs text-muted-foreground font-medium">
             <span>Open Reports</span>
             <Clock className="w-4 h-4 text-blue-500" />
@@ -65,7 +65,7 @@ export default async function AdminModerationPage() {
           <p className="text-xs text-muted-foreground">Awaiting moderator triage</p>
         </div>
 
-        <div className="p-5 rounded-2xl border border-destructive/30 bg-destructive/5 space-y-1">
+        <div className="p-5 rounded-md border border-destructive/30 bg-destructive/5 space-y-1">
           <div className="flex items-center justify-between text-xs text-destructive font-medium">
             <span>SLA Overdue (&gt; 7 Days)</span>
             <AlertTriangle className="w-4 h-4 text-destructive" />
@@ -74,7 +74,7 @@ export default async function AdminModerationPage() {
           <p className="text-xs text-destructive/80">Exceeded 7-day resolution window</p>
         </div>
 
-        <div className="p-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 space-y-1">
+        <div className="p-5 rounded-md border border-emerald-500/30 bg-emerald-500/5 space-y-1">
           <div className="flex items-center justify-between text-xs text-emerald-600 font-medium">
             <span>Resolved</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />

@@ -206,7 +206,7 @@ export function FaydaVerification({ isVerified, verifiedAt }: { isVerified: bool
           </div>
         ) : uiState === "PREVIEW_DATA" && previewData ? (
           <div className="space-y-6">
-            <div className="bg-primary/5 border border-primary/20 rounded-xl p-5">
+            <div className="bg-primary/5 border border-primary/20 rounded-md p-5">
               <div className="flex items-center gap-3 border-b border-primary/10 pb-4 mb-4">
                 <div className="p-2 bg-primary/10 rounded-full text-primary">
                   <UserCheck className="w-5 h-5" />
@@ -259,7 +259,7 @@ export function FaydaVerification({ isVerified, verifiedAt }: { isVerified: bool
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="bg-muted/50 rounded-xl p-5 border border-dashed border-border text-center">
+            <div className="bg-muted/50 rounded-md p-5 border border-dashed border-border text-center">
               <p className="text-sm font-medium text-foreground mb-4">
                 Take a clear photo of the <strong>back</strong> of your Fayda ID card.
               </p>

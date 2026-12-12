@@ -75,7 +75,7 @@ export function EthiopiaGeographicMap({
   const centerPoint = locationsWithData[0];
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-[#0a0d10] text-white shadow-2xl transition-all">
+    <div className="relative overflow-hidden rounded-md border border-border/80 bg-[#0a0d10] text-white shadow-2xl transition-all">
       {/* Subtle Atmospheric Emerald Sheen */}
       <div
         aria-hidden="true"
@@ -90,7 +90,7 @@ export function EthiopiaGeographicMap({
       <div className="relative z-10 border-b border-white/10 px-6 py-5 sm:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
+            <div className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
               <Compass className="h-3 w-3" />
               Nationwide Reach &bull; Ethiopia
             </div>
@@ -104,7 +104,7 @@ export function EthiopiaGeographicMap({
 
           {/* Minimal Filter Pills & Live Stats */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex rounded-xl border border-white/10 bg-black/40 p-1">
+            <div className="inline-flex rounded-md border border-white/10 bg-black/40 p-1">
               <button
                 type="button"
                 onClick={() => setFilterMode("all")}
@@ -342,7 +342,7 @@ export function EthiopiaGeographicMap({
 
           {/* Minimal Floating Inspection Card (Bottom Right of Map) */}
           {activePoint && (
-            <div className="absolute bottom-2 right-2 max-w-[280px] rounded-2xl border border-emerald-500/30 bg-[#071712]/95 p-3.5 shadow-2xl backdrop-blur-md animate-in fade-in duration-200">
+            <div className="absolute bottom-2 right-2 max-w-[280px] rounded-md border border-emerald-500/30 bg-[#071712]/95 p-3.5 shadow-2xl backdrop-blur-md animate-in fade-in duration-200">
               <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2 mb-2">
                 <div>
                   <p className="text-xs font-bold text-emerald-400">

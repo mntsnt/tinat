@@ -91,16 +91,16 @@ export default function CollectorDashboardPage() {
       </div>
 
       {/* Field Collector ETB Wallet Deck */}
-      <div className="mb-8 rounded-xl border border-border bg-card p-5 md:p-6">
+      <div className="mb-8 rounded-md border border-border bg-card p-5 md:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-600 text-white shadow-sm">
+            <div className="p-2.5 rounded-md bg-emerald-600 text-white shadow-sm">
               <Banknote className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold text-foreground">Field Collector ETB Wallet</h2>
-                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
                   ETB compensation
                 </span>
               </div>
@@ -165,7 +165,7 @@ export default function CollectorDashboardPage() {
       <div className="grid gap-6">
         {/* Invitations */}
         {invitations.length > 0 && (
-          <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 rounded-xl p-5">
+          <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 rounded-md p-5">
             <h2 className="text-sm font-semibold text-amber-800 dark:text-amber-500 flex items-center gap-2 mb-4">
               <Bell className="w-4 h-4" />
               New Study Invitations ({invitations.length})
@@ -200,7 +200,7 @@ export default function CollectorDashboardPage() {
           <h2 className="text-lg font-bold text-foreground mb-4">My Assigned Studies</h2>
           
           {studies.length === 0 ? (
-            <div className="bg-card rounded-xl border border-dashed border-border p-6 text-center text-muted-foreground">
+            <div className="bg-card rounded-md border border-dashed border-border p-6 text-center text-muted-foreground">
               <ShieldCheck className="w-8 h-8 mx-auto mb-3 text-emerald-500 opacity-50" />
               <p className="font-medium text-foreground mb-1">No active assignments</p>
               <p className="text-sm">You have not been assigned to collect data for any studies yet.</p>
@@ -209,7 +209,7 @@ export default function CollectorDashboardPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               {studies.map((s) => (
                 <Link key={s.study.id} href={`/collector/studies/${s.study.id}/collect`} className="block">
-                  <div className="bg-card rounded-xl border border-border p-5 hover:border-emerald-300 transition group relative shadow-sm h-full flex flex-col">
+                  <div className="bg-card rounded-md border border-border p-5 hover:border-emerald-300 transition group relative shadow-sm h-full flex flex-col">
                     <div className="absolute right-4 top-5 text-muted-foreground group-hover:text-emerald-500 transition">
                       <ChevronRight className="w-5 h-5" />
                     </div>

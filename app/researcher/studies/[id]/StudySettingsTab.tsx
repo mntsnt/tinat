@@ -246,7 +246,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
 
       {statusMessage && (
         <div
-          className={`p-3.5 rounded-xl text-xs flex items-center gap-2.5 ${
+          className={`p-3.5 rounded-md text-xs flex items-center gap-2.5 ${
             statusMessage.type === "success"
               ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
               : "bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30"
@@ -403,7 +403,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
                 <button
                   type="button"
                   onClick={() => setIsPrivate(false)}
-                  className={`flex items-start gap-3 p-3 rounded-xl border text-left transition-all ${
+                  className={`flex items-start gap-3 p-3 rounded-md border text-left transition-all ${
                     !isPrivate
                       ? "border-emerald-600 bg-emerald-500/10 dark:bg-emerald-950/30 ring-1 ring-emerald-600"
                       : "border-border bg-card hover:bg-muted/50"
@@ -421,7 +421,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
                 <button
                   type="button"
                   onClick={() => setIsPrivate(true)}
-                  className={`flex items-start gap-3 p-3 rounded-xl border text-left transition-all ${
+                  className={`flex items-start gap-3 p-3 rounded-md border text-left transition-all ${
                     isPrivate
                       ? "border-amber-600 bg-amber-500/10 dark:bg-amber-950/30 ring-1 ring-amber-600"
                       : "border-border bg-card hover:bg-muted/50"
@@ -534,11 +534,11 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
                 <span>Loading assigned participants...</span>
               </div>
             ) : participants.length === 0 ? (
-              <div className="py-6 text-center text-xs text-muted-foreground border border-dashed border-border rounded-xl">
+              <div className="py-6 text-center text-xs text-muted-foreground border border-dashed border-border rounded-md">
                 No participants assigned yet. Use the input above to invite participants to this private study.
               </div>
             ) : (
-              <div className="divide-y divide-border border border-border rounded-xl bg-card overflow-hidden">
+              <div className="divide-y divide-border border border-border rounded-md bg-card overflow-hidden">
                 {participants.map((p) => (
                   <div key={p.id} className="flex items-center justify-between p-3 text-xs hover:bg-muted/30 transition-colors">
                     <div>
@@ -596,7 +596,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {/* Pause Action */}
-            <div className="rounded-xl border border-border p-3.5 bg-muted/20 space-y-2 flex flex-col justify-between">
+            <div className="rounded-md border border-border p-3.5 bg-muted/20 space-y-2 flex flex-col justify-between">
               <div>
                 <p className="text-xs font-bold text-foreground">Pause Recruitment</p>
                 <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
@@ -616,7 +616,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
             </div>
 
             {/* Resume / Active Action */}
-            <div className="rounded-xl border border-border p-3.5 bg-muted/20 space-y-2 flex flex-col justify-between">
+            <div className="rounded-md border border-border p-3.5 bg-muted/20 space-y-2 flex flex-col justify-between">
               <div>
                 <p className="text-xs font-bold text-foreground">Resume Intake</p>
                 <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
@@ -636,7 +636,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
             </div>
 
             {/* Complete Action */}
-            <div className="rounded-xl border border-border p-3.5 bg-muted/20 space-y-2 flex flex-col justify-between">
+            <div className="rounded-md border border-border p-3.5 bg-muted/20 space-y-2 flex flex-col justify-between">
               <div>
                 <p className="text-xs font-bold text-foreground">Mark Completed</p>
                 <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
@@ -670,7 +670,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border border-rose-500/20 bg-rose-500/5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-md border border-rose-500/20 bg-rose-500/5">
             <div className="space-y-1">
               <p className="text-xs font-bold text-foreground">Delete this research study</p>
               <p className="text-xs text-muted-foreground leading-relaxed max-w-lg">

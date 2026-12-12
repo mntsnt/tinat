@@ -98,7 +98,7 @@ export default async function Home() {
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             {/* Left Column: Core Value Proposition */}
             <FadeIn direction="up" delay={0.05} distance={24} className="relative z-10 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-xs dark:border-emerald-300/20 dark:bg-emerald-950/50 dark:text-emerald-300">
+              <div className="inline-flex items-center gap-2 rounded-sm border border-emerald-700/15 bg-white/80 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-xs dark:border-emerald-300/20 dark:bg-emerald-950/50 dark:text-emerald-300">
                 <Stethoscope className="h-3.5 w-3.5" />
                 Tinat | Health Research &amp; Data Collection
               </div>
@@ -119,7 +119,7 @@ export default async function Home() {
                 <ButtonLink
                   href="/researcher/studies/new"
                   size="lg"
-                  className="group h-12 w-full rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 px-6 text-sm font-semibold shadow-md shadow-emerald-900/10 sm:w-auto dark:bg-emerald-600 dark:hover:bg-emerald-700"
+                  className="group h-11 w-full rounded-sm bg-emerald-700 text-white hover:bg-emerald-800 px-6 text-sm font-semibold shadow-md shadow-emerald-900/10 sm:w-auto dark:bg-emerald-600 dark:hover:bg-emerald-700"
                 >
                   Publish a Study
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -128,7 +128,7 @@ export default async function Home() {
                   href="/participant/studies"
                   variant="outline"
                   size="lg"
-                  className="h-12 w-full rounded-xl border-border bg-card px-6 text-sm font-semibold hover:bg-muted sm:w-auto"
+                  className="h-11 w-full rounded-sm border-border bg-card px-6 text-sm font-semibold hover:bg-muted sm:w-auto"
                 >
                   Browse Studies
                 </ButtonLink>
@@ -153,7 +153,7 @@ export default async function Home() {
 
             {/* Right Column: Active Study Snapshot Card */}
             <FloatingCard className="relative z-10" delay={0.12}>
-              <div className="group rounded-2xl border border-emerald-900/10 bg-card p-4 shadow-xl shadow-emerald-950/[0.05] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-950/[0.08] sm:p-6 dark:border-emerald-100/10">
+              <div className="group rounded-md border border-emerald-900/10 bg-card p-4 shadow-xl shadow-emerald-950/[0.05] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-950/[0.08] sm:p-6 dark:border-emerald-100/10">
                   <div className="mb-4 flex flex-col gap-2 border-b border-border pb-3 sm:mb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-2">
                       <div className="rounded-md bg-emerald-500/10 p-1.5 text-emerald-700 dark:text-emerald-400">
@@ -163,14 +163,14 @@ export default async function Home() {
                         Live Study on Tinat
                       </span>
                     </div>
-                    <span className="inline-flex self-start items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-800 sm:self-auto dark:text-emerald-300">
+                    <span className="inline-flex self-start items-center gap-1.5 rounded-sm bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-800 sm:self-auto dark:text-emerald-300">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
                       Active &bull; Accepting Responses
                     </span>
                   </div>
 
                   {/* Visual Research Context Banner */}
-                  <div className="relative h-36 sm:h-40 w-full overflow-hidden rounded-xl mb-4 border border-border/80 shadow-2xs">
+                  <div className="relative h-36 sm:h-40 w-full overflow-hidden rounded-md mb-4 border border-border/80 shadow-2xs">
                     <Image
                       src="/researcher-hero.png"
                       alt="Clinical researcher reviewing epidemiological health data"
@@ -192,7 +192,7 @@ export default async function Home() {
 
                   {featuredStudy ? (
                     <div className="space-y-4">
-                      <div className="rounded-xl border border-emerald-700/15 bg-emerald-50/50 p-4 dark:bg-emerald-950/20 sm:p-5">
+                      <div className="rounded-md border border-emerald-700/15 bg-emerald-50/50 p-4 dark:bg-emerald-950/20 sm:p-5">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
                             {featuredStudy.category || "Public Health"}
@@ -298,7 +298,7 @@ export default async function Home() {
 
       {/* Platform Activity Stats */}
       <section className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <FadeIn direction="up" delay={0.1} distance={20} className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xs">
+        <FadeIn direction="up" delay={0.1} distance={20} className="rounded-md border border-border bg-card p-5 sm:p-6 shadow-xs">
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-6">
             <div>
               <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
@@ -354,8 +354,8 @@ export default async function Home() {
             {/* Step 1 */}
             <StaggerItem>
               <HoverScale className="h-full">
-                <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-xs">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
+                <div className="h-full rounded-md border border-border bg-card p-6 shadow-xs">
+                  <div className="w-10 h-10 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
                     1
                   </div>
                   <h3 className="text-base font-bold text-foreground mb-2">Build your questionnaire</h3>
@@ -369,8 +369,8 @@ export default async function Home() {
             {/* Step 2 */}
             <StaggerItem>
               <HoverScale className="h-full">
-                <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-xs">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
+                <div className="h-full rounded-md border border-border bg-card p-6 shadow-xs">
+                  <div className="w-10 h-10 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
                     2
                   </div>
                   <h3 className="text-base font-bold text-foreground mb-2">Collect responses</h3>
@@ -384,8 +384,8 @@ export default async function Home() {
             {/* Step 3 */}
             <StaggerItem>
               <HoverScale className="h-full">
-                <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-xs">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
+                <div className="h-full rounded-md border border-border bg-card p-6 shadow-xs">
+                  <div className="w-10 h-10 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
                     3
                   </div>
                   <h3 className="text-base font-bold text-foreground mb-2">Download clean data</h3>
@@ -418,9 +418,9 @@ export default async function Home() {
             {/* Pathway 1: Digital Surveys */}
             <StaggerItem>
               <HoverScale className="h-full">
-                <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs flex flex-col justify-between h-full">
+                <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-xs flex flex-col justify-between h-full">
                   <div>
-                    <div className="relative h-48 w-full rounded-xl overflow-hidden mb-6 border border-border/80 group">
+                    <div className="relative h-48 w-full rounded-md overflow-hidden mb-6 border border-border/80 group">
                       <Image
                         src="/participant-study.png"
                         alt="Ethiopian participant answering health questionnaire on smartphone"
@@ -429,7 +429,7 @@ export default async function Home() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-emerald-700/90 backdrop-blur-xs px-2.5 py-1 rounded-full shadow-2xs">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-emerald-700/90 backdrop-blur-xs px-2.5 py-1 rounded-sm shadow-2xs">
                           Online Participants
                         </span>
                         <span className="text-[11px] font-medium text-white/90 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
@@ -439,10 +439,10 @@ export default async function Home() {
                     </div>
 
                     <div className="flex items-center justify-between mb-5">
-                      <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                      <div className="p-2.5 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
                         <Coins className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-sm">
                         Online Participants
                       </span>
                     </div>
@@ -478,9 +478,9 @@ export default async function Home() {
             {/* Pathway 2: Field Data Collection */}
             <StaggerItem>
               <HoverScale className="h-full">
-                <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs flex flex-col justify-between h-full">
+                <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-xs flex flex-col justify-between h-full">
                   <div>
-                    <div className="relative h-48 w-full rounded-xl overflow-hidden mb-6 border border-border/80 group">
+                    <div className="relative h-48 w-full rounded-md overflow-hidden mb-6 border border-border/80 group">
                       <Image
                         src="/field-collector.png"
                         alt="Field enumerator conducting health survey in community"
@@ -489,7 +489,7 @@ export default async function Home() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-emerald-700/90 backdrop-blur-xs px-2.5 py-1 rounded-full shadow-2xs">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-emerald-700/90 backdrop-blur-xs px-2.5 py-1 rounded-sm shadow-2xs">
                           Field Enumerators
                         </span>
                         <span className="text-[11px] font-medium text-white/90 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
@@ -499,10 +499,10 @@ export default async function Home() {
                     </div>
 
                     <div className="flex items-center justify-between mb-5">
-                      <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                      <div className="p-2.5 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
                         <MapPin className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-sm">
                         Field Enumerators &bull; Paid in ETB
                       </span>
                     </div>
@@ -558,7 +558,7 @@ export default async function Home() {
             {healthDomains.map((domain) => (
               <StaggerItem key={domain.category}>
                 <HoverScale className="h-full">
-                  <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3.5 shadow-xs h-full">
+                  <div className="flex items-center gap-3 rounded-md border border-border bg-card p-3.5 shadow-xs h-full">
                     <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 shrink-0">
                       <domain.icon className="w-4 h-4" />
                     </div>
@@ -587,7 +587,7 @@ export default async function Home() {
       <section className="relative z-10 py-16 lg:py-24 bg-gradient-to-b from-muted/30 via-background to-muted/20 border-y border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-700/20 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-2 rounded-sm border border-emerald-700/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
               <GraduationCap className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               TINAT ACADEMY • OPEN HEALTH RESEARCH EDUCATION
             </span>
@@ -600,8 +600,8 @@ export default async function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 mb-10">
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-4 font-bold text-sm">
+            <div className="rounded-md border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div className="h-10 w-10 rounded-sm bg-emerald-500/10 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-4 font-bold text-sm">
                 01
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Practice-First Curriculum</h3>
@@ -610,8 +610,8 @@ export default async function Home() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-4 font-bold text-sm">
+            <div className="rounded-md border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div className="h-10 w-10 rounded-sm bg-emerald-500/10 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-4 font-bold text-sm">
                 02
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Embedded Live Tools</h3>
@@ -620,8 +620,8 @@ export default async function Home() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-4 font-bold text-sm">
+            <div className="rounded-md border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div className="h-10 w-10 rounded-sm bg-emerald-500/10 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-4 font-bold text-sm">
                 03
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Instant Mastery Feedback</h3>
@@ -635,7 +635,7 @@ export default async function Home() {
             <ButtonLink
               href="/academy"
               size="lg"
-              className="h-12 rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 px-7 font-semibold dark:bg-emerald-600 dark:hover:bg-emerald-700 shadow-md shadow-emerald-900/10"
+              className="h-11 rounded-sm bg-emerald-700 text-white hover:bg-emerald-800 px-7 font-semibold dark:bg-emerald-600 dark:hover:bg-emerald-700 shadow-md shadow-emerald-900/10"
             >
               Start Learning Now
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -644,7 +644,7 @@ export default async function Home() {
               href="/academy#curriculum"
               variant="outline"
               size="lg"
-              className="h-12 rounded-xl border-border bg-card px-7 font-semibold hover:bg-muted"
+              className="h-11 rounded-sm border-border bg-card px-7 font-semibold hover:bg-muted"
             >
               Browse Syllabus (13 Modules)
             </ButtonLink>
@@ -661,10 +661,10 @@ export default async function Home() {
       <section className="relative z-10 py-16 lg:py-20 bg-background">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" distance={28}>
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-lg">
+            <div className="relative overflow-hidden rounded-md border border-border bg-card shadow-lg">
               <div className="grid lg:grid-cols-12 items-center">
                 <div className="p-8 sm:p-12 lg:col-span-7 space-y-6">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-2 rounded-sm border border-emerald-700/15 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                     <Users className="h-3.5 w-3.5" />
                     Ethiopian Medical &amp; Public Health Community
                   </span>
@@ -678,7 +678,7 @@ export default async function Home() {
                     <ButtonLink
                       href="/researcher/studies/new"
                       size="lg"
-                      className="h-12 rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 px-6 font-semibold dark:bg-emerald-600 dark:hover:bg-emerald-700 shadow-md shadow-emerald-900/10 text-center justify-center"
+                      className="h-11 rounded-sm bg-emerald-700 text-white hover:bg-emerald-800 px-6 font-semibold dark:bg-emerald-600 dark:hover:bg-emerald-700 shadow-md shadow-emerald-900/10 text-center justify-center"
                     >
                       Publish a Study
                       <ArrowRight className="ml-2 h-4 w-4" />
@@ -687,7 +687,7 @@ export default async function Home() {
                       href="/participant/studies"
                       variant="outline"
                       size="lg"
-                      className="h-12 rounded-xl border-border bg-card px-6 font-semibold hover:bg-muted text-center justify-center"
+                      className="h-11 rounded-sm border-border bg-card px-6 font-semibold hover:bg-muted text-center justify-center"
                     >
                       Browse Active Studies
                     </ButtonLink>

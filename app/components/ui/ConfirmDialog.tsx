@@ -165,19 +165,19 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
     switch (dialogState.variant) {
       case "danger":
         return (
-          <div className="w-11 h-11 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-md bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 flex items-center justify-center shrink-0">
             <Trash2 className="w-5 h-5" />
           </div>
         );
       case "warning":
         return (
-          <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-5 h-5" />
           </div>
         );
       default:
         return (
-          <div className="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
             <Info className="w-5 h-5" />
           </div>
         );
@@ -209,14 +209,14 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           onClick={handleCancel}
         >
           <div
-            className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 duration-150"
+            className="relative w-full max-w-md rounded-md border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close 'X' Button */}
             <button
               type="button"
               onClick={handleCancel}
-              className="absolute right-4 top-4 p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="absolute right-4 top-4 p-1.5 rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
               aria-label="Close dialog"
             >
               <X className="w-4 h-4" />
@@ -246,7 +246,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                   ref={cancelButtonRef}
                   type="button"
                   onClick={handleCancel}
-                  className="rounded-xl px-4 py-2 text-sm font-medium border border-border bg-background hover:bg-muted text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="rounded-sm px-4 py-2 text-sm font-medium border border-border bg-background hover:bg-muted text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {dialogState.cancelText}
                 </button>
@@ -255,7 +255,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={handleConfirm}
-                className={`rounded-xl px-5 py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${getConfirmButtonClasses()}`}
+                className={`rounded-sm px-5 py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${getConfirmButtonClasses()}`}
               >
                 {dialogState.confirmText}
               </button>

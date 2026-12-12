@@ -15,7 +15,7 @@ export default function DataProcessingAgreementPage() {
       <div className="space-y-8">
         {/* Header */}
         <div className="border-b border-border pb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold mb-3">
             <FileText className="w-3.5 h-3.5" />
             Data Protection Standard
           </div>
