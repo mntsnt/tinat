@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useRef, useState, useCallback } from "react";
-import { Sparkles, Wifi, Copy, Check } from "lucide-react";
+import { Wifi, Copy, Check } from "lucide-react";
 import { formatCredits } from "@/lib/config/features";
+import { TinatLogo } from "@/app/components/ui/TinatLogo";
 
 interface InteractiveWalletCardProps {
   balance: number;
@@ -152,8 +153,8 @@ export function InteractiveWalletCard({
           {/* 1. Header: Brand, Pass Type, Verified & Contactless Icon */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="h-7 w-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shadow-xs">
-                <Sparkles className="h-4 w-4 text-emerald-300" />
+              <div className="h-7 w-7 rounded-sm bg-white/95 border border-emerald-300/50 flex items-center justify-center shadow-xs">
+                <TinatLogo size={18} variant="color" />
               </div>
               <div>
                 <p className="text-xs font-black tracking-[0.25em] text-white">TINAT</p>
