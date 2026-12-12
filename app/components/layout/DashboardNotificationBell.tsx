@@ -141,10 +141,10 @@ export function DashboardNotificationBell() {
         aria-label="Open notifications"
         aria-expanded={isOpen}
         className={cn(
-          "relative flex items-center justify-center w-9 h-9 rounded-lg border transition-colors",
+          "relative flex items-center justify-center w-9 h-9 rounded-md border backdrop-blur-sm transition-colors shadow-2xs",
           isOpen
             ? "border-primary bg-primary/10 text-primary"
-            : "border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground"
+            : "border-border bg-card/90 hover:bg-muted text-muted-foreground hover:text-foreground"
         )}
       >
         <Bell className="w-4 h-4" />

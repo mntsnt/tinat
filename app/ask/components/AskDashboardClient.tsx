@@ -464,7 +464,7 @@ export function AskDashboardClient({
     .toUpperCase();
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-5">
+    <div className="w-full max-w-6xl mx-auto px-4 pt-2 pb-6 md:px-6 md:pt-3 md:pb-8 space-y-5">
       {/* 1. Sleek Header & Profile Card */}
       <div className="rounded-md border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
