@@ -33,17 +33,17 @@ export default function NavContent({ user, links }: NavContentProps) {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md transition-colors duration-300">
-      <div className="mx-auto flex md:grid md:grid-cols-[1fr_auto_1fr] h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link
           href={homeHref}
-          className="flex items-center gap-2 justify-self-start shrink-0 transition-transform hover:scale-105"
+          className="flex items-center gap-2 shrink-0 transition-transform hover:scale-105"
         >
           <TinatLogo size={22} showText variant="color" />
         </Link>
 
-        {/* Desktop Nav Links (Centered) */}
-        <div className="hidden md:flex items-center justify-center gap-1 justify-self-center">
+        {/* Desktop Nav Links (True viewport-centered on lg+, balanced on md) */}
+        <div className="hidden md:flex items-center gap-1 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
           {links.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -64,7 +64,7 @@ export default function NavContent({ user, links }: NavContentProps) {
         </div>
 
         {/* Desktop Right */}
-        <div className="hidden md:flex items-center justify-end gap-2 justify-self-end shrink-0">
+        <div className="hidden md:flex items-center gap-2 shrink-0">
           <ThemeToggle />
           {user ? (
             <div className="flex items-center gap-2 border-l border-border pl-3 ml-1">
