@@ -187,25 +187,30 @@ export async function DELETE(
       }
     }
 
-    await prisma.$transaction(async (tx) => {
-      // 1. Delete any consent records belonging to this form's consent forms
-      const consentForms = await tx.consentForm.findMany({
-        where: { studyId: id },
-        select: { id: true },
+    const consentForms = await prisma.consentForm.findMany({
+      where: { studyId: id },
+      select: { id: true },
+    });
+    if (consentForms.length > 0) {
+      const retainedConsentCount = await prisma.consentRecord.count({
+        where: { consentFormId: { in: consentForms.map((form) => form.id) } },
       });
-      if (consentForms.length > 0) {
-        await tx.consentRecord.deleteMany({
-          where: { consentFormId: { in: consentForms.map((f) => f.id) } },
-        });
+      if (retainedConsentCount > 0) {
+        return NextResponse.json(
+          { error: "Form cannot be deleted because consent records must be retained." },
+          { status: 409 }
+        );
       }
+    }
 
-      // 2. Disconnect any AI conversations referencing this form
+    await prisma.$transaction(async (tx) => {
+      // Disconnect any AI conversations referencing this form.
       await tx.aIConversation.updateMany({
         where: { studyId: id },
         data: { studyId: null },
       });
 
-      // 3. Delete the form (study row)
+      // Delete the form (study row).
       await tx.study.delete({
         where: { id },
       });

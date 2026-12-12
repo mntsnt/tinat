@@ -463,7 +463,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
               </form>
             ) : (
               <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
-                Verify.et cash funding is not enabled or configured on this server yet.
+                Verify.et compensation funding is not enabled or configured on this server yet.
               </p>
             )}
 

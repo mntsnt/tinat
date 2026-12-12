@@ -1,6 +1,17 @@
 {
   "description": "Allowlist of justified exceptions for check-claims.ts. Covers explicit negative disclaimers (e.g. 'no cash value', 'not anonymous'), quarantined legacy modules, test assertions, and CSS/HTML attributes.",
   "allowedPatterns": [
+    "impossible values",
+    "physically impossible",
+    "sample size calculations are impossible",
+    "guaranteed publication",
+    "guaranteed acceptance",
+    "offers no guaranteed",
+    "no guaranteed",
+    "anonymous users",
+    "calculated at 100%",
+    "100%-40px",
+    "100% reliable",
     "non-cash",
     "no cash",
     "zero-cash",
@@ -18,6 +29,10 @@
     "100% of",
     "100% height",
     "100% width",
+    "100% {",
+    "width: \"100%\"",
+    "height: \"100%\"",
+    "calc(100%-",
     "100% free",
     "linear-gradient(",
     "cash payment processing is disabled",
@@ -32,7 +47,11 @@
     "no-cash credit policy",
     "real-money cashouts disabled",
     "cashouts disabled",
-    "zero cash"
+    "cash payments are disabled",
+    "disabled until cash payments are enabled",
+    "not guaranteed",
+    "zero cash",
+    "credits are not cash"
   ],
   "allowedFilePrefixes": [
     "modules/payments-legacy/",

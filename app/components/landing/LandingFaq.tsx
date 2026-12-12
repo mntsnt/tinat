@@ -38,7 +38,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "privacy-protection",
     question: "How is participant privacy protected?",
     answer:
-      "Responses are anonymous and linked only to a random respondent code. Researchers receive coded datasets and never see participant names, phone numbers, or personal identifying information.",
+      "Responses are coded and linked only to a random respondent code. Researchers receive de-identified datasets and do not receive participant names or phone numbers.",
   },
 ];
 

@@ -152,7 +152,7 @@ export function generateMlaCitation(paper: ScholarXivPaper): string {
       ? paper.authors.length === 1
         ? paper.authors[0]
         : `${paper.authors[0]}, et al.`
-      : "Anonymous";
+      : "Unknown";
   const year = paper.publishedAt
     ? new Date(paper.publishedAt).getFullYear()
     : "";
@@ -166,7 +166,7 @@ export function generateChicagoCitation(paper: ScholarXivPaper): string {
       ? paper.authors.length <= 3
         ? paper.authors.join(", ")
         : `${paper.authors[0]} et al.`
-      : "Anonymous";
+      : "Unknown";
   const year = paper.publishedAt
     ? new Date(paper.publishedAt).getFullYear()
     : "n.d.";

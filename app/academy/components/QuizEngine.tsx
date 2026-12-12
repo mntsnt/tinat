@@ -35,6 +35,8 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
     correctCount: number;
     passPercentage: number;
     feedback: Record<string, { isCorrect: boolean; explanation: string }>;
+    certificate?: { verificationCode: string } | null;
+    pathCertificate?: { title: string; verificationCode: string } | null;
   } | null>(null);
 
   // Review mode
@@ -133,6 +135,8 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
               score={results.score}
               correctCount={results.correctCount}
               totalQuestions={results.totalQuestions}
+              certificateCode={results.certificate?.verificationCode}
+              pathCertificateTitle={results.pathCertificate?.title}
               onRetake={retakeQuiz}
               onReviewMistakes={() => {
                 setReviewMistakesOnly(true);

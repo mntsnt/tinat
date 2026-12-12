@@ -143,7 +143,7 @@ export default async function AskPage() {
         <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7 pt-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            100% Private by default
+            Private by default
           </span>
           <span className="flex items-center gap-1.5">
             <Smartphone className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />

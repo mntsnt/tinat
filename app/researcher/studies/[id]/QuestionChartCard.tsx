@@ -637,7 +637,7 @@ export function QuestionChartCard({
           setExportedFormat("svg");
           setTimeout(() => setExportedFormat(null), 3000);
         } else {
-          // Direct HTML5 Canvas 2D PNG Export (instant & 100% reliable)
+          // Direct HTML5 Canvas 2D PNG export
           const canvas = document.createElement("canvas");
           renderChartToCanvas(canvas, {
             width,

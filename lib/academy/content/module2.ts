@@ -173,7 +173,7 @@ export const module2: AcademyModule = {
           options: [
             "Dietary salt intake significantly causes hypertension in Ethiopian adults.",
             "There is no difference in mean systolic blood pressure between adults adhering to a low-sodium diet and those consuming standard diets ($H_0: \\mu_1 = \\mu_2$).",
-            "Low-sodium diet is definitely 100% better for everyone in Hawassa.",
+            "Low-sodium diets are the only effective choice for every resident of Hawassa.",
             "Why do people with hypertension eat salty foods?",
           ],
           correctIndex: 1,

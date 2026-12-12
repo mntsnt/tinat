@@ -759,7 +759,7 @@ export default function FieldCollectionPage() {
                   "As part of academic community diagnosis requirements, 4th-year Medical Students are conducting a comprehensive assessment of community health indicators in this woreda."}
               </p>
               <p className="text-xs text-muted-foreground">
-                All obtained information is used strictly for scientific and intervention planning purposes. Participant confidentiality is guaranteed. Participation is completely voluntary.
+                Obtained information is used for the stated scientific and intervention planning purposes. Participant confidentiality is protected under the study safeguards, and participation is voluntary.
               </p>
             </div>
 

@@ -372,7 +372,7 @@ export default async function Home() {
                   </div>
                   <h3 className="text-base font-bold text-foreground mb-2">Collect responses</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Reach online participants who earn platform credits, or assign local enumerators to conduct in-person interviews for cash (ETB).
+                    Reach online participants who earn platform credits, or assign local enumerators to conduct in-person interviews with approved compensation.
                   </p>
                 </div>
               </HoverScale>
@@ -514,7 +514,7 @@ export default async function Home() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>Enumerators earn cash compensation in Ethiopian Birr (ETB)</span>
+                        <span>Enumerators earn approved compensation in Ethiopian Birr (ETB)</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />

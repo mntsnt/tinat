@@ -7,7 +7,6 @@ import {
   Users,
   Coins,
   FileCheck,
-  CheckCircle2,
   ArrowLeft,
   Building,
   Flag,
@@ -21,36 +20,56 @@ export const metadata: Metadata = {
 };
 
 export default async function PublicTransparencyPage() {
-  const totalStudies = await prisma.study.count();
-  const fundedStudies = await prisma.study.count({ where: { fundingType: "FUNDED" } });
-  const freeStudies = await prisma.study.count({ where: { fundingType: "FREE" } });
-  const activeStudies = await prisma.study.count({ where: { status: "ACTIVE" } });
+  let metricsUnavailable = false;
+  let totalStudies = 0;
+  let fundedStudies = 0;
+  let freeStudies = 0;
+  let activeStudies = 0;
+  let totalParticipants = 0;
+  let totalResponses = 0;
+  let creditSums: {
+    _sum: { creditsSpent: number | null; creditBudget: number | null };
+  } = { _sum: { creditsSpent: 0, creditBudget: 0 } };
+  let verifiedEthics = 0;
+  let ethicsExemptions = 0;
+  let totalReports = 0;
+  let resolvedReports = 0;
+  let boardDecisions: Awaited<ReturnType<typeof prisma.ethicsBoardDecision.findMany>> = [];
+  let boardMembers: Awaited<ReturnType<typeof prisma.ethicsBoardMember.findMany>> = [];
 
-  const totalParticipants = await prisma.user.count({ where: { role: "PARTICIPANT" } });
-  const totalResponses = await prisma.response.count();
-
-  const creditSums = await prisma.study.aggregate({
-    _sum: {
-      creditsSpent: true,
-      creditBudget: true,
-    },
-  });
-
-  const verifiedEthics = await prisma.ethicsApproval.count({ where: { status: "VERIFIED" } });
-  const ethicsExemptions = await prisma.study.count({ where: { ethicsExempt: true } });
-
-  const totalReports = await prisma.moderationReport.count();
-  const resolvedReports = await prisma.moderationReport.count({ where: { status: "RESOLVED" } });
-
-  const boardDecisions = await prisma.ethicsBoardDecision.findMany({
-    orderBy: { publishedAt: "desc" },
-    take: 5,
-  });
-
-  const boardMembers = await prisma.ethicsBoardMember.findMany({
-    where: { isActive: true },
-    orderBy: { appointedAt: "asc" },
-  });
+  try {
+    [
+      totalStudies,
+      fundedStudies,
+      freeStudies,
+      activeStudies,
+      totalParticipants,
+      totalResponses,
+      creditSums,
+      verifiedEthics,
+      ethicsExemptions,
+      totalReports,
+      resolvedReports,
+      boardDecisions,
+      boardMembers,
+    ] = await Promise.all([
+      prisma.study.count(),
+      prisma.study.count({ where: { fundingType: "FUNDED" } }),
+      prisma.study.count({ where: { fundingType: "FREE" } }),
+      prisma.study.count({ where: { status: "ACTIVE" } }),
+      prisma.user.count({ where: { role: "PARTICIPANT" } }),
+      prisma.response.count(),
+      prisma.study.aggregate({ _sum: { creditsSpent: true, creditBudget: true } }),
+      prisma.ethicsApproval.count({ where: { status: "VERIFIED" } }),
+      prisma.study.count({ where: { ethicsExempt: true } }),
+      prisma.moderationReport.count(),
+      prisma.moderationReport.count({ where: { status: "RESOLVED" } }),
+      prisma.ethicsBoardDecision.findMany({ orderBy: { publishedAt: "desc" }, take: 5 }),
+      prisma.ethicsBoardMember.findMany({ where: { isActive: true }, orderBy: { appointedAt: "asc" } }),
+    ]);
+  } catch {
+    metricsUnavailable = true;
+  }
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-16 max-w-5xl space-y-12">
@@ -70,6 +89,11 @@ export default async function PublicTransparencyPage() {
           Open operational metrics regarding health research studies, participant safety safeguards,
           ethics review gating, and platform token accounting under Ethiopian Proclamation No. 1321/2024.
         </p>
+        {metricsUnavailable && (
+          <p className="mt-4 max-w-2xl rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-700 dark:text-amber-300">
+            Live metrics are temporarily unavailable. The values shown on this page are not confirmed operational totals.
+          </p>
+        )}
       </div>
 
       {/* Main Metric Cards */}
@@ -197,30 +221,52 @@ export default async function PublicTransparencyPage() {
         </div>
       </div>
 
-      {/* Ethics Advisory Board Decisions */}
-      {boardDecisions.length > 0 && (
-        <div className="space-y-4">
-          <h3 className="text-base font-bold text-foreground flex items-center gap-2">
-            <Building className="w-5 h-5 text-emerald-600" />
-            Recent Ethics Advisory Board Resolutions
-          </h3>
-
-          <div className="space-y-3">
-            {boardDecisions.map((decision) => (
-              <div key={decision.id} className="p-4 rounded-xl border border-border bg-card text-xs space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <h4 className="font-semibold text-foreground text-sm">{decision.title}</h4>
-                  <span className="text-muted-foreground">
-                    Meeting: {new Date(decision.meetingDate).toLocaleDateString()}
-                  </span>
-                </div>
-                <p className="text-muted-foreground">{decision.summary}</p>
-                <div className="pt-1 font-medium text-emerald-700 dark:text-emerald-400">
-                  Resolution: {decision.resolution}
-                </div>
+      {/* Ethics Advisory Board Roster & Decisions */}
+      {(boardMembers.length > 0 || boardDecisions.length > 0) && (
+        <div className="space-y-6">
+          {boardMembers.length > 0 && (
+            <div className="space-y-3">
+              <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+                <Users className="w-5 h-5 text-emerald-600" />
+                Active Ethics Advisory Board Members
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                {boardMembers.map((member) => (
+                  <div key={member.id} className="p-4 rounded-xl border border-border bg-card text-xs space-y-1">
+                    <div className="font-semibold text-foreground text-sm">{member.name}</div>
+                    <div className="text-emerald-700 dark:text-emerald-400 font-medium">{member.role}</div>
+                    <div className="text-muted-foreground">{member.title} &middot; {member.institution}</div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          )}
+
+          {boardDecisions.length > 0 && (
+            <div className="space-y-4">
+              <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+                <Building className="w-5 h-5 text-emerald-600" />
+                Recent Ethics Advisory Board Resolutions
+              </h3>
+
+              <div className="space-y-3">
+                {boardDecisions.map((decision) => (
+                  <div key={decision.id} className="p-4 rounded-xl border border-border bg-card text-xs space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-semibold text-foreground text-sm">{decision.title}</h4>
+                      <span className="text-muted-foreground">
+                        Meeting: {new Date(decision.meetingDate).toLocaleDateString()}
+                      </span>
+                    </div>
+                    <p className="text-muted-foreground">{decision.summary}</p>
+                    <div className="pt-1 font-medium text-emerald-700 dark:text-emerald-400">
+                      Resolution: {decision.resolution}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

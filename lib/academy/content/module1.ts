@@ -524,7 +524,7 @@ export const module1: AcademyModule = {
           },
           {
             id: "opt-c",
-            text: "Health research is guaranteed to cure disease without any risk of scientific uncertainty.",
+            text: "Health research always cures disease without scientific uncertainty.",
             isCorrect: false,
             explanation:
               "Incorrect. Research inherently explores uncertainty and tests unproven hypotheses; it offers no guaranteed cures.",

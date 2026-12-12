@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-11-22T06:17:39.177Z<br />
+**Generated At:** 2026-12-12T07:20:47.311Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -11,7 +11,7 @@
 
 | Package / Framework | Project Location | Declared Version |
 | :--- | :--- | :--- |
-| **Next.js** | `app` (Web Platform) | `^16.4.3` |
+| **Next.js** | `app` (Web Platform) | `16.4.6` |
 | **React** | `app` (Web Platform) | `19.2.8` |
 | **Prisma ORM** | `app` (Database Engine) | `^7.10.0` |
 | **Expo SDK** | `apps/admin-mobile` (Admin Mobile App) | `~58.0.19` |
@@ -21,7 +21,7 @@
 
 ## 2. Database Schema Summary
 
-- **Total Models:** 66
+- **Total Models:** 70
 - **Total Enums:** 35
 
 ### 2.1 Enums (35 Enums)
@@ -62,12 +62,16 @@
 | `UserRole` | 4 | `PARTICIPANT`, `RESEARCHER`, `ADMIN`, `DATA_COLLECTOR` |
 | `VerificationStatus` | 5 | `UNVERIFIED`, `PENDING`, `VERIFIED`, `REJECTED`, `SUSPENDED` |
 | `VerificationType` | 2 | `RESEARCHER`, `DATA_COLLECTOR` |
-| `WithdrawalStatus` | 4 | `PENDING`, `APPROVED`, `REJECTED`, `COMPLETED` |
+| `WithdrawalStatus` | 5 | `PENDING`, `PROCESSING`, `APPROVED`, `REJECTED`, `COMPLETED` |
 
-### 2.2 Models (66 Models)
+### 2.2 Models (70 Models)
 
 | Model Name | Field Count | Primary Key / Index Summary |
 | :--- | :--- | :--- |
+| `AcademyCertificate` | 10 | `id: String` |
+| `AcademyNote` | 8 | `id: String` |
+| `AcademyProgress` | 10 | `id: String` |
+| `AcademyQuizAttempt` | 10 | `id: String` |
 | `ActivityLog` | 8 | `id: String` |
 | `AdminChatMessage` | 6 | `id: String` |
 | `AIArtifact` | 9 | `id: String` |
@@ -113,13 +117,13 @@
 | `ProjectNote` | 11 | `id: String` |
 | `ProjectOutput` | 15 | `id: String` |
 | `ProjectTask` | 20 | `id: String` |
-| `Question` | 18 | `id: String` |
-| `QuestionOption` | 6 | `id: String` |
+| `Question` | 20 | `id: String` |
+| `QuestionOption` | 7 | `id: String` |
 | `QuestionRow` | 6 | `id: String` |
 | `QuestionTranslation` | 8 | `id: String` |
 | `ResearchProject` | 36 | `id: String` |
-| `Response` | 14 | `id: String` |
-| `Study` | 61 | `id: String` |
+| `Response` | 15 | `id: String` |
+| `Study` | 63 | `id: String` |
 | `StudyBookmark` | 6 | `id: String` |
 | `StudyComment` | 11 | `id: String` |
 | `StudyDataCollector` | 6 | `id: String` |
@@ -129,7 +133,7 @@
 | `StudyRating` | 8 | `id: String` |
 | `StudyTranslation` | 10 | `id: String` |
 | `TinatCreditTransaction` | 9 | `id: String` |
-| `User` | 79 | `id: String` |
+| `User` | 83 | `id: String` |
 | `Verification` | 13 | `id: String` |
 | `VerifyEtWebhookEvent` | 4 | `id: String` |
 | `Wallet` | 10 | `id: String` |
@@ -137,11 +141,18 @@
 
 ---
 
-## 3. Web Application Page Routes (54 Pages)
+## 3. Web Application Page Routes (64 Pages)
 
 | Page Route | Relative Path |
 | :--- | :--- |
 | `/` | `app/page.tsx` |
+| `/academy` | `app/academy/page.tsx` |
+| `/academy/[slug]` | `app/academy/[slug]/page.tsx` |
+| `/academy/[slug]/[lessonSlug]` | `app/academy/[slug]/[lessonSlug]/page.tsx` |
+| `/academy/[slug]/assignment` | `app/academy/[slug]/assignment/page.tsx` |
+| `/academy/[slug]/quiz` | `app/academy/[slug]/quiz/page.tsx` |
+| `/academy/capstone` | `app/academy/capstone/page.tsx` |
+| `/academy/completed/[slug]` | `app/academy/completed/[slug]/page.tsx` |
 | `/admin` | `app/admin/page.tsx` |
 | `/admin/ai` | `app/admin/ai/page.tsx` |
 | `/admin/community` | `app/admin/community/page.tsx` |
@@ -168,6 +179,7 @@
 | `/dpa` | `app/dpa/page.tsx` |
 | `/f/[id]` | `app/f/[id]/page.tsx` |
 | `/forms` | `app/forms/page.tsx` |
+| `/forms/[id]/edit` | `app/forms/[id]/edit/page.tsx` |
 | `/forms/[id]/responses` | `app/forms/[id]/responses/page.tsx` |
 | `/forms/new` | `app/forms/new/page.tsx` |
 | `/login` | `app/login/page.tsx` |
@@ -186,6 +198,8 @@
 | `/projects/invite/[token]` | `app/projects/invite/[token]/page.tsx` |
 | `/projects/new` | `app/projects/new/page.tsx` |
 | `/register` | `app/register/page.tsx` |
+| `/research-tools/sample-size-calculator` | `app/research-tools/sample-size-calculator/page.tsx` |
+| `/research-tools/statistical-calculator` | `app/research-tools/statistical-calculator/page.tsx` |
 | `/researcher` | `app/researcher/page.tsx` |
 | `/researcher/literature` | `app/researcher/literature/page.tsx` |
 | `/researcher/settings` | `app/researcher/settings/page.tsx` |
@@ -198,10 +212,15 @@
 
 ---
 
-## 4. API Route Handlers (128 Handlers)
+## 4. API Route Handlers (134 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
+| `/api/academy/ai` | `POST` | `SESSION_CHECKED` | `app/api/academy/ai/route.ts` |
+| `/api/academy/notes` | `GET` `POST` | `PUBLIC / UNGUARDED` | `app/api/academy/notes/route.ts` |
+| `/api/academy/progress` | `GET` `POST` | `PUBLIC / UNGUARDED` | `app/api/academy/progress/route.ts` |
+| `/api/academy/progress/toggle` | `POST` | `PUBLIC / UNGUARDED` | `app/api/academy/progress/toggle/route.ts` |
+| `/api/academy/quiz/grade` | `POST` | `PUBLIC / UNGUARDED` | `app/api/academy/quiz/grade/route.ts` |
 | `/api/admin/ai/chat` | `GET` `POST` `DELETE` | `SESSION_CHECKED` | `app/api/admin/ai/chat/route.ts` |
 | `/api/admin/ai/summary` | `GET` | `SESSION_CHECKED` | `app/api/admin/ai/summary/route.ts` |
 | `/api/admin/chat/members` | `GET` | `[ADMIN]` | `app/api/admin/chat/members/route.ts` |
@@ -298,6 +317,7 @@
 | `/api/projects/[id]/tasks/[taskId]` | `PATCH` `DELETE` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/tasks/[taskId]/route.ts` |
 | `/api/projects/invite/[token]` | `GET` `POST` | `SESSION_CHECKED` | `app/api/projects/invite/[token]/route.ts` |
 | `/api/reports` | `POST` | `SESSION_CHECKED` | `app/api/reports/route.ts` |
+| `/api/research-images` | `POST` | `AUTHENTICATED_USER` | `app/api/research-images/route.ts` |
 | `/api/studies` | `GET` `POST` | `[RESEARCHER]` | `app/api/studies/route.ts` |
 | `/api/studies/[id]` | `GET` `PATCH` `DELETE` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/route.ts` |
 | `/api/studies/[id]/applications` | `GET` | `SESSION_CHECKED` | `app/api/studies/[id]/applications/route.ts` |

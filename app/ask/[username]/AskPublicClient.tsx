@@ -135,7 +135,7 @@ export function AskPublicClient({ profile, publicQuestions }: AskPublicClientPro
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium border border-emerald-500/20 shadow-2xs">
             <Lock className="w-3 h-3 text-emerald-500" />
-            <span>100% Private &amp; Anonymous Submission</span>
+            <span>Private submission with a random respondent identity</span>
           </div>
         </div>
 
@@ -186,7 +186,7 @@ export function AskPublicClient({ profile, publicQuestions }: AskPublicClientPro
                 {isSubmitting ? (
                   <>
                     <span className="animate-spin w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full" />
-                    Sending anonymously...
+                    Sending without account details...
                   </>
                 ) : (
                   <>

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2 } from "lucide-react";
 import { ButtonLink } from "@/app/components/ui/Button";
 import { Card, CardContent } from "@/app/components/ui/Card";
 import { getModuleBySlug, getAllModules, academyModulesData } from "@/lib/academy/content";
+import { getAcademyAccess } from "@/lib/academy/access";
+import { prisma } from "@/lib/prisma";
 import { AcademyPageFrame } from "../../components/AcademyPageFrame";
+import { AcademyCertificateCard } from "../../components/AcademyCertificateCard";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -39,6 +42,26 @@ export default async function ModuleCompletedPage({ params }: Props) {
     ? academyModulesData[currentIndex + 1]
     : null;
 
+  const { session } = await getAcademyAccess();
+  const [moduleCertificate, pathCertificate] = session?.userId
+    ? await Promise.all([
+        prisma.academyCertificate.findFirst({
+          where: {
+            userId: session.userId,
+            type: "MODULE",
+            targetSlug: currentModule.slug,
+          },
+        }),
+        prisma.academyCertificate.findFirst({
+          where: {
+            userId: session.userId,
+            type: "PATH",
+            targetSlug: currentModule.pathId,
+          },
+        }),
+      ])
+    : [null, null];
+
   return (
     <AcademyPageFrame
       backLink={{ href: "/academy", label: "All courses" }}
@@ -47,6 +70,41 @@ export default async function ModuleCompletedPage({ params }: Props) {
       description={currentModule.title}
       contentClassName="max-w-4xl space-y-8"
     >
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold tracking-tight">Certificate of completion</h2>
+        {moduleCertificate ? (
+          <div className="space-y-4">
+            <AcademyCertificateCard
+              certificate={moduleCertificate}
+              subtitle={`Module ${currentModule.number} assessment passed`}
+            />
+            {pathCertificate && (
+              <AcademyCertificateCard
+                certificate={pathCertificate}
+                subtitle="Awarded for passing every module in this learning path"
+              />
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-col justify-between gap-4 rounded-xl border border-dashed border-border bg-card p-5 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <Award className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Pass the module assessment to earn your verified certificate
+                </h3>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Scoring {currentModule.quiz.passPercentage}% or higher on the quiz automatically issues your printable Tinat Academy certificate.
+                </p>
+              </div>
+            </div>
+            <ButtonLink href={`/academy/${currentModule.slug}/quiz`} size="sm" className="shrink-0 gap-1.5">
+              Take assessment <ArrowRight className="h-3.5 w-3.5" />
+            </ButtonLink>
+          </div>
+        )}
+      </section>
+
       <section>
         <h2 className="mb-4 text-xl font-semibold tracking-tight">Learning objectives</h2>
         <Card>

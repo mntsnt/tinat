@@ -72,26 +72,26 @@ export function getLessonBySlug(
   moduleSlug: string,
   lessonSlug: string
 ): { module: AcademyModule; lesson: Lesson } | undefined {
-  const module = getModuleBySlug(moduleSlug);
-  if (!module) return undefined;
-  const lesson = module.lessons.find((l) => l.slug === lessonSlug);
+  const academyModule = getModuleBySlug(moduleSlug);
+  if (!academyModule) return undefined;
+  const lesson = academyModule.lessons.find((l) => l.slug === lessonSlug);
   if (!lesson) return undefined;
-  return { module, lesson };
+  return { module: academyModule, lesson };
 }
 
 export function getAdjacentLessons(
   moduleSlug: string,
   lessonSlug: string
 ): { prevLesson?: Lesson; nextLesson?: Lesson; nextModule?: AcademyModule } {
-  const module = getModuleBySlug(moduleSlug);
-  if (!module) return {};
+  const academyModule = getModuleBySlug(moduleSlug);
+  if (!academyModule) return {};
 
-  const currentIndex = module.lessons.findIndex((l) => l.slug === lessonSlug);
+  const currentIndex = academyModule.lessons.findIndex((l) => l.slug === lessonSlug);
   if (currentIndex === -1) return {};
 
-  const prevLesson = currentIndex > 0 ? module.lessons[currentIndex - 1] : undefined;
+  const prevLesson = currentIndex > 0 ? academyModule.lessons[currentIndex - 1] : undefined;
   const nextLesson =
-    currentIndex < module.lessons.length - 1 ? module.lessons[currentIndex + 1] : undefined;
+    currentIndex < academyModule.lessons.length - 1 ? academyModule.lessons[currentIndex + 1] : undefined;
 
   let nextModule: AcademyModule | undefined;
   if (!nextLesson) {

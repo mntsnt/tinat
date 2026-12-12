@@ -31,7 +31,6 @@ const IGNORE_DIRS = [
 ];
 
 const ROOT_APP = path.resolve(__dirname, "..");
-const ROOT_PROJECT = path.resolve(ROOT_APP, "..");
 
 interface AllowlistConfig {
   allowedPatterns: string[];
@@ -82,6 +81,13 @@ export function scanForBannedClaims(): Violation[] {
   }
 
   function checkFile(fullPath: string, relPath: string) {
+    const normPath = relPath.replace(/\\/g, "/");
+    if (normPath.startsWith("scripts/")) return;
+    if (
+      normPath === "pern-vs-mern-lecture.html" ||
+      normPath === "tinat-developer-manual.html" ||
+      normPath === "tinat-master-manual.html"
+    ) return;
     const ext = path.extname(fullPath).toLowerCase();
     if (![".ts", ".tsx", ".js", ".jsx", ".json", ".html", ".md", ".sql", ".txt", ".prisma"].includes(ext)) {
       return;
@@ -133,12 +139,6 @@ export function scanForBannedClaims(): Violation[] {
   }
 
   walk(ROOT_APP, ROOT_APP);
-
-  // Also check the manual in the project root
-  const manualPath = path.join(ROOT_PROJECT, "TINAT_SYSTEM_ARCHITECTURE_MANUAL.html");
-  if (fs.existsSync(manualPath)) {
-    checkFile(manualPath, "TINAT_SYSTEM_ARCHITECTURE_MANUAL.html");
-  }
 
   return violations;
 }

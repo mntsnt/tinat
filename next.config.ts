@@ -32,9 +32,11 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
+  turbopack: {
+    root: process.cwd(),
+  },
   output: "standalone",
   serverExternalPackages: ["fayda-decoder"],
-  turbopack: {},
   webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve = config.resolve || {};

@@ -388,10 +388,12 @@ export default async function AdminDashboard() {
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
               </Link>
             )}
-            <div className="grid grid-cols-2 gap-2 border-t border-border pt-3 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 border-t border-border pt-3 sm:grid-cols-4">
               {[
                 { label: "People", href: "/admin/users", icon: Users },
                 { label: "Studies", href: "/admin/studies", icon: BookOpen },
+                { label: "Ethics Board", href: "/admin/ethics-board", icon: ShieldCheck },
+                { label: "Incidents", href: "/admin/incidents", icon: ShieldAlert },
               ].map((item) => (
                 <Link
                   key={item.href}

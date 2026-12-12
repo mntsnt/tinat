@@ -1,6 +1,14 @@
+require('dotenv').config({ path: ['.env.local', '.env'] });
 const { Pool } = require('pg');
+
+if (!process.env.DATABASE_URL) {
+  throw new Error('DATABASE_URL is required');
+}
+
 const pool = new Pool({
-  connectionString: 'postgresql://admin_tinat_db:64K3A4_lP%3Alkbb77v%3Atb1jDDaPhbX5CH@196.190.212.135:54345/tinat_db?sslmode=disable'
+  connectionString: process.env.DATABASE_URL,
+  ssl: false,
+  connectionTimeoutMillis: 10000,
 });
 
 async function run() {

@@ -101,7 +101,7 @@ export default function CollectorDashboardPage() {
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold text-foreground">Field Collector ETB Wallet</h2>
                 <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                  Real Money ETB
+                  ETB compensation
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mt-0.5">

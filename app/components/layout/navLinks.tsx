@@ -22,6 +22,8 @@ import {
   BookOpen,
   MapPin,
   GraduationCap,
+  Building,
+  ShieldAlert,
 } from "lucide-react";
 import { SidebarLink } from "./Sidebar";
 
@@ -61,6 +63,8 @@ export const adminLinks: SidebarLink[] = [
   { title: "User Management", href: "/admin/users", icon: <ShieldUser /> },
   { title: "Verifications", href: "/admin/verifications", icon: <ShieldCheck /> },
   { title: "Moderation", href: "/admin/moderation", icon: <BrainCircuit /> },
+  { title: "Ethics Board", href: "/admin/ethics-board", icon: <Building /> },
+  { title: "Security Incidents", href: "/admin/incidents", icon: <ShieldAlert /> },
   { title: "Admin Community", href: "/admin/community", icon: <MessageCircleMore /> },
   { title: "Activity Logs", href: "/admin/logs", icon: <ScrollText /> },
   { title: "Tinat Forms", href: "/forms", icon: <ClipboardList /> },

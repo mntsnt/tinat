@@ -119,26 +119,30 @@ export async function DELETE(
     const auth = await requireStudyOwnerOrAdmin(id, req);
     if (!auth.ok) return auth.response;
 
-    await prisma.$transaction(async (tx) => {
-      // 1. Delete any consent records belonging to this study's consent forms
-      // (ConsentRecord has Restrict foreign key constraint to ConsentForm)
-      const consentForms = await tx.consentForm.findMany({
-        where: { studyId: id },
-        select: { id: true },
+    const consentForms = await prisma.consentForm.findMany({
+      where: { studyId: id },
+      select: { id: true },
+    });
+    if (consentForms.length > 0) {
+      const retainedConsentCount = await prisma.consentRecord.count({
+        where: { consentFormId: { in: consentForms.map((form) => form.id) } },
       });
-      if (consentForms.length > 0) {
-        await tx.consentRecord.deleteMany({
-          where: { consentFormId: { in: consentForms.map((f) => f.id) } },
-        });
+      if (retainedConsentCount > 0) {
+        return jsonError(
+          "Study cannot be deleted because consent records must be retained.",
+          409
+        );
       }
+    }
 
-      // 2. Disconnect any AI conversations referencing this study
+    await prisma.$transaction(async (tx) => {
+      // Disconnect any AI conversations referencing this study.
       await tx.aIConversation.updateMany({
         where: { studyId: id },
         data: { studyId: null },
       });
 
-      // 3. Delete the study (cascades to questions, options, responses, answers, etc.)
+      // Delete the study (cascades to questions, options, responses, answers, etc.)
       await tx.study.delete({
         where: { id },
       });

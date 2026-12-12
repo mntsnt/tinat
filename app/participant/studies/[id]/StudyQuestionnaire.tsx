@@ -23,6 +23,12 @@ import { ReportProblemModal } from "../../../components/moderation/ReportProblem
 import { StudyBanner } from "../../../components/studies/StudyBanner";
 import { BecomeCollectorButton } from "../../../components/studies/BecomeCollectorButton";
 import { SupportedLocale, getMessage } from "@/lib/i18n";
+import {
+  queueOfflineSubmission,
+  getOfflineSubmissions,
+  updateOfflineSubmission,
+  deleteOfflineSubmission,
+} from "@/lib/offlineQueue";
 
 type Option = {
   id: string;
@@ -150,6 +156,50 @@ export default function StudyQuestionnaire({
   const [lowBandwidth, setLowBandwidth] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
   const [draftRestored, setDraftRestored] = useState(false);
+  const [queuedCount, setQueuedCount] = useState(0);
+
+  const syncQueuedStudySubmissions = useCallback(async () => {
+    if (typeof navigator === "undefined" || !navigator.onLine) return;
+    try {
+      const all = await getOfflineSubmissions();
+      const mine = all.filter((item) => item.kind === "study" && item.url === `/api/studies/${study.id}/submit`);
+      setQueuedCount(mine.length);
+      for (const item of mine) {
+        await updateOfflineSubmission({ ...item, status: "SYNCING" });
+        try {
+          const res = await fetch(item.url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(item.body),
+          });
+          if (res.ok || res.status === 409) {
+            await deleteOfflineSubmission(item.id);
+          } else {
+            const errData = await res.json().catch(() => ({}));
+            await updateOfflineSubmission({
+              ...item,
+              status: "FAILED",
+              attempts: item.attempts + 1,
+              lastError: errData.error || "Sync failed.",
+            });
+          }
+        } catch {
+          await updateOfflineSubmission({ ...item, status: "FAILED", attempts: item.attempts + 1, lastError: "Network unavailable." });
+        }
+      }
+      const remaining = (await getOfflineSubmissions()).filter(
+        (item) => item.kind === "study" && item.url === `/api/studies/${study.id}/submit`
+      );
+      setQueuedCount(remaining.length);
+      if (mine.length > 0 && remaining.length === 0) {
+        localStorage.removeItem(`tinat_study_draft_${study.id}`);
+        setSubmitted(true);
+        setSuccess("Your queued offline submission has synced successfully!");
+      }
+    } catch {
+      // IndexedDB unavailable
+    }
+  }, [study.id]);
 
   // Initialize offline / draft / low-bandwidth settings
   useEffect(() => {
@@ -174,9 +224,13 @@ export default function StudyQuestionnaire({
       // ignore JSON parse errors
     }
 
-    // 3. Network status listeners
+    // 3. Network status listeners & queued submission sync
     setIsOffline(!navigator.onLine);
-    const handleOnline = () => setIsOffline(false);
+    void syncQueuedStudySubmissions();
+    const handleOnline = () => {
+      setIsOffline(false);
+      void syncQueuedStudySubmissions();
+    };
     const handleOffline = () => setIsOffline(true);
 
     window.addEventListener("online", handleOnline);
@@ -186,7 +240,7 @@ export default function StudyQuestionnaire({
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
     };
-  }, [study.id]);
+  }, [study.id, syncQueuedStudySubmissions]);
 
   // Auto-save draft on every answer change
   useEffect(() => {
@@ -315,6 +369,22 @@ export default function StudyQuestionnaire({
     setLoading(true);
 
     try {
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        await queueOfflineSubmission({
+          id: `study_${study.id}_${Date.now()}`,
+          kind: "study",
+          url: `/api/studies/${study.id}/submit`,
+          body: { answers, language: locale },
+          createdAt: new Date().toISOString(),
+          status: "PENDING",
+          attempts: 0,
+        });
+        setQueuedCount((prev) => prev + 1);
+        setSubmitted(true);
+        setSuccess("Saved offline! Your submission is queued and will sync automatically when reconnected.");
+        return;
+      }
+
       const response = await fetch(`/api/studies/${study.id}/submit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -347,6 +417,25 @@ export default function StudyQuestionnaire({
         router.refresh();
       }, 1800);
     } catch (caughtError) {
+      if (caughtError instanceof TypeError) {
+        try {
+          await queueOfflineSubmission({
+            id: `study_${study.id}_${Date.now()}`,
+            kind: "study",
+            url: `/api/studies/${study.id}/submit`,
+            body: { answers, language: locale },
+            createdAt: new Date().toISOString(),
+            status: "PENDING",
+            attempts: 0,
+          });
+          setQueuedCount((prev) => prev + 1);
+          setSubmitted(true);
+          setSuccess("Network interrupted. Submission queued offline and will sync automatically.");
+          return;
+        } catch {
+          // fall through to error display
+        }
+      }
       console.error("Study submission error:", caughtError);
       setError(
         caughtError instanceof Error
@@ -507,11 +596,6 @@ export default function StudyQuestionnaire({
                     disabled={loading || submitted}
                   />
                   <span className="text-sm">{optionLabel}</span>
-                  {option.imageUrl && (
-                    <span className="relative ml-auto h-12 w-16 shrink-0 overflow-hidden rounded-md bg-muted">
-                      <Image src={option.imageUrl} alt="" fill sizes="64px" className="object-cover" unoptimized />
-                    </span>
-                  )}
                   {option.imageUrl && (
                     <span className="relative ml-auto h-12 w-16 shrink-0 overflow-hidden rounded-md bg-muted">
                       <Image src={option.imageUrl} alt="" fill sizes="64px" className="object-cover" unoptimized />
@@ -727,14 +811,15 @@ export default function StudyQuestionnaire({
 
 
       {/* Offline Status Alert */}
-      {isOffline && (
+      {(isOffline || queuedCount > 0) && (
         <div className="p-3.5 mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
           <div>
-            <span className="font-semibold block">Connection Lost &bull; Local Storage Active</span>
+            <span className="font-semibold block">
+              {isOffline ? "Connection Lost · Offline Queue Ready" : `${queuedCount} Queued Submission Pending Sync`}
+            </span>
             <span>
-              Your responses are saved locally on your device. You can keep answering and submit once
-              reconnected.
+              Your responses are saved locally on this device and queued for automatic upload once reconnected.
             </span>
           </div>
         </div>

@@ -14,7 +14,6 @@ import {
 } from "@/lib/healthCategories";
 import {
   Coins,
-  ClipboardCheck,
   Stethoscope,
   Clock,
   Users,
@@ -559,6 +558,87 @@ function CreateStudyForm() {
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Provide details about the study background, ethical compliance, and what participants will experience."
               />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <label className="block text-sm font-medium text-foreground">
+                  Inclusion &amp; Exclusion Criteria
+                </label>
+                <Input
+                  value={populationDescription}
+                  onChange={(e) => setPopulationDescription(e.target.value)}
+                  placeholder="E.g., Adults >= 18 yrs consenting in Addis Ababa clinics"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="block text-sm font-medium text-foreground">
+                  Recruitment Method
+                </label>
+                <select
+                  value={recruitmentMethod}
+                  onChange={(e) => setRecruitmentMethod(e.target.value)}
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors"
+                >
+                  <option value="Online voluntary cohort">Online voluntary cohort</option>
+                  <option value="Clinic / hospital recruitment">Clinic / hospital recruitment</option>
+                  <option value="University / academic sample">University / academic sample</option>
+                  <option value="Field data collector outreach">Field data collector outreach</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-border bg-muted/20 p-4 space-y-3">
+              <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                <ShieldAlert className="w-4 h-4 text-amber-600" />
+                Participant Safety &amp; Sensitive Topics Screening
+              </div>
+
+              <label className="flex items-start gap-2.5 text-xs text-foreground cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={involvesMinors}
+                  onChange={(e) => setInvolvesMinors(e.target.checked)}
+                  className="mt-0.5 rounded border-input text-primary focus:ring-primary"
+                />
+                <span>
+                  Study involves minors (participants under 18 years old).
+                </span>
+              </label>
+
+              {involvesMinors && (
+                <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-700 dark:text-red-300">
+                  Studies involving minors under 18 are not yet supported on Tinat and cannot be created. Uncheck this option to proceed with adult-only research.
+                </div>
+              )}
+
+              <label className="flex items-start gap-2.5 text-xs text-foreground cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={containsSensitiveTopics}
+                  onChange={(e) => setContainsSensitiveTopics(e.target.checked)}
+                  className="mt-0.5 rounded border-input text-primary focus:ring-primary"
+                />
+                <span>
+                  Study addresses sensitive health topics (e.g., mental health distress, trauma, stigma, or chronic/infectious diagnosis).
+                </span>
+              </label>
+
+              {containsSensitiveTopics && (
+                <div className="space-y-1.5 pt-1">
+                  <label className="block text-xs font-semibold text-foreground">
+                    Safety &amp; Distress Support Protocol (Required)
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={safetyProtocolText}
+                    onChange={(e) => setSafetyProtocolText(e.target.value)}
+                    placeholder="Describe participant distress safeguards, skip-question notice, and verified local counseling/medical support helplines..."
+                    className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+                  />
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -1187,7 +1267,7 @@ function CreateStudyForm() {
                   {fieldMode === "PAID" && <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Compensate enumerators in cash (ETB). Set fixed stipends or pay-per-response rates.
+                  Configure approved enumerator compensation (ETB). Set fixed stipends or pay-per-response rates.
                 </p>
                 <span className="mt-2 inline-flex items-center text-[10px] font-bold text-blue-700 dark:text-blue-300 uppercase tracking-wider">
                   ETB Escrow Required

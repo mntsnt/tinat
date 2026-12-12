@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAcademyAccess } from "@/lib/academy/access";
 import { getModuleBySlug } from "@/lib/academy/content";
+import { issueAcademyCertificatesForModulePass } from "@/lib/academy/certificates";
 
 export async function POST(req: NextRequest) {
   try {
@@ -95,6 +96,15 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    const certificates = passed
+      ? await issueAcademyCertificatesForModulePass({
+          userId: session.userId,
+          learnerName: user.name,
+          moduleSlug,
+          score,
+        })
+      : { moduleCertificate: null, pathCertificate: null };
+
     return NextResponse.json({
       moduleSlug,
       score,
@@ -103,6 +113,8 @@ export async function POST(req: NextRequest) {
       passed,
       passPercentage: academyModule.quiz.passPercentage,
       feedback,
+      certificate: certificates.moduleCertificate,
+      pathCertificate: certificates.pathCertificate,
     });
   } catch (err: any) {
     console.error("Quiz grading error:", err);

@@ -1,6 +1,6 @@
 /**
  * Resolves the public base URL and Google OAuth callback URI dynamically.
- * Handles production domains (e.g. https://tinat.app.aletcloud.com), reverse proxies, and local development.
+ * Handles production domains (e.g. https://tinat.et), reverse proxies, and local development.
  */
 export function getBaseUrl(request?: Request): string {
   if (request) {
