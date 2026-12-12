@@ -33,7 +33,7 @@ export default function NavContent({ user, links }: NavContentProps) {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md transition-colors duration-300">
-      <div className="relative container mx-auto flex h-14 items-center justify-between px-4 md:px-6">
+      <div className="relative max-w-5xl mx-auto flex h-14 items-center justify-between px-4 md:px-6">
         {/* Logo */}
         <Link
           href={homeHref}
@@ -74,7 +74,7 @@ export default function NavContent({ user, links }: NavContentProps) {
               >
                 Dashboard
               </Link>
-              <span className="text-sm font-medium text-foreground">{user.name}</span>
+              <span className="text-sm font-medium text-foreground max-w-[120px] truncate">{user.name}</span>
               <LogoutButton />
             </div>
           ) : (
@@ -139,7 +139,7 @@ export default function NavContent({ user, links }: NavContentProps) {
                 Go to Dashboard
               </Link>
               <div className="flex items-center justify-between px-3">
-                <span className="text-sm font-medium text-foreground">{user.name}</span>
+                <span className="text-sm font-medium text-foreground max-w-[120px] truncate">{user.name}</span>
                 <LogoutButton />
               </div>
             </div>
