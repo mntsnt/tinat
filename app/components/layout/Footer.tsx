@@ -49,13 +49,9 @@ export function Footer() {
             <p className="text-sm text-muted-foreground dark:text-neutral-400 leading-relaxed max-w-sm">
               Ethiopia&apos;s academic research platform for verified health surveys, observational data collection, and collaborative investigations.
             </p>
-            <div className="pt-2 flex items-center gap-3 text-xs text-muted-foreground dark:text-neutral-400">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Active Platform
-              </span>
-              <span>Addis Ababa, Ethiopia</span>
-            </div>
+            <p className="pt-1 text-xs text-muted-foreground dark:text-neutral-400">
+              Addis Ababa, Ethiopia
+            </p>
           </div>
 
           {/* Column 1: Navigate */}
@@ -71,24 +67,6 @@ export function Footer() {
                   className="hover:text-foreground dark:hover:text-white transition-colors"
                 >
                   How It Works
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#pathways"
-                  onClick={(e) => handleAnchorClick(e, "/#pathways")}
-                  className="hover:text-foreground dark:hover:text-white transition-colors"
-                >
-                  Data Collection
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#disciplines"
-                  onClick={(e) => handleAnchorClick(e, "/#disciplines")}
-                  className="hover:text-foreground dark:hover:text-white transition-colors"
-                >
-                  Health Disciplines
                 </Link>
               </li>
               <li>
@@ -109,15 +87,6 @@ export function Footer() {
               <li>
                 <Link href="/register" className="hover:text-foreground dark:hover:text-white transition-colors">
                   Create Account
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#faq"
-                  onClick={(e) => handleAnchorClick(e, "/#faq")}
-                  className="hover:text-foreground dark:hover:text-white transition-colors"
-                >
-                  FAQ
                 </Link>
               </li>
             </ul>
