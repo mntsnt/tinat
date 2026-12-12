@@ -11,13 +11,14 @@ import { SITE_URL } from "@/lib/siteUrl";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Health Research & Data Collection in Ethiopia | Tinat",
+    default: "Tinat — Health Research & Data Collection in Ethiopia",
     template: "%s | Tinat",
   },
   description:
     "Tinat helps researchers publish health studies, collect reliable survey data, manage field enumerators, and export coded datasets across Ethiopia.",
   applicationName: "Tinat",
   keywords: [
+    "Tinat",
     "health research",
     "public health research",
     "Ethiopia research platform",
@@ -34,13 +35,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Tinat",
-    title: "Health Research & Data Collection in Ethiopia | Tinat",
+    title: "Tinat — Health Research & Data Collection in Ethiopia",
     description:
       "Publish health studies, collect reliable survey data, and manage field data collection across Ethiopia.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Health Research & Data Collection in Ethiopia | Tinat",
+    title: "Tinat — Health Research & Data Collection in Ethiopia",
     description:
       "Publish health studies, collect reliable survey data, and manage field data collection across Ethiopia.",
   },
@@ -57,14 +58,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=3", sizes: "any" },
-      { url: "/favicon-32x32.png?v=3", type: "image/png", sizes: "32x32" },
-      { url: "/tinat-mark.png?v=3", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/tinat-mark.png", type: "image/png", sizes: "512x512" },
     ],
     apple: [
-      { url: "/apple-icon.png?v=3", sizes: "180x180", type: "image/png" },
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: "/favicon.ico?v=3",
+    shortcut: "/favicon.ico",
   },
 };
 
@@ -94,16 +95,36 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Organization",
-              "@id": `${SITE_URL}/#organization`,
-              name: "Tinat",
-              url: SITE_URL,
-              logo: `${SITE_URL}/tinat-mark.png`,
-              description:
-                "A health research platform for publishing studies, recruiting participants, collecting field data, and managing research projects in Ethiopia.",
-              sameAs: [
-                "https://x.com/tinat_app",
-                "https://linkedin.com/company/tinatapp",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": `${SITE_URL}/#website`,
+                  url: SITE_URL,
+                  name: "Tinat",
+                  alternateName: ["Tinat Health Research", "Tinat Platform"],
+                  description:
+                    "Tinat helps researchers publish health studies, collect reliable survey data, manage field enumerators, and export coded datasets across Ethiopia.",
+                  inLanguage: "en",
+                  publisher: { "@id": `${SITE_URL}/#organization` },
+                },
+                {
+                  "@type": "Organization",
+                  "@id": `${SITE_URL}/#organization`,
+                  name: "Tinat",
+                  url: SITE_URL,
+                  logo: {
+                    "@type": "ImageObject",
+                    url: `${SITE_URL}/tinat-mark.png`,
+                    width: 512,
+                    height: 512,
+                  },
+                  description:
+                    "A health research platform for publishing studies, recruiting participants, collecting field data, and managing research projects in Ethiopia.",
+                  sameAs: [
+                    "https://x.com/tinat_app",
+                    "https://linkedin.com/company/tinatapp",
+                  ],
+                },
               ],
             }).replace(/</g, "\\u003c"),
           }}

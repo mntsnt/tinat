@@ -9,9 +9,9 @@ import { AcademyCatalogClient } from "./components/AcademyCatalogClient";
 import { AcademyPageFrame } from "./components/AcademyPageFrame";
 
 export const metadata: Metadata = {
-  title: "Tinat Academy | Health & Public-Health Research Education",
+  title: "Tinat Academy",
   description:
-    "Open-access courses in health and public-health research methodology, biostatistics, epidemiology, and academic reporting.",
+    "Free open-access courses in health research methodology, biostatistics, epidemiology, and academic reporting.",
 };
 
 export default async function AcademyPage() {

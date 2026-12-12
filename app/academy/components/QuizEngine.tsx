@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   HelpCircle,
   RotateCcw,
@@ -28,6 +29,7 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
 
   // Submission state
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<{ message: string; requiresLogin?: boolean } | null>(null);
   const [results, setResults] = useState<{
     score: number;
     passed: boolean;
@@ -80,6 +82,7 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
 
   const submitQuiz = async () => {
     setIsSubmitting(true);
+    setSubmitError(null);
     try {
       const res = await fetch("/api/academy/quiz/grade", {
         method: "POST",
@@ -90,9 +93,19 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
         }),
       });
       const data = await res.json();
+      if (!res.ok) {
+        setSubmitError({
+          message:
+            res.status === 401
+              ? "Sign in to submit your assessment and earn a verified certificate."
+              : data.error || "Unable to grade assessment right now.",
+          requiresLogin: res.status === 401,
+        });
+        return;
+      }
       setResults(data);
 
-      // Save to localStorage for anonymous users
+      // Save to localStorage for quick summary display
       localStorage.setItem(
         `tinat_academy_quiz_${quiz.moduleSlug}`,
         JSON.stringify({
@@ -103,6 +116,7 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
       );
     } catch (err) {
       console.error("Grading failed:", err);
+      setSubmitError({ message: "Network error while grading assessment. Please try again." });
     } finally {
       setIsSubmitting(false);
     }
@@ -123,6 +137,21 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
 
   return (
     <div className="rounded-md border border-border bg-card p-5">
+
+      {/* Submission Error Banner */}
+      {submitError && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-900 dark:text-amber-200">
+          <span>{submitError.message}</span>
+          {submitError.requiresLogin && (
+            <Link
+              href={`/login?redirect=${encodeURIComponent(`/academy/${quiz.moduleSlug}/quiz`)}`}
+              className="rounded-md bg-emerald-700 px-3 py-1.5 font-semibold text-white hover:bg-emerald-800"
+            >
+              Sign in to submit
+            </Link>
+          )}
+        </div>
+      )}
 
       {/* Results View */}
       {results && !reviewMistakesOnly && (

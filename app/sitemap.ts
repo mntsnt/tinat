@@ -4,22 +4,27 @@ import { SITE_URL } from "@/lib/siteUrl";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes: MetadataRoute.Sitemap = [
-    "",
-    "/academy",
-    "/academy/capstone",
-    "/agreement",
-    "/charter",
-    "/code-of-conduct",
-    "/dpa",
-    "/privacy",
-    "/terms",
-    "/transparency",
-  ].map((path) => ({
-    url: `${SITE_URL}${path}`,
+  const staticEntries: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" }> = [
+    { path: "", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/academy", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/ask", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/transparency", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/register", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/academy/capstone", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/login", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/privacy", priority: 0.5, changeFrequency: "monthly" },
+    { path: "/terms", priority: 0.5, changeFrequency: "monthly" },
+    { path: "/charter", priority: 0.4, changeFrequency: "monthly" },
+    { path: "/code-of-conduct", priority: 0.4, changeFrequency: "monthly" },
+    { path: "/dpa", priority: 0.4, changeFrequency: "monthly" },
+    { path: "/agreement", priority: 0.4, changeFrequency: "monthly" },
+  ];
+
+  const staticRoutes: MetadataRoute.Sitemap = staticEntries.map((entry) => ({
+    url: `${SITE_URL}${entry.path}`,
     lastModified: now,
-    changeFrequency: path === "" ? "weekly" : "monthly",
-    priority: path === "" ? 1 : 0.7,
+    changeFrequency: entry.changeFrequency,
+    priority: entry.priority,
   }));
 
   const academyRoutes: MetadataRoute.Sitemap = academyModulesData.flatMap((module) => [

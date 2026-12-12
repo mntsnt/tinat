@@ -8,8 +8,8 @@ import {
 } from "@/lib/legal/platformDocuments";
 
 export const metadata: Metadata = {
-  title: "Terms of Use | Tinat",
-  description: "Review the current Tinat Terms of Use, including their legal-review status.",
+  title: "Terms of Use",
+  description: "Review the Tinat Terms of Use, research ethics obligations, and platform token policies.",
 };
 
 export default function TermsOfServicePage() {

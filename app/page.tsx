@@ -35,6 +35,9 @@ type FeaturedStudy = Prisma.StudyGetPayload<{
 }>;
 
 export const metadata: Metadata = {
+  title: {
+    absolute: "Tinat — Health Research & Data Collection in Ethiopia",
+  },
   alternates: {
     canonical: "/",
     languages: {

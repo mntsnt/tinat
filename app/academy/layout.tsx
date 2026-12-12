@@ -7,12 +7,21 @@ import { AcademyLayoutShell } from "./AcademyLayoutShell";
 export default async function AcademyLayout({ children }: { children: ReactNode }) {
   const { session, user } = await getAcademyAccess();
 
-  if (!session?.userId || !user) {
-    redirect("/login?redirect=%2Facademy");
+  if (session?.userId && user && !user.isVerified) {
+    redirect(`/verify-email?email=${encodeURIComponent(user.email)}`);
   }
 
-  if (!user.isVerified) {
-    redirect(`/verify-email?email=${encodeURIComponent(user.email)}`);
+  if (!session?.userId || !user) {
+    return (
+      <AcademyLayoutShell
+        links={getLinksForUser(null)}
+        roleTitle="Public"
+        roleColor="participant"
+        user={null}
+      >
+        {children}
+      </AcademyLayoutShell>
+    );
   }
 
   const roleUpper = user.role?.toUpperCase();

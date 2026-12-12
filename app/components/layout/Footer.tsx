@@ -92,13 +92,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/projects" className="hover:text-foreground dark:hover:text-white transition-colors">
-                  Collaborative Hub
+                <Link href="/academy" className="hover:text-foreground dark:hover:text-white transition-colors">
+                  Tinat Academy
                 </Link>
               </li>
               <li>
                 <Link href="/ask" className="hover:text-foreground dark:hover:text-white transition-colors">
-                  Ask Tinat
+                  Tinat Ask
+                </Link>
+              </li>
+              <li>
+                <Link href="/transparency" className="hover:text-foreground dark:hover:text-white transition-colors">
+                  Transparency Report
+                </Link>
+              </li>
+              <li>
+                <Link href="/register" className="hover:text-foreground dark:hover:text-white transition-colors">
+                  Create Account
                 </Link>
               </li>
               <li>

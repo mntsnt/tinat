@@ -15,8 +15,8 @@ import { ButtonLink } from "../components/ui/Button";
 
 export const revalidate = 60; // Revalidate every minute
 export const metadata: Metadata = {
-  title: "Transparency Report | Tinat",
-  description: "Review current public metrics for Tinat research, governance, and moderation.",
+  title: "Transparency Report",
+  description: "Review live public metrics for Tinat research studies, ethics oversight, and moderation governance.",
 };
 
 export default async function PublicTransparencyPage() {

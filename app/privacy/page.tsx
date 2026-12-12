@@ -8,8 +8,8 @@ import {
 } from "@/lib/legal/platformDocuments";
 
 export const metadata: Metadata = {
-  title: "Privacy Notice | Tinat",
-  description: "Review the current Tinat Privacy Notice and data-use information.",
+  title: "Privacy Notice",
+  description: "Review the Tinat Privacy Notice and data protection safeguards under Proclamation No. 1321/2024.",
 };
 
 export default function PrivacyPolicyPage() {

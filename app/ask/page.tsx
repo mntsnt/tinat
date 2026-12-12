@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Tinat Ask | Direct Q&A & Visual Decks",
+  title: "Tinat Ask",
   description:
-    "Create your personal Q&A link. Receive private questions without account barriers, and turn your best answers into export-ready social decks.",
+    "Create your personal research Q&A link, receive private questions, and export answers as shareable visual decks.",
 };
 
 export default async function AskPage() {
