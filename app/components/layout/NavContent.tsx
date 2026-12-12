@@ -5,7 +5,7 @@ import { cn } from "../../../lib/utils";
 import { usePathname } from "next/navigation";
 import LogoutButton from "../LogoutButton";
 import { ThemeToggle } from "../ThemeToggle";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { TinatLogo } from "../ui/TinatLogo";
 
@@ -22,6 +22,17 @@ interface NavContentProps {
 export default function NavContent({ user, links }: NavContentProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const isLanding = pathname === "/";
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 12);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const homeHref = user
     ? user.role === "ADMIN"
@@ -32,7 +43,15 @@ export default function NavContent({ user, links }: NavContentProps) {
     : "/";
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md transition-colors duration-300">
+    <nav
+      className={cn(
+        "sticky top-0 z-50 w-full transition-colors duration-300",
+        isLanding && "-mb-14",
+        scrolled || mobileOpen
+          ? "border-b border-border bg-background/85 backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
+      )}
+    >
       <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link

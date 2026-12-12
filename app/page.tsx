@@ -91,7 +91,7 @@ export default async function Home() {
   return (
     <div className="flex flex-col flex-1 bg-background text-foreground overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative isolate overflow-hidden border-b border-border bg-gradient-to-b from-emerald-50/60 via-background to-background pt-12 pb-14 dark:from-emerald-950/20 sm:pt-16 sm:pb-18 lg:pt-20 lg:pb-20">
+      <section className="relative isolate overflow-hidden border-b border-border bg-gradient-to-b from-emerald-50/60 via-background to-background pt-24 pb-14 dark:from-emerald-950/20 sm:pt-28 sm:pb-18 lg:pt-32 lg:pb-20">
         <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-40 h-[28rem] w-[28rem] rounded-full border border-emerald-900/[0.06] dark:border-emerald-100/[0.06]" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-[20rem] w-[20rem] rounded-full border border-emerald-900/[0.06] dark:border-emerald-100/[0.06]" />
 
