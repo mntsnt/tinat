@@ -10,6 +10,7 @@ import { Button, ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
 import { CheckCircle, BookOpen, Compass, ArrowRight, ClipboardList, GraduationCap } from "lucide-react";
 import { StudyBanner } from "../components/studies/StudyBanner";
+import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { checkIsUserCollector } from "@/lib/collector/status";
 
 export default async function ParticipantDashboard() {
@@ -92,12 +93,13 @@ export default async function ParticipantDashboard() {
     <div className="w-full px-4 py-5 md:px-6 md:py-6">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-xl font-bold tracking-tight text-foreground">
-          {user.participantLinks.length === 0 ? "Welcome" : "Welcome back"}, {user.name.split(" ")[0]}
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          {user.participantLinks.length === 0 ? "Welcome to Tinat! Explore available health research studies to get started." : "Here's what's happening with your account today."}
-        </p>
+        <DashboardGreeting
+          userId={user.id}
+          firstName={user.name.split(" ")[0]}
+          hasPriorActivity={user.participantLinks.length > 0}
+          firstTimeSubtitle="Explore available health research studies to get started."
+          returningSubtitle="Here's what's happening with your account today."
+        />
       </div>
 
       {/* Collector Banner */}

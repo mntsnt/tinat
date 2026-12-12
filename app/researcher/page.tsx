@@ -7,6 +7,7 @@ import {
 } from "../components/ui/Card";
 import { ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
+import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { BookOpen, Users, TrendingUp, ArrowRight, FilePlus } from "lucide-react";
 
 export default async function ResearcherDashboard() {
@@ -66,16 +67,13 @@ export default async function ResearcherDashboard() {
     <div className="w-full px-4 py-5 md:px-6 md:py-6">
       {/* Page Header */}
       <div className="mb-5 flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">
-            {studies.length === 0 ? "Welcome" : "Welcome back"}, {user.name.split(" ")[0]}
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            {studies.length === 0
-              ? "Create your first study to start collecting data."
-              : "A quick overview of your research activity."}
-          </p>
-        </div>
+        <DashboardGreeting
+          userId={user.id}
+          firstName={user.name.split(" ")[0]}
+          hasPriorActivity={studies.length > 0}
+          firstTimeSubtitle="Create your first study to start collecting data."
+          returningSubtitle="A quick overview of your research activity."
+        />
         {studies.length > 0 && (
           <ButtonLink href="/researcher/studies/new" className="gap-2">
             <FilePlus className="w-4 h-4" />
