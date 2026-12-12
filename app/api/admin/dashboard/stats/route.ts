@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/authGuard";
-import { jsonError } from "@/lib/validation";
+import { getPlatformActivityTimeline } from "@/lib/admin/activity";
 
 export async function GET(req: Request) {
   try {
@@ -28,6 +28,7 @@ export async function GET(req: Request) {
       pendingVerifications,
       failedPayments,
       recentLogs,
+      activityTimeline,
     ] = await Promise.all([
       (async () => {
         const startedAt = process.hrtime.bigint();
@@ -69,6 +70,7 @@ export async function GET(req: Request) {
           },
         },
       }),
+      getPlatformActivityTimeline(),
     ]);
 
     return NextResponse.json({
@@ -95,6 +97,7 @@ export async function GET(req: Request) {
         failedPayments: failedPayments,
       },
       recentLogs,
+      activity: activityTimeline,
     });
   } catch (error) {
     console.error("Admin dashboard stats error:", error);

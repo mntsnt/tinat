@@ -16,12 +16,9 @@ import {
 } from "lucide-react";
 import { getSession } from "../../lib/auth";
 import { prisma } from "../../lib/prisma";
+import { getPlatformActivityTimeline } from "../../lib/admin/activity";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/Card";
 import { AdminCharts } from "./AdminCharts";
-
-function dayKey(date: Date) {
-  return date.toISOString().slice(0, 10);
-}
 
 function isAnyKeySet(...keys: string[]) {
   return keys.some((key) => Boolean(process.env[key]));
@@ -51,8 +48,6 @@ export default async function AdminDashboard() {
 
   const now = new Date();
   const startOfToday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  const thirtyDaysAgo = new Date(startOfToday);
-  thirtyDaysAgo.setUTCDate(thirtyDaysAgo.getUTCDate() - 29);
 
   const [
     databaseHealth,
@@ -68,9 +63,7 @@ export default async function AdminDashboard() {
     overdueModerationReports,
     failedPayments,
     recentLogs,
-    dailyUsers,
-    dailyStudies,
-    dailyResponses,
+    activityTimeline,
   ] = await Promise.all([
     (async () => {
       const startedAt = process.hrtime.bigint();
@@ -117,51 +110,8 @@ export default async function AdminDashboard() {
       }),
       []
     ),
-    safeQuery(
-      prisma.$queryRaw<Array<{ day: string; count: any }>>`
-        SELECT TO_CHAR("createdAt", 'YYYY-MM-DD') AS day, COUNT(*)::int AS count
-        FROM "User"
-        WHERE "createdAt" >= ${thirtyDaysAgo}
-        GROUP BY 1
-      `,
-      []
-    ),
-    safeQuery(
-      prisma.$queryRaw<Array<{ day: string; count: any }>>`
-        SELECT TO_CHAR("createdAt", 'YYYY-MM-DD') AS day, COUNT(*)::int AS count
-        FROM "Study"
-        WHERE "createdAt" >= ${thirtyDaysAgo}
-        GROUP BY 1
-      `,
-      []
-    ),
-    safeQuery(
-      prisma.$queryRaw<Array<{ day: string; count: any }>>`
-        SELECT TO_CHAR("submittedAt", 'YYYY-MM-DD') AS day, COUNT(*)::int AS count
-        FROM "Response"
-        WHERE "submittedAt" >= ${thirtyDaysAgo}
-        GROUP BY 1
-      `,
-      []
-    ),
+    getPlatformActivityTimeline(),
   ]);
-
-  const userMap = new Map((dailyUsers || []).map((item) => [item.day, Number(item.count) || 0]));
-  const studyMap = new Map((dailyStudies || []).map((item) => [item.day, Number(item.count) || 0]));
-  const responseMap = new Map((dailyResponses || []).map((item) => [item.day, Number(item.count) || 0]));
-
-  const chartData = Array.from({ length: 30 }, (_, index) => {
-    const date = new Date(thirtyDaysAgo);
-    date.setUTCDate(date.getUTCDate() + index);
-    const key = dayKey(date);
-
-    return {
-      date: key,
-      users: userMap.get(key) ?? 0,
-      studies: studyMap.get(key) ?? 0,
-      responses: responseMap.get(key) ?? 0,
-    };
-  });
 
   const aiConfigured = isAnyKeySet("GEMINI_API_KEY", "GOOGLE_AI_KEY", "GOOGLE_API_KEY");
   const integrations = [
@@ -276,7 +226,7 @@ export default async function AdminDashboard() {
         ))}
       </section>
 
-      <AdminCharts growthData={chartData} />
+      <AdminCharts initialTimeline={activityTimeline} />
 
       {/* Nationwide Geographic Reach Quick Access */}
       <Link
