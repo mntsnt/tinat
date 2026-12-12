@@ -5,7 +5,7 @@ import { cn } from "../../../lib/utils";
 import { usePathname } from "next/navigation";
 import LogoutButton from "../LogoutButton";
 import { ThemeToggle } from "../ThemeToggle";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { TinatLogo } from "../ui/TinatLogo";
 
@@ -22,28 +22,6 @@ interface NavContentProps {
 export default function NavContent({ user, links }: NavContentProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const isLanding = pathname === "/";
-
-  useEffect(() => {
-    const handleScroll = (event?: Event) => {
-      const target = event?.target;
-      const targetScrollTop =
-        target && target !== document && target !== window && "scrollTop" in target
-          ? Number((target as HTMLElement).scrollTop) || 0
-          : 0;
-      const scrollTop = Math.max(
-        window.scrollY || 0,
-        document.documentElement.scrollTop || 0,
-        document.body.scrollTop || 0,
-        targetScrollTop
-      );
-      setScrolled(scrollTop > 12);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true, capture: true });
-    return () => window.removeEventListener("scroll", handleScroll, { capture: true });
-  }, []);
 
   const homeHref = user
     ? user.role === "ADMIN"
@@ -54,32 +32,18 @@ export default function NavContent({ user, links }: NavContentProps) {
     : "/";
 
   return (
-    <nav
-      className={cn(
-        "sticky top-0 z-50 w-full px-3 pt-2.5 pb-2 sm:px-6 sm:pt-3 lg:px-8 pointer-events-none transition-colors duration-300",
-        isLanding && !scrolled && !mobileOpen
-          ? "bg-emerald-50/60 dark:bg-emerald-950/20"
-          : "bg-transparent"
-      )}
-    >
-      <div
-        className={cn(
-          "pointer-events-auto relative mx-auto flex h-[54px] max-w-7xl items-center justify-between gap-4 rounded-[14px] border px-4 sm:px-5 transition-all duration-300",
-          scrolled || mobileOpen
-            ? "border-border bg-background/95 backdrop-blur-md shadow-md shadow-black/[0.06]"
-            : "border-border/80 bg-background/85 backdrop-blur-md shadow-xs"
-        )}
-      >
+    <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md transition-colors duration-300">
+      <div className="container mx-auto flex h-14 items-center px-4 md:px-6">
         {/* Logo */}
         <Link
           href={homeHref}
-          className="flex items-center gap-2 shrink-0 transition-transform hover:scale-105"
+          className="flex items-center gap-2 mr-6 transition-transform hover:scale-105"
         >
           <TinatLogo size={22} showText variant="color" />
         </Link>
 
-        {/* Desktop Nav Links (True viewport-centered on lg+, balanced on md) */}
-        <div className="hidden md:flex items-center gap-1 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+        {/* Desktop Nav Links */}
+        <div className="hidden md:flex flex-1 items-center gap-1">
           {links.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -87,7 +51,7 @@ export default function NavContent({ user, links }: NavContentProps) {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap",
+                  "px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
                   isActive
                     ? "bg-muted text-foreground"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
@@ -100,7 +64,7 @@ export default function NavContent({ user, links }: NavContentProps) {
         </div>
 
         {/* Desktop Right */}
-        <div className="hidden md:flex items-center gap-2 shrink-0">
+        <div className="hidden md:flex items-center gap-2 ml-auto">
           <ThemeToggle />
           {user ? (
             <div className="flex items-center gap-2 border-l border-border pl-3 ml-1">
@@ -146,7 +110,7 @@ export default function NavContent({ user, links }: NavContentProps) {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="pointer-events-auto md:hidden mx-auto max-w-7xl mt-2 rounded-[14px] border border-border bg-background/95 backdrop-blur-md px-4 py-3 space-y-1 shadow-md">
+        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md px-4 py-3 space-y-1">
           {links.map((link) => {
             const isActive = pathname === link.href;
             return (
