@@ -355,8 +355,8 @@ export function AskDashboardClient({
   // ─────────────────────────────────────────────────────────────
   if (!profile) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-12 sm:py-16">
-        <div className="bg-card border border-border/80 rounded-md shadow-sm p-6 sm:p-8 space-y-6">
+      <div className="w-full px-4 py-8 md:px-6 md:py-12">
+        <div className="max-w-xl mx-auto bg-card border border-border/80 rounded-md shadow-sm p-5 sm:p-8 space-y-6">
           <div className="text-center space-y-2">
             <div className="w-12 h-12 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto mb-2">
               <Sparkles className="w-6 h-6" />
@@ -375,7 +375,7 @@ export function AskDashboardClient({
                 Your Link Handle
               </label>
               <div className="flex rounded-md border border-input overflow-hidden bg-background focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-500">
-                <span className="bg-muted/60 px-3 py-2 text-xs text-muted-foreground font-mono flex items-center border-r border-border">
+                <span className="bg-muted/60 px-2.5 sm:px-3 py-2 text-xs text-muted-foreground font-mono flex items-center border-r border-border shrink-0">
                   tinat.et/ask/
                 </span>
                 <input
@@ -385,7 +385,7 @@ export function AskDashboardClient({
                     setSetupUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))
                   }
                   placeholder="your-handle"
-                  className="flex-1 px-3 py-2 bg-transparent text-xs sm:text-sm font-mono text-foreground focus:outline-none"
+                  className="min-w-0 flex-1 px-3 py-2 bg-transparent text-xs sm:text-sm font-mono text-foreground focus:outline-none"
                   required
                   maxLength={30}
                 />
@@ -464,18 +464,18 @@ export function AskDashboardClient({
     .toUpperCase();
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-5">
       {/* 1. Sleek Header & Profile Card */}
-      <div className="rounded-md border border-border/80 bg-card p-4 sm:p-6 shadow-2xs space-y-4 sm:space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-md border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Profile Identity */}
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-md bg-emerald-600 text-white font-bold text-base flex items-center justify-center shadow-xs shrink-0">
+          <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-md bg-emerald-600 text-white font-bold text-base flex items-center justify-center shadow-xs shrink-0">
               {initials}
             </div>
 
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center flex-wrap gap-2">
                 <h1 className="text-base sm:text-lg font-bold tracking-tight text-foreground truncate">
                   {profile.displayName || profile.username}
                 </h1>
@@ -489,11 +489,11 @@ export function AskDashboardClient({
                   {profile.isEnabled ? "Active" : "Paused"}
                 </span>
               </div>
-              <p className="text-xs text-muted-foreground font-mono">
+              <p className="text-xs text-muted-foreground font-mono truncate">
                 @{profile.username}
               </p>
               {profile.bio && (
-                <p className="text-xs text-foreground/80 mt-0.5 line-clamp-1 max-w-md">
+                <p className="text-xs text-foreground/80 mt-0.5 line-clamp-2 max-w-2xl">
                   {profile.bio}
                 </p>
               )}
@@ -501,7 +501,7 @@ export function AskDashboardClient({
           </div>
 
           {/* Quick Header Controls */}
-          <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:shrink-0">
             <button
               onClick={() => {
                 setEditDisplayName(profile.displayName || profile.username);
@@ -510,7 +510,7 @@ export function AskDashboardClient({
                 setEditAllowPublic(profile.allowPublicAnswers);
                 setEditModalOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border/80 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+              className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md border border-border/80 text-xs font-medium text-foreground hover:bg-muted transition-colors whitespace-nowrap"
             >
               <Settings className="w-3.5 h-3.5 text-muted-foreground" />
               Settings
@@ -518,7 +518,7 @@ export function AskDashboardClient({
 
             <button
               onClick={handleToggleStatus}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors ${
+              className={`flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap ${
                 profile.isEnabled
                   ? "border-amber-500/30 text-amber-600 hover:bg-amber-500/10"
                   : "border-emerald-500/30 text-emerald-600 hover:bg-emerald-500/10"
@@ -531,26 +531,26 @@ export function AskDashboardClient({
             <Link
               href={`/ask/${profile.username}`}
               target="_blank"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-2xs transition-colors"
+              className="flex flex-1 sm:flex-initial items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-2xs transition-colors whitespace-nowrap"
             >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">View Public</span> Page
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              <span>View Public Page</span>
             </Link>
           </div>
         </div>
 
         {/* Share & Copy Strip */}
-        <div className="pt-3 border-t border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="pt-3.5 border-t border-border/60 flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Ask Link Copy Pill */}
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider shrink-0 hidden sm:inline">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0 flex-1">
+            <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider shrink-0">
               Ask Link:
             </span>
-            <div className="flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/30 px-3 py-1.5 text-xs font-mono text-foreground min-w-0 max-w-full sm:max-w-md">
+            <div className="flex items-center justify-between gap-1.5 rounded-md border border-border/80 bg-muted/30 px-3 py-1.5 text-xs font-mono text-foreground min-w-0 w-full sm:w-auto sm:max-w-md flex-1 md:flex-initial">
               <span className="truncate">{askUrl}</span>
               <button
                 onClick={handleCopyLink}
-                className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-background transition-colors shrink-0"
+                className="p-1 rounded-sm text-muted-foreground hover:text-foreground hover:bg-background transition-colors shrink-0"
                 title="Copy link"
               >
                 {copiedLink ? (
@@ -568,15 +568,15 @@ export function AskDashboardClient({
           </div>
 
           {/* Social Share Pills */}
-          <div className="flex items-center gap-1.5 shrink-0 overflow-x-auto no-scrollbar">
-            <span className="text-[11px] text-muted-foreground mr-1 hidden sm:inline">Share:</span>
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            <span className="text-[11px] text-muted-foreground mr-1">Share:</span>
             <a
               href={`https://t.me/share/url?url=${encodeURIComponent(
                 askUrl
               )}&text=${encodeURIComponent("Ask me anything confidentially on Tinat Ask! 🤫")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 rounded-lg border border-border bg-card hover:bg-muted text-[11px] font-medium text-foreground transition-colors shrink-0"
+              className="px-2.5 py-1 rounded-md border border-border bg-card hover:bg-muted text-[11px] font-medium text-foreground transition-colors shrink-0"
             >
               Telegram
             </a>
@@ -586,7 +586,7 @@ export function AskDashboardClient({
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 rounded-lg border border-border bg-card hover:bg-muted text-[11px] font-medium text-foreground transition-colors shrink-0"
+              className="px-2.5 py-1 rounded-md border border-border bg-card hover:bg-muted text-[11px] font-medium text-foreground transition-colors shrink-0"
             >
               WhatsApp
             </a>
@@ -596,7 +596,7 @@ export function AskDashboardClient({
               )}&url=${encodeURIComponent(askUrl)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 rounded-lg border border-border bg-card hover:bg-muted text-[11px] font-medium text-foreground transition-colors shrink-0"
+              className="px-2.5 py-1 rounded-md border border-border bg-card hover:bg-muted text-[11px] font-medium text-foreground transition-colors shrink-0"
             >
               X / Twitter
             </a>
@@ -605,39 +605,39 @@ export function AskDashboardClient({
       </div>
 
       {/* 2. Compact 4-Metric Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
-          <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
+          <span className="block text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
             Inbox (Unanswered)
           </span>
-          <div className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
+          <div className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
             {stats.unanswered}
           </div>
         </div>
 
-        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
-          <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
+          <span className="block text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
             Answered
           </span>
-          <div className="text-xl sm:text-2xl font-bold text-foreground mt-0.5">
+          <div className="text-xl sm:text-2xl font-bold text-foreground mt-1">
             {stats.answered}
           </div>
         </div>
 
-        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
-          <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
+          <span className="block text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
             Public Showcased
           </span>
-          <div className="text-xl sm:text-2xl font-bold text-foreground mt-0.5">
+          <div className="text-xl sm:text-2xl font-bold text-foreground mt-1">
             {stats.public}
           </div>
         </div>
 
-        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-3.5 shadow-2xs">
-          <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+        <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
+          <span className="block text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
             Total Received
           </span>
-          <div className="text-xl sm:text-2xl font-bold text-muted-foreground mt-0.5">
+          <div className="text-xl sm:text-2xl font-bold text-muted-foreground mt-1">
             {stats.total}
           </div>
         </div>
@@ -646,11 +646,11 @@ export function AskDashboardClient({
       {/* 3. Question Tabs & Question Feed */}
       <div className="space-y-4">
         {/* Modern Segmented Control Header */}
-        <div className="flex items-center justify-between border-b border-border/80 pb-2">
-          <div className="flex items-center gap-1.5 p-1 rounded-md bg-muted/40 border border-border/60">
+        <div className="flex items-center justify-between gap-2 border-b border-border/80 pb-2.5">
+          <div className="flex items-center gap-1 p-1 rounded-md bg-muted/40 border border-border/60 overflow-x-auto no-scrollbar min-w-0">
             <button
               onClick={() => setTab("unanswered")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                 tab === "unanswered"
                   ? "bg-card text-foreground shadow-2xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -667,7 +667,7 @@ export function AskDashboardClient({
 
             <button
               onClick={() => setTab("answered")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                 tab === "answered"
                   ? "bg-card text-foreground shadow-2xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -684,7 +684,7 @@ export function AskDashboardClient({
 
             <button
               onClick={() => setTab("archived")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                 tab === "archived"
                   ? "bg-card text-foreground shadow-2xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -697,7 +697,7 @@ export function AskDashboardClient({
 
           <button
             onClick={() => fetchQuestions(tab)}
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shrink-0"
             title="Refresh questions"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -781,19 +781,19 @@ export function AskDashboardClient({
                         maxLength={1000}
                         autoFocus
                       />
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <span className="text-[10px] text-muted-foreground">
                           {answerDraft.length} / 1000 characters
                         </span>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center justify-end gap-2 w-full sm:w-auto">
                           <button
                             type="button"
                             onClick={() => {
                               setAnsweringId(null);
                               setAnswerDraft("");
                             }}
-                            className="px-3 py-1.5 rounded-lg border border-border text-xs text-muted-foreground hover:text-foreground transition-colors"
+                            className="px-3 py-1.5 rounded-md border border-border text-xs text-muted-foreground hover:text-foreground transition-colors"
                           >
                             Cancel
                           </button>
@@ -801,7 +801,7 @@ export function AskDashboardClient({
                             type="button"
                             onClick={() => handleSaveAnswer(q.id, false)}
                             disabled={isSavingAnswer || !answerDraft.trim()}
-                            className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
+                            className="px-3.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
                           >
                             Save Answer
                           </button>
@@ -809,7 +809,7 @@ export function AskDashboardClient({
                             type="button"
                             onClick={() => handleSaveAnswer(q.id, true)}
                             disabled={isSavingAnswer || !answerDraft.trim()}
-                            className="px-3.5 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 text-xs font-semibold shadow-xs transition-all disabled:opacity-50 flex items-center gap-1.5"
+                            className="px-3.5 py-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 text-xs font-semibold shadow-xs transition-all disabled:opacity-50 flex items-center gap-1.5"
                           >
                             <Sparkles className="w-3.5 h-3.5" />
                             Save &amp; Create Deck
@@ -828,7 +828,7 @@ export function AskDashboardClient({
                               setAnsweringId(q.id);
                               setAnswerDraft("");
                             }}
-                            className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5"
+                            className="px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5"
                           >
                             <Send className="w-3 h-3" />
                             Answer Question
@@ -841,14 +841,14 @@ export function AskDashboardClient({
                                 setAnsweringId(q.id);
                                 setAnswerDraft(q.answerText || "");
                               }}
-                              className="px-2.5 py-1 rounded-lg border border-border text-xs font-medium text-foreground hover:bg-muted transition-colors"
+                              className="px-2.5 py-1 rounded-md border border-border text-xs font-medium text-foreground hover:bg-muted transition-colors"
                             >
                               Edit Answer
                             </button>
                             <button
                               type="button"
                               onClick={() => setDeckModalQuestion(q)}
-                              className="px-2.5 py-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5"
+                              className="px-2.5 py-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5"
                             >
                               <Smartphone className="w-3 h-3" />
                               Create Deck
@@ -856,7 +856,7 @@ export function AskDashboardClient({
                             <button
                               type="button"
                               onClick={() => handleTogglePublic(q.id, q.isPublic)}
-                              className={`px-2.5 py-1 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors ${
+                              className={`px-2.5 py-1 rounded-md border text-xs font-medium flex items-center gap-1.5 transition-colors ${
                                 q.isPublic
                                   ? "border-emerald-500/30 text-emerald-600 bg-emerald-500/10"
                                   : "border-border text-muted-foreground hover:bg-muted"
@@ -881,7 +881,7 @@ export function AskDashboardClient({
                           <button
                             type="button"
                             onClick={() => handleArchive(q.id, "UNANSWERED")}
-                            className="px-2.5 py-1 rounded-lg border border-border text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors flex items-center gap-1"
+                            className="px-2.5 py-1 rounded-md border border-border text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors flex items-center gap-1"
                           >
                             <RotateCcw className="w-3 h-3" />
                             Restore
@@ -890,7 +890,7 @@ export function AskDashboardClient({
                           <button
                             type="button"
                             onClick={() => handleArchive(q.id, "ARCHIVED")}
-                            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                            className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                             title="Archive question"
                           >
                             <Archive className="w-3.5 h-3.5" />
@@ -900,7 +900,7 @@ export function AskDashboardClient({
                         <button
                           type="button"
                           onClick={() => handleDelete(q.id)}
-                          className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                          className="p-1.5 rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
                           title="Delete question"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -937,7 +937,7 @@ export function AskDashboardClient({
               <h3 className="text-sm font-bold text-foreground">Ask Profile Settings</h3>
               <button
                 onClick={() => setEditModalOpen(false)}
-                className="p-1 rounded-lg text-muted-foreground hover:bg-muted"
+                className="p-1 rounded-md text-muted-foreground hover:bg-muted"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -988,14 +988,14 @@ export function AskDashboardClient({
                 <button
                   type="button"
                   onClick={() => setEditModalOpen(false)}
-                  className="px-3.5 py-1.5 rounded-lg border border-border text-xs text-muted-foreground hover:text-foreground"
+                  className="px-3.5 py-1.5 rounded-md border border-border text-xs text-muted-foreground hover:text-foreground"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSavingProfile}
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
+                  className="px-4 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
                 >
                   {isSavingProfile ? "Saving..." : "Save Settings"}
                 </button>

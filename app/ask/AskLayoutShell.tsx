@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Sidebar } from "../components/layout/Sidebar";
 import type { SidebarLink } from "../components/layout/Sidebar";
+import { DashboardTopNav } from "../components/layout/DashboardTopNav";
 
 interface AskLayoutShellProps {
   children: ReactNode;
@@ -44,8 +45,9 @@ export function AskLayoutShell({
         avatarUrl={user.avatarUrl}
         roleColor={roleColor}
       />
-      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable] bg-muted/10">
-        <div className="mx-auto w-full max-w-[1600px] min-h-0">{children}</div>
+      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable] bg-muted/10 flex flex-col">
+        <DashboardTopNav />
+        <div className="mx-auto w-full max-w-[1600px] flex-1 min-w-0 flex flex-col">{children}</div>
       </main>
     </div>
   );

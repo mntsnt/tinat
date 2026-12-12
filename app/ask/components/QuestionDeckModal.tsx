@@ -602,11 +602,11 @@ export function QuestionDeckModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/70 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-5xl bg-card border border-border rounded-lg overflow-hidden flex flex-col max-h-[94vh]">
+      <div className="relative w-full max-w-5xl bg-card border border-border rounded-md overflow-hidden flex flex-col max-h-[94vh]">
         {/* Top Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-muted/40">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+        <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-border bg-muted/40">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
@@ -917,17 +917,17 @@ export function QuestionDeckModal({
                   setCopiedLink(true);
                   setTimeout(() => setCopiedLink(false), 2500);
                 }}
-                className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors"
+                className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors min-w-0"
               >
                 {copiedLink ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    Copied Ask Profile Link!
+                    <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                    <span>Copied Ask Profile Link!</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5" />
-                    Copy Ask Link ({askUrl})
+                    <Copy className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">Copy Ask Link ({askUrl})</span>
                   </>
                 )}
               </button>
@@ -935,7 +935,7 @@ export function QuestionDeckModal({
           </div>
 
           {/* Live Preview Column */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center p-5 bg-muted/20 rounded-lg border border-border order-1 lg:order-2 min-h-[380px]">
+          <div className="lg:col-span-5 flex flex-col items-center justify-center p-3.5 sm:p-5 bg-muted/20 rounded-md border border-border order-1 lg:order-2 min-h-[260px] sm:min-h-[380px]">
             <div className="flex items-center justify-between w-full mb-3 px-1">
               <span className="text-xs font-bold text-foreground">Live Render Preview</span>
               <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
