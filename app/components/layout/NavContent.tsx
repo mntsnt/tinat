@@ -33,17 +33,17 @@ export default function NavContent({ user, links }: NavContentProps) {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md transition-colors duration-300">
-      <div className="container mx-auto flex h-14 items-center px-4 md:px-6">
+      <div className="relative container mx-auto flex h-14 items-center justify-between px-4 md:px-6">
         {/* Logo */}
         <Link
           href={homeHref}
-          className="flex items-center gap-2 mr-6 transition-transform hover:scale-105"
+          className="flex items-center gap-2 shrink-0 transition-transform hover:scale-105"
         >
           <TinatLogo size={22} showText variant="color" />
         </Link>
 
         {/* Desktop Nav Links */}
-        <div className="hidden md:flex flex-1 items-center gap-1">
+        <div className="hidden md:flex flex-1 items-center justify-center gap-1 lg:flex-none lg:absolute lg:left-1/2 lg:-translate-x-1/2">
           {links.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -51,7 +51,7 @@ export default function NavContent({ user, links }: NavContentProps) {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
+                  "px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap",
                   isActive
                     ? "bg-muted text-foreground"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
@@ -64,7 +64,7 @@ export default function NavContent({ user, links }: NavContentProps) {
         </div>
 
         {/* Desktop Right */}
-        <div className="hidden md:flex items-center gap-2 ml-auto">
+        <div className="hidden md:flex items-center gap-2 shrink-0">
           <ThemeToggle />
           {user ? (
             <div className="flex items-center gap-2 border-l border-border pl-3 ml-1">
