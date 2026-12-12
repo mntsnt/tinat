@@ -28,6 +28,7 @@ import {
   HoverScale,
   FloatingCard,
   AnimatedNumber,
+  InteractiveTiltDeck,
 } from "./components/landing/LandingMotion";
 
 type FeaturedStudy = Prisma.StudyGetPayload<{
@@ -661,7 +662,7 @@ export default async function Home() {
       <section className="relative z-10 py-16 lg:py-20 bg-background">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up" distance={28}>
-            <div className="relative overflow-hidden rounded-md border border-border bg-card shadow-lg">
+            <InteractiveTiltDeck className="relative overflow-hidden rounded-md border border-border bg-card">
               <div className="grid lg:grid-cols-12 items-center">
                 <div className="p-8 sm:p-12 lg:col-span-7 space-y-6">
                   <span className="inline-flex items-center gap-2 rounded-sm border border-emerald-700/15 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
@@ -703,7 +704,7 @@ export default async function Home() {
                   <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-card via-card/30 to-transparent" />
                 </div>
               </div>
-            </div>
+            </InteractiveTiltDeck>
           </FadeIn>
         </div>
       </section>
