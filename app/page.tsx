@@ -695,7 +695,7 @@ export default async function Home() {
                 </div>
                 <div className="relative h-64 sm:h-80 lg:h-full lg:min-h-[380px] lg:col-span-5 overflow-hidden">
                   <Image
-                    src="/collaborative-team.png"
+                    src="/collaborative-team.jpg"
                     alt="Ethiopian medical researchers and public health collaborators"
                     fill
                     className="object-cover object-center"
