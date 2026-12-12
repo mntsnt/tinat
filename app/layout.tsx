@@ -121,8 +121,9 @@ export default function RootLayout({
                   description:
                     "A health research platform for publishing studies, recruiting participants, collecting field data, and managing research projects in Ethiopia.",
                   sameAs: [
-                    "https://x.com/tinat_app",
-                    "https://linkedin.com/company/tinatapp",
+                    "https://x.com/tinat_et",
+                    "https://t.me/tinat_et",
+                    "https://www.linkedin.com/company/tinatet",
                   ],
                 },
               ],

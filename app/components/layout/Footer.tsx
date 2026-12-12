@@ -189,7 +189,7 @@ export function Footer() {
           <div className="flex items-center gap-4 text-muted-foreground dark:text-neutral-400">
             {/* X / Twitter */}
             <a
-              href="https://x.com/tinat_app"
+              href="https://x.com/tinat_et"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X (Twitter)"
@@ -201,7 +201,7 @@ export function Footer() {
             </a>
             {/* Telegram */}
             <a
-              href="https://t.me/tinat_app"
+              href="https://t.me/tinat_et"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Telegram"
@@ -211,7 +211,7 @@ export function Footer() {
             </a>
             {/* LinkedIn */}
             <a
-              href="https://www.linkedin.com/company/tinatapp"
+              href="https://www.linkedin.com/company/tinatet"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
