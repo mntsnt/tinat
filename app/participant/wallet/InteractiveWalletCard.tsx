@@ -2,7 +2,6 @@
 
 import React, { useRef, useState, useCallback } from "react";
 import { Wifi, Copy, Check } from "lucide-react";
-import { formatCredits } from "@/lib/config/features";
 import { TinatLogo } from "@/app/components/ui/TinatLogo";
 
 interface InteractiveWalletCardProps {
@@ -195,7 +194,7 @@ export function InteractiveWalletCard({
                 Available Balance
               </p>
               <p className="text-xl sm:text-3xl font-black tracking-tight text-white font-mono mt-0.5 whitespace-nowrap">
-                {formatCredits(balance)}{" "}
+                {Math.floor(balance ?? 0).toLocaleString()}{" "}
                 <span className="text-[11px] sm:text-xs font-bold text-emerald-400">TC</span>
               </p>
             </div>
