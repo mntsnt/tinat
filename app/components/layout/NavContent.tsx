@@ -56,14 +56,18 @@ export default function NavContent({ user, links }: NavContentProps) {
   return (
     <nav
       className={cn(
-        "sticky top-0 z-50 w-full transition-colors duration-300",
-        isLanding && "-mb-14",
-        scrolled || mobileOpen
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+        "sticky top-0 z-50 w-full px-3 pt-2.5 sm:px-6 sm:pt-3 lg:px-8 pointer-events-none",
+        isLanding ? "-mb-16" : "pb-2"
       )}
     >
-      <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div
+        className={cn(
+          "pointer-events-auto relative mx-auto flex h-[52px] max-w-7xl items-center justify-between gap-4 rounded-[8px] border px-3.5 sm:px-5 transition-all duration-300",
+          scrolled || mobileOpen
+            ? "border-border bg-background/95 backdrop-blur-md shadow-md shadow-black/[0.04]"
+            : "border-border/80 bg-background/80 backdrop-blur-md shadow-xs"
+        )}
+      >
         {/* Logo */}
         <Link
           href={homeHref}
@@ -140,7 +144,7 @@ export default function NavContent({ user, links }: NavContentProps) {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md px-4 py-3 space-y-1">
+        <div className="pointer-events-auto md:hidden mx-auto max-w-7xl mt-2 rounded-[8px] border border-border bg-background/95 backdrop-blur-md px-4 py-3 space-y-1 shadow-md">
           {links.map((link) => {
             const isActive = pathname === link.href;
             return (
