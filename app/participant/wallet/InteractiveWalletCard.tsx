@@ -37,6 +37,7 @@ export function InteractiveWalletCard({
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
+    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover)").matches) return;
 
     const rect = cardRef.current.getBoundingClientRect();
     const mouseX = e.clientX - rect.left;
@@ -101,11 +102,11 @@ export function InteractiveWalletCard({
   };
 
   return (
-    <div className="w-full flex justify-center lg:justify-start">
+    <div className="w-full flex justify-center xl:justify-start">
       {/* 3D Perspective Card Container */}
       <div
         ref={cardRef}
-        className="relative w-full max-w-[430px] aspect-[1.586/1] rounded-md p-5 sm:p-6 text-white overflow-hidden border border-emerald-500/35 bg-[#06140e] select-none cursor-default"
+        className="relative w-full max-w-[430px] min-h-[214px] sm:min-h-[248px] aspect-[1.586/1] rounded-md p-4 sm:p-6 text-white overflow-hidden border border-emerald-500/35 bg-[#06140e] select-none cursor-default flex flex-col"
         style={{
           ...transformStyle,
           willChange: "transform, box-shadow",
@@ -149,58 +150,60 @@ export function InteractiveWalletCard({
         />
 
         {/* ----------------- PRISTINE SINGLE CARD CONTENT ----------------- */}
-        <div className="relative z-10 h-full flex flex-col justify-between">
+        <div className="relative z-10 flex-1 flex flex-col justify-between gap-2 sm:gap-2.5 min-h-0">
           {/* 1. Header: Brand, Pass Type, Verified & Contactless Icon */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="h-7 w-7 rounded-sm bg-white/95 border border-emerald-300/50 flex items-center justify-center shadow-xs">
-                <TinatLogo size={18} variant="color" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-sm bg-white/95 border border-emerald-300/50 flex items-center justify-center shadow-xs shrink-0">
+                <TinatLogo size={16} variant="color" />
               </div>
-              <div>
-                <p className="text-xs font-black tracking-[0.25em] text-white">TINAT</p>
-                <p className="text-[8.5px] uppercase tracking-wider text-emerald-400 font-semibold leading-none mt-0.5">
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs font-black tracking-[0.2em] sm:tracking-[0.25em] text-white leading-tight">
+                  TINAT
+                </p>
+                <p className="text-[8px] sm:text-[8.5px] uppercase tracking-wider text-emerald-400 font-semibold leading-tight mt-0.5 truncate">
                   {isCollector ? "Field Contributor Pass" : "Health Contributor Pass"}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-[9px] uppercase tracking-wider font-semibold text-emerald-300 px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <span className="inline-flex items-center gap-1 text-[8.5px] sm:text-[9px] uppercase tracking-wider font-semibold text-emerald-300 px-1.5 sm:px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 whitespace-nowrap">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
                 Verified
               </span>
-              <Wifi className="h-4 w-4 rotate-90 text-white/70" />
+              <Wifi className="h-3.5 w-3.5 sm:h-4 sm:w-4 rotate-90 text-white/70 shrink-0" />
             </div>
           </div>
 
           {/* 2. Middle Row: EMV Microchip & Available Balance */}
-          <div className="my-auto flex items-center justify-between py-2">
+          <div className="my-auto flex items-center justify-between gap-3 py-1 sm:py-2">
             {/* Luxury Golden EMV Microchip with Real Circuit Paths */}
-            <div className="relative h-9 w-12 sm:h-10 sm:w-13 rounded-md bg-gradient-to-br from-[#ffe082] via-[#fbc02d] to-[#d97706] p-1 shadow-md border border-amber-200/70 flex flex-col justify-between shrink-0">
+            <div className="relative h-8 w-11 sm:h-10 sm:w-13 rounded-md bg-gradient-to-br from-[#ffe082] via-[#fbc02d] to-[#d97706] p-1 shadow-md border border-amber-200/70 flex flex-col justify-between shrink-0">
               <div className="w-full h-px bg-amber-950/40" />
               <div className="flex justify-between items-center px-0.5">
-                <div className="w-2.5 h-2.5 rounded-xs border border-amber-950/40 bg-amber-300/30" />
-                <div className="w-2 h-2 rounded-full border border-amber-950/40" />
-                <div className="w-2.5 h-2.5 rounded-xs border border-amber-950/40 bg-amber-300/30" />
+                <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-xs border border-amber-950/40 bg-amber-300/30" />
+                <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full border border-amber-950/40" />
+                <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-xs border border-amber-950/40 bg-amber-300/30" />
               </div>
               <div className="w-full h-px bg-amber-950/40" />
             </div>
 
             {/* Clear, High-Contrast Available Balance */}
-            <div className="text-right">
-              <p className="text-[9.5px] uppercase tracking-wider text-emerald-400 font-bold">
+            <div className="text-right min-w-0">
+              <p className="text-[9px] sm:text-[9.5px] uppercase tracking-wider text-emerald-400 font-bold">
                 Available Balance
               </p>
-              <p className="text-2xl sm:text-3xl font-black tracking-tight text-white font-mono mt-0.5">
+              <p className="text-xl sm:text-3xl font-black tracking-tight text-white font-mono mt-0.5 whitespace-nowrap">
                 {formatCredits(balance)}{" "}
-                <span className="text-xs font-bold text-emerald-400">TC</span>
+                <span className="text-[11px] sm:text-xs font-bold text-emerald-400">TC</span>
               </p>
             </div>
           </div>
 
           {/* 3. Card Number with Copy Action */}
-          <div className="flex items-center justify-between pt-1">
-            <p className="font-mono text-sm sm:text-base tracking-[0.25em] text-white/95 font-medium select-all">
+          <div className="flex items-center justify-between gap-2 pt-0.5 sm:pt-1 min-w-0">
+            <p className="font-mono text-xs sm:text-base tracking-[0.14em] sm:tracking-[0.25em] text-white/95 font-medium select-all whitespace-nowrap truncate min-w-0">
               •••• •••• •••• {cardMemberId}
             </p>
 
@@ -208,7 +211,7 @@ export function InteractiveWalletCard({
               type="button"
               onClick={handleCopyCardNumber}
               title={copied ? "Copied" : "Copy card ID"}
-              className="opacity-70 hover:opacity-100 transition-opacity p-1 text-white/80 hover:text-white"
+              className="opacity-70 hover:opacity-100 transition-opacity p-1 text-white/80 hover:text-white shrink-0"
             >
               {copied ? (
                 <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -219,27 +222,29 @@ export function InteractiveWalletCard({
           </div>
 
           {/* 4. Footer: Cardholder, Valid Thru, and Mastercard Interlocking Circles */}
-          <div className="flex items-end justify-between pt-2">
-            <div className="min-w-0 pr-2">
+          <div className="flex items-end justify-between gap-2 pt-1 sm:pt-2 min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="text-[8px] uppercase tracking-wider text-white/50 font-medium">
                 Cardholder
               </p>
-              <p className="text-xs font-bold tracking-wider uppercase text-white truncate max-w-[160px] sm:max-w-[200px] mt-0.5">
+              <p className="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white truncate mt-0.5">
                 {userName}
               </p>
             </div>
 
-            <div className="text-center px-2">
-              <p className="text-[8px] uppercase tracking-wider text-white/50 font-medium">
+            <div className="text-center px-1 sm:px-2 shrink-0">
+              <p className="text-[8px] uppercase tracking-wider text-white/50 font-medium whitespace-nowrap">
                 Valid Thru
               </p>
-              <p className="text-xs font-mono font-bold text-white mt-0.5">12/28</p>
+              <p className="text-[11px] sm:text-xs font-mono font-bold text-white mt-0.5 whitespace-nowrap">
+                12/28
+              </p>
             </div>
 
             {/* Authentic Mastercard-Style Interlocking Circles */}
-            <div className="flex items-center -space-x-3 shrink-0">
-              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-emerald-500/95 shadow-md border border-emerald-300/30" />
-              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-teal-300/90 mix-blend-screen shadow-md border border-teal-200/40" />
+            <div className="flex items-center -space-x-2.5 sm:-space-x-3 shrink-0">
+              <div className="h-6 w-6 sm:h-8 sm:w-8 rounded-full bg-emerald-500/95 shadow-md border border-emerald-300/30" />
+              <div className="h-6 w-6 sm:h-8 sm:w-8 rounded-full bg-teal-300/90 mix-blend-screen shadow-md border border-teal-200/40" />
             </div>
           </div>
         </div>

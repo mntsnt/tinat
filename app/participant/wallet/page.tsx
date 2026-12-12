@@ -167,9 +167,9 @@ export default async function ParticipantWalletPage() {
       </div>
 
       {/* Main Grid: Mastercard Virtual Card & Balance Hub */}
-      <div className="grid gap-6 lg:grid-cols-12 items-start">
+      <div className="grid gap-6 xl:grid-cols-12 items-start">
         {/* Left Column: Interactive 3D Mastercard-Style Virtual Card */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-start">
+        <div className="min-w-0 xl:col-span-5 flex justify-center xl:justify-start">
           <InteractiveWalletCard
             balance={balance}
             cardMemberId={cardMemberId}
@@ -179,7 +179,7 @@ export default async function ParticipantWalletPage() {
         </div>
 
         {/* Right Column: Minimal Balance Summary & Quick Actions */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="min-w-0 xl:col-span-7 space-y-4">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-md border border-border bg-card p-4 shadow-2xs">
               <div className="flex items-center gap-2 text-muted-foreground mb-1 text-xs">
