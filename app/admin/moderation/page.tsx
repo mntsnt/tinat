@@ -1,9 +1,7 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { ShieldAlert, AlertTriangle, CheckCircle2, Clock, ExternalLink } from "lucide-react";
-import { Badge } from "@/app/components/ui/Badge";
+import { AlertTriangle, CheckCircle2, Clock } from "lucide-react";
 import { AdminModerationList } from "./AdminModerationList";
 
 export default async function AdminModerationPage() {
@@ -35,22 +33,11 @@ export default async function AdminModerationPage() {
   const resolvedCount = reports.filter((r) => r.status === "RESOLVED").length;
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8 space-y-8">
-      {/* Header */}
+    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-5">
       <div>
-        <div className="flex items-center gap-2 mb-2">
-          <div className="p-2 rounded-lg bg-red-500/10 text-red-600">
-            <ShieldAlert className="w-5 h-5" />
-          </div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-red-600">
-            Governance & Content Moderation
-          </span>
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Moderation & Incident Queue
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Review participant and community reports under our 7-day statutory governance SLA.
+        <h1 className="text-xl font-bold tracking-tight text-foreground">Moderation</h1>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          Participant and community reports under the 7-day governance SLA.
         </p>
       </div>
 

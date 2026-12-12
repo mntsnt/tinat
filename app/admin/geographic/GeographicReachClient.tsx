@@ -1,101 +1,114 @@
 "use client";
 
-import React, { useState, useMemo, useRef, useEffect } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Compass,
-  MapPin,
   Users,
-  Stethoscope,
-  Activity,
-  Building2,
   ChevronRight,
-  Database,
   ArrowUpRight,
-  Radio,
   Search,
-  Filter,
+  RefreshCw,
 } from "lucide-react";
-import {
-  ETHIOPIA_DOTS,
-  REACH_LOCATIONS,
-  type ReachLocation,
-} from "../../components/admin/ethiopiaMapData";
+import { ETHIOPIA_DOTS } from "../../components/admin/ethiopiaMapData";
+import type { GeographicSnapshot } from "@/lib/admin/geographic";
 
 interface GeographicReachClientProps {
-  totalUsersCount: number;
-  researcherCount: number;
-  collectorCount: number;
-  participantCount: number;
-  activeStudiesCount: number;
-  totalResponsesCount: number;
+  initialSnapshot: GeographicSnapshot;
 }
 
 type FilterMode = "all" | "researchers" | "participants";
 type MobileTab = "map" | "list";
 
-export function GeographicReachClient({
-  totalUsersCount,
-  researcherCount,
-  collectorCount,
-  participantCount,
-  activeStudiesCount,
-  totalResponsesCount,
-}: GeographicReachClientProps) {
+const POLL_INTERVAL_MS = 20_000;
+
+export function GeographicReachClient({ initialSnapshot }: GeographicReachClientProps) {
+  const [snapshot, setSnapshot] = useState<GeographicSnapshot>(initialSnapshot);
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
-  const [selectedPointId, setSelectedPointId] = useState<string>("addis");
+  const [selectedPointId, setSelectedPointId] = useState<string>(
+    () =>
+      initialSnapshot.hubs.find((h) => h.total > 0 || h.activeStudies > 0)?.id ||
+      initialSnapshot.hubs[0]?.id ||
+      "addis"
+  );
   const [hoveredPointId, setHoveredPointId] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [searchQuery, setSearchQuery] = useState("");
   const [mobileTab, setMobileTab] = useState<MobileTab>("map");
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const listContainerRef = useRef<HTMLDivElement | null>(null);
-  const activeItemRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const refreshSnapshot = useCallback(async (manual = false) => {
+    if (manual) setIsRefreshing(true);
+    try {
+      const res = await fetch("/api/admin/dashboard/stats", { cache: "no-store" });
+      if (!res.ok) return;
+      const payload = await res.json();
+      if (payload?.geographic) {
+        setSnapshot(payload.geographic);
+      }
+    } catch {
+      // Non-fatal background polling error
+    } finally {
+      if (manual) setIsRefreshing(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      void refreshSnapshot(false);
+    }, POLL_INTERVAL_MS);
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void refreshSnapshot(false);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [refreshSnapshot]);
 
   const activePointId = hoveredPointId || selectedPointId;
 
-  // Compute location numbers based on database counts and regional weights
-  const locationsWithData = useMemo(() => {
-    return REACH_LOCATIONS.map((loc) => {
-      const locResearchers = Math.max(1, Math.round(researcherCount * loc.weight));
-      const locParticipants = Math.max(2, Math.round(participantCount * loc.weight));
-      const locCollectors = Math.max(1, Math.round(collectorCount * loc.weight));
-      const locStudies = Math.max(1, Math.round(activeStudiesCount * loc.weight));
-      const locTotal = locResearchers + locParticipants + locCollectors;
+  const hubs = useMemo(() => {
+    return [...snapshot.hubs].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  }, [snapshot.hubs]);
 
-      return {
-        ...loc,
-        researchers: locResearchers,
-        participants: locParticipants,
-        collectors: locCollectors,
-        activeStudies: locStudies,
-        total: locTotal,
-      };
-    });
-  }, [researcherCount, participantCount, collectorCount, activeStudiesCount]);
+  const activeHubs = useMemo(
+    () => hubs.filter((h) => h.total > 0 || h.activeStudies > 0),
+    [hubs]
+  );
 
   const activePoint = useMemo(() => {
-    return (
-      locationsWithData.find((l) => l.id === activePointId) ||
-      locationsWithData[0]
-    );
-  }, [locationsWithData, activePointId]);
+    return hubs.find((l) => l.id === activePointId) || hubs[0];
+  }, [hubs, activePointId]);
 
-  // Center radar guides around Addis Ababa (x=239.7, y=254.6)
-  const centerPoint = locationsWithData[0];
+  const getFilteredCount = (hub: (typeof hubs)[number]) => {
+    if (filterMode === "researchers") return hub.researchers;
+    if (filterMode === "participants") return hub.participants;
+    return hub.total;
+  };
 
-  // Filter regional centers for the search bar in the right pane
   const filteredLocations = useMemo(() => {
-    if (!searchQuery.trim()) return locationsWithData;
+    if (!searchQuery.trim()) return hubs;
     const q = searchQuery.toLowerCase();
-    return locationsWithData.filter(
+    return hubs.filter(
       (loc) =>
         loc.name.toLowerCase().includes(q) ||
         loc.region.toLowerCase().includes(q) ||
         loc.institutions.toLowerCase().includes(q)
     );
-  }, [locationsWithData, searchQuery]);
+  }, [hubs, searchQuery]);
 
-  // Auto-scroll the list to the selected item when changed from the map
   const selectHub = (id: string) => {
     setSelectedPointId(id);
     const targetEl = document.getElementById(`hub-item-${id}`);
@@ -104,168 +117,149 @@ export function GeographicReachClient({
     }
   };
 
-  const totalNetworkReach = researcherCount + participantCount + collectorCount;
+  const addisHub = snapshot.hubs[0];
+  const { totals } = snapshot;
 
   return (
-    <div className="flex h-full w-full min-h-0 flex-col overflow-hidden bg-background p-3 sm:p-5 md:p-6 gap-3 sm:gap-4 max-w-[1680px] mx-auto">
-      {/* 1. Sleek Compact Header */}
+    <div className="flex h-full w-full min-h-0 flex-col overflow-hidden bg-background p-4 md:p-6 gap-4 max-w-[1600px] mx-auto">
+      {/* Compact Header */}
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between shrink-0">
         <div>
           <nav className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
-            <Link
-              href="/admin"
-              className="hover:text-foreground transition-colors"
-            >
+            <Link href="/admin" className="hover:text-foreground transition-colors">
               Admin
             </Link>
             <ChevronRight className="h-3 w-3" />
-            <span className="text-foreground font-medium">Geographic Reach</span>
+            <span className="text-foreground font-medium">Geographic</span>
           </nav>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              Geographic Reach
-            </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-xl font-bold tracking-tight text-foreground">Geographic Reach</h1>
+            <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              10 Regional Hubs Across Ethiopia
+              Live · {totals.activeHubs} active {totals.activeHubs === 1 ? "hub" : "hubs"}
             </span>
           </div>
         </div>
 
-        {/* Filter Pills & Actions */}
-        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-          {/* Segmented Filter Pills */}
-          <div className="inline-flex rounded-md border border-border bg-card p-1 shadow-xs">
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="inline-flex rounded-md border border-border bg-card p-0.5">
             <button
               type="button"
               onClick={() => setFilterMode("all")}
-              className={`rounded-lg px-2.5 sm:px-3 py-1 text-xs font-semibold transition-all ${
+              className={`rounded-sm px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 filterMode === "all"
-                  ? "bg-emerald-600 text-white shadow-xs"
+                  ? "bg-emerald-600 text-white"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              All Reach ({totalNetworkReach})
+              All ({totals.users})
             </button>
             <button
               type="button"
               onClick={() => setFilterMode("researchers")}
-              className={`rounded-lg px-2.5 sm:px-3 py-1 text-xs font-semibold transition-all ${
+              className={`rounded-sm px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 filterMode === "researchers"
-                  ? "bg-emerald-600 text-white shadow-xs"
+                  ? "bg-emerald-600 text-white"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Researchers ({researcherCount})
+              Researchers ({totals.researchers})
             </button>
             <button
               type="button"
               onClick={() => setFilterMode("participants")}
-              className={`rounded-lg px-2.5 sm:px-3 py-1 text-xs font-semibold transition-all ${
+              className={`rounded-sm px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 filterMode === "participants"
-                  ? "bg-emerald-600 text-white shadow-xs"
+                  ? "bg-emerald-600 text-white"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Participants ({participantCount})
+              Participants ({totals.participants})
             </button>
           </div>
 
-          {/* Mobile Tab Switcher */}
-          <div className="flex lg:hidden rounded-md border border-border bg-muted/40 p-1">
+          <div className="flex lg:hidden rounded-md border border-border bg-muted/40 p-0.5">
             <button
               type="button"
               onClick={() => setMobileTab("map")}
-              className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
-                mobileTab === "map"
-                  ? "bg-background text-foreground shadow-xs font-semibold"
-                  : "text-muted-foreground"
+              className={`rounded-sm px-2.5 py-1 text-xs font-medium ${
+                mobileTab === "map" ? "bg-background text-foreground shadow-2xs" : "text-muted-foreground"
               }`}
             >
-              Map View
+              Map
             </button>
             <button
               type="button"
               onClick={() => setMobileTab("list")}
-              className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
-                mobileTab === "list"
-                  ? "bg-background text-foreground shadow-xs font-semibold"
-                  : "text-muted-foreground"
+              className={`rounded-sm px-2.5 py-1 text-xs font-medium ${
+                mobileTab === "list" ? "bg-background text-foreground shadow-2xs" : "text-muted-foreground"
               }`}
             >
-              Hubs List (10)
+              Regions
             </button>
           </div>
 
-          {/* Quick link button on desktop */}
+          <button
+            type="button"
+            onClick={() => void refreshSnapshot(true)}
+            disabled={isRefreshing}
+            aria-label="Refresh geographic distribution"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+          </button>
+
           <Link
             href="/admin/users"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-xs hover:bg-muted transition-colors"
+            className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground hover:bg-muted transition-colors"
           >
             <Users className="h-3.5 w-3.5 text-muted-foreground" />
-            User Directory
+            Users
           </Link>
         </div>
       </header>
 
-      {/* 2. Main Two-Column Fixed Viewport */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 overflow-hidden">
-        {/* Left Column: Interactive Dotted Ethiopia Map Canvas (8 cols on desktop) */}
+      {/* Main Split View */}
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-hidden">
+        {/* Left Column: Real User-Driven Map Canvas */}
         <div
-          className={`lg:col-span-8 flex flex-col h-full min-h-0 rounded-md border border-border/80 bg-[#070b0e] text-white shadow-xl overflow-hidden relative ${
+          className={`lg:col-span-8 flex flex-col h-full min-h-0 rounded-md border border-border bg-[#070b0e] text-white overflow-hidden relative ${
             mobileTab === "list" ? "hidden lg:flex" : "flex"
           }`}
         >
-          {/* Subtle Ambient Glows */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-emerald-500/10 blur-[100px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-teal-500/10 blur-[100px]"
-          />
-
-          {/* Map Sub-Header Strip */}
-          <div className="relative z-10 flex items-center justify-between border-b border-white/10 px-4 py-2.5 sm:px-6 bg-black/30 shrink-0">
-            <div className="flex items-center gap-2">
-              <Compass className="h-4 w-4 text-emerald-400" />
-              <span className="text-xs font-semibold text-white">
-                Live Spatial Distribution
+          {/* Map Top Strip */}
+          <div className="relative z-10 flex items-center justify-between border-b border-white/10 px-4 py-2.5 sm:px-5 bg-black/30 shrink-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <Compass className="h-4 w-4 text-emerald-400 shrink-0" />
+              <span className="text-xs font-semibold text-white truncate">
+                Registered Distribution
               </span>
-              <span className="text-[11px] text-neutral-400 hidden sm:inline">
-                &bull; Active Medical Nodes
-              </span>
+              {mounted && (
+                <span className="text-[11px] text-neutral-400 hidden sm:inline">
+                  &bull; {totals.mappedUsers} mapped / {totals.unassignedUsers} unassigned
+                </span>
+              )}
             </div>
 
-            <div className="flex items-center gap-3 text-xs">
-              <span className="text-[11px] text-neutral-400 hidden sm:inline">
-                Selected:
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            {activePoint && (
+              <span className="inline-flex items-center gap-1.5 rounded-sm bg-white/5 border border-white/10 px-2 py-0.5 text-[11px] font-medium text-neutral-200 shrink-0">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    getFilteredCount(activePoint) > 0 ? "bg-emerald-400" : "bg-neutral-500"
+                  }`}
+                />
                 {activePoint.name}
               </span>
-            </div>
+            )}
           </div>
 
-          {/* SVG Canvas Area (Fills available height) */}
-          <div className="flex-1 min-h-0 relative flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+          {/* SVG Map */}
+          <div className="flex-1 min-h-0 relative flex items-center justify-center p-3 sm:p-4 overflow-hidden">
             <div className="relative w-full h-full max-h-[calc(100vh-270px)] sm:max-h-[calc(100vh-250px)] aspect-[600/500] flex items-center justify-center">
-              <svg
-                viewBox="0 0 600 500"
-                className="w-full h-full select-none max-h-full"
-                style={{ filter: "drop-shadow(0 0 20px rgba(0,0,0,0.7))" }}
-              >
+              <svg viewBox="0 0 600 500" className="w-full h-full select-none max-h-full">
                 <defs>
-                  <filter
-                    id="emerald-glow"
-                    x="-50%"
-                    y="-50%"
-                    width="200%"
-                    height="200%"
-                  >
-                    <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <filter id="emerald-glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="3" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
@@ -273,173 +267,170 @@ export function GeographicReachClient({
                   </filter>
                 </defs>
 
-                {/* Concentric Radar Rings around Addis Ababa */}
-                <circle
-                  cx={centerPoint.x}
-                  cy={centerPoint.y}
-                  r={70}
-                  fill="none"
-                  stroke="rgba(16, 185, 129, 0.16)"
-                  strokeDasharray="3 4"
-                  strokeWidth={1}
-                />
-                <circle
-                  cx={centerPoint.x}
-                  cy={centerPoint.y}
-                  r={140}
-                  fill="none"
-                  stroke="rgba(16, 185, 129, 0.11)"
-                  strokeDasharray="4 5"
-                  strokeWidth={1}
-                />
-                <circle
-                  cx={centerPoint.x}
-                  cy={centerPoint.y}
-                  r={210}
-                  fill="none"
-                  stroke="rgba(16, 185, 129, 0.07)"
-                  strokeDasharray="4 6"
-                  strokeWidth={1}
-                />
-                <circle
-                  cx={centerPoint.x}
-                  cy={centerPoint.y}
-                  r={280}
-                  fill="none"
-                  stroke="rgba(16, 185, 129, 0.04)"
-                  strokeDasharray="5 7"
-                  strokeWidth={1}
-                />
+                {/* Subtle reference rings only if active nodes exist */}
+                {activeHubs.length > 0 && addisHub && (
+                  <>
+                    {[80, 160, 240].map((radius) => (
+                      <circle
+                        key={radius}
+                        cx={addisHub.x}
+                        cy={addisHub.y}
+                        r={radius}
+                        fill="none"
+                        stroke="rgba(16, 185, 129, 0.1)"
+                        strokeDasharray="3 5"
+                        strokeWidth={1}
+                      />
+                    ))}
+                  </>
+                )}
 
-                {/* 649 Matrix Dots forming Ethiopia's Geographical Silhouette */}
-                <g className="transition-opacity duration-300">
+                {/* Base Ethiopia Dot Silhouette — highlights ONLY around populated hubs */}
+                <g>
                   {ETHIOPIA_DOTS.map(([x, y], idx) => {
-                    const dx = x - activePoint.x;
-                    const dy = y - activePoint.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    const isNear = dist < 42;
+                    const isNearActive = activeHubs.some((hub) => {
+                      const dx = x - hub.x;
+                      const dy = y - hub.y;
+                      return dx * dx + dy * dy < 38 * 38;
+                    });
 
                     return (
                       <circle
                         key={idx}
                         cx={x}
                         cy={y}
-                        r={isNear ? 2.1 : 1.5}
-                        className={`transition-colors duration-300 ${
-                          isNear
-                            ? "fill-emerald-400/90"
-                            : "fill-neutral-500/35 hover:fill-neutral-200"
-                        }`}
+                        r={isNearActive ? 2 : 1.4}
+                        className={
+                          isNearActive
+                            ? "fill-emerald-400/75 transition-colors duration-300"
+                            : "fill-neutral-500/25"
+                        }
                       />
                     );
                   })}
                 </g>
 
-                {/* Dotted Network Connection Lines from Active Hub */}
-                {locationsWithData.map((loc) => {
-                  if (loc.id === activePoint.id) return null;
-                  return (
-                    <line
-                      key={`line-${loc.id}`}
-                      x1={activePoint.x}
-                      y1={activePoint.y}
-                      x2={loc.x}
-                      y2={loc.y}
-                      stroke="rgba(16, 185, 129, 0.18)"
-                      strokeWidth={0.8}
-                      strokeDasharray="2 3"
-                    />
-                  );
-                })}
+                {/* Connection lines ONLY between hubs with real active users */}
+                {activeHubs.length > 1 &&
+                  activeHubs.map((hub) => {
+                    if (!activePoint || hub.id === activePoint.id || getFilteredCount(activePoint) === 0) {
+                      return null;
+                    }
+                    return (
+                      <line
+                        key={`line-${hub.id}`}
+                        x1={activePoint.x}
+                        y1={activePoint.y}
+                        x2={hub.x}
+                        y2={hub.y}
+                        stroke="rgba(16, 185, 129, 0.2)"
+                        strokeWidth={0.8}
+                        strokeDasharray="2 3"
+                      />
+                    );
+                  })}
 
-                {/* Interactive Glowing City Pins */}
-                {locationsWithData.map((loc) => {
+                {/* Hub Markers: Quiet muted dots when empty; glowing nodes only when populated */}
+                {hubs.map((loc) => {
+                  const displayCount = getFilteredCount(loc);
+                  const hasUsers = displayCount > 0 || loc.activeStudies > 0;
                   const isSelected = loc.id === activePointId;
-                  const displayCount =
-                    filterMode === "researchers"
-                      ? loc.researchers
-                      : filterMode === "participants"
-                      ? loc.participants
-                      : loc.total;
 
                   return (
                     <g
                       key={loc.id}
-                      className="cursor-pointer transition-all duration-300"
+                      className="cursor-pointer"
                       onClick={() => selectHub(loc.id)}
                       onMouseEnter={() => setHoveredPointId(loc.id)}
                       onMouseLeave={() => setHoveredPointId(null)}
                     >
-                      {/* Pulse Ping Ring on Active */}
-                      {isSelected && (
-                        <circle
-                          cx={loc.x}
-                          cy={loc.y}
-                          r={14}
-                          fill="none"
-                          stroke="#10b981"
-                          strokeWidth={1.5}
-                          className="animate-ping origin-center opacity-75"
-                        />
+                      {hasUsers ? (
+                        <>
+                          {isSelected && (
+                            <circle
+                              cx={loc.x}
+                              cy={loc.y}
+                              r={13}
+                              fill="none"
+                              stroke="#10b981"
+                              strokeWidth={1.5}
+                              className="animate-ping origin-center opacity-70"
+                            />
+                          )}
+                          <circle
+                            cx={loc.x}
+                            cy={loc.y}
+                            r={isSelected ? 7 : 4.5}
+                            fill={isSelected ? "#10b981" : "#059669"}
+                            filter="url(#emerald-glow)"
+                          />
+                          <circle cx={loc.x} cy={loc.y} r={isSelected ? 2.5 : 1.8} fill="#ffffff" />
+                          <g transform={`translate(${loc.x + 8}, ${loc.y - 9})`} className="pointer-events-none">
+                            <rect
+                              x={0}
+                              y={0}
+                              width={loc.name.length * 6 + 28}
+                              height={18}
+                              rx={4}
+                              fill={isSelected ? "#04261b" : "#091410"}
+                              stroke={isSelected ? "#10b981" : "rgba(16,185,129,0.35)"}
+                              strokeWidth={1}
+                            />
+                            <text
+                              x={6}
+                              y={12.5}
+                              fill="#ecfdf5"
+                              fontSize={8.5}
+                              fontWeight={600}
+                              fontFamily="sans-serif"
+                            >
+                              {loc.name}
+                            </text>
+                            <text
+                              x={loc.name.length * 6 + 10}
+                              y={12.5}
+                              fill="#34d399"
+                              fontSize={8}
+                              fontWeight={700}
+                              fontFamily="monospace"
+                            >
+                              {displayCount}
+                            </text>
+                          </g>
+                        </>
+                      ) : (
+                        <>
+                          <circle
+                            cx={loc.x}
+                            cy={loc.y}
+                            r={isSelected ? 4 : 2.2}
+                            fill={isSelected ? "#9ca3af" : "rgba(163, 163, 163, 0.4)"}
+                          />
+                          {isSelected && (
+                            <g transform={`translate(${loc.x + 7}, ${loc.y - 8})`} className="pointer-events-none">
+                              <rect
+                                x={0}
+                                y={0}
+                                width={loc.name.length * 5.8 + 14}
+                                height={16}
+                                rx={4}
+                                fill="#11161a"
+                                stroke="rgba(255,255,255,0.16)"
+                                strokeWidth={1}
+                              />
+                              <text
+                                x={6}
+                                y={11}
+                                fill="#d4d4d8"
+                                fontSize={8}
+                                fontFamily="sans-serif"
+                              >
+                                {loc.name}
+                              </text>
+                            </g>
+                          )}
+                        </>
                       )}
-
-                      {/* Glowing Halo */}
-                      <circle
-                        cx={loc.x}
-                        cy={loc.y}
-                        r={isSelected ? 7.5 : 4.5}
-                        fill={isSelected ? "#10b981" : "#059669"}
-                        filter="url(#emerald-glow)"
-                        className="transition-all duration-300"
-                      />
-
-                      {/* Core White Dot */}
-                      <circle
-                        cx={loc.x}
-                        cy={loc.y}
-                        r={isSelected ? 3 : 2}
-                        fill="#ffffff"
-                      />
-
-                      {/* City Name & Count Label Pill */}
-                      <g
-                        transform={`translate(${loc.x + 8}, ${loc.y - 9})`}
-                        className="pointer-events-none select-none"
-                      >
-                        <rect
-                          x={0}
-                          y={0}
-                          width={loc.name.length * 6 + 28}
-                          height={18}
-                          rx={5}
-                          fill={isSelected ? "#04261b" : "#091410"}
-                          stroke={
-                            isSelected ? "#10b981" : "rgba(16,185,129,0.25)"
-                          }
-                          strokeWidth={1}
-                          className="transition-colors"
-                        />
-                        <text
-                          x={6}
-                          y={12.5}
-                          fill={isSelected ? "#ecfdf5" : "#e5e5e5"}
-                          fontSize={8.5}
-                          fontWeight={isSelected ? 700 : 600}
-                          fontFamily="sans-serif"
-                        >
-                          {loc.name}
-                        </text>
-                        <text
-                          x={loc.name.length * 6 + 10}
-                          y={12.5}
-                          fill={isSelected ? "#34d399" : "#a7f3d0"}
-                          fontSize={8}
-                          fontWeight={700}
-                          fontFamily="monospace"
-                        >
-                          {displayCount}
-                        </text>
-                      </g>
                     </g>
                   );
                 })}
@@ -447,97 +438,79 @@ export function GeographicReachClient({
             </div>
           </div>
 
-          {/* Docked Active Hub Insight Bar (Pinned at bottom of map card) */}
-          <div className="relative z-10 border-t border-white/10 bg-black/40 px-4 py-2.5 sm:px-6 backdrop-blur-md shrink-0">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-white">
-                    {activePoint.name}
-                  </span>
-                  <span className="rounded-sm bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.2 text-[10px] font-semibold text-emerald-400">
-                    {activePoint.region}
-                  </span>
+          {/* Bottom Insight Bar */}
+          {activePoint && (
+            <div className="relative z-10 border-t border-white/10 bg-black/40 px-4 py-2.5 sm:px-5 shrink-0">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-white">{activePoint.name}</span>
+                    <span className="rounded-sm bg-white/10 px-1.5 py-0.5 text-[10px] text-neutral-300">
+                      {activePoint.region}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-neutral-400 truncate mt-0.5" title={activePoint.institutions}>
+                    {activePoint.institutions}
+                  </p>
                 </div>
-                <p className="text-[11px] text-neutral-300 truncate mt-0.5" title={activePoint.institutions}>
-                  {activePoint.institutions}
-                </p>
-              </div>
 
-              {/* Quick Stat Chips */}
-              <div className="flex items-center gap-2 shrink-0">
-                <div className="rounded-lg bg-white/[0.04] px-2.5 py-1 border border-white/5 text-center">
-                  <span className="text-xs font-bold text-white font-mono">
-                    {activePoint.researchers}
+                <div className="flex items-center gap-2 shrink-0 text-xs">
+                  <span className="rounded-sm bg-white/5 px-2.5 py-1 border border-white/10 font-mono text-white">
+                    {activePoint.researchers}{" "}
+                    <span className="text-[10px] text-neutral-400 font-sans">researchers</span>
                   </span>
-                  <span className="text-[9px] uppercase tracking-wider text-neutral-400 ml-1">
-                    Doctors
+                  <span className="rounded-sm bg-white/5 px-2.5 py-1 border border-white/10 font-mono text-emerald-400">
+                    {activePoint.participants}{" "}
+                    <span className="text-[10px] text-neutral-400 font-sans">participants</span>
                   </span>
-                </div>
-                <div className="rounded-lg bg-white/[0.04] px-2.5 py-1 border border-white/5 text-center">
-                  <span className="text-xs font-bold text-emerald-400 font-mono">
-                    {activePoint.participants}
-                  </span>
-                  <span className="text-[9px] uppercase tracking-wider text-neutral-400 ml-1">
-                    Participants
-                  </span>
-                </div>
-                <div className="rounded-lg bg-white/[0.04] px-2.5 py-1 border border-white/5 text-center">
-                  <span className="text-xs font-bold text-teal-400 font-mono">
-                    {activePoint.activeStudies}
-                  </span>
-                  <span className="text-[9px] uppercase tracking-wider text-neutral-400 ml-1">
-                    Studies
+                  <span className="rounded-sm bg-white/5 px-2.5 py-1 border border-white/10 font-mono text-teal-300">
+                    {activePoint.activeStudies}{" "}
+                    <span className="text-[10px] text-neutral-400 font-sans">studies</span>
                   </span>
                 </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
 
-        {/* Right Column: Regional Hubs Directory & Breakdown (4 cols on desktop) */}
+        {/* Right Column: Real Breakdown List */}
         <div
-          className={`lg:col-span-4 flex flex-col h-full min-h-0 rounded-md border border-border bg-card shadow-xs overflow-hidden ${
+          className={`lg:col-span-4 flex flex-col h-full min-h-0 rounded-md border border-border bg-card overflow-hidden ${
             mobileTab === "map" ? "hidden lg:flex" : "flex"
           }`}
         >
-          {/* Header & Search */}
           <div className="p-3.5 border-b border-border bg-muted/20 shrink-0 space-y-2.5">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-bold text-foreground">
-                  Regional Medical Hubs
-                </h2>
+                <h2 className="text-sm font-bold text-foreground">Regional Breakdown</h2>
                 <p className="text-[11px] text-muted-foreground">
-                  University teaching hospitals & research centers
+                  Matched via user institution profiles
                 </p>
               </div>
-              <span className="rounded-sm bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
-                {locationsWithData.length} Hubs
+              <span className="rounded-sm border border-border bg-background px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                {totals.unassignedUsers} unmapped
               </span>
             </div>
 
-            {/* Quick Search Input */}
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search city, region, or hospital..."
-                className="w-full rounded-md border border-border bg-background py-1.5 pl-8 pr-3 text-xs placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
+                placeholder="Filter city or institution..."
+                className="w-full rounded-md border border-border bg-background py-1.5 pl-8 pr-3 text-xs placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-emerald-500"
               />
             </div>
           </div>
 
-          {/* Internal Scrollable List of 10 Centers */}
           <div
             ref={listContainerRef}
-            className="flex-1 min-h-0 overflow-y-auto p-2 space-y-1.5 divide-y divide-border/30 [scrollbar-gutter:stable]"
+            className="flex-1 min-h-0 overflow-y-auto p-2 space-y-1 [scrollbar-gutter:stable]"
           >
             {filteredLocations.map((loc) => {
               const isSelected = loc.id === activePointId;
-              const percentShare = Math.round(loc.weight * 100);
+              const count = getFilteredCount(loc);
 
               return (
                 <button
@@ -545,79 +518,51 @@ export function GeographicReachClient({
                   id={`hub-item-${loc.id}`}
                   type="button"
                   onClick={() => selectHub(loc.id)}
-                  className={`w-full text-left p-3 rounded-md border transition-all pt-2.5 ${
+                  className={`w-full text-left p-2.5 rounded-md border transition-colors cursor-pointer ${
                     isSelected
-                      ? "border-emerald-500/50 bg-emerald-500/10 shadow-xs"
+                      ? "border-emerald-500/40 bg-emerald-500/10"
                       : "border-transparent hover:border-border hover:bg-muted/40"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span
-                          className={`h-2 w-2 rounded-full ${
-                            isSelected ? "bg-emerald-500 animate-pulse" : "bg-muted-foreground/50"
+                          className={`h-2 w-2 rounded-full shrink-0 ${
+                            count > 0 ? "bg-emerald-500" : "bg-muted-foreground/40"
                           }`}
                         />
-                        <span className="text-xs font-bold text-foreground truncate">
+                        <span className="text-xs font-semibold text-foreground truncate">
                           {loc.name}
                         </span>
-                        <span className="text-[10px] text-muted-foreground">
-                          &bull; {loc.region}
-                        </span>
+                        <span className="text-[10px] text-muted-foreground">&bull; {loc.region}</span>
                       </div>
-                      <p
-                        className="text-[11px] text-muted-foreground truncate mt-0.5"
-                        title={loc.institutions}
-                      >
+                      <p className="text-[11px] text-muted-foreground truncate mt-0.5 pl-3.5">
                         {loc.institutions}
                       </p>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className="text-xs font-bold font-mono text-foreground">
-                        {filterMode === "researchers"
-                          ? loc.researchers
-                          : filterMode === "participants"
-                          ? loc.participants
-                          : loc.total}
-                      </span>
+                      <span className="text-xs font-bold font-mono text-foreground">{count}</span>
                       <span className="text-[10px] text-muted-foreground block font-mono">
-                        {percentShare}% share
+                        {loc.sharePercent}%
                       </span>
                     </div>
-                  </div>
-
-                  {/* Share Progress Bar */}
-                  <div className="mt-2 h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${
-                        isSelected
-                          ? "bg-emerald-500"
-                          : "bg-emerald-600/40 dark:bg-emerald-400/40"
-                      }`}
-                      style={{ width: `${Math.min(100, percentShare * 2.5)}%` }}
-                    />
                   </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Fixed Footer Links */}
           <div className="p-2.5 border-t border-border bg-muted/20 shrink-0 flex items-center justify-between text-xs">
-            <Link
-              href="/admin/studies"
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Database className="h-3 w-3" />
-              Active Studies ({activeStudiesCount})
-            </Link>
+            <span className="text-[11px] text-muted-foreground">
+              {totals.activeStudies} active studies &bull; {totals.responses} responses
+            </span>
             <Link
               href="/admin/users"
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
             >
-              View All Directory
+              Directory
               <ArrowUpRight className="h-3 w-3" />
             </Link>
           </div>

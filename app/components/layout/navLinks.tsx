@@ -57,18 +57,15 @@ export const researcherLinks: SidebarLink[] = [
 
 export const adminLinks: SidebarLink[] = [
   { title: "Overview", href: "/admin", icon: <Radar /> },
-  { title: "Geographic Reach", href: "/admin/geographic", icon: <MapPin /> },
-  { title: "Tinat AI", href: "/admin/ai", icon: <Sparkles /> },
-  { title: "Manage Studies", href: "/admin/studies", icon: <ScanSearch /> },
-  { title: "User Management", href: "/admin/users", icon: <ShieldUser /> },
+  { title: "Users", href: "/admin/users", icon: <ShieldUser /> },
+  { title: "Studies", href: "/admin/studies", icon: <ScanSearch /> },
   { title: "Verifications", href: "/admin/verifications", icon: <ShieldCheck /> },
   { title: "Moderation", href: "/admin/moderation", icon: <BrainCircuit /> },
   { title: "Ethics Board", href: "/admin/ethics-board", icon: <Building /> },
-  { title: "Security Incidents", href: "/admin/incidents", icon: <ShieldAlert /> },
-  { title: "Admin Community", href: "/admin/community", icon: <MessageCircleMore /> },
-  { title: "Activity Logs", href: "/admin/logs", icon: <ScrollText /> },
-  { title: "Tinat Forms", href: "/forms", icon: <ClipboardList /> },
-  { title: "Tinat Ask", href: "/ask", icon: <MessageCircleMore /> },
+  { title: "Incidents", href: "/admin/incidents", icon: <ShieldAlert /> },
+  { title: "Geographic", href: "/admin/geographic", icon: <MapPin /> },
+  { title: "Logs", href: "/admin/logs", icon: <ScrollText /> },
+  { title: "Tinat AI", href: "/admin/ai", icon: <Sparkles /> },
 ];
 
 export function getLinksForUser(user: { role?: string; isCollector?: boolean } | null): SidebarLink[] {

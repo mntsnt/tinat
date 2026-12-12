@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getSession } from "../../../lib/auth";
 import { prisma } from "../../../lib/prisma";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../components/ui/Card";
+import { Card, CardContent } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
 import { ButtonLink } from "../../components/ui/Button";
 
@@ -42,20 +42,16 @@ export default async function AdminStudiesPage() {
   );
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8">
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Manage Studies</h1>
-          <p className="text-muted-foreground mt-1">View and administer all research studies on the platform.</p>
-        </div>
+    <div className="w-full space-y-5 px-4 py-5 md:px-6 md:py-6">
+      <div>
+        <h1 className="text-xl font-bold tracking-tight text-foreground">Studies</h1>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          {studies.length} {studies.length === 1 ? "study" : "studies"} across the platform.
+        </p>
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle>All Studies</CardTitle>
-          <CardDescription>A list of {studies.length} studies across the platform.</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <thead>

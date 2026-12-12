@@ -1,9 +1,7 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { getSession } from "../../../lib/auth";
 import { prisma } from "../../../lib/prisma";
 import { Card, CardContent } from "../../components/ui/Card";
-import { getButtonClasses } from "../../components/ui/Button";
 
 export default async function AdminLogsPage() {
   const session = await getSession();
@@ -36,30 +34,23 @@ export default async function AdminLogsPage() {
   });
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8">
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div>
-          <Link href="/admin" className={getButtonClasses("ghost", "md", "-ml-4 mb-4")}>
-            &larr; Back to Admin Dashboard
-          </Link>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Activity Logs</h1>
-          <p className="text-muted-foreground mt-1">Monitor recent platform activity across all users.</p>
-        </div>
-        <div className="bg-muted/50 border border-border rounded-lg px-4 py-2 flex items-center gap-3">
-          <span className="text-sm text-muted-foreground">Showing</span>
-          <span className="text-xl font-bold text-foreground">Last {logs.length}</span>
-        </div>
+    <div className="w-full space-y-5 px-4 py-5 md:px-6 md:py-6">
+      <div>
+        <h1 className="text-xl font-bold tracking-tight text-foreground">Activity Logs</h1>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          Latest {logs.length} recorded platform events.
+        </p>
       </div>
 
       {logs.length === 0 ? (
         <Card className="bg-muted/50">
-          <CardContent className="flex flex-col items-center justify-center py-16 text-center">
-            <h3 className="mb-2 text-xl font-semibold text-foreground">No logs found</h3>
-            <p className="text-muted-foreground">There is no recent activity on the platform.</p>
+          <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+            <h3 className="mb-1 text-base font-semibold text-foreground">No logs found</h3>
+            <p className="text-xs text-muted-foreground">There is no recent activity on the platform.</p>
           </CardContent>
         </Card>
       ) : (
-        <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+        <div className="overflow-hidden rounded-md border border-border bg-card">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead className="bg-muted/50 text-xs uppercase text-muted-foreground font-semibold border-b border-border">

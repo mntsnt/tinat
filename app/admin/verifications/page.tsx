@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { ShieldCheck, ShieldAlert, ShieldQuestion, CheckCircle, XCircle } from "lucide-react";
+import { ShieldCheck, ShieldAlert, CheckCircle, XCircle } from "lucide-react";
 import { useConfirm } from "@/app/components/ui/ConfirmDialog";
 
 type VerificationStatus = "UNVERIFIED" | "PENDING" | "VERIFIED" | "REJECTED" | "SUSPENDED";
@@ -66,22 +66,24 @@ export default function AdminVerificationsPage() {
   const tabs = ["PENDING", "VERIFIED", "REJECTED", "SUSPENDED"] as const;
 
   return (
-    <div className="w-full space-y-6 px-4 py-6 md:px-7 md:py-8">
-      <div className="mb-8">
-        <h1 className="text-xl font-bold text-foreground flex items-center gap-3">
-          <ShieldCheck className="w-8 h-8 text-primary" />
-          Verification Requests
+    <div className="w-full space-y-5 px-4 py-5 md:px-6 md:py-6">
+      <div>
+        <h1 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-primary" />
+          Verifications
         </h1>
-        <p className="text-muted-foreground mt-2">Manage identity verifications for Researchers and Data Collectors.</p>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          Review identity verification requests for researchers and collectors.
+        </p>
       </div>
 
-      <div className="flex border-b border-border space-x-8 mb-6">
+      <div className="flex border-b border-border gap-6">
         {tabs.map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`pb-4 px-2 font-medium text-sm transition-colors ${
-              activeTab === tab ? "border-b-2 border-primary text-primary" : "text-muted-foreground hover:text-muted-foreground"
+            className={`pb-2.5 px-1 font-medium text-xs transition-colors cursor-pointer ${
+              activeTab === tab ? "border-b-2 border-primary text-primary" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {tab}

@@ -2,12 +2,12 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/authGuard";
 import { getPlatformActivityTimeline } from "@/lib/admin/activity";
+import { getGeographicDistribution } from "@/lib/admin/geographic";
 
 export async function GET(req: Request) {
   try {
     const auth = await requireRole(["ADMIN"], req);
     if (!auth.ok) return auth.response;
-    const user = auth.user;
 
     const now = new Date();
     const startOfToday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -29,6 +29,7 @@ export async function GET(req: Request) {
       failedPayments,
       recentLogs,
       activityTimeline,
+      geographicSnapshot,
     ] = await Promise.all([
       (async () => {
         const startedAt = process.hrtime.bigint();
@@ -71,6 +72,7 @@ export async function GET(req: Request) {
         },
       }),
       getPlatformActivityTimeline(),
+      getGeographicDistribution(),
     ]);
 
     return NextResponse.json({
@@ -98,6 +100,7 @@ export async function GET(req: Request) {
       },
       recentLogs,
       activity: activityTimeline,
+      geographic: geographicSnapshot,
     });
   } catch (error) {
     console.error("Admin dashboard stats error:", error);

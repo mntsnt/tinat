@@ -17,6 +17,7 @@ import {
 import { getSession } from "../../lib/auth";
 import { prisma } from "../../lib/prisma";
 import { getPlatformActivityTimeline } from "../../lib/admin/activity";
+import { getGeographicDistribution } from "../../lib/admin/geographic";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/Card";
 import { AdminCharts } from "./AdminCharts";
 
@@ -64,6 +65,7 @@ export default async function AdminDashboard() {
     failedPayments,
     recentLogs,
     activityTimeline,
+    geographicSnapshot,
   ] = await Promise.all([
     (async () => {
       const startedAt = process.hrtime.bigint();
@@ -111,6 +113,7 @@ export default async function AdminDashboard() {
       []
     ),
     getPlatformActivityTimeline(),
+    getGeographicDistribution(),
   ]);
 
   const aiConfigured = isAnyKeySet("GEMINI_API_KEY", "GOOGLE_AI_KEY", "GOOGLE_API_KEY");
@@ -179,18 +182,15 @@ export default async function AdminDashboard() {
 
   return (
     <div className="w-full space-y-5 px-4 py-5 md:px-6 md:py-6">
-      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            Tinat platform control
-          </p>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Operations overview</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            A clear view of platform activity, system health, and items needing administrative attention.
+          <h1 className="text-xl font-bold tracking-tight text-foreground">Overview</h1>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Live platform activity, moderation queues, and system status.
           </p>
         </div>
         <div
-          className={`flex items-center gap-2 self-start rounded-sm border px-3 py-1.5 text-xs font-medium sm:self-auto ${
+          className={`flex items-center gap-2 self-start rounded-sm border px-2.5 py-1 text-xs font-medium sm:self-auto ${
             databaseHealth.status === "online"
               ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
               : "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
@@ -201,7 +201,7 @@ export default async function AdminDashboard() {
           ) : (
             <AlertTriangle className="h-3.5 w-3.5" />
           )}
-          {databaseHealth.status === "online" ? "Database connected" : "Database connection issue"}
+          {databaseHealth.status === "online" ? `Connected (${databaseHealth.latencyMs ?? 0} ms)` : "Database offline"}
         </div>
       </header>
 
@@ -216,7 +216,7 @@ export default async function AdminDashboard() {
                     <p className="mt-1 text-2xl font-bold text-foreground">{metric.value.toLocaleString()}</p>
                     <p className="mt-1 text-xs text-muted-foreground">{metric.detail}</p>
                   </div>
-                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${metric.accent}`}>
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${metric.accent}`}>
                     <metric.icon className="h-4 w-4" />
                   </span>
                 </div>
@@ -228,89 +228,27 @@ export default async function AdminDashboard() {
 
       <AdminCharts initialTimeline={activityTimeline} />
 
-      {/* Nationwide Geographic Reach Quick Access */}
-      <Link
-        href="/admin/geographic"
-        className="group block rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-              <Compass className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-bold text-foreground">
-                  Nationwide Geographic Reach
-                </h3>
-                <span className="rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                  10 Regional Medical Hubs
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                Distribution of {researcherCount} verified health researchers and {participantCount} participants across Ethiopian medical faculties and teaching centers.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 self-end sm:self-center">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-foreground group-hover:border-emerald-500/40 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-              Open Interactive Reach Map
-              <ArrowRight className="h-3.5 w-3.5" />
-            </span>
-          </div>
-        </div>
-      </Link>
-
-      <section className="grid gap-6 lg:grid-cols-3">
+      <section className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">System status</CardTitle>
-            <CardDescription>Core infrastructure and external service connectivity</CardDescription>
+            <CardTitle className="text-base">Queues &amp; reach</CardTitle>
+            <CardDescription>Pending reviews, geographic spread, and services</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3">
-            {integrations.map((item) => (
-              <div
-                key={item.name}
-                className="flex items-center justify-between rounded-lg border border-border p-3 text-xs"
-              >
-                <div className="flex items-center gap-2.5">
-                  <item.icon className="h-4 w-4 text-muted-foreground" />
-                  <span className="font-medium text-foreground">{item.name}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-muted-foreground">{item.detail}</span>
-                  <span
-                    className={`inline-block h-2 w-2 rounded-full ${
-                      item.configured ? "bg-emerald-600" : "bg-muted-foreground/40"
-                    }`}
-                  />
-                </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Items needing attention</CardTitle>
-            <CardDescription>Review queues and operational items</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-2.5">
             <Link
               href="/admin/verifications"
-              className="flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:bg-muted/50"
+              className="flex items-center gap-3 rounded-md border border-border p-3 transition-colors hover:bg-muted/50"
             >
-              <ShieldCheck className="h-4 w-4 text-blue-600" />
+              <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0" />
               <span className="flex-1 text-xs font-medium text-foreground">Identity verifications</span>
               <span className="text-xs text-muted-foreground">{pendingVerifications} pending</span>
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
             <Link
               href="/admin/moderation"
-              className="flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:bg-muted/50"
+              className="flex items-center gap-3 rounded-md border border-border p-3 transition-colors hover:bg-muted/50"
             >
-              <ShieldAlert className="h-4 w-4 text-amber-600" />
+              <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0" />
               <span className="flex-1 text-xs font-medium text-foreground">Moderation reports</span>
               <span className="text-xs text-muted-foreground">
                 {openModerationReports} open
@@ -319,41 +257,41 @@ export default async function AdminDashboard() {
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
             <Link
-              href="/admin/studies"
-              className="flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:bg-muted/50"
+              href="/admin/geographic"
+              className="flex items-center gap-3 rounded-md border border-border p-3 transition-colors hover:bg-muted/50"
             >
-              <BookOpen className="h-4 w-4 text-emerald-600" />
-              <span className="flex-1 text-xs font-medium text-foreground">Active studies management</span>
-              <span className="text-xs text-muted-foreground">{activeStudies} active</span>
+              <Compass className="h-4 w-4 text-emerald-600 shrink-0" />
+              <span className="flex-1 text-xs font-medium text-foreground">Geographic reach</span>
+              <span className="text-xs text-muted-foreground">
+                {geographicSnapshot.totals.activeHubs} active hubs · {geographicSnapshot.totals.mappedUsers} mapped
+              </span>
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
             {failedPayments > 0 && (
               <Link
                 href="/admin/logs"
-                className="flex items-center gap-3 rounded-lg border border-rose-200 dark:border-rose-900/50 bg-rose-50/50 dark:bg-rose-950/20 p-3 transition-colors hover:bg-rose-100/50"
+                className="flex items-center gap-3 rounded-md border border-rose-200 dark:border-rose-900/50 bg-rose-50/50 dark:bg-rose-950/20 p-3 transition-colors hover:bg-rose-100/50"
               >
-                <AlertTriangle className="h-4 w-4 text-rose-600" />
+                <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
                 <span className="flex-1 text-xs font-medium text-foreground">Failed payments</span>
                 <span className="text-xs text-rose-600 font-semibold">{failedPayments}</span>
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
               </Link>
             )}
-            <div className="grid grid-cols-2 gap-2 border-t border-border pt-3 sm:grid-cols-4">
-              {[
-                { label: "People", href: "/admin/users", icon: Users },
-                { label: "Studies", href: "/admin/studies", icon: BookOpen },
-                { label: "Ethics Board", href: "/admin/ethics-board", icon: ShieldCheck },
-                { label: "Incidents", href: "/admin/incidents", icon: ShieldAlert },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="flex items-center gap-2 rounded-md px-2 py-2 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+
+            <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3 text-[11px] text-muted-foreground">
+              {integrations.map((item) => (
+                <span
+                  key={item.name}
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-border px-2 py-1"
                 >
-                  <item.icon className="h-3.5 w-3.5" />
-                  {item.label}
-                  <ArrowRight className="ml-auto h-3 w-3" />
-                </Link>
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      item.configured ? "bg-emerald-600" : "bg-muted-foreground/40"
+                    }`}
+                  />
+                  {item.name}: {item.detail}
+                </span>
               ))}
             </div>
           </CardContent>
@@ -362,14 +300,14 @@ export default async function AdminDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-3 pb-3">
             <div>
-              <CardTitle className="text-base">Recent platform activity</CardTitle>
-              <CardDescription>Latest recorded actions across Tinat</CardDescription>
+              <CardTitle className="text-base">Recent activity</CardTitle>
+              <CardDescription>Latest recorded platform events</CardDescription>
             </div>
             <Link
               href="/admin/logs"
               className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
             >
-              Audit log <ArrowRight className="h-3 w-3" />
+              Logs <ArrowRight className="h-3 w-3" />
             </Link>
           </CardHeader>
           <CardContent>
