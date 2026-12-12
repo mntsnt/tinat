@@ -26,12 +26,23 @@ export default function NavContent({ user, links }: NavContentProps) {
   const isLanding = pathname === "/";
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
+    const handleScroll = (event?: Event) => {
+      const target = event?.target;
+      const targetScrollTop =
+        target && target !== document && target !== window && "scrollTop" in target
+          ? Number((target as HTMLElement).scrollTop) || 0
+          : 0;
+      const scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        document.body.scrollTop || 0,
+        targetScrollTop
+      );
+      setScrolled(scrollTop > 12);
     };
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true, capture: true });
+    return () => window.removeEventListener("scroll", handleScroll, { capture: true });
   }, []);
 
   const homeHref = user
