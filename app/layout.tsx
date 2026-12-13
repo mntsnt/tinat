@@ -11,11 +11,11 @@ import { SITE_URL } from "@/lib/siteUrl";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Tinat — Health Research & Data Collection in Ethiopia",
+    default: "Tinat — Collect & Analyze Health Research Data",
     template: "%s | Tinat",
   },
   description:
-    "Tinat helps researchers publish health studies, collect reliable survey data, manage field enumerators, and export coded datasets across Ethiopia.",
+    "Tinat helps researchers collect reliable study data online or in the field and analyze it directly with Table 1, χ², t-tests, ANOVA, correlation, and logistic regression.",
   applicationName: "Tinat",
   keywords: [
     "Tinat",
@@ -35,15 +35,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Tinat",
-    title: "Tinat — Health Research & Data Collection in Ethiopia",
+    title: "Tinat — Collect & Analyze Health Research Data",
     description:
-      "Publish health studies, collect reliable survey data, and manage field data collection across Ethiopia.",
+      "Collect reliable study data online or in the field and analyze Table 1, hypothesis tests, and Odds Ratios directly on Tinat.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tinat — Health Research & Data Collection in Ethiopia",
+    title: "Tinat — Collect & Analyze Health Research Data",
     description:
-      "Publish health studies, collect reliable survey data, and manage field data collection across Ethiopia.",
+      "Collect reliable study data online or in the field and analyze Table 1, hypothesis tests, and Odds Ratios directly on Tinat.",
   },
   robots: {
     index: true,
@@ -107,7 +107,7 @@ export default function RootLayout({
                   name: "Tinat",
                   alternateName: ["Tinat Health Research", "Tinat Platform"],
                   description:
-                    "Tinat helps researchers publish health studies, collect reliable survey data, manage field enumerators, and export coded datasets across Ethiopia.",
+                    "Tinat helps researchers collect reliable study data online or in the field and analyze results directly with built-in biostatistics.",
                   inLanguage: "en",
                   publisher: { "@id": `${SITE_URL}/#organization` },
                 },
