@@ -15,6 +15,7 @@ model User {
   passwordHash                    String
   role                            UserRole                         @default(PARTICIPANT)
   phone                           String?
+  telebirrNumber                  String?
   institution                     String?
   fieldOfStudy                    String?
   yearOfStudy                     Int?
@@ -86,6 +87,8 @@ model User {
   wallet                          Wallet?
   ledgerAccount                   LedgerAccount?
   withdrawals                     Withdrawal[]
+  collectorWithdrawalRequests     CollectorWithdrawalRequest[]     @relation("CollectorWithdrawalRequester")
+  reviewedCollectorWithdrawals    CollectorWithdrawalRequest[]     @relation("CollectorWithdrawalReviewer")
   platformConsentRecords          PlatformConsentRecord[]
   academyProgress                 AcademyProgress[]
   academyQuizAttempts             AcademyQuizAttempt[]
@@ -533,6 +536,33 @@ model CollectorPayout {
   @@index([recordedByUserId])
 }
 
+enum CollectorWithdrawalStatus {
+  PENDING
+  APPROVED
+  PAID
+  REJECTED
+}
+
+model CollectorWithdrawalRequest {
+  id               String                    @id @default(cuid())
+  userId           String
+  amountCents      Int
+  telebirrNumber   String
+  status           CollectorWithdrawalStatus @default(PENDING)
+  paymentReference String?                   @unique
+  adminNote        String?
+  reviewedById     String?
+  reviewedAt       DateTime?
+  paidAt           DateTime?
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+  user             User                      @relation("CollectorWithdrawalRequester", fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy       User?                     @relation("CollectorWithdrawalReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([userId, status])
+  @@index([status, createdAt])
+}
+
 model Withdrawal {
   id          String           @id @default(cuid())
   userId      String
@@ -561,14 +591,33 @@ model AskProfile {
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
   user               User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions           AskSession[]
   questions          AskQuestion[]
 
   @@index([username])
 }
 
+model AskSession {
+  id          String        @id @default(cuid())
+  profileId   String
+  title       String
+  slug        String
+  description String?
+  isActive    Boolean       @default(true)
+  isDefault   Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  profile     AskProfile    @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  questions   AskQuestion[]
+
+  @@unique([profileId, slug])
+  @@index([profileId, isDefault])
+}
+
 model AskQuestion {
   id           String            @id @default(cuid())
   profileId    String
+  sessionId    String?
   questionText String
   status       AskQuestionStatus @default(UNANSWERED)
   answerText   String?
@@ -580,8 +629,10 @@ model AskQuestion {
   createdAt    DateTime          @default(now())
   updatedAt    DateTime          @updatedAt
   profile      AskProfile        @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  session      AskSession?       @relation(fields: [sessionId], references: [id], onDelete: SetNull)
 
   @@index([profileId, status])
+  @@index([profileId, sessionId, status])
   @@index([profileId, createdAt])
   @@index([profileId, isPublic])
 }

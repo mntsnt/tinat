@@ -77,8 +77,10 @@ export const ModelName = {
   CollectorFundingVerification: 'CollectorFundingVerification',
   VerifyEtWebhookEvent: 'VerifyEtWebhookEvent',
   CollectorPayout: 'CollectorPayout',
+  CollectorWithdrawalRequest: 'CollectorWithdrawalRequest',
   Withdrawal: 'Withdrawal',
   AskProfile: 'AskProfile',
+  AskSession: 'AskSession',
   AskQuestion: 'AskQuestion',
   ResearchProject: 'ResearchProject',
   ProjectMember: 'ProjectMember',
@@ -147,6 +149,7 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   role: 'role',
   phone: 'phone',
+  telebirrNumber: 'telebirrNumber',
   institution: 'institution',
   fieldOfStudy: 'fieldOfStudy',
   yearOfStudy: 'yearOfStudy',
@@ -547,6 +550,24 @@ export const CollectorPayoutScalarFieldEnum = {
 export type CollectorPayoutScalarFieldEnum = (typeof CollectorPayoutScalarFieldEnum)[keyof typeof CollectorPayoutScalarFieldEnum]
 
 
+export const CollectorWithdrawalRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  amountCents: 'amountCents',
+  telebirrNumber: 'telebirrNumber',
+  status: 'status',
+  paymentReference: 'paymentReference',
+  adminNote: 'adminNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CollectorWithdrawalRequestScalarFieldEnum = (typeof CollectorWithdrawalRequestScalarFieldEnum)[keyof typeof CollectorWithdrawalRequestScalarFieldEnum]
+
+
 export const WithdrawalScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -578,9 +599,25 @@ export const AskProfileScalarFieldEnum = {
 export type AskProfileScalarFieldEnum = (typeof AskProfileScalarFieldEnum)[keyof typeof AskProfileScalarFieldEnum]
 
 
+export const AskSessionScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  title: 'title',
+  slug: 'slug',
+  description: 'description',
+  isActive: 'isActive',
+  isDefault: 'isDefault',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AskSessionScalarFieldEnum = (typeof AskSessionScalarFieldEnum)[keyof typeof AskSessionScalarFieldEnum]
+
+
 export const AskQuestionScalarFieldEnum = {
   id: 'id',
   profileId: 'profileId',
+  sessionId: 'sessionId',
   questionText: 'questionText',
   status: 'status',
   answerText: 'answerText',

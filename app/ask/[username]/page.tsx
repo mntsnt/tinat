@@ -1,12 +1,13 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { ensureDefaultAskSession } from "@/lib/askSessions";
 import { AskPublicClient } from "./AskPublicClient";
 import { HelpCircle, ArrowRight } from "lucide-react";
 
 interface Props {
   params: Promise<{ username: string }>;
+  searchParams: Promise<{ session?: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -36,8 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function AskUserProfilePage({ params }: Props) {
-  const { username } = await params;
+export default async function AskUserProfilePage({ params, searchParams }: Props) {
+  const [{ username }, query] = await Promise.all([params, searchParams]);
+  const requestedSessionSlug = typeof query.session === "string" ? query.session.trim() : "";
 
   const profile = await prisma.askProfile.findUnique({
     where: { username: username.toLowerCase().trim() },
@@ -83,11 +85,41 @@ export default async function AskUserProfilePage({ params }: Props) {
     );
   }
 
-  // Fetch public answered questions if enabled
+  const { sessions, defaultSession } = await ensureDefaultAskSession(profile.id);
+  const activeSession = requestedSessionSlug
+    ? sessions.find((s) => s.slug === requestedSessionSlug)
+    : defaultSession;
+
+  if (!activeSession || !activeSession.isActive) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4 text-center">
+        <div className="w-16 h-16 rounded-md bg-muted flex items-center justify-center text-muted-foreground mb-4">
+          <HelpCircle className="w-8 h-8" />
+        </div>
+        <h1 className="text-2xl font-bold tracking-tight mb-2">
+          Session Unavailable
+        </h1>
+        <p className="text-sm text-muted-foreground max-w-md mb-6">
+          {activeSession
+            ? `The Ask session "${activeSession.title}" is currently paused by @${profile.username}.`
+            : `No matching Ask session was found for @${profile.username}.`}
+        </p>
+        <Link
+          href={`/ask/${profile.username}`}
+          className="px-5 py-2.5 rounded-md bg-primary text-primary-foreground font-semibold text-sm shadow hover:bg-primary/90 transition-all"
+        >
+          Go to Active Session
+        </Link>
+      </div>
+    );
+  }
+
+  // Fetch public answered questions for this session
   const publicQuestions = profile.allowPublicAnswers
     ? await prisma.askQuestion.findMany({
         where: {
           profileId: profile.id,
+          sessionId: activeSession.id,
           status: "ANSWERED",
           isPublic: true,
         },
@@ -111,6 +143,12 @@ export default async function AskUserProfilePage({ params }: Props) {
         avatarUrl: profile.avatarUrl,
         theme: profile.theme,
         allowPublicAnswers: profile.allowPublicAnswers,
+      }}
+      session={{
+        id: activeSession.id,
+        title: activeSession.title,
+        slug: activeSession.slug,
+        description: activeSession.description,
       }}
       publicQuestions={publicQuestions.map((q) => ({
         ...q,

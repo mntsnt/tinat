@@ -242,12 +242,20 @@ export default async function ParticipantWalletPage() {
                   </p>
                 </div>
               </div>
-              <Link
-                href="/collector/dashboard"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0"
-              >
-                Collection tasks &rarr;
-              </Link>
+              <div className="flex items-center gap-3 shrink-0">
+                <Link
+                  href="/collector/dashboard#withdrawals"
+                  className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors"
+                >
+                  Withdraw Telebirr &rarr;
+                </Link>
+                <Link
+                  href="/collector/dashboard"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+                >
+                  Field Portal
+                </Link>
+              </div>
             </div>
           )}
 

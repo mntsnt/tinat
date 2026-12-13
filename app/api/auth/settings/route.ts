@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSession } from "../../../../lib/auth";
 import { prisma } from "../../../../lib/prisma";
 import { validateUsername } from "@/lib/username";
+import { normalizeTelebirrNumber } from "@/lib/payments/collectorWithdrawals";
 
 export async function PATCH(request: Request) {
   try {
@@ -15,7 +16,7 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Enter valid profile details." }, { status: 400 });
     }
     const profile = body as Record<string, unknown>;
-    const { name, phone, bio, institution, fieldOfStudy, avatarUrl } = profile;
+    const { name, phone, telebirrNumber, bio, institution, fieldOfStudy, avatarUrl } = profile;
 
     if (typeof name !== "string" || !name.trim()) {
       return NextResponse.json({ error: "Name is required." }, { status: 400 });
@@ -85,12 +86,29 @@ export async function PATCH(request: Request) {
       }
     }
 
+    let cleanTelebirr: string | null | undefined = undefined;
+    if (telebirrNumber !== undefined) {
+      if (telebirrNumber === null || (typeof telebirrNumber === "string" && telebirrNumber.trim() === "")) {
+        cleanTelebirr = null;
+      } else {
+        const normalizedTelebirr = normalizeTelebirrNumber(telebirrNumber);
+        if (!normalizedTelebirr) {
+          return NextResponse.json(
+            { error: "Enter a valid Ethiopian Telebirr number (e.g. 09XXXXXXXX or 07XXXXXXXX)." },
+            { status: 400 }
+          );
+        }
+        cleanTelebirr = normalizedTelebirr;
+      }
+    }
+
     const user = await prisma.user.update({
       where: { id: session.userId },
       data: {
         name: name.trim(),
         ...(cleanUsername !== undefined ? { username: cleanUsername } : {}),
         phone: typeof phone === "string" ? phone.trim() || null : null,
+        ...(cleanTelebirr !== undefined ? { telebirrNumber: cleanTelebirr } : {}),
         bio: typeof bio === "string" ? bio.trim() || null : null,
         institution: typeof institution === "string" ? institution.trim() || null : null,
         fieldOfStudy: typeof fieldOfStudy === "string" ? fieldOfStudy.trim() || null : null,

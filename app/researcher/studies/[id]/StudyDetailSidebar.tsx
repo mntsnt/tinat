@@ -42,7 +42,7 @@ interface StudyDetailSidebarProps {
   avatarUrl?: string | null;
 }
 
-const PRIMARY_STUDY_VIEW_IDS = new Set(["overview", "visualizations", "responses"]);
+const PRIMARY_STUDY_VIEW_IDS = new Set(["overview", "visualizations", "responses", "analysis", "calculators"]);
 
 export function StudyDetailSidebar({
   studyId,
@@ -162,7 +162,7 @@ export function StudyDetailSidebar({
     },
     {
       id: "visualizations",
-      label: "Data visualizations",
+      label: "Analysis Studio",
       icon: BarChart3,
       badge: null,
     },

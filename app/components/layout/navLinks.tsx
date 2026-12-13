@@ -24,6 +24,7 @@ import {
   GraduationCap,
   Building,
   ShieldAlert,
+  Banknote,
 } from "lucide-react";
 import { SidebarLink } from "./Sidebar";
 
@@ -59,6 +60,7 @@ export const adminLinks: SidebarLink[] = [
   { title: "Overview", href: "/admin", icon: <Radar /> },
   { title: "Users", href: "/admin/users", icon: <ShieldUser /> },
   { title: "Studies", href: "/admin/studies", icon: <ScanSearch /> },
+  { title: "Collector Payouts", href: "/admin/withdrawals", icon: <Banknote /> },
   { title: "Verifications", href: "/admin/verifications", icon: <ShieldCheck /> },
   { title: "Moderation", href: "/admin/moderation", icon: <BrainCircuit /> },
   { title: "Ethics Board", href: "/admin/ethics-board", icon: <Building /> },

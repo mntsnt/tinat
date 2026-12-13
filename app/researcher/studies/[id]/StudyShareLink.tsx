@@ -1,15 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, ExternalLink, Link2, Share2 } from "lucide-react";
+import { Check, Copy, ExternalLink, Link2, QrCode, Share2 } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
+import { QrCodeModal } from "@/app/components/ui/QrCodeModal";
 
 interface StudyShareLinkProps {
   studyId: string;
+  studyTitle?: string;
 }
 
-export function StudyShareLink({ studyId }: StudyShareLinkProps) {
+export function StudyShareLink({ studyId, studyTitle }: StudyShareLinkProps) {
   const [copied, setCopied] = useState(false);
+  const [qrOpen, setQrOpen] = useState(false);
 
   const getFullUrl = () => {
     if (typeof window !== "undefined") {
@@ -63,6 +66,17 @@ export function StudyShareLink({ studyId }: StudyShareLinkProps) {
             )}
           </Button>
 
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setQrOpen(true)}
+            className="h-8 gap-1.5 text-xs"
+          >
+            <QrCode className="h-3.5 w-3.5 text-emerald-600" />
+            QR Code
+          </Button>
+
           <a
             href={`/participant/studies/${studyId}`}
             target="_blank"
@@ -79,6 +93,16 @@ export function StudyShareLink({ studyId }: StudyShareLinkProps) {
         <Link2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
         <span className="truncate flex-1 select-all">{getFullUrl()}</span>
       </div>
+
+      <QrCodeModal
+        isOpen={qrOpen}
+        onClose={() => setQrOpen(false)}
+        url={getFullUrl()}
+        title={studyTitle || "Tinat Research Study"}
+        badgeText="Tinat Study"
+        subtitle="Participants can scan this QR code to open the study questionnaire."
+        filenamePrefix={`study-${studyId.slice(0, 8)}`}
+      />
     </div>
   );
 }

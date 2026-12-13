@@ -16,16 +16,16 @@ import { Badge } from "@/app/components/ui/Badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/Card";
 
 export const PALETTE = [
+  "#047857", // deep emerald
   "#10b981", // emerald
-  "#3b82f6", // blue
-  "#8b5cf6", // purple
-  "#f59e0b", // amber
-  "#ec4899", // pink
-  "#06b6d4", // cyan
-  "#f97316", // orange
-  "#6366f1", // indigo
-  "#14b8a6", // teal
-  "#84cc16", // lime
+  "#0d9488", // teal
+  "#34d399", // mint
+  "#334155", // slate 700
+  "#64748b", // slate 500
+  "#0284c7", // sky
+  "#94a3b8", // slate 400
+  "#065f46", // forest
+  "#475569", // slate 600
 ];
 
 export interface QuestionChartItem {
@@ -681,116 +681,92 @@ export function QuestionChartCard({
   );
 
   return (
-    <Card className="border-border hover:border-primary/40 transition-colors shadow-xs flex flex-col justify-between">
-      {/* ── CARD HEADER ── */}
-      <CardHeader className="pb-3 border-b border-border/50">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+    <Card className="border-border/80 bg-card flex flex-col justify-between shadow-none">
+      {/* ── MINIMAL HEADER ── */}
+      <CardHeader className="pb-2.5">
+        <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 mb-1 flex-wrap">
-              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
-                Figure {figureIndex} • {typeLabel}
-              </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-sm bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
-                N = {totalAnswers}
-              </span>
+            <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1">
+              <span className="font-mono font-semibold">Q{figureIndex}</span>
+              <span>&middot;</span>
+              <span>n = {totalAnswers}</span>
             </div>
-            <CardTitle className="text-base font-semibold text-foreground line-clamp-2 leading-snug">
+            <CardTitle className="text-sm font-semibold text-foreground line-clamp-2 leading-snug">
               {questionText}
             </CardTitle>
           </div>
 
-          {/* Quick Toolbar: Bar vs Pie, Count vs %, Export Image */}
-          <div className="flex items-center gap-1.5 self-start shrink-0">
-            {/* View Mode Toggle: Bar vs Pie */}
-            <div className="flex items-center p-0.5 rounded-lg bg-muted/60 border border-border">
-              <button
-                type="button"
-                onClick={() => setChartType("bar")}
-                title="Switch to Bar Graph"
-                className={`p-1.5 rounded-md transition-colors ${
-                  chartType === "bar"
-                    ? "bg-background text-foreground shadow-2xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <BarChart3 className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setChartType("pie")}
-                title="Switch to Pie / Donut Chart"
-                className={`p-1.5 rounded-md transition-colors ${
-                  chartType === "pie"
-                    ? "bg-background text-foreground shadow-2xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <PieChartIcon className="w-3.5 h-3.5" />
-              </button>
-            </div>
+          {/* Minimal inline controls */}
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => setChartType("bar")}
+              title="Bar chart"
+              aria-label="Bar chart"
+              className={`p-1.5 rounded-sm transition-colors ${
+                chartType === "bar"
+                  ? "bg-muted text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setChartType("pie")}
+              title="Donut chart"
+              aria-label="Donut chart"
+              className={`p-1.5 rounded-sm transition-colors ${
+                chartType === "pie"
+                  ? "bg-muted text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <PieChartIcon className="w-3.5 h-3.5" />
+            </button>
 
-            {/* Metric Mode Toggle: Count vs Percent */}
-            <div className="flex items-center p-0.5 rounded-lg bg-muted/60 border border-border text-[11px] font-medium">
-              <button
-                type="button"
-                onClick={() => setMetricMode("count")}
-                title="Display Raw Counts"
-                className={`px-2 py-1 rounded-md transition-colors ${
-                  metricMode === "count"
-                    ? "bg-background text-foreground shadow-2xs font-bold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                #
-              </button>
-              <button
-                type="button"
-                onClick={() => setMetricMode("percent")}
-                title="Display Percentages"
-                className={`px-2 py-1 rounded-md transition-colors ${
-                  metricMode === "percent"
-                    ? "bg-background text-foreground shadow-2xs font-bold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                %
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setMetricMode((m) => (m === "count" ? "percent" : "count"))}
+              title="Toggle Count / Percentage"
+              className="px-1.5 py-1 rounded-sm text-[11px] font-mono font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            >
+              {metricMode === "count" ? "#" : "%"}
+            </button>
 
-            {/* Export Dropdown */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setShowExportMenu(!showExportMenu)}
                 disabled={isExporting}
-                title="Download this figure as an image"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-background hover:bg-muted text-xs font-semibold text-foreground transition-colors shadow-2xs"
+                title="Download figure"
+                aria-label="Download figure"
+                className="p-1.5 rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
               >
                 {exportedFormat ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
                 ) : (
-                  <ImageDown className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <ImageDown className="w-3.5 h-3.5" />
                 )}
-                <span className="hidden sm:inline">Export</span>
               </button>
 
               {showExportMenu && (
-                <div className="absolute right-0 top-full mt-1.5 z-30 w-44 rounded-md border border-border bg-card p-1.5 shadow-lg space-y-1">
+                <div className="absolute right-0 top-full mt-1 z-30 w-36 rounded-md border border-border bg-card p-1 shadow-md space-y-0.5">
                   <button
                     type="button"
                     onClick={() => handleExportImage("png")}
-                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs font-medium text-foreground hover:bg-muted text-left transition-colors"
+                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-sm text-xs text-foreground hover:bg-muted text-left"
                   >
-                    <Download className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>Download PNG Image</span>
+                    <Download className="w-3 h-3 text-emerald-600" />
+                    <span>PNG Image</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleExportImage("svg")}
-                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs font-medium text-foreground hover:bg-muted text-left transition-colors"
+                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-sm text-xs text-foreground hover:bg-muted text-left"
                   >
-                    <FileCode className="w-3.5 h-3.5 text-purple-500" />
-                    <span>Download Vector SVG</span>
+                    <FileCode className="w-3 h-3 text-muted-foreground" />
+                    <span>Vector SVG</span>
                   </button>
                 </div>
               )}
@@ -799,74 +775,64 @@ export function QuestionChartCard({
         </div>
       </CardHeader>
 
-      {/* ── CARD CONTENT & CHART VISUALIZATION ── */}
-      <CardContent className="pt-4 space-y-4 flex-1 flex flex-col justify-between" ref={chartContainerRef}>
+      {/* ── CLEAN VISUALIZATION ── */}
+      <CardContent className="pt-1 pb-4 flex-1 flex flex-col justify-center" ref={chartContainerRef}>
         {items.length === 0 || totalAnswers === 0 ? (
-          <div className="py-12 text-center text-xs text-muted-foreground">
-            No participant responses recorded for this question yet.
+          <div className="py-8 text-center text-xs text-muted-foreground">
+            No responses yet.
           </div>
         ) : chartType === "bar" ? (
-          /* ════════════════════ BAR GRAPH MODE ════════════════════ */
-          <div className="space-y-3">
-            {/* Horizontal Bar Breakdown for Clear Label Readability */}
-            <div className="space-y-2">
-              {items.map((item, idx) => {
-                const isThisFilter = filterQuestionId === questionId && filterValue === item.label;
-                const barWidth = Math.max(4, Math.round(((metricMode === "count" ? item.count : item.percent) / maxVal) * 100));
+          <div className="space-y-2.5">
+            {items.map((item, idx) => {
+              const isThisFilter = filterQuestionId === questionId && filterValue === item.label;
+              const barWidth = Math.max(
+                2,
+                Math.round(((metricMode === "count" ? item.count : item.percent) / maxVal) * 100)
+              );
 
-                return (
-                  <div
-                    key={item.label}
-                    onClick={() => onStratify?.(questionId, item.label)}
-                    onMouseEnter={() => setHoveredIndex(idx)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                    className={`group p-2.5 rounded-md cursor-pointer transition-all border ${
-                      isThisFilter
-                        ? "bg-emerald-500/10 border-emerald-500/40 shadow-xs"
-                        : hoveredIndex === idx
-                        ? "bg-muted/50 border-border"
-                        : "bg-card border-border/40 hover:bg-muted/30"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between text-xs mb-1.5">
-                      <span className="font-semibold text-foreground truncate max-w-[65%] flex items-center gap-2">
-                        <span
-                          className="h-3 w-3 rounded-md shrink-0 shadow-2xs"
-                          style={{ backgroundColor: item.color }}
-                        />
-                        <span className="truncate">{item.label}</span>
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => onStratify?.(questionId, item.label)}
+                  onMouseEnter={() => setHoveredIndex(idx)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  className={`w-full text-left py-1.5 px-2 -mx-2 rounded-sm transition-colors ${
+                    isThisFilter
+                      ? "bg-emerald-500/10 ring-1 ring-emerald-500/30"
+                      : hoveredIndex === idx
+                      ? "bg-muted/40"
+                      : "hover:bg-muted/30"
+                  }`}
+                >
+                  <div className="flex items-baseline justify-between gap-2 text-xs mb-1">
+                    <span className="font-medium text-foreground truncate">{item.label}</span>
+                    <span className="font-mono text-[11px] shrink-0 text-muted-foreground">
+                      <span className="font-semibold text-foreground">
+                        {metricMode === "count" ? item.count : `${item.percent}%`}
+                      </span>{" "}
+                      <span className="opacity-70">
+                        ({metricMode === "count" ? `${item.percent}%` : item.count})
                       </span>
-                      <span className="font-mono text-xs text-muted-foreground font-semibold">
-                        <span className="text-foreground font-bold">
-                          {metricMode === "count" ? item.count : `${item.percent}%`}
-                        </span>{" "}
-                        <span className="opacity-60 text-[11px] font-sans">
-                          ({metricMode === "count" ? `${item.percent}%` : `${item.count} responses`})
-                        </span>
-                      </span>
-                    </div>
-
-                    {/* Fluid Track & Bar */}
-                    <div className="h-2.5 w-full bg-muted/60 rounded-full overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all duration-500 ease-out"
-                        style={{
-                          width: `${barWidth}%`,
-                          backgroundColor: item.color,
-                        }}
-                      />
-                    </div>
+                    </span>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${barWidth}%`,
+                        backgroundColor: item.color,
+                      }}
+                    />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         ) : (
-          /* ════════════════════ PIE / DONUT CHART MODE ════════════════════ */
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 py-2">
-            {/* SVG Donut */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-5 py-1">
             <div className="relative shrink-0 flex items-center justify-center">
-              <svg width="220" height="220" viewBox="0 0 300 300" className="overflow-visible">
+              <svg width="176" height="176" viewBox="0 0 300 300" className="overflow-visible">
                 {donutSlices.map((slice, idx) => {
                   const isHovered = hoveredIndex === idx;
                   return (
@@ -874,98 +840,60 @@ export function QuestionChartCard({
                       key={slice.label}
                       d={slice.path}
                       fill={slice.color}
-                      stroke="#ffffff"
+                      stroke="var(--card)"
                       strokeWidth="2.5"
                       className="transition-transform duration-200 cursor-pointer origin-center"
-                      style={{
-                        transform: isHovered ? "scale(1.04)" : "scale(1)",
-                        filter: isHovered ? "drop-shadow(0 4px 8px rgba(0,0,0,0.15))" : "none",
-                      }}
+                      style={{ transform: isHovered ? "scale(1.03)" : "scale(1)" }}
                       onMouseEnter={() => setHoveredIndex(idx)}
                       onMouseLeave={() => setHoveredIndex(null)}
                       onClick={() => onStratify?.(questionId, slice.label)}
                     >
-                      <title>{`${slice.label}: ${slice.count} responses (${slice.percent}%)`}</title>
+                      <title>{`${slice.label}: ${slice.count} (${slice.percent}%)`}</title>
                     </path>
                   );
                 })}
               </svg>
 
-              {/* Donut Center Display */}
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                <span className="text-2xl font-black tracking-tight text-foreground">
+                <span className="text-xl font-bold tracking-tight text-foreground">
                   {totalAnswers}
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                  Responses
+                <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                  N
                 </span>
               </div>
             </div>
 
-            {/* Interactive Legend with Values */}
-            <div className="w-full sm:w-auto flex-1 max-w-xs space-y-1.5">
+            <div className="w-full sm:w-auto flex-1 max-w-xs space-y-1">
               {items.map((item, idx) => {
                 const isThisFilter = filterQuestionId === questionId && filterValue === item.label;
-                const isHovered = hoveredIndex === idx;
-
                 return (
-                  <div
+                  <button
                     key={item.label}
+                    type="button"
                     onClick={() => onStratify?.(questionId, item.label)}
                     onMouseEnter={() => setHoveredIndex(idx)}
                     onMouseLeave={() => setHoveredIndex(null)}
-                    className={`flex items-center justify-between gap-2 p-1.5 px-2 rounded-lg cursor-pointer text-xs transition-colors ${
-                      isThisFilter
-                        ? "bg-emerald-500/10 border border-emerald-500/30"
-                        : isHovered
-                        ? "bg-muted text-foreground"
-                        : "hover:bg-muted/40 text-muted-foreground"
+                    className={`w-full flex items-center justify-between gap-2 px-2 py-1 rounded-sm text-xs transition-colors ${
+                      isThisFilter ? "bg-emerald-500/10" : "hover:bg-muted/40"
                     }`}
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       <span
-                        className="h-2.5 w-2.5 rounded-full shrink-0"
+                        className="h-2 w-2 rounded-full shrink-0"
                         style={{ backgroundColor: item.color }}
                       />
-                      <span className="truncate text-foreground font-medium">{item.label}</span>
+                      <span className="truncate text-foreground">{item.label}</span>
                     </span>
-                    <span className="font-mono text-[11px] shrink-0 font-semibold text-foreground/80">
-                      {item.count} <span className="opacity-60 font-sans">({item.percent}%)</span>
+                    <span className="font-mono text-[11px] shrink-0 text-muted-foreground">
+                      {item.count} ({item.percent}%)
                     </span>
-                  </div>
+                  </button>
                 );
               })}
             </div>
           </div>
         )}
-
-        {/* Footer Hint */}
-        <div className="flex items-center justify-between pt-2 border-t border-border/40 text-[11px] text-muted-foreground">
-          <span className="italic">
-            {onStratify ? "Click any category to stratify dataset by this cohort." : "Export chart directly as publication image."}
-          </span>
-          <button
-            type="button"
-            onClick={() => handleExportImage("png")}
-            disabled={isExporting}
-            className="font-medium text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1.5 disabled:opacity-50 transition-colors"
-          >
-            {isExporting ? (
-              <span className="w-3 h-3 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-            ) : exportedFormat === "png" ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
-            ) : (
-              <Download className="w-3 h-3" />
-            )}
-            <span>
-              {exportedFormat === "png"
-                ? "Downloaded!"
-                : isExporting
-                ? "Exporting..."
-                : "Download Image"}
-            </span>
-          </button>
-        </div>
       </CardContent>
     </Card>
   );

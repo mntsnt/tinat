@@ -42,6 +42,7 @@ export type UserMinAggregateOutputType = {
   passwordHash: string | null
   role: $Enums.UserRole | null
   phone: string | null
+  telebirrNumber: string | null
   institution: string | null
   fieldOfStudy: string | null
   yearOfStudy: number | null
@@ -75,6 +76,7 @@ export type UserMaxAggregateOutputType = {
   passwordHash: string | null
   role: $Enums.UserRole | null
   phone: string | null
+  telebirrNumber: string | null
   institution: string | null
   fieldOfStudy: string | null
   yearOfStudy: number | null
@@ -108,6 +110,7 @@ export type UserCountAggregateOutputType = {
   passwordHash: number
   role: number
   phone: number
+  telebirrNumber: number
   institution: number
   fieldOfStudy: number
   yearOfStudy: number
@@ -151,6 +154,7 @@ export type UserMinAggregateInputType = {
   passwordHash?: true
   role?: true
   phone?: true
+  telebirrNumber?: true
   institution?: true
   fieldOfStudy?: true
   yearOfStudy?: true
@@ -184,6 +188,7 @@ export type UserMaxAggregateInputType = {
   passwordHash?: true
   role?: true
   phone?: true
+  telebirrNumber?: true
   institution?: true
   fieldOfStudy?: true
   yearOfStudy?: true
@@ -217,6 +222,7 @@ export type UserCountAggregateInputType = {
   passwordHash?: true
   role?: true
   phone?: true
+  telebirrNumber?: true
   institution?: true
   fieldOfStudy?: true
   yearOfStudy?: true
@@ -337,6 +343,7 @@ export type UserGroupByOutputType = {
   passwordHash: string
   role: $Enums.UserRole
   phone: string | null
+  telebirrNumber: string | null
   institution: string | null
   fieldOfStudy: string | null
   yearOfStudy: number | null
@@ -393,6 +400,7 @@ export type UserWhereInput = {
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  telebirrNumber?: Prisma.StringNullableFilter<"User"> | string | null
   institution?: Prisma.StringNullableFilter<"User"> | string | null
   fieldOfStudy?: Prisma.StringNullableFilter<"User"> | string | null
   yearOfStudy?: Prisma.IntNullableFilter<"User"> | number | null
@@ -464,6 +472,8 @@ export type UserWhereInput = {
   wallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
   ledgerAccount?: Prisma.XOR<Prisma.LedgerAccountNullableScalarRelationFilter, Prisma.LedgerAccountWhereInput> | null
   withdrawals?: Prisma.WithdrawalListRelationFilter
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestListRelationFilter
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestListRelationFilter
   platformConsentRecords?: Prisma.PlatformConsentRecordListRelationFilter
   academyProgress?: Prisma.AcademyProgressListRelationFilter
   academyQuizAttempts?: Prisma.AcademyQuizAttemptListRelationFilter
@@ -479,6 +489,7 @@ export type UserOrderByWithRelationInput = {
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  telebirrNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   institution?: Prisma.SortOrderInput | Prisma.SortOrder
   fieldOfStudy?: Prisma.SortOrderInput | Prisma.SortOrder
   yearOfStudy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -550,6 +561,8 @@ export type UserOrderByWithRelationInput = {
   wallet?: Prisma.WalletOrderByWithRelationInput
   ledgerAccount?: Prisma.LedgerAccountOrderByWithRelationInput
   withdrawals?: Prisma.WithdrawalOrderByRelationAggregateInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestOrderByRelationAggregateInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestOrderByRelationAggregateInput
   platformConsentRecords?: Prisma.PlatformConsentRecordOrderByRelationAggregateInput
   academyProgress?: Prisma.AcademyProgressOrderByRelationAggregateInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptOrderByRelationAggregateInput
@@ -569,6 +582,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  telebirrNumber?: Prisma.StringNullableFilter<"User"> | string | null
   institution?: Prisma.StringNullableFilter<"User"> | string | null
   fieldOfStudy?: Prisma.StringNullableFilter<"User"> | string | null
   yearOfStudy?: Prisma.IntNullableFilter<"User"> | number | null
@@ -639,6 +653,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   wallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
   ledgerAccount?: Prisma.XOR<Prisma.LedgerAccountNullableScalarRelationFilter, Prisma.LedgerAccountWhereInput> | null
   withdrawals?: Prisma.WithdrawalListRelationFilter
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestListRelationFilter
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestListRelationFilter
   platformConsentRecords?: Prisma.PlatformConsentRecordListRelationFilter
   academyProgress?: Prisma.AcademyProgressListRelationFilter
   academyQuizAttempts?: Prisma.AcademyQuizAttemptListRelationFilter
@@ -654,6 +670,7 @@ export type UserOrderByWithAggregationInput = {
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  telebirrNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   institution?: Prisma.SortOrderInput | Prisma.SortOrder
   fieldOfStudy?: Prisma.SortOrderInput | Prisma.SortOrder
   yearOfStudy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -695,6 +712,7 @@ export type UserScalarWhereWithAggregatesInput = {
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  telebirrNumber?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   institution?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   fieldOfStudy?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   yearOfStudy?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
@@ -728,6 +746,7 @@ export type UserCreateInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -799,6 +818,8 @@ export type UserCreateInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -814,6 +835,7 @@ export type UserUncheckedCreateInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -885,6 +907,8 @@ export type UserUncheckedCreateInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -900,6 +924,7 @@ export type UserUpdateInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -971,6 +996,8 @@ export type UserUpdateInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -986,6 +1013,7 @@ export type UserUncheckedUpdateInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1057,6 +1085,8 @@ export type UserUncheckedUpdateInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -1072,6 +1102,7 @@ export type UserCreateManyInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -1105,6 +1136,7 @@ export type UserUpdateManyMutationInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1138,6 +1170,7 @@ export type UserUncheckedUpdateManyInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1171,6 +1204,7 @@ export type UserCountOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  telebirrNumber?: Prisma.SortOrder
   institution?: Prisma.SortOrder
   fieldOfStudy?: Prisma.SortOrder
   yearOfStudy?: Prisma.SortOrder
@@ -1208,6 +1242,7 @@ export type UserMaxOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  telebirrNumber?: Prisma.SortOrder
   institution?: Prisma.SortOrder
   fieldOfStudy?: Prisma.SortOrder
   yearOfStudy?: Prisma.SortOrder
@@ -1241,6 +1276,7 @@ export type UserMinOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  telebirrNumber?: Prisma.SortOrder
   institution?: Prisma.SortOrder
   fieldOfStudy?: Prisma.SortOrder
   yearOfStudy?: Prisma.SortOrder
@@ -1552,6 +1588,36 @@ export type UserUpdateOneRequiredWithoutRecordedCollectorPayoutsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutRecordedCollectorPayoutsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedCollectorPayoutsInput, Prisma.UserUpdateWithoutRecordedCollectorPayoutsInput>, Prisma.UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput>
+}
+
+export type UserCreateNestedOneWithoutCollectorWithdrawalRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCollectorWithdrawalRequestsInput, Prisma.UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCollectorWithdrawalRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedCollectorWithdrawalsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedCollectorWithdrawalsInput, Prisma.UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedCollectorWithdrawalsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCollectorWithdrawalRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCollectorWithdrawalRequestsInput, Prisma.UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCollectorWithdrawalRequestsInput
+  upsert?: Prisma.UserUpsertWithoutCollectorWithdrawalRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCollectorWithdrawalRequestsInput, Prisma.UserUpdateWithoutCollectorWithdrawalRequestsInput>, Prisma.UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput>
+}
+
+export type UserUpdateOneWithoutReviewedCollectorWithdrawalsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedCollectorWithdrawalsInput, Prisma.UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedCollectorWithdrawalsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedCollectorWithdrawalsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedCollectorWithdrawalsInput, Prisma.UserUpdateWithoutReviewedCollectorWithdrawalsInput>, Prisma.UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput>
 }
 
 export type UserCreateNestedOneWithoutWithdrawalsInput = {
@@ -2076,6 +2142,7 @@ export type UserCreateWithoutStudiesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -2146,6 +2213,8 @@ export type UserCreateWithoutStudiesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -2161,6 +2230,7 @@ export type UserUncheckedCreateWithoutStudiesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -2231,6 +2301,8 @@ export type UserUncheckedCreateWithoutStudiesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -2262,6 +2334,7 @@ export type UserUpdateWithoutStudiesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2332,6 +2405,8 @@ export type UserUpdateWithoutStudiesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -2347,6 +2422,7 @@ export type UserUncheckedUpdateWithoutStudiesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2417,6 +2493,8 @@ export type UserUncheckedUpdateWithoutStudiesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -2432,6 +2510,7 @@ export type UserCreateWithoutBookmarksInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -2502,6 +2581,8 @@ export type UserCreateWithoutBookmarksInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -2517,6 +2598,7 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -2587,6 +2669,8 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -2618,6 +2702,7 @@ export type UserUpdateWithoutBookmarksInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2688,6 +2773,8 @@ export type UserUpdateWithoutBookmarksInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -2703,6 +2790,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2773,6 +2861,8 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -2788,6 +2878,7 @@ export type UserCreateWithoutRatingsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -2858,6 +2949,8 @@ export type UserCreateWithoutRatingsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -2873,6 +2966,7 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -2943,6 +3037,8 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -2974,6 +3070,7 @@ export type UserUpdateWithoutRatingsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3044,6 +3141,8 @@ export type UserUpdateWithoutRatingsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -3059,6 +3158,7 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3129,6 +3229,8 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -3144,6 +3246,7 @@ export type UserCreateWithoutLikesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -3214,6 +3317,8 @@ export type UserCreateWithoutLikesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -3229,6 +3334,7 @@ export type UserUncheckedCreateWithoutLikesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -3299,6 +3405,8 @@ export type UserUncheckedCreateWithoutLikesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -3330,6 +3438,7 @@ export type UserUpdateWithoutLikesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3400,6 +3509,8 @@ export type UserUpdateWithoutLikesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -3415,6 +3526,7 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3485,6 +3597,8 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -3500,6 +3614,7 @@ export type UserCreateWithoutCommentsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -3570,6 +3685,8 @@ export type UserCreateWithoutCommentsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -3585,6 +3702,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -3655,6 +3773,8 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -3686,6 +3806,7 @@ export type UserUpdateWithoutCommentsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3756,6 +3877,8 @@ export type UserUpdateWithoutCommentsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -3771,6 +3894,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3841,6 +3965,8 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -3856,6 +3982,7 @@ export type UserCreateWithoutNotificationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -3926,6 +4053,8 @@ export type UserCreateWithoutNotificationsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -3941,6 +4070,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -4011,6 +4141,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -4042,6 +4174,7 @@ export type UserUpdateWithoutNotificationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4112,6 +4245,8 @@ export type UserUpdateWithoutNotificationsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -4127,6 +4262,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4197,6 +4333,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -4212,6 +4350,7 @@ export type UserCreateWithoutActivityLogsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -4282,6 +4421,8 @@ export type UserCreateWithoutActivityLogsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -4297,6 +4438,7 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -4367,6 +4509,8 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -4398,6 +4542,7 @@ export type UserUpdateWithoutActivityLogsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4468,6 +4613,8 @@ export type UserUpdateWithoutActivityLogsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -4483,6 +4630,7 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4553,6 +4701,8 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -4568,6 +4718,7 @@ export type UserCreateWithoutAdminChatMessagesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -4638,6 +4789,8 @@ export type UserCreateWithoutAdminChatMessagesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -4653,6 +4806,7 @@ export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -4723,6 +4877,8 @@ export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -4754,6 +4910,7 @@ export type UserUpdateWithoutAdminChatMessagesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4824,6 +4981,8 @@ export type UserUpdateWithoutAdminChatMessagesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -4839,6 +4998,7 @@ export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -4909,6 +5069,8 @@ export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -4924,6 +5086,7 @@ export type UserCreateWithoutParticipantLinksInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -4994,6 +5157,8 @@ export type UserCreateWithoutParticipantLinksInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -5009,6 +5174,7 @@ export type UserUncheckedCreateWithoutParticipantLinksInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -5079,6 +5245,8 @@ export type UserUncheckedCreateWithoutParticipantLinksInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -5110,6 +5278,7 @@ export type UserUpdateWithoutParticipantLinksInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -5180,6 +5349,8 @@ export type UserUpdateWithoutParticipantLinksInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -5195,6 +5366,7 @@ export type UserUncheckedUpdateWithoutParticipantLinksInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -5265,6 +5437,8 @@ export type UserUncheckedUpdateWithoutParticipantLinksInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -5280,6 +5454,7 @@ export type UserCreateWithoutDataSubjectRequestsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -5350,6 +5525,8 @@ export type UserCreateWithoutDataSubjectRequestsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -5365,6 +5542,7 @@ export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -5435,6 +5613,8 @@ export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -5466,6 +5646,7 @@ export type UserUpdateWithoutDataSubjectRequestsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -5536,6 +5717,8 @@ export type UserUpdateWithoutDataSubjectRequestsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -5551,6 +5734,7 @@ export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -5621,6 +5805,8 @@ export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -5636,6 +5822,7 @@ export type UserCreateWithoutCollectedResponsesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -5706,6 +5893,8 @@ export type UserCreateWithoutCollectedResponsesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -5721,6 +5910,7 @@ export type UserUncheckedCreateWithoutCollectedResponsesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -5791,6 +5981,8 @@ export type UserUncheckedCreateWithoutCollectedResponsesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -5822,6 +6014,7 @@ export type UserUpdateWithoutCollectedResponsesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -5892,6 +6085,8 @@ export type UserUpdateWithoutCollectedResponsesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -5907,6 +6102,7 @@ export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -5977,6 +6173,8 @@ export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -5992,6 +6190,7 @@ export type UserCreateWithoutWalletInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -6062,6 +6261,8 @@ export type UserCreateWithoutWalletInput = {
   verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -6077,6 +6278,7 @@ export type UserUncheckedCreateWithoutWalletInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -6147,6 +6349,8 @@ export type UserUncheckedCreateWithoutWalletInput = {
   verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -6178,6 +6382,7 @@ export type UserUpdateWithoutWalletInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -6248,6 +6453,8 @@ export type UserUpdateWithoutWalletInput = {
   verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -6263,6 +6470,7 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -6333,6 +6541,8 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -6348,6 +6558,7 @@ export type UserCreateWithoutLedgerAccountInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -6418,6 +6629,8 @@ export type UserCreateWithoutLedgerAccountInput = {
   verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -6433,6 +6646,7 @@ export type UserUncheckedCreateWithoutLedgerAccountInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -6503,6 +6717,8 @@ export type UserUncheckedCreateWithoutLedgerAccountInput = {
   verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -6534,6 +6750,7 @@ export type UserUpdateWithoutLedgerAccountInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -6604,6 +6821,8 @@ export type UserUpdateWithoutLedgerAccountInput = {
   verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -6619,6 +6838,7 @@ export type UserUncheckedUpdateWithoutLedgerAccountInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -6689,6 +6909,8 @@ export type UserUncheckedUpdateWithoutLedgerAccountInput = {
   verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -6704,6 +6926,7 @@ export type UserCreateWithoutStudyPaymentsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -6774,6 +6997,8 @@ export type UserCreateWithoutStudyPaymentsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -6789,6 +7014,7 @@ export type UserUncheckedCreateWithoutStudyPaymentsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -6859,6 +7085,8 @@ export type UserUncheckedCreateWithoutStudyPaymentsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -6890,6 +7118,7 @@ export type UserUpdateWithoutStudyPaymentsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -6960,6 +7189,8 @@ export type UserUpdateWithoutStudyPaymentsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -6975,6 +7206,7 @@ export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -7045,6 +7277,8 @@ export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -7060,6 +7294,7 @@ export type UserCreateWithoutCollectorFundingVerificationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -7130,6 +7365,8 @@ export type UserCreateWithoutCollectorFundingVerificationsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -7145,6 +7382,7 @@ export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -7215,6 +7453,8 @@ export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -7246,6 +7486,7 @@ export type UserUpdateWithoutCollectorFundingVerificationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -7316,6 +7557,8 @@ export type UserUpdateWithoutCollectorFundingVerificationsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -7331,6 +7574,7 @@ export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -7401,6 +7645,8 @@ export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -7416,6 +7662,7 @@ export type UserCreateWithoutCollectorPayoutsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -7486,6 +7733,8 @@ export type UserCreateWithoutCollectorPayoutsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -7501,6 +7750,7 @@ export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -7571,6 +7821,8 @@ export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -7591,6 +7843,7 @@ export type UserCreateWithoutRecordedCollectorPayoutsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -7661,6 +7914,8 @@ export type UserCreateWithoutRecordedCollectorPayoutsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -7676,6 +7931,7 @@ export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -7746,6 +8002,8 @@ export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -7777,6 +8035,7 @@ export type UserUpdateWithoutCollectorPayoutsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -7847,6 +8106,8 @@ export type UserUpdateWithoutCollectorPayoutsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -7862,6 +8123,7 @@ export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -7932,6 +8194,8 @@ export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -7958,6 +8222,7 @@ export type UserUpdateWithoutRecordedCollectorPayoutsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -8028,6 +8293,8 @@ export type UserUpdateWithoutRecordedCollectorPayoutsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -8043,6 +8310,7 @@ export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -8113,6 +8381,8 @@ export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -8120,7 +8390,7 @@ export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
-export type UserCreateWithoutWithdrawalsInput = {
+export type UserCreateWithoutCollectorWithdrawalRequestsInput = {
   id?: string
   name: string
   username?: string | null
@@ -8128,6 +8398,7 @@ export type UserCreateWithoutWithdrawalsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -8198,6 +8469,8 @@ export type UserCreateWithoutWithdrawalsInput = {
   verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -8205,7 +8478,7 @@ export type UserCreateWithoutWithdrawalsInput = {
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
 }
 
-export type UserUncheckedCreateWithoutWithdrawalsInput = {
+export type UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput = {
   id?: string
   name: string
   username?: string | null
@@ -8213,6 +8486,7 @@ export type UserUncheckedCreateWithoutWithdrawalsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -8283,6 +8557,744 @@ export type UserUncheckedCreateWithoutWithdrawalsInput = {
   verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCollectorWithdrawalRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCollectorWithdrawalRequestsInput, Prisma.UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput>
+}
+
+export type UserCreateWithoutReviewedCollectorWithdrawalsInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewedCollectorWithdrawalsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedCollectorWithdrawalsInput, Prisma.UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput>
+}
+
+export type UserUpsertWithoutCollectorWithdrawalRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCollectorWithdrawalRequestsInput, Prisma.UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCollectorWithdrawalRequestsInput, Prisma.UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCollectorWithdrawalRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCollectorWithdrawalRequestsInput, Prisma.UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput>
+}
+
+export type UserUpdateWithoutCollectorWithdrawalRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutReviewedCollectorWithdrawalsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedCollectorWithdrawalsInput, Prisma.UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedCollectorWithdrawalsInput, Prisma.UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedCollectorWithdrawalsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedCollectorWithdrawalsInput, Prisma.UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput>
+}
+
+export type UserUpdateWithoutReviewedCollectorWithdrawalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWithdrawalsInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWithdrawalsInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -8314,6 +9326,7 @@ export type UserUpdateWithoutWithdrawalsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -8384,6 +9397,8 @@ export type UserUpdateWithoutWithdrawalsInput = {
   verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -8399,6 +9414,7 @@ export type UserUncheckedUpdateWithoutWithdrawalsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -8469,6 +9485,8 @@ export type UserUncheckedUpdateWithoutWithdrawalsInput = {
   verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -8484,6 +9502,7 @@ export type UserCreateWithoutAskProfileInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -8554,6 +9573,8 @@ export type UserCreateWithoutAskProfileInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -8569,6 +9590,7 @@ export type UserUncheckedCreateWithoutAskProfileInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -8639,6 +9661,8 @@ export type UserUncheckedCreateWithoutAskProfileInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -8670,6 +9694,7 @@ export type UserUpdateWithoutAskProfileInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -8740,6 +9765,8 @@ export type UserUpdateWithoutAskProfileInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -8755,6 +9782,7 @@ export type UserUncheckedUpdateWithoutAskProfileInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -8825,6 +9853,8 @@ export type UserUncheckedUpdateWithoutAskProfileInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -8840,6 +9870,7 @@ export type UserCreateWithoutLeadProjectsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -8910,6 +9941,8 @@ export type UserCreateWithoutLeadProjectsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -8925,6 +9958,7 @@ export type UserUncheckedCreateWithoutLeadProjectsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -8995,6 +10029,8 @@ export type UserUncheckedCreateWithoutLeadProjectsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -9026,6 +10062,7 @@ export type UserUpdateWithoutLeadProjectsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -9096,6 +10133,8 @@ export type UserUpdateWithoutLeadProjectsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -9111,6 +10150,7 @@ export type UserUncheckedUpdateWithoutLeadProjectsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -9181,6 +10221,8 @@ export type UserUncheckedUpdateWithoutLeadProjectsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -9196,6 +10238,7 @@ export type UserCreateWithoutProjectMembershipsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -9266,6 +10309,8 @@ export type UserCreateWithoutProjectMembershipsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -9281,6 +10326,7 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -9351,6 +10397,8 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -9382,6 +10430,7 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -9452,6 +10501,8 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -9467,6 +10518,7 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -9537,6 +10589,8 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -9552,6 +10606,7 @@ export type UserCreateWithoutSentProjectInvitationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -9622,6 +10677,8 @@ export type UserCreateWithoutSentProjectInvitationsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -9637,6 +10694,7 @@ export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -9707,6 +10765,8 @@ export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -9738,6 +10798,7 @@ export type UserUpdateWithoutSentProjectInvitationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -9808,6 +10869,8 @@ export type UserUpdateWithoutSentProjectInvitationsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -9823,6 +10886,7 @@ export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -9893,6 +10957,8 @@ export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -9908,6 +10974,7 @@ export type UserCreateWithoutAssignedProjectTasksInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -9978,6 +11045,8 @@ export type UserCreateWithoutAssignedProjectTasksInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -9993,6 +11062,7 @@ export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -10063,6 +11133,8 @@ export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -10083,6 +11155,7 @@ export type UserCreateWithoutCreatedProjectTasksInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -10153,6 +11226,8 @@ export type UserCreateWithoutCreatedProjectTasksInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -10168,6 +11243,7 @@ export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -10238,6 +11314,8 @@ export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -10269,6 +11347,7 @@ export type UserUpdateWithoutAssignedProjectTasksInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -10339,6 +11418,8 @@ export type UserUpdateWithoutAssignedProjectTasksInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -10354,6 +11435,7 @@ export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -10424,6 +11506,8 @@ export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -10450,6 +11534,7 @@ export type UserUpdateWithoutCreatedProjectTasksInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -10520,6 +11605,8 @@ export type UserUpdateWithoutCreatedProjectTasksInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -10535,6 +11622,7 @@ export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -10605,6 +11693,8 @@ export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -10620,6 +11710,7 @@ export type UserCreateWithoutUploadedProjectFilesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -10690,6 +11781,8 @@ export type UserCreateWithoutUploadedProjectFilesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -10705,6 +11798,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -10775,6 +11869,8 @@ export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -10806,6 +11902,7 @@ export type UserUpdateWithoutUploadedProjectFilesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -10876,6 +11973,8 @@ export type UserUpdateWithoutUploadedProjectFilesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -10891,6 +11990,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -10961,6 +12061,8 @@ export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -10976,6 +12078,7 @@ export type UserCreateWithoutUploadedProjectFileVersionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -11046,6 +12149,8 @@ export type UserCreateWithoutUploadedProjectFileVersionsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -11061,6 +12166,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -11131,6 +12237,8 @@ export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -11162,6 +12270,7 @@ export type UserUpdateWithoutUploadedProjectFileVersionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -11232,6 +12341,8 @@ export type UserUpdateWithoutUploadedProjectFileVersionsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -11247,6 +12358,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -11317,6 +12429,8 @@ export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -11332,6 +12446,7 @@ export type UserCreateWithoutProjectNotesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -11402,6 +12517,8 @@ export type UserCreateWithoutProjectNotesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -11417,6 +12534,7 @@ export type UserUncheckedCreateWithoutProjectNotesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -11487,6 +12605,8 @@ export type UserUncheckedCreateWithoutProjectNotesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -11518,6 +12638,7 @@ export type UserUpdateWithoutProjectNotesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -11588,6 +12709,8 @@ export type UserUpdateWithoutProjectNotesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -11603,6 +12726,7 @@ export type UserUncheckedUpdateWithoutProjectNotesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -11673,6 +12797,8 @@ export type UserUncheckedUpdateWithoutProjectNotesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -11688,6 +12814,7 @@ export type UserCreateWithoutProjectLiteratureReferencesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -11758,6 +12885,8 @@ export type UserCreateWithoutProjectLiteratureReferencesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -11773,6 +12902,7 @@ export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -11843,6 +12973,8 @@ export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -11874,6 +13006,7 @@ export type UserUpdateWithoutProjectLiteratureReferencesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -11944,6 +13077,8 @@ export type UserUpdateWithoutProjectLiteratureReferencesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -11959,6 +13094,7 @@ export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -12029,6 +13165,8 @@ export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -12044,6 +13182,7 @@ export type UserCreateWithoutProjectDiscussionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -12114,6 +13253,8 @@ export type UserCreateWithoutProjectDiscussionsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -12129,6 +13270,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -12199,6 +13341,8 @@ export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -12230,6 +13374,7 @@ export type UserUpdateWithoutProjectDiscussionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -12300,6 +13445,8 @@ export type UserUpdateWithoutProjectDiscussionsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -12315,6 +13462,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -12385,6 +13533,8 @@ export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -12400,6 +13550,7 @@ export type UserCreateWithoutProjectDiscussionRepliesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -12470,6 +13621,8 @@ export type UserCreateWithoutProjectDiscussionRepliesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -12485,6 +13638,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -12555,6 +13709,8 @@ export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -12586,6 +13742,7 @@ export type UserUpdateWithoutProjectDiscussionRepliesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -12656,6 +13813,8 @@ export type UserUpdateWithoutProjectDiscussionRepliesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -12671,6 +13830,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -12741,6 +13901,8 @@ export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -12756,6 +13918,7 @@ export type UserCreateWithoutProjectDiscussionReactionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -12826,6 +13989,8 @@ export type UserCreateWithoutProjectDiscussionReactionsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -12841,6 +14006,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -12911,6 +14077,8 @@ export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -12942,6 +14110,7 @@ export type UserUpdateWithoutProjectDiscussionReactionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -13012,6 +14181,8 @@ export type UserUpdateWithoutProjectDiscussionReactionsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -13027,6 +14198,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -13097,6 +14269,8 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -13112,6 +14286,7 @@ export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -13182,6 +14357,8 @@ export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -13197,6 +14374,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -13267,6 +14445,8 @@ export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -13298,6 +14478,7 @@ export type UserUpdateWithoutProjectDiscussionReplyReactionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -13368,6 +14549,8 @@ export type UserUpdateWithoutProjectDiscussionReplyReactionsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -13383,6 +14566,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -13453,6 +14637,8 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -13468,6 +14654,7 @@ export type UserCreateWithoutProjectDecisionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -13538,6 +14725,8 @@ export type UserCreateWithoutProjectDecisionsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -13553,6 +14742,7 @@ export type UserUncheckedCreateWithoutProjectDecisionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -13623,6 +14813,8 @@ export type UserUncheckedCreateWithoutProjectDecisionsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -13654,6 +14846,7 @@ export type UserUpdateWithoutProjectDecisionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -13724,6 +14917,8 @@ export type UserUpdateWithoutProjectDecisionsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -13739,6 +14934,7 @@ export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -13809,6 +15005,8 @@ export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -13824,6 +15022,7 @@ export type UserCreateWithoutProjectActivitiesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -13894,6 +15093,8 @@ export type UserCreateWithoutProjectActivitiesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -13909,6 +15110,7 @@ export type UserUncheckedCreateWithoutProjectActivitiesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -13979,6 +15181,8 @@ export type UserUncheckedCreateWithoutProjectActivitiesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -14010,6 +15214,7 @@ export type UserUpdateWithoutProjectActivitiesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -14080,6 +15285,8 @@ export type UserUpdateWithoutProjectActivitiesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -14095,6 +15302,7 @@ export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -14165,6 +15373,8 @@ export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -14180,6 +15390,7 @@ export type UserCreateWithoutProjectChatMessagesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -14250,6 +15461,8 @@ export type UserCreateWithoutProjectChatMessagesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -14265,6 +15478,7 @@ export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -14335,6 +15549,8 @@ export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -14366,6 +15582,7 @@ export type UserUpdateWithoutProjectChatMessagesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -14436,6 +15653,8 @@ export type UserUpdateWithoutProjectChatMessagesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -14451,6 +15670,7 @@ export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -14521,6 +15741,8 @@ export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -14536,6 +15758,7 @@ export type UserCreateWithoutLinkedProjectStudiesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -14606,6 +15829,8 @@ export type UserCreateWithoutLinkedProjectStudiesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -14621,6 +15846,7 @@ export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -14691,6 +15917,8 @@ export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -14722,6 +15950,7 @@ export type UserUpdateWithoutLinkedProjectStudiesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -14792,6 +16021,8 @@ export type UserUpdateWithoutLinkedProjectStudiesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -14807,6 +16038,7 @@ export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -14877,6 +16109,8 @@ export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -14892,6 +16126,7 @@ export type UserCreateWithoutAiConversationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -14962,6 +16197,8 @@ export type UserCreateWithoutAiConversationsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -14977,6 +16214,7 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -15047,6 +16285,8 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -15078,6 +16318,7 @@ export type UserUpdateWithoutAiConversationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -15148,6 +16389,8 @@ export type UserUpdateWithoutAiConversationsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -15163,6 +16406,7 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -15233,6 +16477,8 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -15248,6 +16494,7 @@ export type UserCreateWithoutAiUsagesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -15318,6 +16565,8 @@ export type UserCreateWithoutAiUsagesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -15333,6 +16582,7 @@ export type UserUncheckedCreateWithoutAiUsagesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -15403,6 +16653,8 @@ export type UserUncheckedCreateWithoutAiUsagesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -15434,6 +16686,7 @@ export type UserUpdateWithoutAiUsagesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -15504,6 +16757,8 @@ export type UserUpdateWithoutAiUsagesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -15519,6 +16774,7 @@ export type UserUncheckedUpdateWithoutAiUsagesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -15589,6 +16845,8 @@ export type UserUncheckedUpdateWithoutAiUsagesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -15604,6 +16862,7 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -15674,6 +16933,8 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -15689,6 +16950,7 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -15759,6 +17021,8 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -15779,6 +17043,7 @@ export type UserCreateWithoutVerificationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -15849,6 +17114,8 @@ export type UserCreateWithoutVerificationsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -15864,6 +17131,7 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -15934,6 +17202,8 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -15965,6 +17235,7 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -16035,6 +17306,8 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -16050,6 +17323,7 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -16120,6 +17394,8 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -16146,6 +17422,7 @@ export type UserUpdateWithoutVerificationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -16216,6 +17493,8 @@ export type UserUpdateWithoutVerificationsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -16231,6 +17510,7 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -16301,6 +17581,8 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -16316,6 +17598,7 @@ export type UserCreateWithoutAssignedStudiesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -16386,6 +17669,8 @@ export type UserCreateWithoutAssignedStudiesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -16401,6 +17686,7 @@ export type UserUncheckedCreateWithoutAssignedStudiesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -16471,6 +17757,8 @@ export type UserUncheckedCreateWithoutAssignedStudiesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -16502,6 +17790,7 @@ export type UserUpdateWithoutAssignedStudiesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -16572,6 +17861,8 @@ export type UserUpdateWithoutAssignedStudiesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -16587,6 +17878,7 @@ export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -16657,6 +17949,8 @@ export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -16672,6 +17966,7 @@ export type UserCreateWithoutAssignedStudyParticipationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -16742,6 +18037,8 @@ export type UserCreateWithoutAssignedStudyParticipationsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -16757,6 +18054,7 @@ export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -16827,6 +18125,8 @@ export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -16858,6 +18158,7 @@ export type UserUpdateWithoutAssignedStudyParticipationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -16928,6 +18229,8 @@ export type UserUpdateWithoutAssignedStudyParticipationsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -16943,6 +18246,7 @@ export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -17013,6 +18317,8 @@ export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -17028,6 +18334,7 @@ export type UserCreateWithoutReceivedCollectorInvitationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -17098,6 +18405,8 @@ export type UserCreateWithoutReceivedCollectorInvitationsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -17113,6 +18422,7 @@ export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -17183,6 +18493,8 @@ export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -17203,6 +18515,7 @@ export type UserCreateWithoutSentCollectorInvitationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -17273,6 +18586,8 @@ export type UserCreateWithoutSentCollectorInvitationsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -17288,6 +18603,7 @@ export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -17358,6 +18674,8 @@ export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -17389,6 +18707,7 @@ export type UserUpdateWithoutReceivedCollectorInvitationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -17459,6 +18778,8 @@ export type UserUpdateWithoutReceivedCollectorInvitationsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -17474,6 +18795,7 @@ export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -17544,6 +18866,8 @@ export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -17570,6 +18894,7 @@ export type UserUpdateWithoutSentCollectorInvitationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -17640,6 +18965,8 @@ export type UserUpdateWithoutSentCollectorInvitationsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -17655,6 +18982,7 @@ export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -17725,6 +19053,8 @@ export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -17740,6 +19070,7 @@ export type UserCreateWithoutCollectorApplicationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -17810,6 +19141,8 @@ export type UserCreateWithoutCollectorApplicationsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -17825,6 +19158,7 @@ export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -17895,6 +19229,8 @@ export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -17926,6 +19262,7 @@ export type UserUpdateWithoutCollectorApplicationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -17996,6 +19333,8 @@ export type UserUpdateWithoutCollectorApplicationsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -18011,6 +19350,7 @@ export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -18081,6 +19421,8 @@ export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -18096,6 +19438,7 @@ export type UserCreateWithoutCollectionSessionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -18166,6 +19509,8 @@ export type UserCreateWithoutCollectionSessionsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -18181,6 +19526,7 @@ export type UserUncheckedCreateWithoutCollectionSessionsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -18251,6 +19597,8 @@ export type UserUncheckedCreateWithoutCollectionSessionsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -18282,6 +19630,7 @@ export type UserUpdateWithoutCollectionSessionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -18352,6 +19701,8 @@ export type UserUpdateWithoutCollectionSessionsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -18367,6 +19718,7 @@ export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -18437,6 +19789,8 @@ export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -18452,6 +19806,7 @@ export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -18522,6 +19877,8 @@ export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -18537,6 +19894,7 @@ export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -18607,6 +19965,8 @@ export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -18638,6 +19998,7 @@ export type UserUpdateWithoutVerifiedEthicsApprovalsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -18708,6 +20069,8 @@ export type UserUpdateWithoutVerifiedEthicsApprovalsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -18723,6 +20086,7 @@ export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -18793,6 +20157,8 @@ export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -18808,6 +20174,7 @@ export type UserCreateWithoutModerationReportsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -18878,6 +20245,8 @@ export type UserCreateWithoutModerationReportsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -18893,6 +20262,7 @@ export type UserUncheckedCreateWithoutModerationReportsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -18963,6 +20333,8 @@ export type UserUncheckedCreateWithoutModerationReportsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -18994,6 +20366,7 @@ export type UserUpdateWithoutModerationReportsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -19064,6 +20437,8 @@ export type UserUpdateWithoutModerationReportsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -19079,6 +20454,7 @@ export type UserUncheckedUpdateWithoutModerationReportsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -19149,6 +20525,8 @@ export type UserUncheckedUpdateWithoutModerationReportsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -19164,6 +20542,7 @@ export type UserCreateWithoutPlatformConsentRecordsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -19235,6 +20614,8 @@ export type UserCreateWithoutPlatformConsentRecordsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
@@ -19249,6 +20630,7 @@ export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -19320,6 +20702,8 @@ export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
@@ -19350,6 +20734,7 @@ export type UserUpdateWithoutPlatformConsentRecordsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -19421,6 +20806,8 @@ export type UserUpdateWithoutPlatformConsentRecordsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
@@ -19435,6 +20822,7 @@ export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -19506,6 +20894,8 @@ export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
@@ -19520,6 +20910,7 @@ export type UserCreateWithoutAcademyProgressInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -19591,6 +20982,8 @@ export type UserCreateWithoutAcademyProgressInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
@@ -19605,6 +20998,7 @@ export type UserUncheckedCreateWithoutAcademyProgressInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -19676,6 +21070,8 @@ export type UserUncheckedCreateWithoutAcademyProgressInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
@@ -19706,6 +21102,7 @@ export type UserUpdateWithoutAcademyProgressInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -19777,6 +21174,8 @@ export type UserUpdateWithoutAcademyProgressInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
@@ -19791,6 +21190,7 @@ export type UserUncheckedUpdateWithoutAcademyProgressInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -19862,6 +21262,8 @@ export type UserUncheckedUpdateWithoutAcademyProgressInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
@@ -19876,6 +21278,7 @@ export type UserCreateWithoutAcademyQuizAttemptsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -19947,6 +21350,8 @@ export type UserCreateWithoutAcademyQuizAttemptsInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
@@ -19961,6 +21366,7 @@ export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -20032,6 +21438,8 @@ export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
@@ -20062,6 +21470,7 @@ export type UserUpdateWithoutAcademyQuizAttemptsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -20133,6 +21542,8 @@ export type UserUpdateWithoutAcademyQuizAttemptsInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
@@ -20147,6 +21558,7 @@ export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -20218,6 +21630,8 @@ export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
@@ -20232,6 +21646,7 @@ export type UserCreateWithoutAcademyNotesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -20303,6 +21718,8 @@ export type UserCreateWithoutAcademyNotesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -20317,6 +21734,7 @@ export type UserUncheckedCreateWithoutAcademyNotesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -20388,6 +21806,8 @@ export type UserUncheckedCreateWithoutAcademyNotesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -20418,6 +21838,7 @@ export type UserUpdateWithoutAcademyNotesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -20489,6 +21910,8 @@ export type UserUpdateWithoutAcademyNotesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -20503,6 +21926,7 @@ export type UserUncheckedUpdateWithoutAcademyNotesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -20574,6 +21998,8 @@ export type UserUncheckedUpdateWithoutAcademyNotesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -20588,6 +22014,7 @@ export type UserCreateWithoutAcademyCertificatesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -20659,6 +22086,8 @@ export type UserCreateWithoutAcademyCertificatesInput = {
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
@@ -20673,6 +22102,7 @@ export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
   passwordHash: string
   role?: $Enums.UserRole
   phone?: string | null
+  telebirrNumber?: string | null
   institution?: string | null
   fieldOfStudy?: string | null
   yearOfStudy?: number | null
@@ -20744,6 +22174,8 @@ export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
@@ -20774,6 +22206,7 @@ export type UserUpdateWithoutAcademyCertificatesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -20845,6 +22278,8 @@ export type UserUpdateWithoutAcademyCertificatesInput = {
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
@@ -20859,6 +22294,7 @@ export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -20930,6 +22366,8 @@ export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
@@ -20987,6 +22425,8 @@ export type UserCountOutputType = {
   reviewedVerifications: number
   verifications: number
   withdrawals: number
+  collectorWithdrawalRequests: number
+  reviewedCollectorWithdrawals: number
   platformConsentRecords: number
   academyProgress: number
   academyQuizAttempts: number
@@ -21040,6 +22480,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   reviewedVerifications?: boolean | UserCountOutputTypeCountReviewedVerificationsArgs
   verifications?: boolean | UserCountOutputTypeCountVerificationsArgs
   withdrawals?: boolean | UserCountOutputTypeCountWithdrawalsArgs
+  collectorWithdrawalRequests?: boolean | UserCountOutputTypeCountCollectorWithdrawalRequestsArgs
+  reviewedCollectorWithdrawals?: boolean | UserCountOutputTypeCountReviewedCollectorWithdrawalsArgs
   platformConsentRecords?: boolean | UserCountOutputTypeCountPlatformConsentRecordsArgs
   academyProgress?: boolean | UserCountOutputTypeCountAcademyProgressArgs
   academyQuizAttempts?: boolean | UserCountOutputTypeCountAcademyQuizAttemptsArgs
@@ -21375,6 +22817,20 @@ export type UserCountOutputTypeCountWithdrawalsArgs<ExtArgs extends runtime.Type
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountCollectorWithdrawalRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CollectorWithdrawalRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedCollectorWithdrawalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CollectorWithdrawalRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountPlatformConsentRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PlatformConsentRecordWhereInput
 }
@@ -21416,6 +22872,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   passwordHash?: boolean
   role?: boolean
   phone?: boolean
+  telebirrNumber?: boolean
   institution?: boolean
   fieldOfStudy?: boolean
   yearOfStudy?: boolean
@@ -21487,6 +22944,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   wallet?: boolean | Prisma.User$walletArgs<ExtArgs>
   ledgerAccount?: boolean | Prisma.User$ledgerAccountArgs<ExtArgs>
   withdrawals?: boolean | Prisma.User$withdrawalsArgs<ExtArgs>
+  collectorWithdrawalRequests?: boolean | Prisma.User$collectorWithdrawalRequestsArgs<ExtArgs>
+  reviewedCollectorWithdrawals?: boolean | Prisma.User$reviewedCollectorWithdrawalsArgs<ExtArgs>
   platformConsentRecords?: boolean | Prisma.User$platformConsentRecordsArgs<ExtArgs>
   academyProgress?: boolean | Prisma.User$academyProgressArgs<ExtArgs>
   academyQuizAttempts?: boolean | Prisma.User$academyQuizAttemptsArgs<ExtArgs>
@@ -21503,6 +22962,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   role?: boolean
   phone?: boolean
+  telebirrNumber?: boolean
   institution?: boolean
   fieldOfStudy?: boolean
   yearOfStudy?: boolean
@@ -21536,6 +22996,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   role?: boolean
   phone?: boolean
+  telebirrNumber?: boolean
   institution?: boolean
   fieldOfStudy?: boolean
   yearOfStudy?: boolean
@@ -21569,6 +23030,7 @@ export type UserSelectScalar = {
   passwordHash?: boolean
   role?: boolean
   phone?: boolean
+  telebirrNumber?: boolean
   institution?: boolean
   fieldOfStudy?: boolean
   yearOfStudy?: boolean
@@ -21594,7 +23056,7 @@ export type UserSelectScalar = {
   privacyAcceptedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "passwordHash" | "role" | "phone" | "institution" | "fieldOfStudy" | "yearOfStudy" | "createdAt" | "updatedAt" | "avatarUrl" | "bio" | "isVerified" | "faydaVerified" | "faydaFanHash" | "faydaVerifiedAt" | "verificationCode" | "verificationCodeExpiresAt" | "termsAcceptedVersion" | "termsAcceptedAt" | "charterAcceptedVersion" | "charterAcceptedAt" | "codeOfConductAcceptedVersion" | "codeOfConductAcceptedAt" | "dpaAcceptedVersion" | "dpaAcceptedAt" | "privacyNoticeVersion" | "privacyAcceptedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "passwordHash" | "role" | "phone" | "telebirrNumber" | "institution" | "fieldOfStudy" | "yearOfStudy" | "createdAt" | "updatedAt" | "avatarUrl" | "bio" | "isVerified" | "faydaVerified" | "faydaFanHash" | "faydaVerifiedAt" | "verificationCode" | "verificationCodeExpiresAt" | "termsAcceptedVersion" | "termsAcceptedAt" | "charterAcceptedVersion" | "charterAcceptedAt" | "codeOfConductAcceptedVersion" | "codeOfConductAcceptedAt" | "dpaAcceptedVersion" | "dpaAcceptedAt" | "privacyNoticeVersion" | "privacyAcceptedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   aiConversations?: boolean | Prisma.User$aiConversationsArgs<ExtArgs>
   aiUsages?: boolean | Prisma.User$aiUsagesArgs<ExtArgs>
@@ -21644,6 +23106,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   wallet?: boolean | Prisma.User$walletArgs<ExtArgs>
   ledgerAccount?: boolean | Prisma.User$ledgerAccountArgs<ExtArgs>
   withdrawals?: boolean | Prisma.User$withdrawalsArgs<ExtArgs>
+  collectorWithdrawalRequests?: boolean | Prisma.User$collectorWithdrawalRequestsArgs<ExtArgs>
+  reviewedCollectorWithdrawals?: boolean | Prisma.User$reviewedCollectorWithdrawalsArgs<ExtArgs>
   platformConsentRecords?: boolean | Prisma.User$platformConsentRecordsArgs<ExtArgs>
   academyProgress?: boolean | Prisma.User$academyProgressArgs<ExtArgs>
   academyQuizAttempts?: boolean | Prisma.User$academyQuizAttemptsArgs<ExtArgs>
@@ -21705,6 +23169,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     wallet: Prisma.$WalletPayload<ExtArgs> | null
     ledgerAccount: Prisma.$LedgerAccountPayload<ExtArgs> | null
     withdrawals: Prisma.$WithdrawalPayload<ExtArgs>[]
+    collectorWithdrawalRequests: Prisma.$CollectorWithdrawalRequestPayload<ExtArgs>[]
+    reviewedCollectorWithdrawals: Prisma.$CollectorWithdrawalRequestPayload<ExtArgs>[]
     platformConsentRecords: Prisma.$PlatformConsentRecordPayload<ExtArgs>[]
     academyProgress: Prisma.$AcademyProgressPayload<ExtArgs>[]
     academyQuizAttempts: Prisma.$AcademyQuizAttemptPayload<ExtArgs>[]
@@ -21719,6 +23185,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     passwordHash: string
     role: $Enums.UserRole
     phone: string | null
+    telebirrNumber: string | null
     institution: string | null
     fieldOfStudy: string | null
     yearOfStudy: number | null
@@ -22184,6 +23651,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   wallet<T extends Prisma.User$walletArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$walletArgs<ExtArgs>>): Prisma.Prisma__WalletClient<runtime.Types.Result.GetResult<Prisma.$WalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   ledgerAccount<T extends Prisma.User$ledgerAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ledgerAccountArgs<ExtArgs>>): Prisma.Prisma__LedgerAccountClient<runtime.Types.Result.GetResult<Prisma.$LedgerAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   withdrawals<T extends Prisma.User$withdrawalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$withdrawalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WithdrawalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  collectorWithdrawalRequests<T extends Prisma.User$collectorWithdrawalRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$collectorWithdrawalRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollectorWithdrawalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedCollectorWithdrawals<T extends Prisma.User$reviewedCollectorWithdrawalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedCollectorWithdrawalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollectorWithdrawalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   platformConsentRecords<T extends Prisma.User$platformConsentRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$platformConsentRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformConsentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   academyProgress<T extends Prisma.User$academyProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$academyProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademyProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   academyQuizAttempts<T extends Prisma.User$academyQuizAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$academyQuizAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademyQuizAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -22225,6 +23694,7 @@ export interface UserFieldRefs {
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
+  readonly telebirrNumber: Prisma.FieldRef<"User", 'String'>
   readonly institution: Prisma.FieldRef<"User", 'String'>
   readonly fieldOfStudy: Prisma.FieldRef<"User", 'String'>
   readonly yearOfStudy: Prisma.FieldRef<"User", 'Int'>
@@ -23775,6 +25245,54 @@ export type User$withdrawalsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.WithdrawalScalarFieldEnum | Prisma.WithdrawalScalarFieldEnum[]
+}
+
+/**
+ * User.collectorWithdrawalRequests
+ */
+export type User$collectorWithdrawalRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CollectorWithdrawalRequest
+   */
+  select?: Prisma.CollectorWithdrawalRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CollectorWithdrawalRequest
+   */
+  omit?: Prisma.CollectorWithdrawalRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CollectorWithdrawalRequestInclude<ExtArgs> | null
+  where?: Prisma.CollectorWithdrawalRequestWhereInput
+  orderBy?: Prisma.CollectorWithdrawalRequestOrderByWithRelationInput | Prisma.CollectorWithdrawalRequestOrderByWithRelationInput[]
+  cursor?: Prisma.CollectorWithdrawalRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CollectorWithdrawalRequestScalarFieldEnum | Prisma.CollectorWithdrawalRequestScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedCollectorWithdrawals
+ */
+export type User$reviewedCollectorWithdrawalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CollectorWithdrawalRequest
+   */
+  select?: Prisma.CollectorWithdrawalRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CollectorWithdrawalRequest
+   */
+  omit?: Prisma.CollectorWithdrawalRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CollectorWithdrawalRequestInclude<ExtArgs> | null
+  where?: Prisma.CollectorWithdrawalRequestWhereInput
+  orderBy?: Prisma.CollectorWithdrawalRequestOrderByWithRelationInput | Prisma.CollectorWithdrawalRequestOrderByWithRelationInput[]
+  cursor?: Prisma.CollectorWithdrawalRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CollectorWithdrawalRequestScalarFieldEnum | Prisma.CollectorWithdrawalRequestScalarFieldEnum[]
 }
 
 /**

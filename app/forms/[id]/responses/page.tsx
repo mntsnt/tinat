@@ -17,8 +17,10 @@ import {
   PlayCircle,
   Search,
   HelpCircle,
+  QrCode,
 } from "lucide-react";
 import { Button, ButtonLink } from "../../../components/ui/Button";
+import { QrCodeModal } from "../../../components/ui/QrCodeModal";
 import { Badge } from "../../../components/ui/Badge";
 import { Card, CardContent } from "../../../components/ui/Card";
 
@@ -70,6 +72,7 @@ export default function FormResponsesPage({
   const [copiedLink, setCopiedLink] = useState(false);
   const [toggling, setToggling] = useState(false);
   const [search, setSearch] = useState("");
+  const [qrOpen, setQrOpen] = useState(false);
 
   useEffect(() => {
     fetchData();
@@ -226,6 +229,16 @@ export default function FormResponsesPage({
                 Copy Link
               </>
             )}
+          </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setQrOpen(true)}
+            className="text-xs gap-1"
+          >
+            <QrCode className="h-3.5 w-3.5 text-emerald-600" />
+            QR Code
           </Button>
 
           {/* Export to Excel */}
@@ -554,6 +567,15 @@ export default function FormResponsesPage({
           </div>
         </div>
       )}
+      <QrCodeModal
+        isOpen={qrOpen}
+        onClose={() => setQrOpen(false)}
+        url={typeof window !== "undefined" ? `${window.location.origin}/f/${formId}` : `/f/${formId}`}
+        title={form.title}
+        badgeText="Tinat Form"
+        subtitle="Scan this QR code to open and answer this form."
+        filenamePrefix={`form-${formId.slice(0, 8)}`}
+      />
     </div>
   );
 }

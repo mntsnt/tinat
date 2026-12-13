@@ -541,6 +541,23 @@ export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedBoolNullableFilter<$PrismaModel>
 }
 
+export type EnumCollectorWithdrawalStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollectorWithdrawalStatus | Prisma.EnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollectorWithdrawalStatus[] | Prisma.ListEnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollectorWithdrawalStatus[] | Prisma.ListEnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollectorWithdrawalStatusFilter<$PrismaModel> | $Enums.CollectorWithdrawalStatus
+}
+
+export type EnumCollectorWithdrawalStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollectorWithdrawalStatus | Prisma.EnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollectorWithdrawalStatus[] | Prisma.ListEnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollectorWithdrawalStatus[] | Prisma.ListEnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollectorWithdrawalStatusWithAggregatesFilter<$PrismaModel> | $Enums.CollectorWithdrawalStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCollectorWithdrawalStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCollectorWithdrawalStatusFilter<$PrismaModel>
+}
+
 export type EnumWithdrawalStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.WithdrawalStatus | Prisma.EnumWithdrawalStatusFieldRefInput<$PrismaModel>
   in?: $Enums.WithdrawalStatus[] | Prisma.ListEnumWithdrawalStatusFieldRefInput<$PrismaModel>
@@ -1455,6 +1472,23 @@ export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedBoolNullableFilter<$PrismaModel>
   _max?: Prisma.NestedBoolNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumCollectorWithdrawalStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollectorWithdrawalStatus | Prisma.EnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollectorWithdrawalStatus[] | Prisma.ListEnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollectorWithdrawalStatus[] | Prisma.ListEnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollectorWithdrawalStatusFilter<$PrismaModel> | $Enums.CollectorWithdrawalStatus
+}
+
+export type NestedEnumCollectorWithdrawalStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollectorWithdrawalStatus | Prisma.EnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollectorWithdrawalStatus[] | Prisma.ListEnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollectorWithdrawalStatus[] | Prisma.ListEnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollectorWithdrawalStatusWithAggregatesFilter<$PrismaModel> | $Enums.CollectorWithdrawalStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCollectorWithdrawalStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCollectorWithdrawalStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumWithdrawalStatusFilter<$PrismaModel = never> = {

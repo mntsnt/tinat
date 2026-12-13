@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ClipboardList, CheckCircle, ChevronRight, Bell, ShieldCheck, Banknote, Wallet, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { CollectorWithdrawalsPanel } from "@/app/collector/components/CollectorWithdrawalsPanel";
 
 export default function CollectorDashboardPage() {
   const router = useRouter();
@@ -163,6 +164,8 @@ export default function CollectorDashboardPage() {
       </div>
 
       <div className="grid gap-6">
+        <CollectorWithdrawalsPanel onUpdated={() => void fetchData()} />
+
         {/* Invitations */}
         {invitations.length > 0 && (
           <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 rounded-md p-5">

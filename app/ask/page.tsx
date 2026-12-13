@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { ensureDefaultAskSession } from "@/lib/askSessions";
 import { AskDashboardClient } from "./components/AskDashboardClient";
 import {
   Sparkles,
@@ -57,24 +58,41 @@ export default async function AskPage() {
         archived: 0,
         public: 0,
       };
+      let initialSessions: Array<{
+        id: string;
+        title: string;
+        slug: string;
+        description: string | null;
+        isActive: boolean;
+        isDefault: boolean;
+        counts: { unanswered: number; answered: number; archived: number; total: number };
+      }> = [];
 
       if (user.askProfile) {
-        const [unanswered, answered, archived, pub] = await Promise.all([
+        const { sessions, defaultSession } = await ensureDefaultAskSession(user.askProfile.id);
+
+        const [unanswered, answered, archived, pub, sessionCounts] = await Promise.all([
           prisma.askQuestion.count({
-            where: { profileId: user.askProfile.id, status: "UNANSWERED" },
+            where: { profileId: user.askProfile.id, sessionId: defaultSession.id, status: "UNANSWERED" },
           }),
           prisma.askQuestion.count({
-            where: { profileId: user.askProfile.id, status: "ANSWERED" },
+            where: { profileId: user.askProfile.id, sessionId: defaultSession.id, status: "ANSWERED" },
           }),
           prisma.askQuestion.count({
-            where: { profileId: user.askProfile.id, status: "ARCHIVED" },
+            where: { profileId: user.askProfile.id, sessionId: defaultSession.id, status: "ARCHIVED" },
           }),
           prisma.askQuestion.count({
             where: {
               profileId: user.askProfile.id,
+              sessionId: defaultSession.id,
               status: "ANSWERED",
               isPublic: true,
             },
+          }),
+          prisma.askQuestion.groupBy({
+            by: ["sessionId", "status"],
+            where: { profileId: user.askProfile.id, status: { not: "DELETED" } },
+            _count: { _all: true },
           }),
         ]);
 
@@ -85,12 +103,34 @@ export default async function AskPage() {
           archived,
           public: pub,
         };
+
+        initialSessions = sessions.map((s) => {
+          const rows = sessionCounts.filter((c) => c.sessionId === s.id);
+          const su = rows.find((r) => r.status === "UNANSWERED")?._count._all ?? 0;
+          const sa = rows.find((r) => r.status === "ANSWERED")?._count._all ?? 0;
+          const sr = rows.find((r) => r.status === "ARCHIVED")?._count._all ?? 0;
+          return {
+            id: s.id,
+            title: s.title,
+            slug: s.slug,
+            description: s.description,
+            isActive: s.isActive,
+            isDefault: s.isDefault,
+            counts: {
+              unanswered: su,
+              answered: sa,
+              archived: sr,
+              total: su + sa + sr,
+            },
+          };
+        });
       }
 
       return (
         <AskDashboardClient
           initialProfile={user.askProfile}
           initialStats={stats}
+          initialSessions={initialSessions}
           user={{
             name: user.name,
             username: user.username,

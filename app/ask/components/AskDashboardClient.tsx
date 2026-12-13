@@ -27,9 +27,28 @@ import {
   X,
   Smartphone,
   ShieldCheck,
+  QrCode,
+  FolderPlus,
+  CheckCheck,
 } from "lucide-react";
 import { QuestionDeckModal, DeckTheme } from "./QuestionDeckModal";
+import { QrCodeModal } from "../../components/ui/QrCodeModal";
 import { useConfirm } from "../../components/ui/ConfirmDialog";
+
+interface AskSessionItem {
+  id: string;
+  title: string;
+  slug: string;
+  description: string | null;
+  isActive: boolean;
+  isDefault: boolean;
+  counts?: {
+    unanswered: number;
+    answered: number;
+    archived: number;
+    total: number;
+  };
+}
 
 interface AskProfile {
   id: string;
@@ -64,6 +83,7 @@ interface Stats {
 interface AskDashboardClientProps {
   initialProfile: AskProfile | null;
   initialStats: Stats;
+  initialSessions?: AskSessionItem[];
   user: {
     name: string;
     username?: string | null;
@@ -95,14 +115,30 @@ function formatRelativeTime(dateStr: string): string {
 export function AskDashboardClient({
   initialProfile,
   initialStats,
+  initialSessions = [],
   user,
 }: AskDashboardClientProps) {
   const { confirm, alert } = useConfirm();
   const [profile, setProfile] = useState<AskProfile | null>(initialProfile);
   const [stats, setStats] = useState<Stats>(initialStats);
+  const [sessions, setSessions] = useState<AskSessionItem[]>(initialSessions);
+  const [selectedSessionId, setSelectedSessionId] = useState<string>(
+    () => initialSessions.find((s) => s.isDefault)?.id || initialSessions[0]?.id || "all"
+  );
   const [tab, setTab] = useState<"unanswered" | "answered" | "archived">("unanswered");
   const [questions, setQuestions] = useState<QuestionItem[]>([]);
   const [loadingQuestions, setLoadingQuestions] = useState(false);
+
+  // Session creation modal
+  const [newSessionModalOpen, setNewSessionModalOpen] = useState(false);
+  const [newSessionTitle, setNewSessionTitle] = useState("");
+  const [newSessionDesc, setNewSessionDesc] = useState("");
+  const [newSessionDefault, setNewSessionDefault] = useState(true);
+  const [creatingSession, setCreatingSession] = useState(false);
+  const [sessionError, setSessionError] = useState<string | null>(null);
+
+  // QR modal state
+  const [qrOpen, setQrOpen] = useState(false);
 
   // Setup Profile State (for initial creation)
   const defaultSlug = (user.username || user.name || user.email.split("@")[0])
@@ -139,14 +175,40 @@ export function AskDashboardClient({
 
   useEffect(() => {
     if (profileId) {
-      fetchQuestions(tab);
+      fetchQuestions(tab, selectedSessionId);
     }
-  }, [profileId, tab]);
+  }, [profileId, tab, selectedSessionId]);
 
-  async function fetchQuestions(currentTab: "unanswered" | "answered" | "archived") {
+  async function refreshSessions(preferredId?: string) {
+    try {
+      const res = await fetch("/api/ask/sessions");
+      if (res.ok) {
+        const data = await res.json();
+        const nextList: AskSessionItem[] = data.sessions || [];
+        setSessions(nextList);
+        if (preferredId) {
+          setSelectedSessionId(preferredId);
+        } else if (
+          selectedSessionId !== "all" &&
+          !nextList.some((s) => s.id === selectedSessionId)
+        ) {
+          setSelectedSessionId(nextList.find((s) => s.isDefault)?.id || nextList[0]?.id || "all");
+        }
+      }
+    } catch (err) {
+      console.error("Error refreshing sessions:", err);
+    }
+  }
+
+  async function fetchQuestions(
+    currentTab: "unanswered" | "answered" | "archived",
+    sessId: string = selectedSessionId
+  ) {
     setLoadingQuestions(true);
     try {
-      const res = await fetch(`/api/ask/questions?tab=${currentTab}`);
+      const params = new URLSearchParams({ tab: currentTab });
+      if (sessId && sessId !== "all") params.set("sessionId", sessId);
+      const res = await fetch(`/api/ask/questions?${params.toString()}`);
       const data = await res.json();
       if (res.ok) {
         setQuestions(data.questions || []);
@@ -186,6 +248,7 @@ export function AskDashboardClient({
       }
 
       setProfile(data.profile);
+      await refreshSessions();
     } catch (err: any) {
       setSetupError(err.message || "Failed to create Ask profile.");
     } finally {
@@ -336,12 +399,110 @@ export function AskDashboardClient({
     }
   }
 
-  const askUrl =
+  async function handleCreateSession(e: React.FormEvent) {
+    e.preventDefault();
+    if (newSessionTitle.trim().length < 2) return;
+    setCreatingSession(true);
+    setSessionError(null);
+    try {
+      const res = await fetch("/api/ask/sessions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: newSessionTitle.trim(),
+          description: newSessionDesc.trim() || null,
+          makeDefault: newSessionDefault,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to create session.");
+      setNewSessionTitle("");
+      setNewSessionDesc("");
+      setNewSessionModalOpen(false);
+      await refreshSessions(data.session?.id);
+    } catch (err: any) {
+      setSessionError(err.message || "Failed to create session.");
+    } finally {
+      setCreatingSession(false);
+    }
+  }
+
+  async function handleSetDefaultSession(sessionId: string) {
+    try {
+      const res = await fetch("/api/ask/sessions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, isDefault: true, isActive: true }),
+      });
+      if (res.ok) {
+        await refreshSessions(sessionId);
+      }
+    } catch (err) {
+      console.error("Failed to switch default session:", err);
+    }
+  }
+
+  async function handleToggleSessionActive(sess: AskSessionItem) {
+    try {
+      const res = await fetch("/api/ask/sessions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: sess.id, isActive: !sess.isActive }),
+      });
+      if (res.ok) {
+        await refreshSessions(selectedSessionId);
+      }
+    } catch (err) {
+      console.error("Failed to toggle session:", err);
+    }
+  }
+
+  async function handleDeleteSession(sess: AskSessionItem) {
+    const ok = await confirm({
+      title: "Delete Session",
+      message: `Delete session "${sess.title}" and its questions?`,
+      confirmText: "Delete Session",
+      variant: "danger",
+    });
+    if (!ok) return;
+    try {
+      const res = await fetch(`/api/ask/sessions?sessionId=${encodeURIComponent(sess.id)}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        await alert({
+          title: "Cannot Delete Session",
+          message: data.error || "Failed to delete session.",
+          variant: "warning",
+        });
+        return;
+      }
+      await refreshSessions();
+    } catch (err) {
+      console.error("Failed to delete session:", err);
+    }
+  }
+
+  const activeSelectedSession =
+    sessions.find((s) => s.id === selectedSessionId) ||
+    sessions.find((s) => s.isDefault) ||
+    null;
+
+  const baseAskUrl =
     profile && typeof window !== "undefined"
       ? `${window.location.origin}/ask/${profile.username}`
       : profile
-      ? `tinat.et/ask/${profile.username}`
+      ? `https://tinat.et/ask/${profile.username}`
       : "";
+
+  const askUrl =
+    baseAskUrl &&
+    activeSelectedSession &&
+    !activeSelectedSession.isDefault &&
+    selectedSessionId !== "all"
+      ? `${baseAskUrl}?session=${encodeURIComponent(activeSelectedSession.slug)}`
+      : baseAskUrl;
 
   async function handleCopyLink() {
     if (!askUrl) return;
@@ -567,9 +728,17 @@ export function AskDashboardClient({
             )}
           </div>
 
-          {/* Social Share Pills */}
+          {/* Social Share Pills + QR Code */}
           <div className="flex flex-wrap items-center gap-1.5 shrink-0">
             <span className="text-[11px] text-muted-foreground mr-1">Share:</span>
+            <button
+              type="button"
+              onClick={() => setQrOpen(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 transition-colors shrink-0"
+            >
+              <QrCode className="w-3 h-3" />
+              QR Code
+            </button>
             <a
               href={`https://t.me/share/url?url=${encodeURIComponent(
                 askUrl
@@ -601,6 +770,115 @@ export function AskDashboardClient({
               X / Twitter
             </a>
           </div>
+        </div>
+      </div>
+
+      {/* 1.5 Ask Sessions Bar */}
+      <div className="rounded-md border border-border/80 bg-card p-3.5 sm:p-4 shadow-2xs space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Ask Sessions
+            </h2>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Switch sessions or create a new Q&amp;A session for a class, seminar, or cohort.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSessionError(null);
+              setNewSessionModalOpen(true);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors"
+          >
+            <FolderPlus className="w-3.5 h-3.5" />
+            New Session
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {sessions.map((sess) => {
+            const isViewing = selectedSessionId === sess.id;
+            return (
+              <div
+                key={sess.id}
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs transition-all ${
+                  isViewing
+                    ? "border-emerald-600 bg-emerald-500/10 text-foreground font-semibold"
+                    : "border-border bg-background text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedSessionId(sess.id)}
+                  className="flex items-center gap-1.5 text-left"
+                >
+                  <span>{sess.title}</span>
+                  {sess.isDefault && (
+                    <span className="rounded-sm bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
+                      Live
+                    </span>
+                  )}
+                  {!sess.isActive && (
+                    <span className="rounded-sm bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700 dark:text-amber-300">
+                      Paused
+                    </span>
+                  )}
+                  {sess.counts && (
+                    <span className="font-mono text-[10px] opacity-70">
+                      ({sess.counts.total})
+                    </span>
+                  )}
+                </button>
+
+                {!sess.isDefault && (
+                  <button
+                    type="button"
+                    onClick={() => handleSetDefaultSession(sess.id)}
+                    title="Make this the live session on your public Ask link"
+                    className="ml-1 rounded-sm px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/15"
+                  >
+                    Set Live
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => handleToggleSessionActive(sess)}
+                  title={sess.isActive ? "Pause session" : "Resume session"}
+                  className="rounded-sm p-0.5 text-muted-foreground hover:text-foreground"
+                >
+                  <Power className="w-3 h-3" />
+                </button>
+
+                {sessions.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteSession(sess)}
+                    title="Delete session"
+                    className="rounded-sm p-0.5 text-muted-foreground hover:text-destructive"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </button>
+                )}
+              </div>
+            );
+          })}
+
+          {sessions.length > 1 && (
+            <button
+              type="button"
+              onClick={() => setSelectedSessionId("all")}
+              className={`rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
+                selectedSessionId === "all"
+                  ? "border-emerald-600 bg-emerald-500/10 font-semibold text-foreground"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              All Sessions
+            </button>
+          )}
         </div>
       </div>
 
@@ -998,6 +1276,105 @@ export function AskDashboardClient({
                   className="px-4 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
                 >
                   {isSavingProfile ? "Saving..." : "Save Settings"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+      {/* 6. QR Code Modal */}
+      <QrCodeModal
+        isOpen={qrOpen}
+        onClose={() => setQrOpen(false)}
+        url={askUrl}
+        title={
+          activeSelectedSession
+            ? `${profile.displayName || profile.username} — ${activeSelectedSession.title}`
+            : profile.displayName || profile.username
+        }
+        badgeText="Tinat Ask"
+        subtitle="Scan to send a confidential question in this Ask session."
+        filenamePrefix={`ask-${profile.username}-${activeSelectedSession?.slug || "general"}`}
+      />
+
+      {/* 7. Create New Ask Session Modal */}
+      {newSessionModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-3">
+          <div className="w-full max-w-md rounded-md border border-border bg-card p-5 sm:p-6 shadow-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <h3 className="text-sm font-bold text-foreground">Create New Ask Session</h3>
+              <button
+                type="button"
+                onClick={() => setNewSessionModalOpen(false)}
+                className="p-1 rounded-md text-muted-foreground hover:bg-muted"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateSession} className="space-y-3.5">
+              <div>
+                <label className="text-xs font-semibold text-foreground block mb-1">
+                  Session Title
+                </label>
+                <input
+                  type="text"
+                  value={newSessionTitle}
+                  onChange={(e) => setNewSessionTitle(e.target.value)}
+                  placeholder="e.g. Epidemiology Lecture Q&A / Community Feedback"
+                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  required
+                  maxLength={80}
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-foreground block mb-1">
+                  Prompt / Context (Optional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={newSessionDesc}
+                  onChange={(e) => setNewSessionDesc(e.target.value)}
+                  placeholder="Short note shown above the question box for this session."
+                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
+                  maxLength={200}
+                />
+              </div>
+
+              <label className="flex items-center justify-between p-3 rounded-md border border-border/80 bg-muted/20 cursor-pointer">
+                <div>
+                  <p className="text-xs font-semibold text-foreground">Set as Live Public Session</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    Visitors opening /ask/{profile.username} will land on this session.
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={newSessionDefault}
+                  onChange={(e) => setNewSessionDefault(e.target.checked)}
+                  className="h-4 w-4 rounded accent-emerald-600"
+                />
+              </label>
+
+              {sessionError && (
+                <p className="text-xs text-destructive font-medium">{sessionError}</p>
+              )}
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
+                <button
+                  type="button"
+                  onClick={() => setNewSessionModalOpen(false)}
+                  className="px-3.5 py-1.5 rounded-md border border-border text-xs text-muted-foreground hover:text-foreground"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={creatingSession || newSessionTitle.trim().length < 2}
+                  className="px-4 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
+                >
+                  {creatingSession ? "Creating..." : "Create Session"}
                 </button>
               </div>
             </form>

@@ -423,8 +423,10 @@ export const ModelName = {
   CollectorFundingVerification: 'CollectorFundingVerification',
   VerifyEtWebhookEvent: 'VerifyEtWebhookEvent',
   CollectorPayout: 'CollectorPayout',
+  CollectorWithdrawalRequest: 'CollectorWithdrawalRequest',
   Withdrawal: 'Withdrawal',
   AskProfile: 'AskProfile',
+  AskSession: 'AskSession',
   AskQuestion: 'AskQuestion',
   ResearchProject: 'ResearchProject',
   ProjectMember: 'ProjectMember',
@@ -482,7 +484,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "withdrawal" | "askProfile" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
+    modelProps: "user" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2410,6 +2412,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CollectorWithdrawalRequest: {
+      payload: Prisma.$CollectorWithdrawalRequestPayload<ExtArgs>
+      fields: Prisma.CollectorWithdrawalRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CollectorWithdrawalRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CollectorWithdrawalRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.CollectorWithdrawalRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CollectorWithdrawalRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload>
+        }
+        findMany: {
+          args: Prisma.CollectorWithdrawalRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload>[]
+        }
+        create: {
+          args: Prisma.CollectorWithdrawalRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload>
+        }
+        createMany: {
+          args: Prisma.CollectorWithdrawalRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CollectorWithdrawalRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.CollectorWithdrawalRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload>
+        }
+        update: {
+          args: Prisma.CollectorWithdrawalRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.CollectorWithdrawalRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CollectorWithdrawalRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CollectorWithdrawalRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.CollectorWithdrawalRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CollectorWithdrawalRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.CollectorWithdrawalRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCollectorWithdrawalRequest>
+        }
+        groupBy: {
+          args: Prisma.CollectorWithdrawalRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CollectorWithdrawalRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CollectorWithdrawalRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CollectorWithdrawalRequestCountAggregateOutputType> | number
+        }
+      }
+    }
     Withdrawal: {
       payload: Prisma.$WithdrawalPayload<ExtArgs>
       fields: Prisma.WithdrawalFieldRefs
@@ -2555,6 +2631,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.AskProfileCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AskProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    AskSession: {
+      payload: Prisma.$AskSessionPayload<ExtArgs>
+      fields: Prisma.AskSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AskSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AskSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.AskSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AskSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload>
+        }
+        findMany: {
+          args: Prisma.AskSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload>[]
+        }
+        create: {
+          args: Prisma.AskSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload>
+        }
+        createMany: {
+          args: Prisma.AskSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AskSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.AskSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload>
+        }
+        update: {
+          args: Prisma.AskSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.AskSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AskSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AskSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.AskSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AskSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.AskSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAskSession>
+        }
+        groupBy: {
+          args: Prisma.AskSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AskSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AskSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AskSessionCountAggregateOutputType> | number
         }
       }
     }
@@ -5713,6 +5863,7 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   role: 'role',
   phone: 'phone',
+  telebirrNumber: 'telebirrNumber',
   institution: 'institution',
   fieldOfStudy: 'fieldOfStudy',
   yearOfStudy: 'yearOfStudy',
@@ -6113,6 +6264,24 @@ export const CollectorPayoutScalarFieldEnum = {
 export type CollectorPayoutScalarFieldEnum = (typeof CollectorPayoutScalarFieldEnum)[keyof typeof CollectorPayoutScalarFieldEnum]
 
 
+export const CollectorWithdrawalRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  amountCents: 'amountCents',
+  telebirrNumber: 'telebirrNumber',
+  status: 'status',
+  paymentReference: 'paymentReference',
+  adminNote: 'adminNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CollectorWithdrawalRequestScalarFieldEnum = (typeof CollectorWithdrawalRequestScalarFieldEnum)[keyof typeof CollectorWithdrawalRequestScalarFieldEnum]
+
+
 export const WithdrawalScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -6144,9 +6313,25 @@ export const AskProfileScalarFieldEnum = {
 export type AskProfileScalarFieldEnum = (typeof AskProfileScalarFieldEnum)[keyof typeof AskProfileScalarFieldEnum]
 
 
+export const AskSessionScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  title: 'title',
+  slug: 'slug',
+  description: 'description',
+  isActive: 'isActive',
+  isDefault: 'isDefault',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AskSessionScalarFieldEnum = (typeof AskSessionScalarFieldEnum)[keyof typeof AskSessionScalarFieldEnum]
+
+
 export const AskQuestionScalarFieldEnum = {
   id: 'id',
   profileId: 'profileId',
+  sessionId: 'sessionId',
   questionText: 'questionText',
   status: 'status',
   answerText: 'answerText',
@@ -7091,6 +7276,20 @@ export type ListEnumCollectorFundingStatusFieldRefInput<$PrismaModel> = FieldRef
 
 
 /**
+ * Reference to a field of type 'CollectorWithdrawalStatus'
+ */
+export type EnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CollectorWithdrawalStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'CollectorWithdrawalStatus[]'
+ */
+export type ListEnumCollectorWithdrawalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CollectorWithdrawalStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'WithdrawalStatus'
  */
 export type EnumWithdrawalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WithdrawalStatus'>
@@ -7574,8 +7773,10 @@ export type GlobalOmitConfig = {
   collectorFundingVerification?: Prisma.CollectorFundingVerificationOmit
   verifyEtWebhookEvent?: Prisma.VerifyEtWebhookEventOmit
   collectorPayout?: Prisma.CollectorPayoutOmit
+  collectorWithdrawalRequest?: Prisma.CollectorWithdrawalRequestOmit
   withdrawal?: Prisma.WithdrawalOmit
   askProfile?: Prisma.AskProfileOmit
+  askSession?: Prisma.AskSessionOmit
   askQuestion?: Prisma.AskQuestionOmit
   researchProject?: Prisma.ResearchProjectOmit
   projectMember?: Prisma.ProjectMemberOmit

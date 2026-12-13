@@ -29,10 +29,16 @@ interface AskPublicClientProps {
     theme: string | null;
     allowPublicAnswers: boolean;
   };
+  session?: {
+    id: string;
+    title: string;
+    slug: string;
+    description: string | null;
+  };
   publicQuestions: PublicQuestion[];
 }
 
-export function AskPublicClient({ profile, publicQuestions }: AskPublicClientProps) {
+export function AskPublicClient({ profile, session, publicQuestions }: AskPublicClientProps) {
   const [questionText, setQuestionText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -55,6 +61,7 @@ export function AskPublicClient({ profile, publicQuestions }: AskPublicClientPro
         body: JSON.stringify({
           username: profile.username,
           questionText: questionText.trim(),
+          sessionSlug: session?.slug,
         }),
       });
 
@@ -130,6 +137,16 @@ export function AskPublicClient({ profile, publicQuestions }: AskPublicClientPro
               <p className="text-xs sm:text-sm text-foreground/80 mt-2 max-w-sm mx-auto leading-relaxed">
                 {profile.bio}
               </p>
+            )}
+            {session && (
+              <div className="mt-3 rounded-md border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 max-w-sm mx-auto">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  Active Session: {session.title}
+                </p>
+                {session.description && (
+                  <p className="text-xs text-muted-foreground mt-0.5">{session.description}</p>
+                )}
+              </div>
             )}
           </div>
 

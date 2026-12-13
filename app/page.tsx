@@ -16,11 +16,13 @@ import {
   MapPin,
   CheckCircle2,
   Users,
+  PlayCircle,
 } from "lucide-react";
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { HEALTH_CATEGORIES } from "@/lib/healthCategories";
 import { LandingFaq } from "./components/landing/LandingFaq";
+import { PromoVideoPlayer } from "./components/landing/PromoVideoPlayer";
 import {
   FadeIn,
   StaggerContainer,
@@ -37,8 +39,10 @@ type FeaturedStudy = Prisma.StudyGetPayload<{
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Tinat — Health Research & Data Collection in Ethiopia",
+    absolute: "Tinat — Collect & Analyze Health Research Data",
   },
+  description:
+    "Tinat helps researchers collect reliable study data online or in the field and analyze it directly with Table 1, χ², t-tests, ANOVA, correlation, and logistic regression.",
   alternates: {
     canonical: "/",
     languages: {
@@ -46,7 +50,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Tinat",
     url: "/",
+    title: "Tinat — Collect & Analyze Health Research Data",
+    description:
+      "Collect reliable study data online or in the field and analyze Table 1, hypothesis tests, and Odds Ratios directly on Tinat.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tinat — Collect & Analyze Health Research Data",
+    description:
+      "Collect reliable study data online or in the field and analyze Table 1, hypothesis tests, and Odds Ratios directly on Tinat.",
   },
 };
 
@@ -101,19 +117,19 @@ export default async function Home() {
             <FadeIn direction="up" delay={0.05} distance={24} className="relative z-10 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-sm border border-emerald-700/15 bg-white/80 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-xs dark:border-emerald-300/20 dark:bg-emerald-950/50 dark:text-emerald-300">
                 <Stethoscope className="h-3.5 w-3.5" />
-                Tinat | Health Research &amp; Data Collection
+                Tinat | Collect &amp; Analyze Health Research
               </div>
 
               <h1 className="max-w-xl text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl text-foreground">
-                Publish health studies.
+                Collect study data.
                 <br />
                 <span className="text-emerald-700 dark:text-emerald-400">
-                  Collect reliable data.
+                  Analyze every result.
                 </span>
               </h1>
 
               <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Run health surveys with verified participants across Ethiopia. Collect data online or in the field.
+                Run health surveys online or in the field across Ethiopia, clean cohorts, and analyze Table 1, χ², t-tests, ANOVA, and Odds Ratios directly on Tinat.
               </p>
 
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
@@ -135,12 +151,22 @@ export default async function Home() {
                 </ButtonLink>
               </div>
 
+              <div>
+                <a
+                  href="#platform-video"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline dark:text-emerald-400 dark:hover:text-emerald-300"
+                >
+                  <PlayCircle className="h-4 w-4" />
+                  Watch platform walkthrough
+                </a>
+              </div>
+
               {/* Feature Chips */}
               <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2">
                 {[
-                  "Ground Field Enumerators (ETB)",
-                  "Collaborative Workspaces & Kanban",
-                  "Independent Tinat Forms",
+                  "Built-in Biostatistics (t-test, ANOVA, Regression)",
+                  "Table 1 & Cohort Data Cleaning",
+                  "Ground Field Enumerators & QR Sharing",
                   "Coded & Confidential Data",
                 ].map((feature) => (
                   <span key={feature} className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
@@ -272,12 +298,12 @@ export default async function Home() {
             What Tinat does
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Tinat is an online health research and data collection platform for
-            Ethiopia. Researchers and organizations use Tinat to create health
-            studies, recruit participants, collect survey responses online or
-            through field enumerators, and organize and export coded research
-            data. Participants use Tinat to find available studies and submit
-            responses.
+            Tinat is an end-to-end health research platform for Ethiopia where
+            researchers collect study data and analyze it in one place.
+            Publish studies, gather responses online, via QR codes, or through
+            field enumerators, clean cohorts, generate Table 1 summaries, and run
+            cross-tabs, group comparisons, and logistic regression directly in
+            your study workspace—or export coded datasets anytime.
           </p>
           <div className="mt-6">
             <h3 className="text-base font-semibold text-foreground">
@@ -335,6 +361,34 @@ export default async function Home() {
         </FadeIn>
       </section>
 
+      {/* Platform Walkthrough Video */}
+      <section
+        id="platform-video"
+        aria-labelledby="platform-video-heading"
+        className="relative z-10 border-b border-border bg-muted/20 py-12 sm:py-16 scroll-mt-16"
+      >
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <FadeIn direction="up" className="text-center space-y-2 max-w-2xl mx-auto">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              Platform Walkthrough
+            </span>
+            <h2
+              id="platform-video-heading"
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground"
+            >
+              See Tinat in action
+            </h2>
+            <p className="text-muted-foreground text-sm sm:text-base">
+              Publish studies, reach participants and field enumerators, and run statistical analysis in one workflow.
+            </p>
+          </FadeIn>
+
+          <FadeIn direction="up" delay={0.08} distance={20}>
+            <PromoVideoPlayer src="/tinat-promo.mp4" poster="/og-image.jpg" />
+          </FadeIn>
+        </div>
+      </section>
+
       {/* How It Works for Researchers (3 Clean Steps) */}
       <section id="how-it-works" className="relative z-10 py-14 lg:py-18 bg-background border-b border-border scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -346,7 +400,7 @@ export default async function Home() {
               How it works
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base">
-              Publish a study, gather responses, and download your data in three steps.
+              Publish a study, gather clean responses, and run your statistical analysis in three steps.
             </p>
           </FadeIn>
 
@@ -358,9 +412,9 @@ export default async function Home() {
                   <div className="w-10 h-10 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
                     1
                   </div>
-                  <h3 className="text-base font-bold text-foreground mb-2">Build your questionnaire</h3>
+                  <h3 className="text-base font-bold text-foreground mb-2">Build &amp; share your study</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Add multiple choice, rating scales, or short answers. Write questions in English, Amharic, Afaan Oromo, Tigrinya, or Somali.
+                    Create questionnaires in English, Amharic, Afaan Oromo, Tigrinya, or Somali and share via study link or printable QR code.
                   </p>
                 </div>
               </HoverScale>
@@ -373,9 +427,9 @@ export default async function Home() {
                   <div className="w-10 h-10 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
                     2
                   </div>
-                  <h3 className="text-base font-bold text-foreground mb-2">Collect responses</h3>
+                  <h3 className="text-base font-bold text-foreground mb-2">Collect reliable responses</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Reach online participants who earn platform credits, or assign local enumerators to conduct in-person interviews with approved compensation.
+                    Reach online participants or assign local enumerators for in-person interviews with verified consent and data quality checks.
                   </p>
                 </div>
               </HoverScale>
@@ -388,9 +442,9 @@ export default async function Home() {
                   <div className="w-10 h-10 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
                     3
                   </div>
-                  <h3 className="text-base font-bold text-foreground mb-2">Download clean data</h3>
+                  <h3 className="text-base font-bold text-foreground mb-2">Analyze inside Tinat</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Export your results anytime in Excel or CSV format with coded answers, ready to open in SPSS, Stata, R, or Excel.
+                    Clean cohorts, recode variables, build Table 1, and compute χ², t-tests, ANOVA, correlation, and Crude/Adjusted Odds Ratios—plus CSV/Excel export anytime.
                   </p>
                 </div>
               </HoverScale>

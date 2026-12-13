@@ -13,39 +13,36 @@ import {
   X,
   Table as TableIcon,
   Sparkles,
+  Plus,
+  ShieldCheck,
+  Tags,
+  GitCompare,
+  Sigma,
 } from "lucide-react";
 import { useToast } from "@/app/components/ui/Toast";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
-import { QuestionChartCard } from "./QuestionChartCard";
+import { QuestionChartCard, PALETTE } from "./QuestionChartCard";
+import { StudyCleaningAndTable1Panel } from "./StudyCleaningAndTable1Panel";
+import { StudyInferentialPanel } from "./StudyInferentialPanel";
+import { chiSquarePValue, fisherExact2x2, normalCdf } from "@/lib/biostatistics";
+import {
+  AnswerData,
+  CohortFilterRule,
+  FilterOperator,
+  QuestionData,
+  RecodeRule,
+  ResponseItem,
+  auditResponseQuality,
+  buildAnalysisVariables,
+  evaluateFilterRule,
+  getQuestionCategories,
+  normalizeOptionText,
+  resolveVariableCategoricalValue,
+} from "./studyAnalysisHelpers";
 
-export interface QuestionData {
-  id: string;
-  text: string;
-  type: string;
-  order: number;
-  options?: Array<{ id: string; text: string; order: number }>;
-  rows?: Array<{ id: string; text: string; order: number }>;
-  scaleMin?: number | null;
-  scaleMax?: number | null;
-  scaleMinLabel?: string | null;
-  scaleMaxLabel?: string | null;
-}
-
-export interface AnswerData {
-  questionId: string;
-  textValue?: string | null;
-  numberValue?: number | null;
-  selectedOptions?: string[];
-  matrixAnswers?: any;
-}
-
-export interface ResponseItem {
-  id: string;
-  submittedAt: string | Date;
-  answers: AnswerData[];
-}
+export type { QuestionData, AnswerData, ResponseItem };
 
 interface DataVisualizationStudioProps {
   studyTitle: string;
@@ -54,18 +51,12 @@ interface DataVisualizationStudioProps {
   participantTarget?: number;
 }
 
-const PALETTE = [
-  "#10b981", // emerald
-  "#3b82f6", // blue
-  "#8b5cf6", // purple
-  "#f59e0b", // amber
-  "#ec4899", // pink
-  "#06b6d4", // cyan
-  "#f97316", // orange
-  "#6366f1", // indigo
-  "#14b8a6", // teal
-  "#84cc16", // lime
-];
+const FIGURE_EXPORT_ESCAPE = (str: string) =>
+  str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 
 type CategoricalStats = {
   type: "categorical" | "multichoice";
@@ -102,8 +93,8 @@ type QuestionStats = CategoricalStats | LikertStats | NumberStats | EmptyStats;
 
 type ContingencySuccess = {
   insufficient: false;
-  rowQ: QuestionData;
-  colQ: QuestionData;
+  rowLabel: string;
+  colLabel: string;
   matrix: Record<string, Record<string, number>>;
   rowValues: string[];
   colValues: string[];
@@ -113,14 +104,18 @@ type ContingencySuccess = {
   chiSquare: number;
   df: number;
   pValue: number;
+  fisherPValue: number | null;
+  hasLowExpected: boolean;
+  cramersV: number;
   isSignificant: boolean;
   oddsRatio: { value: number; ciLower: number; ciUpper: number } | null;
+  relativeRisk: number | null;
 };
 
 type ContingencyInsufficient = {
   insufficient: true;
-  rowQ: QuestionData;
-  colQ: QuestionData;
+  rowLabel: string;
+  colLabel: string;
   matrix: Record<string, Record<string, number>>;
   rowValues: string[];
   colValues: string[];
@@ -128,37 +123,6 @@ type ContingencyInsufficient = {
 };
 
 type ContingencyData = ContingencySuccess | ContingencyInsufficient;
-
-// Normal cumulative distribution function approximation
-function normalCdf(x: number): number {
-  const a1 = 0.254829592;
-  const a2 = -0.284496736;
-  const a3 = 1.421413741;
-  const a4 = -1.453152027;
-  const a5 = 1.061405429;
-  const p = 0.3275911;
-
-  const sign = x < 0 ? -1 : 1;
-  const absX = Math.abs(x) / Math.SQRT2;
-
-  const t = 1.0 / (1.0 + p * absX);
-  const y = 1.0 - (((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t) * Math.exp(-absX * absX);
-
-  return 0.5 * (1.0 + sign * y);
-}
-
-// Approximate Chi-Square p-value using Wilson-Hilferty transformation
-function chiSquarePValue(chiSq: number, df: number): number {
-  if (chiSq <= 0 || df <= 0) return 1.0;
-  if (df === 1) {
-    return Math.max(0.0001, 2 * (1 - normalCdf(Math.sqrt(chiSq))));
-  }
-  const term1 = Math.pow(chiSq / df, 1 / 3);
-  const term2 = 1 - 2 / (9 * df);
-  const term3 = Math.sqrt(2 / (9 * df));
-  const z = (term1 - term2) / term3;
-  return Math.max(0.0001, Math.min(1.0, 1 - normalCdf(z)));
-}
 
 function NumericDistributionChart({ values }: { values: number[] }) {
   const [chartType, setChartType] = useState<"histogram" | "box">("histogram");
@@ -368,64 +332,105 @@ export function DataVisualizationStudio({
   responses,
   participantTarget = 50,
 }: DataVisualizationStudioProps) {
-  // Tabs: "charts", "contingency", "simulation"
-  const [activeTab, setActiveTab] = useState<"charts" | "contingency" | "simulation">("charts");
+  const { success: toastSuccess } = useToast();
+  const [activeTab, setActiveTab] = useState<
+    "charts" | "table1" | "contingency" | "groups" | "regression" | "simulation"
+  >("charts");
   const [metricDisplay, setMetricDisplay] = useState<"percent" | "count">("percent");
 
-  // Cohort Filtering
+  // ── Global Filtering, Cleaning & Variable Recoding ─────────────────────────
   const [filterQuestionId, setFilterQuestionId] = useState<string | null>(null);
   const [filterValue, setFilterValue] = useState<string | null>(null);
+  const [filterRules, setFilterRules] = useState<CohortFilterRule[]>([]);
+  const [filterLogic, setFilterLogic] = useState<"AND" | "OR">("AND");
+  const [showFilterBuilder, setShowFilterBuilder] = useState(false);
 
-  // Contingency Matrix Variables
-  const categoricalQuestions = useMemo(() => {
-    return questions.filter(
-      (q) =>
-        q.type === "SINGLE_CHOICE" ||
-        q.type === "YES_NO" ||
-        q.type === "DROPDOWN" ||
-        (q.options && q.options.length > 0)
-    );
-  }, [questions]);
+  const [excludeFlagged, setExcludeFlagged] = useState(false);
+  const [manualExcludedIds, setManualExcludedIds] = useState<Set<string>>(new Set());
 
-  const [rowVarId, setRowVarId] = useState<string>(categoricalQuestions[0]?.id || "");
-  const [colVarId, setColVarId] = useState<string>(categoricalQuestions[1]?.id || categoricalQuestions[0]?.id || "");
+  const [recodes, setRecodes] = useState<RecodeRule[]>([]);
+  const [showRecoder, setShowRecoder] = useState(false);
+  const [recodeSourceId, setRecodeSourceId] = useState<string>(questions[0]?.id || "");
+  const [recodeName, setRecodeName] = useState<string>("");
+  const [recodeCutoff, setRecodeCutoff] = useState<string>("25");
+  const [recodeBinsSpec, setRecodeBinsSpec] = useState<string>("<25, 25-44, >=45");
+  const [recodePositiveCats, setRecodePositiveCats] = useState<string[]>([]);
+
+  const variables = useMemo(
+    () => buildAnalysisVariables(questions, recodes),
+    [questions, recodes]
+  );
+
+  const qualityAudit = useMemo(
+    () => auditResponseQuality(questions, responses),
+    [questions, responses]
+  );
+
+  const categoricalVars = useMemo(
+    () => variables.filter((v) => v.kind === "categorical" && (v.categories?.length || 0) >= 2),
+    [variables]
+  );
+
+  const [rowVarId, setRowVarId] = useState<string>(categoricalVars[0]?.id || "");
+  const [colVarId, setColVarId] = useState<string>(
+    categoricalVars[1]?.id || categoricalVars[0]?.id || ""
+  );
 
   // Power Simulation State
-  const [effectSize, setEffectSize] = useState<number>(0.5); // medium
+  const [effectSize, setEffectSize] = useState<number>(0.5);
   const [alphaLevel, setAlphaLevel] = useState<number>(0.05);
   const [targetPower, setTargetPower] = useState<number>(0.8);
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Compute Filtered Responses
+  // Compute cleaned + filtered responses
   const filteredResponses = useMemo(() => {
-    if (!filterQuestionId || !filterValue) return responses;
     return responses.filter((resp) => {
-      const ans = resp.answers.find((a) => a.questionId === filterQuestionId);
-      if (!ans) return false;
-      const targetQ = questions.find((q) => q.id === filterQuestionId);
-      const matchedOpt = targetQ?.options?.find((o: any) => o.text === filterValue || (o as any).value === filterValue);
-      const targetVal = matchedOpt ? matchedOpt.text : filterValue;
+      if (manualExcludedIds.has(resp.id)) return false;
+      if (excludeFlagged && qualityAudit.flaggedIds.has(resp.id)) return false;
 
-      if (ans.textValue === targetVal || (matchedOpt && ans.textValue === (matchedOpt as any).value)) return true;
-      if (Array.isArray(ans.selectedOptions) && ans.selectedOptions.includes(targetVal)) return true;
-      if (ans.textValue) {
-        try {
-          const parsed = JSON.parse(ans.textValue);
-          if (Array.isArray(parsed) && (parsed.includes(targetVal) || (matchedOpt && parsed.includes((matchedOpt as any).value)))) {
-            return true;
-          }
-        } catch {
-          const parts = ans.textValue.split(",").map((s) => s.trim());
-          if (parts.includes(targetVal) || (matchedOpt && parts.includes((matchedOpt as any).value))) return true;
+      if (filterQuestionId && filterValue) {
+        const targetQ = questions.find((q) => q.id === filterQuestionId);
+        const ans = resp.answers.find((a) => a.questionId === filterQuestionId);
+        const normVal = normalizeOptionText(targetQ, ans?.textValue);
+        let matched = normVal === filterValue;
+        if (!matched && Array.isArray(ans?.selectedOptions)) {
+          matched = ans.selectedOptions.some((o) => normalizeOptionText(targetQ, o) === filterValue);
         }
+        if (!matched && ans?.textValue) {
+          try {
+            const parsed = JSON.parse(ans.textValue);
+            if (Array.isArray(parsed)) {
+              matched = parsed.some((o) => normalizeOptionText(targetQ, String(o)) === filterValue);
+            }
+          } catch {}
+        }
+        if (!matched) return false;
       }
-      return false;
+
+      if (filterRules.length > 0) {
+        const results = filterRules.map((rule) => evaluateFilterRule(resp, rule, questions));
+        const ok = filterLogic === "AND" ? results.every(Boolean) : results.some(Boolean);
+        if (!ok) return false;
+      }
+
+      return true;
     });
-  }, [responses, filterQuestionId, filterValue, questions]);
+  }, [
+    responses,
+    manualExcludedIds,
+    excludeFlagged,
+    qualityAudit,
+    filterQuestionId,
+    filterValue,
+    filterRules,
+    filterLogic,
+    questions,
+  ]);
 
   const totalN = filteredResponses.length;
   const rawN = responses.length;
+
   const responseTrend = useMemo(() => {
     const counts = new Map<string, number>();
     filteredResponses.forEach((response) => {
@@ -450,13 +455,11 @@ export function DataVisualizationStudio({
     return dailyCounts;
   }, [filteredResponses]);
 
-  // Question Answer Statistics Extractor
   function getQuestionStats(q: QuestionData): QuestionStats {
     const rawAnswers = filteredResponses
       .map((r) => r.answers.find((a) => a.questionId === q.id))
       .filter(Boolean);
 
-    // Single choice / Yes-No / Dropdown
     if (q.type === "SINGLE_CHOICE" || q.type === "YES_NO" || q.type === "DROPDOWN") {
       const counts: Record<string, number> = {};
       if (q.options && q.options.length > 0) {
@@ -467,10 +470,8 @@ export function DataVisualizationStudio({
       }
 
       rawAnswers.forEach((ans) => {
-        const val = ans?.textValue?.trim();
-        if (!val) return;
-        const matched = q.options?.find((o: any) => o.text === val || (o as any).value === val);
-        const key = matched ? matched.text : val;
+        const key = normalizeOptionText(q, ans?.textValue);
+        if (!key) return;
         counts[key] = (counts[key] || 0) + 1;
       });
 
@@ -484,7 +485,6 @@ export function DataVisualizationStudio({
       return { type: "categorical", items, totalAnswers: rawAnswers.length };
     }
 
-    // Multiple Choice
     if (q.type === "MULTIPLE_CHOICE") {
       const counts: Record<string, number> = {};
       if (q.options) {
@@ -507,9 +507,8 @@ export function DataVisualizationStudio({
         }
 
         selectedList.forEach((itemVal) => {
-          const matched = q.options?.find((o: any) => o.text === itemVal || (o as any).value === itemVal);
-          const key = matched ? matched.text : itemVal;
-          counts[key] = (counts[key] || 0) + 1;
+          const key = normalizeOptionText(q, itemVal);
+          if (key) counts[key] = (counts[key] || 0) + 1;
         });
       });
 
@@ -523,7 +522,6 @@ export function DataVisualizationStudio({
       return { type: "multichoice", items, totalAnswers: rawAnswers.length };
     }
 
-    // Linear scale (Likert)
     if (q.type === "LINEAR_SCALE") {
       const min = q.scaleMin || 1;
       const max = q.scaleMax || 5;
@@ -541,9 +539,7 @@ export function DataVisualizationStudio({
       const mean = numbers.length > 0 ? numbers.reduce((a, b) => a + b, 0) / numbers.length : 0;
       const stdDev =
         numbers.length > 1
-          ? Math.sqrt(
-              numbers.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) / (numbers.length - 1)
-            )
+          ? Math.sqrt(numbers.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) / (numbers.length - 1))
           : 0;
 
       const items = Object.entries(counts).map(([scoreStr, count], idx) => ({
@@ -564,7 +560,6 @@ export function DataVisualizationStudio({
       };
     }
 
-    // Number
     if (q.type === "NUMBER") {
       const numbers = rawAnswers
         .map((a) => a?.numberValue)
@@ -595,30 +590,16 @@ export function DataVisualizationStudio({
     return { type: "text", totalAnswers: rawAnswers.length };
   }
 
-  // Cross-Tabulation & Chi-Square Calculation
+  // Enhanced Cross-Tabulation & Chi-Square / Fisher Exact (supports recoded variables!)
   const contingencyResult = useMemo<ContingencyData | null>(() => {
-    if (!rowVarId || !colVarId || rowVarId === colVarId) return null;
-    const rowQ = questions.find((q) => q.id === rowVarId);
-    const colQ = questions.find((q) => q.id === colVarId);
-    if (!rowQ || !colQ) return null;
+    const rowVar = categoricalVars.find((v) => v.id === rowVarId);
+    const colVar = categoricalVars.find((v) => v.id === colVarId);
+    if (!rowVar || !colVar || rowVar.id === colVar.id) return null;
 
-    // Determine row and col categories
-    const rowValues =
-      rowQ.options && rowQ.options.length > 0
-        ? rowQ.options.map((o) => o.text)
-        : rowQ.type === "YES_NO"
-        ? ["Yes", "No"]
-        : [];
-    const colValues =
-      colQ.options && colQ.options.length > 0
-        ? colQ.options.map((o) => o.text)
-        : colQ.type === "YES_NO"
-        ? ["Yes", "No"]
-        : [];
-
+    const rowValues = rowVar.categories || [];
+    const colValues = colVar.categories || [];
     if (rowValues.length === 0 || colValues.length === 0) return null;
 
-    // Build Observed Matrix
     const matrix: Record<string, Record<string, number>> = {};
     rowValues.forEach((r) => {
       matrix[r] = {};
@@ -629,10 +610,8 @@ export function DataVisualizationStudio({
 
     let validCount = 0;
     filteredResponses.forEach((resp) => {
-      const rAns = resp.answers.find((a) => a.questionId === rowVarId);
-      const cAns = resp.answers.find((a) => a.questionId === colVarId);
-      const rVal = rAns?.textValue;
-      const cVal = cAns?.textValue;
+      const rVal = resolveVariableCategoricalValue(resp, rowVar, questions);
+      const cVal = resolveVariableCategoricalValue(resp, colVar, questions);
       if (rVal && cVal && matrix[rVal] && matrix[rVal][cVal] !== undefined) {
         matrix[rVal][cVal]++;
         validCount++;
@@ -642,8 +621,8 @@ export function DataVisualizationStudio({
     if (validCount < 5) {
       return {
         insufficient: true,
-        rowQ,
-        colQ,
+        rowLabel: `${rowVar.code}: ${rowVar.label}`,
+        colLabel: `${colVar.code}: ${colVar.label}`,
         matrix,
         rowValues,
         colValues,
@@ -651,7 +630,6 @@ export function DataVisualizationStudio({
       };
     }
 
-    // Row totals and Col totals
     const rowTotals: Record<string, number> = {};
     const colTotals: Record<string, number> = {};
     rowValues.forEach((r) => (rowTotals[r] = 0));
@@ -665,11 +643,12 @@ export function DataVisualizationStudio({
       });
     });
 
-    // Compute Chi-Square Statistic
     let chiSquare = 0;
+    let hasLowExpected = false;
     rowValues.forEach((r) => {
       colValues.forEach((c) => {
         const expected = (rowTotals[r] * colTotals[c]) / validCount;
+        if (expected < 5) hasLowExpected = true;
         if (expected > 0) {
           const diff = matrix[r][c] - expected;
           chiSquare += (diff * diff) / expected;
@@ -679,14 +658,19 @@ export function DataVisualizationStudio({
 
     const df = Math.max(1, (rowValues.length - 1) * (colValues.length - 1));
     const pValue = chiSquarePValue(chiSquare, df);
+    const minDim = Math.max(1, Math.min(rowValues.length - 1, colValues.length - 1));
+    const cramersV = Math.sqrt(chiSquare / (validCount * minDim));
 
-    // Odds Ratio if 2x2
     let oddsRatio: { value: number; ciLower: number; ciUpper: number } | null = null;
+    let relativeRisk: number | null = null;
+    let fisherPValue: number | null = null;
+
     if (rowValues.length === 2 && colValues.length === 2) {
       const a = matrix[rowValues[0]][colValues[0]];
       const b = matrix[rowValues[0]][colValues[1]];
       const c = matrix[rowValues[1]][colValues[0]];
       const d = matrix[rowValues[1]][colValues[1]];
+      fisherPValue = parseFloat(fisherExact2x2(a, b, c, d).toFixed(4));
       if (a > 0 && b > 0 && c > 0 && d > 0) {
         const or = (a * d) / (b * c);
         const logOr = Math.log(or);
@@ -697,12 +681,19 @@ export function DataVisualizationStudio({
           ciUpper: parseFloat(Math.exp(logOr + 1.96 * se).toFixed(2)),
         };
       }
+      if (a + b > 0 && c + d > 0 && c > 0) {
+        relativeRisk = parseFloat(((a / (a + b)) / (c / (c + d))).toFixed(2));
+      }
     }
+
+    const effectiveP = rowValues.length === 2 && colValues.length === 2 && hasLowExpected && fisherPValue !== null
+      ? fisherPValue
+      : pValue;
 
     return {
       insufficient: false,
-      rowQ,
-      colQ,
+      rowLabel: `${rowVar.code}: ${rowVar.label}`,
+      colLabel: `${colVar.code}: ${colVar.label}`,
       matrix,
       rowValues,
       colValues,
@@ -712,12 +703,15 @@ export function DataVisualizationStudio({
       chiSquare: parseFloat(chiSquare.toFixed(2)),
       df,
       pValue: parseFloat(pValue.toFixed(4)),
-      isSignificant: pValue < 0.05,
+      fisherPValue,
+      hasLowExpected,
+      cramersV: parseFloat(cramersV.toFixed(3)),
+      isSignificant: effectiveP < 0.05,
       oddsRatio,
+      relativeRisk,
     };
-  }, [rowVarId, colVarId, questions, filteredResponses]);
+  }, [rowVarId, colVarId, categoricalVars, questions, filteredResponses]);
 
-  // Statistical Power Curve Points
   const powerCurveData = useMemo(() => {
     const points: Array<{ n: number; power: number }> = [];
     const zAlpha = alphaLevel === 0.01 ? 2.576 : alphaLevel === 0.05 ? 1.96 : 1.645;
@@ -728,11 +722,8 @@ export function DataVisualizationStudio({
       points.push({ n, power: Math.max(0, Math.min(1, power)) });
     }
 
-    // Current recruited power
     const currentZBeta = effectSize * Math.sqrt(rawN / 4) - zAlpha;
     const currentPower = Math.max(0, Math.min(1, normalCdf(currentZBeta)));
-
-    // Required N for target power
     const zTargetBeta =
       targetPower === 0.95 ? 1.645 : targetPower === 0.9 ? 1.282 : targetPower === 0.8 ? 0.842 : 0.524;
     const requiredN = Math.ceil(4 * Math.pow((zAlpha + zTargetBeta) / effectSize, 2));
@@ -740,62 +731,109 @@ export function DataVisualizationStudio({
     return { points, currentPower, requiredN };
   }, [effectSize, alphaLevel, targetPower, rawN]);
 
-  // Export helper
   const handleExportSvg = () => {
-    if (!containerRef.current) return;
     const printWindow = window.open("", "_blank");
     if (!printWindow) return;
-    const doc = printWindow.document;
-    doc.head.replaceChildren();
-    doc.body.replaceChildren();
 
-    const title = doc.createElement("title");
-    title.textContent = `${studyTitle} - Visual Figures`;
-    doc.head.appendChild(title);
+    const cardsHtml = questions
+      .map((q, idx) => {
+        const stats = getQuestionStats(q);
+        if (stats.type === "empty" || stats.type === "text") return "";
 
-    const style = doc.createElement("style");
-    style.textContent = `
-      body { font-family: system-ui, -apple-system, sans-serif; padding: 30px; color: #111; }
-      h1 { font-size: 20px; margin-bottom: 4px; }
-      p { font-size: 13px; color: #666; margin-top: 0; }
-      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
-      .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; page-break-inside: avoid; }
-      .title { font-weight: 600; font-size: 14px; margin-bottom: 12px; }
-      svg { max-width: 100%; height: auto; }
-    `;
-    doc.head.appendChild(style);
+        let bodyHtml = "";
+        if (stats.type === "categorical" || stats.type === "multichoice") {
+          bodyHtml = stats.items
+            .map(
+              (item) => `
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>${FIGURE_EXPORT_ESCAPE(item.label)}</span>
+                  <span class="mono">${item.count} (${item.percent}%)</span>
+                </div>
+                <div class="track"><div class="fill" style="width:${Math.max(2, item.percent)}%;background:${item.color}"></div></div>
+              </div>`
+            )
+            .join("");
+        } else if (stats.type === "likert") {
+          bodyHtml = `
+            <div class="stat-line">Mean ${stats.mean} &middot; SD ${stats.stdDev} &middot; Scale ${q.scaleMin || 1}–${q.scaleMax || 5}</div>
+            ${stats.items
+              .map(
+                (item) => `
+                <div class="bar-row">
+                  <div class="bar-meta">
+                    <span>Score ${item.score}</span>
+                    <span class="mono">${item.count} (${item.percent}%)</span>
+                  </div>
+                  <div class="track"><div class="fill" style="width:${Math.max(2, item.percent)}%;background:#047857"></div></div>
+                </div>`
+              )
+              .join("")}`;
+        } else if (stats.type === "number") {
+          bodyHtml = `
+            <div class="stat-line">
+              Mean <strong>${stats.mean}</strong> &middot; Median <strong>${stats.median}</strong> &middot; Min ${stats.min} &middot; Max ${stats.max}
+            </div>`;
+        }
 
-    const heading = doc.createElement("h1");
-    heading.textContent = studyTitle;
-    doc.body.appendChild(heading);
+        return `
+          <div class="card">
+            <div class="q-meta">Q${idx + 1} &middot; n = ${stats.totalAnswers}</div>
+            <div class="q-title">${FIGURE_EXPORT_ESCAPE(q.text)}</div>
+            ${bodyHtml}
+          </div>`;
+      })
+      .filter(Boolean)
+      .join("");
 
-    const summary = doc.createElement("p");
-    summary.textContent = `Tinat Medical Platform • Data Visualization Studio • Sample Size N = ${totalN} • Generated: ${new Date().toLocaleDateString()}`;
-    doc.body.appendChild(summary);
+    const html = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>${FIGURE_EXPORT_ESCAPE(studyTitle)} — Figures</title>
+  <style>
+    @page { size: A4; margin: 16mm; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; margin: 0; padding: 24px; background: #fff; }
+    .hdr { border-bottom: 1.5px solid #047857; padding-bottom: 10px; margin-bottom: 18px; }
+    .brand { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #047857; }
+    h1 { font-size: 18px; margin: 4px 0; }
+    .sub { font-size: 11.5px; color: #64748b; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px; page-break-inside: avoid; break-inside: avoid; }
+    .q-meta { font-size: 10.5px; color: #64748b; font-family: ui-monospace, monospace; margin-bottom: 3px; }
+    .q-title { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+    .stat-line { font-size: 11.5px; color: #334155; margin-bottom: 8px; }
+    .bar-row { margin-bottom: 7px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; }
+    .mono { font-family: ui-monospace, monospace; color: #475569; }
+    .track { height: 6px; width: 100%; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 99px; }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="brand">Tinat Study Analysis</div>
+    <h1>${FIGURE_EXPORT_ESCAPE(studyTitle)}</h1>
+    <div class="sub">Analyzed Sample N = ${totalN} &middot; Generated ${new Date().toLocaleDateString()}</div>
+  </div>
+  <div class="grid">${cardsHtml}</div>
+</body>
+</html>`;
 
-    const grid = doc.createElement("div");
-    grid.className = "grid";
-    Array.from(containerRef.current.children).forEach((chart) => {
-      const card = doc.createElement("div");
-      card.className = "card";
-      card.appendChild(doc.importNode(chart, true));
-      grid.appendChild(card);
-    });
-    doc.body.appendChild(grid);
-
+    printWindow.document.open();
+    printWindow.document.write(html);
+    printWindow.document.close();
     printWindow.focus();
-    setTimeout(() => {
-      printWindow.print();
-    }, 500);
+    setTimeout(() => printWindow.print(), 300);
   };
-
-  const { success: toastSuccess } = useToast();
 
   const handleCopyThesisAbstract = () => {
     let summaryText = `METHODOLOGY & SAMPLE SUMMARY\n`;
     summaryText += `Study Title: "${studyTitle}"\n`;
-    summaryText += `Total Sample Size: N = ${totalN} participants.\n`;
-    summaryText += `Data Collection Protocol: Responses gathered via Tinat research platform with verified participant consent and digital/field verification.\n\n`;
+    summaryText += `Analyzed Sample Size: N = ${totalN} participants.\n`;
+    summaryText += `Data Collection Protocol: Responses gathered and analyzed on Tinat research platform with verified participant consent.\n\n`;
     summaryText += `PRIMARY VARIABLE DISTRIBUTIONS:\n`;
 
     questions.slice(0, 4).forEach((q, idx) => {
@@ -807,119 +845,474 @@ export function DataVisualizationStudio({
         });
       } else if (stats.type === "likert") {
         summaryText += `   - Mean Score: ${stats.mean} (SD = ${stats.stdDev})\n`;
+      } else if (stats.type === "number") {
+        summaryText += `   - Mean: ${stats.mean}, Median: ${stats.median} (Range ${stats.min}–${stats.max})\n`;
       }
     });
 
-    summaryText += `\nEthical Assurance: Participant data anonymized, coded, and compliant with health research data governance.`;
-
     navigator.clipboard.writeText(summaryText);
-    toastSuccess("Thesis Abstract Copied!", "Academic methodology summary copied to clipboard.");
+    toastSuccess("Thesis Abstract Copied!", "Academic results summary copied to clipboard.");
   };
 
+  const handleCreateRecode = () => {
+    const srcQ = questions.find((q) => q.id === recodeSourceId);
+    if (!srcQ || !recodeName.trim()) return;
+
+    if (srcQ.type === "NUMBER" || srcQ.type === "LINEAR_SCALE") {
+      const cutNum = Number(recodeCutoff);
+      if (recodeBinsSpec.trim() === "<cutoff, >=cutoff" && Number.isFinite(cutNum)) {
+        const rule: RecodeRule = {
+          id: `recode_${Date.now()}`,
+          name: recodeName.trim(),
+          sourceQuestionId: srcQ.id,
+          kind: "numeric_bins",
+          bins: [
+            { label: `< ${cutNum}`, min: null, max: cutNum },
+            { label: `≥ ${cutNum}`, min: cutNum, max: null },
+          ],
+        };
+        setRecodes((prev) => [...prev, rule]);
+      } else {
+        const tokens = recodeBinsSpec.split(",").map((t) => t.trim()).filter(Boolean);
+        const parsedBins: Array<{ label: string; min: number | null; max: number | null }> = [];
+        tokens.forEach((tok) => {
+          const lt = tok.match(/^<\s*(-?\d+(?:\.\d+)?)$/);
+          const gte = tok.match(/^>=\s*(-?\d+(?:\.\d+)?)$/);
+          const rng = tok.match(/^(-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)$/);
+          if (lt) parsedBins.push({ label: tok, min: null, max: Number(lt[1]) });
+          else if (gte) parsedBins.push({ label: tok, min: Number(gte[1]), max: null });
+          else if (rng) parsedBins.push({ label: tok, min: Number(rng[1]), max: Number(rng[2]) + 1e-9 });
+        });
+        if (parsedBins.length >= 2) {
+          setRecodes((prev) => [
+            ...prev,
+            {
+              id: `recode_${Date.now()}`,
+              name: recodeName.trim(),
+              sourceQuestionId: srcQ.id,
+              kind: "numeric_bins",
+              bins: parsedBins,
+            },
+          ]);
+        } else if (Number.isFinite(cutNum)) {
+          setRecodes((prev) => [
+            ...prev,
+            {
+              id: `recode_${Date.now()}`,
+              name: recodeName.trim(),
+              sourceQuestionId: srcQ.id,
+              kind: "numeric_bins",
+              bins: [
+                { label: `< ${cutNum}`, min: null, max: cutNum },
+                { label: `≥ ${cutNum}`, min: cutNum, max: null },
+              ],
+            },
+          ]);
+        }
+      }
+    } else {
+      const cats = getQuestionCategories(srcQ);
+      const mapping: Record<string, string> = {};
+      cats.forEach((c) => {
+        mapping[c] = recodePositiveCats.includes(c) ? "Target / Positive" : "Reference / Other";
+      });
+      setRecodes((prev) => [
+        ...prev,
+        {
+          id: `recode_${Date.now()}`,
+          name: recodeName.trim(),
+          sourceQuestionId: srcQ.id,
+          kind: "category_map",
+          mapping,
+          fallbackLabel: "Reference / Other",
+        },
+      ]);
+    }
+    setRecodeName("");
+    setRecodePositiveCats([]);
+    setShowRecoder(false);
+    toastSuccess("Derived variable created", "Now available in Table 1, Cross-Tabs, Group Tests, and Logistic Regression.");
+  };
+
+  const recodeSourceQ = questions.find((q) => q.id === recodeSourceId);
+
   return (
-    <div className="space-y-6">
-      {/* ── Studio Header & Sub-Navigation ──────────────────────── */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-md bg-card border border-border shadow-xs">
-        <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="h-7 w-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">
-              <Activity className="h-4 w-4" />
+    <div className="space-y-5">
+      {/* ── Minimal Studio Header & Navigation ──────────────────── */}
+      <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-baseline gap-2.5">
+            <h3 className="text-lg font-bold tracking-tight text-foreground">Analysis</h3>
+            <span className="text-xs font-mono text-muted-foreground">
+              N = {totalN}{totalN !== rawN ? ` / ${rawN}` : ""}
             </span>
-            <h3 className="text-xl font-bold tracking-tight text-foreground">
-              Response distributions
-            </h3>
-            <Badge variant="outline" className="text-[11px] font-medium border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/5">
-              Live Figures &bull; N = {totalN}
-            </Badge>
           </div>
-          <p className="text-xs text-muted-foreground">
-            A clear summary of how participants answered each question. Select a bar to explore a cohort.
-          </p>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setShowFilterBuilder((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                filterRules.length > 0 || showFilterBuilder
+                  ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Filter className="h-3.5 w-3.5" />
+              Filter{filterRules.length > 0 ? ` (${filterRules.length})` : ""}
+            </button>
+
+            {qualityAudit.flaggedIds.size > 0 && (
+              <button
+                type="button"
+                onClick={() => setExcludeFlagged((v) => !v)}
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  excludeFlagged
+                    ? "border-amber-600 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                    : "border-border bg-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                {excludeFlagged ? `Cleaned (${qualityAudit.flaggedIds.size})` : `Exclude Flagged (${qualityAudit.flaggedIds.size})`}
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setShowRecoder((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                recodes.length > 0 || showRecoder
+                  ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Tags className="h-3.5 w-3.5" />
+              Recode{recodes.length > 0 ? ` (${recodes.length})` : ""}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyThesisAbstract}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card hover:bg-muted px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
+              Copy Summary
+            </button>
+
+            {activeTab === "charts" && (
+              <Button variant="outline" size="sm" onClick={handleExportSvg} className="h-8 gap-1.5 text-xs">
+                <Download className="w-3.5 h-3.5" />
+                Print Figures
+              </Button>
+            )}
+          </div>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
-          <button
-            type="button"
-            onClick={handleCopyThesisAbstract}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 px-3 py-2 text-xs font-semibold transition-colors shadow-2xs"
-            title="Generate & copy academic thesis abstract"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>Copy Thesis Abstract</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("charts")}
-            aria-pressed={activeTab === "charts"}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
-              activeTab === "charts"
-                ? "border-primary/30 bg-primary/10 text-foreground"
-                : "border-border bg-background text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <BarChart3 className="h-3.5 w-3.5 text-primary" />
-            Figures & charts
-          </button>
-          <details className="relative">
-            <summary className="cursor-pointer list-none rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
-              Advanced analysis
-            </summary>
-            <div className="absolute right-0 z-10 mt-2 flex min-w-52 flex-col gap-1 rounded-md border border-border bg-card p-2 shadow-lg">
-              <button
-                onClick={() => setActiveTab("contingency")}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                <TableIcon className="w-3.5 h-3.5 text-purple-500" />
-                <span>Hypothesis testing (χ²)</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("simulation")}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                <Sliders className="w-3.5 h-3.5 text-primary" />
-                <span>Power simulation</span>
-              </button>
-            </div>
-          </details>
+        {/* Clean Underline Navigation */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border">
+          <div className="flex flex-wrap items-center gap-1 overflow-x-auto no-scrollbar">
+            {[
+              { id: "charts", label: "Charts" },
+              { id: "table1", label: "Table 1 & Cleaning" },
+              { id: "contingency", label: "Cross-Tabs (χ²)" },
+              { id: "groups", label: "Group Tests" },
+              { id: "regression", label: "Regression & OR" },
+              { id: "simulation", label: "Power" },
+            ].map((t) => {
+              const active = activeTab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActiveTab(t.id as typeof activeTab)}
+                  className={`border-b-2 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
+                    active
+                      ? "border-emerald-600 text-foreground font-semibold"
+                      : "border-transparent text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
 
           {activeTab === "charts" && (
-            <div className="flex items-center p-1 rounded-md bg-muted/60 border border-border text-xs font-medium">
+            <div className="flex items-center gap-1 pb-1.5 text-[11px] font-medium">
               <button
+                type="button"
                 onClick={() => setMetricDisplay("percent")}
-                className={`px-2.5 py-1.5 rounded-lg transition-all ${
-                  metricDisplay === "percent"
-                    ? "bg-background text-foreground shadow-xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
+                className={`px-2 py-0.5 rounded-sm ${
+                  metricDisplay === "percent" ? "bg-muted text-foreground font-semibold" : "text-muted-foreground"
                 }`}
               >
-                % Share
+                %
               </button>
               <button
+                type="button"
                 onClick={() => setMetricDisplay("count")}
-                className={`px-2.5 py-1.5 rounded-lg transition-all ${
-                  metricDisplay === "count"
-                    ? "bg-background text-foreground shadow-xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
+                className={`px-2 py-0.5 rounded-sm ${
+                  metricDisplay === "count" ? "bg-muted text-foreground font-semibold" : "text-muted-foreground"
                 }`}
               >
-                Count
+                #
               </button>
             </div>
           )}
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleExportSvg}
-            className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Export Figures</span>
-          </Button>
         </div>
+
+        {/* Multi-Rule Filter Builder */}
+        {showFilterBuilder && (
+          <div className="rounded-md border border-border bg-muted/20 p-3.5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-semibold">
+                <span>Cohort Filter Rules</span>
+                <select
+                  value={filterLogic}
+                  onChange={(e) => setFilterLogic(e.target.value as "AND" | "OR")}
+                  className="rounded border border-border bg-card px-2 py-0.5 text-xs"
+                >
+                  <option value="AND">Match ALL (AND)</option>
+                  <option value="OR">Match ANY (OR)</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setFilterRules((prev) => [
+                    ...prev,
+                    {
+                      id: `flt_${Date.now()}`,
+                      questionId: questions[0]?.id || "",
+                      operator: "equals",
+                      value: "",
+                    },
+                  ])
+                }
+                className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
+              >
+                <Plus className="h-3 w-3" /> Add Condition
+              </button>
+            </div>
+
+            {filterRules.length === 0 ? (
+              <p className="text-xs text-muted-foreground">
+                No conditions added yet. Click &ldquo;Add Condition&rdquo; to filter responses by age, region, or specific answers across all charts and statistical models.
+              </p>
+            ) : (
+              <div className="space-y-2">
+                {filterRules.map((rule, idx) => {
+                  const rq = questions.find((q) => q.id === rule.questionId);
+                  const cats = rq ? getQuestionCategories(rq) : [];
+                  return (
+                    <div key={rule.id} className="flex flex-wrap items-center gap-2">
+                      <select
+                        value={rule.questionId}
+                        onChange={(e) =>
+                          setFilterRules((prev) =>
+                            prev.map((r, i) =>
+                              i === idx ? { ...r, questionId: e.target.value, value: "" } : r
+                            )
+                          )
+                        }
+                        className="rounded-md border border-border bg-card px-2 py-1 text-xs max-w-[240px]"
+                      >
+                        {questions.map((q, qIdx) => (
+                          <option key={q.id} value={q.id}>
+                            Q{qIdx + 1}: {q.text.slice(0, 32)}
+                          </option>
+                        ))}
+                      </select>
+
+                      <select
+                        value={rule.operator}
+                        onChange={(e) =>
+                          setFilterRules((prev) =>
+                            prev.map((r, i) =>
+                              i === idx ? { ...r, operator: e.target.value as FilterOperator } : r
+                            )
+                          )
+                        }
+                        className="rounded-md border border-border bg-card px-2 py-1 text-xs"
+                      >
+                        <option value="equals">equals</option>
+                        <option value="not_equals">not equals</option>
+                        <option value="gte">&gt;= (numeric)</option>
+                        <option value="lte">&lt;= (numeric)</option>
+                        <option value="contains">contains text</option>
+                        <option value="is_present">is answered</option>
+                        <option value="is_missing">is missing</option>
+                      </select>
+
+                      {rule.operator !== "is_present" && rule.operator !== "is_missing" && (
+                        cats.length > 0 && (rule.operator === "equals" || rule.operator === "not_equals") ? (
+                          <select
+                            value={rule.value}
+                            onChange={(e) =>
+                              setFilterRules((prev) =>
+                                prev.map((r, i) => (i === idx ? { ...r, value: e.target.value } : r))
+                              )
+                            }
+                            className="rounded-md border border-border bg-card px-2 py-1 text-xs"
+                          >
+                            <option value="">Select value...</option>
+                            {cats.map((c) => (
+                              <option key={c} value={c}>{c}</option>
+                            ))}
+                          </select>
+                        ) : (
+                          <input
+                            type="text"
+                            value={rule.value}
+                            onChange={(e) =>
+                              setFilterRules((prev) =>
+                                prev.map((r, i) => (i === idx ? { ...r, value: e.target.value } : r))
+                              )
+                            }
+                            placeholder="Value..."
+                            className="rounded-md border border-border bg-card px-2 py-1 text-xs w-36"
+                          />
+                        )
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => setFilterRules((prev) => prev.filter((_, i) => i !== idx))}
+                        className="p-1 text-muted-foreground hover:text-destructive"
+                        aria-label="Remove filter condition"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Variable Recoder Drawer */}
+        {showRecoder && (
+          <div className="rounded-md border border-border bg-muted/20 p-3.5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-semibold text-foreground">Recode / Group a Study Variable</p>
+                <p className="text-[11px] text-muted-foreground">
+                  Bin continuous values (e.g. Age &lt;25, 25-44, &gt;=45) or combine options into binary outcomes for Table 1 and Logistic Regression.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div>
+                <label className="text-[11px] font-medium block mb-1">Source Question</label>
+                <select
+                  value={recodeSourceId}
+                  onChange={(e) => {
+                    setRecodeSourceId(e.target.value);
+                    setRecodePositiveCats([]);
+                  }}
+                  className="w-full rounded-md border border-border bg-card px-2 py-1.5 text-xs"
+                >
+                  {questions.map((q, idx) => (
+                    <option key={q.id} value={q.id}>
+                      Q{idx + 1}: {q.text.slice(0, 34)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="text-[11px] font-medium block mb-1">New Variable Name</label>
+                <input
+                  type="text"
+                  value={recodeName}
+                  onChange={(e) => setRecodeName(e.target.value)}
+                  placeholder="e.g. Age Group / High Score"
+                  className="w-full rounded-md border border-border bg-card px-2.5 py-1.5 text-xs"
+                />
+              </div>
+
+              {recodeSourceQ && (recodeSourceQ.type === "NUMBER" || recodeSourceQ.type === "LINEAR_SCALE") ? (
+                <div>
+                  <label className="text-[11px] font-medium block mb-1">
+                    Bins (e.g. &lt;25, 25-44, &gt;=45)
+                  </label>
+                  <div className="flex gap-1.5">
+                    <input
+                      type="text"
+                      value={recodeBinsSpec}
+                      onChange={(e) => setRecodeBinsSpec(e.target.value)}
+                      className="flex-1 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-mono"
+                    />
+                    <input
+                      type="number"
+                      value={recodeCutoff}
+                      onChange={(e) => {
+                        setRecodeCutoff(e.target.value);
+                        setRecodeBinsSpec("<cutoff, >=cutoff");
+                      }}
+                      title="Quick median/threshold cutoff"
+                      className="w-16 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-mono"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <label className="text-[11px] font-medium block mb-1">
+                    Options Mapped to &ldquo;Target / Positive&rdquo;
+                  </label>
+                  <div className="max-h-20 overflow-y-auto rounded-md border border-border bg-card p-1.5 space-y-1">
+                    {(recodeSourceQ ? getQuestionCategories(recodeSourceQ) : []).map((cat) => (
+                      <label key={cat} className="flex items-center gap-1.5 text-[11px] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={recodePositiveCats.includes(cat)}
+                          onChange={(e) =>
+                            setRecodePositiveCats((prev) =>
+                              e.target.checked ? [...prev, cat] : prev.filter((x) => x !== cat)
+                            )
+                          }
+                          className="accent-emerald-600"
+                        />
+                        <span className="truncate">{cat}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between pt-1">
+              <div className="flex flex-wrap gap-1.5">
+                {recodes.map((r) => (
+                  <Badge key={r.id} variant="secondary" className="gap-1 text-[11px]">
+                    {r.name}
+                    <button
+                      type="button"
+                      onClick={() => setRecodes((prev) => prev.filter((item) => item.id !== r.id))}
+                      className="hover:text-destructive"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                ))}
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                onClick={handleCreateRecode}
+                disabled={!recodeName.trim()}
+                className="h-7 text-xs bg-emerald-600 hover:bg-emerald-700 text-white"
+              >
+                Create Recoded Variable
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* ── Active Cohort Filter Pill ──────────────────────────── */}
+      {/* ── Active Click-to-Stratify Cohort Pill ─────────────────── */}
       {filterQuestionId && filterValue && (
         <div className="flex items-center justify-between p-3 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs">
           <div className="flex items-center gap-2">
@@ -945,208 +1338,193 @@ export function DataVisualizationStudio({
         </div>
       )}
 
-      {/* ── TAB 1: Figures & Charts Breakdown ──────────────────── */}
+      {/* ── TAB 1: Figures & Charts ────────────────────────────── */}
       {activeTab === "charts" && (
         <div ref={containerRef} className="space-y-6">
           <ResponseVolumeChart data={responseTrend} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {questions.map((q, idx) => {
-            const stats = getQuestionStats(q);
+              const stats = getQuestionStats(q);
 
-            // Categorical & Multi-Choice Charts (Bar Graph & Donut/Pie with Image Export)
-            if (stats.type === "categorical" || stats.type === "multichoice") {
-              return (
-                <QuestionChartCard
-                  key={q.id}
-                  questionId={q.id}
-                  questionText={q.text}
-                  questionType={q.type}
-                  figureIndex={idx + 1}
-                  studyTitle={studyTitle}
-                  items={stats.items}
-                  totalAnswers={stats.totalAnswers}
-                  totalStudyN={totalN}
-                  filterQuestionId={filterQuestionId}
-                  filterValue={filterValue}
-                  onStratify={(questionId, label) => {
-                    if (filterQuestionId === questionId && filterValue === label) {
-                      setFilterQuestionId(null);
-                      setFilterValue(null);
-                    } else {
-                      setFilterQuestionId(questionId);
-                      setFilterValue(label);
-                    }
-                  }}
-                />
-              );
-            }
+              if (stats.type === "categorical" || stats.type === "multichoice") {
+                return (
+                  <QuestionChartCard
+                    key={q.id}
+                    questionId={q.id}
+                    questionText={q.text}
+                    questionType={q.type}
+                    figureIndex={idx + 1}
+                    studyTitle={studyTitle}
+                    items={stats.items}
+                    totalAnswers={stats.totalAnswers}
+                    totalStudyN={totalN}
+                    filterQuestionId={filterQuestionId}
+                    filterValue={filterValue}
+                    onStratify={(questionId, label) => {
+                      if (filterQuestionId === questionId && filterValue === label) {
+                        setFilterQuestionId(null);
+                        setFilterValue(null);
+                      } else {
+                        setFilterQuestionId(questionId);
+                        setFilterValue(label);
+                      }
+                    }}
+                  />
+                );
+              }
 
-            // Likert Scale Diverging Distribution
-            if (stats.type === "likert") {
-              return (
-                <Card key={q.id} className="border-border hover:border-primary/40 transition-colors shadow-xs">
-                  <CardHeader className="pb-3 border-b border-border/50">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
-                          Figure {idx + 1} &bull; Likert Scale
-                        </span>
-                        <CardTitle className="text-base font-semibold text-foreground line-clamp-2 mt-0.5">
-                          {q.text}
-                        </CardTitle>
+              if (stats.type === "likert") {
+                return (
+                  <Card key={q.id} className="border-border/80 bg-card shadow-none">
+                    <CardHeader className="pb-2.5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1">
+                            <span className="font-mono font-semibold">Q{idx + 1}</span>
+                            <span>&middot;</span>
+                            <span>n = {stats.totalAnswers}</span>
+                            <span>&middot;</span>
+                            <span className="font-mono text-foreground">
+                              Mean {stats.mean} (SD {stats.stdDev})
+                            </span>
+                          </div>
+                          <CardTitle className="text-sm font-semibold text-foreground line-clamp-2 leading-snug">
+                            {q.text}
+                          </CardTitle>
+                        </div>
                       </div>
-                      <Badge variant="secondary" className="shrink-0 text-[11px] font-medium">
-                        N = {stats.totalAnswers}
-                      </Badge>
-                    </div>
-                  </CardHeader>
+                    </CardHeader>
 
-                  <CardContent className="pt-4 space-y-4">
-                    {/* Summary Statistics */}
-                    <div className="grid grid-cols-2 gap-3 p-3 rounded-md bg-muted/30 border border-border">
-                      <div className="text-center">
-                        <span className="text-[10px] uppercase font-bold text-muted-foreground">Cohort Mean (μ)</span>
-                        <div className="text-xl font-bold text-foreground mt-0.5">{stats.mean}</div>
-                        <span className="text-[10px] text-muted-foreground">Scale {q.scaleMin || 1} to {q.scaleMax || 5}</span>
-                      </div>
-                      <div className="text-center">
-                        <span className="text-[10px] uppercase font-bold text-muted-foreground">Std Deviation (σ)</span>
-                        <div className="text-xl font-bold text-foreground mt-0.5">±{stats.stdDev}</div>
-                        <span className="text-[10px] text-muted-foreground">Response variance</span>
-                      </div>
-                    </div>
-
-                    {/* Scale Distribution Visualizer */}
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-[11px] text-muted-foreground font-medium mb-1">
-                        <span>1: {stats.minLabel}</span>
-                        <span>5: {stats.maxLabel}</span>
+                    <CardContent className="pt-1 pb-4 space-y-2.5">
+                      <div className="flex justify-between text-[11px] text-muted-foreground">
+                        <span>{q.scaleMin || 1}: {stats.minLabel}</span>
+                        <span>{q.scaleMax || 5}: {stats.maxLabel}</span>
                       </div>
 
                       <div className="space-y-2">
                         {stats.items.map((item) => (
                           <div key={item.score} className="space-y-1">
                             <div className="flex justify-between text-xs">
-                              <span className="font-semibold text-foreground">Score {item.score}</span>
-                              <span className="text-muted-foreground font-mono">
-                                {item.count} ({item.percent}%)
+                              <span className="font-medium text-foreground">Score {item.score}</span>
+                              <span className="text-muted-foreground font-mono text-[11px]">
+                                {metricDisplay === "percent" ? `${item.percent}% (${item.count})` : `${item.count} (${item.percent}%)`}
                               </span>
                             </div>
-                            <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
+                            <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
                               <div
-                                className="h-full bg-primary rounded-full transition-all duration-500"
+                                className="h-full bg-emerald-600 rounded-full transition-all duration-300"
                                 style={{
                                   width: `${item.percent}%`,
-                                  opacity: 0.3 + item.score * 0.15,
+                                  opacity: 0.35 + item.score * 0.13,
                                 }}
                               />
                             </div>
                           </div>
                         ))}
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            }
+                    </CardContent>
+                  </Card>
+                );
+              }
 
-            // Continuous Numerical Distribution
-            if (stats.type === "number") {
-              return (
-                <Card key={q.id} className="border-border hover:border-primary/40 transition-colors shadow-xs">
-                  <CardHeader className="pb-3 border-b border-border/50">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
-                          Figure {idx + 1} &bull; Continuous Metric
-                        </span>
-                        <CardTitle className="text-base font-semibold text-foreground line-clamp-2 mt-0.5">
+              if (stats.type === "number") {
+                return (
+                  <Card key={q.id} className="border-border/80 bg-card shadow-none">
+                    <CardHeader className="pb-2.5">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1 flex-wrap">
+                          <span className="font-mono font-semibold">Q{idx + 1}</span>
+                          <span>&middot;</span>
+                          <span>n = {stats.totalAnswers}</span>
+                          <span>&middot;</span>
+                          <span className="font-mono text-foreground">
+                            Mean {stats.mean} &middot; Median {stats.median} &middot; Range {stats.min}–{stats.max}
+                          </span>
+                        </div>
+                        <CardTitle className="text-sm font-semibold text-foreground line-clamp-2 leading-snug">
                           {q.text}
                         </CardTitle>
                       </div>
-                      <Badge variant="secondary" className="shrink-0 text-[11px] font-medium">
-                        N = {stats.totalAnswers}
-                      </Badge>
-                    </div>
-                  </CardHeader>
+                    </CardHeader>
 
-                  <CardContent className="pt-4">
-                    <div className="grid grid-cols-4 gap-2.5 p-3 rounded-md bg-muted/30 border border-border text-center">
-                      <div>
-                        <span className="text-[10px] uppercase font-bold text-muted-foreground">Min</span>
-                        <div className="text-lg font-bold text-foreground mt-0.5">{stats.min}</div>
-                      </div>
-                      <div>
-                        <span className="text-[10px] uppercase font-bold text-muted-foreground">Median</span>
-                        <div className="text-lg font-bold text-foreground mt-0.5">{stats.median}</div>
-                      </div>
-                      <div>
-                        <span className="text-[10px] uppercase font-bold text-muted-foreground">Mean (μ)</span>
-                        <div className="text-lg font-bold text-foreground mt-0.5">{stats.mean}</div>
-                      </div>
-                      <div>
-                        <span className="text-[10px] uppercase font-bold text-muted-foreground">Max</span>
-                        <div className="text-lg font-bold text-foreground mt-0.5">{stats.max}</div>
-                      </div>
-                    </div>
-                    <div className="mt-4">
+                    <CardContent className="pt-1 pb-4">
                       <NumericDistributionChart values={stats.values} />
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            }
+                    </CardContent>
+                  </Card>
+                );
+              }
 
-            return null;
+              return null;
             })}
           </div>
         </div>
       )}
 
-      {/* ── TAB 2: Contingency Matrix & Hypothesis Testing (χ²) ─ */}
+      {/* ── TAB 2: Table 1, Cleaning & Codebook ────────────────── */}
+      {activeTab === "table1" && (
+        <StudyCleaningAndTable1Panel
+          studyTitle={studyTitle}
+          questions={questions}
+          variables={variables}
+          allResponses={responses}
+          filteredResponses={filteredResponses}
+          qualityAudit={qualityAudit}
+          excludedIds={manualExcludedIds}
+          onToggleExcludeId={(id) =>
+            setManualExcludedIds((prev) => {
+              const next = new Set(prev);
+              if (next.has(id)) next.delete(id);
+              else next.add(id);
+              return next;
+            })
+          }
+          onResetExcludedIds={() => setManualExcludedIds(new Set())}
+        />
+      )}
+
+      {/* ── TAB 3: Contingency Matrix & Hypothesis Testing ──────── */}
       {activeTab === "contingency" && (
         <Card className="border-border shadow-xs">
           <CardHeader className="border-b border-border bg-muted/20 pb-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <Badge className="bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30 text-xs">
+                  <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 text-xs">
                     Hypothesis Testing
                   </Badge>
-                  <span className="text-xs text-muted-foreground">Pearson&rsquo;s Chi-Square of Independence</span>
+                  <span className="text-xs text-muted-foreground">Pearson&rsquo;s χ², Fisher&rsquo;s Exact &amp; Odds Ratio</span>
                 </div>
                 <CardTitle className="text-lg font-bold text-foreground">
-                  Cross-Tabulation & Contingency Matrix
+                  Cross-Tabulation &amp; Contingency Matrix
                 </CardTitle>
               </div>
 
-              {/* Variable Selectors */}
               <div className="flex items-center gap-2 flex-wrap">
                 <div className="flex items-center gap-1.5 text-xs">
-                  <span className="text-muted-foreground font-medium">Row Variable:</span>
+                  <span className="text-muted-foreground font-medium">Row:</span>
                   <select
                     value={rowVarId}
                     onChange={(e) => setRowVarId(e.target.value)}
-                    className="bg-card border border-border rounded-lg px-2.5 py-1.5 text-xs text-foreground font-medium focus:ring-2 focus:ring-primary focus:outline-none"
+                    className="bg-card border border-border rounded-lg px-2.5 py-1.5 text-xs text-foreground font-medium max-w-[200px]"
                   >
-                    {categoricalQuestions.map((q) => (
-                      <option key={q.id} value={q.id}>
-                        {q.text.slice(0, 35)}...
+                    {categoricalVars.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.code}: {v.label.slice(0, 32)}
                       </option>
                     ))}
                   </select>
                 </div>
 
                 <div className="flex items-center gap-1.5 text-xs">
-                  <span className="text-muted-foreground font-medium">Col Variable:</span>
+                  <span className="text-muted-foreground font-medium">Column:</span>
                   <select
                     value={colVarId}
                     onChange={(e) => setColVarId(e.target.value)}
-                    className="bg-card border border-border rounded-lg px-2.5 py-1.5 text-xs text-foreground font-medium focus:ring-2 focus:ring-primary focus:outline-none"
+                    className="bg-card border border-border rounded-lg px-2.5 py-1.5 text-xs text-foreground font-medium max-w-[200px]"
                   >
-                    {categoricalQuestions.map((q) => (
-                      <option key={q.id} value={q.id}>
-                        {q.text.slice(0, 35)}...
+                    {categoricalVars.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.code}: {v.label.slice(0, 32)}
                       </option>
                     ))}
                   </select>
@@ -1158,7 +1536,6 @@ export function DataVisualizationStudio({
           <CardContent className="pt-6 space-y-6">
             {contingencyResult && !contingencyResult.insufficient ? (
               <>
-                {/* Significance Summary Banner */}
                 <div
                   className={`p-4 rounded-md border flex items-start gap-3.5 ${
                     contingencyResult.isSignificant
@@ -1171,45 +1548,52 @@ export function DataVisualizationStudio({
                   ) : (
                     <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
                   )}
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-bold text-sm">
                         {contingencyResult.isSignificant
-                          ? "Statistically Significant Association Detected (p < 0.05)"
+                          ? "Statistically Significant Association (p < 0.05)"
                           : "No Statistically Significant Association (p ≥ 0.05)"}
                       </span>
                       <Badge variant="outline" className="font-mono text-xs">
                         χ² = {contingencyResult.chiSquare}, df = {contingencyResult.df}, p = {contingencyResult.pValue}
                       </Badge>
+                      {contingencyResult.fisherPValue !== null && (
+                        <Badge variant="outline" className="font-mono text-xs">
+                          Fisher Exact p = {contingencyResult.fisherPValue}
+                        </Badge>
+                      )}
+                      <Badge variant="secondary" className="font-mono text-xs">
+                        Cramér&rsquo;s V = {contingencyResult.cramersV}
+                      </Badge>
                       {contingencyResult.oddsRatio && (
-                        <Badge className="bg-purple-600 text-white text-xs">
-                          Odds Ratio (OR) = {contingencyResult.oddsRatio.value} [95% CI: {contingencyResult.oddsRatio.ciLower}–{contingencyResult.oddsRatio.ciUpper}]
+                        <Badge className="bg-emerald-600 text-white text-xs font-mono">
+                          OR = {contingencyResult.oddsRatio.value} [95% CI: {contingencyResult.oddsRatio.ciLower}–{contingencyResult.oddsRatio.ciUpper}]
+                        </Badge>
+                      )}
+                      {contingencyResult.relativeRisk !== null && (
+                        <Badge variant="outline" className="font-mono text-xs">
+                          RR = {contingencyResult.relativeRisk}
                         </Badge>
                       )}
                     </div>
                     <p className="text-xs opacity-90 leading-relaxed">
-                      {contingencyResult.isSignificant
-                        ? `The distribution of responses in "${contingencyResult.rowQ.text.slice(0, 45)}..." significantly depends on "${contingencyResult.colQ.text.slice(0, 45)}..." in this study cohort.`
-                        : `The two variables appear statistically independent in this cohort. The observed variations are within expected sampling error.`}
+                      {contingencyResult.hasLowExpected
+                        ? "Expected cell count < 5 detected in at least one cell; Fisher's Exact p-value is recommended for 2×2 inference."
+                        : `Analyzed N = ${contingencyResult.validCount} complete observations between "${contingencyResult.rowLabel.slice(0, 40)}" and "${contingencyResult.colLabel.slice(0, 40)}".`}
                     </p>
                   </div>
                 </div>
 
-                {/* Contingency Table */}
-                <p className="mb-2 text-xs text-muted-foreground">
-                  Cell shading shows each response as a share of its row.
-                </p>
                 <div className="overflow-x-auto rounded-md border border-border">
                   <table className="w-full text-sm text-left border-collapse">
                     <thead className="bg-muted/50 border-b border-border text-xs uppercase font-semibold text-muted-foreground">
                       <tr>
                         <th className="p-3 border-r border-border">
-                          {contingencyResult.rowQ.text.slice(0, 30)}... \ {contingencyResult.colQ.text.slice(0, 30)}...
+                          {contingencyResult.rowLabel.slice(0, 26)} \ {contingencyResult.colLabel.slice(0, 26)}
                         </th>
                         {contingencyResult.colValues.map((c) => (
-                          <th key={c} className="p-3 text-center border-r border-border">
-                            {c}
-                          </th>
+                          <th key={c} className="p-3 text-center border-r border-border">{c}</th>
                         ))}
                         <th className="p-3 text-center font-bold">Total Row</th>
                       </tr>
@@ -1217,9 +1601,7 @@ export function DataVisualizationStudio({
                     <tbody className="divide-y divide-border">
                       {contingencyResult.rowValues.map((r) => (
                         <tr key={r} className="hover:bg-muted/20">
-                          <td className="p-3 font-semibold text-foreground border-r border-border bg-muted/10">
-                            {r}
-                          </td>
+                          <td className="p-3 font-semibold text-foreground border-r border-border bg-muted/10">{r}</td>
                           {contingencyResult.colValues.map((c) => {
                             const count = contingencyResult.matrix[r][c];
                             const rowTotal = contingencyResult.rowTotals[r] || 1;
@@ -1238,21 +1620,15 @@ export function DataVisualizationStudio({
                               </td>
                             );
                           })}
-                          <td className="p-3 text-center font-mono font-bold bg-muted/10">
-                            {contingencyResult.rowTotals[r]}
-                          </td>
+                          <td className="p-3 text-center font-mono font-bold bg-muted/10">{contingencyResult.rowTotals[r]}</td>
                         </tr>
                       ))}
                       <tr className="bg-muted/30 font-bold border-t-2 border-border">
                         <td className="p-3 border-r border-border">Total Column</td>
                         {contingencyResult.colValues.map((c) => (
-                          <td key={c} className="p-3 text-center border-r border-border font-mono">
-                            {contingencyResult.colTotals[c]}
-                          </td>
+                          <td key={c} className="p-3 text-center border-r border-border font-mono">{contingencyResult.colTotals[c]}</td>
                         ))}
-                        <td className="p-3 text-center font-mono text-primary">
-                          {contingencyResult.validCount}
-                        </td>
+                        <td className="p-3 text-center font-mono text-primary">{contingencyResult.validCount}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1261,14 +1637,34 @@ export function DataVisualizationStudio({
             ) : (
               <div className="py-12 text-center text-muted-foreground text-sm">
                 <AlertCircle className="w-8 h-8 mx-auto mb-2 text-muted-foreground/60" />
-                Select two distinct categorical questions above to calculate cross-tabulation and Pearson&rsquo;s Chi-Square.
+                Select two distinct categorical or recoded variables above to calculate Cross-Tabulation, χ², Fisher&rsquo;s Exact, and Odds Ratio.
               </div>
             )}
           </CardContent>
         </Card>
       )}
 
-      {/* ── TAB 3: Sample Size & Statistical Power Simulator ──── */}
+      {/* ── TAB 4: Group Comparisons ───────────────────────────── */}
+      {activeTab === "groups" && (
+        <StudyInferentialPanel
+          mode="groups"
+          questions={questions}
+          variables={variables}
+          filteredResponses={filteredResponses}
+        />
+      )}
+
+      {/* ── TAB 5: Correlation & Regression ────────────────────── */}
+      {activeTab === "regression" && (
+        <StudyInferentialPanel
+          mode="regression"
+          questions={questions}
+          variables={variables}
+          filteredResponses={filteredResponses}
+        />
+      )}
+
+      {/* ── TAB 6: Sample Size & Statistical Power Simulator ──── */}
       {activeTab === "simulation" && (
         <Card className="border-border shadow-xs">
           <CardHeader className="border-b border-border bg-muted/20 pb-4">
@@ -1276,12 +1672,12 @@ export function DataVisualizationStudio({
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <Badge className="bg-primary/10 text-primary dark:text-blue-400 border-primary/30 text-xs">
-                    Clinical Trial Simulator
+                    Study Power Simulator
                   </Badge>
-                  <span className="text-xs text-muted-foreground">Post-Hoc & Prospective Power Modeling</span>
+                  <span className="text-xs text-muted-foreground">Post-Hoc &amp; Prospective Power Modeling</span>
                 </div>
                 <CardTitle className="text-lg font-bold text-foreground">
-                  Statistical Power & Sample Size Curve
+                  Statistical Power &amp; Sample Size Curve
                 </CardTitle>
               </div>
               <Badge variant="outline" className="text-xs">
@@ -1291,7 +1687,6 @@ export function DataVisualizationStudio({
           </CardHeader>
 
           <CardContent className="pt-6 space-y-6">
-            {/* Simulation Controls */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-md bg-muted/30 border border-border">
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs font-semibold">
@@ -1361,7 +1756,6 @@ export function DataVisualizationStudio({
               </div>
             </div>
 
-            {/* Verdict Card */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-md border border-border bg-card text-center">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground">Current Statistical Power</span>
@@ -1406,7 +1800,6 @@ export function DataVisualizationStudio({
               </div>
             </div>
 
-            {/* Interactive SVG Power Curve */}
             <div className="p-4 rounded-md border border-border bg-card">
               <h4 className="text-xs font-bold text-foreground mb-3 flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-primary" />
@@ -1415,7 +1808,6 @@ export function DataVisualizationStudio({
 
               <div className="w-full h-56 relative">
                 <svg viewBox="0 0 500 200" className="w-full h-full overflow-visible">
-                  {/* Grid Lines */}
                   {[0, 0.25, 0.5, 0.75, 0.8, 1.0].map((level) => {
                     const y = 180 - level * 160;
                     return (
@@ -1430,21 +1822,13 @@ export function DataVisualizationStudio({
                           strokeDasharray={level === 0.8 ? "4 4" : undefined}
                           strokeWidth="1"
                         />
-                        <text
-                          x="32"
-                          y={y + 3}
-                          fontSize="9"
-                          fill="currentColor"
-                          opacity="0.5"
-                          textAnchor="end"
-                        >
+                        <text x="32" y={y + 3} fontSize="9" fill="currentColor" opacity="0.5" textAnchor="end">
                           {Math.round(level * 100)}%
                         </text>
                       </g>
                     );
                   })}
 
-                  {/* Curve Path */}
                   <path
                     d={powerCurveData.points
                       .map((pt, i) => {
@@ -1458,49 +1842,24 @@ export function DataVisualizationStudio({
                     strokeWidth="2.5"
                   />
 
-                  {/* Current N Marker */}
                   {(() => {
                     const currentX = 40 + (Math.min(250, Math.max(10, rawN) - 10) / 240) * 440;
                     const currentY = 180 - powerCurveData.currentPower * 160;
                     return (
                       <g>
-                        <line
-                          x1={currentX}
-                          y1="20"
-                          x2={currentX}
-                          y2="180"
-                          stroke="#ef4444"
-                          strokeWidth="1.5"
-                          strokeDasharray="3 3"
-                        />
+                        <line x1={currentX} y1="20" x2={currentX} y2="180" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="3 3" />
                         <circle cx={currentX} cy={currentY} r="5" fill="#ef4444" />
-                        <text
-                          x={currentX}
-                          y={Math.max(15, currentY - 10)}
-                          fontSize="10"
-                          fontWeight="bold"
-                          fill="#ef4444"
-                          textAnchor="middle"
-                        >
+                        <text x={currentX} y={Math.max(15, currentY - 10)} fontSize="10" fontWeight="bold" fill="#ef4444" textAnchor="middle">
                           Current N={rawN} ({Math.round(powerCurveData.currentPower * 100)}%)
                         </text>
                       </g>
                     );
                   })()}
 
-                  {/* X Axis Labels */}
                   {[10, 50, 100, 150, 200, 250].map((nVal) => {
                     const x = 40 + ((nVal - 10) / 240) * 440;
                     return (
-                      <text
-                        key={nVal}
-                        x={x}
-                        y="196"
-                        fontSize="9"
-                        fill="currentColor"
-                        opacity="0.5"
-                        textAnchor="middle"
-                      >
+                      <text key={nVal} x={x} y="196" fontSize="9" fill="currentColor" opacity="0.5" textAnchor="middle">
                         N={nVal}
                       </text>
                     );

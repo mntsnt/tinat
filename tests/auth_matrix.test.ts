@@ -442,6 +442,22 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     collector: [403],
     admin: [400, 401, 404]
   },
+  "GET /api/admin/collector-withdrawals": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [403],
+    researcher_other: [403],
+    collector: [403],
+    admin: [200]
+  },
+  "PATCH /api/admin/collector-withdrawals": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [403],
+    researcher_other: [403],
+    collector: [403],
+    admin: [400, 403, 404]
+  },
   "GET /api/admin/ai/chat": {
     anonymous: [401],
     participant: [403],
@@ -582,6 +598,38 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     collector: [200, 400, 404],
     admin: [200, 400, 404]
   },
+  "GET /api/ask/sessions": {
+    anonymous: [401],
+    participant: [200],
+    researcher_owner: [200],
+    researcher_other: [200],
+    collector: [200],
+    admin: [200]
+  },
+  "POST /api/ask/sessions": {
+    anonymous: [401],
+    participant: [200, 400, 404],
+    researcher_owner: [200, 400, 404],
+    researcher_other: [200, 400, 404],
+    collector: [200, 400, 404],
+    admin: [200, 400, 404]
+  },
+  "PATCH /api/ask/sessions": {
+    anonymous: [401],
+    participant: [200, 400, 404],
+    researcher_owner: [200, 400, 404],
+    researcher_other: [200, 400, 404],
+    collector: [200, 400, 404],
+    admin: [200, 400, 404]
+  },
+  "DELETE /api/ask/sessions": {
+    anonymous: [401],
+    participant: [200, 400, 404],
+    researcher_owner: [200, 400, 404],
+    researcher_other: [200, 400, 404],
+    collector: [200, 400, 404],
+    admin: [200, 400, 404]
+  },
 
   // Collector
   "GET /api/collector/invitations": {
@@ -631,6 +679,30 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     researcher_other: [403],
     collector: [200],
     admin: [200]
+  },
+  "GET /api/collector/withdrawals": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [403],
+    researcher_other: [403],
+    collector: [200, 403],
+    admin: [403]
+  },
+  "PATCH /api/collector/withdrawals": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [403],
+    researcher_other: [403],
+    collector: [200, 400, 403],
+    admin: [403]
+  },
+  "POST /api/collector/withdrawals": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [403],
+    researcher_other: [403],
+    collector: [200, 400, 403],
+    admin: [403]
   },
 
   // Canonical Studies

@@ -16,8 +16,10 @@ import {
   PlayCircle,
   PauseCircle,
   Search,
+  QrCode,
 } from "lucide-react";
 import { Button, ButtonLink, buttonVariants } from "../components/ui/Button";
+import { QrCodeModal } from "../components/ui/QrCodeModal";
 import { Badge } from "../components/ui/Badge";
 import { cn } from "@/lib/utils";
 import {
@@ -54,6 +56,7 @@ export default function FormsDashboardPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [qrForm, setQrForm] = useState<TinatForm | null>(null);
 
   useEffect(() => {
     fetchForms();
@@ -362,6 +365,17 @@ export default function FormsDashboardPage() {
                       )}
                     </Button>
 
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="px-2"
+                      onClick={() => setQrForm(form)}
+                      title="Generate QR Code for this form"
+                      aria-label="Generate QR Code for this form"
+                    >
+                      <QrCode className="h-3.5 w-3.5 text-emerald-600" />
+                    </Button>
+
                     <ButtonLink
                       href={`/f/${form.id}`}
                       target="_blank"
@@ -391,6 +405,18 @@ export default function FormsDashboardPage() {
             );
           })}
         </div>
+      )}
+
+      {qrForm && (
+        <QrCodeModal
+          isOpen={Boolean(qrForm)}
+          onClose={() => setQrForm(null)}
+          url={typeof window !== "undefined" ? `${window.location.origin}/f/${qrForm.id}` : `/f/${qrForm.id}`}
+          title={qrForm.title}
+          badgeText="Tinat Form"
+          subtitle="Scan this QR code to answer this private form directly."
+          filenamePrefix={`form-${qrForm.id.slice(0, 8)}`}
+        />
       )}
     </div>
   );

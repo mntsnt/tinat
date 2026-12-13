@@ -30,6 +30,7 @@ type UserData = {
   username?: string | null;
   email: string;
   phone: string | null;
+  telebirrNumber?: string | null;
   bio: string | null;
   institution: string | null;
   fieldOfStudy: string | null;
@@ -58,6 +59,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
     name: user.name || "",
     username: user.username || "",
     phone: user.phone || "",
+    telebirrNumber: user.telebirrNumber || "",
     bio: user.bio || "",
     institution: user.institution || "",
     fieldOfStudy: user.fieldOfStudy || "",
@@ -520,19 +522,41 @@ export default function SettingsPage({ user }: { user: UserData }) {
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor="settings-phone" className="text-xs font-medium text-foreground">Phone number</label>
-                <input
-                  id="settings-phone"
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  maxLength={30}
-                  autoComplete="tel"
-                  placeholder="Add a contact number"
-                  className={inputClassName}
-                />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <label htmlFor="settings-phone" className="text-xs font-medium text-foreground">Phone number</label>
+                  <input
+                    id="settings-phone"
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    maxLength={30}
+                    autoComplete="tel"
+                    placeholder="Add a contact number"
+                    className={inputClassName}
+                  />
+                </div>
+                {(user.role === "PARTICIPANT" || user.role === "DATA_COLLECTOR") && (
+                  <div className="space-y-1.5">
+                    <label htmlFor="settings-telebirr" className="text-xs font-medium text-foreground">
+                      Registered Telebirr number
+                    </label>
+                    <input
+                      id="settings-telebirr"
+                      type="tel"
+                      name="telebirrNumber"
+                      value={formData.telebirrNumber}
+                      onChange={handleChange}
+                      maxLength={20}
+                      placeholder="09XXXXXXXX or 07XXXXXXXX"
+                      className={`${inputClassName} font-mono`}
+                    />
+                    <p className="text-[11px] text-muted-foreground">
+                      Used for field collector ETB payout requests.
+                    </p>
+                  </div>
+                )}
               </div>
 
               {user.role === "RESEARCHER" && (

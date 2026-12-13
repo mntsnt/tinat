@@ -71,7 +71,7 @@ export default async function ResearcherDashboard() {
           userId={user.id}
           firstName={user.name.split(" ")[0]}
           hasPriorActivity={studies.length > 0}
-          firstTimeSubtitle="Create your first study to start collecting data."
+          firstTimeSubtitle="Create your first study to collect data and analyze results."
           returningSubtitle="A quick overview of your research activity."
         />
         {studies.length > 0 && (
@@ -181,10 +181,20 @@ export default async function ResearcherDashboard() {
                     </div>
                   )}
                 </CardContent>
-                <CardFooter className="mt-auto border-t border-border pt-3">
-                  <ButtonLink href={`/researcher/studies/${study.id}`} variant="ghost" size="sm" className="w-full justify-between">
+                <CardFooter className="mt-auto border-t border-border pt-3 flex gap-2">
+                  <ButtonLink href={`/researcher/studies/${study.id}`} variant="ghost" size="sm" className="flex-1 justify-between">
                     Open study <ArrowRight className="w-3.5 h-3.5" />
                   </ButtonLink>
+                  {study._count.responses > 0 && (
+                    <ButtonLink
+                      href={`/researcher/studies/${study.id}?view=visualizations`}
+                      variant="outline"
+                      size="sm"
+                      className="text-xs text-emerald-700 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10"
+                    >
+                      Analyze
+                    </ButtonLink>
+                  )}
                 </CardFooter>
               </Card>
             ))}

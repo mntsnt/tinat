@@ -172,6 +172,11 @@ export type VerifyEtWebhookEvent = Prisma.VerifyEtWebhookEventModel
  */
 export type CollectorPayout = Prisma.CollectorPayoutModel
 /**
+ * Model CollectorWithdrawalRequest
+ * 
+ */
+export type CollectorWithdrawalRequest = Prisma.CollectorWithdrawalRequestModel
+/**
  * Model Withdrawal
  * 
  */
@@ -181,6 +186,11 @@ export type Withdrawal = Prisma.WithdrawalModel
  * 
  */
 export type AskProfile = Prisma.AskProfileModel
+/**
+ * Model AskSession
+ * 
+ */
+export type AskSession = Prisma.AskSessionModel
 /**
  * Model AskQuestion
  * 

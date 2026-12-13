@@ -231,6 +231,7 @@ export type AskProfileWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"AskProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AskProfile"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  sessions?: Prisma.AskSessionListRelationFilter
   questions?: Prisma.AskQuestionListRelationFilter
 }
 
@@ -247,6 +248,7 @@ export type AskProfileOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  sessions?: Prisma.AskSessionOrderByRelationAggregateInput
   questions?: Prisma.AskQuestionOrderByRelationAggregateInput
 }
 
@@ -266,6 +268,7 @@ export type AskProfileWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"AskProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AskProfile"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  sessions?: Prisma.AskSessionListRelationFilter
   questions?: Prisma.AskQuestionListRelationFilter
 }, "id" | "userId" | "username">
 
@@ -315,6 +318,7 @@ export type AskProfileCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAskProfileInput
+  sessions?: Prisma.AskSessionCreateNestedManyWithoutProfileInput
   questions?: Prisma.AskQuestionCreateNestedManyWithoutProfileInput
 }
 
@@ -330,6 +334,7 @@ export type AskProfileUncheckedCreateInput = {
   allowPublicAnswers?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sessions?: Prisma.AskSessionUncheckedCreateNestedManyWithoutProfileInput
   questions?: Prisma.AskQuestionUncheckedCreateNestedManyWithoutProfileInput
 }
 
@@ -345,6 +350,7 @@ export type AskProfileUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAskProfileNestedInput
+  sessions?: Prisma.AskSessionUpdateManyWithoutProfileNestedInput
   questions?: Prisma.AskQuestionUpdateManyWithoutProfileNestedInput
 }
 
@@ -360,6 +366,7 @@ export type AskProfileUncheckedUpdateInput = {
   allowPublicAnswers?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.AskSessionUncheckedUpdateManyWithoutProfileNestedInput
   questions?: Prisma.AskQuestionUncheckedUpdateManyWithoutProfileNestedInput
 }
 
@@ -488,6 +495,20 @@ export type AskProfileUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AskProfileUpdateToOneWithWhereWithoutUserInput, Prisma.AskProfileUpdateWithoutUserInput>, Prisma.AskProfileUncheckedUpdateWithoutUserInput>
 }
 
+export type AskProfileCreateNestedOneWithoutSessionsInput = {
+  create?: Prisma.XOR<Prisma.AskProfileCreateWithoutSessionsInput, Prisma.AskProfileUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.AskProfileCreateOrConnectWithoutSessionsInput
+  connect?: Prisma.AskProfileWhereUniqueInput
+}
+
+export type AskProfileUpdateOneRequiredWithoutSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.AskProfileCreateWithoutSessionsInput, Prisma.AskProfileUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.AskProfileCreateOrConnectWithoutSessionsInput
+  upsert?: Prisma.AskProfileUpsertWithoutSessionsInput
+  connect?: Prisma.AskProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AskProfileUpdateToOneWithWhereWithoutSessionsInput, Prisma.AskProfileUpdateWithoutSessionsInput>, Prisma.AskProfileUncheckedUpdateWithoutSessionsInput>
+}
+
 export type AskProfileCreateNestedOneWithoutQuestionsInput = {
   create?: Prisma.XOR<Prisma.AskProfileCreateWithoutQuestionsInput, Prisma.AskProfileUncheckedCreateWithoutQuestionsInput>
   connectOrCreate?: Prisma.AskProfileCreateOrConnectWithoutQuestionsInput
@@ -513,6 +534,7 @@ export type AskProfileCreateWithoutUserInput = {
   allowPublicAnswers?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sessions?: Prisma.AskSessionCreateNestedManyWithoutProfileInput
   questions?: Prisma.AskQuestionCreateNestedManyWithoutProfileInput
 }
 
@@ -527,6 +549,7 @@ export type AskProfileUncheckedCreateWithoutUserInput = {
   allowPublicAnswers?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sessions?: Prisma.AskSessionUncheckedCreateNestedManyWithoutProfileInput
   questions?: Prisma.AskQuestionUncheckedCreateNestedManyWithoutProfileInput
 }
 
@@ -557,11 +580,89 @@ export type AskProfileUpdateWithoutUserInput = {
   allowPublicAnswers?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.AskSessionUpdateManyWithoutProfileNestedInput
   questions?: Prisma.AskQuestionUpdateManyWithoutProfileNestedInput
 }
 
 export type AskProfileUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPublicAnswers?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.AskSessionUncheckedUpdateManyWithoutProfileNestedInput
+  questions?: Prisma.AskQuestionUncheckedUpdateManyWithoutProfileNestedInput
+}
+
+export type AskProfileCreateWithoutSessionsInput = {
+  id?: string
+  username: string
+  displayName?: string | null
+  bio?: string | null
+  avatarUrl?: string | null
+  theme?: string
+  isEnabled?: boolean
+  allowPublicAnswers?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutAskProfileInput
+  questions?: Prisma.AskQuestionCreateNestedManyWithoutProfileInput
+}
+
+export type AskProfileUncheckedCreateWithoutSessionsInput = {
+  id?: string
+  userId: string
+  username: string
+  displayName?: string | null
+  bio?: string | null
+  avatarUrl?: string | null
+  theme?: string
+  isEnabled?: boolean
+  allowPublicAnswers?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  questions?: Prisma.AskQuestionUncheckedCreateNestedManyWithoutProfileInput
+}
+
+export type AskProfileCreateOrConnectWithoutSessionsInput = {
+  where: Prisma.AskProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.AskProfileCreateWithoutSessionsInput, Prisma.AskProfileUncheckedCreateWithoutSessionsInput>
+}
+
+export type AskProfileUpsertWithoutSessionsInput = {
+  update: Prisma.XOR<Prisma.AskProfileUpdateWithoutSessionsInput, Prisma.AskProfileUncheckedUpdateWithoutSessionsInput>
+  create: Prisma.XOR<Prisma.AskProfileCreateWithoutSessionsInput, Prisma.AskProfileUncheckedCreateWithoutSessionsInput>
+  where?: Prisma.AskProfileWhereInput
+}
+
+export type AskProfileUpdateToOneWithWhereWithoutSessionsInput = {
+  where?: Prisma.AskProfileWhereInput
+  data: Prisma.XOR<Prisma.AskProfileUpdateWithoutSessionsInput, Prisma.AskProfileUncheckedUpdateWithoutSessionsInput>
+}
+
+export type AskProfileUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPublicAnswers?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutAskProfileNestedInput
+  questions?: Prisma.AskQuestionUpdateManyWithoutProfileNestedInput
+}
+
+export type AskProfileUncheckedUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -586,6 +687,7 @@ export type AskProfileCreateWithoutQuestionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAskProfileInput
+  sessions?: Prisma.AskSessionCreateNestedManyWithoutProfileInput
 }
 
 export type AskProfileUncheckedCreateWithoutQuestionsInput = {
@@ -600,6 +702,7 @@ export type AskProfileUncheckedCreateWithoutQuestionsInput = {
   allowPublicAnswers?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  sessions?: Prisma.AskSessionUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type AskProfileCreateOrConnectWithoutQuestionsInput = {
@@ -630,6 +733,7 @@ export type AskProfileUpdateWithoutQuestionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAskProfileNestedInput
+  sessions?: Prisma.AskSessionUpdateManyWithoutProfileNestedInput
 }
 
 export type AskProfileUncheckedUpdateWithoutQuestionsInput = {
@@ -644,6 +748,7 @@ export type AskProfileUncheckedUpdateWithoutQuestionsInput = {
   allowPublicAnswers?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.AskSessionUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 
@@ -652,10 +757,12 @@ export type AskProfileUncheckedUpdateWithoutQuestionsInput = {
  */
 
 export type AskProfileCountOutputType = {
+  sessions: number
   questions: number
 }
 
 export type AskProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  sessions?: boolean | AskProfileCountOutputTypeCountSessionsArgs
   questions?: boolean | AskProfileCountOutputTypeCountQuestionsArgs
 }
 
@@ -667,6 +774,13 @@ export type AskProfileCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
    * Select specific fields to fetch from the AskProfileCountOutputType
    */
   select?: Prisma.AskProfileCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AskProfileCountOutputType without action
+ */
+export type AskProfileCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AskSessionWhereInput
 }
 
 /**
@@ -690,6 +804,7 @@ export type AskProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  sessions?: boolean | Prisma.AskProfile$sessionsArgs<ExtArgs>
   questions?: boolean | Prisma.AskProfile$questionsArgs<ExtArgs>
   _count?: boolean | Prisma.AskProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["askProfile"]>
@@ -741,6 +856,7 @@ export type AskProfileSelectScalar = {
 export type AskProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "username" | "displayName" | "bio" | "avatarUrl" | "theme" | "isEnabled" | "allowPublicAnswers" | "createdAt" | "updatedAt", ExtArgs["result"]["askProfile"]>
 export type AskProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  sessions?: boolean | Prisma.AskProfile$sessionsArgs<ExtArgs>
   questions?: boolean | Prisma.AskProfile$questionsArgs<ExtArgs>
   _count?: boolean | Prisma.AskProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -755,6 +871,7 @@ export type $AskProfilePayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "AskProfile"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    sessions: Prisma.$AskSessionPayload<ExtArgs>[]
     questions: Prisma.$AskQuestionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1164,6 +1281,7 @@ readonly fields: AskProfileFieldRefs;
 export interface Prisma__AskProfileClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  sessions<T extends Prisma.AskProfile$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AskProfile$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AskSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   questions<T extends Prisma.AskProfile$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AskProfile$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AskQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1603,6 +1721,30 @@ export type AskProfileDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many AskProfiles to delete.
    */
   limit?: number
+}
+
+/**
+ * AskProfile.sessions
+ */
+export type AskProfile$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AskSession
+   */
+  select?: Prisma.AskSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AskSession
+   */
+  omit?: Prisma.AskSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AskSessionInclude<ExtArgs> | null
+  where?: Prisma.AskSessionWhereInput
+  orderBy?: Prisma.AskSessionOrderByWithRelationInput | Prisma.AskSessionOrderByWithRelationInput[]
+  cursor?: Prisma.AskSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AskSessionScalarFieldEnum | Prisma.AskSessionScalarFieldEnum[]
 }
 
 /**

@@ -37,6 +37,7 @@ export type AskQuestionSumAggregateOutputType = {
 export type AskQuestionMinAggregateOutputType = {
   id: string | null
   profileId: string | null
+  sessionId: string | null
   questionText: string | null
   status: $Enums.AskQuestionStatus | null
   answerText: string | null
@@ -51,6 +52,7 @@ export type AskQuestionMinAggregateOutputType = {
 export type AskQuestionMaxAggregateOutputType = {
   id: string | null
   profileId: string | null
+  sessionId: string | null
   questionText: string | null
   status: $Enums.AskQuestionStatus | null
   answerText: string | null
@@ -65,6 +67,7 @@ export type AskQuestionMaxAggregateOutputType = {
 export type AskQuestionCountAggregateOutputType = {
   id: number
   profileId: number
+  sessionId: number
   questionText: number
   status: number
   answerText: number
@@ -90,6 +93,7 @@ export type AskQuestionSumAggregateInputType = {
 export type AskQuestionMinAggregateInputType = {
   id?: true
   profileId?: true
+  sessionId?: true
   questionText?: true
   status?: true
   answerText?: true
@@ -104,6 +108,7 @@ export type AskQuestionMinAggregateInputType = {
 export type AskQuestionMaxAggregateInputType = {
   id?: true
   profileId?: true
+  sessionId?: true
   questionText?: true
   status?: true
   answerText?: true
@@ -118,6 +123,7 @@ export type AskQuestionMaxAggregateInputType = {
 export type AskQuestionCountAggregateInputType = {
   id?: true
   profileId?: true
+  sessionId?: true
   questionText?: true
   status?: true
   answerText?: true
@@ -220,6 +226,7 @@ export type AskQuestionGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 export type AskQuestionGroupByOutputType = {
   id: string
   profileId: string
+  sessionId: string | null
   questionText: string
   status: $Enums.AskQuestionStatus
   answerText: string | null
@@ -258,6 +265,7 @@ export type AskQuestionWhereInput = {
   NOT?: Prisma.AskQuestionWhereInput | Prisma.AskQuestionWhereInput[]
   id?: Prisma.StringFilter<"AskQuestion"> | string
   profileId?: Prisma.StringFilter<"AskQuestion"> | string
+  sessionId?: Prisma.StringNullableFilter<"AskQuestion"> | string | null
   questionText?: Prisma.StringFilter<"AskQuestion"> | string
   status?: Prisma.EnumAskQuestionStatusFilter<"AskQuestion"> | $Enums.AskQuestionStatus
   answerText?: Prisma.StringNullableFilter<"AskQuestion"> | string | null
@@ -269,11 +277,13 @@ export type AskQuestionWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"AskQuestion"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AskQuestion"> | Date | string
   profile?: Prisma.XOR<Prisma.AskProfileScalarRelationFilter, Prisma.AskProfileWhereInput>
+  session?: Prisma.XOR<Prisma.AskSessionNullableScalarRelationFilter, Prisma.AskSessionWhereInput> | null
 }
 
 export type AskQuestionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   profileId?: Prisma.SortOrder
+  sessionId?: Prisma.SortOrderInput | Prisma.SortOrder
   questionText?: Prisma.SortOrder
   status?: Prisma.SortOrder
   answerText?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -285,6 +295,7 @@ export type AskQuestionOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   profile?: Prisma.AskProfileOrderByWithRelationInput
+  session?: Prisma.AskSessionOrderByWithRelationInput
 }
 
 export type AskQuestionWhereUniqueInput = Prisma.AtLeast<{
@@ -293,6 +304,7 @@ export type AskQuestionWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.AskQuestionWhereInput[]
   NOT?: Prisma.AskQuestionWhereInput | Prisma.AskQuestionWhereInput[]
   profileId?: Prisma.StringFilter<"AskQuestion"> | string
+  sessionId?: Prisma.StringNullableFilter<"AskQuestion"> | string | null
   questionText?: Prisma.StringFilter<"AskQuestion"> | string
   status?: Prisma.EnumAskQuestionStatusFilter<"AskQuestion"> | $Enums.AskQuestionStatus
   answerText?: Prisma.StringNullableFilter<"AskQuestion"> | string | null
@@ -304,11 +316,13 @@ export type AskQuestionWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"AskQuestion"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AskQuestion"> | Date | string
   profile?: Prisma.XOR<Prisma.AskProfileScalarRelationFilter, Prisma.AskProfileWhereInput>
+  session?: Prisma.XOR<Prisma.AskSessionNullableScalarRelationFilter, Prisma.AskSessionWhereInput> | null
 }, "id">
 
 export type AskQuestionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   profileId?: Prisma.SortOrder
+  sessionId?: Prisma.SortOrderInput | Prisma.SortOrder
   questionText?: Prisma.SortOrder
   status?: Prisma.SortOrder
   answerText?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -332,6 +346,7 @@ export type AskQuestionScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AskQuestionScalarWhereWithAggregatesInput | Prisma.AskQuestionScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"AskQuestion"> | string
   profileId?: Prisma.StringWithAggregatesFilter<"AskQuestion"> | string
+  sessionId?: Prisma.StringNullableWithAggregatesFilter<"AskQuestion"> | string | null
   questionText?: Prisma.StringWithAggregatesFilter<"AskQuestion"> | string
   status?: Prisma.EnumAskQuestionStatusWithAggregatesFilter<"AskQuestion"> | $Enums.AskQuestionStatus
   answerText?: Prisma.StringNullableWithAggregatesFilter<"AskQuestion"> | string | null
@@ -357,11 +372,13 @@ export type AskQuestionCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   profile: Prisma.AskProfileCreateNestedOneWithoutQuestionsInput
+  session?: Prisma.AskSessionCreateNestedOneWithoutQuestionsInput
 }
 
 export type AskQuestionUncheckedCreateInput = {
   id?: string
   profileId: string
+  sessionId?: string | null
   questionText: string
   status?: $Enums.AskQuestionStatus
   answerText?: string | null
@@ -387,11 +404,13 @@ export type AskQuestionUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profile?: Prisma.AskProfileUpdateOneRequiredWithoutQuestionsNestedInput
+  session?: Prisma.AskSessionUpdateOneWithoutQuestionsNestedInput
 }
 
 export type AskQuestionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   profileId?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   questionText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAskQuestionStatusFieldUpdateOperationsInput | $Enums.AskQuestionStatus
   answerText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -407,6 +426,7 @@ export type AskQuestionUncheckedUpdateInput = {
 export type AskQuestionCreateManyInput = {
   id?: string
   profileId: string
+  sessionId?: string | null
   questionText: string
   status?: $Enums.AskQuestionStatus
   answerText?: string | null
@@ -436,6 +456,7 @@ export type AskQuestionUpdateManyMutationInput = {
 export type AskQuestionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   profileId?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   questionText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAskQuestionStatusFieldUpdateOperationsInput | $Enums.AskQuestionStatus
   answerText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -461,6 +482,7 @@ export type AskQuestionOrderByRelationAggregateInput = {
 export type AskQuestionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   profileId?: Prisma.SortOrder
+  sessionId?: Prisma.SortOrder
   questionText?: Prisma.SortOrder
   status?: Prisma.SortOrder
   answerText?: Prisma.SortOrder
@@ -480,6 +502,7 @@ export type AskQuestionAvgOrderByAggregateInput = {
 export type AskQuestionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   profileId?: Prisma.SortOrder
+  sessionId?: Prisma.SortOrder
   questionText?: Prisma.SortOrder
   status?: Prisma.SortOrder
   answerText?: Prisma.SortOrder
@@ -494,6 +517,7 @@ export type AskQuestionMaxOrderByAggregateInput = {
 export type AskQuestionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   profileId?: Prisma.SortOrder
+  sessionId?: Prisma.SortOrder
   questionText?: Prisma.SortOrder
   status?: Prisma.SortOrder
   answerText?: Prisma.SortOrder
@@ -551,6 +575,48 @@ export type AskQuestionUncheckedUpdateManyWithoutProfileNestedInput = {
   deleteMany?: Prisma.AskQuestionScalarWhereInput | Prisma.AskQuestionScalarWhereInput[]
 }
 
+export type AskQuestionCreateNestedManyWithoutSessionInput = {
+  create?: Prisma.XOR<Prisma.AskQuestionCreateWithoutSessionInput, Prisma.AskQuestionUncheckedCreateWithoutSessionInput> | Prisma.AskQuestionCreateWithoutSessionInput[] | Prisma.AskQuestionUncheckedCreateWithoutSessionInput[]
+  connectOrCreate?: Prisma.AskQuestionCreateOrConnectWithoutSessionInput | Prisma.AskQuestionCreateOrConnectWithoutSessionInput[]
+  createMany?: Prisma.AskQuestionCreateManySessionInputEnvelope
+  connect?: Prisma.AskQuestionWhereUniqueInput | Prisma.AskQuestionWhereUniqueInput[]
+}
+
+export type AskQuestionUncheckedCreateNestedManyWithoutSessionInput = {
+  create?: Prisma.XOR<Prisma.AskQuestionCreateWithoutSessionInput, Prisma.AskQuestionUncheckedCreateWithoutSessionInput> | Prisma.AskQuestionCreateWithoutSessionInput[] | Prisma.AskQuestionUncheckedCreateWithoutSessionInput[]
+  connectOrCreate?: Prisma.AskQuestionCreateOrConnectWithoutSessionInput | Prisma.AskQuestionCreateOrConnectWithoutSessionInput[]
+  createMany?: Prisma.AskQuestionCreateManySessionInputEnvelope
+  connect?: Prisma.AskQuestionWhereUniqueInput | Prisma.AskQuestionWhereUniqueInput[]
+}
+
+export type AskQuestionUpdateManyWithoutSessionNestedInput = {
+  create?: Prisma.XOR<Prisma.AskQuestionCreateWithoutSessionInput, Prisma.AskQuestionUncheckedCreateWithoutSessionInput> | Prisma.AskQuestionCreateWithoutSessionInput[] | Prisma.AskQuestionUncheckedCreateWithoutSessionInput[]
+  connectOrCreate?: Prisma.AskQuestionCreateOrConnectWithoutSessionInput | Prisma.AskQuestionCreateOrConnectWithoutSessionInput[]
+  upsert?: Prisma.AskQuestionUpsertWithWhereUniqueWithoutSessionInput | Prisma.AskQuestionUpsertWithWhereUniqueWithoutSessionInput[]
+  createMany?: Prisma.AskQuestionCreateManySessionInputEnvelope
+  set?: Prisma.AskQuestionWhereUniqueInput | Prisma.AskQuestionWhereUniqueInput[]
+  disconnect?: Prisma.AskQuestionWhereUniqueInput | Prisma.AskQuestionWhereUniqueInput[]
+  delete?: Prisma.AskQuestionWhereUniqueInput | Prisma.AskQuestionWhereUniqueInput[]
+  connect?: Prisma.AskQuestionWhereUniqueInput | Prisma.AskQuestionWhereUniqueInput[]
+  update?: Prisma.AskQuestionUpdateWithWhereUniqueWithoutSessionInput | Prisma.AskQuestionUpdateWithWhereUniqueWithoutSessionInput[]
+  updateMany?: Prisma.AskQuestionUpdateManyWithWhereWithoutSessionInput | Prisma.AskQuestionUpdateManyWithWhereWithoutSessionInput[]
+  deleteMany?: Prisma.AskQuestionScalarWhereInput | Prisma.AskQuestionScalarWhereInput[]
+}
+
+export type AskQuestionUncheckedUpdateManyWithoutSessionNestedInput = {
+  create?: Prisma.XOR<Prisma.AskQuestionCreateWithoutSessionInput, Prisma.AskQuestionUncheckedCreateWithoutSessionInput> | Prisma.AskQuestionCreateWithoutSessionInput[] | Prisma.AskQuestionUncheckedCreateWithoutSessionInput[]
+  connectOrCreate?: Prisma.AskQuestionCreateOrConnectWithoutSessionInput | Prisma.AskQuestionCreateOrConnectWithoutSessionInput[]
+  upsert?: Prisma.AskQuestionUpsertWithWhereUniqueWithoutSessionInput | Prisma.AskQuestionUpsertWithWhereUniqueWithoutSessionInput[]
+  createMany?: Prisma.AskQuestionCreateManySessionInputEnvelope
+  set?: Prisma.AskQuestionWhereUniqueInput | Prisma.AskQuestionWhereUniqueInput[]
+  disconnect?: Prisma.AskQuestionWhereUniqueInput | Prisma.AskQuestionWhereUniqueInput[]
+  delete?: Prisma.AskQuestionWhereUniqueInput | Prisma.AskQuestionWhereUniqueInput[]
+  connect?: Prisma.AskQuestionWhereUniqueInput | Prisma.AskQuestionWhereUniqueInput[]
+  update?: Prisma.AskQuestionUpdateWithWhereUniqueWithoutSessionInput | Prisma.AskQuestionUpdateWithWhereUniqueWithoutSessionInput[]
+  updateMany?: Prisma.AskQuestionUpdateManyWithWhereWithoutSessionInput | Prisma.AskQuestionUpdateManyWithWhereWithoutSessionInput[]
+  deleteMany?: Prisma.AskQuestionScalarWhereInput | Prisma.AskQuestionScalarWhereInput[]
+}
+
 export type EnumAskQuestionStatusFieldUpdateOperationsInput = {
   set?: $Enums.AskQuestionStatus
 }
@@ -567,10 +633,12 @@ export type AskQuestionCreateWithoutProfileInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  session?: Prisma.AskSessionCreateNestedOneWithoutQuestionsInput
 }
 
 export type AskQuestionUncheckedCreateWithoutProfileInput = {
   id?: string
+  sessionId?: string | null
   questionText: string
   status?: $Enums.AskQuestionStatus
   answerText?: string | null
@@ -615,6 +683,7 @@ export type AskQuestionScalarWhereInput = {
   NOT?: Prisma.AskQuestionScalarWhereInput | Prisma.AskQuestionScalarWhereInput[]
   id?: Prisma.StringFilter<"AskQuestion"> | string
   profileId?: Prisma.StringFilter<"AskQuestion"> | string
+  sessionId?: Prisma.StringNullableFilter<"AskQuestion"> | string | null
   questionText?: Prisma.StringFilter<"AskQuestion"> | string
   status?: Prisma.EnumAskQuestionStatusFilter<"AskQuestion"> | $Enums.AskQuestionStatus
   answerText?: Prisma.StringNullableFilter<"AskQuestion"> | string | null
@@ -627,8 +696,65 @@ export type AskQuestionScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"AskQuestion"> | Date | string
 }
 
+export type AskQuestionCreateWithoutSessionInput = {
+  id?: string
+  questionText: string
+  status?: $Enums.AskQuestionStatus
+  answerText?: string | null
+  answeredAt?: Date | string | null
+  isPublic?: boolean
+  deckConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reportCount?: number
+  isBlocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile: Prisma.AskProfileCreateNestedOneWithoutQuestionsInput
+}
+
+export type AskQuestionUncheckedCreateWithoutSessionInput = {
+  id?: string
+  profileId: string
+  questionText: string
+  status?: $Enums.AskQuestionStatus
+  answerText?: string | null
+  answeredAt?: Date | string | null
+  isPublic?: boolean
+  deckConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reportCount?: number
+  isBlocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AskQuestionCreateOrConnectWithoutSessionInput = {
+  where: Prisma.AskQuestionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AskQuestionCreateWithoutSessionInput, Prisma.AskQuestionUncheckedCreateWithoutSessionInput>
+}
+
+export type AskQuestionCreateManySessionInputEnvelope = {
+  data: Prisma.AskQuestionCreateManySessionInput | Prisma.AskQuestionCreateManySessionInput[]
+  skipDuplicates?: boolean
+}
+
+export type AskQuestionUpsertWithWhereUniqueWithoutSessionInput = {
+  where: Prisma.AskQuestionWhereUniqueInput
+  update: Prisma.XOR<Prisma.AskQuestionUpdateWithoutSessionInput, Prisma.AskQuestionUncheckedUpdateWithoutSessionInput>
+  create: Prisma.XOR<Prisma.AskQuestionCreateWithoutSessionInput, Prisma.AskQuestionUncheckedCreateWithoutSessionInput>
+}
+
+export type AskQuestionUpdateWithWhereUniqueWithoutSessionInput = {
+  where: Prisma.AskQuestionWhereUniqueInput
+  data: Prisma.XOR<Prisma.AskQuestionUpdateWithoutSessionInput, Prisma.AskQuestionUncheckedUpdateWithoutSessionInput>
+}
+
+export type AskQuestionUpdateManyWithWhereWithoutSessionInput = {
+  where: Prisma.AskQuestionScalarWhereInput
+  data: Prisma.XOR<Prisma.AskQuestionUpdateManyMutationInput, Prisma.AskQuestionUncheckedUpdateManyWithoutSessionInput>
+}
+
 export type AskQuestionCreateManyProfileInput = {
   id?: string
+  sessionId?: string | null
   questionText: string
   status?: $Enums.AskQuestionStatus
   answerText?: string | null
@@ -653,10 +779,12 @@ export type AskQuestionUpdateWithoutProfileInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  session?: Prisma.AskSessionUpdateOneWithoutQuestionsNestedInput
 }
 
 export type AskQuestionUncheckedUpdateWithoutProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   questionText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAskQuestionStatusFieldUpdateOperationsInput | $Enums.AskQuestionStatus
   answerText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -671,6 +799,67 @@ export type AskQuestionUncheckedUpdateWithoutProfileInput = {
 
 export type AskQuestionUncheckedUpdateManyWithoutProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  questionText?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAskQuestionStatusFieldUpdateOperationsInput | $Enums.AskQuestionStatus
+  answerText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reportCount?: Prisma.IntFieldUpdateOperationsInput | number
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AskQuestionCreateManySessionInput = {
+  id?: string
+  profileId: string
+  questionText: string
+  status?: $Enums.AskQuestionStatus
+  answerText?: string | null
+  answeredAt?: Date | string | null
+  isPublic?: boolean
+  deckConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reportCount?: number
+  isBlocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AskQuestionUpdateWithoutSessionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  questionText?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAskQuestionStatusFieldUpdateOperationsInput | $Enums.AskQuestionStatus
+  answerText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reportCount?: Prisma.IntFieldUpdateOperationsInput | number
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.AskProfileUpdateOneRequiredWithoutQuestionsNestedInput
+}
+
+export type AskQuestionUncheckedUpdateWithoutSessionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  profileId?: Prisma.StringFieldUpdateOperationsInput | string
+  questionText?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAskQuestionStatusFieldUpdateOperationsInput | $Enums.AskQuestionStatus
+  answerText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reportCount?: Prisma.IntFieldUpdateOperationsInput | number
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AskQuestionUncheckedUpdateManyWithoutSessionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  profileId?: Prisma.StringFieldUpdateOperationsInput | string
   questionText?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAskQuestionStatusFieldUpdateOperationsInput | $Enums.AskQuestionStatus
   answerText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -688,6 +877,7 @@ export type AskQuestionUncheckedUpdateManyWithoutProfileInput = {
 export type AskQuestionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   profileId?: boolean
+  sessionId?: boolean
   questionText?: boolean
   status?: boolean
   answerText?: boolean
@@ -699,11 +889,13 @@ export type AskQuestionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   createdAt?: boolean
   updatedAt?: boolean
   profile?: boolean | Prisma.AskProfileDefaultArgs<ExtArgs>
+  session?: boolean | Prisma.AskQuestion$sessionArgs<ExtArgs>
 }, ExtArgs["result"]["askQuestion"]>
 
 export type AskQuestionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   profileId?: boolean
+  sessionId?: boolean
   questionText?: boolean
   status?: boolean
   answerText?: boolean
@@ -715,11 +907,13 @@ export type AskQuestionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   createdAt?: boolean
   updatedAt?: boolean
   profile?: boolean | Prisma.AskProfileDefaultArgs<ExtArgs>
+  session?: boolean | Prisma.AskQuestion$sessionArgs<ExtArgs>
 }, ExtArgs["result"]["askQuestion"]>
 
 export type AskQuestionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   profileId?: boolean
+  sessionId?: boolean
   questionText?: boolean
   status?: boolean
   answerText?: boolean
@@ -731,11 +925,13 @@ export type AskQuestionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   createdAt?: boolean
   updatedAt?: boolean
   profile?: boolean | Prisma.AskProfileDefaultArgs<ExtArgs>
+  session?: boolean | Prisma.AskQuestion$sessionArgs<ExtArgs>
 }, ExtArgs["result"]["askQuestion"]>
 
 export type AskQuestionSelectScalar = {
   id?: boolean
   profileId?: boolean
+  sessionId?: boolean
   questionText?: boolean
   status?: boolean
   answerText?: boolean
@@ -748,25 +944,30 @@ export type AskQuestionSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AskQuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "profileId" | "questionText" | "status" | "answerText" | "answeredAt" | "isPublic" | "deckConfig" | "reportCount" | "isBlocked" | "createdAt" | "updatedAt", ExtArgs["result"]["askQuestion"]>
+export type AskQuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "profileId" | "sessionId" | "questionText" | "status" | "answerText" | "answeredAt" | "isPublic" | "deckConfig" | "reportCount" | "isBlocked" | "createdAt" | "updatedAt", ExtArgs["result"]["askQuestion"]>
 export type AskQuestionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   profile?: boolean | Prisma.AskProfileDefaultArgs<ExtArgs>
+  session?: boolean | Prisma.AskQuestion$sessionArgs<ExtArgs>
 }
 export type AskQuestionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   profile?: boolean | Prisma.AskProfileDefaultArgs<ExtArgs>
+  session?: boolean | Prisma.AskQuestion$sessionArgs<ExtArgs>
 }
 export type AskQuestionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   profile?: boolean | Prisma.AskProfileDefaultArgs<ExtArgs>
+  session?: boolean | Prisma.AskQuestion$sessionArgs<ExtArgs>
 }
 
 export type $AskQuestionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AskQuestion"
   objects: {
     profile: Prisma.$AskProfilePayload<ExtArgs>
+    session: Prisma.$AskSessionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     profileId: string
+    sessionId: string | null
     questionText: string
     status: $Enums.AskQuestionStatus
     answerText: string | null
@@ -1172,6 +1373,7 @@ readonly fields: AskQuestionFieldRefs;
 export interface Prisma__AskQuestionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   profile<T extends Prisma.AskProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AskProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__AskProfileClient<runtime.Types.Result.GetResult<Prisma.$AskProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  session<T extends Prisma.AskQuestion$sessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AskQuestion$sessionArgs<ExtArgs>>): Prisma.Prisma__AskSessionClient<runtime.Types.Result.GetResult<Prisma.$AskSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1203,6 +1405,7 @@ export interface Prisma__AskQuestionClient<T, Null = never, ExtArgs extends runt
 export interface AskQuestionFieldRefs {
   readonly id: Prisma.FieldRef<"AskQuestion", 'String'>
   readonly profileId: Prisma.FieldRef<"AskQuestion", 'String'>
+  readonly sessionId: Prisma.FieldRef<"AskQuestion", 'String'>
   readonly questionText: Prisma.FieldRef<"AskQuestion", 'String'>
   readonly status: Prisma.FieldRef<"AskQuestion", 'AskQuestionStatus'>
   readonly answerText: Prisma.FieldRef<"AskQuestion", 'String'>
@@ -1611,6 +1814,25 @@ export type AskQuestionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many AskQuestions to delete.
    */
   limit?: number
+}
+
+/**
+ * AskQuestion.session
+ */
+export type AskQuestion$sessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AskSession
+   */
+  select?: Prisma.AskSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AskSession
+   */
+  omit?: Prisma.AskSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AskSessionInclude<ExtArgs> | null
+  where?: Prisma.AskSessionWhereInput
 }
 
 /**

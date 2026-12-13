@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { ensureDefaultAskSession } from "@/lib/askSessions";
 
 // In-memory lightweight rate limiting; the key is not persisted or attached to the question.
 const rateLimitMap = new Map<string, { count: number; expiresAt: number }>();
@@ -51,7 +52,7 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { username, questionText } = body;
+    const { username, questionText, sessionSlug } = body;
 
     if (!username || typeof username !== "string") {
       return NextResponse.json(
@@ -102,10 +103,31 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const { sessions, defaultSession } = await ensureDefaultAskSession(profile.id);
+    const targetSession =
+      typeof sessionSlug === "string" && sessionSlug.trim()
+        ? sessions.find((s) => s.slug === sessionSlug.trim())
+        : defaultSession;
+
+    if (!targetSession) {
+      return NextResponse.json(
+        { error: "This Ask session was not found." },
+        { status: 404 }
+      );
+    }
+
+    if (!targetSession.isActive) {
+      return NextResponse.json(
+        { error: "This Ask session is currently paused and not accepting questions." },
+        { status: 403 }
+      );
+    }
+
     // Create question - STRICTLY NO SENDER IDENTIFIERS STORED
     await prisma.askQuestion.create({
       data: {
         profileId: profile.id,
+        sessionId: targetSession.id,
         questionText: trimmedQuestion,
         status: "UNANSWERED",
       },

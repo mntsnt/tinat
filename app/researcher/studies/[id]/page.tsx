@@ -14,6 +14,7 @@ import { StudyEngagement } from "./StudyEngagement";
 import { StudyShareLink } from "./StudyShareLink";
 import { StudySettingsTab } from "./StudySettingsTab";
 import { StudyCalculatorsTab } from "./StudyCalculatorsTab";
+import { PrintableQuestionnaireButton } from "./PrintableQuestionnaireButton";
 import { Star, Paperclip, ShieldAlert, ArrowLeft, BarChart3, Globe, Lock } from "lucide-react";
 import { TinatLogo } from "../../../components/ui/TinatLogo";
 import { ThemeToggle } from "../../../components/ThemeToggle";
@@ -238,7 +239,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
             </Card>
           )}
 
-          <StudyShareLink studyId={study.id} />
+          <StudyShareLink studyId={study.id} studyTitle={study.title} />
 
           <div className="grid gap-6 md:grid-cols-3">
         <Card className="md:col-span-2">
@@ -306,6 +307,12 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
               Export Excel
             </a>
+            <PrintableQuestionnaireButton
+              studyTitle={study.title}
+              studyCategory={study.category}
+              studyObjective={study.objective}
+              questions={study.questions}
+            />
           </CardContent>
         </Card>
       </div>
@@ -408,7 +415,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
         </div>
       )}
 
-      {/* ── View 3: Data Visualizations ── */}
+      {/* ── View 3: Study Data Analysis Studio ── */}
       {activeView === "visualizations" && (
         <div className="space-y-6 animate-in fade-in duration-150">
           {totalResponses > 0 ? (
@@ -423,8 +430,8 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
           ) : (
             <Card className="border-dashed">
               <CardContent className="py-12 text-center">
-                <h2 className="text-lg font-semibold text-foreground">Visualizations will appear here</h2>
-                <p className="mt-1 text-sm text-muted-foreground">Charts are available after participants submit responses.</p>
+                <h2 className="text-lg font-semibold text-foreground">Data Analysis Studio unlocks with responses</h2>
+                <p className="mt-1 text-sm text-muted-foreground">Charts, Table 1, cleaning tools, group tests, and regression modeling appear once participants submit responses.</p>
               </CardContent>
             </Card>
           )}

@@ -37,6 +37,16 @@ export const LedgerAccountKind = {
 export type LedgerAccountKind = (typeof LedgerAccountKind)[keyof typeof LedgerAccountKind]
 
 
+export const CollectorWithdrawalStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  PAID: 'PAID',
+  REJECTED: 'REJECTED'
+} as const
+
+export type CollectorWithdrawalStatus = (typeof CollectorWithdrawalStatus)[keyof typeof CollectorWithdrawalStatus]
+
+
 export const ApplicationStatus = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',
