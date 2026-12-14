@@ -11,7 +11,7 @@ const pool =
   globalForPrisma.pool ??
   new Pool({
     connectionString: process.env.DATABASE_URL,
-    max: 8,
+    max: 4,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 20000,
   });

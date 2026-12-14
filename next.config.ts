@@ -29,6 +29,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  cacheMaxMemorySize: 8 * 1024 * 1024,
   experimental: {
     agentUpgrade: "security",
   },
