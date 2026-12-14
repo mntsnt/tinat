@@ -5,6 +5,7 @@ import { prisma } from "../../../lib/prisma";
 import { getButtonClasses } from "../../components/ui/Button";
 import { AdminUsersClient } from "./AdminUsersClient";
 import type { Metadata } from "next";
+import { canDeletePlatformData } from "@/lib/adminDeletionAccess";
 
 export const metadata: Metadata = {
   title: "User Management | Tinat Admin",
@@ -20,7 +21,7 @@ export default async function AdminUsersPage() {
 
   const admin = await prisma.user.findUnique({
     where: { id: session.userId },
-    select: { role: true },
+    select: { role: true, email: true },
   });
 
   if (!admin || admin.role !== "ADMIN") {
@@ -71,7 +72,11 @@ export default async function AdminUsersPage() {
         </div>
       </div>
 
-      <AdminUsersClient initialUsers={users} />
+      <AdminUsersClient
+        initialUsers={users}
+        currentUserId={session.userId}
+        canDeletePlatformData={canDeletePlatformData(admin)}
+      />
     </div>
   );
 }

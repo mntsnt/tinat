@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireStudyOwnerOrAdmin } from "@/lib/authGuard";
+import {
+  requireDataDeletionAdmin,
+  requireStudyOwnerOrAdmin,
+  verifyAdminReauth,
+} from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
 import { logActivity } from "@/lib/activityLog";
 import { isTinatFormRecord } from "@/lib/forms/classification";
@@ -120,23 +124,36 @@ export async function DELETE(
     const auth = await requireStudyOwnerOrAdmin(id, req);
     if (!auth.ok) return auth.response;
 
-    const consentForms = await prisma.consentForm.findMany({
-      where: { studyId: id },
-      select: { id: true },
-    });
-    if (consentForms.length > 0) {
-      const retainedConsentCount = await prisma.consentRecord.count({
-        where: { consentFormId: { in: consentForms.map((form) => form.id) } },
-      });
-      if (retainedConsentCount > 0) {
-        return jsonError(
-          "Study cannot be deleted because consent records must be retained.",
-          409
-        );
-      }
+    if (!auth.isOwner) {
+      const deletionAdmin = await requireDataDeletionAdmin(req);
+      if (!deletionAdmin.ok) return deletionAdmin.response;
+      const body = await req.json().catch(() => ({}));
+      const reauth = await verifyAdminReauth(deletionAdmin.user, req, body);
+      if (!reauth.ok) return reauth.response;
     }
 
-    await prisma.$transaction(async (tx) => {
+    const deletionStatus = await prisma.$transaction(async (tx) => {
+      const consentForms = await tx.consentForm.findMany({
+        where: { studyId: id },
+        select: { id: true },
+      });
+      if (consentForms.length > 0) {
+        const retainedConsentCount = await tx.consentRecord.count({
+          where: { consentFormId: { in: consentForms.map((form) => form.id) } },
+        });
+        if (retainedConsentCount > 0) return "retained_consent" as const;
+      }
+
+      const [payments, payouts, fundingVerifications, ledgerJournals] = await Promise.all([
+        tx.studyPayment.count({ where: { studyId: id } }),
+        tx.collectorPayout.count({ where: { studyId: id } }),
+        tx.collectorFundingVerification.count({ where: { studyId: id } }),
+        tx.ledgerJournal.count({ where: { studyId: id } }),
+      ]);
+      if (payments + payouts + fundingVerifications + ledgerJournals > 0) {
+        return "financial_history" as const;
+      }
+
       // Disconnect any AI conversations referencing this study.
       await tx.aIConversation.updateMany({
         where: { studyId: id },
@@ -147,13 +164,31 @@ export async function DELETE(
       await tx.study.delete({
         where: { id },
       });
+
+      await tx.activityLog.create({
+        data: {
+          userId: auth.user.id,
+          action: "STUDY_DELETED",
+          description: `Deleted study: ${auth.study.title}`,
+          resourceId: id,
+          resourceType: "Study",
+        },
+      });
+      return "deleted" as const;
     });
 
-    await logActivity({
-      userId: auth.user.id,
-      action: "STUDY_DELETED",
-      description: `Deleted study: ${auth.study.title}`,
-    });
+    if (deletionStatus === "retained_consent") {
+      return jsonError(
+        "Study cannot be deleted because consent records must be retained.",
+        409
+      );
+    }
+    if (deletionStatus === "financial_history") {
+      return jsonError(
+        "Study cannot be deleted because payment, payout, or credit-ledger records must be retained.",
+        409
+      );
+    }
 
     return NextResponse.json({
       success: true,

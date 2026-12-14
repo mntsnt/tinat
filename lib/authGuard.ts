@@ -8,6 +8,7 @@ import { jsonError } from "./validation";
 import { UserRole, ProjectRole } from "@/generated/prisma/enums";
 import { isTinatFormRecord } from "@/lib/forms/classification";
 import { isSessionVersionCurrent } from "@/lib/sessionVersion";
+import { canDeletePlatformData } from "@/lib/adminDeletionAccess";
 import type {
   UserModel,
   StudyModel,
@@ -144,6 +145,26 @@ export async function requireRole(
         `Forbidden: this action requires one of the following roles: ${roles.join(", ")}`,
         403,
         "FORBIDDEN"
+      ),
+    };
+  }
+
+  return auth;
+}
+
+export async function requireDataDeletionAdmin(
+  req?: Request
+): Promise<AuthResult<Record<string, unknown>>> {
+  const auth = await requireRole([UserRole.ADMIN], req);
+  if (!auth.ok) return auth;
+
+  if (!canDeletePlatformData(auth.user)) {
+    return {
+      ok: false,
+      response: jsonError(
+        "Forbidden: this account is not authorized to permanently delete platform data.",
+        403,
+        "DATA_DELETION_FORBIDDEN"
       ),
     };
   }

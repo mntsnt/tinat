@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { executeBalancedAdminAdjustment } from "@/lib/ledger";
-import { requireRole, verifyAdminReauth } from "@/lib/authGuard";
+import {
+  requireDataDeletionAdmin,
+  requireRole,
+  verifyAdminReauth,
+} from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
 
 export async function GET(
@@ -203,5 +207,130 @@ export async function PATCH(
   } catch (error) {
     console.error("Admin user update error:", error);
     return NextResponse.json({ error: "Failed to update user" }, { status: 500 });
+  }
+}
+
+export async function DELETE(
+  request: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  try {
+    const auth = await requireDataDeletionAdmin(request);
+    if (!auth.ok) return auth.response;
+
+    const { id } = await context.params;
+    if (id === auth.user.id) {
+      return jsonError("You cannot delete the account you are currently using.", 409);
+    }
+
+    const body = await request.json().catch(() => ({}));
+    const reauth = await verifyAdminReauth(auth.user, request, body);
+    if (!reauth.ok) return reauth.response;
+
+    const result = await prisma.$transaction(async (tx) => {
+      const target = await tx.user.findUnique({
+        where: { id },
+        select: { id: true },
+      });
+      if (!target) return { status: "not_found" as const };
+
+      const ownedStudies = await tx.study.findMany({
+        where: { researcherId: id },
+        select: { id: true },
+      });
+      const studyIds = ownedStudies.map((study) => study.id);
+
+      const [
+        ledgerEntries,
+        creditTransactions,
+        consentRecords,
+        studyPayments,
+        collectorPayouts,
+        fundingVerifications,
+        ledgerJournals,
+        withdrawals,
+        collectorWithdrawals,
+        wallet,
+        ledgerAccount,
+      ] = await Promise.all([
+        tx.ledgerEntry.count({ where: { account: { userId: id } } }),
+        tx.tinatCreditTransaction.count({ where: { wallet: { userId: id } } }),
+        tx.consentRecord.count({
+          where: { consentForm: { studyId: { in: studyIds } } },
+        }),
+        tx.studyPayment.count({
+          where: {
+            OR: [{ researcherId: id }, { studyId: { in: studyIds } }],
+          },
+        }),
+        tx.collectorPayout.count({
+          where: {
+            OR: [
+              { collectorUserId: id },
+              { recordedByUserId: id },
+              { studyId: { in: studyIds } },
+            ],
+          },
+        }),
+        tx.collectorFundingVerification.count({
+          where: {
+            OR: [{ researcherId: id }, { studyId: { in: studyIds } }],
+          },
+        }),
+        tx.ledgerJournal.count({ where: { studyId: { in: studyIds } } }),
+        tx.withdrawal.count({ where: { userId: id } }),
+        tx.collectorWithdrawalRequest.count({ where: { userId: id } }),
+        tx.wallet.findUnique({
+          where: { userId: id },
+          select: { balance: true, pendingBalance: true, totalEarned: true, totalWithdrawn: true },
+        }),
+        tx.ledgerAccount.findUnique({
+          where: { userId: id },
+          select: { balance: true },
+        }),
+      ]);
+
+      if (consentRecords > 0) return { status: "retained_consent" as const };
+      if (
+        ledgerEntries + creditTransactions + studyPayments + collectorPayouts +
+          fundingVerifications + ledgerJournals + withdrawals + collectorWithdrawals > 0 ||
+        (wallet &&
+          (wallet.balance !== 0 ||
+            wallet.pendingBalance !== 0 ||
+            wallet.totalEarned !== 0 ||
+            wallet.totalWithdrawn !== 0)) ||
+        (ledgerAccount && ledgerAccount.balance !== 0)
+      ) {
+        return { status: "financial_history" as const };
+      }
+
+      await tx.user.delete({ where: { id } });
+      await tx.activityLog.create({
+        data: {
+          userId: auth.user.id,
+          action: "ADMIN_USER_DELETED",
+          description: `Admin deleted user account ${target.id}.`,
+          resourceId: target.id,
+          resourceType: "User",
+        },
+      });
+
+      return { status: "deleted" as const };
+    });
+
+    if (result.status === "not_found") {
+      return jsonError("User not found", 404);
+    }
+    if (result.status === "retained_consent") {
+      return jsonError("User cannot be deleted because their studies contain consent records that must be retained.", 409);
+    }
+    if (result.status === "financial_history") {
+      return jsonError("User cannot be deleted because payment, payout, or credit-ledger records must be retained.", 409);
+    }
+
+    return NextResponse.json({ success: true, message: "User deleted successfully." });
+  } catch (error) {
+    console.error("Admin user deletion failed:", error);
+    return jsonError("Failed to delete user", 500);
   }
 }

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Badge } from "../../components/ui/Badge";
 import { Card, CardContent } from "../../components/ui/Card";
+import { AdminDeleteButton } from "../AdminDeleteButton";
 
 export interface AdminUserItem {
   id: string;
@@ -36,11 +37,17 @@ export interface AdminUserItem {
 
 interface AdminUsersClientProps {
   initialUsers: AdminUserItem[];
+  currentUserId: string;
+  canDeletePlatformData: boolean;
 }
 
 type RoleFilter = "ALL" | "RESEARCHER" | "PARTICIPANT" | "DATA_COLLECTOR" | "ADMIN";
 
-export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
+export function AdminUsersClient({
+  initialUsers,
+  currentUserId,
+  canDeletePlatformData,
+}: AdminUsersClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<RoleFilter>("ALL");
   const [verifiedOnly, setVerifiedOnly] = useState(false);
@@ -242,7 +249,7 @@ export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
                   <th scope="col" className="px-6 py-3.5">Academic & Institutional</th>
                   <th scope="col" className="px-6 py-3.5">Activity</th>
                   <th scope="col" className="px-6 py-3.5">Joined</th>
-                  <th scope="col" className="px-4 py-3.5 text-right">Profile</th>
+                  <th scope="col" className="px-4 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -375,13 +382,21 @@ export function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
                       </td>
 
                       <td className="px-4 py-4 align-top text-right">
-                        <Link
-                          href={`/profile/${user.id}`}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
-                        >
-                          <span>View</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </Link>
+                        <div className="flex items-center justify-end gap-2">
+                          <Link
+                            href={`/profile/${user.id}`}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+                          >
+                            <span>View</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </Link>
+                          {canDeletePlatformData && user.id !== currentUserId && (
+                            <AdminDeleteButton
+                              endpoint={`/api/admin/users/${user.id}`}
+                              resourceName={`user account for ${user.name}`}
+                            />
+                          )}
+                        </div>
                       </td>
                     </tr>
                   );

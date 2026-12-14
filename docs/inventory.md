@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-14T07:28:51.448Z<br />
+**Generated At:** 2026-12-14T07:55:30.104Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -245,7 +245,7 @@
 | `/api/admin/studies/[id]/ethics` | `GET` `PATCH` | `[ADMIN]` | `app/api/admin/studies/[id]/ethics/route.ts` |
 | `/api/admin/studies/[id]/status` | `PATCH` | `[ADMIN]` | `app/api/admin/studies/[id]/status/route.ts` |
 | `/api/admin/users` | `GET` | `[ADMIN]` | `app/api/admin/users/route.ts` |
-| `/api/admin/users/[id]` | `GET` `PATCH` | `[ADMIN]` | `app/api/admin/users/[id]/route.ts` |
+| `/api/admin/users/[id]` | `GET` `PATCH` `DELETE` | `[ADMIN]; DELETE: designated admin` | `app/api/admin/users/[id]/route.ts` |
 | `/api/admin/verifications` | `GET` | `[ADMIN]` | `app/api/admin/verifications/route.ts` |
 | `/api/admin/verifications/[id]` | `PATCH` | `[ADMIN]` | `app/api/admin/verifications/[id]/route.ts` |
 | `/api/ai/analyze` | `POST` | `SESSION_CHECKED` | `app/api/ai/analyze/route.ts` |
@@ -330,7 +330,7 @@
 | `/api/reports` | `POST` | `SESSION_CHECKED` | `app/api/reports/route.ts` |
 | `/api/research-images` | `POST` | `AUTHENTICATED_USER` | `app/api/research-images/route.ts` |
 | `/api/studies` | `GET` `POST` | `[RESEARCHER]` | `app/api/studies/route.ts` |
-| `/api/studies/[id]` | `GET` `PATCH` `DELETE` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/route.ts` |
+| `/api/studies/[id]` | `GET` `PATCH` `DELETE` | `RESEARCHER (OWNER) | ADMIN; DELETE: owner or designated admin` | `app/api/studies/[id]/route.ts` |
 | `/api/studies/[id]/applications` | `GET` | `SESSION_CHECKED` | `app/api/studies/[id]/applications/route.ts` |
 | `/api/studies/[id]/applications/[applicationId]` | `PATCH` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/applications/[applicationId]/route.ts` |
 | `/api/studies/[id]/apply-collector` | `POST` | `SESSION_CHECKED` | `app/api/studies/[id]/apply-collector/route.ts` |

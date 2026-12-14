@@ -5,6 +5,8 @@ import { Card, CardContent } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
 import { ButtonLink } from "../../components/ui/Button";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { canDeletePlatformData } from "@/lib/adminDeletionAccess";
+import { AdminDeleteButton } from "../AdminDeleteButton";
 
 export default async function AdminStudiesPage() {
   const session = await getSession();
@@ -119,6 +121,12 @@ export default async function AdminStudiesPage() {
                           <ButtonLink href={`/admin/studies/${study.id}`} variant="outline" size="sm">
                             View
                           </ButtonLink>
+                          {canDeletePlatformData(user) && (
+                            <AdminDeleteButton
+                              endpoint={`/api/studies/${study.id}`}
+                              resourceName={`study "${study.title}"`}
+                            />
+                          )}
                         </td>
                       </tr>
                     );

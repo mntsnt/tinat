@@ -153,6 +153,13 @@ function findApiHandlers(): ApiHandlerInfo[] {
           roles = "SESSION_CHECKED";
         }
 
+        if (content.includes("requireDataDeletionAdmin")) {
+          const deletionAccess = content.includes("auth.isOwner")
+            ? "owner or designated admin"
+            : "designated admin";
+          roles = `${roles}; DELETE: ${deletionAccess}`;
+        }
+
         handlers.push({
           path: apiPath,
           methods,
