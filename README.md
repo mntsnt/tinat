@@ -1,4 +1,4 @@
-# [Tinat](https://tinat.et/)
+# [Tinat Research Ecosystem](https://tinat.et/)
 
 A modern, AI-powered health research and clinical data ecosystem that connects researchers with verified participants, coordinates field data collection, and streamlines ethical medical research in Africa.
 
