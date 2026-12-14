@@ -9,7 +9,11 @@ import { ChatMessage } from "@/lib/ai/gemini";
 import { executeAIChat } from "@/lib/ai/execution";
 import { FEATURES } from "@/lib/config/features";
 import { getAIModel } from "@/lib/ai/models";
-import { isAIModelConfigured } from "@/lib/ai/providers";
+import {
+  getAIModelEnvironmentVariables,
+  isAIModelConfigured,
+} from "@/lib/ai/providers";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export const dynamic = "force-dynamic";
 
@@ -59,16 +63,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "The selected AI model is not available." }, { status: 400 });
     }
     if (!isAIModelConfigured(modelInfo.id)) {
-      const keyName = modelInfo.providerId === "NVIDIA" ? "NVIDIA_API_KEY" : "GEMINI_API_KEY";
+      const environmentVariables = getAIModelEnvironmentVariables(modelInfo.id);
+      const keyNames =
+        environmentVariables.length > 1
+          ? `one or more of ${environmentVariables.join(", ")}`
+          : environmentVariables[0];
       return NextResponse.json(
-        { error: `${modelInfo.provider} is not configured. Add ${keyName} to the server environment.` },
+        { error: `${modelInfo.provider} is not configured. Add ${keyNames} to the server environment.` },
         { status: 503 }
       );
     }
 
     // 3. Fetch study with questions and responses
-    const study = await prisma.study.findUnique({
-      where: { id: studyId },
+    const study = await prisma.study.findFirst({
+      where: { id: studyId, ...NON_FORM_STUDY_WHERE },
       include: {
         questions: {
           include: { options: true, rows: true },
@@ -151,17 +159,6 @@ Always ground your answers in the numbers and distributions above. If the user a
     });
   } catch (err: any) {
     console.error("AI Chat API Error:", err);
-    if (
-      typeof err?.statusCode === "number" &&
-      typeof err?.code === "string" &&
-      err.code.startsWith("NVIDIA_") &&
-      typeof err?.message === "string"
-    ) {
-      return NextResponse.json(
-        { error: err.message, code: err.code },
-        { status: err.statusCode }
-      );
-    }
     const status = err?.statusCode || 500;
     const message = err?.message || "An error occurred in the AI Research Assistant.";
 

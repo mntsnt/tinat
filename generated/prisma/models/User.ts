@@ -27,10 +27,12 @@ export type AggregateUser = {
 }
 
 export type UserAvgAggregateOutputType = {
+  sessionVersion: number | null
   yearOfStudy: number | null
 }
 
 export type UserSumAggregateOutputType = {
+  sessionVersion: number | null
   yearOfStudy: number | null
 }
 
@@ -40,6 +42,7 @@ export type UserMinAggregateOutputType = {
   username: string | null
   email: string | null
   passwordHash: string | null
+  sessionVersion: number | null
   role: $Enums.UserRole | null
   phone: string | null
   telebirrNumber: string | null
@@ -74,6 +77,7 @@ export type UserMaxAggregateOutputType = {
   username: string | null
   email: string | null
   passwordHash: string | null
+  sessionVersion: number | null
   role: $Enums.UserRole | null
   phone: string | null
   telebirrNumber: string | null
@@ -108,6 +112,7 @@ export type UserCountAggregateOutputType = {
   username: number
   email: number
   passwordHash: number
+  sessionVersion: number
   role: number
   phone: number
   telebirrNumber: number
@@ -139,10 +144,12 @@ export type UserCountAggregateOutputType = {
 
 
 export type UserAvgAggregateInputType = {
+  sessionVersion?: true
   yearOfStudy?: true
 }
 
 export type UserSumAggregateInputType = {
+  sessionVersion?: true
   yearOfStudy?: true
 }
 
@@ -152,6 +159,7 @@ export type UserMinAggregateInputType = {
   username?: true
   email?: true
   passwordHash?: true
+  sessionVersion?: true
   role?: true
   phone?: true
   telebirrNumber?: true
@@ -186,6 +194,7 @@ export type UserMaxAggregateInputType = {
   username?: true
   email?: true
   passwordHash?: true
+  sessionVersion?: true
   role?: true
   phone?: true
   telebirrNumber?: true
@@ -220,6 +229,7 @@ export type UserCountAggregateInputType = {
   username?: true
   email?: true
   passwordHash?: true
+  sessionVersion?: true
   role?: true
   phone?: true
   telebirrNumber?: true
@@ -341,6 +351,7 @@ export type UserGroupByOutputType = {
   username: string | null
   email: string
   passwordHash: string
+  sessionVersion: number
   role: $Enums.UserRole
   phone: string | null
   telebirrNumber: string | null
@@ -398,6 +409,7 @@ export type UserWhereInput = {
   username?: Prisma.StringNullableFilter<"User"> | string | null
   email?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
+  sessionVersion?: Prisma.IntFilter<"User"> | number
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   telebirrNumber?: Prisma.StringNullableFilter<"User"> | string | null
@@ -424,6 +436,7 @@ export type UserWhereInput = {
   dpaAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   privacyNoticeVersion?: Prisma.StringFilter<"User"> | string
   privacyAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  passwordResetToken?: Prisma.XOR<Prisma.PasswordResetTokenNullableScalarRelationFilter, Prisma.PasswordResetTokenWhereInput> | null
   aiConversations?: Prisma.AIConversationListRelationFilter
   aiUsages?: Prisma.AIUsageListRelationFilter
   activityLogs?: Prisma.ActivityLogListRelationFilter
@@ -487,6 +500,7 @@ export type UserOrderByWithRelationInput = {
   username?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  sessionVersion?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   telebirrNumber?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -513,6 +527,7 @@ export type UserOrderByWithRelationInput = {
   dpaAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   privacyNoticeVersion?: Prisma.SortOrder
   privacyAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordResetToken?: Prisma.PasswordResetTokenOrderByWithRelationInput
   aiConversations?: Prisma.AIConversationOrderByRelationAggregateInput
   aiUsages?: Prisma.AIUsageOrderByRelationAggregateInput
   activityLogs?: Prisma.ActivityLogOrderByRelationAggregateInput
@@ -580,6 +595,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   name?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
+  sessionVersion?: Prisma.IntFilter<"User"> | number
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   telebirrNumber?: Prisma.StringNullableFilter<"User"> | string | null
@@ -605,6 +621,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   dpaAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   privacyNoticeVersion?: Prisma.StringFilter<"User"> | string
   privacyAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  passwordResetToken?: Prisma.XOR<Prisma.PasswordResetTokenNullableScalarRelationFilter, Prisma.PasswordResetTokenWhereInput> | null
   aiConversations?: Prisma.AIConversationListRelationFilter
   aiUsages?: Prisma.AIUsageListRelationFilter
   activityLogs?: Prisma.ActivityLogListRelationFilter
@@ -668,6 +685,7 @@ export type UserOrderByWithAggregationInput = {
   username?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  sessionVersion?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   telebirrNumber?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -710,6 +728,7 @@ export type UserScalarWhereWithAggregatesInput = {
   username?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
+  sessionVersion?: Prisma.IntWithAggregatesFilter<"User"> | number
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   telebirrNumber?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
@@ -744,6 +763,7 @@ export type UserCreateInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -770,6 +790,7 @@ export type UserCreateInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -833,6 +854,7 @@ export type UserUncheckedCreateInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -859,6 +881,7 @@ export type UserUncheckedCreateInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -922,6 +945,7 @@ export type UserUpdateInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -948,6 +972,7 @@ export type UserUpdateInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -1011,6 +1036,7 @@ export type UserUncheckedUpdateInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1037,6 +1063,7 @@ export type UserUncheckedUpdateInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -1100,6 +1127,7 @@ export type UserCreateManyInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -1134,6 +1162,7 @@ export type UserUpdateManyMutationInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1168,6 +1197,7 @@ export type UserUncheckedUpdateManyInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1202,6 +1232,7 @@ export type UserCountOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  sessionVersion?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   telebirrNumber?: Prisma.SortOrder
@@ -1231,6 +1262,7 @@ export type UserCountOrderByAggregateInput = {
 }
 
 export type UserAvgOrderByAggregateInput = {
+  sessionVersion?: Prisma.SortOrder
   yearOfStudy?: Prisma.SortOrder
 }
 
@@ -1240,6 +1272,7 @@ export type UserMaxOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  sessionVersion?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   telebirrNumber?: Prisma.SortOrder
@@ -1274,6 +1307,7 @@ export type UserMinOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  sessionVersion?: Prisma.SortOrder
   role?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   telebirrNumber?: Prisma.SortOrder
@@ -1303,6 +1337,7 @@ export type UserMinOrderByAggregateInput = {
 }
 
 export type UserSumOrderByAggregateInput = {
+  sessionVersion?: Prisma.SortOrder
   yearOfStudy?: Prisma.SortOrder
 }
 
@@ -1322,6 +1357,14 @@ export type StringFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type EnumUserRoleFieldUpdateOperationsInput = {
@@ -1346,6 +1389,20 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
+}
+
+export type UserCreateNestedOneWithoutPasswordResetTokenInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokenInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokenInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetTokenInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPasswordResetTokenNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokenInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokenInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetTokenInput
+  upsert?: Prisma.UserUpsertWithoutPasswordResetTokenInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasswordResetTokenInput, Prisma.UserUpdateWithoutPasswordResetTokenInput>, Prisma.UserUncheckedUpdateWithoutPasswordResetTokenInput>
 }
 
 export type UserCreateNestedOneWithoutStudiesInput = {
@@ -2134,12 +2191,13 @@ export type UserUpdateOneRequiredWithoutAcademyCertificatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAcademyCertificatesInput, Prisma.UserUpdateWithoutAcademyCertificatesInput>, Prisma.UserUncheckedUpdateWithoutAcademyCertificatesInput>
 }
 
-export type UserCreateWithoutStudiesInput = {
+export type UserCreateWithoutPasswordResetTokenInput = {
   id?: string
   name: string
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -2166,6 +2224,383 @@ export type UserCreateWithoutStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPasswordResetTokenInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokenInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokenInput>
+}
+
+export type UserUpsertWithoutPasswordResetTokenInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPasswordResetTokenInput, Prisma.UserUncheckedUpdateWithoutPasswordResetTokenInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokenInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokenInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPasswordResetTokenInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPasswordResetTokenInput, Prisma.UserUncheckedUpdateWithoutPasswordResetTokenInput>
+}
+
+export type UserUpdateWithoutPasswordResetTokenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutStudiesInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -2228,6 +2663,7 @@ export type UserUncheckedCreateWithoutStudiesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -2254,6 +2690,7 @@ export type UserUncheckedCreateWithoutStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -2332,6 +2769,7 @@ export type UserUpdateWithoutStudiesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2358,6 +2796,7 @@ export type UserUpdateWithoutStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -2420,6 +2859,7 @@ export type UserUncheckedUpdateWithoutStudiesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2446,6 +2886,7 @@ export type UserUncheckedUpdateWithoutStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -2508,6 +2949,7 @@ export type UserCreateWithoutBookmarksInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -2534,6 +2976,7 @@ export type UserCreateWithoutBookmarksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -2596,6 +3039,7 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -2622,6 +3066,7 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -2700,6 +3145,7 @@ export type UserUpdateWithoutBookmarksInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2726,6 +3172,7 @@ export type UserUpdateWithoutBookmarksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -2788,6 +3235,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2814,6 +3262,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -2876,6 +3325,7 @@ export type UserCreateWithoutRatingsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -2902,6 +3352,7 @@ export type UserCreateWithoutRatingsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -2964,6 +3415,7 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -2990,6 +3442,7 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -3068,6 +3521,7 @@ export type UserUpdateWithoutRatingsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3094,6 +3548,7 @@ export type UserUpdateWithoutRatingsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -3156,6 +3611,7 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3182,6 +3638,7 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -3244,6 +3701,7 @@ export type UserCreateWithoutLikesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -3270,6 +3728,7 @@ export type UserCreateWithoutLikesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -3332,6 +3791,7 @@ export type UserUncheckedCreateWithoutLikesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -3358,6 +3818,7 @@ export type UserUncheckedCreateWithoutLikesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -3436,6 +3897,7 @@ export type UserUpdateWithoutLikesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3462,6 +3924,7 @@ export type UserUpdateWithoutLikesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -3524,6 +3987,7 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3550,6 +4014,7 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -3612,6 +4077,7 @@ export type UserCreateWithoutCommentsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -3638,6 +4104,7 @@ export type UserCreateWithoutCommentsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -3700,6 +4167,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -3726,6 +4194,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -3804,6 +4273,7 @@ export type UserUpdateWithoutCommentsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3830,6 +4300,7 @@ export type UserUpdateWithoutCommentsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -3892,6 +4363,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3918,6 +4390,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -3980,6 +4453,7 @@ export type UserCreateWithoutNotificationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -4006,6 +4480,7 @@ export type UserCreateWithoutNotificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -4068,6 +4543,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -4094,6 +4570,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -4172,6 +4649,7 @@ export type UserUpdateWithoutNotificationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4198,6 +4676,7 @@ export type UserUpdateWithoutNotificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -4260,6 +4739,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4286,6 +4766,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -4348,6 +4829,7 @@ export type UserCreateWithoutActivityLogsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -4374,6 +4856,7 @@ export type UserCreateWithoutActivityLogsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
@@ -4436,6 +4919,7 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -4462,6 +4946,7 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4540,6 +5025,7 @@ export type UserUpdateWithoutActivityLogsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4566,6 +5052,7 @@ export type UserUpdateWithoutActivityLogsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
@@ -4628,6 +5115,7 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4654,6 +5142,7 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4716,6 +5205,7 @@ export type UserCreateWithoutAdminChatMessagesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -4742,6 +5232,7 @@ export type UserCreateWithoutAdminChatMessagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -4804,6 +5295,7 @@ export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -4830,6 +5322,7 @@ export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -4908,6 +5401,7 @@ export type UserUpdateWithoutAdminChatMessagesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4934,6 +5428,7 @@ export type UserUpdateWithoutAdminChatMessagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -4996,6 +5491,7 @@ export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5022,6 +5518,7 @@ export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -5084,6 +5581,7 @@ export type UserCreateWithoutParticipantLinksInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -5110,6 +5608,7 @@ export type UserCreateWithoutParticipantLinksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -5172,6 +5671,7 @@ export type UserUncheckedCreateWithoutParticipantLinksInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -5198,6 +5698,7 @@ export type UserUncheckedCreateWithoutParticipantLinksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -5276,6 +5777,7 @@ export type UserUpdateWithoutParticipantLinksInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5302,6 +5804,7 @@ export type UserUpdateWithoutParticipantLinksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -5364,6 +5867,7 @@ export type UserUncheckedUpdateWithoutParticipantLinksInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5390,6 +5894,7 @@ export type UserUncheckedUpdateWithoutParticipantLinksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -5452,6 +5957,7 @@ export type UserCreateWithoutDataSubjectRequestsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -5478,6 +5984,7 @@ export type UserCreateWithoutDataSubjectRequestsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -5540,6 +6047,7 @@ export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -5566,6 +6074,7 @@ export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -5644,6 +6153,7 @@ export type UserUpdateWithoutDataSubjectRequestsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5670,6 +6180,7 @@ export type UserUpdateWithoutDataSubjectRequestsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -5732,6 +6243,7 @@ export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5758,6 +6270,7 @@ export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -5820,6 +6333,7 @@ export type UserCreateWithoutCollectedResponsesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -5846,6 +6360,7 @@ export type UserCreateWithoutCollectedResponsesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -5908,6 +6423,7 @@ export type UserUncheckedCreateWithoutCollectedResponsesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -5934,6 +6450,7 @@ export type UserUncheckedCreateWithoutCollectedResponsesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -6012,6 +6529,7 @@ export type UserUpdateWithoutCollectedResponsesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6038,6 +6556,7 @@ export type UserUpdateWithoutCollectedResponsesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -6100,6 +6619,7 @@ export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6126,6 +6646,7 @@ export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -6188,6 +6709,7 @@ export type UserCreateWithoutWalletInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -6214,6 +6736,7 @@ export type UserCreateWithoutWalletInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -6276,6 +6799,7 @@ export type UserUncheckedCreateWithoutWalletInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -6302,6 +6826,7 @@ export type UserUncheckedCreateWithoutWalletInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -6380,6 +6905,7 @@ export type UserUpdateWithoutWalletInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6406,6 +6932,7 @@ export type UserUpdateWithoutWalletInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -6468,6 +6995,7 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6494,6 +7022,7 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -6556,6 +7085,7 @@ export type UserCreateWithoutLedgerAccountInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -6582,6 +7112,7 @@ export type UserCreateWithoutLedgerAccountInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -6644,6 +7175,7 @@ export type UserUncheckedCreateWithoutLedgerAccountInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -6670,6 +7202,7 @@ export type UserUncheckedCreateWithoutLedgerAccountInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -6748,6 +7281,7 @@ export type UserUpdateWithoutLedgerAccountInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6774,6 +7308,7 @@ export type UserUpdateWithoutLedgerAccountInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -6836,6 +7371,7 @@ export type UserUncheckedUpdateWithoutLedgerAccountInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -6862,6 +7398,7 @@ export type UserUncheckedUpdateWithoutLedgerAccountInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -6924,6 +7461,7 @@ export type UserCreateWithoutStudyPaymentsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -6950,6 +7488,7 @@ export type UserCreateWithoutStudyPaymentsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -7012,6 +7551,7 @@ export type UserUncheckedCreateWithoutStudyPaymentsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -7038,6 +7578,7 @@ export type UserUncheckedCreateWithoutStudyPaymentsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -7116,6 +7657,7 @@ export type UserUpdateWithoutStudyPaymentsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7142,6 +7684,7 @@ export type UserUpdateWithoutStudyPaymentsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -7204,6 +7747,7 @@ export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7230,6 +7774,7 @@ export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -7292,6 +7837,7 @@ export type UserCreateWithoutCollectorFundingVerificationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -7318,6 +7864,7 @@ export type UserCreateWithoutCollectorFundingVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -7380,6 +7927,7 @@ export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -7406,6 +7954,7 @@ export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -7484,6 +8033,7 @@ export type UserUpdateWithoutCollectorFundingVerificationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7510,6 +8060,7 @@ export type UserUpdateWithoutCollectorFundingVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -7572,6 +8123,7 @@ export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -7598,6 +8150,7 @@ export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -7660,6 +8213,7 @@ export type UserCreateWithoutCollectorPayoutsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -7686,6 +8240,7 @@ export type UserCreateWithoutCollectorPayoutsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -7748,6 +8303,7 @@ export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -7774,6 +8330,7 @@ export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -7841,6 +8398,7 @@ export type UserCreateWithoutRecordedCollectorPayoutsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -7867,6 +8425,7 @@ export type UserCreateWithoutRecordedCollectorPayoutsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -7929,6 +8488,7 @@ export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -7955,6 +8515,7 @@ export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -8033,6 +8594,7 @@ export type UserUpdateWithoutCollectorPayoutsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8059,6 +8621,7 @@ export type UserUpdateWithoutCollectorPayoutsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -8121,6 +8684,7 @@ export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8147,6 +8711,7 @@ export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -8220,6 +8785,7 @@ export type UserUpdateWithoutRecordedCollectorPayoutsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8246,6 +8812,7 @@ export type UserUpdateWithoutRecordedCollectorPayoutsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -8308,6 +8875,7 @@ export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8334,6 +8902,7 @@ export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -8396,6 +8965,7 @@ export type UserCreateWithoutCollectorWithdrawalRequestsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -8422,6 +8992,7 @@ export type UserCreateWithoutCollectorWithdrawalRequestsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -8484,6 +9055,7 @@ export type UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -8510,6 +9082,7 @@ export type UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -8577,6 +9150,7 @@ export type UserCreateWithoutReviewedCollectorWithdrawalsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -8603,6 +9177,7 @@ export type UserCreateWithoutReviewedCollectorWithdrawalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -8665,6 +9240,7 @@ export type UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -8691,6 +9267,7 @@ export type UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -8769,6 +9346,7 @@ export type UserUpdateWithoutCollectorWithdrawalRequestsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8795,6 +9373,7 @@ export type UserUpdateWithoutCollectorWithdrawalRequestsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -8857,6 +9436,7 @@ export type UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8883,6 +9463,7 @@ export type UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -8956,6 +9537,7 @@ export type UserUpdateWithoutReviewedCollectorWithdrawalsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -8982,6 +9564,7 @@ export type UserUpdateWithoutReviewedCollectorWithdrawalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -9044,6 +9627,7 @@ export type UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9070,6 +9654,7 @@ export type UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -9132,6 +9717,7 @@ export type UserCreateWithoutWithdrawalsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -9158,6 +9744,7 @@ export type UserCreateWithoutWithdrawalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -9220,6 +9807,7 @@ export type UserUncheckedCreateWithoutWithdrawalsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -9246,6 +9834,7 @@ export type UserUncheckedCreateWithoutWithdrawalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -9324,6 +9913,7 @@ export type UserUpdateWithoutWithdrawalsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9350,6 +9940,7 @@ export type UserUpdateWithoutWithdrawalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -9412,6 +10003,7 @@ export type UserUncheckedUpdateWithoutWithdrawalsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9438,6 +10030,7 @@ export type UserUncheckedUpdateWithoutWithdrawalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -9500,6 +10093,7 @@ export type UserCreateWithoutAskProfileInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -9526,6 +10120,7 @@ export type UserCreateWithoutAskProfileInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -9588,6 +10183,7 @@ export type UserUncheckedCreateWithoutAskProfileInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -9614,6 +10210,7 @@ export type UserUncheckedCreateWithoutAskProfileInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -9692,6 +10289,7 @@ export type UserUpdateWithoutAskProfileInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9718,6 +10316,7 @@ export type UserUpdateWithoutAskProfileInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -9780,6 +10379,7 @@ export type UserUncheckedUpdateWithoutAskProfileInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -9806,6 +10406,7 @@ export type UserUncheckedUpdateWithoutAskProfileInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -9868,6 +10469,7 @@ export type UserCreateWithoutLeadProjectsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -9894,6 +10496,7 @@ export type UserCreateWithoutLeadProjectsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -9956,6 +10559,7 @@ export type UserUncheckedCreateWithoutLeadProjectsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -9982,6 +10586,7 @@ export type UserUncheckedCreateWithoutLeadProjectsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -10060,6 +10665,7 @@ export type UserUpdateWithoutLeadProjectsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10086,6 +10692,7 @@ export type UserUpdateWithoutLeadProjectsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -10148,6 +10755,7 @@ export type UserUncheckedUpdateWithoutLeadProjectsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10174,6 +10782,7 @@ export type UserUncheckedUpdateWithoutLeadProjectsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -10236,6 +10845,7 @@ export type UserCreateWithoutProjectMembershipsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -10262,6 +10872,7 @@ export type UserCreateWithoutProjectMembershipsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -10324,6 +10935,7 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -10350,6 +10962,7 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -10428,6 +11041,7 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10454,6 +11068,7 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -10516,6 +11131,7 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10542,6 +11158,7 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -10604,6 +11221,7 @@ export type UserCreateWithoutSentProjectInvitationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -10630,6 +11248,7 @@ export type UserCreateWithoutSentProjectInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -10692,6 +11311,7 @@ export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -10718,6 +11338,7 @@ export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -10796,6 +11417,7 @@ export type UserUpdateWithoutSentProjectInvitationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10822,6 +11444,7 @@ export type UserUpdateWithoutSentProjectInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -10884,6 +11507,7 @@ export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -10910,6 +11534,7 @@ export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -10972,6 +11597,7 @@ export type UserCreateWithoutAssignedProjectTasksInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -10998,6 +11624,7 @@ export type UserCreateWithoutAssignedProjectTasksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -11060,6 +11687,7 @@ export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -11086,6 +11714,7 @@ export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -11153,6 +11782,7 @@ export type UserCreateWithoutCreatedProjectTasksInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -11179,6 +11809,7 @@ export type UserCreateWithoutCreatedProjectTasksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -11241,6 +11872,7 @@ export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -11267,6 +11899,7 @@ export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -11345,6 +11978,7 @@ export type UserUpdateWithoutAssignedProjectTasksInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11371,6 +12005,7 @@ export type UserUpdateWithoutAssignedProjectTasksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -11433,6 +12068,7 @@ export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11459,6 +12095,7 @@ export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -11532,6 +12169,7 @@ export type UserUpdateWithoutCreatedProjectTasksInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11558,6 +12196,7 @@ export type UserUpdateWithoutCreatedProjectTasksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -11620,6 +12259,7 @@ export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11646,6 +12286,7 @@ export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -11708,6 +12349,7 @@ export type UserCreateWithoutUploadedProjectFilesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -11734,6 +12376,7 @@ export type UserCreateWithoutUploadedProjectFilesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -11796,6 +12439,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -11822,6 +12466,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -11900,6 +12545,7 @@ export type UserUpdateWithoutUploadedProjectFilesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -11926,6 +12572,7 @@ export type UserUpdateWithoutUploadedProjectFilesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -11988,6 +12635,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12014,6 +12662,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -12076,6 +12725,7 @@ export type UserCreateWithoutUploadedProjectFileVersionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -12102,6 +12752,7 @@ export type UserCreateWithoutUploadedProjectFileVersionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -12164,6 +12815,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -12190,6 +12842,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -12268,6 +12921,7 @@ export type UserUpdateWithoutUploadedProjectFileVersionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12294,6 +12948,7 @@ export type UserUpdateWithoutUploadedProjectFileVersionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -12356,6 +13011,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12382,6 +13038,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -12444,6 +13101,7 @@ export type UserCreateWithoutProjectNotesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -12470,6 +13128,7 @@ export type UserCreateWithoutProjectNotesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -12532,6 +13191,7 @@ export type UserUncheckedCreateWithoutProjectNotesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -12558,6 +13218,7 @@ export type UserUncheckedCreateWithoutProjectNotesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -12636,6 +13297,7 @@ export type UserUpdateWithoutProjectNotesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12662,6 +13324,7 @@ export type UserUpdateWithoutProjectNotesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -12724,6 +13387,7 @@ export type UserUncheckedUpdateWithoutProjectNotesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -12750,6 +13414,7 @@ export type UserUncheckedUpdateWithoutProjectNotesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -12812,6 +13477,7 @@ export type UserCreateWithoutProjectLiteratureReferencesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -12838,6 +13504,7 @@ export type UserCreateWithoutProjectLiteratureReferencesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -12900,6 +13567,7 @@ export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -12926,6 +13594,7 @@ export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -13004,6 +13673,7 @@ export type UserUpdateWithoutProjectLiteratureReferencesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13030,6 +13700,7 @@ export type UserUpdateWithoutProjectLiteratureReferencesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -13092,6 +13763,7 @@ export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13118,6 +13790,7 @@ export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -13180,6 +13853,7 @@ export type UserCreateWithoutProjectDiscussionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -13206,6 +13880,7 @@ export type UserCreateWithoutProjectDiscussionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -13268,6 +13943,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -13294,6 +13970,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -13372,6 +14049,7 @@ export type UserUpdateWithoutProjectDiscussionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13398,6 +14076,7 @@ export type UserUpdateWithoutProjectDiscussionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -13460,6 +14139,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13486,6 +14166,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -13548,6 +14229,7 @@ export type UserCreateWithoutProjectDiscussionRepliesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -13574,6 +14256,7 @@ export type UserCreateWithoutProjectDiscussionRepliesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -13636,6 +14319,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -13662,6 +14346,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -13740,6 +14425,7 @@ export type UserUpdateWithoutProjectDiscussionRepliesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13766,6 +14452,7 @@ export type UserUpdateWithoutProjectDiscussionRepliesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -13828,6 +14515,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -13854,6 +14542,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -13916,6 +14605,7 @@ export type UserCreateWithoutProjectDiscussionReactionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -13942,6 +14632,7 @@ export type UserCreateWithoutProjectDiscussionReactionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -14004,6 +14695,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -14030,6 +14722,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -14108,6 +14801,7 @@ export type UserUpdateWithoutProjectDiscussionReactionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14134,6 +14828,7 @@ export type UserUpdateWithoutProjectDiscussionReactionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -14196,6 +14891,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14222,6 +14918,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -14284,6 +14981,7 @@ export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -14310,6 +15008,7 @@ export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -14372,6 +15071,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -14398,6 +15098,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -14476,6 +15177,7 @@ export type UserUpdateWithoutProjectDiscussionReplyReactionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14502,6 +15204,7 @@ export type UserUpdateWithoutProjectDiscussionReplyReactionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -14564,6 +15267,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14590,6 +15294,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -14652,6 +15357,7 @@ export type UserCreateWithoutProjectDecisionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -14678,6 +15384,7 @@ export type UserCreateWithoutProjectDecisionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -14740,6 +15447,7 @@ export type UserUncheckedCreateWithoutProjectDecisionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -14766,6 +15474,7 @@ export type UserUncheckedCreateWithoutProjectDecisionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -14844,6 +15553,7 @@ export type UserUpdateWithoutProjectDecisionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14870,6 +15580,7 @@ export type UserUpdateWithoutProjectDecisionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -14932,6 +15643,7 @@ export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -14958,6 +15670,7 @@ export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -15020,6 +15733,7 @@ export type UserCreateWithoutProjectActivitiesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -15046,6 +15760,7 @@ export type UserCreateWithoutProjectActivitiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -15108,6 +15823,7 @@ export type UserUncheckedCreateWithoutProjectActivitiesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -15134,6 +15850,7 @@ export type UserUncheckedCreateWithoutProjectActivitiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -15212,6 +15929,7 @@ export type UserUpdateWithoutProjectActivitiesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -15238,6 +15956,7 @@ export type UserUpdateWithoutProjectActivitiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -15300,6 +16019,7 @@ export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -15326,6 +16046,7 @@ export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -15388,6 +16109,7 @@ export type UserCreateWithoutProjectChatMessagesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -15414,6 +16136,7 @@ export type UserCreateWithoutProjectChatMessagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -15476,6 +16199,7 @@ export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -15502,6 +16226,7 @@ export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -15580,6 +16305,7 @@ export type UserUpdateWithoutProjectChatMessagesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -15606,6 +16332,7 @@ export type UserUpdateWithoutProjectChatMessagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -15668,6 +16395,7 @@ export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -15694,6 +16422,7 @@ export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -15756,6 +16485,7 @@ export type UserCreateWithoutLinkedProjectStudiesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -15782,6 +16512,7 @@ export type UserCreateWithoutLinkedProjectStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -15844,6 +16575,7 @@ export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -15870,6 +16602,7 @@ export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -15948,6 +16681,7 @@ export type UserUpdateWithoutLinkedProjectStudiesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -15974,6 +16708,7 @@ export type UserUpdateWithoutLinkedProjectStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -16036,6 +16771,7 @@ export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -16062,6 +16798,7 @@ export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -16124,6 +16861,7 @@ export type UserCreateWithoutAiConversationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -16150,6 +16888,7 @@ export type UserCreateWithoutAiConversationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
@@ -16212,6 +16951,7 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -16238,6 +16978,7 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -16316,6 +17057,7 @@ export type UserUpdateWithoutAiConversationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -16342,6 +17084,7 @@ export type UserUpdateWithoutAiConversationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
@@ -16404,6 +17147,7 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -16430,6 +17174,7 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -16492,6 +17237,7 @@ export type UserCreateWithoutAiUsagesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -16518,6 +17264,7 @@ export type UserCreateWithoutAiUsagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
@@ -16580,6 +17327,7 @@ export type UserUncheckedCreateWithoutAiUsagesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -16606,6 +17354,7 @@ export type UserUncheckedCreateWithoutAiUsagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -16684,6 +17433,7 @@ export type UserUpdateWithoutAiUsagesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -16710,6 +17460,7 @@ export type UserUpdateWithoutAiUsagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
@@ -16772,6 +17523,7 @@ export type UserUncheckedUpdateWithoutAiUsagesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -16798,6 +17550,7 @@ export type UserUncheckedUpdateWithoutAiUsagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -16860,6 +17613,7 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -16886,6 +17640,7 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -16948,6 +17703,7 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -16974,6 +17730,7 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -17041,6 +17798,7 @@ export type UserCreateWithoutVerificationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -17067,6 +17825,7 @@ export type UserCreateWithoutVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -17129,6 +17888,7 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -17155,6 +17915,7 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -17233,6 +17994,7 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -17259,6 +18021,7 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -17321,6 +18084,7 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -17347,6 +18111,7 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -17420,6 +18185,7 @@ export type UserUpdateWithoutVerificationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -17446,6 +18212,7 @@ export type UserUpdateWithoutVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -17508,6 +18275,7 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -17534,6 +18302,7 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -17596,6 +18365,7 @@ export type UserCreateWithoutAssignedStudiesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -17622,6 +18392,7 @@ export type UserCreateWithoutAssignedStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -17684,6 +18455,7 @@ export type UserUncheckedCreateWithoutAssignedStudiesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -17710,6 +18482,7 @@ export type UserUncheckedCreateWithoutAssignedStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -17788,6 +18561,7 @@ export type UserUpdateWithoutAssignedStudiesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -17814,6 +18588,7 @@ export type UserUpdateWithoutAssignedStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -17876,6 +18651,7 @@ export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -17902,6 +18678,7 @@ export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -17964,6 +18741,7 @@ export type UserCreateWithoutAssignedStudyParticipationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -17990,6 +18768,7 @@ export type UserCreateWithoutAssignedStudyParticipationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -18052,6 +18831,7 @@ export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -18078,6 +18858,7 @@ export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -18156,6 +18937,7 @@ export type UserUpdateWithoutAssignedStudyParticipationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -18182,6 +18964,7 @@ export type UserUpdateWithoutAssignedStudyParticipationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -18244,6 +19027,7 @@ export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -18270,6 +19054,7 @@ export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -18332,6 +19117,7 @@ export type UserCreateWithoutReceivedCollectorInvitationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -18358,6 +19144,7 @@ export type UserCreateWithoutReceivedCollectorInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -18420,6 +19207,7 @@ export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -18446,6 +19234,7 @@ export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -18513,6 +19302,7 @@ export type UserCreateWithoutSentCollectorInvitationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -18539,6 +19329,7 @@ export type UserCreateWithoutSentCollectorInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -18601,6 +19392,7 @@ export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -18627,6 +19419,7 @@ export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -18705,6 +19498,7 @@ export type UserUpdateWithoutReceivedCollectorInvitationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -18731,6 +19525,7 @@ export type UserUpdateWithoutReceivedCollectorInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -18793,6 +19588,7 @@ export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -18819,6 +19615,7 @@ export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -18892,6 +19689,7 @@ export type UserUpdateWithoutSentCollectorInvitationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -18918,6 +19716,7 @@ export type UserUpdateWithoutSentCollectorInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -18980,6 +19779,7 @@ export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -19006,6 +19806,7 @@ export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -19068,6 +19869,7 @@ export type UserCreateWithoutCollectorApplicationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -19094,6 +19896,7 @@ export type UserCreateWithoutCollectorApplicationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -19156,6 +19959,7 @@ export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -19182,6 +19986,7 @@ export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -19260,6 +20065,7 @@ export type UserUpdateWithoutCollectorApplicationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -19286,6 +20092,7 @@ export type UserUpdateWithoutCollectorApplicationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -19348,6 +20155,7 @@ export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -19374,6 +20182,7 @@ export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -19436,6 +20245,7 @@ export type UserCreateWithoutCollectionSessionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -19462,6 +20272,7 @@ export type UserCreateWithoutCollectionSessionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -19524,6 +20335,7 @@ export type UserUncheckedCreateWithoutCollectionSessionsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -19550,6 +20362,7 @@ export type UserUncheckedCreateWithoutCollectionSessionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -19628,6 +20441,7 @@ export type UserUpdateWithoutCollectionSessionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -19654,6 +20468,7 @@ export type UserUpdateWithoutCollectionSessionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -19716,6 +20531,7 @@ export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -19742,6 +20558,7 @@ export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -19804,6 +20621,7 @@ export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -19830,6 +20648,7 @@ export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -19892,6 +20711,7 @@ export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -19918,6 +20738,7 @@ export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -19996,6 +20817,7 @@ export type UserUpdateWithoutVerifiedEthicsApprovalsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -20022,6 +20844,7 @@ export type UserUpdateWithoutVerifiedEthicsApprovalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -20084,6 +20907,7 @@ export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -20110,6 +20934,7 @@ export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -20172,6 +20997,7 @@ export type UserCreateWithoutModerationReportsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -20198,6 +21024,7 @@ export type UserCreateWithoutModerationReportsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -20260,6 +21087,7 @@ export type UserUncheckedCreateWithoutModerationReportsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -20286,6 +21114,7 @@ export type UserUncheckedCreateWithoutModerationReportsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -20364,6 +21193,7 @@ export type UserUpdateWithoutModerationReportsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -20390,6 +21220,7 @@ export type UserUpdateWithoutModerationReportsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -20452,6 +21283,7 @@ export type UserUncheckedUpdateWithoutModerationReportsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -20478,6 +21310,7 @@ export type UserUncheckedUpdateWithoutModerationReportsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -20540,6 +21373,7 @@ export type UserCreateWithoutPlatformConsentRecordsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -20566,6 +21400,7 @@ export type UserCreateWithoutPlatformConsentRecordsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -20628,6 +21463,7 @@ export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -20654,6 +21490,7 @@ export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -20732,6 +21569,7 @@ export type UserUpdateWithoutPlatformConsentRecordsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -20758,6 +21596,7 @@ export type UserUpdateWithoutPlatformConsentRecordsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -20820,6 +21659,7 @@ export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -20846,6 +21686,7 @@ export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -20908,6 +21749,7 @@ export type UserCreateWithoutAcademyProgressInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -20934,6 +21776,7 @@ export type UserCreateWithoutAcademyProgressInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -20996,6 +21839,7 @@ export type UserUncheckedCreateWithoutAcademyProgressInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -21022,6 +21866,7 @@ export type UserUncheckedCreateWithoutAcademyProgressInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -21100,6 +21945,7 @@ export type UserUpdateWithoutAcademyProgressInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -21126,6 +21972,7 @@ export type UserUpdateWithoutAcademyProgressInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -21188,6 +22035,7 @@ export type UserUncheckedUpdateWithoutAcademyProgressInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -21214,6 +22062,7 @@ export type UserUncheckedUpdateWithoutAcademyProgressInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -21276,6 +22125,7 @@ export type UserCreateWithoutAcademyQuizAttemptsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -21302,6 +22152,7 @@ export type UserCreateWithoutAcademyQuizAttemptsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -21364,6 +22215,7 @@ export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -21390,6 +22242,7 @@ export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -21468,6 +22321,7 @@ export type UserUpdateWithoutAcademyQuizAttemptsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -21494,6 +22348,7 @@ export type UserUpdateWithoutAcademyQuizAttemptsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -21556,6 +22411,7 @@ export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -21582,6 +22438,7 @@ export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -21644,6 +22501,7 @@ export type UserCreateWithoutAcademyNotesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -21670,6 +22528,7 @@ export type UserCreateWithoutAcademyNotesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -21732,6 +22591,7 @@ export type UserUncheckedCreateWithoutAcademyNotesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -21758,6 +22618,7 @@ export type UserUncheckedCreateWithoutAcademyNotesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -21836,6 +22697,7 @@ export type UserUpdateWithoutAcademyNotesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -21862,6 +22724,7 @@ export type UserUpdateWithoutAcademyNotesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -21924,6 +22787,7 @@ export type UserUncheckedUpdateWithoutAcademyNotesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -21950,6 +22814,7 @@ export type UserUncheckedUpdateWithoutAcademyNotesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -22012,6 +22877,7 @@ export type UserCreateWithoutAcademyCertificatesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -22038,6 +22904,7 @@ export type UserCreateWithoutAcademyCertificatesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -22100,6 +22967,7 @@ export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
   username?: string | null
   email: string
   passwordHash: string
+  sessionVersion?: number
   role?: $Enums.UserRole
   phone?: string | null
   telebirrNumber?: string | null
@@ -22126,6 +22994,7 @@ export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -22204,6 +23073,7 @@ export type UserUpdateWithoutAcademyCertificatesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -22230,6 +23100,7 @@ export type UserUpdateWithoutAcademyCertificatesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -22292,6 +23163,7 @@ export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -22318,6 +23190,7 @@ export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -22870,6 +23743,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   username?: boolean
   email?: boolean
   passwordHash?: boolean
+  sessionVersion?: boolean
   role?: boolean
   phone?: boolean
   telebirrNumber?: boolean
@@ -22896,6 +23770,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   dpaAcceptedAt?: boolean
   privacyNoticeVersion?: boolean
   privacyAcceptedAt?: boolean
+  passwordResetToken?: boolean | Prisma.User$passwordResetTokenArgs<ExtArgs>
   aiConversations?: boolean | Prisma.User$aiConversationsArgs<ExtArgs>
   aiUsages?: boolean | Prisma.User$aiUsagesArgs<ExtArgs>
   activityLogs?: boolean | Prisma.User$activityLogsArgs<ExtArgs>
@@ -22960,6 +23835,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   username?: boolean
   email?: boolean
   passwordHash?: boolean
+  sessionVersion?: boolean
   role?: boolean
   phone?: boolean
   telebirrNumber?: boolean
@@ -22994,6 +23870,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   username?: boolean
   email?: boolean
   passwordHash?: boolean
+  sessionVersion?: boolean
   role?: boolean
   phone?: boolean
   telebirrNumber?: boolean
@@ -23028,6 +23905,7 @@ export type UserSelectScalar = {
   username?: boolean
   email?: boolean
   passwordHash?: boolean
+  sessionVersion?: boolean
   role?: boolean
   phone?: boolean
   telebirrNumber?: boolean
@@ -23056,8 +23934,9 @@ export type UserSelectScalar = {
   privacyAcceptedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "passwordHash" | "role" | "phone" | "telebirrNumber" | "institution" | "fieldOfStudy" | "yearOfStudy" | "createdAt" | "updatedAt" | "avatarUrl" | "bio" | "isVerified" | "faydaVerified" | "faydaFanHash" | "faydaVerifiedAt" | "verificationCode" | "verificationCodeExpiresAt" | "termsAcceptedVersion" | "termsAcceptedAt" | "charterAcceptedVersion" | "charterAcceptedAt" | "codeOfConductAcceptedVersion" | "codeOfConductAcceptedAt" | "dpaAcceptedVersion" | "dpaAcceptedAt" | "privacyNoticeVersion" | "privacyAcceptedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "passwordHash" | "sessionVersion" | "role" | "phone" | "telebirrNumber" | "institution" | "fieldOfStudy" | "yearOfStudy" | "createdAt" | "updatedAt" | "avatarUrl" | "bio" | "isVerified" | "faydaVerified" | "faydaFanHash" | "faydaVerifiedAt" | "verificationCode" | "verificationCodeExpiresAt" | "termsAcceptedVersion" | "termsAcceptedAt" | "charterAcceptedVersion" | "charterAcceptedAt" | "codeOfConductAcceptedVersion" | "codeOfConductAcceptedAt" | "dpaAcceptedVersion" | "dpaAcceptedAt" | "privacyNoticeVersion" | "privacyAcceptedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  passwordResetToken?: boolean | Prisma.User$passwordResetTokenArgs<ExtArgs>
   aiConversations?: boolean | Prisma.User$aiConversationsArgs<ExtArgs>
   aiUsages?: boolean | Prisma.User$aiUsagesArgs<ExtArgs>
   activityLogs?: boolean | Prisma.User$activityLogsArgs<ExtArgs>
@@ -23121,6 +24000,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    passwordResetToken: Prisma.$PasswordResetTokenPayload<ExtArgs> | null
     aiConversations: Prisma.$AIConversationPayload<ExtArgs>[]
     aiUsages: Prisma.$AIUsagePayload<ExtArgs>[]
     activityLogs: Prisma.$ActivityLogPayload<ExtArgs>[]
@@ -23183,6 +24063,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     username: string | null
     email: string
     passwordHash: string
+    sessionVersion: number
     role: $Enums.UserRole
     phone: string | null
     telebirrNumber: string | null
@@ -23603,6 +24484,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  passwordResetToken<T extends Prisma.User$passwordResetTokenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokenArgs<ExtArgs>>): Prisma.Prisma__PasswordResetTokenClient<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   aiConversations<T extends Prisma.User$aiConversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aiUsages<T extends Prisma.User$aiUsagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiUsagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activityLogs<T extends Prisma.User$activityLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activityLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -23692,6 +24574,7 @@ export interface UserFieldRefs {
   readonly username: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
+  readonly sessionVersion: Prisma.FieldRef<"User", 'Int'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
   readonly telebirrNumber: Prisma.FieldRef<"User", 'String'>
@@ -24108,6 +24991,25 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.passwordResetToken
+ */
+export type User$passwordResetTokenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PasswordResetToken
+   */
+  select?: Prisma.PasswordResetTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PasswordResetToken
+   */
+  omit?: Prisma.PasswordResetTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PasswordResetTokenInclude<ExtArgs> | null
+  where?: Prisma.PasswordResetTokenWhereInput
 }
 
 /**

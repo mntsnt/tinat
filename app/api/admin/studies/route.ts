@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
 import type { StudyStatus } from "@/generated/prisma/client";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(req: Request) {
   try {
@@ -17,7 +18,7 @@ export async function GET(req: Request) {
     const limit = Math.min(100, Math.max(1, parseInt(searchParams.get("limit") || "20", 10)));
     const skip = (page - 1) * limit;
 
-    const where: any = {};
+    const where: any = { ...NON_FORM_STUDY_WHERE };
 
     if (statusParam && ["DRAFT", "ACTIVE", "PAUSED", "COMPLETED"].includes(statusParam.toUpperCase())) {
       where.status = statusParam.toUpperCase() as StudyStatus;

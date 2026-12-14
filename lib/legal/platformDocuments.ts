@@ -107,7 +107,7 @@ export const TERMS_OF_USE_SECTIONS: DocumentSection[] = [
     title: "12. Updates and Contact",
     paragraphs: [
       "Tinat may update these terms as its services or requirements change. The latest version and effective date will be published on this page. If an update requires renewed acceptance, you will be asked to review it before continuing to use affected features.",
-      "For questions about these terms, contact contact.tinatapp@gmail.com.",
+      "For questions about these terms, contact contact.tinatet@gmail.com.",
     ],
   },
 ];
@@ -164,7 +164,7 @@ export const PRIVACY_NOTICE_SECTIONS: DocumentSection[] = [
     id: "privacy-ai",
     title: "6. AI-Assisted Research Features",
     paragraphs: [
-      "External AI features are available only when enabled by the service operator and used by an authenticated user. Depending on the feature and selected model, Tinat may send the user's prompt or conversation and study details or derived statistics to Google Gemini or NVIDIA for text-based research assistance, such as summarizing findings or analyzing survey results.",
+      "External AI features are available only when enabled by the service operator and used by an authenticated user. Depending on the feature and selected model, Tinat may send the user's prompt or conversation and study details or derived statistics to Google Gemini or Groq for text-based research assistance, such as summarizing findings or analyzing survey results.",
       "Study context sent for analysis can include study titles and objectives, question text, response totals and distributions, subgroup summaries, and a limited number of free-text excerpts. The analysis pipeline is designed to omit participant account identifiers; it applies pattern-based redaction to email addresses and phone numbers in excerpts, but this may not catch every identifier. Such content may still be sensitive or identifying. Use these features only with data you are authorized to share and in keeping with the study's consent and institutional requirements.",
       "Tinat's Gemini integration generates text; the platform does not provide Google-powered image generation. External AI providers process submitted information under their own terms and privacy practices. Do not submit participant-identifying information or confidential material to an external AI feature unless you have authorization to do so.",
       "AI-generated summaries and suggestions may be incomplete or inaccurate and should be reviewed by a qualified researcher before use.",
@@ -215,7 +215,7 @@ export const PRIVACY_NOTICE_SECTIONS: DocumentSection[] = [
     id: "privacy-contact",
     title: "12. Contact and Updates",
     paragraphs: [
-      "For privacy questions or to exercise a data right, email contact.tinatapp@gmail.com. Include enough information for us to identify your account and understand your request, but do not send passwords or identity documents by email.",
+      "For privacy questions or to exercise a data right, email contact.tinatet@gmail.com. Include enough information for us to identify your account and understand your request, but do not send passwords or identity documents by email.",
       "We may update this notice when Tinat's features or data practices change. The latest version and its effective date will be published on this page. If a change requires renewed consent, Tinat will ask you to review the updated notice.",
     ],
   },

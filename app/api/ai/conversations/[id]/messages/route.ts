@@ -3,7 +3,11 @@ import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { jsonError, validateBody } from "@/lib/validation";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { getProviderForModel, isAIModelConfigured } from "@/lib/ai/providers";
+import {
+  getAIModelEnvironmentVariables,
+  getProviderForModel,
+  isAIModelConfigured,
+} from "@/lib/ai/providers";
 import { MEDICAL_RESEARCH_SYSTEM_PROMPT } from "@/lib/ai/prompts";
 import { computeStudyStatistics } from "@/lib/ai/data-analysis";
 import { formatStudyContext } from "@/lib/ai/context";
@@ -94,8 +98,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       return jsonError("This conversation's AI model is no longer available. Start a new chat.", 409);
     }
     if (!isAIModelConfigured(modelInfo.id)) {
-      const keyName = modelInfo.providerId === "NVIDIA" ? "NVIDIA_API_KEY" : "GEMINI_API_KEY";
-      return jsonError(`${modelInfo.provider} is not configured. Add ${keyName} to the server environment.`, 503);
+      const environmentVariables = getAIModelEnvironmentVariables(modelInfo.id);
+      const keyNames =
+        environmentVariables.length > 1
+          ? `one or more of ${environmentVariables.join(", ")}`
+          : environmentVariables[0];
+      return jsonError(`${modelInfo.provider} is not configured. Add ${keyNames} to the server environment.`, 503);
     }
 
     // Save user message only after AI access and provider configuration are validated.
@@ -157,7 +165,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (
       typeof err?.statusCode === "number" &&
       typeof err?.code === "string" &&
-      err.code.startsWith("NVIDIA_") &&
+      err.code.startsWith("GROQ_") &&
       typeof err?.message === "string"
     ) {
       return NextResponse.json(

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
 import { prisma } from "@/lib/prisma";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -17,8 +18,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       );
     }
 
-    const study = await prisma.study.findUnique({
-      where: { id },
+    const study = await prisma.study.findFirst({
+      where: { id, ...NON_FORM_STUDY_WHERE },
       select: { id: true, status: true, researcherId: true },
     });
 

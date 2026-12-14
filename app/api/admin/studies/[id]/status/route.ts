@@ -5,6 +5,7 @@ import { logActivity } from "@/lib/activityLog";
 import { FEATURES } from "@/lib/config/features";
 import { jsonError } from "@/lib/validation";
 import { canStudyBecomeActive, requiresFourEyesApproval } from "@/lib/ethics/service";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 const allowedStatuses = ["ACTIVE", "PAUSED", "COMPLETED"] as const;
 type AllowedStatus = (typeof allowedStatuses)[number];
@@ -33,8 +34,8 @@ export async function PATCH(
       if (!reauth.ok) return reauth.response;
     }
 
-    const study = await prisma.study.findUnique({
-      where: { id },
+    const study = await prisma.study.findFirst({
+      where: { id, ...NON_FORM_STUDY_WHERE },
       include: {
         _count: {
           select: { questions: true },

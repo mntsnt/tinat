@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/session";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(req: Request) {
   try {
@@ -8,7 +9,11 @@ export async function GET(req: Request) {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const invitations = await prisma.collectorInvitation.findMany({
-      where: { inviteeId: user.id, status: "PENDING" },
+      where: {
+        inviteeId: user.id,
+        status: "PENDING",
+        study: NON_FORM_STUDY_WHERE,
+      },
       include: {
         study: { select: { id: true, title: true } },
         inviter: { select: { name: true } }
@@ -32,8 +37,12 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ error: "Invalid status" }, { status: 400 });
     }
 
-    const invitation = await prisma.collectorInvitation.findUnique({
-      where: { id: invitationId, inviteeId: user.id }
+    const invitation = await prisma.collectorInvitation.findFirst({
+      where: {
+        id: invitationId,
+        inviteeId: user.id,
+        study: NON_FORM_STUDY_WHERE,
+      }
     });
 
     if (!invitation || invitation.status !== "PENDING") {

@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-12T07:20:47.311Z<br />
+**Generated At:** 2026-12-14T07:28:51.448Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -21,10 +21,10 @@
 
 ## 2. Database Schema Summary
 
-- **Total Models:** 70
-- **Total Enums:** 35
+- **Total Models:** 73
+- **Total Enums:** 36
 
-### 2.1 Enums (35 Enums)
+### 2.1 Enums (36 Enums)
 
 | Enum Name | Allowed Values Count | Values |
 | :--- | :--- | :--- |
@@ -36,6 +36,7 @@
 | `CollectionMethod` | 2 | `SELF`, `FIELD_COLLECTED` |
 | `CollectorFundingStatus` | 3 | `PENDING`, `VERIFIED`, `FAILED` |
 | `CollectorPayType` | 2 | `FIXED`, `PER_RESPONSE` |
+| `CollectorWithdrawalStatus` | 4 | `PENDING`, `APPROVED`, `PAID`, `REJECTED` |
 | `DataSubjectRequestStatus` | 4 | `PENDING`, `IN_REVIEW`, `COMPLETED`, `REJECTED` |
 | `DataSubjectRequestType` | 4 | `ACCESS`, `RECTIFICATION`, `ERASURE`, `WITHDRAW_CONSENT` |
 | `DecisionStatus` | 2 | `ACTIVE`, `SUPERSEDED` |
@@ -64,7 +65,7 @@
 | `VerificationType` | 2 | `RESEARCHER`, `DATA_COLLECTOR` |
 | `WithdrawalStatus` | 5 | `PENDING`, `PROCESSING`, `APPROVED`, `REJECTED`, `COMPLETED` |
 
-### 2.2 Models (70 Models)
+### 2.2 Models (73 Models)
 
 | Model Name | Field Count | Primary Key / Index Summary |
 | :--- | :--- | :--- |
@@ -79,13 +80,15 @@
 | `AIMessage` | 8 | `id: String` |
 | `AIUsage` | 12 | `id: String` |
 | `Answer` | 8 | `id: String` |
-| `AskProfile` | 13 | `id: String` |
-| `AskQuestion` | 13 | `id: String` |
+| `AskProfile` | 14 | `id: String` |
+| `AskQuestion` | 15 | `id: String` |
+| `AskSession` | 11 | `id: String` |
 | `CollectionSession` | 9 | `id: String` |
 | `CollectorApplication` | 9 | `id: String` |
 | `CollectorFundingVerification` | 17 | `id: String` |
 | `CollectorInvitation` | 10 | `id: String` |
 | `CollectorPayout` | 10 | `id: String` |
+| `CollectorWithdrawalRequest` | 14 | `id: String` |
 | `ConsentForm` | 10 | `id: String` |
 | `ConsentRecord` | 9 | `id: String` |
 | `DataSubjectRequest` | 11 | `id: String` |
@@ -99,6 +102,7 @@
 | `ModerationReport` | 16 | `id: String` |
 | `Notification` | 8 | `id: String` |
 | `ParticipantLink` | 7 | `id: String` |
+| `PasswordResetToken` | 6 | `id: String` |
 | `PlatformConsentRecord` | 12 | `id: String` |
 | `ProjectActivity` | 9 | `id: String` |
 | `ProjectChatMessage` | 9 | `id: String` |
@@ -133,7 +137,7 @@
 | `StudyRating` | 8 | `id: String` |
 | `StudyTranslation` | 10 | `id: String` |
 | `TinatCreditTransaction` | 9 | `id: String` |
-| `User` | 83 | `id: String` |
+| `User` | 88 | `id: String` |
 | `Verification` | 13 | `id: String` |
 | `VerifyEtWebhookEvent` | 4 | `id: String` |
 | `Wallet` | 10 | `id: String` |
@@ -141,7 +145,7 @@
 
 ---
 
-## 3. Web Application Page Routes (64 Pages)
+## 3. Web Application Page Routes (66 Pages)
 
 | Page Route | Relative Path |
 | :--- | :--- |
@@ -178,6 +182,7 @@
 | `/dashboard` | `app/dashboard/page.tsx` |
 | `/dpa` | `app/dpa/page.tsx` |
 | `/f/[id]` | `app/f/[id]/page.tsx` |
+| `/forgot-password` | `app/forgot-password/page.tsx` |
 | `/forms` | `app/forms/page.tsx` |
 | `/forms/[id]/edit` | `app/forms/[id]/edit/page.tsx` |
 | `/forms/[id]/responses` | `app/forms/[id]/responses/page.tsx` |
@@ -206,13 +211,14 @@
 | `/researcher/studies` | `app/researcher/studies/page.tsx` |
 | `/researcher/studies/[id]` | `app/researcher/studies/[id]/page.tsx` |
 | `/researcher/studies/new` | `app/researcher/studies/new/page.tsx` |
+| `/reset-password` | `app/reset-password/page.tsx` |
 | `/terms` | `app/terms/page.tsx` |
 | `/transparency` | `app/transparency/page.tsx` |
 | `/verify-email` | `app/verify-email/page.tsx` |
 
 ---
 
-## 4. API Route Handlers (134 Handlers)
+## 4. API Route Handlers (139 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -225,6 +231,7 @@
 | `/api/admin/ai/summary` | `GET` | `SESSION_CHECKED` | `app/api/admin/ai/summary/route.ts` |
 | `/api/admin/chat/members` | `GET` | `[ADMIN]` | `app/api/admin/chat/members/route.ts` |
 | `/api/admin/chat/messages` | `GET` `POST` | `[ADMIN]` | `app/api/admin/chat/messages/route.ts` |
+| `/api/admin/collector-withdrawals` | `GET` `PATCH` | `[ADMIN]` | `app/api/admin/collector-withdrawals/route.ts` |
 | `/api/admin/dashboard/stats` | `GET` | `[ADMIN]` | `app/api/admin/dashboard/stats/route.ts` |
 | `/api/admin/ethics-board` | `GET` `POST` | `[ADMIN]` | `app/api/admin/ethics-board/route.ts` |
 | `/api/admin/incidents` | `GET` `POST` | `[ADMIN]` | `app/api/admin/incidents/route.ts` |
@@ -249,7 +256,8 @@
 | `/api/ask/profile` | `GET` `POST` `DELETE` | `SESSION_CHECKED` | `app/api/ask/profile/route.ts` |
 | `/api/ask/questions` | `GET` | `SESSION_CHECKED` | `app/api/ask/questions/route.ts` |
 | `/api/ask/questions/[id]` | `PATCH` `DELETE` | `SESSION_CHECKED` | `app/api/ask/questions/[id]/route.ts` |
-| `/api/ask/submit` | `POST` | `PUBLIC / UNGUARDED` | `app/api/ask/submit/route.ts` |
+| `/api/ask/sessions` | `GET` `POST` `PATCH` `DELETE` | `SESSION_CHECKED` | `app/api/ask/sessions/route.ts` |
+| `/api/ask/submit` | `POST` | `SESSION_CHECKED` | `app/api/ask/submit/route.ts` |
 | `/api/auth/admin/studies/[id]/status` | `PATCH` | `PUBLIC / UNGUARDED` | `app/api/auth/admin/studies/[id]/status/route.ts` |
 | `/api/auth/admin/withdrawals` | `GET` | `[ADMIN]` | `app/api/auth/admin/withdrawals/route.ts` |
 | `/api/auth/admin/withdrawals/[id]` | `PATCH` | `[ADMIN]` | `app/api/auth/admin/withdrawals/[id]/route.ts` |
@@ -261,6 +269,8 @@
 | `/api/auth/login` | `POST` | `PUBLIC / UNGUARDED` | `app/api/auth/login/route.ts` |
 | `/api/auth/logout` | `POST` | `SESSION_CHECKED` | `app/api/auth/logout/route.ts` |
 | `/api/auth/me` | `GET` | `SESSION_CHECKED` | `app/api/auth/me/route.ts` |
+| `/api/auth/password-reset` | `POST` | `PUBLIC / UNGUARDED` | `app/api/auth/password-reset/route.ts` |
+| `/api/auth/password-reset/confirm` | `POST` | `PUBLIC / UNGUARDED` | `app/api/auth/password-reset/confirm/route.ts` |
 | `/api/auth/payments/chapa/callback` | `GET` | `PUBLIC / UNGUARDED` | `app/api/auth/payments/chapa/callback/route.ts` |
 | `/api/auth/register` | `POST` | `PUBLIC / UNGUARDED` | `app/api/auth/register/route.ts` |
 | `/api/auth/resend-verification` | `POST` | `PUBLIC / UNGUARDED` | `app/api/auth/resend-verification/route.ts` |
@@ -280,6 +290,7 @@
 | `/api/collector/sessions/[sessionId]` | `PATCH` | `SESSION_CHECKED` | `app/api/collector/sessions/[sessionId]/route.ts` |
 | `/api/collector/studies` | `GET` | `SESSION_CHECKED` | `app/api/collector/studies/route.ts` |
 | `/api/collector/studies/[id]/sessions` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/collector/studies/[id]/sessions/route.ts` |
+| `/api/collector/withdrawals` | `GET` `POST` `PATCH` | `AUTHENTICATED_USER` | `app/api/collector/withdrawals/route.ts` |
 | `/api/f/[id]` | `GET` | `PUBLIC / UNGUARDED` | `app/api/f/[id]/route.ts` |
 | `/api/f/[id]/submit` | `POST` | `SESSION_CHECKED` | `app/api/f/[id]/submit/route.ts` |
 | `/api/forms` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/forms/route.ts` |

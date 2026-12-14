@@ -1023,9 +1023,9 @@ model Wallet {
         <td>Public hostname used for absolute link generation and redirect callbacks.</td>
       </tr>
       <tr>
-        <td><code>GEMINI_API_KEY</code></td>
-        <td><code>AIzaSy...</code></td>
-        <td>Google Gemini API key powering Tinat AI researcher assistant.</td>
+        <td><code>GEMINI_API_KEY_1</code>, <code>GEMINI_API_KEY_2</code>, <code>GEMINI_API_KEY_3</code></td>
+        <td>Set one or more server-side keys; legacy <code>GEMINI_API_KEY</code> is supported.</td>
+        <td>Rotating Google Gemini API keys powering the Tinat AI research assistant.</td>
       </tr>
     </tbody>
   </table>

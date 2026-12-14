@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { TinatLogo } from "../ui/TinatLogo";
 import {
   ClipboardCheck,
   Stethoscope,
@@ -23,6 +24,7 @@ interface Feature {
   title: string;
   summary: string;
   icon: React.ComponentType<{ className?: string }>;
+  brandLogo?: boolean;
   highlights: string[];
   link: string;
   linkLabel: string;
@@ -110,12 +112,12 @@ const FEATURES: Feature[] = [
     badge: "Independent Form Studio",
     title: "Tinat Forms & Questionnaires",
     summary:
-      "Build standalone dynamic surveys, event registrations, and clinical checklists with rating scales, matrix grids, date pickers, and instant public sharing links.",
+      "Build standalone private forms (like Google Forms) with rating scales, dropdowns, and date pickers, shareable via private link or QR code.",
     icon: ClipboardCheck,
     highlights: [
-      "Versatile question types including single-choice, rating scales, and matrix grids",
-      "Public response collection without mandatory participant registration",
-      "Real-time answer aggregations, response analytics, and clean data exports",
+      "Strictly private by default — forms never appear in Discover Studies or public feeds",
+      "Link-only response collection without mandatory participant registration",
+      "Real-time answer summaries, response tables, and instant Excel/CSV exports",
     ],
     link: "/forms/new",
     linkLabel: "Build a Form",
@@ -142,8 +144,9 @@ const FEATURES: Feature[] = [
     badge: "Ethical Research Co-Pilot",
     title: "Tinat AI Scientific Assistant",
     summary:
-      "Accelerate scientific workflows with multi-model AI (Google Gemini & NVIDIA) designed to draft questionnaire schemas, synthesize literature, and advise on Ethiopian field methodologies.",
+      "Accelerate scientific workflows with Google Gemini and Groq to draft questionnaire schemas, synthesize literature, and advise on Ethiopian field methodologies.",
     icon: Sparkles,
+    brandLogo: true,
     highlights: [
       "Strict data protection under Ethiopian Proclamation 1321/2024 compliance",
       "Automated drafting of structured survey questions and research objectives",
@@ -210,7 +213,11 @@ export function FeatureSnapshot() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div className="p-2.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
-                      <Icon className="w-5 h-5" />
+                      {feat.brandLogo ? (
+                        <TinatLogo size={20} variant="color" />
+                      ) : (
+                        <Icon className="w-5 h-5" />
+                      )}
                     </div>
                     <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-sm bg-muted text-muted-foreground">
                       {feat.badge}

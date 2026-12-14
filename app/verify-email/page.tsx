@@ -411,7 +411,7 @@ function VerifyEmailContent() {
 
           <p className="mt-5 text-center text-xs text-muted-foreground">
             Need a hand?{" "}
-            <a href="mailto:contact.tinatapp@gmail.com" className="font-medium text-primary hover:underline">
+            <a href="mailto:contact.tinatet@gmail.com" className="font-medium text-primary hover:underline">
               Contact Tinat support
             </a>
           </p>

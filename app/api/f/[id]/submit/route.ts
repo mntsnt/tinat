@@ -3,6 +3,7 @@ import { getSession } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { prisma } from "@/lib/prisma";
 import { getOrCreateParticipantLink, getRespondentCode } from "@/lib/identity/linkService";
+import { isTinatFormRecord } from "@/lib/forms/classification";
 
 export async function POST(
   req: Request,
@@ -30,8 +31,7 @@ export async function POST(
       },
     });
 
-    const isTinatForm = form && (form.category === "Tinat Form" || (Array.isArray(form.tags) && form.tags.includes("Tinat Form")));
-    if (!form || !isTinatForm) {
+    if (!form || !isTinatFormRecord(form)) {
       return NextResponse.json({ error: "Form not found" }, { status: 404 });
     }
 

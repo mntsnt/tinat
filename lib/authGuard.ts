@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { jwtVerify } from "jose";
+import type { JWTPayload } from "jose";
 import bcrypt from "bcryptjs";
 import { cookies, headers } from "next/headers";
 import { prisma } from "./prisma";
 import { jsonError } from "./validation";
 import { UserRole, ProjectRole } from "@/generated/prisma/enums";
+import { isTinatFormRecord } from "@/lib/forms/classification";
+import { isSessionVersionCurrent } from "@/lib/sessionVersion";
 import type {
   UserModel,
   StudyModel,
@@ -82,34 +85,43 @@ export async function requireUser(req?: Request): Promise<AuthResult<Record<stri
     };
   }
 
+  let payload: JWTPayload;
   try {
-    const { payload } = await jwtVerify(token, getSecretKey());
-    const userId = payload.userId as string;
-    if (!userId) {
-      return {
-        ok: false,
-        response: jsonError("Unauthorized: invalid session payload", 401, "INVALID_TOKEN"),
-      };
-    }
-
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-    });
-
-    if (!user) {
-      return {
-        ok: false,
-        response: jsonError("Unauthorized: user no longer exists", 401, "USER_NOT_FOUND"),
-      };
-    }
-
-    return { ok: true, user };
+    ({ payload } = await jwtVerify(token, getSecretKey()));
   } catch {
     return {
       ok: false,
       response: jsonError("Unauthorized: invalid or expired session", 401, "INVALID_TOKEN"),
     };
   }
+
+  const userId = typeof payload.userId === "string" ? payload.userId : null;
+  if (!userId) {
+    return {
+      ok: false,
+      response: jsonError("Unauthorized: invalid session payload", 401, "INVALID_TOKEN"),
+    };
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+  });
+
+  if (!user) {
+    return {
+      ok: false,
+      response: jsonError("Unauthorized: user no longer exists", 401, "USER_NOT_FOUND"),
+    };
+  }
+
+  if (!isSessionVersionCurrent(payload.sessionVersion, user.sessionVersion)) {
+    return {
+      ok: false,
+      response: jsonError("Unauthorized: session expired", 401, "SESSION_REVOKED"),
+    };
+  }
+
+  return { ok: true, user };
 }
 
 /**
@@ -262,7 +274,7 @@ export async function requireStudyOwnerOrAdmin(
     where: { id: studyId },
   });
 
-  if (!study) {
+  if (!study || isTinatFormRecord(study)) {
     return {
       ok: false,
       response: jsonError("Study not found", 404, "NOT_FOUND"),

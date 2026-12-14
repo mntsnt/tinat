@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { authorizeProjectAccess, logProjectActivity } from "@/lib/projects/auth";
 import { calculateProjectMetrics } from "@/lib/projects/progress";
 import { ProjectStatus, ProjectPhase, ProjectVisibility } from "@/generated/prisma/enums";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(
   req: NextRequest,
@@ -101,6 +102,7 @@ export async function GET(
           take: 30,
         },
         linkedStudies: {
+          where: { study: NON_FORM_STUDY_WHERE },
           include: {
             study: {
               select: {

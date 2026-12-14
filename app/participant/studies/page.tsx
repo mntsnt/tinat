@@ -10,6 +10,7 @@ import { toggleBookmark } from "./actions";
 import { HEALTH_CATEGORIES, MEDICAL_DISCLAIMER } from "@/lib/healthCategories";
 import { StudyBanner } from "../../components/studies/StudyBanner";
 import { BecomeCollectorButton } from "../../components/studies/BecomeCollectorButton";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import type { Prisma } from "@/generated/prisma/client";
 
 export default async function StudyDiscoveryPage({
@@ -69,6 +70,7 @@ export default async function StudyDiscoveryPage({
   const whereClause: Prisma.StudyWhereInput = {
     status: "ACTIVE",
     AND: [
+      NON_FORM_STUDY_WHERE,
       accessFilter,
       ...(filters.length ? filters : []),
     ],

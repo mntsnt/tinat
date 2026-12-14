@@ -1,19 +1,21 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { CREDITS_DISCLAIMER } from "@/lib/config/features";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET() {
   try {
-    const totalStudies = await prisma.study.count();
-    const fundedStudies = await prisma.study.count({ where: { fundingType: "FUNDED" } });
-    const freeStudies = await prisma.study.count({ where: { fundingType: "FREE" } });
-    const activeStudies = await prisma.study.count({ where: { status: "ACTIVE" } });
+    const totalStudies = await prisma.study.count({ where: NON_FORM_STUDY_WHERE });
+    const fundedStudies = await prisma.study.count({ where: { fundingType: "FUNDED", ...NON_FORM_STUDY_WHERE } });
+    const freeStudies = await prisma.study.count({ where: { fundingType: "FREE", ...NON_FORM_STUDY_WHERE } });
+    const activeStudies = await prisma.study.count({ where: { status: "ACTIVE", ...NON_FORM_STUDY_WHERE } });
 
     const totalParticipants = await prisma.user.count({ where: { role: "PARTICIPANT" } });
-    const totalResponses = await prisma.response.count();
+    const totalResponses = await prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } });
 
     // Ledger TC issuance aggregates
     const creditSums = await prisma.study.aggregate({
+      where: NON_FORM_STUDY_WHERE,
       _sum: {
         creditsSpent: true,
         creditBudget: true,
@@ -25,7 +27,7 @@ export async function GET() {
       where: { status: "VERIFIED" },
     });
     const ethicsExemptions = await prisma.study.count({
-      where: { ethicsExempt: true },
+      where: { ethicsExempt: true, ...NON_FORM_STUDY_WHERE },
     });
 
     const totalReports = await prisma.moderationReport.count();

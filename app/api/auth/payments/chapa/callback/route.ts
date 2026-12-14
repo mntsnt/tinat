@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import { getBaseUrl } from "@/lib/getRedirectUri";
-import { FEATURES } from "@/lib/config/features";
 
 type ChapaVerifyResponse = {
   status?: string;
@@ -16,9 +15,6 @@ type ChapaVerifyResponse = {
 
 export async function GET(request: Request) {
   const baseUrl = getBaseUrl(request);
-  if (!FEATURES.CASH_PAYMENTS_ENABLED) {
-    return NextResponse.json({ error: "Cash payment processing is disabled." }, { status: 403 });
-  }
   try {
     const { searchParams } = new URL(request.url);
 
@@ -44,13 +40,13 @@ export async function GET(request: Request) {
     const secretKey = process.env.CHAPA_SECRET_KEY;
 
     if (!secretKey) {
-      console.error("CHAPA_SECRET_KEY is missing.");
+      console.error("Payment verification is unavailable because processing is not configured.");
 
       return NextResponse.json(
         {
-          error: "Chapa is not configured.",
+          error: "Payment processing is currently unavailable.",
         },
-        { status: 500 }
+        { status: 503 }
       );
     }
 
@@ -231,7 +227,7 @@ export async function GET(request: Request) {
       await logActivity({
         userId: payment.researcherId,
         action: "PAYMENT_SUCCESS",
-        description: `Study ${payment.studyId} funded successfully via Chapa`,
+        description: `Study ${payment.studyId} funded successfully.`,
         resourceId: payment.studyId,
         resourceType: "Study",
       });
@@ -259,7 +255,7 @@ export async function GET(request: Request) {
     );
   } catch (error) {
     console.error(
-      "Chapa callback error:",
+      "Payment callback error:",
       error
     );
 

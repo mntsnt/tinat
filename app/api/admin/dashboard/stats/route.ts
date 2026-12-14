@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/authGuard";
 import { getPlatformActivityTimeline } from "@/lib/admin/activity";
 import { getGeographicDistribution } from "@/lib/admin/geographic";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(req: Request) {
   try {
@@ -48,13 +49,13 @@ export async function GET(req: Request) {
       prisma.user.count({ where: { role: "PARTICIPANT" } }),
       prisma.user.count({ where: { role: "RESEARCHER" } }),
       prisma.user.count({ where: { role: "ADMIN" } }),
-      prisma.study.count(),
-      prisma.study.count({ where: { status: "ACTIVE" } }),
-      prisma.study.count({ where: { status: "DRAFT" } }),
-      prisma.study.count({ where: { status: "COMPLETED" } }),
-      prisma.study.count({ where: { status: "PAUSED" } }),
-      prisma.response.count(),
-      prisma.response.count({ where: { submittedAt: { gte: startOfToday } } }),
+      prisma.study.count({ where: NON_FORM_STUDY_WHERE }),
+      prisma.study.count({ where: { status: "ACTIVE", ...NON_FORM_STUDY_WHERE } }),
+      prisma.study.count({ where: { status: "DRAFT", ...NON_FORM_STUDY_WHERE } }),
+      prisma.study.count({ where: { status: "COMPLETED", ...NON_FORM_STUDY_WHERE } }),
+      prisma.study.count({ where: { status: "PAUSED", ...NON_FORM_STUDY_WHERE } }),
+      prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }),
+      prisma.response.count({ where: { submittedAt: { gte: startOfToday }, study: NON_FORM_STUDY_WHERE } }),
       prisma.verification.count({ where: { status: "PENDING" } }),
       prisma.studyPayment.count({ where: { status: "FAILED" } }),
       prisma.activityLog.findMany({

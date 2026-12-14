@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
+import { NON_FORM_STUDY_WHERE, TINAT_FORM_WHERE } from "@/lib/forms/classification";
 
 export interface PlatformIntelligence {
   timestamp: string;
@@ -189,19 +190,19 @@ export async function getPlatformIntelligenceSummary(): Promise<PlatformIntellig
       []
     ),
 
-    // Study metrics
-    safeQuery(prisma.study.count(), 0),
-    safeQuery(prisma.study.count({ where: { status: "ACTIVE" } }), 0),
-    safeQuery(prisma.study.count({ where: { status: "DRAFT" } }), 0),
-    safeQuery(prisma.study.count({ where: { status: "COMPLETED" } }), 0),
-    safeQuery(prisma.study.count({ where: { status: "PAUSED" } }), 0),
-    safeQuery(prisma.study.count({ where: { collectorsNeeded: { gt: 0 } } }), 0),
-    safeQuery(prisma.response.count(), 0),
-    safeQuery(prisma.response.count({ where: { submittedAt: { gte: startOfToday } } }), 0),
-    safeQuery(prisma.response.count({ where: { submittedAt: { gte: sevenDaysAgo } } }), 0),
+    // Study metrics (excluding standalone Tinat Forms)
+    safeQuery(prisma.study.count({ where: NON_FORM_STUDY_WHERE }), 0),
+    safeQuery(prisma.study.count({ where: { status: "ACTIVE", ...NON_FORM_STUDY_WHERE } }), 0),
+    safeQuery(prisma.study.count({ where: { status: "DRAFT", ...NON_FORM_STUDY_WHERE } }), 0),
+    safeQuery(prisma.study.count({ where: { status: "COMPLETED", ...NON_FORM_STUDY_WHERE } }), 0),
+    safeQuery(prisma.study.count({ where: { status: "PAUSED", ...NON_FORM_STUDY_WHERE } }), 0),
+    safeQuery(prisma.study.count({ where: { collectorsNeeded: { gt: 0 }, ...NON_FORM_STUDY_WHERE } }), 0),
+    safeQuery(prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }), 0),
+    safeQuery(prisma.response.count({ where: { submittedAt: { gte: startOfToday }, study: NON_FORM_STUDY_WHERE } }), 0),
+    safeQuery(prisma.response.count({ where: { submittedAt: { gte: sevenDaysAgo }, study: NON_FORM_STUDY_WHERE } }), 0),
     safeQuery<TopStudyRaw[]>(
       prisma.study.findMany({
-        where: { status: "ACTIVE" },
+        where: { status: "ACTIVE", ...NON_FORM_STUDY_WHERE },
         orderBy: { responses: { _count: "desc" } },
         take: 6,
         include: {
@@ -213,6 +214,7 @@ export async function getPlatformIntelligenceSummary(): Promise<PlatformIntellig
     ),
     safeQuery(
       prisma.study.findMany({
+        where: NON_FORM_STUDY_WHERE,
         orderBy: { createdAt: "desc" },
         take: 5,
         select: {
@@ -226,12 +228,10 @@ export async function getPlatformIntelligenceSummary(): Promise<PlatformIntellig
       []
     ),
 
-    // Forms metrics (studies categorized as "Tinat Form" or tagged)
+    // Forms metrics (private link-only Tinat Forms)
     safeQuery(
       prisma.study.findMany({
-        where: {
-          OR: [{ category: "Tinat Form" }, { tags: { has: "Tinat Form" } }],
-        },
+        where: TINAT_FORM_WHERE,
         select: {
           id: true,
           title: true,

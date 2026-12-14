@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isTinatFormRecord } from "@/lib/forms/classification";
 
 export async function GET(
   req: Request,
@@ -34,8 +35,7 @@ export async function GET(
       },
     });
 
-    const isTinatForm = form && (form.category === "Tinat Form" || (Array.isArray(form.tags) && form.tags.includes("Tinat Form")));
-    if (!form || !isTinatForm) {
+    if (!form || !isTinatFormRecord(form)) {
       return NextResponse.json({ error: "Form not found" }, { status: 404 });
     }
 

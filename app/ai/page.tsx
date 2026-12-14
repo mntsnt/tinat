@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import Link from "next/link";
+import { TinatLogo } from "../components/ui/TinatLogo";
 import {
   AlertCircle,
   ArrowUp,
@@ -20,7 +21,6 @@ import {
   RefreshCw,
   Search,
   SlidersHorizontal,
-  Sparkles,
   Square,
   Trash2,
   X,
@@ -452,9 +452,7 @@ export default function AIChatPage() {
             href="/researcher"
             className="flex items-center gap-2 group transition-opacity hover:opacity-85"
           >
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs shadow-emerald-600/30">
-              <Sparkles className="h-4 w-4" />
-            </div>
+            <TinatLogo size={28} variant="color" />
             <div>
               <span className="text-sm font-bold tracking-tight text-foreground">Tinat AI</span>
               <span className="ml-1.5 rounded-sm bg-emerald-500/10 px-1 py-0.2 text-[9px] font-semibold text-emerald-600 dark:text-emerald-400">
@@ -787,9 +785,7 @@ export default function AIChatPage() {
             ) : messages.length === 0 ? (
               /* Sleek Empty State Hero */
               <div className="flex min-h-[50vh] flex-col items-center justify-center text-center px-2 py-6">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-gradient-to-br from-emerald-500/20 via-emerald-500/10 to-transparent border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 shadow-lg shadow-emerald-500/10">
-                  <Sparkles className="h-6 w-6 animate-pulse" />
-                </div>
+                <TinatLogo size={48} variant="color" className="mb-4" />
                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                   Tinat Research Copilot
                 </h2>
@@ -876,8 +872,8 @@ export default function AIChatPage() {
                 // Assistant Message: Sleek, fluid, no clunky nested cards
                 return (
                   <div key={index} className="flex gap-3 group">
-                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mt-0.5">
-                      <Sparkles className="h-3.5 w-3.5" />
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center">
+                      <TinatLogo size={24} variant="color" />
                     </div>
 
                     <div className="min-w-0 flex-1 space-y-2">

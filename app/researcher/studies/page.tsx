@@ -7,6 +7,7 @@ import { Badge } from "../../components/ui/Badge";
 import { ButtonLink } from "../../components/ui/Button";
 import { BookOpen, FilePlus, ArrowRight } from "lucide-react";
 import { StudyBanner } from "../../components/studies/StudyBanner";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export default async function ResearcherStudiesPage() {
   const session = await getSession();
@@ -24,7 +25,7 @@ export default async function ResearcherStudiesPage() {
   }
 
   const studies = await prisma.study.findMany({
-    where: { researcherId: user.id },
+    where: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
     orderBy: { createdAt: "desc" },
     include: {
       _count: {

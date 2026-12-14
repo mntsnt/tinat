@@ -4,6 +4,7 @@ import { prisma } from "../../../lib/prisma";
 import { Card, CardContent } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
 import { ButtonLink } from "../../components/ui/Button";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export default async function AdminStudiesPage() {
   const session = await getSession();
@@ -21,6 +22,7 @@ export default async function AdminStudiesPage() {
   }
 
   const studies = await prisma.study.findMany({
+    where: NON_FORM_STUDY_WHERE,
     orderBy: { createdAt: "desc" },
     include: {
       researcher: {

@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/PasswordResetToken'
 export type * from './models/Study'
 export type * from './models/StudyBookmark'
 export type * from './models/StudyRating'

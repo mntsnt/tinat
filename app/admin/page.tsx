@@ -18,6 +18,7 @@ import { getSession } from "../../lib/auth";
 import { prisma } from "../../lib/prisma";
 import { getPlatformActivityTimeline } from "../../lib/admin/activity";
 import { getGeographicDistribution } from "../../lib/admin/geographic";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/Card";
 import { AdminCharts } from "./AdminCharts";
 
@@ -83,10 +84,10 @@ export default async function AdminDashboard() {
     safeQuery(prisma.user.count(), 0),
     safeQuery(prisma.user.count({ where: { role: "PARTICIPANT" } }), 0),
     safeQuery(prisma.user.count({ where: { role: "RESEARCHER" } }), 0),
-    safeQuery(prisma.study.count(), 0),
-    safeQuery(prisma.study.count({ where: { status: "ACTIVE" } }), 0),
-    safeQuery(prisma.response.count(), 0),
-    safeQuery(prisma.response.count({ where: { submittedAt: { gte: startOfToday } } }), 0),
+    safeQuery(prisma.study.count({ where: NON_FORM_STUDY_WHERE }), 0),
+    safeQuery(prisma.study.count({ where: { status: "ACTIVE", ...NON_FORM_STUDY_WHERE } }), 0),
+    safeQuery(prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }), 0),
+    safeQuery(prisma.response.count({ where: { submittedAt: { gte: startOfToday }, study: NON_FORM_STUDY_WHERE } }), 0),
     safeQuery(prisma.verification.count({ where: { status: "PENDING" } }), 0),
     safeQuery(
       prisma.moderationReport.count({
@@ -116,7 +117,17 @@ export default async function AdminDashboard() {
     getGeographicDistribution(),
   ]);
 
-  const aiConfigured = isAnyKeySet("GEMINI_API_KEY", "GOOGLE_AI_KEY", "GOOGLE_API_KEY");
+  const aiConfigured = isAnyKeySet(
+    "GEMINI_API_KEY",
+    "GEMINI_API_KEY_1",
+    "GEMINI_API_KEY_2",
+    "GEMINI_API_KEY_3",
+    "GOOGLE_AI_KEY",
+    "GOOGLE_API_KEY",
+    "GROQ_API_KEY_1",
+    "GROQ_API_KEY_2",
+    "GROQ_API_KEY_3"
+  );
   const integrations = [
     {
       name: "Database",

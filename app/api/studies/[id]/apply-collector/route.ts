@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getBaseUrl } from "@/lib/getRedirectUri";
 import { sendCollectorApplicationSubmittedEmail } from "@/lib/emailService";
 import { calculateCollectorBudgetCents } from "@/lib/payments/collectorCompensation";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -25,8 +26,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       return NextResponse.json({ error: "User not found." }, { status: 404 });
     }
 
-    const study = await prisma.study.findUnique({
-      where: { id: studyId },
+    const study = await prisma.study.findFirst({
+      where: { id: studyId, ...NON_FORM_STUDY_WHERE },
       include: {
         researcher: { select: { id: true, name: true, email: true } },
       },

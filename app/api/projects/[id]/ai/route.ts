@@ -3,9 +3,13 @@ import { prisma } from "@/lib/prisma";
 import { authorizeProjectAccess } from "@/lib/projects/auth";
 import { executeAIChat } from "@/lib/ai/execution";
 import { getAIModel } from "@/lib/ai/models";
-import { isAIModelConfigured } from "@/lib/ai/providers";
+import {
+  getAIModelEnvironmentVariables,
+  isAIModelConfigured,
+} from "@/lib/ai/providers";
 import { AIProviderError } from "@/lib/ai/providers/provider";
 import { FEATURES } from "@/lib/config/features";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +27,7 @@ export async function POST(
     if (!FEATURES.AI_EXTERNAL_ENABLED) {
       return NextResponse.json(
         {
-          error: "Project AI is disabled. Enable AI_EXTERNAL_ENABLED only after approving the use of Google's Gemini service for project data.",
+          error: "Project AI is disabled. Enable AI_EXTERNAL_ENABLED only after approving external AI processing for project data.",
           code: "AI_EXTERNAL_DISABLED",
         },
         { status: 403 }
@@ -37,10 +41,14 @@ export async function POST(
       return NextResponse.json({ error: "The selected AI model is not available." }, { status: 400 });
     }
     if (!isAIModelConfigured(modelInfo.id)) {
-      const keyName = modelInfo.providerId === "NVIDIA" ? "NVIDIA_API_KEY" : "GEMINI_API_KEY";
+      const environmentVariables = getAIModelEnvironmentVariables(modelInfo.id);
+      const keyNames =
+        environmentVariables.length > 1
+          ? `one or more of ${environmentVariables.join(", ")}`
+          : environmentVariables[0];
       return NextResponse.json(
         {
-          error: `${modelInfo.provider} is not configured. Add ${keyName} to the server environment.`,
+          error: `${modelInfo.provider} is not configured. Add ${keyNames} to the server environment.`,
           code: "AI_NOT_CONFIGURED",
         },
         { status: 503 }
@@ -75,6 +83,7 @@ export async function POST(
         },
         outputs: true,
         linkedStudies: {
+          where: { study: NON_FORM_STUDY_WHERE },
           include: {
             study: {
               select: {
@@ -189,7 +198,10 @@ GUIDELINES:
     });
   } catch (error: any) {
     console.error("POST /api/projects/[id]/ai error:", error);
-    if (error instanceof AIProviderError && error.code.startsWith("NVIDIA_")) {
+    if (
+      error instanceof AIProviderError &&
+      error.code.startsWith("GROQ_")
+    ) {
       return NextResponse.json(
         { error: error.message, code: error.code },
         { status: error.statusCode }

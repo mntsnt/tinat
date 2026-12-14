@@ -131,7 +131,7 @@ export async function PATCH(request: Request, { params }: Params) {
     }
 
     // -----------------------------------------
-    // 6. APPROVE (AUTOMATIC VIA CHAPA)
+    // 6. APPROVE (AUTOMATIC PAYOUT)
     // -----------------------------------------
     if (action === "APPROVE") {
       const secretKey = process.env.CHAPA_SECRET_KEY;
@@ -139,10 +139,10 @@ export async function PATCH(request: Request, { params }: Params) {
       if (!secretKey) {
         return NextResponse.json(
           {
-            error: "CHAPA_SECRET_KEY is not configured on the server. Please configure your Chapa API key in your environment, or choose 'Mark as Manually Paid'.",
+            error: "Automatic payouts are currently unavailable. Use the manual approval option.",
             requiresManualOption: true,
           },
-          { status: 400 }
+          { status: 503 }
         );
       }
 
@@ -183,9 +183,9 @@ export async function PATCH(request: Request, { params }: Params) {
           where: { id, status: "PROCESSING" },
           data: { status: "PROCESSING" },
         });
-        console.error("[Chapa Transfer Network Error]", error);
+        console.error("[Automatic Payout Network Error]", error);
         return NextResponse.json(
-          { error: "Payment gateway is temporarily unavailable. The withdrawal remains pending.", requiresManualOption: true },
+          { error: "Automatic payout is temporarily unavailable. The withdrawal remains pending.", requiresManualOption: true },
           { status: 502 }
         );
       }
@@ -197,20 +197,11 @@ export async function PATCH(request: Request, { params }: Params) {
           where: { id, status: "PROCESSING" },
           data: { status: "PROCESSING" },
         });
-        let errorDetail = "Chapa could not process the payout.";
-        if (typeof chapaData.message === "string") {
-          errorDetail = chapaData.message;
-        } else if (typeof chapaData.message === "object" && chapaData.message !== null) {
-          errorDetail = Object.values(chapaData.message).flat().join(", ");
-        } else if (chapaData.error) {
-          errorDetail = typeof chapaData.error === "string" ? chapaData.error : JSON.stringify(chapaData.error);
-        }
-
-        console.error("[Chapa Transfer Failed]", { status: chapaRes.status, chapaData });
+        console.error("[Automatic Payout Failed]", { status: chapaRes.status, chapaData });
 
         return NextResponse.json(
           {
-            error: `Payment gateway error: ${errorDetail}`,
+            error: "Automatic payout could not be completed. The withdrawal remains pending.",
             requiresManualOption: true,
           },
           { status: 400 }
@@ -228,14 +219,14 @@ export async function PATCH(request: Request, { params }: Params) {
 
       await logActivity({
         userId: admin.id,
-        action: "WITHDRAWAL_APPROVED_CHAPA",
-        description: `Admin approved withdrawal ${id} of ${withdrawal.amount} TC via Chapa Transfer (${withdrawal.method})`,
+        action: "WITHDRAWAL_APPROVED_AUTOMATIC",
+        description: `Admin approved withdrawal ${id} of ${withdrawal.amount} TC through automatic payout (${withdrawal.method})`,
         resourceId: id,
         resourceType: "Withdrawal",
       });
 
       return NextResponse.json({
-        message: "Withdrawal approved and funds disbursed via Chapa!",
+        message: "Withdrawal approved and payout processed.",
         withdrawal: updatedWithdrawal,
       });
     }

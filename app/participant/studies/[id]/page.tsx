@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Lock } from "lucide-react";
 import StudyQuestionnaire from "./StudyQuestionnaire";
 import { ButtonLink } from "../../../components/ui/Button";
+import { isTinatFormRecord } from "@/lib/forms/classification";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -79,7 +80,7 @@ export default async function StudyPage(props: Props) {
     },
   });
 
-  if (!study || study.status === "DRAFT") {
+  if (!study || study.status === "DRAFT" || isTinatFormRecord(study)) {
     notFound();
   }
 

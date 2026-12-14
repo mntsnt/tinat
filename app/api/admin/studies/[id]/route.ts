@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(
   _req: Request,
@@ -14,8 +15,8 @@ export async function GET(
 
     const { id } = await context.params;
 
-    const study = await prisma.study.findUnique({
-      where: { id },
+    const study = await prisma.study.findFirst({
+      where: { id, ...NON_FORM_STUDY_WHERE },
       include: {
         researcher: {
           select: {

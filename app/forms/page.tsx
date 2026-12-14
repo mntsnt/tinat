@@ -164,14 +164,14 @@ export default function FormsDashboardPage() {
       color: "text-primary bg-primary/5 dark:bg-primary/15",
     },
     {
-      label: "Active Surveys",
+      label: "Active Forms",
       value: totalActive,
       sub: "Accepting responses",
       icon: <PlayCircle className="w-5 h-5" />,
       color: "text-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 dark:text-cyan-300",
     },
     {
-      label: "Paused Surveys",
+      label: "Paused Forms",
       value: totalPaused,
       sub: "Closed for submissions",
       icon: <PauseCircle className="w-5 h-5" />,
@@ -188,7 +188,7 @@ export default function FormsDashboardPage() {
             Tinat Forms
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Create simple surveys, collect responses from anyone without login, and export your data instantly.
+            Create private forms (like Google Forms), share via link or QR code, and export responses anytime. Forms never appear in Discover Studies or public pages.
           </p>
         </div>
         <ButtonLink href="/forms/new" className="gap-2">
@@ -247,7 +247,7 @@ export default function FormsDashboardPage() {
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-1">No Tinat Forms yet</h3>
             <p className="text-sm text-muted-foreground mb-6 max-w-sm">
-              You do not need to be an academic researcher to collect survey data. Create simple questionnaires and collect responses from anyone with zero sign-in barrier.
+              Create private questionnaires and share them via link or QR code to collect responses with zero sign-in barrier.
             </p>
             <ButtonLink href="/forms/new" className="gap-2">
               <Plus className="w-4 h-4" />

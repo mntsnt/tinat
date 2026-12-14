@@ -9,6 +9,7 @@ import { FEATURES, CREDITS_DISCLAIMER } from "@/lib/config/features";
 import { checkResearcherAgreements } from "@/lib/governance/policies";
 import { calculateCollectorBudgetCents } from "@/lib/payments/collectorCompensation";
 import { calculateStudyRewardCredits } from "@/lib/credits/studyRewards";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +32,16 @@ export async function GET(request: Request) {
       const studies = await prisma.study.findMany({
         where: {
           status: "ACTIVE",
+          AND: [
+            NON_FORM_STUDY_WHERE,
+            {
+              OR: [
+                { isPrivate: false },
+                { assignedParticipants: { some: { userId: user.id } } },
+                { dataCollectors: { some: { userId: user.id } } },
+              ],
+            },
+          ],
         },
 
         include: {
@@ -68,6 +79,7 @@ export async function GET(request: Request) {
       const studies = await prisma.study.findMany({
         where: {
           researcherId: user.id,
+          ...NON_FORM_STUDY_WHERE,
         },
 
         include: {
@@ -97,6 +109,7 @@ export async function GET(request: Request) {
 
     if (user.role === "ADMIN") {
       const studies = await prisma.study.findMany({
+        where: NON_FORM_STUDY_WHERE,
         include: {
           researcher: {
             select: {
@@ -145,8 +158,8 @@ export async function GET(request: Request) {
 |
 | IMPORTANT:
 | A newly created study starts as DRAFT.
-| The researcher must fund it through Chapa before
-| the callback changes it to ACTIVE.
+| A study must complete the configured review process before
+| it can become ACTIVE.
 |--------------------------------------------------------------------------
 */
 
@@ -502,8 +515,8 @@ export async function POST(request: Request) {
     | IMPORTANT:
     | Status is DRAFT.
     |
-    | After Chapa payment succeeds, the callback route
-    | changes this to ACTIVE.
+    | Studies remain DRAFT until the configured review process
+    | approves activation.
     |--------------------------------------------------------------------------
     */
 

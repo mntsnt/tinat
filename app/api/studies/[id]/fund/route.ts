@@ -34,7 +34,7 @@ export async function POST(request: Request, props: Props) {
 
     if (!FEATURES.CASH_PAYMENTS_ENABLED) {
       return jsonError(
-        `Cash deposits and payment gateway funding are disabled. Researchers create studies at zero cost. ${CREDITS_DISCLAIMER}`,
+        `Study funding is currently unavailable. Researchers can create studies at zero cost. ${CREDITS_DISCLAIMER}`,
         403,
         "CASH_PAYMENTS_DISABLED"
       );
@@ -98,14 +98,13 @@ export async function POST(request: Request, props: Props) {
     const secretKey = process.env.CHAPA_SECRET_KEY;
 
     if (!secretKey) {
-      console.error("CHAPA_SECRET_KEY is missing.");
+      console.error("Study funding is unavailable because payment processing is not configured.");
 
       return NextResponse.json(
         {
-          error:
-            "Chapa is not configured on the server.",
+          error: "Study funding is currently unavailable.",
         },
-        { status: 500 }
+        { status: 503 }
       );
     }
 
@@ -130,9 +129,9 @@ export async function POST(request: Request, props: Props) {
       return NextResponse.json(
         {
           error:
-            "Chapa requires a public HTTPS app URL. Set APP_URL or NEXT_PUBLIC_APP_URL to your production or ngrok URL.",
+            "Study funding is unavailable in this environment.",
         },
-        { status: 500 }
+        { status: 503 }
       );
     }
 
@@ -251,11 +250,11 @@ export async function POST(request: Request, props: Props) {
       chapaData = (await chapaResponse.json()) as ChapaInitializeResponse;
     } catch {
       const text = await chapaResponse.text();
-      console.error("Non-JSON Chapa response:", text);
-      chapaData = { message: text || "Unexpected Chapa response." };
+      console.error("Non-JSON payment response:", text);
+      chapaData = { message: text || "Unexpected payment response." };
     }
 
-    console.log("Chapa initialize response:", chapaData);
+    console.log("Payment initialization response:", chapaData);
 
     if (
       !chapaResponse.ok ||
@@ -271,16 +270,9 @@ export async function POST(request: Request, props: Props) {
         },
       });
 
-      const paymentError =
-        typeof chapaData.message === "string"
-          ? chapaData.message
-          : typeof chapaData.data?.reference === "string"
-            ? `Chapa rejected the payment: ${chapaData.data.reference}`
-            : "Unable to initialize Chapa payment.";
-
       return NextResponse.json(
         {
-          error: paymentError,
+          error: "Unable to initialize study funding. Please try again later.",
         },
         { status: 400 }
       );
@@ -291,7 +283,7 @@ export async function POST(request: Request, props: Props) {
       checkoutUrl: chapaData.data.checkout_url,
     });
   } catch (error) {
-    console.error("Chapa payment initialization error:", error);
+    console.error("Study funding initialization error:", error);
 
     return NextResponse.json(
       {

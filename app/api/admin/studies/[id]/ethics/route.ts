@@ -3,6 +3,7 @@ import { requireRole } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import { jsonError } from "@/lib/validation";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(
   request: Request,
@@ -14,8 +15,8 @@ export async function GET(
 
     const { id } = await context.params;
 
-    const study = await prisma.study.findUnique({
-      where: { id },
+    const study = await prisma.study.findFirst({
+      where: { id, ...NON_FORM_STUDY_WHERE },
       include: {
         ethicsApproval: {
           include: {
@@ -70,8 +71,8 @@ export async function PATCH(
       exemptionReason,
     } = body;
 
-    const study = await prisma.study.findUnique({
-      where: { id },
+    const study = await prisma.study.findFirst({
+      where: { id, ...NON_FORM_STUDY_WHERE },
       include: { ethicsApproval: true },
     });
 

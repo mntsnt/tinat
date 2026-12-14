@@ -13,6 +13,7 @@ model User {
   username                        String?                          @unique
   email                           String                           @unique
   passwordHash                    String
+  sessionVersion                  Int                              @default(0)
   role                            UserRole                         @default(PARTICIPANT)
   phone                           String?
   telebirrNumber                  String?
@@ -29,6 +30,7 @@ model User {
   faydaVerifiedAt                 DateTime?
   verificationCode                String?
   verificationCodeExpiresAt       DateTime?
+  passwordResetToken              PasswordResetToken?
   aiConversations                 AIConversation[]
   aiUsages                        AIUsage[]
   activityLogs                    ActivityLog[]
@@ -94,6 +96,17 @@ model User {
   academyQuizAttempts             AcademyQuizAttempt[]
   academyNotes                    AcademyNote[]
   academyCertificates             AcademyCertificate[]
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
 }
 
 model Study {

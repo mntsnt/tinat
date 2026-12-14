@@ -27,16 +27,6 @@ const LANDING_NAV_ITEMS: NavItem[] = [
         description: "Team workspaces, tasks & references",
         href: "/projects",
       },
-      {
-        title: "Sample Size Calculator",
-        description: "Cohort, mean & diagnostic sample sizing",
-        href: "/research-tools/sample-size-calculator",
-      },
-      {
-        title: "Statistical Calculator",
-        description: "Biostatistics, odds ratio & chi-square",
-        href: "/research-tools/statistical-calculator",
-      },
     ],
   },
   { title: "Transparency", href: "/transparency" },
@@ -63,8 +53,8 @@ const LANDING_NAV_ITEMS: NavItem[] = [
       },
       {
         title: "Email Support",
-        description: "contact.tinatapp@gmail.com",
-        href: "mailto:contact.tinatapp@gmail.com",
+        description: "contact.tinatet@gmail.com",
+        href: "mailto:contact.tinatet@gmail.com",
         external: true,
       },
       {

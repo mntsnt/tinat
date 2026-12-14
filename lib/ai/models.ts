@@ -1,10 +1,8 @@
 export type AIModelId =
   | "gemini"
-  | "nvidia-nemotron-lightning"
-  | "nvidia-nemotron-nano"
-  | "nvidia-nemotron-super";
+  | "groq-llama-3.3-70b";
 
-export type AIProviderId = "GEMINI" | "NVIDIA";
+export type AIProviderId = "GEMINI" | "GROQ";
 
 export interface AIModelInfo {
   id: AIModelId;
@@ -27,31 +25,13 @@ export const AVAILABLE_MODELS: AIModelInfo[] = [
     modelCode: "gemini-3.6-flash",
   },
   {
-    id: "nvidia-nemotron-lightning",
-    name: "Nemotron 3.5 Lightning",
-    provider: "NVIDIA NIM",
-    providerId: "NVIDIA",
+    id: "groq-llama-3.3-70b",
+    name: "Llama 3.3 70B",
+    provider: "Groq",
+    providerId: "GROQ",
     badge: "Fast",
     description: "A fast general-purpose model for research chat and drafting",
-    modelCode: "nvidia/nemotron-3.5-lightning-30b-a3b",
-  },
-  {
-    id: "nvidia-nemotron-nano",
-    name: "Nemotron 3 Nano",
-    provider: "NVIDIA NIM",
-    providerId: "NVIDIA",
-    badge: "Reasoning",
-    description: "A compact model for research questions and structured reasoning",
-    modelCode: "nvidia/nemotron-3-nano-30b-a3b",
-  },
-  {
-    id: "nvidia-nemotron-super",
-    name: "Nemotron 3 Super",
-    provider: "NVIDIA NIM",
-    providerId: "NVIDIA",
-    badge: "Advanced",
-    description: "A larger model for more involved research synthesis and analysis",
-    modelCode: "nvidia/nemotron-3-super-120b-a12b",
+    modelCode: "llama-3.3-70b-versatile",
   },
 ];
 

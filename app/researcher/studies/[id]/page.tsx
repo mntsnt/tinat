@@ -20,6 +20,7 @@ import { TinatLogo } from "../../../components/ui/TinatLogo";
 import { ThemeToggle } from "../../../components/ThemeToggle";
 import { DashboardNotificationBell } from "../../../components/layout/DashboardNotificationBell";
 import { StudyDetailSidebar } from "./StudyDetailSidebar";
+import { isTinatFormRecord } from "@/lib/forms/classification";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -75,6 +76,10 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
 
   if (!study) {
     notFound();
+  }
+
+  if (isTinatFormRecord(study)) {
+    redirect(`/forms/${study.id}/responses`);
   }
 
   const activeStudy = study!;

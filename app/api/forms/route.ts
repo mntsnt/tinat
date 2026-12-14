@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import type { QuestionType } from "@/generated/prisma/client";
+import { TINAT_FORM_WHERE } from "@/lib/forms/classification";
 
 export async function GET(req: Request) {
   try {
@@ -13,10 +14,7 @@ export async function GET(req: Request) {
     const forms = await prisma.study.findMany({
       where: {
         researcherId: user.id,
-        OR: [
-          { category: "Tinat Form" },
-          { tags: { has: "Tinat Form" } },
-        ],
+        ...TINAT_FORM_WHERE,
       },
       include: {
         _count: {
@@ -82,11 +80,12 @@ export async function POST(req: Request) {
             : null,
         coverImageAspect: ["16:9", "1:1", "4:3", "3:4"].includes(coverImageAspect) ? coverImageAspect : "16:9",
         bannerTheme: "canopy",
-        status: "ACTIVE", // Forms are immediately active & ready to receive responses
+        status: "ACTIVE", // Forms are immediately active via private link
+        isPrivate: true,
         studyType: "SURVEY",
         fundingType: "FREE",
         category: "Tinat Form",
-        tags: ["Tinat Form", "Public Survey"],
+        tags: ["Tinat Form"],
         creditPerResponse: 0,
         creditBudget: 0,
         creditsSpent: 0,
@@ -97,7 +96,7 @@ export async function POST(req: Request) {
         estimatedMinutes: 3,
         researcherId: user.id,
         ethicsExempt: true,
-        ethicsExemptionReason: "Tinat Form: Public volunteer survey exempt from IRB",
+        ethicsExemptionReason: "Tinat Form: Private link-only form",
         questions: {
           create: questions.map((q: any, idx: number) => {
             const rawType = typeof q.type === "string" ? q.type.trim() : "SHORT_TEXT";

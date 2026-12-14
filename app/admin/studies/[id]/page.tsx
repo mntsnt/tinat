@@ -8,6 +8,7 @@ import { getButtonClasses } from "../../../components/ui/Button";
 import { AdminStudyStatusControls } from "./AdminStudyStatusControls";
 import { AdminEthicsReviewPanel } from "./AdminEthicsReviewPanel";
 import { AdminStudyAnnouncementDeck } from "./AdminStudyAnnouncementDeck";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -30,8 +31,8 @@ export default async function AdminStudyDetailPage({ params }: Props) {
 
   const { id } = await params;
 
-  const study = await prisma.study.findUnique({
-    where: { id },
+  const study = await prisma.study.findFirst({
+    where: { id, ...NON_FORM_STUDY_WHERE },
     include: {
       researcher: {
         select: {

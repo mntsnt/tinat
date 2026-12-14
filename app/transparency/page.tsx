@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { CREDITS_DISCLAIMER } from "@/lib/config/features";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import {
   ShieldCheck,
   Scale,
@@ -53,15 +54,15 @@ export default async function PublicTransparencyPage() {
       boardDecisions,
       boardMembers,
     ] = await Promise.all([
-      prisma.study.count(),
-      prisma.study.count({ where: { fundingType: "FUNDED" } }),
-      prisma.study.count({ where: { fundingType: "FREE" } }),
-      prisma.study.count({ where: { status: "ACTIVE" } }),
+      prisma.study.count({ where: NON_FORM_STUDY_WHERE }),
+      prisma.study.count({ where: { fundingType: "FUNDED", ...NON_FORM_STUDY_WHERE } }),
+      prisma.study.count({ where: { fundingType: "FREE", ...NON_FORM_STUDY_WHERE } }),
+      prisma.study.count({ where: { status: "ACTIVE", ...NON_FORM_STUDY_WHERE } }),
       prisma.user.count({ where: { role: "PARTICIPANT" } }),
-      prisma.response.count(),
-      prisma.study.aggregate({ _sum: { creditsSpent: true, creditBudget: true } }),
+      prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }),
+      prisma.study.aggregate({ where: NON_FORM_STUDY_WHERE, _sum: { creditsSpent: true, creditBudget: true } }),
       prisma.ethicsApproval.count({ where: { status: "VERIFIED" } }),
-      prisma.study.count({ where: { ethicsExempt: true } }),
+      prisma.study.count({ where: { ethicsExempt: true, ...NON_FORM_STUDY_WHERE } }),
       prisma.moderationReport.count(),
       prisma.moderationReport.count({ where: { status: "RESOLVED" } }),
       prisma.ethicsBoardDecision.findMany({ orderBy: { publishedAt: "desc" }, take: 5 }),
@@ -174,7 +175,7 @@ export default async function PublicTransparencyPage() {
             {CREDITS_DISCLAIMER}
           </p>
           <div className="p-3 rounded-md border border-emerald-500/20 bg-emerald-500/5 text-xs text-emerald-800 dark:text-emerald-300">
-            &#10003; <strong>Zero Real-Money Risk:</strong> All external payment gateways (Chapa, Telebirr, CBE) remain disabled behind verified feature flags. Tinat does not accept cash deposits or execute fiat payouts.
+            &#10003; <strong>Zero Real-Money Risk:</strong> External cash deposits and fiat payouts are currently unavailable. Tinat Credits have no cash value.
           </div>
         </div>
       </div>

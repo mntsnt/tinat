@@ -192,7 +192,7 @@ export function Footer() {
             </a>
             {/* Email */}
             <a
-              href="mailto:contact.tinatapp@gmail.com"
+              href="mailto:contact.tinatet@gmail.com"
               aria-label="Email"
               className="p-1.5 rounded-lg hover:bg-muted dark:hover:bg-neutral-800 hover:text-foreground dark:hover:text-white transition-colors"
             >

@@ -18,7 +18,6 @@ import {
   Workflow,
   Layers,
   HelpCircle,
-  Sparkles,
   BookOpen,
   MapPin,
   GraduationCap,
@@ -27,6 +26,7 @@ import {
   Banknote,
 } from "lucide-react";
 import { SidebarLink } from "./Sidebar";
+import { TinatLogo } from "../ui/TinatLogo";
 
 export const publicLinks: SidebarLink[] = [
   { title: "How It Works", href: "/#how-it-works", icon: <Layers /> },
@@ -48,7 +48,7 @@ export const participantLinks: SidebarLink[] = [
 export const researcherLinks: SidebarLink[] = [
   { title: "Dashboard", href: "/researcher", icon: <ChartNoAxesCombined /> },
   { title: "Tinat Academy", href: "/academy", icon: <GraduationCap /> },
-  { title: "Tinat AI", href: "/ai", icon: <Sparkles /> },
+  { title: "Tinat AI", href: "/ai", icon: <TinatLogo size={18} variant="color" /> },
   { title: "Tinat Forms", href: "/forms", icon: <ClipboardList /> },
   { title: "Tinat Ask", href: "/ask", icon: <MessageCircleMore /> },
   { title: "My Studies", href: "/researcher/studies", icon: <BookOpenCheck /> },
@@ -67,7 +67,7 @@ export const adminLinks: SidebarLink[] = [
   { title: "Incidents", href: "/admin/incidents", icon: <ShieldAlert /> },
   { title: "Geographic", href: "/admin/geographic", icon: <MapPin /> },
   { title: "Logs", href: "/admin/logs", icon: <ScrollText /> },
-  { title: "Tinat AI", href: "/admin/ai", icon: <Sparkles /> },
+  { title: "Tinat AI", href: "/admin/ai", icon: <TinatLogo size={18} variant="color" /> },
 ];
 
 export function getLinksForUser(user: { role?: string; isCollector?: boolean } | null): SidebarLink[] {

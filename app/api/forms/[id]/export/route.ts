@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
+import { isTinatFormRecord } from "@/lib/forms/classification";
 import * as XLSX from "xlsx";
 
 export async function GET(
@@ -33,16 +34,12 @@ export async function GET(
       },
     });
 
-    const isTinatForm = form && (form.category === "Tinat Form" || (Array.isArray(form.tags) && form.tags.includes("Tinat Form")));
-    if (!form || !isTinatForm) {
+    if (!form || !isTinatFormRecord(form)) {
       return NextResponse.json({ error: "Form not found" }, { status: 404 });
     }
 
     if (form.researcherId !== session.userId) {
-      const user = await prisma.user.findUnique({ where: { id: session.userId } });
-      if (user?.role !== "ADMIN") {
-        return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-      }
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     // Build tabular rows with coded respondent identifiers

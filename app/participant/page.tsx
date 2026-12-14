@@ -12,6 +12,7 @@ import { CheckCircle, BookOpen, Compass, ArrowRight, ClipboardList, GraduationCa
 import { StudyBanner } from "../components/studies/StudyBanner";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { checkIsUserCollector } from "@/lib/collector/status";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export default async function ParticipantDashboard() {
   const session = await getSession();
@@ -44,7 +45,19 @@ export default async function ParticipantDashboard() {
   if (!user || user.role !== "PARTICIPANT") redirect("/dashboard");
 
   const studies = await prisma.study.findMany({
-    where: { status: "ACTIVE" },
+    where: {
+      status: "ACTIVE",
+      AND: [
+        NON_FORM_STUDY_WHERE,
+        {
+          OR: [
+            { isPrivate: false },
+            { assignedParticipants: { some: { userId: user.id } } },
+            { dataCollectors: { some: { userId: user.id } } },
+          ],
+        },
+      ],
+    },
     include: {
       researcher: { select: { name: true } },
       _count: { select: { questions: true, responses: true } },

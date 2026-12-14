@@ -449,8 +449,8 @@ export function QuestionDeckModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/70">
-      <div className="w-full max-w-4xl bg-card border border-border rounded-md overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-2 sm:p-5">
+      <div className="flex max-h-[calc(100dvh-1rem)] w-full max-w-4xl flex-col overflow-hidden rounded-md border border-border bg-card sm:max-h-[92vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-border bg-muted/30">
           <span className="text-sm font-bold text-foreground">Create Share Deck</span>
@@ -465,9 +465,9 @@ export function QuestionDeckModal({
         </div>
 
         {/* Minimalist Body */}
-        <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-5 p-4 sm:p-6 items-center">
+        <div className="grid min-h-0 flex-1 grid-cols-1 items-start gap-4 overflow-y-auto overscroll-contain p-3 sm:gap-5 sm:p-6 md:grid-cols-12 md:items-center">
           {/* Controls (Minimal) */}
-          <div className="md:col-span-5 space-y-5 order-2 md:order-1">
+          <div className="order-1 min-w-0 space-y-4 sm:space-y-5 md:col-span-5 md:order-1">
             <div>
               <span className="text-xs font-semibold text-muted-foreground block mb-2">Format</span>
               <div className="grid grid-cols-2 gap-2">
@@ -483,15 +483,16 @@ export function QuestionDeckModal({
                     <button
                       key={item.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setFormat(item.id as DeckFormat)}
-                      className={`flex items-center gap-2 rounded-md border px-3 py-2 text-xs font-medium transition-colors ${
+                      className={`flex min-h-10 min-w-0 items-center gap-2 rounded-md border px-2.5 py-2 text-left text-[11px] font-medium transition-colors sm:px-3 sm:text-xs ${
                         active
                           ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold"
                           : "border-border text-muted-foreground hover:text-foreground hover:bg-muted/40"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" />
-                      <span>{item.label}</span>
+                      <span className="truncate">{item.label}</span>
                     </button>
                   );
                 })}
@@ -507,8 +508,9 @@ export function QuestionDeckModal({
                     <button
                       key={p.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setTheme(p.id)}
-                      className={`flex items-center gap-2 rounded-md border px-2.5 py-2 text-xs font-medium transition-colors ${
+                      className={`flex min-h-10 min-w-0 items-center gap-1.5 rounded-md border px-2 py-2 text-[11px] font-medium transition-colors sm:gap-2 sm:px-2.5 sm:text-xs ${
                         active
                           ? "border-emerald-600 bg-emerald-500/10 text-foreground font-semibold"
                           : "border-border text-muted-foreground hover:text-foreground hover:bg-muted/40"
@@ -555,7 +557,7 @@ export function QuestionDeckModal({
           </div>
 
           {/* Preview */}
-          <div className="md:col-span-7 flex items-center justify-center rounded-md border border-border bg-muted/20 p-4 min-h-[280px] order-1 md:order-2">
+          <div className="order-2 flex min-h-[220px] min-w-0 items-center justify-center rounded-md border border-border bg-muted/20 p-2 sm:min-h-[280px] sm:p-4 md:col-span-7 md:order-2">
             <div
               className={`relative overflow-hidden rounded-md border border-border/80 shadow-md ${
                 format === "story"

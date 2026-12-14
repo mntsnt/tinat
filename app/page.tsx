@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { ButtonLink } from "./components/ui/Button";
 import {
   ArrowRight,
@@ -18,8 +19,10 @@ import {
   Users,
 } from "lucide-react";
 import type { Prisma } from "@/generated/prisma/client";
+import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { HEALTH_CATEGORIES } from "@/lib/healthCategories";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { LandingFaq } from "./components/landing/LandingFaq";
 import {
   FadeIn,
@@ -51,16 +54,19 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
+  const session = await getSession();
+  if (session) redirect("/dashboard");
+
   let stats: { totalUsers: number; activeStudies: number; totalResponses: number } | null = null;
   let featuredStudy: FeaturedStudy | null = null;
 
   try {
     const [users, active, responses, study] = await Promise.all([
       prisma.user.count(),
-      prisma.study.count({ where: { status: "ACTIVE", isPrivate: false } }),
-      prisma.response.count(),
+      prisma.study.count({ where: { status: "ACTIVE", isPrivate: false, ...NON_FORM_STUDY_WHERE } }),
+      prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }),
       prisma.study.findFirst({
-        where: { status: "ACTIVE", isPrivate: false },
+        where: { status: "ACTIVE", isPrivate: false, ...NON_FORM_STUDY_WHERE },
         orderBy: { responses: { _count: "desc" } },
         include: {
           _count: { select: { responses: true, questions: true } },

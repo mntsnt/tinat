@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { authorizeProjectAccess, logProjectActivity } from "@/lib/projects/auth";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +18,7 @@ export async function GET(
 
     // 1. Fetch currently linked studies with aggregate metrics
     const linkedStudies = await prisma.projectLinkedStudy.findMany({
-      where: { projectId },
+      where: { projectId, study: NON_FORM_STUDY_WHERE },
       include: {
         study: {
           select: {
@@ -54,6 +55,7 @@ export async function GET(
       where: {
         researcherId: auth.userId,
         id: { notIn: linkedStudyIds },
+        ...NON_FORM_STUDY_WHERE,
       },
       select: {
         id: true,
@@ -108,8 +110,8 @@ export async function POST(
     }
 
     // Verify study exists and user is either study researcher or admin
-    const study = await prisma.study.findUnique({
-      where: { id: studyId },
+    const study = await prisma.study.findFirst({
+      where: { id: studyId, ...NON_FORM_STUDY_WHERE },
       select: { id: true, title: true, researcherId: true },
     });
 

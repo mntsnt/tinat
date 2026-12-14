@@ -3,6 +3,7 @@
 import { useState, useEffect, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { TinatLogo } from "../../components/ui/TinatLogo";
 import {
   BookOpen,
   Search,
@@ -10,7 +11,6 @@ import {
   FileText,
   BookmarkCheck,
   Bookmark,
-  Sparkles,
   Quote,
   Copy,
   Check,
@@ -708,7 +708,7 @@ export default function ResearcherLiteraturePage() {
                           className="inline-flex items-center gap-1.5 rounded-lg border border-purple-500/30 bg-purple-500/5 px-3 py-1.5 font-medium text-purple-700 dark:text-purple-300 hover:bg-purple-500/10 transition"
                           title="Generate methodology notes & suggested survey questions"
                         >
-                          <Sparkles className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
+                          <TinatLogo size={16} variant="color" />
                           <span>Study Insights</span>
                         </button>
 
@@ -1021,16 +1021,14 @@ export default function ResearcherLiteraturePage() {
             <div className="p-5 sm:p-6 border-b border-border bg-muted/20 space-y-3.5 shrink-0">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-gradient-to-tr from-purple-600 via-indigo-600 to-purple-500 text-white shadow-lg shadow-purple-500/20">
-                    <Sparkles className="h-5 w-5" />
-                  </span>
+                  <TinatLogo size={44} variant="color" />
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="text-base sm:text-lg font-bold text-foreground">
                         AI Study Design Insights
                       </h3>
                       <span className="inline-flex items-center gap-1 rounded-sm bg-purple-500/10 px-2 py-0.5 text-[10px] font-semibold text-purple-700 dark:text-purple-300 border border-purple-500/20">
-                        ScholarXIV AI
+                        Tinat AI
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-0.5">
@@ -1097,7 +1095,7 @@ export default function ResearcherLiteraturePage() {
                       : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <TinatLogo size={16} variant="color" />
                   <span>Methodology & Synthesis</span>
                 </button>
                 <button
@@ -1180,7 +1178,7 @@ export default function ResearcherLiteraturePage() {
                     </div>
                     <div className="flex items-center gap-3 text-xs">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-600 text-white animate-pulse">
-                        <Sparkles className="h-3.5 w-3.5" />
+                        <TinatLogo size={16} variant="color" />
                       </span>
                       <span className="text-foreground font-medium">Formulating survey indicators & Likert scales</span>
                     </div>
@@ -1200,7 +1198,7 @@ export default function ResearcherLiteraturePage() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-purple-500/10 text-purple-600">
-                            <Sparkles className="h-3.5 w-3.5" />
+                            <TinatLogo size={16} variant="color" />
                           </span>
                           <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">
                             Scientific Synthesis & Study Design Notes
@@ -1582,7 +1580,7 @@ export default function ResearcherLiteraturePage() {
             {/* Modal Footer */}
             <div className="flex items-center justify-between gap-3 p-4 sm:p-5 border-t border-border bg-muted/20 shrink-0">
               <div className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground">
-                <Sparkles className="h-3.5 w-3.5 text-purple-600" />
+                <TinatLogo size={16} variant="color" />
                 <span>Tinat AI Research Synthesis</span>
               </div>
 

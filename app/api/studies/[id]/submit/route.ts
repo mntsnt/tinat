@@ -9,6 +9,7 @@ import { calculateStudyRewardCredits } from "@/lib/credits/studyRewards";
 import { CREDITS_DISCLAIMER } from "@/lib/config/features";
 import { getOrCreateParticipantLink, hasUserParticipated } from "@/lib/identity/linkService";
 import { checkPlatformConsent } from "@/lib/legal/consentService";
+import { isTinatFormRecord } from "@/lib/forms/classification";
 
 export async function POST(
   request: Request,
@@ -74,7 +75,7 @@ export async function POST(
       },
     });
 
-    if (!study) {
+    if (!study || isTinatFormRecord(study)) {
       return NextResponse.json(
         { error: "Research study not found." },
         { status: 404 }

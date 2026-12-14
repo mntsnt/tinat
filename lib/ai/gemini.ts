@@ -1,11 +1,27 @@
 import { GoogleGenAI } from "@google/genai";
 
+const GEMINI_API_KEY_ENV_VARS = [
+  "GEMINI_API_KEY_1",
+  "GEMINI_API_KEY_2",
+  "GEMINI_API_KEY_3",
+] as const;
+
+let nextGeminiApiKeyIndex = 0;
+
 /**
  * Resolves the Google Gemini API key from environment variables.
- * Checks GEMINI_API_KEY, GOOGLE_API_KEY, and GOOGLE_GENERATIVE_AI_API_KEY.
- * The key remains strictly server-side and is never exposed to the client.
+ * Numbered keys are preferred and rotated per process; legacy key names remain supported.
  */
-export function getGeminiApiKey(): string | null {
+export function getGeminiApiKeys(): string[] {
+  const numberedKeys = Array.from(
+    new Set(
+      GEMINI_API_KEY_ENV_VARS.map((name) => process.env[name]?.trim()).filter(
+        (key): key is string => Boolean(key)
+      )
+    )
+  );
+  if (numberedKeys.length > 0) return numberedKeys;
+
   // Check common explicit names
   const direct =
     process.env.GEMINI_API_KEY ||
@@ -19,7 +35,7 @@ export function getGeminiApiKey(): string | null {
     process.env.GOOGLE_AI_API_KEY;
 
   if (direct && direct.trim().length > 0) {
-    return direct.trim();
+    return [direct.trim()];
   }
 
   // Scan process.env for any key with GEMINI or GOOGLE AI
@@ -31,12 +47,24 @@ export function getGeminiApiKey(): string | null {
         (upper.includes("GEMINI") && upper.includes("API")) ||
         upper.includes("GOOGLE_API")
       ) {
-        return val.trim();
+        return [val.trim()];
       }
     }
   }
 
-  return null;
+  return [];
+}
+
+/**
+ * Selects one configured key for the next Gemini request.
+ */
+export function getGeminiApiKey(): string | null {
+  const keys = getGeminiApiKeys();
+  if (keys.length === 0) return null;
+
+  const selectedIndex = nextGeminiApiKeyIndex % keys.length;
+  nextGeminiApiKeyIndex = (selectedIndex + 1) % keys.length;
+  return keys[selectedIndex];
 }
 
 /**

@@ -12,12 +12,15 @@ export async function executeAIAnalysis(
     );
   }
 
-  const { generateGeminiResponse } = await import("./gemini");
-  return generateGeminiResponse({
+  const model = getAIModel(params.modelId);
+  if (!model) {
+    throw new Error("The selected AI model is not available.");
+  }
+
+  return getProviderForModel(model.id).generateText(params.userPrompt, {
+    model: model.modelCode,
     systemPrompt: params.systemPrompt,
-    userPrompt: params.userPrompt,
     temperature: params.temperature,
-    model: "gemini-3.6-flash",
   });
 }
 

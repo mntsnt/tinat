@@ -5,6 +5,62 @@ import QRCode from "qrcode";
 import { Check, Copy, Download, QrCode, X } from "lucide-react";
 import { Button } from "./Button";
 
+const QR_CODE_SIZE = 640;
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error(`Unable to load QR image asset: ${src}`));
+    image.src = src;
+  });
+}
+
+async function createBrandedQrDataUrl(url: string): Promise<string> {
+  const qrDataUrl = await QRCode.toDataURL(url, {
+    width: QR_CODE_SIZE,
+    margin: 2,
+    color: {
+      dark: "#064e3b",
+      light: "#ffffff",
+    },
+    errorCorrectionLevel: "H",
+  });
+  const qrImage = await loadImage(qrDataUrl);
+  const canvas = document.createElement("canvas");
+  canvas.width = QR_CODE_SIZE;
+  canvas.height = QR_CODE_SIZE;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Unable to prepare branded QR code.");
+
+  context.drawImage(qrImage, 0, 0, QR_CODE_SIZE, QR_CODE_SIZE);
+
+  try {
+    const logo = await loadImage("/tinat-mark.png");
+    const backingSize = 116;
+    const logoSize = 84;
+    const center = QR_CODE_SIZE / 2;
+    context.fillStyle = "#ffffff";
+    context.fillRect(
+      center - backingSize / 2,
+      center - backingSize / 2,
+      backingSize,
+      backingSize
+    );
+    context.drawImage(
+      logo,
+      center - logoSize / 2,
+      center - logoSize / 2,
+      logoSize,
+      logoSize
+    );
+    return canvas.toDataURL("image/png");
+  } catch (error) {
+    console.error("Could not load the Tinat QR logo; using an unbranded QR code.", error);
+    return qrDataUrl;
+  }
+}
+
 interface QrCodeModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -30,15 +86,8 @@ export function QrCodeModal({
   useEffect(() => {
     if (!isOpen || !url) return;
     let cancelled = false;
-    QRCode.toDataURL(url, {
-      width: 640,
-      margin: 2,
-      color: {
-        dark: "#064e3b",
-        light: "#ffffff",
-      },
-      errorCorrectionLevel: "M",
-    })
+    setQrDataUrl("");
+    createBrandedQrDataUrl(url)
       .then((dataUrl) => {
         if (!cancelled) setQrDataUrl(dataUrl);
       })

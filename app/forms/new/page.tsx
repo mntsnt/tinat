@@ -622,9 +622,9 @@ export default function NewFormPage() {
             </div>
 
             <div>
-              <h3 className="text-xl font-bold">Your Tinat Form is Live!</h3>
+              <h3 className="text-xl font-bold">Your Tinat Form is Ready!</h3>
               <p className="text-sm text-muted-foreground mt-1.5">
-                Anyone with this public link can fill and submit your form without signing in.
+                Only people with this private link can fill and submit your form. Forms are never listed in Discover Studies or public pages.
               </p>
             </div>
 
@@ -633,7 +633,7 @@ export default function NewFormPage() {
               <input
                 type="text"
                 readOnly
-                aria-label="Public form link"
+                aria-label="Private form link"
                 value={`${typeof window !== "undefined" ? window.location.origin : ""}/f/${createdFormId}`}
                 className="flex-1 bg-transparent text-xs font-mono px-2 outline-none select-all"
               />

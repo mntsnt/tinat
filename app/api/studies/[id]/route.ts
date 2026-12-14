@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireStudyOwnerOrAdmin } from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
 import { logActivity } from "@/lib/activityLog";
+import { isTinatFormRecord } from "@/lib/forms/classification";
 
 export async function GET(
   req: Request,
@@ -23,7 +24,7 @@ export async function GET(
       },
     });
 
-    if (!study) {
+    if (!study || isTinatFormRecord(study)) {
       return jsonError("Study not found", 404);
     }
 

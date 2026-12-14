@@ -1,78 +1,111 @@
-# [Tinat Research Ecosystem](https://tinat.et/)
+<p align="center">
+  <img src="./public/tinat-mark.png" alt="Tinat logo" width="96">
+</p>
 
-A modern, AI-powered health research and clinical data ecosystem that connects researchers with verified participants, coordinates field data collection, and streamlines ethical medical research in Africa.
+<h1 align="center"><a href="https://tinat.et/">Tinat Research Ecosystem</a></h1>
 
-## Features
+<p align="center">
+  A research collaboration platform connecting researchers, participants, and field teams.
+</p>
 
-- **Smart Study Builder** – Create structured multi-format health questionnaires, clinical surveys, and IRB-compliant protocols.
-- **Verified Participant Network** – Recruit pre-screened and Fayda ID-verified contributors for clinical and epidemiological research.
-- **Field Data Collection** – Deploy and monitor authorized enumerators with offline session storage, draft saving, and audit trails.
-- **Context-Aware AI Analysis** – Synthesize responses, detect anomalies, analyze qualitative feedback, and interact with an AI research assistant powered by Google Gemini.
-- **Data Visualization Studio** – Generate real-time statistical distributions, cross-tabulations, and demographic charts.
-- **Save & Bookmark Studies** – Like, bookmark, and follow active health studies for quick reference.
-- **Discussions & Feedback** – Comment and participate in threaded academic discussions on study findings and methodologies.
-- **Literature Discovery** – Search ScholarXIV research papers and save references to project bibliographies.
-- **Public Profile Viewing** – View detailed profiles of researchers, investigators, and community participants across all studies.
-- **Tinat Credits (TC) & Wallet** – Automated and transparent participant compensation integrated with Chapa payments.
-- **Export Options** – Download datasets in CSV, Excel, and structured formats for SPSS, Stata, R, and Python.
-- **Ethics & Consent Governance** – Built-in digital informed consent gates, participant withdrawal management, and institutional ethics oversight.
+<p align="center">
+  <a href="https://tinat.et/">Website</a> |
+  <a href="mailto:contact.tinatet@gmail.com">Contact</a>
+</p>
 
-## Technologies Used
+## About Tinat
 
-- **Frontend**: Next.js 16 (App Router), React, TypeScript, Tailwind CSS
-- **Backend**: Next.js Route Handlers, PostgreSQL, Prisma ORM
-- **AI**: Google Gemini API
-- **Authentication**: JWT (Jose), Fayda National Digital ID, Google OAuth
-- **Payments**: Chapa Payment Gateway
+Tinat Research Ecosystem brings study creation, participant engagement, field data collection, and research analysis together in one platform. Its purpose is to make research workflows easier to coordinate and more accessible to research communities in Ethiopia and across Africa.
 
-## Self Hosting Guide
+This repository contains the Tinat web platform. Tinat supports researchers and institutions while giving participants and field teams dedicated tools to engage with research.
 
-1. **Clone the repository**
+## What Tinat Provides
+
+- **Study management:** Create and manage research studies, protocols, questionnaires, and consent workflows.
+- **Participant engagement:** Discover studies, review consent information, and participate in research.
+- **Tinat Forms:** Create private, link-based forms for collecting information outside the public study directory.
+- **Tinat Ask:** Support public academic questions and researcher responses.
+- **Field operations:** Coordinate data collectors, monitor collection progress, and support offline work.
+- **Research analysis:** View study statistics and use the AI research assistant. Gemini is the default provider; Groq is available as a selectable option.
+- **Literature discovery:** Find research papers and save references to project bibliographies.
+- **Research outputs:** Visualize findings and export datasets for common research tools.
+- **Governance:** Manage digital consent, ethics workflows, and participant withdrawal requests.
+
+Tinat Credits are non-cash platform credits and have no monetary value. External cash-payment integrations are not currently enabled.
+
+## Organization
+
+- **Name:** Tinat Research Ecosystem
+- **Focus:** Research collaboration, participant engagement, and responsible field data collection
+- **Website:** [tinat.et](https://tinat.et/)
+- **Contact:** [contact.tinatet@gmail.com](mailto:contact.tinatet@gmail.com)
+
+Tinat is built around respectful participation, responsible data handling, and practical tools for research teams. See the [vendor register](./docs/privacy/vendors.md) and [privacy notice template](./docs/privacy/templates/privacy-notice-template.md) for information about external services and data processing.
+
+## Technology
+
+- **Web application:** Next.js 16 App Router, React, TypeScript, and Tailwind CSS
+- **API:** Next.js Route Handlers
+- **Data:** PostgreSQL and Prisma ORM
+- **AI:** Google Gemini by default, with Groq as a selectable provider
+- **Authentication:** JWT sessions, Fayda identity verification, and Google OAuth
+
+## Run Tinat Locally
+
+### Requirements
+
+- Node.js and npm
+- PostgreSQL
+
+### Setup
+
+1. Clone the repository and enter the application directory:
+
    ```bash
    git clone https://github.com/mntsnt/tinat.git
    cd tinat/app
    ```
 
-2. **Install dependencies**
+2. Install dependencies:
+
    ```bash
    npm install
    ```
 
-3. **Set up environment variables**
-   Refer to `.env.example`:
+3. Create a local environment file from [`.env.example`](./.env.example):
+
    ```bash
    cp .env.example .env
    ```
-   Fill in your PostgreSQL `DATABASE_URL`, `AUTH_SECRET`, and `GEMINI_API_KEY`. Set `SCHOLARXIV_API_KEY` to enable project literature search; keep this key server-side and never prefix it with `NEXT_PUBLIC_`.
 
-4. **Initialize database schema**
+4. Configure `DATABASE_URL` and `AUTH_SECRET`. For Gemini, set one or more of `GEMINI_API_KEY_1`, `GEMINI_API_KEY_2`, and `GEMINI_API_KEY_3`; the legacy `GEMINI_API_KEY` is also supported. Gemini rotates among the configured numbered keys per server process. To enable Groq, set one or more of `GROQ_API_KEY_1`, `GROQ_API_KEY_2`, and `GROQ_API_KEY_3`.
+
+   Keep AI keys server-side. Do not prefix them with `NEXT_PUBLIC_`, commit them, or share them in issues or pull requests. `SCHOLARXIV_API_KEY` is optional and enables project literature search.
+
+5. For a local database, sync the Prisma schema:
+
    ```bash
    npx prisma db push
    ```
 
-5. **Run the development server**
+   Use the deployment and migration process appropriate to your environment for an existing or production database.
+
+6. Start the application:
+
    ```bash
    npm run dev
    ```
 
-6. Open [http://localhost:3000](http://localhost:3000) in your browser.
+   Open [http://localhost:3000](http://localhost:3000).
 
-## How to Contribute
+## External AI and Data
 
-We welcome contributions from the community! Follow these steps to contribute:
-
-1. **Fork the Repository**: Fork the Tinat repository to your GitHub account.
-2. **Make Changes**: Create a new branch, make your changes, and commit them to your branch.
-3. **Create a Pull Request**: Once your changes are ready, create a detailed pull request (PR) explaining the changes you've made.
-4. **Review and Iterate**: Collaborate with the maintainers to review and iterate on your changes until they are ready to be merged.
-5. **That's it!**: Can't wait to see the wonders you'll be doing.
-
-For more detailed guidelines on contributing, please refer to our contribution guidelines.
+Setting `AI_EXTERNAL_ENABLED=false` disables external AI processing. Otherwise, configuring an AI provider key enables it by default. When AI is used, prompts and relevant research context may be sent to the selected provider. Do not include participant identifiers in prompts, and use AI features in accordance with study consent and institutional requirements.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Tinat welcomes thoughtful contributions. Open an issue to discuss a significant change before submitting a pull request. Pull requests should explain the problem being solved, summarize the implementation, and include relevant validation results.
 
 ## Contact
 
-Have questions or suggestions? Feel free to open an issue or reach out to our team.
+For questions about Tinat, visit [tinat.et](https://tinat.et/) or email [contact.tinatet@gmail.com](mailto:contact.tinatet@gmail.com).

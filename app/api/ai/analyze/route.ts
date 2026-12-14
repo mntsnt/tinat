@@ -10,6 +10,12 @@ import {
 } from "@/lib/ai/prompts";
 import { executeAIAnalysis } from "@/lib/ai/execution";
 import { FEATURES } from "@/lib/config/features";
+import { getAIModel } from "@/lib/ai/models";
+import {
+  getAIModelEnvironmentVariables,
+  isAIModelConfigured,
+} from "@/lib/ai/providers";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +52,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "A valid studyId is required." }, { status: 400 });
     }
 
+    const modelInfo = getAIModel(model);
+    if (!modelInfo) {
+      return NextResponse.json({ error: "The selected AI model is not available." }, { status: 400 });
+    }
+    if (!isAIModelConfigured(modelInfo.id)) {
+      const environmentVariables = getAIModelEnvironmentVariables(modelInfo.id);
+      const keyNames =
+        environmentVariables.length > 1
+          ? `one or more of ${environmentVariables.join(", ")}`
+          : environmentVariables[0];
+      return NextResponse.json(
+        { error: `${modelInfo.provider} is not configured. Add ${keyNames} to the server environment.` },
+        { status: 503 }
+      );
+    }
+
     const validActions: AnalysisAction[] = [
       "summarize_findings",
       "analyze_demographics",
@@ -62,8 +84,8 @@ export async function POST(request: Request) {
       : "summarize_findings";
 
     // 3. Fetch study with questions and responses
-    const study = await prisma.study.findUnique({
-      where: { id: studyId },
+    const study = await prisma.study.findFirst({
+      where: { id: studyId, ...NON_FORM_STUDY_WHERE },
       include: {
         questions: {
           include: { options: true, rows: true },
@@ -109,9 +131,9 @@ export async function POST(request: Request) {
     const contextText = formatStudyContext(summary);
     const userPrompt = ACTION_PROMPTS[selectedAction](contextText);
 
-    // 7. Invoke Google Gemini engine
+    // 7. Invoke the selected AI provider
     const aiResult = await executeAIAnalysis({
-      modelId: "gemini",
+      modelId: modelInfo.id,
       systemPrompt: MEDICAL_RESEARCH_SYSTEM_PROMPT,
       userPrompt,
       temperature: 0.2, // Conservative, highly factual

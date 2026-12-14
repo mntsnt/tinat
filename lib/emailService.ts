@@ -1,4 +1,8 @@
 import nodemailer from "nodemailer";
+import { SITE_URL } from "./siteUrl";
+
+const EMAIL_BRAND = "Tinat Research Ecosystem";
+const DEFAULT_SUPPORT_EMAIL = "contact.tinatet@gmail.com";
 
 function escapeHtml(value: string) {
   return value
@@ -9,11 +13,80 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
+function renderEmailLayout(content: string): string {
+  const logoUrl = escapeHtml(`${SITE_URL}/tinat-mark.png`);
+  const supportEmail = escapeHtml(
+    (process.env.SUPPORT_EMAIL || DEFAULT_SUPPORT_EMAIL).trim(),
+  );
+
+  return `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+      </head>
+      <body style="margin:0;background:#f5f7f6;color:#17211d;font-family:Arial,Helvetica,sans-serif;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f5f7f6;">
+          <tr>
+            <td align="center" style="padding:24px 12px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#ffffff;border:1px solid #e5e9e7;border-radius:10px;">
+                <tr>
+                  <td style="padding:20px 24px;border-bottom:1px solid #edf0ee;">
+                    <table role="presentation" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td valign="middle">
+                          <img src="${logoUrl}" alt="Tinat logo" width="36" height="36" style="display:block;width:36px;height:36px;" />
+                        </td>
+                        <td valign="middle" style="padding-left:10px;">
+                          <div style="font-size:15px;font-weight:700;line-height:20px;color:#15231d;">Tinat</div>
+                          <div style="font-size:12px;line-height:17px;color:#65736c;">Research Ecosystem</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:24px;">
+                    ${content}
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:15px 24px;border-top:1px solid #edf0ee;">
+                    <p style="margin:0;font-size:12px;line-height:18px;color:#65736c;">
+                      ${EMAIL_BRAND} &middot;
+                      <a href="mailto:${supportEmail}" style="color:#087f5b;text-decoration:none;">${supportEmail}</a>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </body>
+    </html>`;
+}
+
+function renderEmailText(content: string): string {
+  const supportEmail = (process.env.SUPPORT_EMAIL || DEFAULT_SUPPORT_EMAIL).trim();
+  return `${content.trim()}\n\n${EMAIL_BRAND}\n${supportEmail}`;
+}
+
+function emailButton(href: string, label: string): string {
+  return `<p style="margin:22px 0;">
+    <a href="${href}" style="display:inline-block;padding:11px 20px;border-radius:6px;background:#07845f;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;">${label}</a>
+  </p>`;
+}
+
 interface SendVerificationEmailParams {
   to: string;
   name: string;
   code: string;
   verificationLink: string;
+}
+
+interface SendPasswordResetEmailParams {
+  to: string;
+  name: string;
+  resetLink: string;
 }
 
 export interface SendProjectInvitationEmailParams {
@@ -38,7 +111,7 @@ export interface SendCollectorInvitationEmailParams {
  */
 function createSmtpTransporter(port: number, secure: boolean) {
   const host = (process.env.SMTP_HOST || "smtp.gmail.com").trim();
-  const user = (process.env.SMTP_USER || "contact.tinatapp@gmail.com").trim();
+  const user = (process.env.SMTP_USER || "contact.tinatet@gmail.com").trim();
   const pass = (process.env.SMTP_PASS || "").trim();
 
   return nodemailer.createTransport({
@@ -66,10 +139,10 @@ async function deliverEmail(mailOptions: {
   html: string;
 }): Promise<{ success: boolean; simulated: boolean }> {
   const primaryPort = Number(process.env.SMTP_PORT) || 465;
-  const user = (process.env.SMTP_USER || "contact.tinatapp@gmail.com").trim();
+  const user = (process.env.SMTP_USER || "contact.tinatet@gmail.com").trim();
   const pass = (process.env.SMTP_PASS || "").trim();
   const sender = process.env.SMTP_FROM?.trim() || user;
-  const supportEmail = (process.env.SUPPORT_EMAIL || "contact.tinatapp@gmail.com").trim();
+  const supportEmail = (process.env.SUPPORT_EMAIL || DEFAULT_SUPPORT_EMAIL).trim();
 
   if (!user || !pass) {
     console.warn(`[Email Service] SMTP credentials not configured. Email to ${mailOptions.to} simulated.`);
@@ -77,12 +150,14 @@ async function deliverEmail(mailOptions: {
   }
 
   const senderObject = {
-    name: "Tinat Research Platform",
+    name: EMAIL_BRAND,
     address: sender,
   };
 
   const fullOptions = {
     ...mailOptions,
+    text: renderEmailText(mailOptions.text),
+    html: renderEmailLayout(mailOptions.html),
     from: senderObject,
     replyTo: supportEmail,
   };
@@ -128,35 +203,23 @@ export async function sendVerificationEmail({
   const safeVerificationLink = escapeHtml(verificationLink);
 
   const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; padding: 32px 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
-      <div style="text-align: center; margin-bottom: 28px;">
-        <div style="display: inline-block; width: 44px; height: 44px; line-height: 44px; border-radius: 10px; background-color: #059669; color: #ffffff; font-weight: 800; font-size: 22px; margin-bottom: 16px;">T</div>
-        <h1 style="color: #0f172a; margin: 0; font-size: 22px; font-weight: 700;">Welcome to Tinat, ${safeRecipientName}!</h1>
-        <p style="color: #64748b; margin-top: 8px; font-size: 14px;">Please verify your email address to activate your research account.</p>
-      </div>
-
-      <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 24px; text-align: center; margin: 24px 0;">
-        <p style="color: #475569; margin: 0 0 8px 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Your 6-digit verification code</p>
-        <div style="font-size: 38px; font-weight: 800; letter-spacing: 10px; color: #059669; font-family: monospace; margin: 12px 0;">${safeCode}</div>
-        <p style="color: #94a3b8; font-size: 12px; margin: 0;">This code is valid for 24 hours.</p>
-      </div>
-
-      <div style="text-align: center; margin: 28px 0;">
-        <p style="color: #475569; font-size: 13px; margin-bottom: 14px;">Or click the button below to verify your account instantly:</p>
-        <a href="${safeVerificationLink}" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);">Verify My Email</a>
-      </div>
-
-      <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 24px 0;" />
-      <p style="color: #94a3b8; font-size: 11px; text-align: center; margin: 0; line-height: 1.5;">
-        If you did not register for Tinat, you can safely ignore this email.<br />
-        Tinat &bull; Research Platform
-      </p>
+    <h1 style="margin:0 0 12px;font-size:20px;line-height:28px;color:#15231d;">Verify your email</h1>
+    <p style="margin:0 0 18px;font-size:14px;line-height:21px;color:#46534c;">
+      Welcome, ${safeRecipientName}. Verify your address to activate your Tinat account.
+    </p>
+    <div style="padding:16px;border:1px solid #e5e9e7;border-radius:8px;background:#f8faf9;text-align:center;">
+      <p style="margin:0 0 8px;font-size:12px;color:#65736c;">Your verification code</p>
+      <p style="margin:0;font-family:monospace;font-size:30px;font-weight:700;letter-spacing:7px;color:#087f5b;">${safeCode}</p>
+      <p style="margin:8px 0 0;font-size:12px;color:#65736c;">Valid for 24 hours.</p>
     </div>
+    <p style="margin:18px 0 0;font-size:14px;line-height:21px;color:#46534c;">Or verify your account using this link:</p>
+    ${emailButton(safeVerificationLink, "Verify email")}
+    <p style="margin:0;font-size:12px;line-height:18px;color:#65736c;">If you did not create this account, you can ignore this email.</p>
   `;
 
   return deliverEmail({
     to: recipientEmail,
-    subject: `Verify your Tinat account (${code})`,
+    subject: "Verify your Tinat account",
     text: `Welcome to Tinat, ${recipientName}!\n\nYour 6-digit verification code is: ${code}\n\nOr click here to verify automatically:\n${verificationLink}\n\nThis code expires in 24 hours.`,
     html,
   });
@@ -182,52 +245,22 @@ export async function sendProjectInvitationEmail({
   const safeCustomMessage = customMessage ? escapeHtml(customMessage) : null;
 
   const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; padding: 32px 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
-      <div style="text-align: center; margin-bottom: 24px;">
-        <div style="display: inline-block; width: 44px; height: 44px; line-height: 44px; border-radius: 10px; background-color: #059669; color: #ffffff; font-weight: 800; font-size: 22px; margin-bottom: 16px;">T</div>
-        <h1 style="color: #0f172a; margin: 0; font-size: 22px; font-weight: 700;">Collaboration Invitation</h1>
-        <p style="color: #64748b; margin-top: 8px; font-size: 15px;">
-          <strong>${safeInviterName}</strong> has invited you to collaborate on <strong>${safeProjectTitle}</strong>.
-        </p>
+    <h1 style="margin:0 0 12px;font-size:20px;line-height:28px;color:#15231d;">Project invitation</h1>
+    <p style="margin:0 0 16px;font-size:14px;line-height:21px;color:#46534c;">
+      <strong>${safeInviterName}</strong> invited you to collaborate on <strong>${safeProjectTitle}</strong>.
+    </p>
+    <p style="margin:0 0 16px;font-size:13px;line-height:20px;color:#46534c;">
+      Role: <strong>${safeRole}</strong>
+    </p>
+    ${safeCustomMessage ? `
+      <div style="margin:0 0 16px;padding:12px 14px;border-left:3px solid #07845f;background:#f8faf9;font-size:13px;line-height:20px;color:#46534c;">
+        ${safeCustomMessage}
       </div>
-
-      <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin: 24px 0;">
-        <div style="margin-bottom: 12px;">
-          <span style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Project</span>
-          <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 2px;">${safeProjectTitle}</div>
-        </div>
-        <div style="margin-bottom: 12px;">
-          <span style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Assigned Role</span>
-          <div style="font-size: 14px; font-weight: 600; color: #059669; margin-top: 2px;">${safeRole}</div>
-        </div>
-        ${
-          safeCustomMessage
-            ? `
-          <div style="border-top: 1px dashed #cbd5e1; padding-top: 12px; margin-top: 12px;">
-            <span style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Message from ${safeInviterName}</span>
-            <p style="color: #334155; font-size: 13px; font-style: italic; margin: 4px 0 0 0;">&ldquo;${safeCustomMessage}&rdquo;</p>
-          </div>
-        `
-            : ""
-        }
-      </div>
-
-      <div style="text-align: center; margin: 28px 0;">
-        <p style="color: #475569; font-size: 13px; margin-bottom: 16px;">
-          Join the research workspace to access milestone boards, shared files, team discussions, and study protocols:
-        </p>
-        <a href="${safeInviteLink}" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);">Accept Invitation & Join Project</a>
-      </div>
-
-      <p style="color: #94a3b8; font-size: 12px; text-align: center; margin: 0 0 16px 0;">
-        This invitation link is valid for 14 days. If you don't have a Tinat account yet, you will be prompted to create one.
-      </p>
-
-      <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 24px 0;" />
-      <p style="color: #94a3b8; font-size: 11px; text-align: center; margin: 0;">
-        Tinat &bull; Collaborative Health Research Ecosystem
-      </p>
-    </div>
+    ` : ""}
+    ${emailButton(safeInviteLink, "Accept invitation")}
+    <p style="margin:0;font-size:12px;line-height:18px;color:#65736c;">
+      This link expires in 14 days. If you do not have a Tinat account, you will be asked to create one.
+    </p>
   `;
 
   return deliverEmail({
@@ -256,33 +289,14 @@ export async function sendCollectorInvitationEmail({
   const safeDashboardLink = escapeHtml(dashboardLink);
 
   const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; padding: 32px 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
-      <div style="text-align: center; margin-bottom: 24px;">
-        <div style="display: inline-block; width: 44px; height: 44px; line-height: 44px; border-radius: 10px; background-color: #059669; color: #ffffff; font-weight: 800; font-size: 22px; margin-bottom: 16px;">T</div>
-        <h1 style="color: #0f172a; margin: 0; font-size: 22px; font-weight: 700;">Field Data Collection Assignment</h1>
-        <p style="color: #64748b; margin-top: 8px; font-size: 15px;">Hello ${safeName}, you have been assigned to a research study on Tinat.</p>
-      </div>
-
-      <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin: 24px 0;">
-        <div style="margin-bottom: 12px;">
-          <span style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Study</span>
-          <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 2px;">${safeStudyTitle}</div>
-        </div>
-        <div>
-          <span style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Principal Investigator / Inviter</span>
-          <div style="font-size: 14px; font-weight: 600; color: #334155; margin-top: 2px;">${safeInviterName}</div>
-        </div>
-      </div>
-
-      <div style="text-align: center; margin: 28px 0;">
-        <a href="${safeDashboardLink}" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);">Open Field Enumerator Dashboard</a>
-      </div>
-
-      <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 24px 0;" />
-      <p style="color: #94a3b8; font-size: 11px; text-align: center; margin: 0;">
-        Tinat &bull; Collaborative Health Research Ecosystem
-      </p>
-    </div>
+    <h1 style="margin:0 0 12px;font-size:20px;line-height:28px;color:#15231d;">Data collection assignment</h1>
+    <p style="margin:0 0 16px;font-size:14px;line-height:21px;color:#46534c;">
+      Hello ${safeName}, ${safeInviterName} assigned you to collect data for this study.
+    </p>
+    <p style="margin:0 0 18px;font-size:13px;line-height:20px;color:#46534c;">
+      Study: <strong>${safeStudyTitle}</strong>
+    </p>
+    ${emailButton(safeDashboardLink, "Open collector dashboard")}
   `;
 
   return deliverEmail({
@@ -322,39 +336,19 @@ export async function sendCollectorApplicationSubmittedEmail({
   const safeReviewLink = escapeHtml(reviewLink);
 
   const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; padding: 32px 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
-      <div style="text-align: center; margin-bottom: 24px;">
-        <div style="display: inline-block; width: 44px; height: 44px; line-height: 44px; border-radius: 10px; background-color: #059669; color: #ffffff; font-weight: 800; font-size: 22px; margin-bottom: 16px;">T</div>
-        <h1 style="color: #0f172a; margin: 0; font-size: 22px; font-weight: 700;">New Field Collector Application</h1>
-        <p style="color: #64748b; margin-top: 8px; font-size: 15px;">Hello ${safeResearcherName}, a participant has applied to collect data for your study.</p>
+    <h1 style="margin:0 0 12px;font-size:20px;line-height:28px;color:#15231d;">New collector application</h1>
+    <p style="margin:0 0 16px;font-size:14px;line-height:21px;color:#46534c;">
+      Hello ${safeResearcherName}, <strong>${safeApplicantName}</strong> applied to collect data for <strong>${safeStudyTitle}</strong>.
+    </p>
+    <p style="margin:0 0 16px;font-size:13px;line-height:20px;color:#46534c;">
+      Applicant email: ${safeApplicantEmail}
+    </p>
+    ${safeNotes ? `
+      <div style="margin:0 0 16px;padding:12px 14px;border-left:3px solid #d5e5dd;background:#f8faf9;font-size:13px;line-height:20px;color:#46534c;">
+        ${safeNotes}
       </div>
-
-      <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin: 24px 0;">
-        <div style="margin-bottom: 12px;">
-          <span style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Study</span>
-          <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 2px;">${safeStudyTitle}</div>
-        </div>
-        <div style="margin-bottom: 12px;">
-          <span style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Applicant</span>
-          <div style="font-size: 14px; font-weight: 600; color: #334155; margin-top: 2px;">${safeApplicantName} (${safeApplicantEmail})</div>
-        </div>
-        ${safeNotes ? `
-        <div>
-          <span style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Applicant Pitch / Experience</span>
-          <div style="font-size: 13px; color: #475569; margin-top: 4px; font-style: italic;">"${safeNotes}"</div>
-        </div>
-        ` : ''}
-      </div>
-
-      <div style="text-align: center; margin: 28px 0;">
-        <a href="${safeReviewLink}" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);">Review & Approve Collector</a>
-      </div>
-
-      <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 24px 0;" />
-      <p style="color: #94a3b8; font-size: 11px; text-align: center; margin: 0;">
-        Tinat &bull; Collaborative Health Research Ecosystem
-      </p>
-    </div>
+    ` : ""}
+    ${emailButton(safeReviewLink, "Review application")}
   `;
 
   return deliverEmail({
@@ -388,38 +382,19 @@ export async function sendCollectorApplicationStatusEmail({
   const safeDashboardLink = escapeHtml(dashboardLink);
 
   const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; padding: 32px 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
-      <div style="text-align: center; margin-bottom: 24px;">
-        <div style="display: inline-block; width: 44px; height: 44px; line-height: 44px; border-radius: 10px; background-color: ${isApproved ? '#059669' : '#64748b'}; color: #ffffff; font-weight: 800; font-size: 22px; margin-bottom: 16px;">T</div>
-        <h1 style="color: #0f172a; margin: 0; font-size: 22px; font-weight: 700;">
-          ${isApproved ? 'Collector Application Approved! 🎉' : 'Collector Application Update'}
-        </h1>
-        <p style="color: #64748b; margin-top: 8px; font-size: 15px;">Hello ${safeApplicantName},</p>
-      </div>
-
-      <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin: 24px 0;">
-        <div style="margin-bottom: 8px;">
-          <span style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Study</span>
-          <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 2px;">${safeStudyTitle}</div>
-        </div>
-        <p style="font-size: 14px; color: #334155; margin: 12px 0 0 0; line-height: 1.5;">
-          ${isApproved 
-            ? 'The principal investigator has approved your application! You are now an authorized field data collector for this study.' 
-            : 'Thank you for your interest in collecting data for this study. The research team was unable to approve your application at this time.'}
-        </p>
-      </div>
-
-      ${isApproved ? `
-      <div style="text-align: center; margin: 28px 0;">
-        <a href="${safeDashboardLink}" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);">Open Field Collection Dashboard</a>
-      </div>
-      ` : ''}
-
-      <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 24px 0;" />
-      <p style="color: #94a3b8; font-size: 11px; text-align: center; margin: 0;">
-        Tinat &bull; Collaborative Health Research Ecosystem
-      </p>
-    </div>
+    <h1 style="margin:0 0 12px;font-size:20px;line-height:28px;color:#15231d;">
+      ${isApproved ? "Application approved" : "Application update"}
+    </h1>
+    <p style="margin:0 0 16px;font-size:14px;line-height:21px;color:#46534c;">Hello ${safeApplicantName},</p>
+    <p style="margin:0 0 16px;font-size:14px;line-height:21px;color:#46534c;">
+      ${isApproved
+        ? "Your application was approved. You can now collect data for this study."
+        : "Thank you for applying. The research team could not approve your application at this time."}
+    </p>
+    <p style="margin:0 0 16px;font-size:13px;line-height:20px;color:#46534c;">
+      Study: <strong>${safeStudyTitle}</strong>
+    </p>
+    ${isApproved ? emailButton(safeDashboardLink, "Open collector dashboard") : ""}
   `;
 
   return deliverEmail({
@@ -430,6 +405,35 @@ export async function sendCollectorApplicationStatusEmail({
     text: isApproved
       ? `Hello ${applicantName},\n\nCongratulations! Your application to collect data for "${studyTitle}" has been approved.\n\nAccess your collector dashboard here:\n${dashboardLink}`
       : `Hello ${applicantName},\n\nThank you for applying to collect data for "${studyTitle}". The researcher was unable to approve your application at this time.`,
+    html,
+  });
+}
+
+export async function sendPasswordResetEmail({
+  to,
+  name,
+  resetLink,
+}: SendPasswordResetEmailParams): Promise<{ success: boolean; simulated: boolean }> {
+  const recipientEmail = to.trim().toLowerCase();
+  const recipientName = name.trim() || "Tinat user";
+  const safeRecipientName = escapeHtml(recipientName);
+  const safeResetLink = escapeHtml(resetLink);
+
+  const html = `
+    <h1 style="margin:0 0 12px;font-size:20px;line-height:28px;color:#15231d;">Reset your password</h1>
+    <p style="margin:0 0 16px;font-size:14px;line-height:21px;color:#46534c;">
+      Hello ${safeRecipientName}, use this link to choose a new password. It expires in 30 minutes and can only be used once.
+    </p>
+    ${emailButton(safeResetLink, "Reset password")}
+    <p style="margin:0;font-size:12px;line-height:18px;color:#65736c;">
+      If you did not request this, you can ignore this email. Your password will not change.
+    </p>
+  `;
+
+  return deliverEmail({
+    to: recipientEmail,
+    subject: "Reset your Tinat password",
+    text: `Hello ${recipientName},\n\nUse this link to reset your Tinat password. It expires in 30 minutes and can only be used once:\n${resetLink}\n\nIf you did not request this, you can ignore this email.`,
     html,
   });
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/session";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(req: Request) {
   try {
@@ -22,6 +23,7 @@ export async function GET(req: Request) {
     const assignedStudies = await prisma.studyDataCollector.findMany({
       where: {
         userId: user.id,
+        study: NON_FORM_STUDY_WHERE,
       },
       include: {
         study: {

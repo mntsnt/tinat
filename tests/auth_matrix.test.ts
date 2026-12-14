@@ -70,6 +70,22 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     collector: [400, 404],
     admin: [400, 404]
   },
+  "POST /api/auth/password-reset": {
+    anonymous: [400],
+    participant: [400],
+    researcher_owner: [400],
+    researcher_other: [400],
+    collector: [400],
+    admin: [400]
+  },
+  "POST /api/auth/password-reset/confirm": {
+    anonymous: [400],
+    participant: [400],
+    researcher_owner: [400],
+    researcher_other: [400],
+    collector: [400],
+    admin: [400]
+  },
   "GET /api/auth/verify-email": {
     anonymous: [307, 308, 400],
     participant: [307, 308, 400],
@@ -111,12 +127,12 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     admin: [200]
   },
   "GET /api/auth/payments/chapa/callback": {
-    anonymous: [403, 503],
-    participant: [403, 503],
-    researcher_owner: [403, 503],
-    researcher_other: [403, 503],
-    collector: [403, 503],
-    admin: [403, 503]
+    anonymous: [400],
+    participant: [400],
+    researcher_owner: [400],
+    researcher_other: [400],
+    collector: [400],
+    admin: [400]
   },
   "POST /api/auth/fayda-preview": {
     anonymous: [400],

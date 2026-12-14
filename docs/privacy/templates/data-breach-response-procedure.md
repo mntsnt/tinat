@@ -68,7 +68,7 @@ The Data Protection Lead and Lead Engineer must answer:
 
 ## 3. Incident Response Team Contact Directory
 
-- **Lead Security Engineer:** `contact.tinatapp@gmail.com` &bull; `<!-- TODO: HUMAN TASK: Nominate Primary Engineer -->`
-- **Data Protection Officer (DPO):** `contact.tinatapp@gmail.com` &bull; `<!-- TODO: HUMAN TASK: Nominate DPO -->`
-- **Legal Counsel:** `contact.tinatapp@gmail.com` &bull; `<!-- TODO: HUMAN TASK: Nominate External Legal Advisor -->`
+- **Lead Security Engineer:** `contact.tinatet@gmail.com` &bull; `<!-- TODO: HUMAN TASK: Nominate Primary Engineer -->`
+- **Data Protection Officer (DPO):** `contact.tinatet@gmail.com` &bull; `<!-- TODO: HUMAN TASK: Nominate DPO -->`
+- **Legal Counsel:** `contact.tinatet@gmail.com` &bull; `<!-- TODO: HUMAN TASK: Nominate External Legal Advisor -->`
 - **Ethiopian Data Protection Authority Hotline:** `<!-- TODO: HUMAN TASK: Insert regulatory breach hotline -->`

@@ -3,6 +3,7 @@ import { getSession } from "@/lib/auth";
 import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import type { QuestionType } from "@/generated/prisma/client";
+import { isTinatFormRecord } from "@/lib/forms/classification";
 
 export async function GET(
   req: Request,
@@ -33,17 +34,12 @@ export async function GET(
       },
     });
 
-    const isTinatForm = form && (form.category === "Tinat Form" || (Array.isArray(form.tags) && form.tags.includes("Tinat Form")));
-    if (!form || !isTinatForm) {
+    if (!form || !isTinatFormRecord(form)) {
       return NextResponse.json({ error: "Form not found" }, { status: 404 });
     }
 
-    // Ensure the user owns this form
     if (form.researcherId !== session.userId) {
-      const user = await prisma.user.findUnique({ where: { id: session.userId } });
-      if (user?.role !== "ADMIN") {
-        return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-      }
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     return NextResponse.json({ form });
@@ -70,16 +66,12 @@ export async function PATCH(
       where: { id },
     });
 
-    const isTinatForm = existingForm && (existingForm.category === "Tinat Form" || (Array.isArray(existingForm.tags) && existingForm.tags.includes("Tinat Form")));
-    if (!existingForm || !isTinatForm) {
+    if (!existingForm || !isTinatFormRecord(existingForm)) {
       return NextResponse.json({ error: "Form not found" }, { status: 404 });
     }
 
     if (existingForm.researcherId !== session.userId) {
-      const user = await prisma.user.findUnique({ where: { id: session.userId } });
-      if (user?.role !== "ADMIN") {
-        return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-      }
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     const updateData: any = {};
@@ -176,15 +168,12 @@ export async function DELETE(
       where: { id },
     });
 
-    const isTinatForm = existingForm && (existingForm.category === "Tinat Form" || (Array.isArray(existingForm.tags) && existingForm.tags.includes("Tinat Form")));
-    if (!existingForm || !isTinatForm) {
+    if (!existingForm || !isTinatFormRecord(existingForm)) {
       return NextResponse.json({ error: "Form not found" }, { status: 404 });
     }
 
     if (existingForm.researcherId !== auth.user.id) {
-      if (auth.user.role !== "ADMIN") {
-        return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-      }
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     const consentForms = await prisma.consentForm.findMany({

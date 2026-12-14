@@ -25,7 +25,17 @@ export const FEATURES = {
   CASH_PAYMENTS_ENABLED: isTestRunner ? false : parseBool(process.env.CASH_PAYMENTS_ENABLED),
   AI_EXTERNAL_ENABLED: isTestRunner
     ? process.env.AI_EXTERNAL_ENABLED === "true"
-    : (process.env.AI_EXTERNAL_ENABLED === "false" ? false : Boolean(parseBool(process.env.AI_EXTERNAL_ENABLED) || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY)),
+    : (process.env.AI_EXTERNAL_ENABLED === "false" ? false : Boolean(
+        parseBool(process.env.AI_EXTERNAL_ENABLED) ||
+        process.env.GEMINI_API_KEY ||
+        process.env.GEMINI_API_KEY_1?.trim() ||
+        process.env.GEMINI_API_KEY_2?.trim() ||
+        process.env.GEMINI_API_KEY_3?.trim() ||
+        process.env.GOOGLE_API_KEY ||
+        process.env.GROQ_API_KEY_1?.trim() ||
+        process.env.GROQ_API_KEY_2?.trim() ||
+        process.env.GROQ_API_KEY_3?.trim()
+      )),
   MAX_CREDITS_PER_RESPONSE: Number(process.env.MAX_CREDITS_PER_RESPONSE || 100),
   MAX_CREDIT_BUDGET_PER_STUDY: Number(process.env.MAX_CREDIT_BUDGET_PER_STUDY || 10000),
 } as const;

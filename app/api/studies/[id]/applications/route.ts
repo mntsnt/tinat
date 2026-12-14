@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -11,8 +12,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
 
     const { id: studyId } = await params;
 
-    const study = await prisma.study.findUnique({
-      where: { id: studyId },
+    const study = await prisma.study.findFirst({
+      where: { id: studyId, ...NON_FORM_STUDY_WHERE },
       select: { researcherId: true },
     });
 

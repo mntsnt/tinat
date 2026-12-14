@@ -11,7 +11,7 @@
 ## 1. Who We Are (Data Controller)
 Tinat Research Technologies ("Tinat", "we", "us") operates an academic and clinical health research platform designed to connect verified participants with institutional research studies in Ethiopia.
 - **Physical Address:** `<!-- TODO: HUMAN TASK: Insert registered corporate address in Addis Ababa, Ethiopia -->`
-- **Data Protection Officer (DPO):** `contact.tinatapp@gmail.com` &bull; `<!-- TODO: HUMAN TASK: Designate and register DPO name -->`
+- **Data Protection Officer (DPO):** `contact.tinatet@gmail.com` &bull; `<!-- TODO: HUMAN TASK: Designate and register DPO name -->`
 - **Supervisory Regulator:** Ethiopian Data Protection Authority
 
 ---
@@ -45,7 +45,7 @@ Under Proclamation 1321/2024, research answers are **confidential and coded (pse
 ## 5. Third-Party Sub-Processors & Data Transfers
 - **Transactional Email:** For security codes and verification links.
 - **Fayda eSignet:** For national identity uniqueness verification.
-- **External AI Boundaries:** Third-party AI model providers (e.g., Google Cloud, OpenRouter) are **disabled by default** (`AI_EXTERNAL_ENABLED=false`). No participant health data is transmitted to third-party AI models without explicit administrative activation.
+- **External AI Boundaries:** If enabled, selected third-party AI providers (including Google Cloud Gemini and Groq) may process user prompts and derived research context. `AI_EXTERNAL_ENABLED=false` disables external AI; configuring a provider key enables it by default unless explicitly disabled. Do not include direct participant identifiers in prompts, and confirm provider and cross-border transfer terms before production use.
 - `<!-- TODO: HUMAN TASK: Confirm cross-border transfer agreements and data center sovereignty -->`
 
 ---

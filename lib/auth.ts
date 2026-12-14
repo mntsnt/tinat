@@ -1,5 +1,8 @@
 import { cookies, headers } from "next/headers";
 import { jwtVerify, SignJWT } from "jose";
+import type { JWTPayload } from "jose";
+import { prisma } from "./prisma";
+import { isSessionVersionCurrent } from "./sessionVersion";
 
 function getSecretKey() {
   const secret = process.env.AUTH_SECRET;
@@ -10,7 +13,18 @@ function getSecretKey() {
 }
 
 export async function createSession(userId: string) {
-  const token = await new SignJWT({ userId })
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { sessionVersion: true },
+  });
+  if (!user) {
+    throw new Error("Cannot create a session for a missing user.");
+  }
+
+  const token = await new SignJWT({
+    userId,
+    sessionVersion: user.sessionVersion,
+  })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
@@ -69,15 +83,26 @@ export async function getSession() {
     return null;
   }
 
+  let payload: JWTPayload;
   try {
-    const { payload } = await jwtVerify(token, getSecretKey());
-
-    return {
-      userId: payload.userId as string,
-    };
+    ({ payload } = await jwtVerify(token, getSecretKey()));
   } catch {
     return null;
   }
+
+  if (typeof payload.userId !== "string") {
+    return null;
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: payload.userId },
+    select: { sessionVersion: true },
+  });
+  if (!user || !isSessionVersionCurrent(payload.sessionVersion, user.sessionVersion)) {
+    return null;
+  }
+
+  return { userId: payload.userId };
 }
 
 export async function destroySession() {

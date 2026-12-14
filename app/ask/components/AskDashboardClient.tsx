@@ -773,15 +773,15 @@ export function AskDashboardClient({
         </div>
       </div>
 
-      {/* 1.5 Ask Sessions Bar */}
-      <div className="rounded-md border border-border/80 bg-card p-3.5 sm:p-4 shadow-2xs space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* 1.5 Ask Sessions */}
+      <section className="rounded-md border border-border/80 bg-card p-3.5 sm:p-4 shadow-2xs space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Ask Sessions
+            <h2 className="text-sm font-bold text-foreground">
+              Question sessions
             </h2>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Switch sessions or create a new Q&amp;A session for a class, seminar, or cohort.
+              Choose which questions to view. Your live session is shown on your public Ask link.
             </p>
           </div>
           <button
@@ -790,97 +790,126 @@ export function AskDashboardClient({
               setSessionError(null);
               setNewSessionModalOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-md bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors"
           >
             <FolderPlus className="w-3.5 h-3.5" />
-            New Session
+            Create session
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div role="group" aria-label="Choose a question session" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
           {sessions.map((sess) => {
             const isViewing = selectedSessionId === sess.id;
             return (
-              <div
+              <button
                 key={sess.id}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs transition-all ${
+                type="button"
+                aria-pressed={isViewing}
+                onClick={() => setSelectedSessionId(sess.id)}
+                className={`min-w-0 w-full rounded-md border p-3 text-left transition-colors ${
                   isViewing
-                    ? "border-emerald-600 bg-emerald-500/10 text-foreground font-semibold"
-                    : "border-border bg-background text-muted-foreground hover:text-foreground"
+                    ? "border-emerald-600 bg-emerald-500/10 text-foreground"
+                    : "border-border bg-background text-foreground hover:border-emerald-600/50"
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => setSelectedSessionId(sess.id)}
-                  className="flex items-center gap-1.5 text-left"
-                >
-                  <span>{sess.title}</span>
-                  {sess.isDefault && (
-                    <span className="rounded-sm bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
-                      Live
+                <span className="flex items-start justify-between gap-2">
+                  <span className="min-w-0">
+                    <span className="block break-words text-sm font-semibold">{sess.title}</span>
+                    <span className="mt-1 flex flex-wrap gap-1.5">
+                      {sess.isDefault && (
+                        <span className="rounded-sm bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                          Live on public link
+                        </span>
+                      )}
+                      <span className={`rounded-sm px-1.5 py-0.5 text-[10px] font-medium ${
+                        sess.isActive
+                          ? "bg-muted text-muted-foreground"
+                          : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                      }`}>
+                        {sess.isActive ? "Accepting questions" : "Paused"}
+                      </span>
                     </span>
-                  )}
-                  {!sess.isActive && (
-                    <span className="rounded-sm bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700 dark:text-amber-300">
-                      Paused
-                    </span>
-                  )}
-                  {sess.counts && (
-                    <span className="font-mono text-[10px] opacity-70">
-                      ({sess.counts.total})
-                    </span>
-                  )}
-                </button>
-
-                {!sess.isDefault && (
-                  <button
-                    type="button"
-                    onClick={() => handleSetDefaultSession(sess.id)}
-                    title="Make this the live session on your public Ask link"
-                    className="ml-1 rounded-sm px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/15"
-                  >
-                    Set Live
-                  </button>
+                  </span>
+                  {isViewing && <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />}
+                </span>
+                {sess.description && (
+                  <span className="mt-2 block line-clamp-2 break-words text-xs text-muted-foreground">
+                    {sess.description}
+                  </span>
                 )}
-
-                <button
-                  type="button"
-                  onClick={() => handleToggleSessionActive(sess)}
-                  title={sess.isActive ? "Pause session" : "Resume session"}
-                  className="rounded-sm p-0.5 text-muted-foreground hover:text-foreground"
-                >
-                  <Power className="w-3 h-3" />
-                </button>
-
-                {sessions.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteSession(sess)}
-                    title="Delete session"
-                    className="rounded-sm p-0.5 text-muted-foreground hover:text-destructive"
-                  >
-                    <Trash2 className="w-3 h-3" />
-                  </button>
-                )}
-              </div>
+                <span className="mt-2 block text-xs text-muted-foreground">
+                  {sess.counts?.total ?? 0} questions
+                  {sess.counts && ` · ${sess.counts.unanswered} unanswered`}
+                </span>
+              </button>
             );
           })}
 
           {sessions.length > 1 && (
             <button
               type="button"
+              aria-pressed={selectedSessionId === "all"}
               onClick={() => setSelectedSessionId("all")}
-              className={`rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
+              className={`w-full rounded-md border p-3 text-left transition-colors ${
                 selectedSessionId === "all"
-                  ? "border-emerald-600 bg-emerald-500/10 font-semibold text-foreground"
-                  : "border-border bg-background text-muted-foreground hover:text-foreground"
+                  ? "border-emerald-600 bg-emerald-500/10 text-foreground"
+                  : "border-border bg-background text-foreground hover:border-emerald-600/50"
               }`}
             >
-              All Sessions
+              <span className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold">All sessions</span>
+                {selectedSessionId === "all" && <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />}
+              </span>
+              <span className="mt-2 block text-xs text-muted-foreground">
+                {sessions.reduce((total, sess) => total + (sess.counts?.total ?? 0), 0)} questions across every session
+              </span>
             </button>
           )}
         </div>
-      </div>
+
+        {selectedSessionId !== "all" && activeSelectedSession && (
+          <div className="flex flex-col gap-3 border-t border-border/70 pt-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="min-w-0 text-xs text-muted-foreground">
+              Selected: <span className="font-semibold text-foreground">{activeSelectedSession.title}</span>
+            </p>
+            <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
+              {!activeSelectedSession.isDefault && (
+                <button
+                  type="button"
+                  onClick={() => handleSetDefaultSession(activeSelectedSession.id)}
+                  className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs font-medium hover:bg-muted sm:w-auto"
+                >
+                  <CheckCheck className="h-3.5 w-3.5" />
+                  Make live
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => handleToggleSessionActive(activeSelectedSession)}
+                className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs font-medium hover:bg-muted sm:w-auto"
+              >
+                <Power className="h-3.5 w-3.5" />
+                {activeSelectedSession.isActive ? "Pause questions" : "Accept questions"}
+              </button>
+              {sessions.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => handleDeleteSession(activeSelectedSession)}
+                  className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs font-medium text-destructive hover:bg-destructive/5 sm:w-auto"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Delete session
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+        {selectedSessionId === "all" && (
+          <p className="border-t border-border/70 pt-3 text-xs text-muted-foreground">
+            Showing questions from all sessions.
+          </p>
+        )}
+      </section>
 
       {/* 2. Compact 4-Metric Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">

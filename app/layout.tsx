@@ -59,12 +59,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
       { url: "/tinat-mark.png", type: "image/png", sizes: "512x512" },
-      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16", media: "(prefers-color-scheme: light)" },
-      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: light)" },
-      { url: "/tinat-mark.png", type: "image/png", sizes: "512x512", media: "(prefers-color-scheme: light)" },
-      { url: "/favicon-dark-32x32.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: dark)" },
-      { url: "/favicon-dark.png", type: "image/png", sizes: "512x512", media: "(prefers-color-scheme: dark)" },
     ],
     apple: [
       { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },

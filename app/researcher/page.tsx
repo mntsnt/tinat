@@ -9,6 +9,7 @@ import { ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { BookOpen, Users, TrendingUp, ArrowRight, FilePlus } from "lucide-react";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export default async function ResearcherDashboard() {
   const session = await getSession();
@@ -18,7 +19,7 @@ export default async function ResearcherDashboard() {
   if (!user || user.role !== "RESEARCHER") redirect("/dashboard");
 
   const studies = await prisma.study.findMany({
-    where: { researcherId: user.id },
+    where: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
     include: {
       _count: { select: { questions: true, responses: true } },
     },

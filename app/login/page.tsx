@@ -248,14 +248,17 @@ export default function LoginPage({
               </Link>
             </div>
             <p className="text-center text-xs text-muted-foreground">
-              Need help with your password?{" "}
+              Forgot your password?{" "}
+              <Link href="/forgot-password" className="font-medium text-primary hover:underline">
+                Reset it
+              </Link>
+              {" · "}
               <a
-                href="mailto:contact.tinatapp@gmail.com?subject=Password%20reset%20assistance"
+                href="mailto:contact.tinatet@gmail.com?subject=Password%20reset%20assistance"
                 className="font-medium text-primary hover:underline"
               >
                 Contact support
               </a>
-              . Self-service password reset is not available yet.
             </p>
           </CardFooter>
         </form>

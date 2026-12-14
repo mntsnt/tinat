@@ -5,11 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   CheckCircle2,
-  Sparkles,
   ClipboardList,
-  Coins,
-  MessageCircleMore,
-  ArrowRight,
   RotateCcw,
   AlertCircle,
 } from "lucide-react";
@@ -284,7 +280,7 @@ export default function PublicFormFillingPage({
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4 flex flex-col items-center">
         <div className="max-w-lg w-full space-y-6">
-          {/* Confirmation Card */}
+          {/* Post-submission Confirmation Card (Google-Forms style) */}
           <div className="bg-card border rounded-md shadow-sm p-8 text-center space-y-4 overflow-hidden relative">
             <div className="h-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 absolute top-0 left-0 right-0" />
             <div className="inline-flex p-3 rounded-full bg-emerald-500/10 text-emerald-600 mt-2">
@@ -292,7 +288,7 @@ export default function PublicFormFillingPage({
             </div>
             <h1 className="text-2xl font-bold">{form.title}</h1>
             <p className="text-sm text-muted-foreground">
-              Your response has been recorded. Thank you for your feedback!
+              Your response has been recorded. Thank you!
             </p>
 
             <div className="pt-2">
@@ -308,86 +304,13 @@ export default function PublicFormFillingPage({
             </div>
           </div>
 
-          {/* Growth / Referral Recommendation Card */}
-          <div className="bg-gradient-to-br from-emerald-950/20 via-card to-card border border-emerald-500/30 rounded-md shadow-sm p-6 space-y-5">
-            <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
-              <Sparkles className="h-5 w-5" />
-              <span className="text-xs font-semibold uppercase tracking-wider">
-                Discover More on Tinat
-              </span>
-            </div>
-
-            <div>
-              <h2 className="text-lg font-bold">
-                Want to earn rewards or create your own surveys?
-              </h2>
-              <p className="text-xs text-muted-foreground mt-1">
-                Tinat is Ethiopia's research and survey platform. Join for free today:
-              </p>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 shrink-0 mt-0.5">
-                  <Coins className="h-4 w-4" />
-                </div>
-                <div>
-                  <span className="font-semibold block text-foreground">
-                    Participate & Earn Credits
-                  </span>
-                  <span className="text-muted-foreground">
-                    Get rewarded for completing health and academic studies directly to your Tinat wallet.
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5">
-                  <ClipboardList className="h-4 w-4" />
-                </div>
-                <div>
-                  <span className="font-semibold block text-foreground">
-                    Create Free Surveys
-                  </span>
-                  <span className="text-muted-foreground">
-                    Easily build Tinat Forms for school, projects, or work and export data to Excel anytime.
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
-                  <MessageCircleMore className="h-4 w-4" />
-                </div>
-                <div>
-                  <span className="font-semibold block text-foreground">
-                    Ask Ethiopian Researchers
-                  </span>
-                  <span className="text-muted-foreground">
-                    Engage with Tinat Ask to discuss topics, pose questions, and explore knowledge.
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2 flex flex-col sm:flex-row gap-2">
-              <ButtonLink href="/register" className="flex-1 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs gap-1.5">
-                <span>Create Free Account</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </ButtonLink>
-              <ButtonLink href="/login" variant="outline" className="w-full text-xs sm:w-auto">
-                Sign In
-              </ButtonLink>
-            </div>
-          </div>
-
           {/* Footer Branding */}
           <div className="text-center text-xs text-muted-foreground">
             Powered by{" "}
             <Link href="/" className="font-semibold hover:underline text-foreground">
               Tinat
             </Link>{" "}
-            • Research and Data Platform
+            • Forms
           </div>
         </div>
       </div>

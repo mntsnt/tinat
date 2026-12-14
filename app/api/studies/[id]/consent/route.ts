@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { getOrCreateConsentForm, recordConsent } from "@/lib/consent/service";
 import { getOrCreateParticipantLink } from "@/lib/identity/linkService";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(
   request: Request,
@@ -13,6 +14,14 @@ export async function GET(
     const auth = await requireUser(request);
     if (!auth.ok) return auth.response;
     const user = auth.user;
+
+    const study = await prisma.study.findFirst({
+      where: { id, ...NON_FORM_STUDY_WHERE },
+      select: { id: true },
+    });
+    if (!study) {
+      return NextResponse.json({ error: "Study not found." }, { status: 404 });
+    }
 
     const consentForm = await getOrCreateConsentForm(id, "en");
 
@@ -72,10 +81,13 @@ export async function POST(
     const { consentFormId, language = "en" } = body;
     let answers = body.answers;
 
-    const study = await prisma.study.findUnique({
-      where: { id },
+    const study = await prisma.study.findFirst({
+      where: { id, ...NON_FORM_STUDY_WHERE },
       select: { isPrivate: true, researcherId: true },
     });
+    if (!study) {
+      return NextResponse.json({ error: "Study not found." }, { status: 404 });
+    }
     if (study?.isPrivate) {
       const isOwner = study.researcherId === user.id;
       const isAdmin = user.role === "ADMIN";

@@ -8,6 +8,7 @@ import {
   type ScholarXivPaper,
 } from "@/lib/scholarxiv";
 import { FEATURES } from "@/lib/config/features";
+import { isAIModelConfigured } from "@/lib/ai/providers";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
 
     let aiInsights: string | null = null;
 
-    if (FEATURES.AI_EXTERNAL_ENABLED && process.env.GEMINI_API_KEY) {
+    if (FEATURES.AI_EXTERNAL_ENABLED && isAIModelConfigured("gemini")) {
       try {
         const { executeAIChat } = await import("@/lib/ai/execution");
         const systemPrompt = `You are a research methodology assistant on Tinat, Ethiopia's scientific data collection and research platform.

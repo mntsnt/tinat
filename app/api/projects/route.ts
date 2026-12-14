@@ -14,6 +14,7 @@ import {
 import crypto from "crypto";
 import { sendProjectInvitationEmail } from "@/lib/emailService";
 import { getBaseUrl } from "@/lib/getRedirectUri";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(req: NextRequest) {
   try {
@@ -111,7 +112,7 @@ export async function GET(req: NextRequest) {
             files: true,
             discussions: true,
             decisions: true,
-            linkedStudies: true,
+            linkedStudies: { where: { study: NON_FORM_STUDY_WHERE } },
             outputs: true,
           },
         },

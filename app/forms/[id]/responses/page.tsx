@@ -304,7 +304,7 @@ export default function FormResponsesPage({
             className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs"
           >
             <Copy className="h-3.5 w-3.5 mr-1.5" />
-            Copy Shareable Public Link
+            Copy Private Form Link
           </Button>
         </div>
       ) : activeTab === "summary" ? (
@@ -495,7 +495,7 @@ export default function FormResponsesPage({
                     <th className="p-3 w-12 text-center">#</th>
                     <th className="p-3 whitespace-nowrap">Submitted</th>
                     <th className="p-3 whitespace-nowrap">Respondent</th>
-                    <th className="p-3 whitespace-nowrap">Method</th>
+                    <th className="p-3 whitespace-nowrap">Source</th>
                     {questions.map((q) => (
                       <th
                         key={q.id}
@@ -515,8 +515,6 @@ export default function FormResponsesPage({
                         ? `Resp ${resp.respondentCode.replace("resp_", "").slice(0, 8).toUpperCase()}`
                         : `Response #${rIdx + 1}`);
 
-                    const isField = resp.collectionMethod === "FIELD_COLLECTED";
-
                     return (
                       <tr key={resp.id || rIdx} className="hover:bg-muted/20 transition-colors">
                         <td className="p-3 text-center text-muted-foreground">{rIdx + 1}</td>
@@ -535,10 +533,10 @@ export default function FormResponsesPage({
                         </td>
                         <td className="p-3 whitespace-nowrap">
                           <Badge
-                            variant={isField ? "default" : "secondary"}
+                            variant="secondary"
                             className="text-[10px] font-normal"
                           >
-                            {isField ? "Field Collection" : resp.isGuest ? "Guest" : "Online"}
+                            {resp.isGuest ? "Guest Link" : "Signed-in Link"}
                           </Badge>
                         </td>
                         {questions.map((q) => {

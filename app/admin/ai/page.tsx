@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { TinatLogo } from "../../components/ui/TinatLogo";
 import {
-  Sparkles,
   Send,
   Users,
   Microscope,
@@ -290,7 +290,7 @@ export default function AdminAIPage() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-              <Sparkles className="w-5 h-5" />
+              <TinatLogo size={24} variant="color" />
             </div>
             <div className="min-w-0">
               <div className="flex min-w-0 items-center gap-2">
@@ -434,7 +434,7 @@ export default function AdminAIPage() {
           /* Empty / Welcome State */
           <div className="max-w-2xl mx-auto py-8 text-center space-y-6">
             <div className="w-12 h-12 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-xs">
-              <Sparkles className="w-6 h-6" />
+              <TinatLogo size={40} variant="color" />
             </div>
 
             <div className="space-y-1.5">
@@ -481,8 +481,8 @@ export default function AdminAIPage() {
                   className={`flex gap-3 ${isUser ? "justify-end" : "justify-start"}`}
                 >
                   {!isUser && (
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                      <Sparkles className="w-4 h-4" />
+                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center">
+                      <TinatLogo size={26} variant="color" />
                     </div>
                   )}
 
@@ -540,7 +540,7 @@ export default function AdminAIPage() {
             {isGenerating && (
               <div className="flex gap-3 justify-start">
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <Sparkles className="w-4 h-4 animate-spin" />
+                  <TinatLogo size={26} variant="color" />
                 </div>
                 <div className="bg-card border border-border rounded-md rounded-bl-xs p-3.5 shadow-xs flex items-center gap-2.5 text-xs text-muted-foreground">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600" />
