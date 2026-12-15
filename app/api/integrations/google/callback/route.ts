@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
+import { CANONICAL_SITE_URL } from "@/lib/siteUrl";
 import {
   encryptGoogleToken,
   getGoogleOAuthConfiguration,
@@ -20,7 +21,7 @@ function redirectWithStatus(
   const path = projectId
     ? `/projects/${encodeURIComponent(projectId)}`
     : "/researcher/settings";
-  const destination = new URL(path, request.url);
+  const destination = new URL(path, CANONICAL_SITE_URL);
   destination.searchParams.set("googleIntegration", status);
   const response = NextResponse.redirect(destination);
   response.cookies.set(STATE_COOKIE, "", {
@@ -38,7 +39,9 @@ export async function GET(request: NextRequest) {
   const rawState = request.nextUrl.searchParams.get("state") || "";
   const auth = await requireUser(request);
   if (!auth.ok) {
-    const response = NextResponse.redirect(new URL("/login", request.url));
+    const response = NextResponse.redirect(
+      new URL("/login", CANONICAL_SITE_URL)
+    );
     response.cookies.set(STATE_COOKIE, "", {
       httpOnly: true,
       secure: request.nextUrl.protocol === "https:",

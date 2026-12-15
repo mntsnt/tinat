@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireRole } from "@/lib/authGuard";
 import { createIntegrationOAuthState } from "@/lib/integrationSecurity";
+import { CANONICAL_SITE_URL } from "@/lib/siteUrl";
 import {
   getOrcidConfiguration,
   ORCID_AUTHENTICATE_SCOPE,
@@ -47,7 +48,7 @@ export async function GET(request: NextRequest) {
       "ORCID connection could not be started:",
       error instanceof Error ? error.message : "Unknown configuration error"
     );
-    const destination = new URL("/researcher/settings", request.url);
+    const destination = new URL("/researcher/settings", CANONICAL_SITE_URL);
     destination.searchParams.set("orcidIntegration", "configuration-error");
     return NextResponse.redirect(destination);
   }

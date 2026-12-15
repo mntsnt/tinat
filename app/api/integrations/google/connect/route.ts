@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/authGuard";
 import { authorizeProjectAccess } from "@/lib/projects/auth";
+import { CANONICAL_SITE_URL } from "@/lib/siteUrl";
 import {
   createGoogleOAuthState,
   getGoogleOAuthConfiguration,
@@ -15,7 +16,7 @@ function projectRedirect(request: NextRequest, projectId: string | null, status:
   const path = projectId
     ? `/projects/${encodeURIComponent(projectId)}`
     : "/researcher/settings";
-  const destination = new URL(path, request.url);
+  const destination = new URL(path, CANONICAL_SITE_URL);
   destination.searchParams.set("googleIntegration", status);
   return NextResponse.redirect(destination);
 }

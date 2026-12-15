@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireRole } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
+import { CANONICAL_SITE_URL } from "@/lib/siteUrl";
 import { validateIntegrationOAuthState } from "@/lib/integrationSecurity";
 import {
   getOrcidConfiguration,
@@ -13,7 +14,7 @@ const NONCE_COOKIE = "tinat_orcid_oauth_nonce";
 const CALLBACK_PATH = "/api/integrations/orcid/callback";
 
 function redirectWithStatus(request: NextRequest, status: string) {
-  const destination = new URL("/researcher/settings", request.url);
+  const destination = new URL("/researcher/settings", CANONICAL_SITE_URL);
   destination.searchParams.set("orcidIntegration", status);
   const response = NextResponse.redirect(destination);
   const cookieOptions = {
@@ -31,7 +32,7 @@ function redirectWithStatus(request: NextRequest, status: string) {
 export async function GET(request: NextRequest) {
   const auth = await requireRole("RESEARCHER", request);
   if (!auth.ok) {
-    const destination = new URL("/login", request.url);
+    const destination = new URL("/login", CANONICAL_SITE_URL);
     const response = NextResponse.redirect(destination);
     const cookieOptions = {
       httpOnly: true,

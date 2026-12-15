@@ -10,6 +10,7 @@ import {
   getZoteroConfiguration,
 } from "@/lib/zotero";
 import { prisma } from "@/lib/prisma";
+import { CANONICAL_SITE_URL } from "@/lib/siteUrl";
 
 const REQUEST_TOKEN_ENDPOINT = "https://www.zotero.org/oauth/request";
 const AUTHORIZATION_ENDPOINT = "https://www.zotero.org/oauth/authorize";
@@ -102,7 +103,7 @@ export async function GET(request: NextRequest) {
       "Zotero connection could not be started:",
       error instanceof Error ? error.message : "Unknown configuration error"
     );
-    const destination = new URL("/researcher/settings", request.url);
+    const destination = new URL("/researcher/settings", CANONICAL_SITE_URL);
     destination.searchParams.set("zoteroIntegration", "configuration-error");
     return NextResponse.redirect(destination);
   }

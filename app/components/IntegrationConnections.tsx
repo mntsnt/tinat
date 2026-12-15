@@ -48,8 +48,11 @@ function messageForStatus(status: string | null, provider: string): string | nul
   if (!status || status === "connected") return null;
   if (status === "cancelled") return `${provider} connection was cancelled.`;
   if (status === "already-linked") return "That ORCID iD is already linked to another Tinat account.";
+  if (status === "configuration-error" && provider === "ORCID") {
+    return "ORCID setup is incomplete. Check its credentials, ORCID_ENVIRONMENT, and exact production callback URL.";
+  }
   if (status === "configuration-error") {
-    return `${provider} is misconfigured. Check its server credentials and exact production callback URL.`;
+    return "Zotero setup is incomplete. Check its credentials, integration encryption key, and exact production callback URL.";
   }
   return `${provider} could not be connected. Please try again.`;
 }
