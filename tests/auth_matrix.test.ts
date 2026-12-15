@@ -1295,11 +1295,11 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
   // Projects
   "GET /api/projects": {
     anonymous: [401],
-    participant: [200],
-    researcher_owner: [200],
-    researcher_other: [200],
-    collector: [200],
-    admin: [200]
+    participant: [200, 503],
+    researcher_owner: [200, 503],
+    researcher_other: [200, 503],
+    collector: [200, 503],
+    admin: [200, 503]
   },
   "POST /api/projects": {
     anonymous: [401],
@@ -1794,8 +1794,8 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
   "GET /api/integrations/orcid/status": {
     anonymous: [401],
     participant: [403],
-    researcher_owner: [200],
-    researcher_other: [200],
+    researcher_owner: [200, 503],
+    researcher_other: [200, 503],
     collector: [403],
     admin: [403]
   },
@@ -1826,8 +1826,8 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
   "GET /api/integrations/zotero/status": {
     anonymous: [401],
     participant: [403],
-    researcher_owner: [200],
-    researcher_other: [200],
+    researcher_owner: [200, 503],
+    researcher_other: [200, 503],
     collector: [403],
     admin: [403]
   },

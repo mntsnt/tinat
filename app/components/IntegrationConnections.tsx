@@ -13,11 +13,44 @@ interface ZoteroStatus {
   zoteroUserId: string | null;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+async function readApiResponse(
+  response: Response,
+  requestLabel: string
+): Promise<Record<string, unknown>> {
+  const body = await response.text();
+  let payload: unknown = null;
+  try {
+    payload = body ? JSON.parse(body) : null;
+  } catch {
+    payload = null;
+  }
+
+  if (!response.ok) {
+    const apiError =
+      isRecord(payload) && typeof payload.error === "string"
+        ? payload.error
+        : `${requestLabel} failed (HTTP ${response.status}).`;
+    throw new Error(apiError);
+  }
+  if (!isRecord(payload)) {
+    throw new Error(
+      `${requestLabel} returned an invalid response (HTTP ${response.status}).`
+    );
+  }
+  return payload;
+}
+
 function messageForStatus(status: string | null, provider: string): string | null {
   if (!status || status === "connected") return null;
   if (status === "cancelled") return `${provider} connection was cancelled.`;
   if (status === "already-linked") return "That ORCID iD is already linked to another Tinat account.";
-  if (status === "configuration-error") return `${provider} is not configured on the server.`;
+  if (status === "configuration-error") {
+    return `${provider} is misconfigured. Check its server credentials and exact production callback URL.`;
+  }
   return `${provider} could not be connected. Please try again.`;
 }
 
@@ -35,14 +68,26 @@ export function IntegrationConnections() {
       fetch("/api/integrations/zotero/status", { cache: "no-store" }),
     ]);
     const [orcidData, zoteroData] = await Promise.all([
-      orcidResponse.json(),
-      zoteroResponse.json(),
+      readApiResponse(orcidResponse, "ORCID status"),
+      readApiResponse(zoteroResponse, "Zotero status"),
     ]);
-    if (!orcidResponse.ok || !zoteroResponse.ok) {
-      throw new Error("Could not load connected services.");
+    if (
+      typeof orcidData.connected !== "boolean" ||
+      typeof zoteroData.connected !== "boolean"
+    ) {
+      throw new Error("The connected-services response was invalid.");
     }
-    setOrcid(orcidData);
-    setZotero(zoteroData);
+    setOrcid({
+      connected: orcidData.connected,
+      orcidId: typeof orcidData.orcidId === "string" ? orcidData.orcidId : null,
+    });
+    setZotero({
+      connected: zoteroData.connected,
+      zoteroUserId:
+        typeof zoteroData.zoteroUserId === "string"
+          ? zoteroData.zoteroUserId
+          : null,
+    });
   }, []);
 
   useEffect(() => {
@@ -94,10 +139,7 @@ export function IntegrationConnections() {
       const response = await fetch(`/api/integrations/${provider}/status`, {
         method: "DELETE",
       });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || `Could not disconnect ${provider}.`);
-      }
+      await readApiResponse(response, `Disconnect ${provider}`);
       await loadConnections();
       setNotice(`${provider === "orcid" ? "ORCID" : "Zotero"} disconnected.`);
     } catch (disconnectError) {

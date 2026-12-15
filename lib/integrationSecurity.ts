@@ -8,11 +8,42 @@ import {
 
 export type IntegrationProvider = "orcid" | "zotero";
 
+const PRODUCTION_INTEGRATION_ORIGIN = "https://tinat.et";
+
 interface IntegrationOAuthState {
   provider: IntegrationProvider;
   userId: string;
   nonce: string;
   expiresAt: number;
+}
+
+export function isValidIntegrationCallbackUri(
+  value: string,
+  pathname: string,
+  environment = process.env.NODE_ENV
+): boolean {
+  try {
+    const url = new URL(value);
+    const isLocalHttp =
+      environment !== "production" &&
+      (url.hostname === "localhost" || url.hostname === "127.0.0.1") &&
+      url.protocol === "http:";
+    const hasAllowedOrigin =
+      environment === "production"
+        ? url.origin === PRODUCTION_INTEGRATION_ORIGIN
+        : url.protocol === "https:" || isLocalHttp;
+
+    return (
+      url.pathname === pathname &&
+      hasAllowedOrigin &&
+      !url.search &&
+      !url.hash &&
+      !url.username &&
+      !url.password
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function createIntegrationOAuthState(

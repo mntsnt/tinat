@@ -1,5 +1,6 @@
 import { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { prisma } from "@/lib/prisma";
+import { isValidIntegrationCallbackUri } from "@/lib/integrationSecurity";
 
 export const GOOGLE_DRIVE_FILE_SCOPE = "https://www.googleapis.com/auth/drive.file";
 export const GOOGLE_AUTHORIZATION_ENDPOINT = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -61,28 +62,14 @@ export function getGoogleOAuthConfiguration() {
     );
   }
 
-  let parsedRedirect: URL;
-  try {
-    parsedRedirect = new URL(redirectUri);
-  } catch {
-    throw new GoogleIntegrationError(
-      "GOOGLE_INTEGRATION_REDIRECT_URI must be an absolute URL.",
-      "GOOGLE_CONFIGURATION_ERROR",
-      503
-    );
-  }
-  const isLocalhost =
-    parsedRedirect.hostname === "localhost" ||
-    parsedRedirect.hostname === "127.0.0.1";
   if (
-    parsedRedirect.pathname !== "/api/integrations/google/callback" ||
-    (parsedRedirect.protocol !== "https:" &&
-      !(isLocalhost && parsedRedirect.protocol === "http:")) ||
-    parsedRedirect.search ||
-    parsedRedirect.hash
+    !isValidIntegrationCallbackUri(
+      redirectUri,
+      "/api/integrations/google/callback"
+    )
   ) {
     throw new GoogleIntegrationError(
-      "GOOGLE_INTEGRATION_REDIRECT_URI must use the Google integration callback path.",
+      "GOOGLE_INTEGRATION_REDIRECT_URI must use https://tinat.et/api/integrations/google/callback in production (HTTP localhost is allowed for development).",
       "GOOGLE_CONFIGURATION_ERROR",
       503
     );

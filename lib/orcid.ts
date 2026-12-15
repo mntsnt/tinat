@@ -1,3 +1,5 @@
+import { isValidIntegrationCallbackUri } from "./integrationSecurity";
+
 export const ORCID_AUTHENTICATE_SCOPE = "/authenticate";
 
 export interface OrcidConfiguration {
@@ -5,25 +7,6 @@ export interface OrcidConfiguration {
   clientSecret: string;
   redirectUri: string;
   baseUrl: string;
-}
-
-function isValidCallbackUri(value: string, pathname: string): boolean {
-  try {
-    const url = new URL(value);
-    const localHttp =
-      (url.hostname === "localhost" || url.hostname === "127.0.0.1") &&
-      url.protocol === "http:";
-    return (
-      url.pathname === pathname &&
-      (url.protocol === "https:" || localHttp) &&
-      !url.search &&
-      !url.hash &&
-      !url.username &&
-      !url.password
-    );
-  } catch {
-    return false;
-  }
 }
 
 export function getOrcidConfiguration(): OrcidConfiguration {
@@ -41,9 +24,14 @@ export function getOrcidConfiguration(): OrcidConfiguration {
       "ORCID client credentials, redirect URI, and ORCID_ENVIRONMENT are required."
     );
   }
-  if (!isValidCallbackUri(redirectUri, "/api/integrations/orcid/callback")) {
+  if (
+    !isValidIntegrationCallbackUri(
+      redirectUri,
+      "/api/integrations/orcid/callback"
+    )
+  ) {
     throw new Error(
-      "ORCID_REDIRECT_URI must be an HTTPS integration callback URI (HTTP localhost is allowed for development)."
+      "ORCID_REDIRECT_URI must use https://tinat.et/api/integrations/orcid/callback in production (HTTP localhost is allowed for development)."
     );
   }
   return {

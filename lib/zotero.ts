@@ -1,4 +1,5 @@
 import { createHmac, randomBytes } from "node:crypto";
+import { isValidIntegrationCallbackUri } from "./integrationSecurity";
 
 export interface ZoteroConfiguration {
   clientKey: string;
@@ -18,25 +19,6 @@ interface OAuth1HeaderOptions {
   timestamp?: string;
 }
 
-function isValidCallbackUri(value: string): boolean {
-  try {
-    const url = new URL(value);
-    const localHttp =
-      (url.hostname === "localhost" || url.hostname === "127.0.0.1") &&
-      url.protocol === "http:";
-    return (
-      url.pathname === "/api/integrations/zotero/callback" &&
-      (url.protocol === "https:" || localHttp) &&
-      !url.search &&
-      !url.hash &&
-      !url.username &&
-      !url.password
-    );
-  } catch {
-    return false;
-  }
-}
-
 export function getZoteroConfiguration(): ZoteroConfiguration {
   const clientKey = process.env.ZOTERO_CLIENT_KEY;
   const clientSecret = process.env.ZOTERO_CLIENT_SECRET;
@@ -46,9 +28,14 @@ export function getZoteroConfiguration(): ZoteroConfiguration {
       "ZOTERO_CLIENT_KEY, ZOTERO_CLIENT_SECRET, and ZOTERO_REDIRECT_URI are required."
     );
   }
-  if (!isValidCallbackUri(redirectUri)) {
+  if (
+    !isValidIntegrationCallbackUri(
+      redirectUri,
+      "/api/integrations/zotero/callback"
+    )
+  ) {
     throw new Error(
-      "ZOTERO_REDIRECT_URI must be an HTTPS integration callback URI (HTTP localhost is allowed for development)."
+      "ZOTERO_REDIRECT_URI must use https://tinat.et/api/integrations/zotero/callback in production (HTTP localhost is allowed for development)."
     );
   }
   return { clientKey, clientSecret, redirectUri };

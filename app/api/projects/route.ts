@@ -15,6 +15,7 @@ import crypto from "crypto";
 import { sendProjectInvitationEmail } from "@/lib/emailService";
 import { getBaseUrl } from "@/lib/getRedirectUri";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { isPrismaSchemaError } from "@/lib/prismaErrors";
 
 export async function GET(req: NextRequest) {
   try {
@@ -170,7 +171,19 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ projects: enrichedProjects });
   } catch (error) {
     console.error("Error fetching projects:", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    if (isPrismaSchemaError(error)) {
+      return NextResponse.json(
+        {
+          error: "The project database schema is outdated. Apply pending migrations and try again.",
+          code: "DATABASE_SCHEMA_NOT_READY",
+        },
+        { status: 503 }
+      );
+    }
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
   }
 }
 

@@ -4,9 +4,11 @@ import {
   createIntegrationOAuthState,
   decryptIntegrationSecret,
   encryptIntegrationSecret,
+  isValidIntegrationCallbackUri,
   validateIntegrationOAuthState,
 } from "../lib/integrationSecurity";
 import { normalizeOrcidId } from "../lib/orcid";
+import { isPrismaSchemaError } from "../lib/prismaErrors";
 import {
   createZoteroOAuth1AuthorizationHeader,
   createZoteroOAuth1Parameters,
@@ -92,6 +94,32 @@ describe("ORCID and Zotero integration helpers", () => {
     assert.throws(() =>
       decryptIntegrationSecret(encrypted, Buffer.alloc(32, 20))
     );
+  });
+
+  test("production integration callbacks use the canonical Tinat origin", () => {
+    assert.equal(
+      isValidIntegrationCallbackUri(
+        "https://tinat.et/api/integrations/orcid/callback",
+        "/api/integrations/orcid/callback",
+        "production"
+      ),
+      true
+    );
+    assert.equal(
+      isValidIntegrationCallbackUri(
+        "https://tinat-79499dd66b-df84g/api/integrations/orcid/callback",
+        "/api/integrations/orcid/callback",
+        "production"
+      ),
+      false
+    );
+  });
+
+  test("database schema errors can be distinguished from other Prisma errors", () => {
+    assert.equal(isPrismaSchemaError({ code: "P2021" }), true);
+    assert.equal(isPrismaSchemaError({ code: "P2022" }), true);
+    assert.equal(isPrismaSchemaError({ code: "P2002" }), false);
+    assert.equal(isPrismaSchemaError(new Error("not a Prisma error")), false);
   });
 
   test("Zotero OAuth 1 signatures are deterministic and bind callback parameters", () => {

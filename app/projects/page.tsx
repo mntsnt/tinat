@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   Clock3,
   AlertCircle,
-  ArrowRight,
   Activity,
   Lock,
   Globe2,
@@ -105,19 +104,32 @@ export default function ProjectsPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/projects?filter=all");
+      const res = await fetch("/api/projects?filter=all", { cache: "no-store" });
+      const payload: unknown = await res.json().catch(() => null);
       if (!res.ok) {
         if (res.status === 401) {
           router.push("/login?redirect=/projects");
           return;
         }
-        throw new Error("Failed to load research projects");
+        const apiError =
+          typeof payload === "object" &&
+          payload !== null &&
+          "error" in payload &&
+          typeof payload.error === "string"
+            ? payload.error
+            : `Failed to load research projects (HTTP ${res.status}).`;
+        throw new Error(apiError);
       }
-      const data = (await res.json()) as { projects?: ProjectSummary[]; error?: string };
-      if (!Array.isArray(data.projects)) {
-        throw new Error(data.error || "The project list response was invalid.");
+      const projects =
+        typeof payload === "object" &&
+        payload !== null &&
+        "projects" in payload
+          ? payload.projects
+          : null;
+      if (!Array.isArray(projects)) {
+        throw new Error("The project list response was invalid.");
       }
-      setProjects(data.projects || []);
+      setProjects(projects);
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
@@ -126,33 +138,8 @@ export default function ProjectsPage() {
   }, [router]);
 
   useEffect(() => {
-    let active = true;
-    async function loadProjects() {
-      try {
-        const response = await fetch("/api/projects?filter=all");
-        if (!response.ok) {
-          if (response.status === 401) {
-            router.push("/login?redirect=/projects");
-            return;
-          }
-          throw new Error("Failed to load research projects");
-        }
-        const data = (await response.json()) as { projects?: ProjectSummary[]; error?: string };
-        if (!Array.isArray(data.projects)) {
-          throw new Error(data.error || "The project list response was invalid.");
-        }
-        if (active) setProjects(data.projects);
-      } catch (loadError) {
-        if (active) {
-          setError(loadError instanceof Error ? loadError.message : "An error occurred");
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-    void loadProjects();
-    return () => { active = false; };
-  }, [router]);
+    void fetchProjects();
+  }, [fetchProjects]);
 
   const filteredProjects = useMemo(() => {
     return projects.filter((p) => {

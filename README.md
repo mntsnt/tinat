@@ -70,14 +70,14 @@ ORCID linking uses the ORCID authorization-code flow with only the `/authenticat
 - Production: `https://tinat.et/api/integrations/orcid/callback`
 - Local development: `http://localhost:3000/api/integrations/orcid/callback`
 
-Set `ORCID_ENVIRONMENT` to `sandbox` or `production` to match the client credentials, then configure `ORCID_CLIENT_ID`, `ORCID_CLIENT_SECRET`, and `ORCID_REDIRECT_URI`. Test with sandbox credentials before switching to production.
+Set `ORCID_ENVIRONMENT` to `sandbox` or `production` to match the client credentials, then configure `ORCID_CLIENT_ID`, `ORCID_CLIENT_SECRET`, and `ORCID_REDIRECT_URI`. Production must use the canonical `tinat.et` callback shown above; temporary deployment hostnames are rejected. Test with sandbox credentials before switching to production.
 
 Zotero uses OAuth 1.0a, not OAuth 2. Register the application at [Zotero OAuth apps](https://www.zotero.org/oauth/apps) with these exact callbacks:
 
 - Production: `https://tinat.et/api/integrations/zotero/callback`
 - Local development: `http://localhost:3000/api/integrations/zotero/callback`
 
-Configure `ZOTERO_CLIENT_KEY`, `ZOTERO_CLIENT_SECRET`, and `ZOTERO_REDIRECT_URI`. The connection requests read-only access to the user's personal library; it does not request notes, group-library access, or write access. Researchers explicitly select citations to import into a project. Tinat imports citation fields only, excluding notes and attachments.
+Configure `ZOTERO_CLIENT_KEY`, `ZOTERO_CLIENT_SECRET`, and `ZOTERO_REDIRECT_URI`. Production must use the canonical `tinat.et` callback shown above; temporary deployment hostnames are rejected. The connection requests read-only access to the user's personal library; it does not request notes, group-library access, or write access. Researchers explicitly select citations to import into a project. Tinat imports citation fields only, excluding notes and attachments.
 
 Set `INTEGRATION_TOKEN_ENCRYPTION_KEY` to a server-only base64-encoded 32-byte key. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`; never use a `NEXT_PUBLIC_` prefix or commit the secret. Apply the ORCID/Zotero Prisma migration with the deployment's normal migration process before enabling these routes. Disconnecting Zotero revokes its API key; disconnecting ORCID removes the local Tinat link, and users can revoke the ORCID grant from their ORCID trusted-organizations settings.
 
