@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Tinat Academy",
   description:
     "Free open-access courses in health research methodology, biostatistics, epidemiology, and academic reporting.",
+  alternates: { canonical: "/academy" },
 };
 
 export default async function AcademyPage() {

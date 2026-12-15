@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import { ArrowLeft, BookOpen, Shield, HeartHandshake, Scale, CheckCircle2 } from "lucide-react";
 import { ButtonLink } from "../components/ui/Button";
 import { PolicyAcceptanceBanner } from "../components/governance/PolicyAcceptanceBanner";
 import { CURRENT_POLICY_VERSIONS } from "@/lib/governance/policies";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/charter" },
+};
 
 export default function ResearchEthicsCharterPage() {
   return (

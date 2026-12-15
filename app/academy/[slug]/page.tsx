@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Module ${academyModule.number}: ${academyModule.title} | Tinat Academy`,
     description: academyModule.summary,
+    alternates: { canonical: `/academy/${encodeURIComponent(slug)}` },
   };
 }
 

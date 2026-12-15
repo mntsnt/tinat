@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import { ArrowLeft, UserCheck, AlertTriangle, ShieldAlert, Award } from "lucide-react";
 import { ButtonLink } from "../components/ui/Button";
 import { PolicyAcceptanceBanner } from "../components/governance/PolicyAcceptanceBanner";
 import { CURRENT_POLICY_VERSIONS } from "@/lib/governance/policies";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/code-of-conduct" },
+};
 
 export default function ResearcherCodeOfConductPage() {
   return (

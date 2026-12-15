@@ -8,7 +8,6 @@ const LANDING_NAV_ITEMS: NavItem[] = [
   { title: "How It Works", href: "/#how-it-works" },
   { title: "Studies", href: "/#pathways" },
   { title: "Academy", href: "/academy" },
-  { title: "Tinat Ask", href: "/ask" },
   {
     title: "Tools",
     items: [
@@ -16,6 +15,11 @@ const LANDING_NAV_ITEMS: NavItem[] = [
         title: "Tinat Forms",
         description: "Build standalone surveys & registrations",
         href: "/forms",
+      },
+      {
+        title: "Tinat Ask",
+        description: "Public research Q&A and visual question cards",
+        href: "/ask",
       },
       {
         title: "Tinat AI",

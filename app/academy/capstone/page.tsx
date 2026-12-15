@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Guided Research Proposal Capstone | Tinat Academy",
   description:
     "A structured, end-to-end framework to draft, validate, and launch your medical or public health research proposal using the Tinat Research Workspace.",
+  alternates: { canonical: "/academy/capstone" },
 };
 
 const capstoneSections = [

@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: "Tinat Ask",
   description:
     "Create your personal research Q&A link, receive private questions, and export answers as shareable visual decks.",
+  alternates: { canonical: "/ask" },
 };
 
 export default async function AskPage() {

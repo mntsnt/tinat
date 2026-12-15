@@ -10,6 +10,7 @@ import {
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: "Review the Tinat Terms of Use, research ethics obligations, and platform token policies.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsOfServicePage() {

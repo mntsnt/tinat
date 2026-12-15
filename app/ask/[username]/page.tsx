@@ -28,6 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description:
       profile.bio ||
       `Send a question to ${profile.displayName} on Tinat Ask without creating an account.`,
+    alternates: {
+      canonical: `/ask/${encodeURIComponent(profile.username)}`,
+    },
     openGraph: {
       title: `Ask ${profile.displayName} anything confidentially!`,
       description:

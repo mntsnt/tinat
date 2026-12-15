@@ -24,6 +24,7 @@ import { prisma } from "@/lib/prisma";
 import { HEALTH_CATEGORIES } from "@/lib/healthCategories";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { LandingFaq } from "./components/landing/LandingFaq";
+import { LandingProductShowcase } from "./components/landing/LandingProductShowcase";
 import {
   FadeIn,
   StaggerContainer,
@@ -97,15 +98,15 @@ export default async function Home() {
   return (
     <div className="flex flex-col flex-1 bg-background text-foreground overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative isolate overflow-hidden border-b border-border bg-gradient-to-b from-emerald-50/60 via-background to-background pt-12 pb-14 dark:from-emerald-950/20 sm:pt-16 sm:pb-18 lg:pt-20 lg:pb-20">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-40 h-[28rem] w-[28rem] rounded-full border border-emerald-900/[0.06] dark:border-emerald-100/[0.06]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-[20rem] w-[20rem] rounded-full border border-emerald-900/[0.06] dark:border-emerald-100/[0.06]" />
+      <section className="relative isolate overflow-hidden border-b border-border bg-gradient-to-b from-muted/40 via-background to-background pt-12 pb-14 sm:pt-16 sm:pb-18 lg:pt-20 lg:pb-20">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-40 h-[28rem] w-[28rem] rounded-full border border-border/50" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-[20rem] w-[20rem] rounded-full border border-border/50" />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             {/* Left Column: Core Value Proposition */}
             <FadeIn direction="up" delay={0.05} distance={24} className="relative z-10 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-sm border border-emerald-700/15 bg-white/80 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-xs dark:border-emerald-300/20 dark:bg-emerald-950/50 dark:text-emerald-300">
+              <div className="inline-flex items-center gap-2 rounded-sm border border-border bg-card/80 px-3 py-1 text-xs font-semibold text-muted-foreground shadow-xs">
                 <Stethoscope className="h-3.5 w-3.5" />
                 Tinat | Health Research &amp; Data Collection
               </div>
@@ -113,7 +114,7 @@ export default async function Home() {
               <h1 className="max-w-xl text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl text-foreground">
                 Publish health studies.
                 <br />
-                <span className="text-emerald-700 dark:text-emerald-400">
+                <span className="text-foreground">
                   Collect reliable data.
                 </span>
               </h1>
@@ -150,7 +151,7 @@ export default async function Home() {
                   "Coded & Confidential Data",
                 ].map((feature) => (
                   <span key={feature} className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />
                     {feature}
                   </span>
                 ))}
@@ -159,10 +160,10 @@ export default async function Home() {
 
             {/* Right Column: Active Study Snapshot Card */}
             <FloatingCard className="relative z-10" delay={0.12}>
-              <div className="group rounded-md border border-emerald-900/10 bg-card p-4 shadow-xl shadow-emerald-950/[0.05] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-950/[0.08] sm:p-6 dark:border-emerald-100/10">
+              <div className="group rounded-md border border-border bg-card p-4 shadow-xl shadow-black/5 transition-all duration-300 hover:-translate-y-1 hover:border-border hover:shadow-2xl hover:shadow-black/10 sm:p-6">
                   <div className="mb-4 flex flex-col gap-2 border-b border-border pb-3 sm:mb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="rounded-md bg-emerald-500/10 p-1.5 text-emerald-700 dark:text-emerald-400">
+                      <div className="rounded-md bg-muted p-1.5 text-muted-foreground">
                         <Activity className="h-4 w-4" />
                       </div>
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
@@ -187,7 +188,7 @@ export default async function Home() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
                     <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white pointer-events-none">
-                      <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-emerald-700/90 backdrop-blur-xs px-2.5 py-0.5 rounded shadow-2xs">
+                      <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-xs px-2.5 py-0.5 rounded shadow-2xs">
                         {featuredStudy?.category || "Medical Research"}
                       </span>
                       <span className="text-[10px] sm:text-[11px] font-medium bg-black/50 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
@@ -198,12 +199,12 @@ export default async function Home() {
 
                   {featuredStudy ? (
                     <div className="space-y-4">
-                      <div className="rounded-md border border-emerald-700/15 bg-emerald-50/50 p-4 dark:bg-emerald-950/20 sm:p-5">
+                      <div className="rounded-md border border-border bg-muted/40 p-4 sm:p-5">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
+                          <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                             {featuredStudy.category || "Public Health"}
                           </span>
-                          <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                          <span className="text-xs font-semibold text-foreground">
                             {featuredStudy.rewardCredits > 0 ? `${featuredStudy.rewardCredits} Credits` : "Open Data"}
                           </span>
                         </div>
@@ -233,7 +234,7 @@ export default async function Home() {
                           </p>
                         </div>
                         <div className="rounded-lg bg-muted/50 border border-border p-3 text-center">
-                          <p className="text-xl font-bold text-emerald-700 dark:text-emerald-400">
+                          <p className="text-xl font-bold text-foreground">
                             ~{featuredStudy.estimatedMinutes || 5} min
                           </p>
                           <p className="text-[10px] text-muted-foreground uppercase tracking-wider mt-0.5">
@@ -246,7 +247,7 @@ export default async function Home() {
                         href={`/participant/studies/${featuredStudy.id}`}
                         variant="outline"
                         size="sm"
-                        className="mt-1 w-full text-xs gap-1.5 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300 dark:hover:bg-emerald-950/30"
+                        className="mt-1 w-full text-xs gap-1.5 hover:bg-muted hover:text-foreground hover:border-border"
                       >
                         View &amp; Answer Questionnaire <ArrowRight className="w-3.5 h-3.5" />
                       </ButtonLink>
@@ -255,7 +256,7 @@ export default async function Home() {
                     <div className="py-8 text-center space-y-3">
                       <p className="text-sm font-semibold text-foreground">No active studies currently</p>
                       <p className="text-xs text-muted-foreground">Be the first to publish a health questionnaire.</p>
-                      <ButtonLink href="/researcher/studies/new" size="sm" className="bg-emerald-700 text-white">
+                      <ButtonLink href="/researcher/studies/new" size="sm">
                         Create Study
                       </ButtonLink>
                     </div>
@@ -302,6 +303,8 @@ export default async function Home() {
         </div>
       </section>
 
+      <LandingProductShowcase />
+
       {/* Platform Activity Stats */}
       <section className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <FadeIn direction="up" delay={0.1} distance={20} className="rounded-md border border-border bg-card p-5 sm:p-6 shadow-xs">
@@ -315,7 +318,7 @@ export default async function Home() {
             </div>
 
             <div>
-              <p className="text-2xl font-bold tracking-tight text-emerald-700 dark:text-emerald-400 sm:text-3xl">
+              <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                 <AnimatedNumber value={stats?.totalResponses ?? 0} />
               </p>
               <p className="mt-1 text-xs font-semibold text-foreground">Responses Submitted</p>
@@ -331,7 +334,7 @@ export default async function Home() {
             </div>
 
             <div>
-              <p className="text-2xl font-bold tracking-tight text-emerald-700 dark:text-emerald-400 sm:text-3xl">
+              <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                 <AnimatedNumber value={HEALTH_CATEGORIES.length} />
               </p>
               <p className="mt-1 text-xs font-semibold text-foreground">Health Disciplines</p>
@@ -345,7 +348,7 @@ export default async function Home() {
       <section id="how-it-works" className="relative z-10 py-14 lg:py-18 bg-background border-b border-border scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <FadeIn direction="up" className="text-center space-y-2 max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               For Researchers
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -361,7 +364,7 @@ export default async function Home() {
             <StaggerItem>
               <HoverScale className="h-full">
                 <div className="h-full rounded-md border border-border bg-card p-6 shadow-xs">
-                  <div className="w-10 h-10 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
+                  <div className="w-10 h-10 rounded-sm bg-muted text-muted-foreground flex items-center justify-center font-bold text-sm mb-4">
                     1
                   </div>
                   <h3 className="text-base font-bold text-foreground mb-2">Build your questionnaire</h3>
@@ -376,7 +379,7 @@ export default async function Home() {
             <StaggerItem>
               <HoverScale className="h-full">
                 <div className="h-full rounded-md border border-border bg-card p-6 shadow-xs">
-                  <div className="w-10 h-10 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
+                  <div className="w-10 h-10 rounded-sm bg-muted text-muted-foreground flex items-center justify-center font-bold text-sm mb-4">
                     2
                   </div>
                   <h3 className="text-base font-bold text-foreground mb-2">Collect responses</h3>
@@ -391,7 +394,7 @@ export default async function Home() {
             <StaggerItem>
               <HoverScale className="h-full">
                 <div className="h-full rounded-md border border-border bg-card p-6 shadow-xs">
-                  <div className="w-10 h-10 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-4">
+                  <div className="w-10 h-10 rounded-sm bg-muted text-muted-foreground flex items-center justify-center font-bold text-sm mb-4">
                     3
                   </div>
                   <h3 className="text-base font-bold text-foreground mb-2">Download clean data</h3>
@@ -409,7 +412,7 @@ export default async function Home() {
       <section id="pathways" className="relative z-10 py-16 lg:py-20 bg-muted/20 border-b border-border scroll-mt-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <FadeIn direction="up" className="text-center space-y-2 max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Data Collection Modes
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -435,7 +438,7 @@ export default async function Home() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-emerald-700/90 backdrop-blur-xs px-2.5 py-1 rounded-sm shadow-2xs">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-black/70 backdrop-blur-xs px-2.5 py-1 rounded-sm shadow-2xs">
                           Online Participants
                         </span>
                         <span className="text-[11px] font-medium text-white/90 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
@@ -445,10 +448,10 @@ export default async function Home() {
                     </div>
 
                     <div className="flex items-center justify-between mb-5">
-                      <div className="p-2.5 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                      <div className="p-2.5 rounded-sm bg-muted text-muted-foreground">
                         <Coins className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-sm">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-1 rounded-sm">
                         Online Participants
                       </span>
                     </div>
@@ -458,22 +461,22 @@ export default async function Home() {
                     </p>
                     <ul className="space-y-3 text-xs text-muted-foreground mb-8">
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
                         <span>Free to publish &mdash; no credit deposits or platform fees</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
                         <span>Participants earn platform credits automatically for their time</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
                         <span>Target by age, gender, or region to reach the participants you need</span>
                       </li>
                     </ul>
                   </div>
                   <ButtonLink
                     href="/researcher/studies/new"
-                    className="w-full bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700 text-center justify-center"
+                    className="w-full text-center justify-center"
                   >
                     Publish Online Study
                   </ButtonLink>
@@ -495,7 +498,7 @@ export default async function Home() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-emerald-700/90 backdrop-blur-xs px-2.5 py-1 rounded-sm shadow-2xs">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-black/70 backdrop-blur-xs px-2.5 py-1 rounded-sm shadow-2xs">
                           Field Enumerators
                         </span>
                         <span className="text-[11px] font-medium text-white/90 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
@@ -505,10 +508,10 @@ export default async function Home() {
                     </div>
 
                     <div className="flex items-center justify-between mb-5">
-                      <div className="p-2.5 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                      <div className="p-2.5 rounded-sm bg-muted text-muted-foreground">
                         <MapPin className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-sm">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-1 rounded-sm">
                         Field Enumerators &bull; Paid in ETB
                       </span>
                     </div>
@@ -518,15 +521,15 @@ export default async function Home() {
                     </p>
                     <ul className="space-y-3 text-xs text-muted-foreground mb-8">
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
                         <span>Assign trained enumerators to interview people face-to-face in local languages</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
                         <span>Enumerators earn approved compensation in Ethiopian Birr (ETB)</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
                         <span>Supports verbal consent recording directly on mobile</span>
                       </li>
                     </ul>
@@ -549,7 +552,7 @@ export default async function Home() {
       <section id="disciplines" className="relative z-10 py-14 lg:py-18 bg-background border-b border-border scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <FadeIn direction="up" className="text-center space-y-2 max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Disciplines
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -565,7 +568,7 @@ export default async function Home() {
               <StaggerItem key={domain.category}>
                 <HoverScale className="h-full">
                   <div className="flex items-center gap-3 rounded-md border border-border bg-card p-3.5 shadow-xs h-full">
-                    <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 shrink-0">
+                    <div className="p-2 rounded-lg bg-muted text-muted-foreground shrink-0">
                       <domain.icon className="w-4 h-4" />
                     </div>
                     <span className="font-semibold text-xs text-foreground">
@@ -580,7 +583,7 @@ export default async function Home() {
           <FadeIn direction="up" delay={0.2} className="text-center pt-2">
             <Link
               href="/participant/studies"
-              className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
+              className="text-xs font-semibold text-foreground hover:underline inline-flex items-center gap-1"
             >
               Browse all {HEALTH_CATEGORIES.length} health categories <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -593,8 +596,8 @@ export default async function Home() {
       <section className="relative z-10 py-16 lg:py-24 bg-gradient-to-b from-muted/30 via-background to-muted/20 border-y border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-            <span className="inline-flex items-center gap-2 rounded-sm border border-emerald-700/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-              <GraduationCap className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <span className="inline-flex items-center gap-2 rounded-sm border border-border bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
+              <GraduationCap className="h-4 w-4 text-muted-foreground" />
               TINAT ACADEMY • OPEN HEALTH RESEARCH EDUCATION
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
@@ -607,7 +610,7 @@ export default async function Home() {
 
           <div className="grid md:grid-cols-3 gap-6 mb-10">
             <div className="rounded-md border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-10 w-10 rounded-sm bg-emerald-500/10 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-4 font-bold text-sm">
+              <div className="h-10 w-10 rounded-sm bg-muted flex items-center justify-center text-muted-foreground mb-4 font-bold text-sm">
                 01
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Practice-First Curriculum</h3>
@@ -617,7 +620,7 @@ export default async function Home() {
             </div>
 
             <div className="rounded-md border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-10 w-10 rounded-sm bg-emerald-500/10 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-4 font-bold text-sm">
+              <div className="h-10 w-10 rounded-sm bg-muted flex items-center justify-center text-muted-foreground mb-4 font-bold text-sm">
                 02
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Embedded Live Tools</h3>
@@ -627,7 +630,7 @@ export default async function Home() {
             </div>
 
             <div className="rounded-md border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-10 w-10 rounded-sm bg-emerald-500/10 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-4 font-bold text-sm">
+              <div className="h-10 w-10 rounded-sm bg-muted flex items-center justify-center text-muted-foreground mb-4 font-bold text-sm">
                 03
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Instant Mastery Feedback</h3>
@@ -641,7 +644,7 @@ export default async function Home() {
             <ButtonLink
               href="/academy"
               size="lg"
-              className="h-11 rounded-sm bg-emerald-700 text-white hover:bg-emerald-800 px-7 font-semibold dark:bg-emerald-600 dark:hover:bg-emerald-700 shadow-md shadow-emerald-900/10"
+              className="h-11 rounded-sm px-7 font-semibold shadow-sm"
             >
               Start Learning Now
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -670,7 +673,7 @@ export default async function Home() {
             <InteractiveTiltDeck className="relative overflow-hidden rounded-md border border-border bg-card">
               <div className="grid lg:grid-cols-12 items-center">
                 <div className="p-8 sm:p-12 lg:col-span-7 space-y-6">
-                  <span className="inline-flex items-center gap-2 rounded-sm border border-emerald-700/15 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-2 rounded-sm border border-border bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
                     <Users className="h-3.5 w-3.5" />
                     Ethiopian Medical &amp; Public Health Community
                   </span>
@@ -684,7 +687,7 @@ export default async function Home() {
                     <ButtonLink
                       href="/researcher/studies/new"
                       size="lg"
-                      className="h-11 rounded-sm bg-emerald-700 text-white hover:bg-emerald-800 px-6 font-semibold dark:bg-emerald-600 dark:hover:bg-emerald-700 shadow-md shadow-emerald-900/10 text-center justify-center"
+                      className="h-11 rounded-sm px-6 font-semibold shadow-sm text-center justify-center"
                     >
                       Publish a Study
                       <ArrowRight className="ml-2 h-4 w-4" />

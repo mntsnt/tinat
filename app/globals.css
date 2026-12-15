@@ -21,7 +21,7 @@ html {
   --popover: #ffffff;
   --popover-foreground: #09090b;
 
-  --primary: #047857;
+  --primary: #27272a;
   --primary-foreground: #ffffff;
 
   --secondary: #f4f4f5;
@@ -41,43 +41,43 @@ html {
 
   --border: #e4e4e7;
   --input: #e4e4e7;
-  --ring: #059669;
+  --ring: #71717a;
 
   --radius: 0.25rem;
 }
 
 :root[class~="dark"], .dark {
   color-scheme: dark;
-  --background: #111815;
-  --foreground: #f1f5f2;
+  --background: #09090b;
+  --foreground: #fafafa;
 
-  --card: #19231e;
-  --card-foreground: #f1f5f2;
+  --card: #141416;
+  --card-foreground: #fafafa;
 
-  --popover: #1b2620;
-  --popover-foreground: #f1f5f2;
+  --popover: #171719;
+  --popover-foreground: #fafafa;
 
-  --primary: #34d399;
-  --primary-foreground: #052e22;
+  --primary: #d4d4d8;
+  --primary-foreground: #18181b;
 
-  --secondary: #25312a;
-  --secondary-foreground: #f1f5f2;
+  --secondary: #232326;
+  --secondary-foreground: #fafafa;
 
-  --muted: #25312a;
-  --muted-foreground: #b6c1b9;
+  --muted: #232326;
+  --muted-foreground: #a1a1aa;
 
-  --accent: #25312a;
-  --accent-foreground: #f1f5f2;
+  --accent: #232326;
+  --accent-foreground: #fafafa;
 
   --destructive: #7f1d1d;
-  --destructive-foreground: #f1f5f2;
+  --destructive-foreground: #fafafa;
   
   --success: #059669;
   --success-foreground: #ffffff;
 
-  --border: #344238;
-  --input: #344238;
-  --ring: #34d399;
+  --border: #2a2a2e;
+  --input: #2a2a2e;
+  --ring: #a1a1aa;
 }
 
 @theme inline {

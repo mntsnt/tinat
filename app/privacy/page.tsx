@@ -10,6 +10,7 @@ import {
 export const metadata: Metadata = {
   title: "Privacy Notice",
   description: "Review the Tinat Privacy Notice and data protection safeguards under Proclamation No. 1321/2024.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPolicyPage() {
