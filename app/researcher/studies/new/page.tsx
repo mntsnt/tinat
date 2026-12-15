@@ -38,6 +38,13 @@ import { STUDY_BANNERS, type StudyBannerTheme } from "@/lib/studyBanners";
 import { StudyBanner as StudyBannerPreview } from "../../../components/studies/StudyBanner";
 import { calculateStudyRewardCredits } from "@/lib/credits/studyRewards";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
+import {
+  type LiteratureSource,
+  getLiteratureIdentifier,
+  getLiteraturePaperLinks,
+  isLiteratureIdentifier,
+  type ScholarXivPaper,
+} from "@/lib/scholarxiv";
 
 type Question = {
   text: string;
@@ -149,6 +156,7 @@ function CreateStudyForm() {
 
   interface AttachedLiterature {
     arxivId: string;
+    source: LiteratureSource;
     title: string;
     authors: string;
     abstract?: string;
@@ -157,24 +165,24 @@ function CreateStudyForm() {
   }
 
   const [attachedLiterature, setAttachedLiterature] = useState<AttachedLiterature | null>(() => {
-    if (literatureArxiv && literatureTitle) {
+    if (literatureArxiv && literatureTitle && isLiteratureIdentifier(literatureArxiv)) {
       return {
         arxivId: literatureArxiv,
         title: literatureTitle,
         authors: literatureAuthors || "",
         abstract: literatureAbstract || "",
-        paperUrl: `https://arxiv.org/abs/${literatureArxiv}`,
-        pdfUrl: `https://arxiv.org/pdf/${literatureArxiv}.pdf`,
+        ...getLiteraturePaperLinks(literatureArxiv),
       };
     }
     return null;
   });
   const [literatureSectionOpen, setLiteratureSectionOpen] = useState(
-    () => Boolean(literatureArxiv && literatureTitle)
+    () => Boolean(attachedLiterature)
   );
 
   const [showLiteratureSearch, setShowLiteratureSearch] = useState(false);
   const [literatureSearchQuery, setLiteratureSearchQuery] = useState("");
+  const [literatureSearchSource, setLiteratureSearchSource] = useState<LiteratureSource>("scholarxiv");
   const [literatureSearching, setLiteratureSearching] = useState(false);
   const [literatureResults, setLiteratureResults] = useState<any[]>([]);
   const [literatureSearchError, setLiteratureSearchError] = useState("");
@@ -284,31 +292,37 @@ function CreateStudyForm() {
     setLiteratureSearching(true);
     setLiteratureSearchError("");
     try {
-      const res = await fetch(`/api/literature?q=${encodeURIComponent(q)}&limit=6`);
+      const params = new URLSearchParams({
+        q,
+        limit: "6",
+        source: literatureSearchSource,
+      });
+      const res = await fetch(`/api/literature?${params}`);
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "Failed to search ScholarXIV database");
+        throw new Error(data.error || `Failed to search ${literatureSearchSource === "pubmed" ? "PubMed" : "ScholarXiv"}`);
       }
       const papers = Array.isArray(data.papers) ? data.papers : [];
       setLiteratureResults(papers);
       if (papers.length === 0) {
-        setLiteratureSearchError("No preprint papers found matching your query.");
+        setLiteratureSearchError("No papers found matching your query.");
       }
-    } catch (err: any) {
-      setLiteratureSearchError(err.message || "Could not connect to ScholarXIV");
+    } catch (err) {
+      setLiteratureSearchError(err instanceof Error ? err.message : "Could not search literature.");
     } finally {
       setLiteratureSearching(false);
     }
   }
 
-  function selectPaper(paper: any) {
+  function selectPaper(paper: ScholarXivPaper) {
     setAttachedLiterature({
       arxivId: paper.arxivId,
+      source: paper.source,
       title: paper.title,
-      authors: Array.isArray(paper.authors) ? paper.authors.join(", ") : (paper.authors || ""),
+      authors: paper.authors.join(", "),
       abstract: paper.abstract || "",
-      paperUrl: paper.paperUrl || `https://arxiv.org/abs/${paper.arxivId}`,
-      pdfUrl: paper.pdfUrl || `https://arxiv.org/pdf/${paper.arxivId}.pdf`,
+      paperUrl: paper.paperUrl || getLiteraturePaperLinks(paper.arxivId).paperUrl,
+      pdfUrl: paper.pdfUrl || getLiteraturePaperLinks(paper.arxivId).pdfUrl,
     });
     setShowLiteratureSearch(false);
     setLiteratureResults([]);
@@ -448,9 +462,13 @@ function CreateStudyForm() {
       const finalTags: string[] = [];
 
       if (attachedLiterature) {
-        finalTags.push(`arxiv:${attachedLiterature.arxivId}`);
+        const referenceId = getLiteratureIdentifier(attachedLiterature.arxivId);
+        const sourceLabel = attachedLiterature.source === "pubmed" ? "PubMed PMID" : "arXiv";
+        const paperUrl =
+          attachedLiterature.paperUrl || getLiteraturePaperLinks(attachedLiterature.arxivId).paperUrl;
+        finalTags.push(`${attachedLiterature.source}:${referenceId}`);
         if (!description.includes(attachedLiterature.arxivId)) {
-          const groundingText = `\n\n---\n**Grounded in Scientific Literature:**\n"${attachedLiterature.title}" (arXiv:${attachedLiterature.arxivId}) by ${attachedLiterature.authors || "preprinted authors"}.\nhttps://arxiv.org/abs/${attachedLiterature.arxivId}`;
+          const groundingText = `\n\n---\n**Grounded in Scientific Literature:**\n"${attachedLiterature.title}" (${sourceLabel}: ${referenceId}) by ${attachedLiterature.authors || "the listed authors"}.\n${paperUrl}`;
           finalDescription = description.trim() ? `${description.trim()}${groundingText}` : groundingText.trim();
         }
       }
@@ -798,7 +816,7 @@ function CreateStudyForm() {
           <div className="px-6 pb-6">
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-muted-foreground">
-              If you wish to ground your study with prior empirical research, you can optionally select a preprint from the ScholarXIV arXiv database.
+              If you wish to ground your study with prior research, you can optionally select a paper from PubMed or ScholarXiv.
               </p>
               {!attachedLiterature && !showLiteratureSearch && (
                 <Button
@@ -820,21 +838,22 @@ function CreateStudyForm() {
                   <div className="space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      Attached ScholarXIV Literature
+                      Attached {attachedLiterature.source === "pubmed" ? "PubMed" : "ScholarXiv"} Literature
                     </span>
                     <h4 className="text-sm font-semibold text-foreground">{attachedLiterature.title}</h4>
                     <p className="text-xs text-muted-foreground">
-                      arXiv:{attachedLiterature.arxivId} &bull; {attachedLiterature.authors || "Preprinted authors"}
+                      {attachedLiterature.source === "pubmed" ? "PMID:" : "arXiv:"}
+                      {getLiteratureIdentifier(attachedLiterature.arxivId)} &bull; {attachedLiterature.authors || "Authors not listed"}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <a
-                      href={attachedLiterature.paperUrl || `https://arxiv.org/abs/${attachedLiterature.arxivId}`}
+                      href={attachedLiterature.paperUrl || getLiteraturePaperLinks(attachedLiterature.arxivId).paperUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 hover:underline"
                     >
-                      <span>arXiv</span>
+                      <span>{attachedLiterature.source === "pubmed" ? "PubMed" : "arXiv"}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                     <Button
@@ -855,7 +874,10 @@ function CreateStudyForm() {
                   <button
                     type="button"
                     onClick={() => {
-                      const citation = `\n\n**Theoretical Literature Grounding (arXiv:${attachedLiterature.arxivId}):**\n"${attachedLiterature.title}" by ${attachedLiterature.authors || "preprinted authors"}.\nhttps://arxiv.org/abs/${attachedLiterature.arxivId}`;
+                      const sourceLabel = attachedLiterature.source === "pubmed" ? "PubMed PMID" : "arXiv";
+                      const identifier = getLiteratureIdentifier(attachedLiterature.arxivId);
+                      const paperUrl = attachedLiterature.paperUrl || getLiteraturePaperLinks(attachedLiterature.arxivId).paperUrl;
+                      const citation = `\n\n**Theoretical Literature Grounding (${sourceLabel}: ${identifier}):**\n"${attachedLiterature.title}" by ${attachedLiterature.authors || "the listed authors"}.\n${paperUrl}`;
                       if (!description.includes(attachedLiterature.arxivId)) {
                         setDescription((prev) => (prev ? `${prev.trim()}${citation}` : citation.trim()));
                       }
@@ -878,7 +900,7 @@ function CreateStudyForm() {
               <div className="rounded-md border border-border bg-muted/20 p-4 space-y-4">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-                    Search ScholarXIV Database
+                    Search Literature
                   </h4>
                   <Button
                     type="button"
@@ -895,9 +917,24 @@ function CreateStudyForm() {
                   </Button>
                 </div>
 
-                <form onSubmit={handleSearchLiterature} className="flex gap-2">
+                <form onSubmit={handleSearchLiterature} className="flex flex-col gap-2 sm:flex-row">
+                  <label className="sr-only" htmlFor="study-literature-source">
+                    Literature source
+                  </label>
+                  <select
+                    id="study-literature-source"
+                    value={literatureSearchSource}
+                    onChange={(event) => {
+                      setLiteratureSearchSource(event.target.value as LiteratureSource);
+                      setLiteratureResults([]);
+                    }}
+                    className="rounded-md border border-input bg-background px-3 py-2 text-xs"
+                  >
+                    <option value="scholarxiv">ScholarXiv</option>
+                    <option value="pubmed">PubMed</option>
+                  </select>
                   <Input
-                    placeholder="Search preprints by keyword, disease, intervention (e.g., malaria, hypertension, vaccine)..."
+                    placeholder="Search papers by keyword, disease, or intervention (e.g., malaria, hypertension, vaccine)..."
                     value={literatureSearchQuery}
                     onChange={(e) => setLiteratureSearchQuery(e.target.value)}
                     className="text-xs"
@@ -921,7 +958,10 @@ function CreateStudyForm() {
                       >
                         <div className="space-y-1 min-w-0 flex-1">
                           <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
-                            <span className="font-semibold text-emerald-600">arXiv:{paper.arxivId}</span>
+                            <span className="font-semibold text-emerald-600">
+                              {paper.source === "pubmed" ? "PMID:" : "arXiv:"}
+                              {getLiteratureIdentifier(paper.arxivId)}
+                            </span>
                             {paper.primaryCategory && <span>&bull; {paper.primaryCategory}</span>}
                           </div>
                           <h5 className="font-semibold text-foreground text-xs leading-snug line-clamp-2">

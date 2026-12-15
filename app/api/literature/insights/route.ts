@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import {
+  normalizePubMedPaper,
   normalizeScholarXivPaper,
   generateApaCitation,
   generateBibtex,
-  type ScholarXivPaper,
+  getLiteratureIdentifier,
 } from "@/lib/scholarxiv";
 import { FEATURES } from "@/lib/config/features";
 import { isAIModelConfigured } from "@/lib/ai/providers";
@@ -36,10 +37,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
     }
 
-    const paper = normalizeScholarXivPaper(body.paper);
+    const paper = normalizePubMedPaper(body.paper) ?? normalizeScholarXivPaper(body.paper);
     if (!paper) {
-      return NextResponse.json({ error: "A valid ScholarXiv paper is required." }, { status: 400 });
+      return NextResponse.json({ error: "A valid literature paper is required." }, { status: 400 });
     }
+    const referenceId =
+      paper.source === "pubmed"
+        ? `PubMed PMID:${getLiteratureIdentifier(paper.arxivId)}`
+        : `arXiv:${paper.arxivId}`;
 
     let aiInsights: string | null = null;
 
@@ -47,13 +52,14 @@ export async function POST(request: Request) {
       try {
         const { executeAIChat } = await import("@/lib/ai/execution");
         const systemPrompt = `You are a research methodology assistant on Tinat, Ethiopia's scientific data collection and research platform.
-Analyze the following arXiv research paper from ScholarXiv and produce actionable research insights for an Ethiopian researcher planning a field study or preparing a publication.
+Analyze the following research paper and produce actionable research insights for an Ethiopian researcher planning a field study or preparing a publication.
 Keep your analysis structured, clear, and directly applicable.`;
 
         const userPrompt = `Title: ${paper.title}
 Authors: ${paper.authors.join(", ")}
-arXiv ID: ${paper.arxivId}
-Categories: ${paper.categories.join(", ")}
+Reference: ${referenceId}
+Source: ${paper.source === "pubmed" ? "PubMed" : "ScholarXiv"}
+Categories: ${paper.categories.join(", ") || paper.primaryCategory || "Not specified"}
 Abstract: ${paper.abstract}
 
 Please provide:
@@ -88,7 +94,7 @@ Please provide:
       arxivId: paper.arxivId,
       apaCitation: generateApaCitation(paper),
       bibtexCitation: generateBibtex(paper),
-      studyRationale: `According to ${firstAuthor} et al. (${year}), investigation of "${paper.title}" (arXiv:${paper.arxivId}) established empirical benchmarks in ${primaryCat}. This study integrates these foundational findings into localized questionnaire design and field participant measurement on Tinat.`,
+      studyRationale: `According to ${firstAuthor} et al. (${year}), investigation of "${paper.title}" (${referenceId}) established empirical benchmarks in ${primaryCat}. This study integrates these foundational findings into localized questionnaire design and field participant measurement on Tinat.`,
       recommendedQuestions: [
         {
           text: `To what extent have you experienced or observed the factors discussed in "${paper.title}" in your community?`,
@@ -113,7 +119,7 @@ Please provide:
           type: "LONG_TEXT",
         },
       ],
-      contextualNote: `When deploying field collection in Ethiopia for studies inspired by arXiv:${paper.arxivId}, ensure questionnaires are localized into Amharic, Afaan Oromo, or Tigrinya, and utilize Tinat offline-cached field collectors in low-connectivity areas.`,
+      contextualNote: `When deploying field collection in Ethiopia for studies inspired by ${referenceId}, ensure questionnaires are localized into Amharic, Afaan Oromo, or Tigrinya, and utilize Tinat offline-cached field collectors in low-connectivity areas.`,
     };
 
     return NextResponse.json({

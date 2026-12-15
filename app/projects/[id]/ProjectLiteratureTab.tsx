@@ -11,7 +11,9 @@ import {
   Check,
 } from "lucide-react";
 import {
+  type LiteratureSource,
   type ScholarXivPaper,
+  getLiteratureIdentifier,
   generateApaCitation,
 } from "@/lib/scholarxiv";
 
@@ -73,7 +75,10 @@ function PaperDetails({ paper }: { paper: ScholarXivPaper }) {
             {paper.primaryCategory}
           </span>
         )}
-        <span>arXiv:{paper.arxivId}</span>
+        <span>
+          {paper.source === "pubmed" ? "PMID:" : "arXiv:"}
+          {getLiteratureIdentifier(paper.arxivId)}
+        </span>
       </div>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
         {paper.authors.length ? paper.authors.join(", ") : "Authors not listed"}
@@ -90,14 +95,16 @@ function PaperDetails({ paper }: { paper: ScholarXivPaper }) {
         >
           View paper <ExternalLink className="h-3.5 w-3.5" />
         </a>
-        <a
-          href={paper.pdfUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1 text-primary hover:underline"
-        >
-          PDF <ExternalLink className="h-3.5 w-3.5" />
-        </a>
+        {paper.pdfUrl && (
+          <a
+            href={paper.pdfUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-primary hover:underline"
+          >
+            {paper.source === "pubmed" ? "PMC full text" : "PDF"} <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        )}
         {paper.doi && (
           <a
             href={`https://doi.org/${encodeURIComponent(paper.doi)}`}
@@ -136,6 +143,7 @@ export function ProjectLiteratureTab({
   canEdit,
 }: ProjectLiteratureTabProps) {
   const [query, setQuery] = useState("");
+  const [source, setSource] = useState<LiteratureSource>("scholarxiv");
   const [papers, setPapers] = useState<ScholarXivPaper[]>([]);
   const [references, setReferences] = useState<SavedReference[]>([]);
   const [zoteroReferences, setZoteroReferences] = useState<ZoteroReference[]>([]);
@@ -205,19 +213,23 @@ export function ProjectLiteratureTab({
   async function searchPapers(page: number) {
     const trimmedQuery = query.trim();
     if (!trimmedQuery) {
-      setError("Enter a title, topic, author, or arXiv category to search.");
+      setError("Enter a title, topic, author, or keyword to search.");
       return;
     }
 
     setError(null);
     setIsSearching(true);
     try {
-      const params = new URLSearchParams({ q: trimmedQuery, page: String(page) });
+      const params = new URLSearchParams({
+        q: trimmedQuery,
+        page: String(page),
+        source,
+      });
       const response = await fetch(`/api/projects/${projectId}/literature?${params}`);
       const data = await response.json();
       if (!response.ok) {
         const retryAfter = response.headers.get("retry-after");
-        const message = data.error || "ScholarXIV search failed.";
+        const message = data.error || `${source === "pubmed" ? "PubMed" : "ScholarXiv"} search failed.`;
         throw new Error(
           response.status === 429 && retryAfter
             ? `${message} Try again in ${retryAfter} seconds.`
@@ -230,7 +242,7 @@ export function ProjectLiteratureTab({
       setNextPage(data.pagination.nextPage);
       setHasSearched(true);
     } catch (searchError) {
-      setError(searchError instanceof Error ? searchError.message : "ScholarXIV search failed.");
+      setError(searchError instanceof Error ? searchError.message : `${source === "pubmed" ? "PubMed" : "ScholarXiv"} search failed.`);
     } finally {
       setIsSearching(false);
     }
@@ -386,7 +398,7 @@ export function ProjectLiteratureTab({
         <div>
           <h3 className="font-semibold text-slate-900 dark:text-white">Literature discovery</h3>
           <p className="mt-1 text-sm text-slate-500">
-            Search ScholarXIV papers and keep useful references with this project.
+            Search PubMed or ScholarXiv and keep useful references with this project.
           </p>
         </div>
         {canEdit && (
@@ -426,6 +438,22 @@ export function ProjectLiteratureTab({
           void searchPapers(0);
         }}
       >
+        <label className="sr-only" htmlFor="project-literature-source">
+          Literature source
+        </label>
+        <select
+          id="project-literature-source"
+          value={source}
+          onChange={(event) => {
+            setSource(event.target.value as LiteratureSource);
+            setPapers([]);
+            setHasSearched(false);
+          }}
+          className="rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground"
+        >
+          <option value="scholarxiv">ScholarXiv</option>
+          <option value="pubmed">PubMed</option>
+        </select>
         <label className="sr-only" htmlFor="project-literature-query">
           Search papers
         </label>
@@ -434,7 +462,7 @@ export function ProjectLiteratureTab({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           maxLength={300}
-          placeholder="Search a topic, paper title, author, or category"
+          placeholder="Search a topic, paper title, author, or keyword"
           className="min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         />
         <button
@@ -447,7 +475,7 @@ export function ProjectLiteratureTab({
           ) : (
             <Search className="h-4 w-4" />
           )}
-          Search papers
+          Search {source === "pubmed" ? "PubMed" : "ScholarXiv"}
         </button>
       </form>
 

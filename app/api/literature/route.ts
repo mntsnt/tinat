@@ -5,9 +5,11 @@ import { checkRateLimit } from "@/lib/rateLimit";
 import { authorizeProjectAccess, logProjectActivity } from "@/lib/projects/auth";
 import {
   fetchScholarXivPapers,
-  getArxivPaperLinks,
+  getLiteraturePaperLinks,
+  normalizePubMedPaper,
   normalizeScholarXivPaper,
 } from "@/lib/scholarxiv";
+import { fetchPubMedPapers, PubMedApiError } from "@/lib/pubmed";
 
 export const dynamic = "force-dynamic";
 
@@ -48,11 +50,12 @@ export async function GET(request: Request) {
       return NextResponse.json({
         references: references.map((ref) => ({
           ...ref,
-          ...getArxivPaperLinks(ref.arxivId),
+          ...getLiteraturePaperLinks(ref.arxivId),
         })),
       });
     }
 
+    const source = searchParams.get("source") || "scholarxiv";
     const query = searchParams.get("q")?.trim() || "";
     const category = searchParams.get("cat")?.trim() || "";
     const title = searchParams.get("ti")?.trim() || "";
@@ -63,6 +66,47 @@ export async function GET(request: Request) {
 
     if (query.length > 300) {
       return NextResponse.json({ error: "Search queries must be 300 characters or fewer." }, { status: 400 });
+    }
+
+    if (source !== "scholarxiv" && source !== "pubmed") {
+      return NextResponse.json({ error: "Unsupported literature source." }, { status: 400 });
+    }
+
+    if (source === "pubmed") {
+      const rateLimit = checkRateLimit(request, "SCHOLARXIV", `pubmed:${user.id}`);
+      if (!rateLimit.allowed) return rateLimit.response;
+
+      try {
+        const result = await fetchPubMedPapers({
+          query: query || "health survey data",
+          page,
+          limit,
+          sortBy: sortBy === "submittedDate" ? "submittedDate" : "relevance",
+          apiKey: process.env.PUBMED_API_KEY,
+        });
+        return NextResponse.json(result);
+      } catch (upstreamError) {
+        console.error("PubMed paper search request failed:", upstreamError);
+        const timedOut =
+          upstreamError instanceof Error && upstreamError.name === "TimeoutError";
+        const status =
+          upstreamError instanceof PubMedApiError
+            ? upstreamError.status
+            : timedOut
+              ? 504
+              : 502;
+        return NextResponse.json(
+          {
+            error:
+              upstreamError instanceof PubMedApiError
+                ? upstreamError.message
+                : timedOut
+                  ? "PubMed search timed out. Please try again."
+                  : "Could not reach PubMed.",
+          },
+          { status }
+        );
+      }
     }
 
     const apiKey = process.env.SCHOLARXIV_API_KEY;
@@ -126,9 +170,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "A valid target projectId is required." }, { status: 400 });
     }
 
-    const paper = normalizeScholarXivPaper(rawPaper);
+    const paper = normalizePubMedPaper(rawPaper) ?? normalizeScholarXivPaper(rawPaper);
     if (!paper) {
-      return NextResponse.json({ error: "A valid ScholarXIV paper is required." }, { status: 400 });
+      return NextResponse.json({ error: "A valid literature paper is required." }, { status: 400 });
     }
 
     const { auth, error: authError, status: authStatus } = await authorizeProjectAccess(projectId, request);
@@ -171,12 +215,12 @@ export async function POST(request: Request) {
       projectId,
       userId: user.id,
       action: "SAVED_LITERATURE_REFERENCE",
-      description: `Saved literature reference "${reference.title}" from ScholarXIV`,
-      metadata: { referenceId: reference.id, arxivId: reference.arxivId },
+      description: `Saved literature reference "${reference.title}" from ${paper.source === "pubmed" ? "PubMed" : "ScholarXIV"}`,
+      metadata: { referenceId: reference.id, arxivId: reference.arxivId, source: paper.source },
     });
 
     return NextResponse.json(
-      { reference: { ...reference, ...getArxivPaperLinks(reference.arxivId) } },
+      { reference: { ...reference, ...getLiteraturePaperLinks(reference.arxivId) } },
       { status: 201 }
     );
   } catch (error) {

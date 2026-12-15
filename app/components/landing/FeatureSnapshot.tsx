@@ -31,7 +31,7 @@ interface Feature {
 
 const FEATURE_TABS: Array<{ id: Feature["category"]; label: string }> = [
   { id: "all", label: "All Capabilities" },
-  { id: "literature", label: "ScholarXIV Literature" },
+  { id: "literature", label: "Literature Search" },
   { id: "studies", label: "Studies & TC Rewards" },
   { id: "field", label: "Field Collection (ETB)" },
   { id: "projects", label: "Research Projects" },
@@ -44,18 +44,18 @@ const FEATURES: Feature[] = [
   {
     id: "scholarxiv-literature",
     category: "literature",
-    badge: "Preprint Search & Citations",
-    title: "ScholarXIV Literature Discovery",
+    badge: "PubMed & Preprint Search",
+    title: "PubMed & ScholarXiv Literature Discovery",
     summary:
-      "Explore millions of arXiv open-access papers directly on Tinat. Ground your study proposals in empirical science, generate 1-click BibTeX/APA citations, and extract AI methodology suggestions.",
+      "Search PubMed biomedical literature and ScholarXiv arXiv papers directly on Tinat. Ground study proposals in research, generate BibTeX/APA citations, and get AI methodology suggestions.",
     icon: BookOpen,
     highlights: [
-      "Full-text search across arXiv preprints, medicine, AI, and biostatistics",
+      "Search PubMed biomedical articles and arXiv preprints across medicine, AI, and biostatistics",
       "Instant 1-click citation export in BibTeX, APA 7th, MLA 9th, and Chicago formats",
       "Direct paper bookmarking to research projects and 1-click study prefill",
     ],
     link: "/researcher/literature",
-    linkLabel: "Search ScholarXIV",
+    linkLabel: "Search Literature",
   },
   {
     id: "studies",

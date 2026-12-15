@@ -111,7 +111,7 @@ Set `INTEGRATION_TOKEN_ENCRYPTION_KEY` to a server-only base64-encoded 32-byte k
 
 4. Configure `DATABASE_URL` and `AUTH_SECRET`. For Gemini, set one or more of `GEMINI_API_KEY_1`, `GEMINI_API_KEY_2`, and `GEMINI_API_KEY_3`; the legacy `GEMINI_API_KEY` is also supported. Gemini rotates among the configured numbered keys per server process. To enable Groq, set one or more of `GROQ_API_KEY_1`, `GROQ_API_KEY_2`, and `GROQ_API_KEY_3`.
 
-   Keep AI keys server-side. Do not prefix them with `NEXT_PUBLIC_`, commit them, or share them in issues or pull requests. `SCHOLARXIV_API_KEY` is optional and enables project literature search.
+   Keep API keys server-side. Do not prefix them with `NEXT_PUBLIC_`, commit them, or share them in issues or pull requests. `SCHOLARXIV_API_KEY` enables ScholarXiv search; `PUBMED_API_KEY` is optional and raises the PubMed E-utilities request limit.
 
 5. For a local database, sync the Prisma schema:
 

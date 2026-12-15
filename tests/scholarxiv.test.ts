@@ -17,6 +17,7 @@ test("normalizes ScholarXIV papers and constructs safe arXiv links", () => {
 
   assert.deepEqual(paper, {
     arxivId: "2401.01234v2",
+    source: "scholarxiv",
     title: "A Research Paper",
     abstract: "An abstract",
     authors: ["Author One", "Author Two"],

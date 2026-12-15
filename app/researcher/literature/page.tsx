@@ -36,8 +36,10 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArtifactRenderer } from "@/app/ai/components/ArtifactRenderer";
 import {
+  type LiteratureSource,
   type ScholarXivPaper,
   SCHOLARXIV_CATEGORIES,
+  getLiteratureIdentifier,
   generateBibtex,
   generateApaCitation,
   generateMlaCitation,
@@ -151,6 +153,7 @@ export default function ResearcherLiteraturePage() {
   // Search state
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
+  const [source, setSource] = useState<LiteratureSource>("scholarxiv");
   const [sortBy, setSortBy] = useState<"relevance" | "submittedDate">("relevance");
   const [sortOrder, setSortOrder] = useState<"descending" | "ascending">("descending");
   const [currentPage, setCurrentPage] = useState(0);
@@ -220,9 +223,15 @@ export default function ResearcherLiteraturePage() {
     }
   }
 
-  async function executeSearch(pageToFetch = 0, overrideQuery?: string, overrideCategory?: string) {
+  async function executeSearch(
+    pageToFetch = 0,
+    overrideQuery?: string,
+    overrideCategory?: string,
+    overrideSource?: LiteratureSource
+  ) {
     const q = overrideQuery !== undefined ? overrideQuery : query;
     const cat = overrideCategory !== undefined ? overrideCategory : category;
+    const activeSource = overrideSource !== undefined ? overrideSource : source;
 
     setIsLoading(true);
     setError(null);
@@ -231,6 +240,7 @@ export default function ResearcherLiteraturePage() {
         page: String(pageToFetch),
         sortBy,
         sortOrder,
+        source: activeSource,
       });
       if (q.trim()) params.set("q", q.trim());
       if (cat.trim()) params.set("cat", cat.trim());
@@ -239,7 +249,7 @@ export default function ResearcherLiteraturePage() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || "Failed to search ScholarXIV papers.");
+        throw new Error(data.error || `Failed to search ${activeSource === "pubmed" ? "PubMed" : "ScholarXiv"} papers.`);
       }
 
       setPapers(data.papers || []);
@@ -373,7 +383,7 @@ export default function ResearcherLiteraturePage() {
                 Literature
               </h1>
               <p className="text-xs text-muted-foreground sm:text-sm">
-                Search open-access research papers, copy formatted citations, and save references to your projects.
+                Search PubMed and ScholarXiv, copy formatted citations, and save references to your projects.
               </p>
             </div>
           </div>
@@ -409,7 +419,7 @@ export default function ResearcherLiteraturePage() {
           }`}
         >
           <Search className="h-4 w-4" />
-          <span>Search & Preprints</span>
+          <span>Search Literature</span>
           {papers.length > 0 && (
             <span className="ml-1.5 rounded-sm bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
               {papers.length}
@@ -449,6 +459,23 @@ export default function ResearcherLiteraturePage() {
               className="space-y-3"
             >
               <div className="flex flex-col gap-2 sm:flex-row">
+                <label className="sr-only" htmlFor="literature-source">
+                  Literature source
+                </label>
+                <select
+                  id="literature-source"
+                  value={source}
+                  onChange={(event) => {
+                    const nextSource = event.target.value as LiteratureSource;
+                    setSource(nextSource);
+                    setCategory("");
+                    void executeSearch(0, query, "", nextSource);
+                  }}
+                  className="rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground focus:border-emerald-600 focus:outline-none"
+                >
+                  <option value="scholarxiv">ScholarXiv</option>
+                  <option value="pubmed">PubMed</option>
+                </select>
                 <div className="relative flex-1">
                   <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground" />
                   <input
@@ -480,30 +507,34 @@ export default function ResearcherLiteraturePage() {
                   ) : (
                     <Search className="h-4 w-4" />
                   )}
-                  <span>Search ScholarXIV</span>
+                  <span>Search {source === "pubmed" ? "PubMed" : "ScholarXiv"}</span>
                 </button>
               </div>
 
               {/* Filters Row */}
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
-                <div className="flex items-center gap-1.5 text-muted-foreground">
-                  <Filter className="h-3.5 w-3.5" />
-                  <span className="font-medium">Discipline:</span>
-                </div>
-                <select
-                  value={category}
-                  onChange={(e) => {
-                    setCategory(e.target.value);
-                    void executeSearch(0, query, e.target.value);
-                  }}
-                  className="rounded-lg border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:border-emerald-600 focus:outline-none"
-                >
-                  {SCHOLARXIV_CATEGORIES.map((cat) => (
-                    <option key={cat.code} value={cat.code}>
-                      {cat.label}
-                    </option>
-                  ))}
-                </select>
+                {source === "scholarxiv" && (
+                  <>
+                    <div className="flex items-center gap-1.5 text-muted-foreground">
+                      <Filter className="h-3.5 w-3.5" />
+                      <span className="font-medium">Discipline:</span>
+                    </div>
+                    <select
+                      value={category}
+                      onChange={(e) => {
+                        setCategory(e.target.value);
+                        void executeSearch(0, query, e.target.value);
+                      }}
+                      className="rounded-lg border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:border-emerald-600 focus:outline-none"
+                    >
+                      {SCHOLARXIV_CATEGORIES.map((cat) => (
+                        <option key={cat.code} value={cat.code}>
+                          {cat.label}
+                        </option>
+                      ))}
+                    </select>
+                  </>
+                )}
 
                 <div className="flex items-center gap-1.5 text-muted-foreground ml-auto">
                   <ArrowUpDown className="h-3.5 w-3.5" />
@@ -519,21 +550,23 @@ export default function ResearcherLiteraturePage() {
                   className="rounded-lg border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:border-emerald-600 focus:outline-none"
                 >
                   <option value="relevance">Most Relevant</option>
-                  <option value="submittedDate">Submission Date</option>
+                  <option value="submittedDate">{source === "pubmed" ? "Publication Date" : "Submission Date"}</option>
                 </select>
 
-                <select
-                  value={sortOrder}
-                  onChange={(e) => {
-                    const val = e.target.value as "descending" | "ascending";
-                    setSortOrder(val);
-                    void executeSearch(0, query, category);
-                  }}
-                  className="rounded-lg border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:border-emerald-600 focus:outline-none"
-                >
-                  <option value="descending">Newest First</option>
-                  <option value="ascending">Oldest First</option>
-                </select>
+                {source === "scholarxiv" && (
+                  <select
+                    value={sortOrder}
+                    onChange={(e) => {
+                      const val = e.target.value as "descending" | "ascending";
+                      setSortOrder(val);
+                      void executeSearch(0, query, category);
+                    }}
+                    className="rounded-lg border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:border-emerald-600 focus:outline-none"
+                  >
+                    <option value="descending">Newest First</option>
+                    <option value="ascending">Oldest First</option>
+                  </select>
+                )}
               </div>
 
               {/* Quick Topic Chips */}
@@ -569,9 +602,9 @@ export default function ResearcherLiteraturePage() {
           {isLoading ? (
             <div className="flex h-56 flex-col items-center justify-center gap-3 rounded-md border border-dashed border-border p-8 text-center">
               <LoaderCircle className="h-8 w-8 animate-spin text-emerald-600" />
-              <p className="text-sm font-medium text-foreground">Searching ScholarXIV & arXiv preprints...</p>
+              <p className="text-sm font-medium text-foreground">Searching {source === "pubmed" ? "PubMed" : "ScholarXiv"}...</p>
               <p className="text-xs text-muted-foreground max-w-sm">
-                Fetching open-access research metadata, author citations, and paper abstracts.
+                Fetching paper metadata, author citations, and available abstracts.
               </p>
             </div>
           ) : papers.length > 0 ? (
@@ -595,11 +628,11 @@ export default function ResearcherLiteraturePage() {
                     {/* Header meta */}
                     <div className="flex flex-wrap items-center gap-2 mb-2 text-xs text-muted-foreground">
                       <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-300 text-[11px]">
-                        arXiv:{paper.arxivId}
+                        {paper.source === "pubmed" ? "PMID:" : "arXiv:"}{getLiteratureIdentifier(paper.arxivId)}
                       </span>
                       {paper.primaryCategory && (
                         <span className="rounded-md bg-muted px-2 py-0.5 font-medium text-[11px]">
-                          {paper.primaryCategory}
+                          {paper.source === "pubmed" ? `Journal: ${paper.primaryCategory}` : paper.primaryCategory}
                         </span>
                       )}
                       {paper.publishedAt && (
@@ -670,18 +703,20 @@ export default function ResearcherLiteraturePage() {
                           rel="noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 font-medium text-foreground hover:bg-muted transition"
                         >
-                          <span>arXiv Page</span>
+                          <span>{paper.source === "pubmed" ? "PubMed Record" : "arXiv Page"}</span>
                           <ExternalLink className="h-3 w-3 text-muted-foreground" />
                         </a>
-                        <a
-                          href={paper.pdfUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-1.5 font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 transition"
-                        >
-                          <FileText className="h-3 w-3" />
-                          <span>PDF Full Text</span>
-                        </a>
+                        {paper.pdfUrl && (
+                          <a
+                            href={paper.pdfUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-1.5 font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 transition"
+                          >
+                            <FileText className="h-3 w-3" />
+                            <span>{paper.source === "pubmed" ? "PMC Full Text" : "PDF Full Text"}</span>
+                          </a>
+                        )}
                       </div>
 
                       {/* Right: Study & Project Actions */}
@@ -790,9 +825,9 @@ export default function ResearcherLiteraturePage() {
           ) : hasSearched ? (
             <div className="flex h-56 flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border p-8 text-center">
               <Search className="h-8 w-8 text-muted-foreground/50" />
-              <h3 className="text-sm font-semibold text-foreground">No preprints found</h3>
+              <h3 className="text-sm font-semibold text-foreground">No papers found</h3>
               <p className="text-xs text-muted-foreground max-w-sm">
-                No papers matched your search filter. Try broadening your keywords or choosing &quot;All Disciplines&quot;.
+                No papers matched your search. Try broadening your keywords.
               </p>
             </div>
           ) : null}
@@ -806,7 +841,7 @@ export default function ResearcherLiteraturePage() {
                 Your Saved Project Literature ({savedReferences.length})
               </h2>
               <p className="text-xs text-muted-foreground">
-                Research preprints and literature saved across your Tinat research projects.
+                Research papers saved across your Tinat research projects.
               </p>
             </div>
           </div>
@@ -821,7 +856,7 @@ export default function ResearcherLiteraturePage() {
               <Bookmark className="h-8 w-8 text-muted-foreground/50" />
               <h3 className="text-sm font-semibold text-foreground">No saved references yet</h3>
               <p className="text-xs text-muted-foreground max-w-sm">
-                Discover preprints using the search tab and click &quot;Save to Project&quot; to keep papers organized with your studies and research teams.
+                Discover papers using the search tab and click &quot;Save to Project&quot; to keep references organized with your studies and research teams.
               </p>
               <button
                 type="button"
@@ -829,7 +864,7 @@ export default function ResearcherLiteraturePage() {
                 className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
               >
                 <Search className="h-3.5 w-3.5" />
-                <span>Search ScholarXIV</span>
+                <span>Search Literature</span>
               </button>
             </div>
           ) : (
@@ -842,7 +877,7 @@ export default function ResearcherLiteraturePage() {
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-300 text-[11px]">
-                        arXiv:{ref.arxivId}
+                        {ref.source === "pubmed" ? "PMID:" : "arXiv:"}{getLiteratureIdentifier(ref.arxivId)}
                       </span>
                       {ref.project && (
                         <Link
@@ -896,16 +931,18 @@ export default function ResearcherLiteraturePage() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-emerald-600 hover:underline"
                     >
-                      View on arXiv <ExternalLink className="h-3 w-3" />
+                      View {ref.source === "pubmed" ? "on PubMed" : "on arXiv"} <ExternalLink className="h-3 w-3" />
                     </a>
-                    <a
-                      href={ref.pdfUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-emerald-600 hover:underline"
-                    >
-                      PDF Full Text <ExternalLink className="h-3 w-3" />
-                    </a>
+                    {ref.pdfUrl && (
+                      <a
+                        href={ref.pdfUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-emerald-600 hover:underline"
+                      >
+                        {ref.source === "pubmed" ? "PMC Full Text" : "PDF Full Text"} <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
                     {ref.doi && (
                       <a
                         href={`https://doi.org/${encodeURIComponent(ref.doi)}`}
@@ -947,7 +984,8 @@ export default function ResearcherLiteraturePage() {
                 {citeModalPaper.title}
               </p>
               <p className="text-[11px] text-muted-foreground mt-0.5">
-                arXiv:{citeModalPaper.arxivId} &bull; {citeModalPaper.authors.slice(0, 3).join(", ")}
+                {citeModalPaper.source === "pubmed" ? "PMID:" : "arXiv:"}
+                {getLiteratureIdentifier(citeModalPaper.arxivId)} &bull; {citeModalPaper.authors.slice(0, 3).join(", ")}
               </p>
             </div>
 
@@ -1039,13 +1077,16 @@ export default function ResearcherLiteraturePage() {
 
                 <div className="flex items-center gap-2 shrink-0">
                   <a
-                    href={`https://arxiv.org/abs/${insightsPaper.arxivId}`}
+                    href={insightsPaper.paperUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hidden sm:inline-flex items-center gap-1 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
-                    title="Open on arXiv"
+                    title={`Open on ${insightsPaper.source === "pubmed" ? "PubMed" : "arXiv"}`}
                   >
-                    <span>arXiv:{insightsPaper.arxivId}</span>
+                    <span>
+                      {insightsPaper.source === "pubmed" ? "PMID:" : "arXiv:"}
+                      {getLiteratureIdentifier(insightsPaper.arxivId)}
+                    </span>
                     <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
                   </a>
                   <button
@@ -1171,7 +1212,7 @@ export default function ResearcherLiteraturePage() {
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
                         <Check className="h-3.5 w-3.5" />
                       </span>
-                      <span className="text-foreground font-medium">Extracting arXiv abstract & research variables</span>
+                      <span className="text-foreground font-medium">Extracting paper abstract & research variables</span>
                     </div>
                     <div className="flex items-center gap-3 text-xs">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-600 text-white animate-pulse">

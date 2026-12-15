@@ -3,10 +3,12 @@ import { prisma } from "@/lib/prisma";
 import { authorizeProjectAccess, logProjectActivity } from "@/lib/projects/auth";
 import { checkRateLimit } from "@/lib/rateLimit";
 import {
-  getArxivPaperLinks,
+  getLiteraturePaperLinks,
+  normalizePubMedPaper,
   normalizeScholarXivPaper,
   type ScholarXivPaper,
 } from "@/lib/scholarxiv";
+import { fetchPubMedPapers, PubMedApiError } from "@/lib/pubmed";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +42,7 @@ export async function GET(
       return NextResponse.json({
         references: references.map((reference) => ({
           ...reference,
-          ...getArxivPaperLinks(reference.arxivId),
+          ...getLiteraturePaperLinks(reference.arxivId),
         })),
         zoteroReferences,
       });
@@ -50,22 +52,60 @@ export async function GET(
       return NextResponse.json({ error: "Search queries must be 300 characters or fewer." }, { status: 400 });
     }
 
-    const apiKey = process.env.SCHOLARXIV_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "ScholarXIV search is not configured on this server." },
-        { status: 503 }
-      );
+    const source = searchParams.get("source") || "scholarxiv";
+    if (source !== "scholarxiv" && source !== "pubmed") {
+      return NextResponse.json({ error: "Unsupported literature source." }, { status: 400 });
     }
 
+    const apiKey = process.env.SCHOLARXIV_API_KEY;
     const pageValue = searchParams.get("page") ?? "0";
     const page = Number(pageValue);
     if (!Number.isSafeInteger(page) || page < 0) {
       return NextResponse.json({ error: "Page must be a non-negative integer." }, { status: 400 });
     }
 
-    const rateLimit = checkRateLimit(request, "SCHOLARXIV", `scholarxiv:${auth.userId}`);
+    const rateLimit = checkRateLimit(request, "SCHOLARXIV", `${source}:${auth.userId}`);
     if (!rateLimit.allowed) return rateLimit.response;
+
+    if (source === "pubmed") {
+      try {
+        const result = await fetchPubMedPapers({
+          query,
+          page,
+          limit: 10,
+          apiKey: process.env.PUBMED_API_KEY,
+        });
+        return NextResponse.json(result);
+      } catch (upstreamError) {
+        console.error("PubMed paper search request failed:", upstreamError);
+        const timedOut =
+          upstreamError instanceof Error && upstreamError.name === "TimeoutError";
+        const status =
+          upstreamError instanceof PubMedApiError
+            ? upstreamError.status
+            : timedOut
+              ? 504
+              : 502;
+        return NextResponse.json(
+          {
+            error:
+              upstreamError instanceof PubMedApiError
+                ? upstreamError.message
+                : timedOut
+                  ? "PubMed search timed out. Please try again."
+                  : "Could not reach PubMed.",
+          },
+          { status }
+        );
+      }
+    }
+
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "ScholarXIV search is not configured on this server." },
+        { status: 503 }
+      );
+    }
 
     let upstream: Response;
     try {
@@ -192,10 +232,10 @@ export async function POST(
     const body: unknown = await request.json().catch(() => null);
     const paper =
       typeof body === "object" && body !== null && "paper" in body
-        ? normalizeScholarXivPaper(body.paper)
+        ? normalizePubMedPaper(body.paper) ?? normalizeScholarXivPaper(body.paper)
         : null;
     if (!paper) {
-      return NextResponse.json({ error: "A valid ScholarXIV paper is required." }, { status: 400 });
+      return NextResponse.json({ error: "A valid literature paper is required." }, { status: 400 });
     }
 
     const reference = await prisma.projectLiteratureReference.upsert({
@@ -231,11 +271,11 @@ export async function POST(
       userId: auth.userId,
       action: "SAVED_LITERATURE_REFERENCE",
       description: `Saved literature reference "${reference.title}"`,
-      metadata: { referenceId: reference.id, arxivId: reference.arxivId },
+      metadata: { referenceId: reference.id, arxivId: reference.arxivId, source: paper.source },
     });
 
     return NextResponse.json(
-      { reference: { ...reference, ...getArxivPaperLinks(reference.arxivId) } },
+      { reference: { ...reference, ...getLiteraturePaperLinks(reference.arxivId) } },
       { status: 201 }
     );
   } catch (error) {
