@@ -4,6 +4,7 @@ import { executeBalancedAdminAdjustment } from "@/lib/ledger";
 import {
   requireDataDeletionAdmin,
   requireRole,
+  verifyAdminDeletePassword,
   verifyAdminReauth,
 } from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
@@ -224,7 +225,7 @@ export async function DELETE(
     }
 
     const body = await request.json().catch(() => ({}));
-    const reauth = await verifyAdminReauth(auth.user, request, body);
+    const reauth = verifyAdminDeletePassword(request, body);
     if (!reauth.ok) return reauth.response;
 
     const result = await prisma.$transaction(async (tx) => {

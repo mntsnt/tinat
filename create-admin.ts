@@ -1,9 +1,14 @@
+import 'dotenv/config';
 import { prisma } from './lib/prisma';
 import bcrypt from 'bcryptjs';
 
 async function main() {
   const email = 'admin@tinat.com';
-  const password = 'AdminPassword123!';
+  const password = process.env.ADMIN_PASSWORD;
+  if (!password || password.length < 8) {
+    throw new Error('ADMIN_PASSWORD must be set and at least 8 characters long.');
+  }
+
   const passwordHash = await bcrypt.hash(password, 12);
 
   const admin = await prisma.user.upsert({
@@ -27,7 +32,6 @@ async function main() {
 
   console.log('Admin account ready!');
   console.log('Email:', email);
-  console.log('Password:', password);
 }
 
 main()

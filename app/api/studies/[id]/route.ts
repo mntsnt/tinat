@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import {
   requireDataDeletionAdmin,
   requireStudyOwnerOrAdmin,
-  verifyAdminReauth,
+  verifyAdminDeletePassword,
 } from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
 import { logActivity } from "@/lib/activityLog";
@@ -129,11 +129,11 @@ export async function DELETE(
     const auth = await requireStudyOwnerOrAdmin(id, req);
     if (!auth.ok) return auth.response;
 
-    if (!auth.isOwner) {
+    if (auth.isAdmin) {
       const deletionAdmin = await requireDataDeletionAdmin(req);
       if (!deletionAdmin.ok) return deletionAdmin.response;
       const body = await req.json().catch(() => ({}));
-      const reauth = await verifyAdminReauth(deletionAdmin.user, req, body);
+      const reauth = verifyAdminDeletePassword(req, body);
       if (!reauth.ok) return reauth.response;
     }
 

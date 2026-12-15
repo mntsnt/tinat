@@ -9,6 +9,7 @@ import { UserRole, ProjectRole } from "@/generated/prisma/enums";
 import { isTinatFormRecord } from "@/lib/forms/classification";
 import { isSessionVersionCurrent } from "@/lib/sessionVersion";
 import { canDeletePlatformData } from "@/lib/adminDeletionAccess";
+import { checkAdminDeletePassword } from "@/lib/adminDeletePassword";
 import type {
   UserModel,
   StudyModel,
@@ -359,6 +360,55 @@ export async function verifyAdminReauth(
         "Invalid re-authentication credentials. Sensitive action aborted.",
         401,
         "REAUTH_FAILED"
+      ),
+    };
+  }
+
+  return { ok: true };
+}
+
+export function verifyAdminDeletePassword(
+  req?: Request,
+  body?: unknown
+): { ok: true } | { ok: false; response: NextResponse } {
+  let candidatePassword: string | null | undefined =
+    req?.headers.get("x-admin-delete-password");
+
+  if (!candidatePassword && typeof body === "object" && body !== null) {
+    const bodyPassword = "adminPassword" in body ? body.adminPassword : undefined;
+    if (typeof bodyPassword === "string") {
+      candidatePassword = bodyPassword;
+    }
+  }
+
+  const result = checkAdminDeletePassword(candidatePassword);
+  if (result === "not_configured") {
+    return {
+      ok: false,
+      response: jsonError(
+        "Admin deletion password is not configured on the server.",
+        503,
+        "DELETE_PASSWORD_NOT_CONFIGURED"
+      ),
+    };
+  }
+  if (result === "missing") {
+    return {
+      ok: false,
+      response: jsonError(
+        "Admin deletion password is required.",
+        401,
+        "DELETE_PASSWORD_REQUIRED"
+      ),
+    };
+  }
+  if (result === "invalid") {
+    return {
+      ok: false,
+      response: jsonError(
+        "Invalid admin deletion password. Deletion aborted.",
+        401,
+        "DELETE_PASSWORD_INVALID"
       ),
     };
   }

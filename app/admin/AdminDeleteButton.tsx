@@ -79,15 +79,15 @@ export function AdminDeleteButton({
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               This action is permanent. Records with retained consent or financial history cannot be deleted.
-              Confirm your administrator password to continue.
+              Enter the admin deletion password to continue.
             </p>
 
             <form onSubmit={deleteResource} className="mt-4 space-y-3">
               <label className="block text-sm font-medium text-foreground">
-                Administrator password
+                Admin deletion password
                 <input
                   type="password"
-                  autoComplete="current-password"
+                  autoComplete="off"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   className="mt-1.5 h-10 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-rose-500/30"
