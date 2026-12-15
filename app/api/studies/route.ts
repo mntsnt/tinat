@@ -211,11 +211,13 @@ export async function POST(request: Request) {
       collectorPayType,
       collectorPayRateCents = 0,
       budgetCredits,
-      questions,
+      questions = [],
       publishImmediately = false,
+      saveAsDraft = false,
       isPrivate = false,
       assignedParticipants = [],
     } = body;
+    const isDraftSave = saveAsDraft === true;
 
     // Prohibited Topic: Studies involving minors are blocked
     if (involvesMinors) {
@@ -226,7 +228,7 @@ export async function POST(request: Request) {
     }
 
     // Extra-Review Topic: Sensitive studies require safety/distress protocol
-    if (containsSensitiveTopics && (!safetyProtocolText || !safetyProtocolText.trim())) {
+    if (!isDraftSave && containsSensitiveTopics && (!safetyProtocolText || !safetyProtocolText.trim())) {
       return NextResponse.json(
         { error: "A safety protocol (including support helplines) is required when research involves sensitive topics." },
         { status: 400 }
@@ -260,7 +262,7 @@ export async function POST(request: Request) {
     | Researchers are required to verify themselves with their Ethiopian Fayda
     | National ID before publishing a research study.
     */
-    if (publishImmediately && !user.faydaVerified) {
+    if (publishImmediately && !isDraftSave && !user.faydaVerified) {
       return NextResponse.json(
         {
           error:
@@ -276,10 +278,7 @@ export async function POST(request: Request) {
     |--------------------------------------------------------------------------
     */
 
-    if (
-      typeof title !== "string" ||
-      !title.trim()
-    ) {
+    if (!isDraftSave && (typeof title !== "string" || !title.trim())) {
       return NextResponse.json(
         {
           error: "Study title is required.",
@@ -338,7 +337,7 @@ export async function POST(request: Request) {
           : null;
 
     // Field collection options: Free (Volunteer, rate = 0) vs Paid (Compensated in ETB, rate > 0)
-    if (parsedCollectorsNeeded > 0) {
+    if (!isDraftSave && parsedCollectorsNeeded > 0) {
       if (parsedCollectorPayRateCents > 0 && !validCollectorPayType) {
         return NextResponse.json(
           { error: "Choose a collector payment model (fixed or per response) for paid field collection." },
@@ -347,31 +346,33 @@ export async function POST(request: Request) {
       }
     }
 
-    if (parsedCollectorsNeeded === 0 && parsedCollectorPayRateCents > 0) {
+    if (!isDraftSave && parsedCollectorsNeeded === 0 && parsedCollectorPayRateCents > 0) {
       return NextResponse.json(
         { error: "Set a number of collectors to use an ETB collector rate." },
         { status: 400 }
       );
     }
 
-    try {
-      calculateCollectorBudgetCents({
-        collectorPayType: parsedCollectorPayRateCents > 0 ? validCollectorPayType : null,
-        collectorPayRateCents: parsedCollectorPayRateCents,
-        collectorsNeeded: parsedCollectorsNeeded,
-        participantTarget: parsedParticipantTarget,
-      });
-    } catch {
-      return NextResponse.json(
-        { error: "The ETB collector budget is too large." },
-        { status: 400 }
-      );
+    if (!isDraftSave) {
+      try {
+        calculateCollectorBudgetCents({
+          collectorPayType: parsedCollectorPayRateCents > 0 ? validCollectorPayType : null,
+          collectorPayRateCents: parsedCollectorPayRateCents,
+          collectorsNeeded: parsedCollectorsNeeded,
+          participantTarget: parsedParticipantTarget,
+        });
+      } catch {
+        return NextResponse.json(
+          { error: "The ETB collector budget is too large." },
+          { status: 400 }
+        );
+      }
     }
 
     // Platform automatically calculates participant TC reward based on estimated time and question depth.
     // All research studies are Data Collection studies; researchers do not deposit TC budgets.
     const questionCount = Array.isArray(questions) && questions.length > 0 ? questions.length : 1;
-    const finalRewardCredits = calculateStudyRewardCredits(estimatedMinutes, questionCount);
+    const finalRewardCredits = isDraftSave ? 0 : calculateStudyRewardCredits(estimatedMinutes, questionCount);
     const finalFundingType = "FREE";
     const finalStudyType = "SURVEY";
     const finalCreditPerResponse = 0;
@@ -385,7 +386,7 @@ export async function POST(request: Request) {
 
     if (
       !Array.isArray(questions) ||
-      questions.length === 0
+      (!isDraftSave && questions.length === 0)
     ) {
       return NextResponse.json(
         {
@@ -418,7 +419,7 @@ export async function POST(request: Request) {
 
       if (
         typeof question.text !== "string" ||
-        !question.text.trim()
+        (!isDraftSave && !question.text.trim())
       ) {
         return NextResponse.json(
           {
@@ -443,6 +444,19 @@ export async function POST(request: Request) {
         );
       }
 
+      if (
+        (question.options !== undefined && !Array.isArray(question.options)) ||
+        (question.rows !== undefined && !Array.isArray(question.rows))
+      ) {
+        return NextResponse.json({ error: "Invalid question options or rows." }, { status: 400 });
+      }
+      if (
+        (Array.isArray(question.options) && question.options.some((option: unknown) => typeof option !== "string")) ||
+        (Array.isArray(question.rows) && question.rows.some((row: unknown) => typeof row !== "string"))
+      ) {
+        return NextResponse.json({ error: "Invalid question options or rows." }, { status: 400 });
+      }
+
       /*
       |--------------------------------------------------------------------------
       | Choice questions require options
@@ -457,8 +471,8 @@ export async function POST(request: Request) {
         question.type === "CHECKBOX_GRID"
       ) {
         if (
-          !Array.isArray(question.options) ||
-          question.options.length === 0
+          !isDraftSave &&
+          (!Array.isArray(question.options) || question.options.length === 0)
         ) {
           return NextResponse.json(
             {
@@ -469,11 +483,8 @@ export async function POST(request: Request) {
           );
         }
 
-        for (const option of question.options) {
-          if (
-            typeof option !== "string" ||
-            !option.trim()
-          ) {
+        for (const option of Array.isArray(question.options) ? question.options : []) {
+          if (typeof option !== "string" || (!isDraftSave && !option.trim())) {
             return NextResponse.json(
               {
                 error:
@@ -489,15 +500,15 @@ export async function POST(request: Request) {
         question.type === "MULTIPLE_CHOICE_GRID" ||
         question.type === "CHECKBOX_GRID"
       ) {
-        if (!Array.isArray(question.rows) || question.rows.length === 0) {
+        if (!isDraftSave && (!Array.isArray(question.rows) || question.rows.length === 0)) {
           return NextResponse.json(
             { error: `Question "${question.text}" needs at least one row.` },
             { status: 400 }
           );
         }
 
-        for (const row of question.rows) {
-          if (typeof row !== "string" || !row.trim()) {
+        for (const row of Array.isArray(question.rows) ? question.rows : []) {
+          if (typeof row !== "string" || (!isDraftSave && !row.trim())) {
             return NextResponse.json(
               { error: `Every row in "${question.text}" must have text.` },
               { status: 400 }
@@ -521,13 +532,14 @@ export async function POST(request: Request) {
     */
 
     const healthCategory = typeof category === "string" && category.trim() ? category.trim() : "Other Health Research";
+    const studyTitle = typeof title === "string" && title.trim() ? title.trim() : "Untitled study";
     // Funded studies require admin approval to activate; Free studies with verified Fayda can publish immediately
     // Studies require verified ethics approval or admin exemption to become ACTIVE
     const initialStatus = "DRAFT";
 
     const study = await prisma.study.create({
       data: {
-        title: title.trim(),
+        title: studyTitle,
         bannerTheme,
         coverImageUrl:
           typeof coverImageUrl === "string" &&
@@ -549,7 +561,13 @@ export async function POST(request: Request) {
         category: healthCategory,
         objective: typeof objective === "string" && objective.trim() ? objective.trim() : null,
         targetPopulation: typeof targetPopulation === "string" && targetPopulation.trim() ? targetPopulation.trim() : null,
-        populationDescription: typeof populationDescription === "string" && populationDescription.trim() ? populationDescription.trim() : (typeof targetPopulation === "string" ? targetPopulation.trim() : "General adult cohort"),
+        populationDescription: typeof populationDescription === "string" && populationDescription.trim()
+          ? populationDescription.trim()
+          : isDraftSave
+            ? null
+            : typeof targetPopulation === "string"
+              ? targetPopulation.trim()
+              : "General adult cohort",
         recruitmentMethod: typeof recruitmentMethod === "string" && recruitmentMethod.trim() ? recruitmentMethod.trim() : "Tinat verified cohort",
         containsSensitiveTopics: Boolean(containsSensitiveTopics),
         involvesMinors: false,
@@ -559,7 +577,10 @@ export async function POST(request: Request) {
         rewardCredits: finalRewardCredits,
         participantTarget: parsedParticipantTarget,
         collectorsNeeded: parsedCollectorsNeeded,
-        collectorPayType: parsedCollectorPayRateCents > 0 ? validCollectorPayType : null,
+        collectorPayType:
+          parsedCollectorsNeeded > 0 && (parsedCollectorPayRateCents > 0 || isDraftSave)
+            ? validCollectorPayType
+            : null,
         collectorPayRateCents: parsedCollectorPayRateCents,
         budgetCredits: finalCreditBudget,
         creditsPaid: 0,
@@ -608,7 +629,7 @@ export async function POST(request: Request) {
                     : Array.isArray(question.optionImages) && typeof question.optionImages[optionIndex] === "string" && question.optionImages[optionIndex].startsWith("data:image/")
                       ? question.optionImages[optionIndex]
                       : null,
-                }))
+              })).filter((option) => option.text)
               : [],
           },
           rows: {
@@ -617,7 +638,7 @@ export async function POST(request: Request) {
                   text: row.trim(),
                   value: row.trim(),
                   order: rowIndex,
-                }))
+              })).filter((row) => row.text)
               : [],
           },
         })
@@ -664,14 +685,16 @@ if (Boolean(isPrivate) && Array.isArray(assignedParticipants) && assignedPartici
       });
 
       // Send invitations notifications to assigned participants
-      await prisma.notification.createMany({
-        data: matchedUsers.map((u) => ({
-          userId: u.id,
-          title: "Private Study Invitation",
-          message: `You have been assigned to private research study: "${title.trim()}". You can now access and participate in it.`,
-          linkUrl: `/participant/studies/${study.id}`,
-        })),
-      }).catch(() => {});
+      if (!isDraftSave) {
+        await prisma.notification.createMany({
+          data: matchedUsers.map((u) => ({
+            userId: u.id,
+            title: "Private Study Invitation",
+            message: `You have been assigned to private research study: "${studyTitle}". You can now access and participate in it.`,
+            linkUrl: `/participant/studies/${study.id}`,
+          })),
+        }).catch(() => {});
+      }
     }
   }
 }
@@ -679,7 +702,7 @@ if (Boolean(isPrivate) && Array.isArray(assignedParticipants) && assignedPartici
 await logActivity({
   userId: user.id,
   action: "STUDY_CREATED",
-  description: `Study "${title.trim()}" created`,
+  description: `${isDraftSave ? "Saved draft study" : "Created study"} "${studyTitle}"`,
   resourceId: study.id,
   resourceType: "Study",
 });

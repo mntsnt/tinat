@@ -9,6 +9,8 @@ import { jsonError } from "@/lib/validation";
 import { logActivity } from "@/lib/activityLog";
 import { isTinatFormRecord } from "@/lib/forms/classification";
 import { recordPublicStudyPublication } from "@/lib/platformEmailNotifications";
+import { QuestionType } from "@/generated/prisma/client";
+import { isStudyBannerTheme } from "@/lib/studyBanners";
 
 export async function GET(
   req: Request,
@@ -20,7 +22,10 @@ export async function GET(
       where: { id },
       include: {
         questions: {
-          include: { options: { orderBy: { order: "asc" } } },
+          include: {
+            options: { orderBy: { order: "asc" } },
+            rows: { orderBy: { order: "asc" } },
+          },
           orderBy: { order: "asc" },
         },
         _count: {
@@ -31,6 +36,11 @@ export async function GET(
 
     if (!study || isTinatFormRecord(study)) {
       return jsonError("Study not found", 404);
+    }
+
+    if (study.status === "DRAFT") {
+      const auth = await requireStudyOwnerOrAdmin(id, req);
+      if (!auth.ok) return auth.response;
     }
 
     return NextResponse.json({ study });
@@ -50,16 +60,75 @@ export async function PATCH(
     if (!auth.ok) return auth.response;
 
     const body = await req.json();
-    const updateData: any = {};
+    const existingStudy = await prisma.study.findUnique({
+      where: { id },
+      select: {
+        status: true,
+        _count: { select: { responses: true } },
+      },
+    });
+    if (!existingStudy) return jsonError("Study not found", 404);
 
-    if (body.title !== undefined && typeof body.title === "string" && body.title.trim()) {
-      updateData.title = body.title.trim();
+    if (body.questions !== undefined && !Array.isArray(body.questions)) {
+      return jsonError("Invalid question data", 400);
+    }
+    if (Array.isArray(body.questions)) {
+      if (existingStudy.status !== "DRAFT") {
+        return jsonError("Questions can only be edited while a study is a draft", 409);
+      }
+      if (existingStudy._count.responses > 0) {
+        return jsonError("Questions cannot be changed after responses have been collected", 409);
+      }
+      for (const question of body.questions) {
+        if (
+          !question ||
+          typeof question !== "object" ||
+          typeof question.text !== "string" ||
+          !Object.values(QuestionType).includes(question.type)
+        ) {
+          return jsonError("Invalid question data", 400);
+        }
+        if (
+          (question.options !== undefined && !Array.isArray(question.options)) ||
+          (question.rows !== undefined && !Array.isArray(question.rows))
+        ) {
+          return jsonError("Invalid question options or rows", 400);
+        }
+        if (
+          (Array.isArray(question.options) && question.options.some((option: unknown) => typeof option !== "string")) ||
+          (Array.isArray(question.rows) && question.rows.some((row: unknown) => typeof row !== "string"))
+        ) {
+          return jsonError("Invalid question options or rows", 400);
+        }
+      }
+    }
+
+    const updateData: any = {};
+    if (body.title !== undefined && typeof body.title === "string") {
+      const trimmedTitle = body.title.trim();
+      if (trimmedTitle) {
+        updateData.title = trimmedTitle;
+      } else if (body.saveAsDraft === true && existingStudy.status === "DRAFT") {
+        updateData.title = "Untitled study";
+      }
     }
     if (body.description !== undefined) {
       updateData.description = body.description ? String(body.description).trim() : null;
     }
     if (body.objective !== undefined) {
       updateData.objective = body.objective ? String(body.objective).trim() : null;
+    }
+    if (body.populationDescription !== undefined) {
+      updateData.populationDescription = body.populationDescription ? String(body.populationDescription).trim() : null;
+    }
+    if (body.recruitmentMethod !== undefined) {
+      updateData.recruitmentMethod = body.recruitmentMethod ? String(body.recruitmentMethod).trim() : null;
+    }
+    if (body.containsSensitiveTopics !== undefined) {
+      updateData.containsSensitiveTopics = Boolean(body.containsSensitiveTopics);
+    }
+    if (body.safetyProtocolText !== undefined) {
+      updateData.safetyProtocolText = body.safetyProtocolText ? String(body.safetyProtocolText).trim() : null;
     }
     if (body.category !== undefined) {
       updateData.category = body.category ? String(body.category).trim() : null;
@@ -75,8 +144,26 @@ export async function PATCH(
     }
     if (body.participantTarget !== undefined) {
       const target = Number(body.participantTarget);
-      if (!isNaN(target) && target >= 0) {
-        updateData.participantTarget = target;
+      if (!Number.isInteger(target) || target < 0) return jsonError("Participant target must be a non-negative integer", 400);
+      updateData.participantTarget = target;
+    }
+    if (body.collectorsNeeded !== undefined) {
+      const collectors = Number(body.collectorsNeeded);
+      if (!Number.isSafeInteger(collectors) || collectors < 0) return jsonError("Collector count must be a non-negative integer", 400);
+      updateData.collectorsNeeded = collectors;
+    }
+    if (body.collectorPayRateCents !== undefined) {
+      const rate = Number(body.collectorPayRateCents);
+      if (!Number.isSafeInteger(rate) || rate < 0) return jsonError("Collector pay rate must be a non-negative integer", 400);
+      updateData.collectorPayRateCents = rate;
+    }
+    if (body.collectorPayType !== undefined) {
+      if (body.collectorPayType === "FIXED" || body.collectorPayType === "PER_RESPONSE") {
+        updateData.collectorPayType = body.collectorPayType;
+      } else if (body.collectorPayType === null) {
+        updateData.collectorPayType = null;
+      } else {
+        return jsonError("Invalid collector pay type", 400);
       }
     }
     if (body.isPrivate !== undefined) {
@@ -94,9 +181,56 @@ export async function PATCH(
       updateData.coverImageAspect = body.coverImageAspect;
     }
 
-    const updatedStudy = await prisma.study.update({
-      where: { id },
-      data: updateData,
+    if (body.bannerTheme !== undefined) {
+      if (!isStudyBannerTheme(body.bannerTheme)) return jsonError("Choose a valid study banner", 400);
+      updateData.bannerTheme = body.bannerTheme;
+    }
+
+    const updatedStudy = await prisma.$transaction(async (tx) => {
+      const updated = await tx.study.update({
+        where: { id },
+        data: updateData,
+      });
+
+      if (Array.isArray(body.questions)) {
+        await tx.question.deleteMany({ where: { studyId: id } });
+        for (const [index, question] of body.questions.entries()) {
+          await tx.question.create({
+            data: {
+              studyId: id,
+              text: question.text.trim(),
+              type: question.type,
+              required: question.required !== false,
+              order: index,
+              imageUrl: typeof question.imageUrl === "string" && question.imageUrl.startsWith("data:image/") ? question.imageUrl : null,
+              imageAspect: ["16:9", "1:1", "4:3", "3:4"].includes(question.imageAspect) ? question.imageAspect : "4:3",
+              scaleMin: Number.isSafeInteger(question.scaleMin) ? question.scaleMin : null,
+              scaleMax: Number.isSafeInteger(question.scaleMax) ? question.scaleMax : null,
+              scaleMinLabel: typeof question.scaleMinLabel === "string" && question.scaleMinLabel.trim() ? question.scaleMinLabel.trim() : null,
+              scaleMaxLabel: typeof question.scaleMaxLabel === "string" && question.scaleMaxLabel.trim() ? question.scaleMaxLabel.trim() : null,
+              options: {
+                create: (Array.isArray(question.options) ? question.options : [])
+                  .filter((option: unknown): option is string => typeof option === "string" && Boolean(option.trim()))
+                  .map((option: string, optionIndex: number) => ({
+                    text: option.trim(),
+                    value: option.trim(),
+                    order: optionIndex,
+                  })),
+              },
+              rows: {
+                create: (Array.isArray(question.rows) ? question.rows : [])
+                  .filter((row: unknown): row is string => typeof row === "string" && Boolean(row.trim()))
+                  .map((row: string, rowIndex: number) => ({
+                    text: row.trim(),
+                    value: row.trim(),
+                    order: rowIndex,
+                  })),
+              },
+            },
+          });
+        }
+      }
+      return updated;
     });
 
     await logActivity({

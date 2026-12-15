@@ -73,6 +73,7 @@ function CreateStudyForm() {
   const literatureArxiv = searchParams.get("literatureArxiv");
   const literatureAuthors = searchParams.get("literatureAuthors");
   const literatureAbstract = searchParams.get("literatureAbstract");
+  const draftId = searchParams.get("draftId");
 
   const [category, setCategory] = useState<HealthCategory>("Public Health");
   const [title, setTitle] = useState("");
@@ -125,6 +126,8 @@ function CreateStudyForm() {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [loadingDraft, setLoadingDraft] = useState(false);
+  const [draftLoaded, setDraftLoaded] = useState(false);
   const [faydaVerified, setFaydaVerified] = useState<boolean | null>(null);
 
   interface AttachedLiterature {
@@ -178,6 +181,83 @@ function CreateStudyForm() {
       .then((data) => setFaydaVerified(Boolean(data.faydaVerified)))
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (!draftId) return;
+    let cancelled = false;
+
+    async function loadDraft() {
+      setLoadingDraft(true);
+      setDraftLoaded(false);
+      setError("");
+      try {
+        const response = await fetch(`/api/studies/${draftId}`);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to load this study draft.");
+        const study = data.study;
+        if (study.status !== "DRAFT") throw new Error("Only study drafts can be continued here.");
+
+        if (cancelled) return;
+        setDraftLoaded(true);
+        setTitle(study.title || "");
+        setDescription(study.description || "");
+        setObjective(study.objective || "");
+        setTargetPopulation(study.targetPopulation || "");
+        setPopulationDescription(study.populationDescription || "");
+        setRecruitmentMethod(study.recruitmentMethod || "");
+        setContainsSensitiveTopics(Boolean(study.containsSensitiveTopics));
+        setInvolvesMinors(Boolean(study.involvesMinors));
+        setSafetyProtocolText(study.safetyProtocolText || "");
+        setEstimatedMinutes(Number(study.estimatedMinutes) || 5);
+        setBannerTheme(study.bannerTheme as StudyBannerTheme);
+        setCoverImageUrl(study.coverImageUrl || null);
+        if (["16:9", "1:1", "4:3", "3:4"].includes(study.coverImageAspect)) {
+          setCoverImageAspect(study.coverImageAspect);
+        }
+        const savedCategory = HEALTH_CATEGORIES.find((value) => value === study.category);
+        if (savedCategory) setCategory(savedCategory);
+        setParticipantTarget(Number(study.participantTarget) || 0);
+        setCollectorsNeeded(Number(study.collectorsNeeded) || 0);
+        setFieldMode(
+          Number(study.collectorsNeeded) > 0
+            ? study.collectorPayType
+              ? "PAID"
+              : "FREE"
+            : "NONE"
+        );
+        if (study.collectorPayType === "FIXED" || study.collectorPayType === "PER_RESPONSE") {
+          setCollectorPayType(study.collectorPayType);
+        }
+        setCollectorPayRate(((Number(study.collectorPayRateCents) || 0) / 100).toFixed(2));
+        setIsPrivate(Boolean(study.isPrivate));
+        setPublishImmediately(false);
+        setQuestions(
+          (study.questions || []).map((question: any) => ({
+            text: question.text || "",
+            type: question.type || "SHORT_TEXT",
+            required: question.required !== false,
+            options: (question.options || []).map((option: { text: string }) => option.text),
+            rows: (question.rows || []).map((row: { text: string }) => row.text),
+            scaleMin: question.scaleMin ?? undefined,
+            scaleMax: question.scaleMax ?? undefined,
+            scaleMinLabel: question.scaleMinLabel || undefined,
+            scaleMaxLabel: question.scaleMaxLabel || undefined,
+          }))
+        );
+      } catch (loadError) {
+        if (!cancelled) {
+          setError(loadError instanceof Error ? loadError.message : "Unable to load this study draft.");
+        }
+      } finally {
+        if (!cancelled) setLoadingDraft(false);
+      }
+    }
+
+    void loadDraft();
+    return () => {
+      cancelled = true;
+    };
+  }, [draftId]);
 
   async function handleSearchLiterature(e?: React.FormEvent) {
     if (e) e.preventDefault();
@@ -288,19 +368,20 @@ function CreateStudyForm() {
     setQuestions(updated);
   }
 
-  async function handleSubmit() {
+  async function handleSubmit(saveAsDraft = false) {
+    const savingDraft = saveAsDraft || Boolean(draftId);
     setError("");
 
-    if (!title.trim()) return setError("Please enter a study title.");
-    if (!category) return setError("Please select a health research category.");
-    if (participantTarget <= 0) {
+    if (!savingDraft && !title.trim()) return setError("Please enter a study title.");
+    if (!savingDraft && !category) return setError("Please select a health research category.");
+    if (!savingDraft && participantTarget <= 0) {
       return setError("Participant target must be at least 1.");
     }
-    if (fieldMode === "FREE") {
+    if (!savingDraft && fieldMode === "FREE") {
       if (collectorsNeeded <= 0) {
         return setError("Please specify how many volunteer field collectors you need (at least 1).");
       }
-    } else if (fieldMode === "PAID") {
+    } else if (!savingDraft && fieldMode === "PAID") {
       if (collectorsNeeded <= 0) {
         return setError("Please specify how many paid field collectors you need (at least 1).");
       }
@@ -313,11 +394,11 @@ function CreateStudyForm() {
         return setError("Set a valid positive ETB payment rate for the requested paid collectors.");
       }
     }
-    if (questions.some((q) => !q.text.trim())) {
+    if (!savingDraft && questions.some((q) => !q.text.trim())) {
       return setError("Every question must contain question text.");
     }
 
-    for (const q of questions) {
+    for (const q of savingDraft ? [] : questions) {
       if (["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN", "MULTIPLE_CHOICE_GRID", "CHECKBOX_GRID"].includes(q.type)) {
         if (q.options.length === 0 || q.options.some((o) => !o.trim())) {
           return setError(`Please add valid options/columns for "${q.text}".`);
@@ -335,7 +416,7 @@ function CreateStudyForm() {
       }
     }
 
-    if (publishImmediately && faydaVerified === false) {
+    if (!savingDraft && publishImmediately && faydaVerified === false) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return setError(
         "You must verify your identity with your Ethiopian Fayda National ID in Settings before publishing a research study."
@@ -356,8 +437,8 @@ function CreateStudyForm() {
         }
       }
 
-      const response = await fetch("/api/studies", {
-        method: "POST",
+      const response = await fetch(draftId ? `/api/studies/${draftId}` : "/api/studies", {
+        method: draftId ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title,
@@ -384,7 +465,8 @@ function CreateStudyForm() {
           budgetCredits: 0,
           questions,
           tags: finalTags,
-          publishImmediately,
+          publishImmediately: savingDraft ? false : publishImmediately,
+          saveAsDraft: savingDraft,
           isPrivate,
           assignedParticipants: isPrivate ? assignedParticipants : [],
         }),
@@ -458,6 +540,11 @@ function CreateStudyForm() {
         <div className="rounded-lg bg-destructive/10 border border-destructive/20 p-4 mb-8 text-destructive text-sm font-medium flex items-center gap-3">
           <AlertCircle className="w-5 h-5 shrink-0" />
           <span>{error}</span>
+        </div>
+      )}
+      {draftId && (
+        <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-4 mb-8 text-sm text-foreground">
+          {loadingDraft ? "Loading your saved study draft..." : "You are editing a saved draft. It remains private until it completes review."}
         </div>
       )}
 
@@ -1024,7 +1111,7 @@ function CreateStudyForm() {
                   )}
                 </div>
 
-                <div className="rounded-md border border-border bg-muted/20 p-3.5 space-y-2">
+                {!draftId && <div className="rounded-md border border-border bg-muted/20 p-3.5 space-y-2">
                   <label className="flex items-center gap-2.5 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1039,7 +1126,7 @@ function CreateStudyForm() {
                   <p className="text-xs text-muted-foreground pl-6.5">
                     If unchecked, the study is saved as a Draft so you can review before activating.
                   </p>
-                </div>
+                </div>}
               </div>
             </div>
           </CardContent>
@@ -1557,11 +1644,27 @@ function CreateStudyForm() {
           </div>
         </div>
 
-        <div className="flex justify-end pt-6 border-t border-border">
-          <Button size="lg" onClick={handleSubmit} isLoading={loading} disabled={involvesMinors || loading} className="px-8">
-            {publishImmediately
-              ? "Publish Health Study"
-              : "Create Study"}
+        <div className="flex flex-col-reverse gap-3 pt-6 border-t border-border sm:flex-row sm:justify-end">
+          {!draftId && (
+            <Button
+              type="button"
+              size="lg"
+              variant="outline"
+              onClick={() => handleSubmit(true)}
+              disabled={involvesMinors || loading || loadingDraft || (Boolean(draftId) && !draftLoaded)}
+              className="px-8"
+            >
+              Save as Draft
+            </Button>
+          )}
+          <Button
+            size="lg"
+            onClick={() => handleSubmit(Boolean(draftId))}
+            isLoading={loading}
+            disabled={involvesMinors || loading || loadingDraft || (Boolean(draftId) && !draftLoaded)}
+            className="px-8"
+          >
+            {draftId ? "Save Draft Changes" : publishImmediately ? "Publish Health Study" : "Create Study"}
           </Button>
         </div>
       </div>

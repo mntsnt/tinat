@@ -264,6 +264,7 @@ export default function FormsDashboardPage() {
           {filteredForms.map((form) => {
             const isCopied = copiedId === form.id;
             const isActive = form.status === "ACTIVE";
+            const isDraft = form.status === "DRAFT";
 
             return (
               <Card
@@ -285,16 +286,20 @@ export default function FormsDashboardPage() {
                 )}
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <button
-                      onClick={() => handleToggleStatus(form)}
-                      disabled={togglingId === form.id}
-                      className="cursor-pointer"
-                      title={isActive ? "Click to pause responses" : "Click to accept responses"}
-                    >
-                      <Badge variant={isActive ? "success" : "secondary"}>
-                        {isActive ? "Accepting Responses" : "Paused"}
-                      </Badge>
-                    </button>
+                    {isDraft ? (
+                      <Badge variant="secondary">Draft</Badge>
+                    ) : (
+                      <button
+                        onClick={() => handleToggleStatus(form)}
+                        disabled={togglingId === form.id}
+                        className="cursor-pointer"
+                        title={isActive ? "Click to pause responses" : "Click to accept responses"}
+                      >
+                        <Badge variant={isActive ? "success" : "secondary"}>
+                          {isActive ? "Accepting Responses" : "Paused"}
+                        </Badge>
+                      </button>
+                    )}
                     <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
                       Tinat Form
                     </span>
@@ -320,6 +325,28 @@ export default function FormsDashboardPage() {
                 </CardContent>
 
                 <CardFooter className="pt-3 border-t flex flex-col gap-2">
+                  {isDraft ? (
+                    <div className="flex items-center gap-2 w-full">
+                      <Link
+                        href={`/forms/${form.id}/edit`}
+                        className={cn(buttonVariants({ variant: "outline", size: "sm" }), "flex-1 text-xs")}
+                      >
+                        Continue editing
+                      </Link>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="px-2 text-destructive hover:bg-destructive/10"
+                        onClick={() => handleDeleteForm(form.id)}
+                        disabled={deletingId === form.id}
+                        title="Delete Draft"
+                        aria-label="Delete Draft"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  ) : (
+                    <>
                   <div className="grid grid-cols-3 gap-2 w-full">
                     <Link
                       href={`/forms/${form.id}/edit`}
@@ -400,6 +427,8 @@ export default function FormsDashboardPage() {
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
                   </div>
+                    </>
+                  )}
                 </CardFooter>
               </Card>
             );

@@ -42,17 +42,27 @@ export async function POST(req: Request) {
 
     const body = await req.json();
     const { title, description, questions, coverImageUrl, coverImageAspect } = body;
+    const saveAsDraft = body.saveAsDraft === true;
 
-    if (!title || typeof title !== "string" || !title.trim()) {
+    if (!saveAsDraft && (typeof title !== "string" || !title.trim())) {
       return NextResponse.json({ error: "Form title is required." }, { status: 400 });
     }
 
-    if (!Array.isArray(questions) || questions.length === 0) {
+    if (questions !== undefined && !Array.isArray(questions)) {
+      return NextResponse.json({ error: "Invalid form questions." }, { status: 400 });
+    }
+
+    const formQuestions = Array.isArray(questions) ? questions : [];
+
+    if (!saveAsDraft && formQuestions.length === 0) {
       return NextResponse.json({ error: "Please add at least one question to your form." }, { status: 400 });
     }
 
-    for (const q of questions) {
-      if (!q.text || typeof q.text !== "string" || !q.text.trim()) {
+    for (const q of formQuestions) {
+      if (!q || typeof q !== "object" || typeof q.text !== "string") {
+        return NextResponse.json({ error: "Invalid question data." }, { status: 400 });
+      }
+      if (!saveAsDraft && !q.text.trim()) {
         return NextResponse.json({ error: "Every question must have question text." }, { status: 400 });
       }
     }
@@ -69,9 +79,28 @@ export async function POST(req: Request) {
       "LINEAR_SCALE",
     ]);
 
+    for (const q of formQuestions) {
+      if (
+        (q.type !== undefined && (typeof q.type !== "string" || !validQuestionTypes.has(q.type))) ||
+        (q.options !== undefined && !Array.isArray(q.options)) ||
+        (Array.isArray(q.options) && q.options.some((option: unknown) => typeof option !== "string"))
+      ) {
+        return NextResponse.json({ error: "Invalid question data." }, { status: 400 });
+      }
+      if (
+        !saveAsDraft &&
+        ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN"].includes(q.type) &&
+        (!Array.isArray(q.options) ||
+          q.options.length === 0 ||
+          q.options.some((option: unknown) => typeof option !== "string" || !option.trim()))
+      ) {
+        return NextResponse.json({ error: "Every choice question needs at least one completed option." }, { status: 400 });
+      }
+    }
+
     const form = await prisma.study.create({
       data: {
-        title: title.trim(),
+        title: typeof title === "string" && title.trim() ? title.trim() : "Untitled Form",
         description: typeof description === "string" && description.trim() ? description.trim() : null,
         coverImageUrl:
           typeof coverImageUrl === "string" &&
@@ -80,7 +109,7 @@ export async function POST(req: Request) {
             : null,
         coverImageAspect: ["16:9", "1:1", "4:3", "3:4"].includes(coverImageAspect) ? coverImageAspect : "16:9",
         bannerTheme: "canopy",
-        status: "ACTIVE", // Forms are immediately active via private link
+        status: saveAsDraft ? "DRAFT" : "ACTIVE",
         isPrivate: true,
         studyType: "SURVEY",
         fundingType: "FREE",
@@ -98,7 +127,7 @@ export async function POST(req: Request) {
         ethicsExempt: true,
         ethicsExemptionReason: "Tinat Form: Private link-only form",
         questions: {
-          create: questions.map((q: any, idx: number) => {
+          create: formQuestions.map((q: any, idx: number) => {
             const rawType = typeof q.type === "string" ? q.type.trim() : "SHORT_TEXT";
             const qType = validQuestionTypes.has(rawType) ? (rawType as QuestionType) : "SHORT_TEXT";
 
@@ -155,7 +184,7 @@ export async function POST(req: Request) {
     await logActivity({
       userId: user.id,
       action: "STUDY_CREATED",
-      description: `Created Tinat Form "${form.title}"`,
+      description: `${saveAsDraft ? "Saved draft Tinat Form" : "Created Tinat Form"} "${form.title}"`,
       resourceId: form.id,
       resourceType: "Study",
     });

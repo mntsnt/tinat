@@ -119,8 +119,13 @@ export default async function ResearcherStudiesPage() {
                 </div>
               </CardContent>
               <CardFooter className="mt-auto border-t border-border pt-3">
-                <ButtonLink href={`/researcher/studies/${study.id}`} variant="ghost" size="sm" className="w-full justify-between">
-                  Open study <ArrowRight className="w-3.5 h-3.5" />
+                <ButtonLink
+                  href={study.status === "DRAFT" ? `/researcher/studies/new?draftId=${study.id}` : `/researcher/studies/${study.id}`}
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-between"
+                >
+                  {study.status === "DRAFT" ? "Continue editing" : "Open study"} <ArrowRight className="w-3.5 h-3.5" />
                 </ButtonLink>
               </CardFooter>
             </Card>

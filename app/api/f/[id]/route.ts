@@ -35,7 +35,7 @@ export async function GET(
       },
     });
 
-    if (!form || !isTinatFormRecord(form)) {
+    if (!form || !isTinatFormRecord(form) || form.status === "DRAFT") {
       return NextResponse.json({ error: "Form not found" }, { status: 404 });
     }
 

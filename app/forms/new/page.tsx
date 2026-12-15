@@ -84,6 +84,7 @@ export default function NewFormPage() {
 
   const [activeQuestionId, setActiveQuestionId] = useState<string>("q_1");
   const [saving, setSaving] = useState(false);
+  const [savingDraft, setSavingDraft] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [createdFormId, setCreatedFormId] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -192,24 +193,27 @@ export default function NewFormPage() {
     );
   }
 
-  async function handlePublish() {
+  async function handlePublish(saveAsDraft = false) {
     setError(null);
 
-    if (!title.trim()) {
+    if (!saveAsDraft && !title.trim()) {
       setError("Please provide a title for your form.");
       return;
     }
 
-    for (let i = 0; i < questions.length; i++) {
-      if (!questions[i].text.trim()) {
-        setError(`Question #${i + 1} is empty. Please enter question text.`);
-        setActiveQuestionId(questions[i].id);
-        return;
+    if (!saveAsDraft) {
+      for (let i = 0; i < questions.length; i++) {
+        if (!questions[i].text.trim()) {
+          setError(`Question #${i + 1} is empty. Please enter question text.`);
+          setActiveQuestionId(questions[i].id);
+          return;
+        }
       }
     }
 
     try {
       setSaving(true);
+      setSavingDraft(saveAsDraft);
       const payload = {
         title: title.trim(),
         description: description.trim() || null,
@@ -218,7 +222,7 @@ export default function NewFormPage() {
         questions: questions.map((q) => {
           const isChoice = ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN"].includes(q.type);
           let options = isChoice ? q.options.map((opt) => opt.trim()).filter(Boolean) : [];
-          if (isChoice && options.length === 0) {
+          if (!saveAsDraft && isChoice && options.length === 0) {
             options = ["Option 1", "Option 2"];
           }
           if (q.type === "YES_NO") {
@@ -243,7 +247,7 @@ export default function NewFormPage() {
       const res = await fetch("/api/forms", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, saveAsDraft }),
       });
 
       const data = await res.json();
@@ -252,7 +256,11 @@ export default function NewFormPage() {
         throw new Error(data.error || "Failed to create form");
       }
 
-      setCreatedFormId(data.form.id);
+      if (saveAsDraft) {
+        router.push(`/forms/${data.form.id}/edit`);
+      } else {
+        setCreatedFormId(data.form.id);
+      }
     } catch (err: any) {
       setError(err.message || "Failed to publish form.");
       if (typeof window !== "undefined") {
@@ -260,6 +268,7 @@ export default function NewFormPage() {
       }
     } finally {
       setSaving(false);
+      setSavingDraft(false);
     }
   }
 
@@ -286,12 +295,19 @@ export default function NewFormPage() {
 
         <div className="flex items-center gap-2">
           <Button
-            onClick={handlePublish}
+            variant="outline"
+            onClick={() => handlePublish(true)}
+            disabled={saving}
+          >
+            {savingDraft ? "Saving draft..." : "Save Draft"}
+          </Button>
+          <Button
+            onClick={() => handlePublish()}
             disabled={saving}
             className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium shadow-sm flex items-center gap-1.5"
           >
             <Share2 className="h-4 w-4" />
-            {saving ? "Publishing..." : "Publish & Share"}
+            {saving && !savingDraft ? "Publishing..." : "Publish & Share"}
           </Button>
         </div>
       </div>
@@ -603,12 +619,20 @@ export default function NewFormPage() {
           <span>Add Another Question</span>
         </Button>
         <Button
-          onClick={handlePublish}
+          variant="outline"
+          onClick={() => handlePublish(true)}
+          disabled={saving}
+          className="px-8 py-5 rounded-sm w-full sm:w-auto"
+        >
+          <span>{savingDraft ? "Saving draft..." : "Save Draft"}</span>
+        </Button>
+        <Button
+          onClick={() => handlePublish()}
           disabled={saving}
           className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-8 py-5 rounded-sm shadow-sm flex items-center gap-2 w-full sm:w-auto"
         >
           <Share2 className="h-4 w-4" />
-          <span>{saving ? "Publishing..." : "Publish & Share Form"}</span>
+          <span>{saving && !savingDraft ? "Publishing..." : "Publish & Share Form"}</span>
         </Button>
       </div>
 

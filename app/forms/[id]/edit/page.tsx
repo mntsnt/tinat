@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, Save } from "lucide-react";
+import { ArrowLeft, Plus, Save, Trash2 } from "lucide-react";
 import { Button, ButtonLink } from "../../../components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
@@ -29,9 +29,11 @@ export default function EditFormPage() {
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(null);
   const [coverImageAspect, setCoverImageAspect] = useState<"16:9" | "1:1" | "4:3" | "3:4">("16:9");
   const [questions, setQuestions] = useState<EditableQuestion[]>([]);
+  const [formStatus, setFormStatus] = useState("DRAFT");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
     async function load() {
@@ -43,6 +45,7 @@ export default function EditFormPage() {
         return;
       }
       const form = data.form;
+      setFormStatus(form.status);
       setTitle(form.title || "");
       setDescription(form.description || "");
       setCoverImageUrl(form.coverImageUrl || null);
@@ -65,12 +68,23 @@ export default function EditFormPage() {
     void load();
   }, [params.id]);
 
-  async function save() {
+  async function save(saveAsDraft = false, publish = false) {
     setSaving(true);
     setError("");
+    setSuccessMessage("");
     try {
-      if (!title.trim()) throw new Error("Form title is required.");
-      if (questions.some((question) => !question.text.trim())) throw new Error("Every question requires text.");
+      if (!saveAsDraft && !title.trim()) throw new Error("Form title is required.");
+      if (!saveAsDraft && questions.length === 0) throw new Error("Add at least one question.");
+      if (!saveAsDraft && questions.some((question) => !question.text.trim())) throw new Error("Every question requires text.");
+      if (
+        !saveAsDraft &&
+        questions.some((question) =>
+          ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN"].includes(question.type) &&
+          (question.options.length === 0 || question.options.some((option) => !option.text.trim()))
+        )
+      ) {
+        throw new Error("Every choice question needs at least one completed option.");
+      }
       const response = await fetch(`/api/forms/${params.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -79,6 +93,8 @@ export default function EditFormPage() {
           description,
           coverImageUrl,
           coverImageAspect,
+          saveAsDraft,
+          ...(publish ? { status: "ACTIVE" } : {}),
           questions: questions.map((question) => ({
             text: question.text,
             type: question.type,
@@ -96,7 +112,14 @@ export default function EditFormPage() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Failed to save form.");
-      router.push(`/forms/${params.id}/responses`);
+      if (publish) {
+        setFormStatus("ACTIVE");
+        router.push(`/forms/${params.id}/responses`);
+      } else if (saveAsDraft) {
+        setSuccessMessage("Draft saved. Only you can access it until you publish.");
+      } else {
+        router.push(`/forms/${params.id}/responses`);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to save form.");
     } finally {
@@ -104,17 +127,37 @@ export default function EditFormPage() {
     }
   }
 
+  function addQuestion() {
+    setQuestions((previous) => [
+      ...previous,
+      {
+        id: `new_${Date.now()}`,
+        text: "",
+        type: "SHORT_TEXT",
+        required: false,
+        options: [],
+      },
+    ]);
+  }
+
   if (loading) return <div className="px-4 py-20 text-center text-muted-foreground">Loading form editor...</div>;
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-8 md:px-8">
-      <ButtonLink href={`/forms/${params.id}/responses`} variant="ghost" className="mb-6 gap-2">
-        <ArrowLeft className="h-4 w-4" /> Back to responses
+      <ButtonLink
+        href={formStatus === "DRAFT" ? "/forms" : `/forms/${params.id}/responses`}
+        variant="ghost"
+        className="mb-6 gap-2"
+      >
+        <ArrowLeft className="h-4 w-4" /> {formStatus === "DRAFT" ? "Back to forms" : "Back to responses"}
       </ButtonLink>
       <Card>
-        <CardHeader><CardTitle>Edit form</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle>{formStatus === "DRAFT" ? "Continue editing draft" : "Edit form"}</CardTitle>
+        </CardHeader>
         <CardContent className="space-y-5">
           {error && <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">{error}</p>}
+          {successMessage && <p role="status" className="rounded-md border border-emerald-500/30 bg-emerald-500/5 px-3 py-2 text-sm text-emerald-700">{successMessage}</p>}
           <label className="block">
             <span className="mb-1.5 block text-xs font-semibold">Form title</span>
             <input value={title} onChange={(event) => setTitle(event.target.value)} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
@@ -135,10 +178,28 @@ export default function EditFormPage() {
                 <p className="mb-2 text-xs font-bold text-primary">QUESTION {index + 1}</p>
                 <input value={question.text} onChange={(event) => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, text: event.target.value } : item))} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
                 <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <select value={question.type} onChange={(event) => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, type: event.target.value } : item))} className="rounded-md border border-border bg-background px-2 py-1.5 text-xs">
+                  <select value={question.type} onChange={(event) => setQuestions((prev) => prev.map((item) => {
+                    if (item.id !== question.id) return item;
+                    const type = event.target.value;
+                    const hasOptions = ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN"].includes(type);
+                    return {
+                      ...item,
+                      type,
+                      options: hasOptions ? (item.options.length > 0 ? item.options : [{ text: "Option 1" }]) : [],
+                    };
+                  }))} className="rounded-md border border-border bg-background px-2 py-1.5 text-xs">
                     {["SHORT_TEXT", "LONG_TEXT", "SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN", "LINEAR_SCALE", "YES_NO", "DATE", "NUMBER"].map((type) => <option key={type} value={type}>{type}</option>)}
                   </select>
                   <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={question.required} onChange={(event) => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, required: event.target.checked } : item))} /> Required</label>
+                  {formStatus === "DRAFT" && (
+                    <button
+                      type="button"
+                      onClick={() => setQuestions((prev) => prev.filter((item) => item.id !== question.id))}
+                      className="inline-flex items-center gap-1 text-xs text-destructive"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" /> Remove
+                    </button>
+                  )}
                 </div>
                 {["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN"].includes(question.type) && (
                   <div className="mt-3 space-y-2">
@@ -150,12 +211,41 @@ export default function EditFormPage() {
                         className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
                       />
                     ))}
+                    {formStatus === "DRAFT" && (
+                      <button
+                        type="button"
+                        onClick={() => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, options: [...item.options, { text: "" }] } : item))}
+                        className="inline-flex items-center gap-1 text-xs text-primary"
+                      >
+                        <Plus className="h-3.5 w-3.5" /> Add option
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
             ))}
           </div>
-          <Button onClick={save} disabled={saving} className="gap-2"><Save className="h-4 w-4" /> {saving ? "Saving..." : "Save changes"}</Button>
+          {formStatus === "DRAFT" && (
+            <Button variant="outline" onClick={addQuestion} disabled={saving} className="gap-2">
+              <Plus className="h-4 w-4" /> Add question
+            </Button>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {formStatus === "DRAFT" ? (
+              <>
+                <Button variant="outline" onClick={() => save(true)} disabled={saving} className="gap-2">
+                  <Save className="h-4 w-4" /> {saving ? "Saving..." : "Save draft"}
+                </Button>
+                <Button onClick={() => save(false, true)} disabled={saving} className="gap-2">
+                  <Save className="h-4 w-4" /> {saving ? "Publishing..." : "Publish form"}
+                </Button>
+              </>
+            ) : (
+              <Button onClick={() => save()} disabled={saving} className="gap-2">
+                <Save className="h-4 w-4" /> {saving ? "Saving..." : "Save changes"}
+              </Button>
+            )}
+          </div>
         </CardContent>
       </Card>
     </div>

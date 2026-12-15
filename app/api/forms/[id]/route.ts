@@ -64,6 +64,12 @@ export async function PATCH(
 
     const existingForm = await prisma.study.findUnique({
       where: { id },
+      include: {
+        questions: {
+          include: { options: { orderBy: { order: "asc" } } },
+          orderBy: { order: "asc" },
+        },
+      },
     });
 
     if (!existingForm || !isTinatFormRecord(existingForm)) {
@@ -74,9 +80,80 @@ export async function PATCH(
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
+    const saveAsDraft =
+      body.saveAsDraft === true &&
+      existingForm.status === "DRAFT" &&
+      (body.status === undefined || body.status === "DRAFT");
+    if (body.questions !== undefined && !Array.isArray(body.questions)) {
+      return NextResponse.json({ error: "Invalid form questions." }, { status: 400 });
+    }
+
+    const questions = Array.isArray(body.questions) ? body.questions : existingForm.questions;
+    const title = typeof body.title === "string" ? body.title.trim() : existingForm.title;
+    const validQuestionTypes = new Set([
+      "SHORT_TEXT",
+      "LONG_TEXT",
+      "SINGLE_CHOICE",
+      "MULTIPLE_CHOICE",
+      "NUMBER",
+      "YES_NO",
+      "DATE",
+      "DROPDOWN",
+      "LINEAR_SCALE",
+    ]);
+
+    if (!saveAsDraft) {
+      if (!title) {
+        return NextResponse.json({ error: "Form title is required." }, { status: 400 });
+      }
+      if (questions.length === 0) {
+        return NextResponse.json({ error: "Please add at least one question to your form." }, { status: 400 });
+      }
+    }
+
+    for (const question of questions) {
+      if (
+        !question ||
+        typeof question !== "object" ||
+        typeof question.text !== "string" ||
+        !validQuestionTypes.has(question.type)
+      ) {
+        return NextResponse.json({ error: "Invalid question data." }, { status: 400 });
+      }
+      if (!saveAsDraft && !question.text.trim()) {
+        return NextResponse.json({ error: "Every question must have question text." }, { status: 400 });
+      }
+      if (question.options !== undefined && !Array.isArray(question.options)) {
+        return NextResponse.json({ error: "Invalid question options." }, { status: 400 });
+      }
+      if (
+        Array.isArray(body.questions) &&
+        Array.isArray(question.options) &&
+        question.options.some((option: unknown) => typeof option !== "string")
+      ) {
+        return NextResponse.json({ error: "Invalid question options." }, { status: 400 });
+      }
+      const optionTexts = Array.isArray(question.options)
+        ? question.options.map((option: unknown) =>
+            typeof option === "string"
+              ? option
+              : option && typeof option === "object" && "text" in option && typeof option.text === "string"
+                ? option.text
+                : ""
+          )
+        : [];
+      if (
+        !saveAsDraft &&
+        ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN"].includes(question.type) &&
+        (optionTexts.length === 0 || optionTexts.some((option: string) => !option.trim()))
+      ) {
+        return NextResponse.json({ error: "Every choice question needs at least one option." }, { status: 400 });
+      }
+    }
+
     const updateData: any = {};
-    if (body.title && typeof body.title === "string") {
-      updateData.title = body.title.trim();
+    if (typeof body.title === "string") {
+      updateData.title = title || (saveAsDraft ? "Untitled Form" : title);
     }
     if (typeof body.description === "string") {
       updateData.description = body.description.trim() || null;
