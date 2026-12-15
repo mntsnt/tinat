@@ -16,6 +16,7 @@ import { GET as getPublicForm } from "../app/api/f/[id]/route";
 const createdStudyIds: string[] = [];
 let researcherId: string;
 let participantId: string;
+let collectorId: string;
 
 function getTestSecretKey() {
   const secret = process.env.AUTH_SECRET;
@@ -77,6 +78,19 @@ before(async () => {
     },
   });
   participantId = participant.id;
+
+  const collector = await prisma.user.upsert({
+    where: { email: "private-study-collector@tinat.test" },
+    update: { role: UserRole.PARTICIPANT },
+    create: {
+      email: "private-study-collector@tinat.test",
+      name: "Private Study Collector",
+      passwordHash: "$2a$10$abcdefghijklmnopqrstuvwxyz012345",
+      role: UserRole.PARTICIPANT,
+      isVerified: true,
+    },
+  });
+  collectorId = collector.id;
 });
 
 after(async () => {
@@ -175,4 +189,65 @@ test("incomplete form drafts are saved but not exposed through public form links
     })
   );
   assert.equal(strictCreate.status, 400);
+});
+
+test("private published studies are visible only to owners, assigned users, and collectors", async () => {
+  const assignedStudy = await prisma.study.create({
+    data: {
+      title: "Private assigned study access test",
+      status: "ACTIVE",
+      isPrivate: true,
+      researcherId,
+    },
+  });
+  createdStudyIds.push(assignedStudy.id);
+  await prisma.studyParticipant.create({
+    data: { studyId: assignedStudy.id, userId: participantId },
+  });
+
+  const collectorStudy = await prisma.study.create({
+    data: {
+      title: "Private collector access test",
+      status: "ACTIVE",
+      isPrivate: true,
+      researcherId,
+    },
+  });
+  createdStudyIds.push(collectorStudy.id);
+  await prisma.studyDataCollector.create({
+    data: { studyId: collectorStudy.id, userId: collectorId },
+  });
+
+  const publicStudy = await prisma.study.create({
+    data: {
+      title: "Public study access test",
+      status: "ACTIVE",
+      researcherId,
+    },
+  });
+  createdStudyIds.push(publicStudy.id);
+
+  const outsiderRead = await getStudy(
+    jsonRequest(`/api/studies/${assignedStudy.id}`, "GET", await tokenFor(collectorId)),
+    { params: Promise.resolve({ id: assignedStudy.id }) }
+  );
+  assert.equal(outsiderRead.status, 404);
+
+  const assignedRead = await getStudy(
+    jsonRequest(`/api/studies/${assignedStudy.id}`, "GET", await tokenFor(participantId)),
+    { params: Promise.resolve({ id: assignedStudy.id }) }
+  );
+  assert.equal(assignedRead.status, 200);
+
+  const collectorRead = await getStudy(
+    jsonRequest(`/api/studies/${collectorStudy.id}`, "GET", await tokenFor(collectorId)),
+    { params: Promise.resolve({ id: collectorStudy.id }) }
+  );
+  assert.equal(collectorRead.status, 200);
+
+  const publicRead = await getStudy(
+    new Request(`http://localhost:3000/api/studies/${publicStudy.id}`, { method: "GET" }),
+    { params: Promise.resolve({ id: publicStudy.id }) }
+  );
+  assert.equal(publicRead.status, 200);
 });

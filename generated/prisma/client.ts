@@ -43,10 +43,32 @@ export { Prisma }
 
 /**
  * Model User
+ * 
  */
 export type User = Prisma.UserModel
 /**
+ * Model GoogleWorkspaceConnection
+ * 
+ */
+export type GoogleWorkspaceConnection = Prisma.GoogleWorkspaceConnectionModel
+/**
+ * Model OrcidConnection
+ * 
+ */
+export type OrcidConnection = Prisma.OrcidConnectionModel
+/**
+ * Model ZoteroConnection
+ * 
+ */
+export type ZoteroConnection = Prisma.ZoteroConnectionModel
+/**
+ * Model ZoteroOAuthRequest
+ * 
+ */
+export type ZoteroOAuthRequest = Prisma.ZoteroOAuthRequestModel
+/**
  * Model PasswordResetToken
+ * 
  */
 export type PasswordResetToken = Prisma.PasswordResetTokenModel
 /**
@@ -245,6 +267,11 @@ export type ProjectNote = Prisma.ProjectNoteModel
  */
 export type ProjectLiteratureReference = Prisma.ProjectLiteratureReferenceModel
 /**
+ * Model ProjectZoteroReference
+ * 
+ */
+export type ProjectZoteroReference = Prisma.ProjectZoteroReferenceModel
+/**
  * Model ProjectDiscussion
  * 
  */
@@ -284,6 +311,11 @@ export type ProjectChatMessage = Prisma.ProjectChatMessageModel
  * 
  */
 export type ProjectLinkedStudy = Prisma.ProjectLinkedStudyModel
+/**
+ * Model ProjectGoogleDriveFolder
+ * 
+ */
+export type ProjectGoogleDriveFolder = Prisma.ProjectGoogleDriveFolderModel
 /**
  * Model ProjectOutput
  * 

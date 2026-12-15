@@ -50,6 +50,37 @@ Tinat is built around respectful participation, responsible data handling, and p
 - **AI:** Google Gemini by default, with Groq as a selectable provider
 - **Authentication:** JWT sessions, Fayda identity verification, and Google OAuth
 
+### Optional Google Drive dataset export
+
+The project export flow uses the existing Google OAuth web client, but keeps its callback separate from Google sign-in. Enable the **Google Drive API** and **Google Sheets API** in the existing Cloud project. The integration requests only `https://www.googleapis.com/auth/drive.file`; `https://googleapis.com` is not a valid OAuth scope.
+
+Add these authorized redirect URIs under **Google Auth Platform > Clients**:
+
+- Production: `https://tinat.et/api/integrations/google/callback`
+- Local development: `http://localhost:3000/api/integrations/google/callback`
+
+Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to the existing web OAuth client values, `GOOGLE_INTEGRATION_REDIRECT_URI` to the exact URI for the environment, and `GOOGLE_TOKEN_ENCRYPTION_KEY` to a base64-encoded 32-byte key. Generate a key with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` and keep it server-side; do not commit it or use a `NEXT_PUBLIC_` prefix. Apply the migration with the deployment's normal Prisma migration process before deploying the feature.
+
+Exported spreadsheets contain linked study names, question text, submission timestamps, and answer values. Exports omit account IDs and respondent codes, but free-text answers may identify participants. Researchers must follow study consent, ethics approval, and institutional rules before exporting.
+
+### Optional ORCID and Zotero connections
+
+ORCID linking uses the ORCID authorization-code flow with only the `/authenticate` scope. Tinat stores the verified ORCID iD, not the ORCID access token. Register exact callbacks with the relevant ORCID client:
+
+- Production: `https://tinat.et/api/integrations/orcid/callback`
+- Local development: `http://localhost:3000/api/integrations/orcid/callback`
+
+Set `ORCID_ENVIRONMENT` to `sandbox` or `production` to match the client credentials, then configure `ORCID_CLIENT_ID`, `ORCID_CLIENT_SECRET`, and `ORCID_REDIRECT_URI`. Test with sandbox credentials before switching to production.
+
+Zotero uses OAuth 1.0a, not OAuth 2. Register the application at [Zotero OAuth apps](https://www.zotero.org/oauth/apps) with these exact callbacks:
+
+- Production: `https://tinat.et/api/integrations/zotero/callback`
+- Local development: `http://localhost:3000/api/integrations/zotero/callback`
+
+Configure `ZOTERO_CLIENT_KEY`, `ZOTERO_CLIENT_SECRET`, and `ZOTERO_REDIRECT_URI`. The connection requests read-only access to the user's personal library; it does not request notes, group-library access, or write access. Researchers explicitly select citations to import into a project. Tinat imports citation fields only, excluding notes and attachments.
+
+Set `INTEGRATION_TOKEN_ENCRYPTION_KEY` to a server-only base64-encoded 32-byte key. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`; never use a `NEXT_PUBLIC_` prefix or commit the secret. Apply the ORCID/Zotero Prisma migration with the deployment's normal migration process before enabling these routes. Disconnecting Zotero revokes its API key; disconnecting ORCID removes the local Tinat link, and users can revoke the ORCID grant from their ORCID trusted-organizations settings.
+
 ## Run Tinat Locally
 
 ### Requirements

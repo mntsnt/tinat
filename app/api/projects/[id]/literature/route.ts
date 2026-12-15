@@ -25,16 +25,24 @@ export async function GET(
     const query = searchParams.get("q")?.trim();
 
     if (!query) {
-      const references = await prisma.projectLiteratureReference.findMany({
-        where: { projectId },
-        include: { addedBy: { select: { id: true, name: true } } },
-        orderBy: { savedAt: "desc" },
-      });
+      const [references, zoteroReferences] = await Promise.all([
+        prisma.projectLiteratureReference.findMany({
+          where: { projectId },
+          include: { addedBy: { select: { id: true, name: true } } },
+          orderBy: { savedAt: "desc" },
+        }),
+        prisma.projectZoteroReference.findMany({
+          where: { projectId },
+          include: { importedBy: { select: { id: true, name: true } } },
+          orderBy: { importedAt: "desc" },
+        }),
+      ]);
       return NextResponse.json({
         references: references.map((reference) => ({
           ...reference,
           ...getArxivPaperLinks(reference.arxivId),
         })),
+        zoteroReferences,
       });
     }
 

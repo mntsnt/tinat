@@ -470,9 +470,9 @@ export function LandingProductShowcase() {
               </nav>
               <div className="mt-auto border-t border-border pt-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background">ML</div>
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background">HB</div>
                   <div className="min-w-0">
-                    <p className="truncate text-[11px] font-semibold text-foreground">Mintesnot Leliso</p>
+                    <p className="truncate text-[11px] font-semibold text-foreground">Hana Bekele</p>
                     <p className="text-[10px] text-muted-foreground">Researcher · sample profile</p>
                   </div>
                 </div>
@@ -490,8 +490,8 @@ export function LandingProductShowcase() {
                   <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-muted-foreground sm:text-xs">{currentFeature.description}</p>
                 </div>
                 <div className="hidden shrink-0 items-center gap-2 sm:flex">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background">ML</span>
-                  <span className="text-[11px] font-medium text-foreground">Mintesnot Leliso</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background">HB</span>
+                  <span className="text-[11px] font-medium text-foreground">Hana Bekele</span>
                 </div>
               </div>
 
@@ -522,7 +522,7 @@ export function LandingProductShowcase() {
           </div>
         </div>
         <p className="mx-auto max-w-3xl text-center text-[10px] leading-relaxed text-muted-foreground">
-          This interactive preview uses sample information for Mintesnot Leliso. It is not a live account or platform data.
+          This interactive preview uses sample information for Hana Bekele. It is not a live account or platform data.
         </p>
       </div>
     </section>

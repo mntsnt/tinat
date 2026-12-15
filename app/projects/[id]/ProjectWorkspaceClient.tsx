@@ -210,6 +210,12 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
   const [auth, setAuth] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [googleDriveConnected, setGoogleDriveConnected] = useState<
+    "checking" | "connected" | "disconnected" | "error"
+  >("checking");
+  const [isExportingSheets, setIsExportingSheets] = useState(false);
+  const [spreadsheetUrl, setSpreadsheetUrl] = useState<string | null>(null);
+  const [sheetsExportError, setSheetsExportError] = useState<string | null>(null);
 
   // Active Tab
   const [activeTab, setActiveTab] = useState<
@@ -378,6 +384,31 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
   }, [projectId]);
 
   useEffect(() => {
+    if (!auth?.canAccessHealthData) return;
+
+    let active = true;
+    setGoogleDriveConnected("checking");
+    fetch("/api/integrations/google/status")
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Could not check Google connection.");
+        if (active) {
+          setGoogleDriveConnected(data.connected ? "connected" : "disconnected");
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setGoogleDriveConnected("error");
+          setSheetsExportError("Google connection status could not be checked. Try again.");
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [auth?.canAccessHealthData]);
+
+  useEffect(() => {
     const failedInvitations = Number(
       new URLSearchParams(window.location.search).get("inviteEmailsFailed")
     );
@@ -386,6 +417,19 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
         {
           message: `${failedInvitations} project invitation${failedInvitations === 1 ? "" : "s"} could not be emailed. The invitations are saved; try inviting those collaborators again when email delivery is available.`,
         }
+      );
+    }
+
+    const googleStatus = new URLSearchParams(window.location.search).get("googleIntegration");
+    if (googleStatus === "connected") {
+      setSheetsExportError(null);
+    } else if (googleStatus && googleStatus !== "cancelled") {
+      setSheetsExportError(
+        googleStatus === "configuration-error"
+          ? "Google Drive export is not configured on the server."
+          : googleStatus === "permission-denied"
+            ? "You need project data clearance to connect Google Drive for this export."
+            : "Google Drive could not be connected. Please try again."
       );
     }
   }, []);
@@ -485,6 +529,33 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       }
     } catch (e) {
       console.error(e);
+    }
+  }
+
+  async function exportDatasetToSheets() {
+    setIsExportingSheets(true);
+    setSheetsExportError(null);
+    setSpreadsheetUrl(null);
+    try {
+      const response = await fetch(`/api/projects/${projectId}/export/sheets`, {
+        method: "POST",
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (data.code === "GOOGLE_RECONNECT_REQUIRED") {
+          setGoogleDriveConnected("disconnected");
+        }
+        throw new Error(data.error || "Could not export the dataset to Google Sheets.");
+      }
+      setSpreadsheetUrl(data.spreadsheetUrl);
+    } catch (exportError) {
+      setSheetsExportError(
+        exportError instanceof Error
+          ? exportError.message
+          : "Could not export the dataset to Google Sheets."
+      );
+    } finally {
+      setIsExportingSheets(false);
     }
   }
 
@@ -2111,6 +2182,54 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 </h3>
               </div>
             </div>
+
+            {activeTab === "studies" && auth?.canAccessHealthData && (
+              <section className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-foreground">Google Sheets dataset export</h3>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Export linked study responses to a spreadsheet in your Google Drive.
+                  </p>
+                  {sheetsExportError && (
+                    <p role="alert" className="mt-2 text-xs text-destructive">
+                      {sheetsExportError}
+                    </p>
+                  )}
+                  {spreadsheetUrl && (
+                    <a
+                      href={spreadsheetUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                    >
+                      Open exported spreadsheet <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  {googleDriveConnected === "connected" ? (
+                    <button
+                      type="button"
+                      onClick={exportDatasetToSheets}
+                      disabled={isExportingSheets || !project.linkedStudies?.length}
+                      className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      {isExportingSheets ? "Exporting..." : "Export dataset to Google Sheets"}
+                    </button>
+                  ) : googleDriveConnected === "checking" ? (
+                    <span className="text-xs text-muted-foreground">Checking Google connection...</span>
+                  ) : (
+                    <a
+                      href={`/api/integrations/google/connect?projectId=${encodeURIComponent(projectId)}`}
+                      className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+                    >
+                      Connect Google Drive
+                    </a>
+                  )}
+                </div>
+              </section>
+            )}
 
             {activeTab === "records" && (
               <div className="space-y-5">

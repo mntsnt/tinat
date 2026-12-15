@@ -1750,6 +1750,126 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     researcher_other: [200, 400, 403, 404],
     collector: [200, 400, 403, 404],
     admin: [200, 400, 403, 404]
+  },
+  "GET /api/integrations/google/connect": {
+    anonymous: [401],
+    participant: [307],
+    researcher_owner: [307],
+    researcher_other: [307],
+    collector: [307],
+    admin: [307]
+  },
+  "GET /api/integrations/google/callback": {
+    anonymous: [307],
+    participant: [307],
+    researcher_owner: [307],
+    researcher_other: [307],
+    collector: [307],
+    admin: [307]
+  },
+  "GET /api/integrations/google/status": {
+    anonymous: [401],
+    participant: [200],
+    researcher_owner: [200],
+    researcher_other: [200],
+    collector: [200],
+    admin: [200]
+  },
+  "GET /api/integrations/orcid/connect": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [307, 503],
+    researcher_other: [307, 503],
+    collector: [403],
+    admin: [403]
+  },
+  "GET /api/integrations/orcid/callback": {
+    anonymous: [307],
+    participant: [307],
+    researcher_owner: [307],
+    researcher_other: [307],
+    collector: [307],
+    admin: [307]
+  },
+  "GET /api/integrations/orcid/status": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200],
+    researcher_other: [200],
+    collector: [403],
+    admin: [403]
+  },
+  "DELETE /api/integrations/orcid/status": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200],
+    researcher_other: [200],
+    collector: [403],
+    admin: [403]
+  },
+  "GET /api/integrations/zotero/connect": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [307, 503],
+    researcher_other: [307, 503],
+    collector: [403],
+    admin: [403]
+  },
+  "GET /api/integrations/zotero/callback": {
+    anonymous: [307],
+    participant: [307],
+    researcher_owner: [307],
+    researcher_other: [307],
+    collector: [307],
+    admin: [307]
+  },
+  "GET /api/integrations/zotero/status": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200],
+    researcher_other: [200],
+    collector: [403],
+    admin: [403]
+  },
+  "DELETE /api/integrations/zotero/status": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200, 502],
+    researcher_other: [200, 502],
+    collector: [403],
+    admin: [403]
+  },
+  "GET /api/integrations/zotero/items": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200, 401, 429, 502, 504],
+    researcher_other: [200, 401, 429, 502, 504],
+    collector: [403],
+    admin: [403]
+  },
+  "POST /api/projects/[id]/export/sheets": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200, 400, 401, 403, 404, 413, 500, 503],
+    researcher_other: [403, 404],
+    collector: [403],
+    admin: [200, 400, 401, 403, 404, 413, 500, 503]
+  },
+  "POST /api/projects/[id]/literature/zotero": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [201, 400, 401, 403, 404, 500, 502, 504],
+    researcher_other: [403, 404],
+    collector: [403],
+    admin: [201, 400, 401, 403, 404, 500, 502, 504]
+  },
+  "DELETE /api/projects/[id]/literature/zotero/[referenceId]": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200, 403, 404, 500],
+    researcher_other: [403, 404],
+    collector: [403],
+    admin: [200, 403, 404, 500]
   }
 };
 

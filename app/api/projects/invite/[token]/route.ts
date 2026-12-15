@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { logProjectActivity } from "@/lib/projects/auth";
+import {
+  isInvitationEmailMatch,
+  isInvitableProjectRole,
+  logProjectActivity,
+} from "@/lib/projects/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -108,6 +112,20 @@ export async function POST(
       return NextResponse.json({ error: "This invitation has expired" }, { status: 400 });
     }
 
+    const account = await prisma.user.findUnique({
+      where: { id: session.userId },
+      select: { id: true, email: true },
+    });
+    if (
+      !account ||
+      !isInvitationEmailMatch(invitation.inviteeEmail, account.email)
+    ) {
+      return NextResponse.json(
+        { error: "This invitation was sent to a different email address." },
+        { status: 403 }
+      );
+    }
+
     const body = await request.json().catch(() => ({}));
     const { action } = body; // "ACCEPT" | "DECLINE"
 
@@ -123,12 +141,19 @@ export async function POST(
       return NextResponse.json({ error: "Invalid action. Expected ACCEPT or DECLINE." }, { status: 400 });
     }
 
+    if (!isInvitableProjectRole(invitation.role)) {
+      return NextResponse.json(
+        { error: "This invitation has an invalid project role." },
+        { status: 400 }
+      );
+    }
+
     // Add user as project member or update role if already member
     const existingMember = await prisma.projectMember.findUnique({
       where: {
         projectId_userId: {
           projectId: invitation.projectId,
-          userId: session.userId,
+          userId: account.id,
         },
       },
     });
@@ -137,7 +162,7 @@ export async function POST(
       await prisma.projectMember.create({
         data: {
           projectId: invitation.projectId,
-          userId: session.userId,
+          userId: account.id,
           role: invitation.role,
         },
       });
@@ -151,7 +176,7 @@ export async function POST(
 
     await logProjectActivity({
       projectId: invitation.projectId,
-      userId: session.userId,
+      userId: account.id,
       action: "JOINED_PROJECT",
       description: `Accepted invitation and joined project as ${invitation.role}`,
       metadata: { invitationId: invitation.id, role: invitation.role },

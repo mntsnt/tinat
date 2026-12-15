@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { authorizeProjectAccess, logProjectActivity } from "@/lib/projects/auth";
+import {
+  authorizeProjectAccess,
+  logProjectActivity,
+  sanitizeProjectFile,
+} from "@/lib/projects/auth";
 import { calculateProjectMetrics } from "@/lib/projects/progress";
 import { ProjectStatus, ProjectPhase, ProjectVisibility } from "@/generated/prisma/enums";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
@@ -125,7 +129,17 @@ export async function GET(
         },
         invitations: {
           where: { status: "PENDING" },
-          include: {
+          select: {
+            id: true,
+            projectId: true,
+            inviterId: true,
+            inviteeEmail: true,
+            role: true,
+            message: true,
+            ...(auth.canManageTeam ? { token: true } : {}),
+            status: true,
+            expiresAt: true,
+            createdAt: true,
             inviter: { select: { id: true, name: true } },
           },
           orderBy: { createdAt: "desc" },
@@ -154,6 +168,9 @@ export async function GET(
     return NextResponse.json({
       project: {
         ...project,
+        files: project.files.map((file) =>
+          sanitizeProjectFile(file, auth.canAccessHealthData)
+        ),
         progress: stats,
         stats,
       },

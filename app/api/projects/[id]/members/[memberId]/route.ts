@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { authorizeProjectAccess, logProjectActivity } from "@/lib/projects/auth";
+import {
+  authorizeProjectAccess,
+  canAssignProjectRole,
+  logProjectActivity,
+} from "@/lib/projects/auth";
 import { ProjectRole } from "@/generated/prisma/enums";
 
 export async function PATCH(
@@ -34,7 +38,16 @@ export async function PATCH(
     const { role: newRole, title } = body;
 
     const updateData: any = {};
-    if (newRole && Object.values(ProjectRole).includes(newRole)) {
+    if (newRole !== undefined) {
+      if (!Object.values(ProjectRole).some((role) => role === newRole)) {
+        return NextResponse.json({ error: "Invalid project role." }, { status: 400 });
+      }
+      if (!canAssignProjectRole(auth, newRole)) {
+        return NextResponse.json(
+          { error: "Only the project lead or an administrator can assign the project owner role." },
+          { status: 403 }
+        );
+      }
       updateData.role = newRole;
     }
     if (title !== undefined) {

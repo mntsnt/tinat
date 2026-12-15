@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import {
+  requireUser,
   requireDataDeletionAdmin,
   requireStudyOwnerOrAdmin,
   verifyAdminDeletePassword,
@@ -41,6 +42,25 @@ export async function GET(
     if (study.status === "DRAFT") {
       const auth = await requireStudyOwnerOrAdmin(id, req);
       if (!auth.ok) return auth.response;
+    } else if (study.isPrivate) {
+      const auth = await requireUser(req);
+      if (!auth.ok) return auth.response;
+
+      const isOwnerOrAdmin =
+        study.researcherId === auth.user.id || auth.user.role === "ADMIN";
+      if (!isOwnerOrAdmin) {
+        const assignment = await prisma.study.findFirst({
+          where: {
+            id,
+            OR: [
+              { assignedParticipants: { some: { userId: auth.user.id } } },
+              { dataCollectors: { some: { userId: auth.user.id } } },
+            ],
+          },
+          select: { id: true },
+        });
+        if (!assignment) return jsonError("Study not found", 404);
+      }
     }
 
     return NextResponse.json({ study });

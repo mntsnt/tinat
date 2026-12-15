@@ -13,6 +13,7 @@ import {
   Clock3,
   Loader2,
   LockKeyhole,
+  Link2,
   Mail,
   Palette,
   Save,
@@ -23,6 +24,7 @@ import {
 import { ThemeToggle } from "./ThemeToggle";
 import { FaydaVerification } from "./FaydaVerification";
 import { Button } from "./ui/Button";
+import { IntegrationConnections } from "./IntegrationConnections";
 
 type UserData = {
   id: string;
@@ -290,6 +292,9 @@ export default function SettingsPage({ user }: { user: UserData }) {
             { id: "profile", label: "Profile information", icon: UserRound },
             { id: "security", label: "Security", icon: ShieldCheck },
             { id: "appearance", label: "Appearance", icon: Palette },
+            ...(user.role === "RESEARCHER"
+              ? [{ id: "integrations", label: "Research integrations", icon: Link2 }]
+              : []),
             ...(user.faydaVerified !== undefined
               ? [{ id: "verification", label: "Verification", icon: CheckCircle }]
               : []),
@@ -626,6 +631,8 @@ export default function SettingsPage({ user }: { user: UserData }) {
               </div>
             </form>
           </section>
+
+          {user.role === "RESEARCHER" && <IntegrationConnections />}
 
           <div className="grid gap-5 md:grid-cols-2">
             <section

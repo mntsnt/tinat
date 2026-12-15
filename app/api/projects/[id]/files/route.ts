@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { authorizeProjectAccess, logProjectActivity } from "@/lib/projects/auth";
+import {
+  authorizeProjectAccess,
+  logProjectActivity,
+  sanitizeProjectFile,
+} from "@/lib/projects/auth";
 import { ProjectFileFolder } from "@/generated/prisma/enums";
 
 export async function GET(
@@ -36,19 +40,9 @@ export async function GET(
       orderBy: { createdAt: "desc" },
     });
 
-    // Mask sensitive health data download URL if member lacks health data clearance
-    const sanitizedFiles = files.map((file) => {
-      const isRestricted = file.isSensitiveHealthData && !auth.canAccessHealthData;
-      return {
-        ...file,
-        fileUrl: isRestricted ? null : file.fileUrl,
-        isRestrictedForUser: isRestricted,
-        versions: file.versions.map((v) => ({
-          ...v,
-          fileUrl: isRestricted ? null : v.fileUrl,
-        })),
-      };
-    });
+    const sanitizedFiles = files.map((file) =>
+      sanitizeProjectFile(file, auth.canAccessHealthData)
+    );
 
     return NextResponse.json({ files: sanitizedFiles, canAccessHealthData: auth.canAccessHealthData });
   } catch (error) {

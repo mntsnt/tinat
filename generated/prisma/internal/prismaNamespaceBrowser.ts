@@ -52,6 +52,10 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  GoogleWorkspaceConnection: 'GoogleWorkspaceConnection',
+  OrcidConnection: 'OrcidConnection',
+  ZoteroConnection: 'ZoteroConnection',
+  ZoteroOAuthRequest: 'ZoteroOAuthRequest',
   PasswordResetToken: 'PasswordResetToken',
   Study: 'Study',
   StudyBookmark: 'StudyBookmark',
@@ -92,6 +96,7 @@ export const ModelName = {
   ProjectFileVersion: 'ProjectFileVersion',
   ProjectNote: 'ProjectNote',
   ProjectLiteratureReference: 'ProjectLiteratureReference',
+  ProjectZoteroReference: 'ProjectZoteroReference',
   ProjectDiscussion: 'ProjectDiscussion',
   ProjectDiscussionReply: 'ProjectDiscussionReply',
   ProjectDiscussionReaction: 'ProjectDiscussionReaction',
@@ -100,6 +105,7 @@ export const ModelName = {
   ProjectActivity: 'ProjectActivity',
   ProjectChatMessage: 'ProjectChatMessage',
   ProjectLinkedStudy: 'ProjectLinkedStudy',
+  ProjectGoogleDriveFolder: 'ProjectGoogleDriveFolder',
   ProjectOutput: 'ProjectOutput',
   AIConversation: 'AIConversation',
   AIMessage: 'AIMessage',
@@ -178,6 +184,52 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const GoogleWorkspaceConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  encryptedRefreshToken: 'encryptedRefreshToken',
+  encryptedAccessToken: 'encryptedAccessToken',
+  expiryDate: 'expiryDate',
+  scopes: 'scopes',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GoogleWorkspaceConnectionScalarFieldEnum = (typeof GoogleWorkspaceConnectionScalarFieldEnum)[keyof typeof GoogleWorkspaceConnectionScalarFieldEnum]
+
+
+export const OrcidConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  orcidId: 'orcidId',
+  connectedAt: 'connectedAt'
+} as const
+
+export type OrcidConnectionScalarFieldEnum = (typeof OrcidConnectionScalarFieldEnum)[keyof typeof OrcidConnectionScalarFieldEnum]
+
+
+export const ZoteroConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  zoteroUserId: 'zoteroUserId',
+  encryptedApiKey: 'encryptedApiKey',
+  connectedAt: 'connectedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ZoteroConnectionScalarFieldEnum = (typeof ZoteroConnectionScalarFieldEnum)[keyof typeof ZoteroConnectionScalarFieldEnum]
+
+
+export const ZoteroOAuthRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  oauthToken: 'oauthToken',
+  encryptedTokenSecret: 'encryptedTokenSecret',
+  expiresAt: 'expiresAt'
+} as const
+
+export type ZoteroOAuthRequestScalarFieldEnum = (typeof ZoteroOAuthRequestScalarFieldEnum)[keyof typeof ZoteroOAuthRequestScalarFieldEnum]
 
 
 export const PasswordResetTokenScalarFieldEnum = {
@@ -666,6 +718,7 @@ export const ResearchProjectScalarFieldEnum = {
   customPhases: 'customPhases',
   isArchived: 'isArchived',
   inviteToken: 'inviteToken',
+  driveFolderId: 'driveFolderId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -807,6 +860,25 @@ export const ProjectLiteratureReferenceScalarFieldEnum = {
 export type ProjectLiteratureReferenceScalarFieldEnum = (typeof ProjectLiteratureReferenceScalarFieldEnum)[keyof typeof ProjectLiteratureReferenceScalarFieldEnum]
 
 
+export const ProjectZoteroReferenceScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  importedById: 'importedById',
+  zoteroUserId: 'zoteroUserId',
+  itemKey: 'itemKey',
+  itemType: 'itemType',
+  title: 'title',
+  creators: 'creators',
+  publicationDate: 'publicationDate',
+  publicationTitle: 'publicationTitle',
+  doi: 'doi',
+  url: 'url',
+  importedAt: 'importedAt'
+} as const
+
+export type ProjectZoteroReferenceScalarFieldEnum = (typeof ProjectZoteroReferenceScalarFieldEnum)[keyof typeof ProjectZoteroReferenceScalarFieldEnum]
+
+
 export const ProjectDiscussionScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
@@ -906,6 +978,18 @@ export const ProjectLinkedStudyScalarFieldEnum = {
 } as const
 
 export type ProjectLinkedStudyScalarFieldEnum = (typeof ProjectLinkedStudyScalarFieldEnum)[keyof typeof ProjectLinkedStudyScalarFieldEnum]
+
+
+export const ProjectGoogleDriveFolderScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  userId: 'userId',
+  driveFolderId: 'driveFolderId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectGoogleDriveFolderScalarFieldEnum = (typeof ProjectGoogleDriveFolderScalarFieldEnum)[keyof typeof ProjectGoogleDriveFolderScalarFieldEnum]
 
 
 export const ProjectOutputScalarFieldEnum = {

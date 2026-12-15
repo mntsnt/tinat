@@ -492,6 +492,12 @@ export type UserWhereInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptListRelationFilter
   academyNotes?: Prisma.AcademyNoteListRelationFilter
   academyCertificates?: Prisma.AcademyCertificateListRelationFilter
+  googleWorkspaceConnection?: Prisma.XOR<Prisma.GoogleWorkspaceConnectionNullableScalarRelationFilter, Prisma.GoogleWorkspaceConnectionWhereInput> | null
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderListRelationFilter
+  orcidConnection?: Prisma.XOR<Prisma.OrcidConnectionNullableScalarRelationFilter, Prisma.OrcidConnectionWhereInput> | null
+  zoteroConnection?: Prisma.XOR<Prisma.ZoteroConnectionNullableScalarRelationFilter, Prisma.ZoteroConnectionWhereInput> | null
+  zoteroOAuthRequest?: Prisma.XOR<Prisma.ZoteroOAuthRequestNullableScalarRelationFilter, Prisma.ZoteroOAuthRequestWhereInput> | null
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -583,6 +589,12 @@ export type UserOrderByWithRelationInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptOrderByRelationAggregateInput
   academyNotes?: Prisma.AcademyNoteOrderByRelationAggregateInput
   academyCertificates?: Prisma.AcademyCertificateOrderByRelationAggregateInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionOrderByWithRelationInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderOrderByRelationAggregateInput
+  orcidConnection?: Prisma.OrcidConnectionOrderByWithRelationInput
+  zoteroConnection?: Prisma.ZoteroConnectionOrderByWithRelationInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestOrderByWithRelationInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -677,6 +689,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   academyQuizAttempts?: Prisma.AcademyQuizAttemptListRelationFilter
   academyNotes?: Prisma.AcademyNoteListRelationFilter
   academyCertificates?: Prisma.AcademyCertificateListRelationFilter
+  googleWorkspaceConnection?: Prisma.XOR<Prisma.GoogleWorkspaceConnectionNullableScalarRelationFilter, Prisma.GoogleWorkspaceConnectionWhereInput> | null
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderListRelationFilter
+  orcidConnection?: Prisma.XOR<Prisma.OrcidConnectionNullableScalarRelationFilter, Prisma.OrcidConnectionWhereInput> | null
+  zoteroConnection?: Prisma.XOR<Prisma.ZoteroConnectionNullableScalarRelationFilter, Prisma.ZoteroConnectionWhereInput> | null
+  zoteroOAuthRequest?: Prisma.XOR<Prisma.ZoteroOAuthRequestNullableScalarRelationFilter, Prisma.ZoteroOAuthRequestWhereInput> | null
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceListRelationFilter
 }, "id" | "username" | "email" | "faydaFanHash">
 
 export type UserOrderByWithAggregationInput = {
@@ -846,6 +864,12 @@ export type UserCreateInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -937,6 +961,12 @@ export type UserUncheckedCreateInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUpdateInput = {
@@ -1028,6 +1058,12 @@ export type UserUpdateInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -1119,6 +1155,12 @@ export type UserUncheckedUpdateInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1389,6 +1431,62 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
+}
+
+export type UserCreateNestedOneWithoutGoogleWorkspaceConnectionInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGoogleWorkspaceConnectionInput, Prisma.UserUncheckedCreateWithoutGoogleWorkspaceConnectionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGoogleWorkspaceConnectionInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutGoogleWorkspaceConnectionNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGoogleWorkspaceConnectionInput, Prisma.UserUncheckedCreateWithoutGoogleWorkspaceConnectionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGoogleWorkspaceConnectionInput
+  upsert?: Prisma.UserUpsertWithoutGoogleWorkspaceConnectionInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGoogleWorkspaceConnectionInput, Prisma.UserUpdateWithoutGoogleWorkspaceConnectionInput>, Prisma.UserUncheckedUpdateWithoutGoogleWorkspaceConnectionInput>
+}
+
+export type UserCreateNestedOneWithoutOrcidConnectionInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOrcidConnectionInput, Prisma.UserUncheckedCreateWithoutOrcidConnectionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrcidConnectionInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOrcidConnectionNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOrcidConnectionInput, Prisma.UserUncheckedCreateWithoutOrcidConnectionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrcidConnectionInput
+  upsert?: Prisma.UserUpsertWithoutOrcidConnectionInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOrcidConnectionInput, Prisma.UserUpdateWithoutOrcidConnectionInput>, Prisma.UserUncheckedUpdateWithoutOrcidConnectionInput>
+}
+
+export type UserCreateNestedOneWithoutZoteroConnectionInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutZoteroConnectionInput, Prisma.UserUncheckedCreateWithoutZoteroConnectionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutZoteroConnectionInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutZoteroConnectionNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutZoteroConnectionInput, Prisma.UserUncheckedCreateWithoutZoteroConnectionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutZoteroConnectionInput
+  upsert?: Prisma.UserUpsertWithoutZoteroConnectionInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutZoteroConnectionInput, Prisma.UserUpdateWithoutZoteroConnectionInput>, Prisma.UserUncheckedUpdateWithoutZoteroConnectionInput>
+}
+
+export type UserCreateNestedOneWithoutZoteroOAuthRequestInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutZoteroOAuthRequestInput, Prisma.UserUncheckedCreateWithoutZoteroOAuthRequestInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutZoteroOAuthRequestInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutZoteroOAuthRequestNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutZoteroOAuthRequestInput, Prisma.UserUncheckedCreateWithoutZoteroOAuthRequestInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutZoteroOAuthRequestInput
+  upsert?: Prisma.UserUpsertWithoutZoteroOAuthRequestInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutZoteroOAuthRequestInput, Prisma.UserUpdateWithoutZoteroOAuthRequestInput>, Prisma.UserUncheckedUpdateWithoutZoteroOAuthRequestInput>
 }
 
 export type UserCreateNestedOneWithoutPasswordResetTokenInput = {
@@ -1833,6 +1931,20 @@ export type UserUpdateOneRequiredWithoutProjectLiteratureReferencesNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProjectLiteratureReferencesInput, Prisma.UserUpdateWithoutProjectLiteratureReferencesInput>, Prisma.UserUncheckedUpdateWithoutProjectLiteratureReferencesInput>
 }
 
+export type UserCreateNestedOneWithoutImportedZoteroReferencesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutImportedZoteroReferencesInput, Prisma.UserUncheckedCreateWithoutImportedZoteroReferencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutImportedZoteroReferencesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutImportedZoteroReferencesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutImportedZoteroReferencesInput, Prisma.UserUncheckedCreateWithoutImportedZoteroReferencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutImportedZoteroReferencesInput
+  upsert?: Prisma.UserUpsertWithoutImportedZoteroReferencesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutImportedZoteroReferencesInput, Prisma.UserUpdateWithoutImportedZoteroReferencesInput>, Prisma.UserUncheckedUpdateWithoutImportedZoteroReferencesInput>
+}
+
 export type UserCreateNestedOneWithoutProjectDiscussionsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutProjectDiscussionsInput, Prisma.UserUncheckedCreateWithoutProjectDiscussionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutProjectDiscussionsInput
@@ -1943,6 +2055,20 @@ export type UserUpdateOneRequiredWithoutLinkedProjectStudiesNestedInput = {
   upsert?: Prisma.UserUpsertWithoutLinkedProjectStudiesInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLinkedProjectStudiesInput, Prisma.UserUpdateWithoutLinkedProjectStudiesInput>, Prisma.UserUncheckedUpdateWithoutLinkedProjectStudiesInput>
+}
+
+export type UserCreateNestedOneWithoutProjectGoogleDriveFoldersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProjectGoogleDriveFoldersInput, Prisma.UserUncheckedCreateWithoutProjectGoogleDriveFoldersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProjectGoogleDriveFoldersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProjectGoogleDriveFoldersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProjectGoogleDriveFoldersInput, Prisma.UserUncheckedCreateWithoutProjectGoogleDriveFoldersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProjectGoogleDriveFoldersInput
+  upsert?: Prisma.UserUpsertWithoutProjectGoogleDriveFoldersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProjectGoogleDriveFoldersInput, Prisma.UserUpdateWithoutProjectGoogleDriveFoldersInput>, Prisma.UserUncheckedUpdateWithoutProjectGoogleDriveFoldersInput>
 }
 
 export type UserCreateNestedOneWithoutAiConversationsInput = {
@@ -2191,6 +2317,1606 @@ export type UserUpdateOneRequiredWithoutAcademyCertificatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAcademyCertificatesInput, Prisma.UserUpdateWithoutAcademyCertificatesInput>, Prisma.UserUncheckedUpdateWithoutAcademyCertificatesInput>
 }
 
+export type UserCreateWithoutGoogleWorkspaceConnectionInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+}
+
+export type UserUncheckedCreateWithoutGoogleWorkspaceConnectionInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+}
+
+export type UserCreateOrConnectWithoutGoogleWorkspaceConnectionInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutGoogleWorkspaceConnectionInput, Prisma.UserUncheckedCreateWithoutGoogleWorkspaceConnectionInput>
+}
+
+export type UserUpsertWithoutGoogleWorkspaceConnectionInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutGoogleWorkspaceConnectionInput, Prisma.UserUncheckedUpdateWithoutGoogleWorkspaceConnectionInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutGoogleWorkspaceConnectionInput, Prisma.UserUncheckedCreateWithoutGoogleWorkspaceConnectionInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutGoogleWorkspaceConnectionInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutGoogleWorkspaceConnectionInput, Prisma.UserUncheckedUpdateWithoutGoogleWorkspaceConnectionInput>
+}
+
+export type UserUpdateWithoutGoogleWorkspaceConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutGoogleWorkspaceConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserCreateWithoutOrcidConnectionInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+}
+
+export type UserUncheckedCreateWithoutOrcidConnectionInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+}
+
+export type UserCreateOrConnectWithoutOrcidConnectionInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOrcidConnectionInput, Prisma.UserUncheckedCreateWithoutOrcidConnectionInput>
+}
+
+export type UserUpsertWithoutOrcidConnectionInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOrcidConnectionInput, Prisma.UserUncheckedUpdateWithoutOrcidConnectionInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOrcidConnectionInput, Prisma.UserUncheckedCreateWithoutOrcidConnectionInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOrcidConnectionInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOrcidConnectionInput, Prisma.UserUncheckedUpdateWithoutOrcidConnectionInput>
+}
+
+export type UserUpdateWithoutOrcidConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOrcidConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserCreateWithoutZoteroConnectionInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+}
+
+export type UserUncheckedCreateWithoutZoteroConnectionInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+}
+
+export type UserCreateOrConnectWithoutZoteroConnectionInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutZoteroConnectionInput, Prisma.UserUncheckedCreateWithoutZoteroConnectionInput>
+}
+
+export type UserUpsertWithoutZoteroConnectionInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutZoteroConnectionInput, Prisma.UserUncheckedUpdateWithoutZoteroConnectionInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutZoteroConnectionInput, Prisma.UserUncheckedCreateWithoutZoteroConnectionInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutZoteroConnectionInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutZoteroConnectionInput, Prisma.UserUncheckedUpdateWithoutZoteroConnectionInput>
+}
+
+export type UserUpdateWithoutZoteroConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutZoteroConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserCreateWithoutZoteroOAuthRequestInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+}
+
+export type UserUncheckedCreateWithoutZoteroOAuthRequestInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+}
+
+export type UserCreateOrConnectWithoutZoteroOAuthRequestInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutZoteroOAuthRequestInput, Prisma.UserUncheckedCreateWithoutZoteroOAuthRequestInput>
+}
+
+export type UserUpsertWithoutZoteroOAuthRequestInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutZoteroOAuthRequestInput, Prisma.UserUncheckedUpdateWithoutZoteroOAuthRequestInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutZoteroOAuthRequestInput, Prisma.UserUncheckedCreateWithoutZoteroOAuthRequestInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutZoteroOAuthRequestInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutZoteroOAuthRequestInput, Prisma.UserUncheckedUpdateWithoutZoteroOAuthRequestInput>
+}
+
+export type UserUpdateWithoutZoteroOAuthRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutZoteroOAuthRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+}
+
 export type UserCreateWithoutPasswordResetTokenInput = {
   id?: string
   name: string
@@ -2279,6 +4005,12 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
@@ -2369,6 +4101,12 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokenInput = {
@@ -2475,6 +4213,12 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
@@ -2565,6 +4309,12 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutStudiesInput = {
@@ -2655,6 +4405,12 @@ export type UserCreateWithoutStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutStudiesInput = {
@@ -2745,6 +4501,12 @@ export type UserUncheckedCreateWithoutStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutStudiesInput = {
@@ -2851,6 +4613,12 @@ export type UserUpdateWithoutStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudiesInput = {
@@ -2941,6 +4709,12 @@ export type UserUncheckedUpdateWithoutStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutBookmarksInput = {
@@ -3031,6 +4805,12 @@ export type UserCreateWithoutBookmarksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutBookmarksInput = {
@@ -3121,6 +4901,12 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutBookmarksInput = {
@@ -3227,6 +5013,12 @@ export type UserUpdateWithoutBookmarksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBookmarksInput = {
@@ -3317,6 +5109,12 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutRatingsInput = {
@@ -3407,6 +5205,12 @@ export type UserCreateWithoutRatingsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutRatingsInput = {
@@ -3497,6 +5301,12 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutRatingsInput = {
@@ -3603,6 +5413,12 @@ export type UserUpdateWithoutRatingsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRatingsInput = {
@@ -3693,6 +5509,12 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutLikesInput = {
@@ -3783,6 +5605,12 @@ export type UserCreateWithoutLikesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutLikesInput = {
@@ -3873,6 +5701,12 @@ export type UserUncheckedCreateWithoutLikesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutLikesInput = {
@@ -3979,6 +5813,12 @@ export type UserUpdateWithoutLikesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLikesInput = {
@@ -4069,6 +5909,12 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutCommentsInput = {
@@ -4159,6 +6005,12 @@ export type UserCreateWithoutCommentsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutCommentsInput = {
@@ -4249,6 +6101,12 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutCommentsInput = {
@@ -4355,6 +6213,12 @@ export type UserUpdateWithoutCommentsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -4445,6 +6309,12 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -4535,6 +6405,12 @@ export type UserCreateWithoutNotificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -4625,6 +6501,12 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -4731,6 +6613,12 @@ export type UserUpdateWithoutNotificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -4821,6 +6709,12 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutActivityLogsInput = {
@@ -4911,6 +6805,12 @@ export type UserCreateWithoutActivityLogsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutActivityLogsInput = {
@@ -5001,6 +6901,12 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutActivityLogsInput = {
@@ -5107,6 +7013,12 @@ export type UserUpdateWithoutActivityLogsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActivityLogsInput = {
@@ -5197,6 +7109,12 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAdminChatMessagesInput = {
@@ -5287,6 +7205,12 @@ export type UserCreateWithoutAdminChatMessagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
@@ -5377,6 +7301,12 @@ export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAdminChatMessagesInput = {
@@ -5483,6 +7413,12 @@ export type UserUpdateWithoutAdminChatMessagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
@@ -5573,6 +7509,12 @@ export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutParticipantLinksInput = {
@@ -5663,6 +7605,12 @@ export type UserCreateWithoutParticipantLinksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutParticipantLinksInput = {
@@ -5753,6 +7701,12 @@ export type UserUncheckedCreateWithoutParticipantLinksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutParticipantLinksInput = {
@@ -5859,6 +7813,12 @@ export type UserUpdateWithoutParticipantLinksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutParticipantLinksInput = {
@@ -5949,6 +7909,12 @@ export type UserUncheckedUpdateWithoutParticipantLinksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutDataSubjectRequestsInput = {
@@ -6039,6 +8005,12 @@ export type UserCreateWithoutDataSubjectRequestsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
@@ -6129,6 +8101,12 @@ export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutDataSubjectRequestsInput = {
@@ -6235,6 +8213,12 @@ export type UserUpdateWithoutDataSubjectRequestsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
@@ -6325,6 +8309,12 @@ export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutCollectedResponsesInput = {
@@ -6415,6 +8405,12 @@ export type UserCreateWithoutCollectedResponsesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutCollectedResponsesInput = {
@@ -6505,6 +8501,12 @@ export type UserUncheckedCreateWithoutCollectedResponsesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutCollectedResponsesInput = {
@@ -6611,6 +8613,12 @@ export type UserUpdateWithoutCollectedResponsesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
@@ -6701,6 +8709,12 @@ export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutWalletInput = {
@@ -6791,6 +8805,12 @@ export type UserCreateWithoutWalletInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutWalletInput = {
@@ -6881,6 +8901,12 @@ export type UserUncheckedCreateWithoutWalletInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutWalletInput = {
@@ -6987,6 +9013,12 @@ export type UserUpdateWithoutWalletInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWalletInput = {
@@ -7077,6 +9109,12 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutLedgerAccountInput = {
@@ -7167,6 +9205,12 @@ export type UserCreateWithoutLedgerAccountInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutLedgerAccountInput = {
@@ -7257,6 +9301,12 @@ export type UserUncheckedCreateWithoutLedgerAccountInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutLedgerAccountInput = {
@@ -7363,6 +9413,12 @@ export type UserUpdateWithoutLedgerAccountInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLedgerAccountInput = {
@@ -7453,6 +9509,12 @@ export type UserUncheckedUpdateWithoutLedgerAccountInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutStudyPaymentsInput = {
@@ -7543,6 +9605,12 @@ export type UserCreateWithoutStudyPaymentsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutStudyPaymentsInput = {
@@ -7633,6 +9701,12 @@ export type UserUncheckedCreateWithoutStudyPaymentsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutStudyPaymentsInput = {
@@ -7739,6 +9813,12 @@ export type UserUpdateWithoutStudyPaymentsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
@@ -7829,6 +9909,12 @@ export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutCollectorFundingVerificationsInput = {
@@ -7919,6 +10005,12 @@ export type UserCreateWithoutCollectorFundingVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
@@ -8009,6 +10101,12 @@ export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutCollectorFundingVerificationsInput = {
@@ -8115,6 +10213,12 @@ export type UserUpdateWithoutCollectorFundingVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
@@ -8205,6 +10309,12 @@ export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutCollectorPayoutsInput = {
@@ -8295,6 +10405,12 @@ export type UserCreateWithoutCollectorPayoutsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
@@ -8385,6 +10501,12 @@ export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutCollectorPayoutsInput = {
@@ -8480,6 +10602,12 @@ export type UserCreateWithoutRecordedCollectorPayoutsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
@@ -8570,6 +10698,12 @@ export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedCollectorPayoutsInput = {
@@ -8676,6 +10810,12 @@ export type UserUpdateWithoutCollectorPayoutsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
@@ -8766,6 +10906,12 @@ export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUpsertWithoutRecordedCollectorPayoutsInput = {
@@ -8867,6 +11013,12 @@ export type UserUpdateWithoutRecordedCollectorPayoutsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
@@ -8957,6 +11109,12 @@ export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutCollectorWithdrawalRequestsInput = {
@@ -9047,6 +11205,12 @@ export type UserCreateWithoutCollectorWithdrawalRequestsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput = {
@@ -9137,6 +11301,12 @@ export type UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutCollectorWithdrawalRequestsInput = {
@@ -9232,6 +11402,12 @@ export type UserCreateWithoutReviewedCollectorWithdrawalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput = {
@@ -9322,6 +11498,12 @@ export type UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewedCollectorWithdrawalsInput = {
@@ -9428,6 +11610,12 @@ export type UserUpdateWithoutCollectorWithdrawalRequestsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput = {
@@ -9518,6 +11706,12 @@ export type UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUpsertWithoutReviewedCollectorWithdrawalsInput = {
@@ -9619,6 +11813,12 @@ export type UserUpdateWithoutReviewedCollectorWithdrawalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput = {
@@ -9709,6 +11909,12 @@ export type UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutWithdrawalsInput = {
@@ -9799,6 +12005,12 @@ export type UserCreateWithoutWithdrawalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutWithdrawalsInput = {
@@ -9889,6 +12101,12 @@ export type UserUncheckedCreateWithoutWithdrawalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutWithdrawalsInput = {
@@ -9995,6 +12213,12 @@ export type UserUpdateWithoutWithdrawalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWithdrawalsInput = {
@@ -10085,6 +12309,12 @@ export type UserUncheckedUpdateWithoutWithdrawalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAskProfileInput = {
@@ -10175,6 +12405,12 @@ export type UserCreateWithoutAskProfileInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAskProfileInput = {
@@ -10265,6 +12501,12 @@ export type UserUncheckedCreateWithoutAskProfileInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAskProfileInput = {
@@ -10371,6 +12613,12 @@ export type UserUpdateWithoutAskProfileInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAskProfileInput = {
@@ -10461,6 +12709,12 @@ export type UserUncheckedUpdateWithoutAskProfileInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutLeadProjectsInput = {
@@ -10551,6 +12805,12 @@ export type UserCreateWithoutLeadProjectsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadProjectsInput = {
@@ -10641,6 +12901,12 @@ export type UserUncheckedCreateWithoutLeadProjectsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadProjectsInput = {
@@ -10747,6 +13013,12 @@ export type UserUpdateWithoutLeadProjectsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadProjectsInput = {
@@ -10837,6 +13109,12 @@ export type UserUncheckedUpdateWithoutLeadProjectsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutProjectMembershipsInput = {
@@ -10927,6 +13205,12 @@ export type UserCreateWithoutProjectMembershipsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectMembershipsInput = {
@@ -11017,6 +13301,12 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectMembershipsInput = {
@@ -11123,6 +13413,12 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
@@ -11213,6 +13509,12 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutSentProjectInvitationsInput = {
@@ -11303,6 +13605,12 @@ export type UserCreateWithoutSentProjectInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
@@ -11393,6 +13701,12 @@ export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutSentProjectInvitationsInput = {
@@ -11499,6 +13813,12 @@ export type UserUpdateWithoutSentProjectInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
@@ -11589,6 +13909,12 @@ export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAssignedProjectTasksInput = {
@@ -11679,6 +14005,12 @@ export type UserCreateWithoutAssignedProjectTasksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
@@ -11769,6 +14101,12 @@ export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedProjectTasksInput = {
@@ -11864,6 +14202,12 @@ export type UserCreateWithoutCreatedProjectTasksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
@@ -11954,6 +14298,12 @@ export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedProjectTasksInput = {
@@ -12060,6 +14410,12 @@ export type UserUpdateWithoutAssignedProjectTasksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
@@ -12150,6 +14506,12 @@ export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedProjectTasksInput = {
@@ -12251,6 +14613,12 @@ export type UserUpdateWithoutCreatedProjectTasksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
@@ -12341,6 +14709,12 @@ export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutUploadedProjectFilesInput = {
@@ -12431,6 +14805,12 @@ export type UserCreateWithoutUploadedProjectFilesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
@@ -12521,6 +14901,12 @@ export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedProjectFilesInput = {
@@ -12627,6 +15013,12 @@ export type UserUpdateWithoutUploadedProjectFilesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
@@ -12717,6 +15109,12 @@ export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutUploadedProjectFileVersionsInput = {
@@ -12807,6 +15205,12 @@ export type UserCreateWithoutUploadedProjectFileVersionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
@@ -12897,6 +15301,12 @@ export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedProjectFileVersionsInput = {
@@ -13003,6 +15413,12 @@ export type UserUpdateWithoutUploadedProjectFileVersionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
@@ -13093,6 +15509,12 @@ export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutProjectNotesInput = {
@@ -13183,6 +15605,12 @@ export type UserCreateWithoutProjectNotesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectNotesInput = {
@@ -13273,6 +15701,12 @@ export type UserUncheckedCreateWithoutProjectNotesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectNotesInput = {
@@ -13379,6 +15813,12 @@ export type UserUpdateWithoutProjectNotesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectNotesInput = {
@@ -13469,6 +15909,12 @@ export type UserUncheckedUpdateWithoutProjectNotesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutProjectLiteratureReferencesInput = {
@@ -13559,6 +16005,12 @@ export type UserCreateWithoutProjectLiteratureReferencesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
@@ -13649,6 +16101,12 @@ export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectLiteratureReferencesInput = {
@@ -13755,6 +16213,12 @@ export type UserUpdateWithoutProjectLiteratureReferencesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
@@ -13845,6 +16309,412 @@ export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserCreateWithoutImportedZoteroReferencesInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutImportedZoteroReferencesInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutImportedZoteroReferencesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutImportedZoteroReferencesInput, Prisma.UserUncheckedCreateWithoutImportedZoteroReferencesInput>
+}
+
+export type UserUpsertWithoutImportedZoteroReferencesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutImportedZoteroReferencesInput, Prisma.UserUncheckedUpdateWithoutImportedZoteroReferencesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutImportedZoteroReferencesInput, Prisma.UserUncheckedCreateWithoutImportedZoteroReferencesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutImportedZoteroReferencesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutImportedZoteroReferencesInput, Prisma.UserUncheckedUpdateWithoutImportedZoteroReferencesInput>
+}
+
+export type UserUpdateWithoutImportedZoteroReferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutImportedZoteroReferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProjectDiscussionsInput = {
@@ -13935,6 +16805,12 @@ export type UserCreateWithoutProjectDiscussionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
@@ -14025,6 +16901,12 @@ export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectDiscussionsInput = {
@@ -14131,6 +17013,12 @@ export type UserUpdateWithoutProjectDiscussionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
@@ -14221,6 +17109,12 @@ export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutProjectDiscussionRepliesInput = {
@@ -14311,6 +17205,12 @@ export type UserCreateWithoutProjectDiscussionRepliesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
@@ -14401,6 +17301,12 @@ export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectDiscussionRepliesInput = {
@@ -14507,6 +17413,12 @@ export type UserUpdateWithoutProjectDiscussionRepliesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
@@ -14597,6 +17509,12 @@ export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutProjectDiscussionReactionsInput = {
@@ -14687,6 +17605,12 @@ export type UserCreateWithoutProjectDiscussionReactionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
@@ -14777,6 +17701,12 @@ export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectDiscussionReactionsInput = {
@@ -14883,6 +17813,12 @@ export type UserUpdateWithoutProjectDiscussionReactionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
@@ -14973,6 +17909,12 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
@@ -15063,6 +18005,12 @@ export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
@@ -15153,6 +18101,12 @@ export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectDiscussionReplyReactionsInput = {
@@ -15259,6 +18213,12 @@ export type UserUpdateWithoutProjectDiscussionReplyReactionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
@@ -15349,6 +18309,12 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutProjectDecisionsInput = {
@@ -15439,6 +18405,12 @@ export type UserCreateWithoutProjectDecisionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectDecisionsInput = {
@@ -15529,6 +18501,12 @@ export type UserUncheckedCreateWithoutProjectDecisionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectDecisionsInput = {
@@ -15635,6 +18613,12 @@ export type UserUpdateWithoutProjectDecisionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
@@ -15725,6 +18709,12 @@ export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutProjectActivitiesInput = {
@@ -15815,6 +18805,12 @@ export type UserCreateWithoutProjectActivitiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectActivitiesInput = {
@@ -15905,6 +18901,12 @@ export type UserUncheckedCreateWithoutProjectActivitiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectActivitiesInput = {
@@ -16011,6 +19013,12 @@ export type UserUpdateWithoutProjectActivitiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
@@ -16101,6 +19109,12 @@ export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutProjectChatMessagesInput = {
@@ -16191,6 +19205,12 @@ export type UserCreateWithoutProjectChatMessagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
@@ -16281,6 +19301,12 @@ export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectChatMessagesInput = {
@@ -16387,6 +19413,12 @@ export type UserUpdateWithoutProjectChatMessagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
@@ -16477,6 +19509,12 @@ export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutLinkedProjectStudiesInput = {
@@ -16567,6 +19605,12 @@ export type UserCreateWithoutLinkedProjectStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
@@ -16657,6 +19701,12 @@ export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutLinkedProjectStudiesInput = {
@@ -16763,6 +19813,12 @@ export type UserUpdateWithoutLinkedProjectStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
@@ -16853,6 +19909,412 @@ export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserCreateWithoutProjectGoogleDriveFoldersInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+}
+
+export type UserUncheckedCreateWithoutProjectGoogleDriveFoldersInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+}
+
+export type UserCreateOrConnectWithoutProjectGoogleDriveFoldersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProjectGoogleDriveFoldersInput, Prisma.UserUncheckedCreateWithoutProjectGoogleDriveFoldersInput>
+}
+
+export type UserUpsertWithoutProjectGoogleDriveFoldersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProjectGoogleDriveFoldersInput, Prisma.UserUncheckedUpdateWithoutProjectGoogleDriveFoldersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProjectGoogleDriveFoldersInput, Prisma.UserUncheckedCreateWithoutProjectGoogleDriveFoldersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProjectGoogleDriveFoldersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProjectGoogleDriveFoldersInput, Prisma.UserUncheckedUpdateWithoutProjectGoogleDriveFoldersInput>
+}
+
+export type UserUpdateWithoutProjectGoogleDriveFoldersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProjectGoogleDriveFoldersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAiConversationsInput = {
@@ -16943,6 +20405,12 @@ export type UserCreateWithoutAiConversationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAiConversationsInput = {
@@ -17033,6 +20501,12 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAiConversationsInput = {
@@ -17139,6 +20613,12 @@ export type UserUpdateWithoutAiConversationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiConversationsInput = {
@@ -17229,6 +20709,12 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAiUsagesInput = {
@@ -17319,6 +20805,12 @@ export type UserCreateWithoutAiUsagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAiUsagesInput = {
@@ -17409,6 +20901,12 @@ export type UserUncheckedCreateWithoutAiUsagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAiUsagesInput = {
@@ -17515,6 +21013,12 @@ export type UserUpdateWithoutAiUsagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiUsagesInput = {
@@ -17605,6 +21109,12 @@ export type UserUncheckedUpdateWithoutAiUsagesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutReviewedVerificationsInput = {
@@ -17695,6 +21205,12 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
@@ -17785,6 +21301,12 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewedVerificationsInput = {
@@ -17880,6 +21402,12 @@ export type UserCreateWithoutVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutVerificationsInput = {
@@ -17970,6 +21498,12 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutVerificationsInput = {
@@ -18076,6 +21610,12 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
@@ -18166,6 +21706,12 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUpsertWithoutVerificationsInput = {
@@ -18267,6 +21813,12 @@ export type UserUpdateWithoutVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerificationsInput = {
@@ -18357,6 +21909,12 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAssignedStudiesInput = {
@@ -18447,6 +22005,12 @@ export type UserCreateWithoutAssignedStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedStudiesInput = {
@@ -18537,6 +22101,12 @@ export type UserUncheckedCreateWithoutAssignedStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedStudiesInput = {
@@ -18643,6 +22213,12 @@ export type UserUpdateWithoutAssignedStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
@@ -18733,6 +22309,12 @@ export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAssignedStudyParticipationsInput = {
@@ -18823,6 +22405,12 @@ export type UserCreateWithoutAssignedStudyParticipationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
@@ -18913,6 +22501,12 @@ export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedStudyParticipationsInput = {
@@ -19019,6 +22613,12 @@ export type UserUpdateWithoutAssignedStudyParticipationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
@@ -19109,6 +22709,12 @@ export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutReceivedCollectorInvitationsInput = {
@@ -19199,6 +22805,12 @@ export type UserCreateWithoutReceivedCollectorInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
@@ -19289,6 +22901,12 @@ export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutReceivedCollectorInvitationsInput = {
@@ -19384,6 +23002,12 @@ export type UserCreateWithoutSentCollectorInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
@@ -19474,6 +23098,12 @@ export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutSentCollectorInvitationsInput = {
@@ -19580,6 +23210,12 @@ export type UserUpdateWithoutReceivedCollectorInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
@@ -19670,6 +23306,12 @@ export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUpsertWithoutSentCollectorInvitationsInput = {
@@ -19771,6 +23413,12 @@ export type UserUpdateWithoutSentCollectorInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
@@ -19861,6 +23509,12 @@ export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutCollectorApplicationsInput = {
@@ -19951,6 +23605,12 @@ export type UserCreateWithoutCollectorApplicationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
@@ -20041,6 +23701,12 @@ export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutCollectorApplicationsInput = {
@@ -20147,6 +23813,12 @@ export type UserUpdateWithoutCollectorApplicationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
@@ -20237,6 +23909,12 @@ export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutCollectionSessionsInput = {
@@ -20327,6 +24005,12 @@ export type UserCreateWithoutCollectionSessionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutCollectionSessionsInput = {
@@ -20417,6 +24101,12 @@ export type UserUncheckedCreateWithoutCollectionSessionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutCollectionSessionsInput = {
@@ -20523,6 +24213,12 @@ export type UserUpdateWithoutCollectionSessionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
@@ -20613,6 +24309,12 @@ export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
@@ -20703,6 +24405,12 @@ export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
@@ -20793,6 +24501,12 @@ export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedEthicsApprovalsInput = {
@@ -20899,6 +24613,12 @@ export type UserUpdateWithoutVerifiedEthicsApprovalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
@@ -20989,6 +24709,12 @@ export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutModerationReportsInput = {
@@ -21079,6 +24805,12 @@ export type UserCreateWithoutModerationReportsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutModerationReportsInput = {
@@ -21169,6 +24901,12 @@ export type UserUncheckedCreateWithoutModerationReportsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutModerationReportsInput = {
@@ -21275,6 +25013,12 @@ export type UserUpdateWithoutModerationReportsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutModerationReportsInput = {
@@ -21365,6 +25109,12 @@ export type UserUncheckedUpdateWithoutModerationReportsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutPlatformConsentRecordsInput = {
@@ -21455,6 +25205,12 @@ export type UserCreateWithoutPlatformConsentRecordsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
@@ -21545,6 +25301,12 @@ export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutPlatformConsentRecordsInput = {
@@ -21651,6 +25413,12 @@ export type UserUpdateWithoutPlatformConsentRecordsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
@@ -21741,6 +25509,12 @@ export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAcademyProgressInput = {
@@ -21831,6 +25605,12 @@ export type UserCreateWithoutAcademyProgressInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAcademyProgressInput = {
@@ -21921,6 +25701,12 @@ export type UserUncheckedCreateWithoutAcademyProgressInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAcademyProgressInput = {
@@ -22027,6 +25813,12 @@ export type UserUpdateWithoutAcademyProgressInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcademyProgressInput = {
@@ -22117,6 +25909,12 @@ export type UserUncheckedUpdateWithoutAcademyProgressInput = {
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAcademyQuizAttemptsInput = {
@@ -22207,6 +26005,12 @@ export type UserCreateWithoutAcademyQuizAttemptsInput = {
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
@@ -22297,6 +26101,12 @@ export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAcademyQuizAttemptsInput = {
@@ -22403,6 +26213,12 @@ export type UserUpdateWithoutAcademyQuizAttemptsInput = {
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
@@ -22493,6 +26309,12 @@ export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAcademyNotesInput = {
@@ -22583,6 +26405,12 @@ export type UserCreateWithoutAcademyNotesInput = {
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAcademyNotesInput = {
@@ -22673,6 +26501,12 @@ export type UserUncheckedCreateWithoutAcademyNotesInput = {
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAcademyNotesInput = {
@@ -22779,6 +26613,12 @@ export type UserUpdateWithoutAcademyNotesInput = {
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcademyNotesInput = {
@@ -22869,6 +26709,12 @@ export type UserUncheckedUpdateWithoutAcademyNotesInput = {
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserCreateWithoutAcademyCertificatesInput = {
@@ -22959,6 +26805,12 @@ export type UserCreateWithoutAcademyCertificatesInput = {
   academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
 }
 
 export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
@@ -23049,6 +26901,12 @@ export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
   academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
   academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
 }
 
 export type UserCreateOrConnectWithoutAcademyCertificatesInput = {
@@ -23155,6 +27013,12 @@ export type UserUpdateWithoutAcademyCertificatesInput = {
   academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
@@ -23245,6 +27109,12 @@ export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
   academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
   academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
   academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
 }
 
 
@@ -23305,6 +27175,8 @@ export type UserCountOutputType = {
   academyQuizAttempts: number
   academyNotes: number
   academyCertificates: number
+  projectGoogleDriveFolders: number
+  importedZoteroReferences: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -23360,6 +27232,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   academyQuizAttempts?: boolean | UserCountOutputTypeCountAcademyQuizAttemptsArgs
   academyNotes?: boolean | UserCountOutputTypeCountAcademyNotesArgs
   academyCertificates?: boolean | UserCountOutputTypeCountAcademyCertificatesArgs
+  projectGoogleDriveFolders?: boolean | UserCountOutputTypeCountProjectGoogleDriveFoldersArgs
+  importedZoteroReferences?: boolean | UserCountOutputTypeCountImportedZoteroReferencesArgs
 }
 
 /**
@@ -23736,6 +27610,20 @@ export type UserCountOutputTypeCountAcademyCertificatesArgs<ExtArgs extends runt
   where?: Prisma.AcademyCertificateWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProjectGoogleDriveFoldersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectGoogleDriveFolderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountImportedZoteroReferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectZoteroReferenceWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -23826,6 +27714,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   academyQuizAttempts?: boolean | Prisma.User$academyQuizAttemptsArgs<ExtArgs>
   academyNotes?: boolean | Prisma.User$academyNotesArgs<ExtArgs>
   academyCertificates?: boolean | Prisma.User$academyCertificatesArgs<ExtArgs>
+  googleWorkspaceConnection?: boolean | Prisma.User$googleWorkspaceConnectionArgs<ExtArgs>
+  projectGoogleDriveFolders?: boolean | Prisma.User$projectGoogleDriveFoldersArgs<ExtArgs>
+  orcidConnection?: boolean | Prisma.User$orcidConnectionArgs<ExtArgs>
+  zoteroConnection?: boolean | Prisma.User$zoteroConnectionArgs<ExtArgs>
+  zoteroOAuthRequest?: boolean | Prisma.User$zoteroOAuthRequestArgs<ExtArgs>
+  importedZoteroReferences?: boolean | Prisma.User$importedZoteroReferencesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -23992,6 +27886,12 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   academyQuizAttempts?: boolean | Prisma.User$academyQuizAttemptsArgs<ExtArgs>
   academyNotes?: boolean | Prisma.User$academyNotesArgs<ExtArgs>
   academyCertificates?: boolean | Prisma.User$academyCertificatesArgs<ExtArgs>
+  googleWorkspaceConnection?: boolean | Prisma.User$googleWorkspaceConnectionArgs<ExtArgs>
+  projectGoogleDriveFolders?: boolean | Prisma.User$projectGoogleDriveFoldersArgs<ExtArgs>
+  orcidConnection?: boolean | Prisma.User$orcidConnectionArgs<ExtArgs>
+  zoteroConnection?: boolean | Prisma.User$zoteroConnectionArgs<ExtArgs>
+  zoteroOAuthRequest?: boolean | Prisma.User$zoteroOAuthRequestArgs<ExtArgs>
+  importedZoteroReferences?: boolean | Prisma.User$importedZoteroReferencesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -24056,6 +27956,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     academyQuizAttempts: Prisma.$AcademyQuizAttemptPayload<ExtArgs>[]
     academyNotes: Prisma.$AcademyNotePayload<ExtArgs>[]
     academyCertificates: Prisma.$AcademyCertificatePayload<ExtArgs>[]
+    googleWorkspaceConnection: Prisma.$GoogleWorkspaceConnectionPayload<ExtArgs> | null
+    projectGoogleDriveFolders: Prisma.$ProjectGoogleDriveFolderPayload<ExtArgs>[]
+    orcidConnection: Prisma.$OrcidConnectionPayload<ExtArgs> | null
+    zoteroConnection: Prisma.$ZoteroConnectionPayload<ExtArgs> | null
+    zoteroOAuthRequest: Prisma.$ZoteroOAuthRequestPayload<ExtArgs> | null
+    importedZoteroReferences: Prisma.$ProjectZoteroReferencePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -24540,6 +28446,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   academyQuizAttempts<T extends Prisma.User$academyQuizAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$academyQuizAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademyQuizAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   academyNotes<T extends Prisma.User$academyNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$academyNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademyNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   academyCertificates<T extends Prisma.User$academyCertificatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$academyCertificatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademyCertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  googleWorkspaceConnection<T extends Prisma.User$googleWorkspaceConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$googleWorkspaceConnectionArgs<ExtArgs>>): Prisma.Prisma__GoogleWorkspaceConnectionClient<runtime.Types.Result.GetResult<Prisma.$GoogleWorkspaceConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  projectGoogleDriveFolders<T extends Prisma.User$projectGoogleDriveFoldersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectGoogleDriveFoldersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectGoogleDriveFolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orcidConnection<T extends Prisma.User$orcidConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$orcidConnectionArgs<ExtArgs>>): Prisma.Prisma__OrcidConnectionClient<runtime.Types.Result.GetResult<Prisma.$OrcidConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  zoteroConnection<T extends Prisma.User$zoteroConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$zoteroConnectionArgs<ExtArgs>>): Prisma.Prisma__ZoteroConnectionClient<runtime.Types.Result.GetResult<Prisma.$ZoteroConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  zoteroOAuthRequest<T extends Prisma.User$zoteroOAuthRequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$zoteroOAuthRequestArgs<ExtArgs>>): Prisma.Prisma__ZoteroOAuthRequestClient<runtime.Types.Result.GetResult<Prisma.$ZoteroOAuthRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  importedZoteroReferences<T extends Prisma.User$importedZoteroReferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$importedZoteroReferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectZoteroReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -26315,6 +30227,130 @@ export type User$academyCertificatesArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.AcademyCertificateScalarFieldEnum | Prisma.AcademyCertificateScalarFieldEnum[]
+}
+
+/**
+ * User.googleWorkspaceConnection
+ */
+export type User$googleWorkspaceConnectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoogleWorkspaceConnection
+   */
+  select?: Prisma.GoogleWorkspaceConnectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoogleWorkspaceConnection
+   */
+  omit?: Prisma.GoogleWorkspaceConnectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoogleWorkspaceConnectionInclude<ExtArgs> | null
+  where?: Prisma.GoogleWorkspaceConnectionWhereInput
+}
+
+/**
+ * User.projectGoogleDriveFolders
+ */
+export type User$projectGoogleDriveFoldersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectGoogleDriveFolder
+   */
+  select?: Prisma.ProjectGoogleDriveFolderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectGoogleDriveFolder
+   */
+  omit?: Prisma.ProjectGoogleDriveFolderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectGoogleDriveFolderInclude<ExtArgs> | null
+  where?: Prisma.ProjectGoogleDriveFolderWhereInput
+  orderBy?: Prisma.ProjectGoogleDriveFolderOrderByWithRelationInput | Prisma.ProjectGoogleDriveFolderOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectGoogleDriveFolderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectGoogleDriveFolderScalarFieldEnum | Prisma.ProjectGoogleDriveFolderScalarFieldEnum[]
+}
+
+/**
+ * User.orcidConnection
+ */
+export type User$orcidConnectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrcidConnection
+   */
+  select?: Prisma.OrcidConnectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrcidConnection
+   */
+  omit?: Prisma.OrcidConnectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrcidConnectionInclude<ExtArgs> | null
+  where?: Prisma.OrcidConnectionWhereInput
+}
+
+/**
+ * User.zoteroConnection
+ */
+export type User$zoteroConnectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ZoteroConnection
+   */
+  select?: Prisma.ZoteroConnectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ZoteroConnection
+   */
+  omit?: Prisma.ZoteroConnectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ZoteroConnectionInclude<ExtArgs> | null
+  where?: Prisma.ZoteroConnectionWhereInput
+}
+
+/**
+ * User.zoteroOAuthRequest
+ */
+export type User$zoteroOAuthRequestArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ZoteroOAuthRequest
+   */
+  select?: Prisma.ZoteroOAuthRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ZoteroOAuthRequest
+   */
+  omit?: Prisma.ZoteroOAuthRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ZoteroOAuthRequestInclude<ExtArgs> | null
+  where?: Prisma.ZoteroOAuthRequestWhereInput
+}
+
+/**
+ * User.importedZoteroReferences
+ */
+export type User$importedZoteroReferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectZoteroReference
+   */
+  select?: Prisma.ProjectZoteroReferenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectZoteroReference
+   */
+  omit?: Prisma.ProjectZoteroReferenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectZoteroReferenceInclude<ExtArgs> | null
+  where?: Prisma.ProjectZoteroReferenceWhereInput
+  orderBy?: Prisma.ProjectZoteroReferenceOrderByWithRelationInput | Prisma.ProjectZoteroReferenceOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectZoteroReferenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectZoteroReferenceScalarFieldEnum | Prisma.ProjectZoteroReferenceScalarFieldEnum[]
 }
 
 /**

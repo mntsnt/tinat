@@ -43,6 +43,7 @@ export type ResearchProjectMinAggregateOutputType = {
   visibility: $Enums.ProjectVisibility | null
   isArchived: boolean | null
   inviteToken: string | null
+  driveFolderId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -66,6 +67,7 @@ export type ResearchProjectMaxAggregateOutputType = {
   visibility: $Enums.ProjectVisibility | null
   isArchived: boolean | null
   inviteToken: string | null
+  driveFolderId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -90,6 +92,7 @@ export type ResearchProjectCountAggregateOutputType = {
   customPhases: number
   isArchived: number
   inviteToken: number
+  driveFolderId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -115,6 +118,7 @@ export type ResearchProjectMinAggregateInputType = {
   visibility?: true
   isArchived?: true
   inviteToken?: true
+  driveFolderId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -138,6 +142,7 @@ export type ResearchProjectMaxAggregateInputType = {
   visibility?: true
   isArchived?: true
   inviteToken?: true
+  driveFolderId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -162,6 +167,7 @@ export type ResearchProjectCountAggregateInputType = {
   customPhases?: true
   isArchived?: true
   inviteToken?: true
+  driveFolderId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -259,6 +265,7 @@ export type ResearchProjectGroupByOutputType = {
   customPhases: string[]
   isArchived: boolean
   inviteToken: string | null
+  driveFolderId: string | null
   createdAt: Date
   updatedAt: Date
   _count: ResearchProjectCountAggregateOutputType | null
@@ -304,6 +311,7 @@ export type ResearchProjectWhereInput = {
   customPhases?: Prisma.StringNullableListFilter<"ResearchProject">
   isArchived?: Prisma.BoolFilter<"ResearchProject"> | boolean
   inviteToken?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
+  driveFolderId?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ResearchProject"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ResearchProject"> | Date | string
   aiConversations?: Prisma.AIConversationListRelationFilter
@@ -318,9 +326,11 @@ export type ResearchProjectWhereInput = {
   milestones?: Prisma.ProjectMilestoneListRelationFilter
   notes?: Prisma.ProjectNoteListRelationFilter
   literatureReferences?: Prisma.ProjectLiteratureReferenceListRelationFilter
+  zoteroReferences?: Prisma.ProjectZoteroReferenceListRelationFilter
   outputs?: Prisma.ProjectOutputListRelationFilter
   tasks?: Prisma.ProjectTaskListRelationFilter
   lead?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderListRelationFilter
 }
 
 export type ResearchProjectOrderByWithRelationInput = {
@@ -343,6 +353,7 @@ export type ResearchProjectOrderByWithRelationInput = {
   customPhases?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   inviteToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  driveFolderId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   aiConversations?: Prisma.AIConversationOrderByRelationAggregateInput
@@ -357,9 +368,11 @@ export type ResearchProjectOrderByWithRelationInput = {
   milestones?: Prisma.ProjectMilestoneOrderByRelationAggregateInput
   notes?: Prisma.ProjectNoteOrderByRelationAggregateInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceOrderByRelationAggregateInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceOrderByRelationAggregateInput
   outputs?: Prisma.ProjectOutputOrderByRelationAggregateInput
   tasks?: Prisma.ProjectTaskOrderByRelationAggregateInput
   lead?: Prisma.UserOrderByWithRelationInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderOrderByRelationAggregateInput
 }
 
 export type ResearchProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -385,6 +398,7 @@ export type ResearchProjectWhereUniqueInput = Prisma.AtLeast<{
   visibility?: Prisma.EnumProjectVisibilityFilter<"ResearchProject"> | $Enums.ProjectVisibility
   customPhases?: Prisma.StringNullableListFilter<"ResearchProject">
   isArchived?: Prisma.BoolFilter<"ResearchProject"> | boolean
+  driveFolderId?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ResearchProject"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ResearchProject"> | Date | string
   aiConversations?: Prisma.AIConversationListRelationFilter
@@ -399,9 +413,11 @@ export type ResearchProjectWhereUniqueInput = Prisma.AtLeast<{
   milestones?: Prisma.ProjectMilestoneListRelationFilter
   notes?: Prisma.ProjectNoteListRelationFilter
   literatureReferences?: Prisma.ProjectLiteratureReferenceListRelationFilter
+  zoteroReferences?: Prisma.ProjectZoteroReferenceListRelationFilter
   outputs?: Prisma.ProjectOutputListRelationFilter
   tasks?: Prisma.ProjectTaskListRelationFilter
   lead?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderListRelationFilter
 }, "id" | "slug" | "inviteToken">
 
 export type ResearchProjectOrderByWithAggregationInput = {
@@ -424,6 +440,7 @@ export type ResearchProjectOrderByWithAggregationInput = {
   customPhases?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   inviteToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  driveFolderId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ResearchProjectCountOrderByAggregateInput
@@ -454,6 +471,7 @@ export type ResearchProjectScalarWhereWithAggregatesInput = {
   customPhases?: Prisma.StringNullableListFilter<"ResearchProject">
   isArchived?: Prisma.BoolWithAggregatesFilter<"ResearchProject"> | boolean
   inviteToken?: Prisma.StringNullableWithAggregatesFilter<"ResearchProject"> | string | null
+  driveFolderId?: Prisma.StringNullableWithAggregatesFilter<"ResearchProject"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ResearchProject"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ResearchProject"> | Date | string
 }
@@ -477,6 +495,7 @@ export type ResearchProjectCreateInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -491,9 +510,11 @@ export type ResearchProjectCreateInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateInput = {
@@ -516,6 +537,7 @@ export type ResearchProjectUncheckedCreateInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -530,8 +552,10 @@ export type ResearchProjectUncheckedCreateInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUpdateInput = {
@@ -553,6 +577,7 @@ export type ResearchProjectUpdateInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -567,9 +592,11 @@ export type ResearchProjectUpdateInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateInput = {
@@ -592,6 +619,7 @@ export type ResearchProjectUncheckedUpdateInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -606,8 +634,10 @@ export type ResearchProjectUncheckedUpdateInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateManyInput = {
@@ -630,6 +660,7 @@ export type ResearchProjectCreateManyInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -653,6 +684,7 @@ export type ResearchProjectUpdateManyMutationInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -677,6 +709,7 @@ export type ResearchProjectUncheckedUpdateManyInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -711,6 +744,7 @@ export type ResearchProjectCountOrderByAggregateInput = {
   customPhases?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   inviteToken?: Prisma.SortOrder
+  driveFolderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -734,6 +768,7 @@ export type ResearchProjectMaxOrderByAggregateInput = {
   visibility?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   inviteToken?: Prisma.SortOrder
+  driveFolderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -757,6 +792,7 @@ export type ResearchProjectMinOrderByAggregateInput = {
   visibility?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   inviteToken?: Prisma.SortOrder
+  driveFolderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -932,6 +968,20 @@ export type ResearchProjectUpdateOneRequiredWithoutLiteratureReferencesNestedInp
   update?: Prisma.XOR<Prisma.XOR<Prisma.ResearchProjectUpdateToOneWithWhereWithoutLiteratureReferencesInput, Prisma.ResearchProjectUpdateWithoutLiteratureReferencesInput>, Prisma.ResearchProjectUncheckedUpdateWithoutLiteratureReferencesInput>
 }
 
+export type ResearchProjectCreateNestedOneWithoutZoteroReferencesInput = {
+  create?: Prisma.XOR<Prisma.ResearchProjectCreateWithoutZoteroReferencesInput, Prisma.ResearchProjectUncheckedCreateWithoutZoteroReferencesInput>
+  connectOrCreate?: Prisma.ResearchProjectCreateOrConnectWithoutZoteroReferencesInput
+  connect?: Prisma.ResearchProjectWhereUniqueInput
+}
+
+export type ResearchProjectUpdateOneRequiredWithoutZoteroReferencesNestedInput = {
+  create?: Prisma.XOR<Prisma.ResearchProjectCreateWithoutZoteroReferencesInput, Prisma.ResearchProjectUncheckedCreateWithoutZoteroReferencesInput>
+  connectOrCreate?: Prisma.ResearchProjectCreateOrConnectWithoutZoteroReferencesInput
+  upsert?: Prisma.ResearchProjectUpsertWithoutZoteroReferencesInput
+  connect?: Prisma.ResearchProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ResearchProjectUpdateToOneWithWhereWithoutZoteroReferencesInput, Prisma.ResearchProjectUpdateWithoutZoteroReferencesInput>, Prisma.ResearchProjectUncheckedUpdateWithoutZoteroReferencesInput>
+}
+
 export type ResearchProjectCreateNestedOneWithoutDiscussionsInput = {
   create?: Prisma.XOR<Prisma.ResearchProjectCreateWithoutDiscussionsInput, Prisma.ResearchProjectUncheckedCreateWithoutDiscussionsInput>
   connectOrCreate?: Prisma.ResearchProjectCreateOrConnectWithoutDiscussionsInput
@@ -1002,6 +1052,20 @@ export type ResearchProjectUpdateOneRequiredWithoutLinkedStudiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ResearchProjectUpdateToOneWithWhereWithoutLinkedStudiesInput, Prisma.ResearchProjectUpdateWithoutLinkedStudiesInput>, Prisma.ResearchProjectUncheckedUpdateWithoutLinkedStudiesInput>
 }
 
+export type ResearchProjectCreateNestedOneWithoutGoogleDriveFoldersInput = {
+  create?: Prisma.XOR<Prisma.ResearchProjectCreateWithoutGoogleDriveFoldersInput, Prisma.ResearchProjectUncheckedCreateWithoutGoogleDriveFoldersInput>
+  connectOrCreate?: Prisma.ResearchProjectCreateOrConnectWithoutGoogleDriveFoldersInput
+  connect?: Prisma.ResearchProjectWhereUniqueInput
+}
+
+export type ResearchProjectUpdateOneRequiredWithoutGoogleDriveFoldersNestedInput = {
+  create?: Prisma.XOR<Prisma.ResearchProjectCreateWithoutGoogleDriveFoldersInput, Prisma.ResearchProjectUncheckedCreateWithoutGoogleDriveFoldersInput>
+  connectOrCreate?: Prisma.ResearchProjectCreateOrConnectWithoutGoogleDriveFoldersInput
+  upsert?: Prisma.ResearchProjectUpsertWithoutGoogleDriveFoldersInput
+  connect?: Prisma.ResearchProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ResearchProjectUpdateToOneWithWhereWithoutGoogleDriveFoldersInput, Prisma.ResearchProjectUpdateWithoutGoogleDriveFoldersInput>, Prisma.ResearchProjectUncheckedUpdateWithoutGoogleDriveFoldersInput>
+}
+
 export type ResearchProjectCreateNestedOneWithoutOutputsInput = {
   create?: Prisma.XOR<Prisma.ResearchProjectCreateWithoutOutputsInput, Prisma.ResearchProjectUncheckedCreateWithoutOutputsInput>
   connectOrCreate?: Prisma.ResearchProjectCreateOrConnectWithoutOutputsInput
@@ -1051,6 +1115,7 @@ export type ResearchProjectCreateWithoutLeadInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -1065,8 +1130,10 @@ export type ResearchProjectCreateWithoutLeadInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutLeadInput = {
@@ -1088,6 +1155,7 @@ export type ResearchProjectUncheckedCreateWithoutLeadInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -1102,8 +1170,10 @@ export type ResearchProjectUncheckedCreateWithoutLeadInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutLeadInput = {
@@ -1155,6 +1225,7 @@ export type ResearchProjectScalarWhereInput = {
   customPhases?: Prisma.StringNullableListFilter<"ResearchProject">
   isArchived?: Prisma.BoolFilter<"ResearchProject"> | boolean
   inviteToken?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
+  driveFolderId?: Prisma.StringNullableFilter<"ResearchProject"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ResearchProject"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ResearchProject"> | Date | string
 }
@@ -1178,6 +1249,7 @@ export type ResearchProjectCreateWithoutMembersInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -1191,9 +1263,11 @@ export type ResearchProjectCreateWithoutMembersInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutMembersInput = {
@@ -1216,6 +1290,7 @@ export type ResearchProjectUncheckedCreateWithoutMembersInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -1229,8 +1304,10 @@ export type ResearchProjectUncheckedCreateWithoutMembersInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutMembersInput = {
@@ -1268,6 +1345,7 @@ export type ResearchProjectUpdateWithoutMembersInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -1281,9 +1359,11 @@ export type ResearchProjectUpdateWithoutMembersInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutMembersInput = {
@@ -1306,6 +1386,7 @@ export type ResearchProjectUncheckedUpdateWithoutMembersInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -1319,8 +1400,10 @@ export type ResearchProjectUncheckedUpdateWithoutMembersInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutInvitationsInput = {
@@ -1342,6 +1425,7 @@ export type ResearchProjectCreateWithoutInvitationsInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -1355,9 +1439,11 @@ export type ResearchProjectCreateWithoutInvitationsInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutInvitationsInput = {
@@ -1380,6 +1466,7 @@ export type ResearchProjectUncheckedCreateWithoutInvitationsInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -1393,8 +1480,10 @@ export type ResearchProjectUncheckedCreateWithoutInvitationsInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutInvitationsInput = {
@@ -1432,6 +1521,7 @@ export type ResearchProjectUpdateWithoutInvitationsInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -1445,9 +1535,11 @@ export type ResearchProjectUpdateWithoutInvitationsInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutInvitationsInput = {
@@ -1470,6 +1562,7 @@ export type ResearchProjectUncheckedUpdateWithoutInvitationsInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -1483,8 +1576,10 @@ export type ResearchProjectUncheckedUpdateWithoutInvitationsInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutMilestonesInput = {
@@ -1506,6 +1601,7 @@ export type ResearchProjectCreateWithoutMilestonesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -1519,9 +1615,11 @@ export type ResearchProjectCreateWithoutMilestonesInput = {
   members?: Prisma.ProjectMemberCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutMilestonesInput = {
@@ -1544,6 +1642,7 @@ export type ResearchProjectUncheckedCreateWithoutMilestonesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -1557,8 +1656,10 @@ export type ResearchProjectUncheckedCreateWithoutMilestonesInput = {
   members?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutMilestonesInput = {
@@ -1596,6 +1697,7 @@ export type ResearchProjectUpdateWithoutMilestonesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -1609,9 +1711,11 @@ export type ResearchProjectUpdateWithoutMilestonesInput = {
   members?: Prisma.ProjectMemberUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutMilestonesInput = {
@@ -1634,6 +1738,7 @@ export type ResearchProjectUncheckedUpdateWithoutMilestonesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -1647,8 +1752,10 @@ export type ResearchProjectUncheckedUpdateWithoutMilestonesInput = {
   members?: Prisma.ProjectMemberUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutTasksInput = {
@@ -1670,6 +1777,7 @@ export type ResearchProjectCreateWithoutTasksInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -1684,8 +1792,10 @@ export type ResearchProjectCreateWithoutTasksInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutTasksInput = {
@@ -1708,6 +1818,7 @@ export type ResearchProjectUncheckedCreateWithoutTasksInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -1722,7 +1833,9 @@ export type ResearchProjectUncheckedCreateWithoutTasksInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutTasksInput = {
@@ -1760,6 +1873,7 @@ export type ResearchProjectUpdateWithoutTasksInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -1774,8 +1888,10 @@ export type ResearchProjectUpdateWithoutTasksInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutTasksInput = {
@@ -1798,6 +1914,7 @@ export type ResearchProjectUncheckedUpdateWithoutTasksInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -1812,7 +1929,9 @@ export type ResearchProjectUncheckedUpdateWithoutTasksInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutFilesInput = {
@@ -1834,6 +1953,7 @@ export type ResearchProjectCreateWithoutFilesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -1847,9 +1967,11 @@ export type ResearchProjectCreateWithoutFilesInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutFilesInput = {
@@ -1872,6 +1994,7 @@ export type ResearchProjectUncheckedCreateWithoutFilesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -1885,8 +2008,10 @@ export type ResearchProjectUncheckedCreateWithoutFilesInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutFilesInput = {
@@ -1924,6 +2049,7 @@ export type ResearchProjectUpdateWithoutFilesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -1937,9 +2063,11 @@ export type ResearchProjectUpdateWithoutFilesInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutFilesInput = {
@@ -1962,6 +2090,7 @@ export type ResearchProjectUncheckedUpdateWithoutFilesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -1975,8 +2104,10 @@ export type ResearchProjectUncheckedUpdateWithoutFilesInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutNotesInput = {
@@ -1998,6 +2129,7 @@ export type ResearchProjectCreateWithoutNotesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -2011,9 +2143,11 @@ export type ResearchProjectCreateWithoutNotesInput = {
   members?: Prisma.ProjectMemberCreateNestedManyWithoutProjectInput
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutNotesInput = {
@@ -2036,6 +2170,7 @@ export type ResearchProjectUncheckedCreateWithoutNotesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -2049,8 +2184,10 @@ export type ResearchProjectUncheckedCreateWithoutNotesInput = {
   members?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutProjectInput
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutNotesInput = {
@@ -2088,6 +2225,7 @@ export type ResearchProjectUpdateWithoutNotesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -2101,9 +2239,11 @@ export type ResearchProjectUpdateWithoutNotesInput = {
   members?: Prisma.ProjectMemberUpdateManyWithoutProjectNestedInput
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutNotesInput = {
@@ -2126,6 +2266,7 @@ export type ResearchProjectUncheckedUpdateWithoutNotesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -2139,8 +2280,10 @@ export type ResearchProjectUncheckedUpdateWithoutNotesInput = {
   members?: Prisma.ProjectMemberUncheckedUpdateManyWithoutProjectNestedInput
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutLiteratureReferencesInput = {
@@ -2162,6 +2305,7 @@ export type ResearchProjectCreateWithoutLiteratureReferencesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -2175,9 +2319,11 @@ export type ResearchProjectCreateWithoutLiteratureReferencesInput = {
   members?: Prisma.ProjectMemberCreateNestedManyWithoutProjectInput
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutLiteratureReferencesInput = {
@@ -2200,6 +2346,7 @@ export type ResearchProjectUncheckedCreateWithoutLiteratureReferencesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -2213,8 +2360,10 @@ export type ResearchProjectUncheckedCreateWithoutLiteratureReferencesInput = {
   members?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutProjectInput
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutLiteratureReferencesInput = {
@@ -2252,6 +2401,7 @@ export type ResearchProjectUpdateWithoutLiteratureReferencesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -2265,9 +2415,11 @@ export type ResearchProjectUpdateWithoutLiteratureReferencesInput = {
   members?: Prisma.ProjectMemberUpdateManyWithoutProjectNestedInput
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutLiteratureReferencesInput = {
@@ -2290,6 +2442,7 @@ export type ResearchProjectUncheckedUpdateWithoutLiteratureReferencesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -2303,8 +2456,186 @@ export type ResearchProjectUncheckedUpdateWithoutLiteratureReferencesInput = {
   members?: Prisma.ProjectMemberUncheckedUpdateManyWithoutProjectNestedInput
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ResearchProjectCreateWithoutZoteroReferencesInput = {
+  id?: string
+  title: string
+  slug?: string | null
+  description?: string | null
+  researchQuestion?: string | null
+  objective?: string | null
+  category: string
+  studyDesign: string
+  researchArea?: string | null
+  institution?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  status?: $Enums.ProjectStatus
+  currentPhase?: $Enums.ProjectPhase
+  visibility?: $Enums.ProjectVisibility
+  customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
+  isArchived?: boolean
+  inviteToken?: string | null
+  driveFolderId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
+  activities?: Prisma.ProjectActivityCreateNestedManyWithoutProjectInput
+  chatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutProjectInput
+  decisions?: Prisma.ProjectDecisionCreateNestedManyWithoutProjectInput
+  discussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutProjectInput
+  files?: Prisma.ProjectFileCreateNestedManyWithoutProjectInput
+  invitations?: Prisma.ProjectInvitationCreateNestedManyWithoutProjectInput
+  linkedStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutProjectInput
+  members?: Prisma.ProjectMemberCreateNestedManyWithoutProjectInput
+  milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
+  literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
+  lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
+}
+
+export type ResearchProjectUncheckedCreateWithoutZoteroReferencesInput = {
+  id?: string
+  title: string
+  slug?: string | null
+  description?: string | null
+  researchQuestion?: string | null
+  objective?: string | null
+  category: string
+  studyDesign: string
+  researchArea?: string | null
+  institution?: string | null
+  projectLeadId: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  status?: $Enums.ProjectStatus
+  currentPhase?: $Enums.ProjectPhase
+  visibility?: $Enums.ProjectVisibility
+  customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
+  isArchived?: boolean
+  inviteToken?: string | null
+  driveFolderId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
+  activities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutProjectInput
+  chatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutProjectInput
+  decisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutProjectInput
+  discussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutProjectInput
+  files?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutProjectInput
+  invitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutProjectInput
+  linkedStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutProjectInput
+  members?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutProjectInput
+  milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
+  literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ResearchProjectCreateOrConnectWithoutZoteroReferencesInput = {
+  where: Prisma.ResearchProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ResearchProjectCreateWithoutZoteroReferencesInput, Prisma.ResearchProjectUncheckedCreateWithoutZoteroReferencesInput>
+}
+
+export type ResearchProjectUpsertWithoutZoteroReferencesInput = {
+  update: Prisma.XOR<Prisma.ResearchProjectUpdateWithoutZoteroReferencesInput, Prisma.ResearchProjectUncheckedUpdateWithoutZoteroReferencesInput>
+  create: Prisma.XOR<Prisma.ResearchProjectCreateWithoutZoteroReferencesInput, Prisma.ResearchProjectUncheckedCreateWithoutZoteroReferencesInput>
+  where?: Prisma.ResearchProjectWhereInput
+}
+
+export type ResearchProjectUpdateToOneWithWhereWithoutZoteroReferencesInput = {
+  where?: Prisma.ResearchProjectWhereInput
+  data: Prisma.XOR<Prisma.ResearchProjectUpdateWithoutZoteroReferencesInput, Prisma.ResearchProjectUncheckedUpdateWithoutZoteroReferencesInput>
+}
+
+export type ResearchProjectUpdateWithoutZoteroReferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  researchQuestion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  studyDesign?: Prisma.StringFieldUpdateOperationsInput | string
+  researchArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  currentPhase?: Prisma.EnumProjectPhaseFieldUpdateOperationsInput | $Enums.ProjectPhase
+  visibility?: Prisma.EnumProjectVisibilityFieldUpdateOperationsInput | $Enums.ProjectVisibility
+  customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.ProjectActivityUpdateManyWithoutProjectNestedInput
+  chatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutProjectNestedInput
+  decisions?: Prisma.ProjectDecisionUpdateManyWithoutProjectNestedInput
+  discussions?: Prisma.ProjectDiscussionUpdateManyWithoutProjectNestedInput
+  files?: Prisma.ProjectFileUpdateManyWithoutProjectNestedInput
+  invitations?: Prisma.ProjectInvitationUpdateManyWithoutProjectNestedInput
+  linkedStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutProjectNestedInput
+  members?: Prisma.ProjectMemberUpdateManyWithoutProjectNestedInput
+  milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
+  literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
+  lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
+}
+
+export type ResearchProjectUncheckedUpdateWithoutZoteroReferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  researchQuestion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  studyDesign?: Prisma.StringFieldUpdateOperationsInput | string
+  researchArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  currentPhase?: Prisma.EnumProjectPhaseFieldUpdateOperationsInput | $Enums.ProjectPhase
+  visibility?: Prisma.EnumProjectVisibilityFieldUpdateOperationsInput | $Enums.ProjectVisibility
+  customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutProjectNestedInput
+  chatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutProjectNestedInput
+  decisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutProjectNestedInput
+  discussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutProjectNestedInput
+  files?: Prisma.ProjectFileUncheckedUpdateManyWithoutProjectNestedInput
+  invitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutProjectNestedInput
+  linkedStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutProjectNestedInput
+  members?: Prisma.ProjectMemberUncheckedUpdateManyWithoutProjectNestedInput
+  milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
+  literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutDiscussionsInput = {
@@ -2326,6 +2657,7 @@ export type ResearchProjectCreateWithoutDiscussionsInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -2339,9 +2671,11 @@ export type ResearchProjectCreateWithoutDiscussionsInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutDiscussionsInput = {
@@ -2364,6 +2698,7 @@ export type ResearchProjectUncheckedCreateWithoutDiscussionsInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -2377,8 +2712,10 @@ export type ResearchProjectUncheckedCreateWithoutDiscussionsInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutDiscussionsInput = {
@@ -2416,6 +2753,7 @@ export type ResearchProjectUpdateWithoutDiscussionsInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -2429,9 +2767,11 @@ export type ResearchProjectUpdateWithoutDiscussionsInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutDiscussionsInput = {
@@ -2454,6 +2794,7 @@ export type ResearchProjectUncheckedUpdateWithoutDiscussionsInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -2467,8 +2808,10 @@ export type ResearchProjectUncheckedUpdateWithoutDiscussionsInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutDecisionsInput = {
@@ -2490,6 +2833,7 @@ export type ResearchProjectCreateWithoutDecisionsInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -2503,9 +2847,11 @@ export type ResearchProjectCreateWithoutDecisionsInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutDecisionsInput = {
@@ -2528,6 +2874,7 @@ export type ResearchProjectUncheckedCreateWithoutDecisionsInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -2541,8 +2888,10 @@ export type ResearchProjectUncheckedCreateWithoutDecisionsInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutDecisionsInput = {
@@ -2580,6 +2929,7 @@ export type ResearchProjectUpdateWithoutDecisionsInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -2593,9 +2943,11 @@ export type ResearchProjectUpdateWithoutDecisionsInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutDecisionsInput = {
@@ -2618,6 +2970,7 @@ export type ResearchProjectUncheckedUpdateWithoutDecisionsInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -2631,8 +2984,10 @@ export type ResearchProjectUncheckedUpdateWithoutDecisionsInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutActivitiesInput = {
@@ -2654,6 +3009,7 @@ export type ResearchProjectCreateWithoutActivitiesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -2667,9 +3023,11 @@ export type ResearchProjectCreateWithoutActivitiesInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutActivitiesInput = {
@@ -2692,6 +3050,7 @@ export type ResearchProjectUncheckedCreateWithoutActivitiesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -2705,8 +3064,10 @@ export type ResearchProjectUncheckedCreateWithoutActivitiesInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutActivitiesInput = {
@@ -2744,6 +3105,7 @@ export type ResearchProjectUpdateWithoutActivitiesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -2757,9 +3119,11 @@ export type ResearchProjectUpdateWithoutActivitiesInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutActivitiesInput = {
@@ -2782,6 +3146,7 @@ export type ResearchProjectUncheckedUpdateWithoutActivitiesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -2795,8 +3160,10 @@ export type ResearchProjectUncheckedUpdateWithoutActivitiesInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutChatMessagesInput = {
@@ -2818,6 +3185,7 @@ export type ResearchProjectCreateWithoutChatMessagesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -2831,9 +3199,11 @@ export type ResearchProjectCreateWithoutChatMessagesInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutChatMessagesInput = {
@@ -2856,6 +3226,7 @@ export type ResearchProjectUncheckedCreateWithoutChatMessagesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -2869,8 +3240,10 @@ export type ResearchProjectUncheckedCreateWithoutChatMessagesInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutChatMessagesInput = {
@@ -2908,6 +3281,7 @@ export type ResearchProjectUpdateWithoutChatMessagesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -2921,9 +3295,11 @@ export type ResearchProjectUpdateWithoutChatMessagesInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutChatMessagesInput = {
@@ -2946,6 +3322,7 @@ export type ResearchProjectUncheckedUpdateWithoutChatMessagesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -2959,8 +3336,10 @@ export type ResearchProjectUncheckedUpdateWithoutChatMessagesInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutLinkedStudiesInput = {
@@ -2982,6 +3361,7 @@ export type ResearchProjectCreateWithoutLinkedStudiesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -2995,9 +3375,11 @@ export type ResearchProjectCreateWithoutLinkedStudiesInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutLinkedStudiesInput = {
@@ -3020,6 +3402,7 @@ export type ResearchProjectUncheckedCreateWithoutLinkedStudiesInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -3033,8 +3416,10 @@ export type ResearchProjectUncheckedCreateWithoutLinkedStudiesInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutLinkedStudiesInput = {
@@ -3072,6 +3457,7 @@ export type ResearchProjectUpdateWithoutLinkedStudiesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -3085,9 +3471,11 @@ export type ResearchProjectUpdateWithoutLinkedStudiesInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutLinkedStudiesInput = {
@@ -3110,6 +3498,7 @@ export type ResearchProjectUncheckedUpdateWithoutLinkedStudiesInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -3123,6 +3512,184 @@ export type ResearchProjectUncheckedUpdateWithoutLinkedStudiesInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ResearchProjectCreateWithoutGoogleDriveFoldersInput = {
+  id?: string
+  title: string
+  slug?: string | null
+  description?: string | null
+  researchQuestion?: string | null
+  objective?: string | null
+  category: string
+  studyDesign: string
+  researchArea?: string | null
+  institution?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  status?: $Enums.ProjectStatus
+  currentPhase?: $Enums.ProjectPhase
+  visibility?: $Enums.ProjectVisibility
+  customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
+  isArchived?: boolean
+  inviteToken?: string | null
+  driveFolderId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
+  activities?: Prisma.ProjectActivityCreateNestedManyWithoutProjectInput
+  chatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutProjectInput
+  decisions?: Prisma.ProjectDecisionCreateNestedManyWithoutProjectInput
+  discussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutProjectInput
+  files?: Prisma.ProjectFileCreateNestedManyWithoutProjectInput
+  invitations?: Prisma.ProjectInvitationCreateNestedManyWithoutProjectInput
+  linkedStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutProjectInput
+  members?: Prisma.ProjectMemberCreateNestedManyWithoutProjectInput
+  milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
+  literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
+  outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
+  lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+}
+
+export type ResearchProjectUncheckedCreateWithoutGoogleDriveFoldersInput = {
+  id?: string
+  title: string
+  slug?: string | null
+  description?: string | null
+  researchQuestion?: string | null
+  objective?: string | null
+  category: string
+  studyDesign: string
+  researchArea?: string | null
+  institution?: string | null
+  projectLeadId: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  status?: $Enums.ProjectStatus
+  currentPhase?: $Enums.ProjectPhase
+  visibility?: $Enums.ProjectVisibility
+  customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
+  isArchived?: boolean
+  inviteToken?: string | null
+  driveFolderId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
+  activities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutProjectInput
+  chatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutProjectInput
+  decisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutProjectInput
+  discussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutProjectInput
+  files?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutProjectInput
+  invitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutProjectInput
+  linkedStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutProjectInput
+  members?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutProjectInput
+  milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
+  literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
+  outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ResearchProjectCreateOrConnectWithoutGoogleDriveFoldersInput = {
+  where: Prisma.ResearchProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ResearchProjectCreateWithoutGoogleDriveFoldersInput, Prisma.ResearchProjectUncheckedCreateWithoutGoogleDriveFoldersInput>
+}
+
+export type ResearchProjectUpsertWithoutGoogleDriveFoldersInput = {
+  update: Prisma.XOR<Prisma.ResearchProjectUpdateWithoutGoogleDriveFoldersInput, Prisma.ResearchProjectUncheckedUpdateWithoutGoogleDriveFoldersInput>
+  create: Prisma.XOR<Prisma.ResearchProjectCreateWithoutGoogleDriveFoldersInput, Prisma.ResearchProjectUncheckedCreateWithoutGoogleDriveFoldersInput>
+  where?: Prisma.ResearchProjectWhereInput
+}
+
+export type ResearchProjectUpdateToOneWithWhereWithoutGoogleDriveFoldersInput = {
+  where?: Prisma.ResearchProjectWhereInput
+  data: Prisma.XOR<Prisma.ResearchProjectUpdateWithoutGoogleDriveFoldersInput, Prisma.ResearchProjectUncheckedUpdateWithoutGoogleDriveFoldersInput>
+}
+
+export type ResearchProjectUpdateWithoutGoogleDriveFoldersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  researchQuestion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  studyDesign?: Prisma.StringFieldUpdateOperationsInput | string
+  researchArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  currentPhase?: Prisma.EnumProjectPhaseFieldUpdateOperationsInput | $Enums.ProjectPhase
+  visibility?: Prisma.EnumProjectVisibilityFieldUpdateOperationsInput | $Enums.ProjectVisibility
+  customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.ProjectActivityUpdateManyWithoutProjectNestedInput
+  chatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutProjectNestedInput
+  decisions?: Prisma.ProjectDecisionUpdateManyWithoutProjectNestedInput
+  discussions?: Prisma.ProjectDiscussionUpdateManyWithoutProjectNestedInput
+  files?: Prisma.ProjectFileUpdateManyWithoutProjectNestedInput
+  invitations?: Prisma.ProjectInvitationUpdateManyWithoutProjectNestedInput
+  linkedStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutProjectNestedInput
+  members?: Prisma.ProjectMemberUpdateManyWithoutProjectNestedInput
+  milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
+  literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
+  outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
+  lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+}
+
+export type ResearchProjectUncheckedUpdateWithoutGoogleDriveFoldersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  researchQuestion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  objective?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  studyDesign?: Prisma.StringFieldUpdateOperationsInput | string
+  researchArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  currentPhase?: Prisma.EnumProjectPhaseFieldUpdateOperationsInput | $Enums.ProjectPhase
+  visibility?: Prisma.EnumProjectVisibilityFieldUpdateOperationsInput | $Enums.ProjectVisibility
+  customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutProjectNestedInput
+  chatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutProjectNestedInput
+  decisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutProjectNestedInput
+  discussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutProjectNestedInput
+  files?: Prisma.ProjectFileUncheckedUpdateManyWithoutProjectNestedInput
+  invitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutProjectNestedInput
+  linkedStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutProjectNestedInput
+  members?: Prisma.ProjectMemberUncheckedUpdateManyWithoutProjectNestedInput
+  milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
+  literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
 }
@@ -3146,6 +3713,7 @@ export type ResearchProjectCreateWithoutOutputsInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutProjectInput
@@ -3160,8 +3728,10 @@ export type ResearchProjectCreateWithoutOutputsInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutOutputsInput = {
@@ -3184,6 +3754,7 @@ export type ResearchProjectUncheckedCreateWithoutOutputsInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutProjectInput
@@ -3198,7 +3769,9 @@ export type ResearchProjectUncheckedCreateWithoutOutputsInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutOutputsInput = {
@@ -3236,6 +3809,7 @@ export type ResearchProjectUpdateWithoutOutputsInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -3250,8 +3824,10 @@ export type ResearchProjectUpdateWithoutOutputsInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutOutputsInput = {
@@ -3274,6 +3850,7 @@ export type ResearchProjectUncheckedUpdateWithoutOutputsInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -3288,7 +3865,9 @@ export type ResearchProjectUncheckedUpdateWithoutOutputsInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateWithoutAiConversationsInput = {
@@ -3310,6 +3889,7 @@ export type ResearchProjectCreateWithoutAiConversationsInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   activities?: Prisma.ProjectActivityCreateNestedManyWithoutProjectInput
@@ -3323,9 +3903,11 @@ export type ResearchProjectCreateWithoutAiConversationsInput = {
   milestones?: Prisma.ProjectMilestoneCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskCreateNestedManyWithoutProjectInput
   lead: Prisma.UserCreateNestedOneWithoutLeadProjectsInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectUncheckedCreateWithoutAiConversationsInput = {
@@ -3348,6 +3930,7 @@ export type ResearchProjectUncheckedCreateWithoutAiConversationsInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   activities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutProjectInput
@@ -3361,8 +3944,10 @@ export type ResearchProjectUncheckedCreateWithoutAiConversationsInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutProjectInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutProjectInput
   outputs?: Prisma.ProjectOutputUncheckedCreateNestedManyWithoutProjectInput
   tasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutProjectInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ResearchProjectCreateOrConnectWithoutAiConversationsInput = {
@@ -3400,6 +3985,7 @@ export type ResearchProjectUpdateWithoutAiConversationsInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activities?: Prisma.ProjectActivityUpdateManyWithoutProjectNestedInput
@@ -3413,9 +3999,11 @@ export type ResearchProjectUpdateWithoutAiConversationsInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
   lead?: Prisma.UserUpdateOneRequiredWithoutLeadProjectsNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutAiConversationsInput = {
@@ -3438,6 +4026,7 @@ export type ResearchProjectUncheckedUpdateWithoutAiConversationsInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutProjectNestedInput
@@ -3451,8 +4040,10 @@ export type ResearchProjectUncheckedUpdateWithoutAiConversationsInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectCreateManyLeadInput = {
@@ -3474,6 +4065,7 @@ export type ResearchProjectCreateManyLeadInput = {
   customPhases?: Prisma.ResearchProjectCreatecustomPhasesInput | string[]
   isArchived?: boolean
   inviteToken?: string | null
+  driveFolderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -3497,6 +4089,7 @@ export type ResearchProjectUpdateWithoutLeadInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUpdateManyWithoutProjectNestedInput
@@ -3511,8 +4104,10 @@ export type ResearchProjectUpdateWithoutLeadInput = {
   milestones?: Prisma.ProjectMilestoneUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateWithoutLeadInput = {
@@ -3534,6 +4129,7 @@ export type ResearchProjectUncheckedUpdateWithoutLeadInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutProjectNestedInput
@@ -3548,8 +4144,10 @@ export type ResearchProjectUncheckedUpdateWithoutLeadInput = {
   milestones?: Prisma.ProjectMilestoneUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
   literatureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutProjectNestedInput
+  zoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutProjectNestedInput
   outputs?: Prisma.ProjectOutputUncheckedUpdateManyWithoutProjectNestedInput
   tasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutProjectNestedInput
+  googleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ResearchProjectUncheckedUpdateManyWithoutLeadInput = {
@@ -3571,6 +4169,7 @@ export type ResearchProjectUncheckedUpdateManyWithoutLeadInput = {
   customPhases?: Prisma.ResearchProjectUpdatecustomPhasesInput | string[]
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  driveFolderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -3593,8 +4192,10 @@ export type ResearchProjectCountOutputType = {
   milestones: number
   notes: number
   literatureReferences: number
+  zoteroReferences: number
   outputs: number
   tasks: number
+  googleDriveFolders: number
 }
 
 export type ResearchProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3610,8 +4211,10 @@ export type ResearchProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.E
   milestones?: boolean | ResearchProjectCountOutputTypeCountMilestonesArgs
   notes?: boolean | ResearchProjectCountOutputTypeCountNotesArgs
   literatureReferences?: boolean | ResearchProjectCountOutputTypeCountLiteratureReferencesArgs
+  zoteroReferences?: boolean | ResearchProjectCountOutputTypeCountZoteroReferencesArgs
   outputs?: boolean | ResearchProjectCountOutputTypeCountOutputsArgs
   tasks?: boolean | ResearchProjectCountOutputTypeCountTasksArgs
+  googleDriveFolders?: boolean | ResearchProjectCountOutputTypeCountGoogleDriveFoldersArgs
 }
 
 /**
@@ -3711,6 +4314,13 @@ export type ResearchProjectCountOutputTypeCountLiteratureReferencesArgs<ExtArgs 
 /**
  * ResearchProjectCountOutputType without action
  */
+export type ResearchProjectCountOutputTypeCountZoteroReferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectZoteroReferenceWhereInput
+}
+
+/**
+ * ResearchProjectCountOutputType without action
+ */
 export type ResearchProjectCountOutputTypeCountOutputsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ProjectOutputWhereInput
 }
@@ -3720,6 +4330,13 @@ export type ResearchProjectCountOutputTypeCountOutputsArgs<ExtArgs extends runti
  */
 export type ResearchProjectCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ProjectTaskWhereInput
+}
+
+/**
+ * ResearchProjectCountOutputType without action
+ */
+export type ResearchProjectCountOutputTypeCountGoogleDriveFoldersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectGoogleDriveFolderWhereInput
 }
 
 
@@ -3743,6 +4360,7 @@ export type ResearchProjectSelect<ExtArgs extends runtime.Types.Extensions.Inter
   customPhases?: boolean
   isArchived?: boolean
   inviteToken?: boolean
+  driveFolderId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   aiConversations?: boolean | Prisma.ResearchProject$aiConversationsArgs<ExtArgs>
@@ -3757,9 +4375,11 @@ export type ResearchProjectSelect<ExtArgs extends runtime.Types.Extensions.Inter
   milestones?: boolean | Prisma.ResearchProject$milestonesArgs<ExtArgs>
   notes?: boolean | Prisma.ResearchProject$notesArgs<ExtArgs>
   literatureReferences?: boolean | Prisma.ResearchProject$literatureReferencesArgs<ExtArgs>
+  zoteroReferences?: boolean | Prisma.ResearchProject$zoteroReferencesArgs<ExtArgs>
   outputs?: boolean | Prisma.ResearchProject$outputsArgs<ExtArgs>
   tasks?: boolean | Prisma.ResearchProject$tasksArgs<ExtArgs>
   lead?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  googleDriveFolders?: boolean | Prisma.ResearchProject$googleDriveFoldersArgs<ExtArgs>
   _count?: boolean | Prisma.ResearchProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["researchProject"]>
 
@@ -3783,6 +4403,7 @@ export type ResearchProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   customPhases?: boolean
   isArchived?: boolean
   inviteToken?: boolean
+  driveFolderId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   lead?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -3808,6 +4429,7 @@ export type ResearchProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   customPhases?: boolean
   isArchived?: boolean
   inviteToken?: boolean
+  driveFolderId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   lead?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -3833,11 +4455,12 @@ export type ResearchProjectSelectScalar = {
   customPhases?: boolean
   isArchived?: boolean
   inviteToken?: boolean
+  driveFolderId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ResearchProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "description" | "researchQuestion" | "objective" | "category" | "studyDesign" | "researchArea" | "institution" | "projectLeadId" | "startDate" | "endDate" | "status" | "currentPhase" | "visibility" | "customPhases" | "isArchived" | "inviteToken" | "createdAt" | "updatedAt", ExtArgs["result"]["researchProject"]>
+export type ResearchProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "description" | "researchQuestion" | "objective" | "category" | "studyDesign" | "researchArea" | "institution" | "projectLeadId" | "startDate" | "endDate" | "status" | "currentPhase" | "visibility" | "customPhases" | "isArchived" | "inviteToken" | "driveFolderId" | "createdAt" | "updatedAt", ExtArgs["result"]["researchProject"]>
 export type ResearchProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   aiConversations?: boolean | Prisma.ResearchProject$aiConversationsArgs<ExtArgs>
   activities?: boolean | Prisma.ResearchProject$activitiesArgs<ExtArgs>
@@ -3851,9 +4474,11 @@ export type ResearchProjectInclude<ExtArgs extends runtime.Types.Extensions.Inte
   milestones?: boolean | Prisma.ResearchProject$milestonesArgs<ExtArgs>
   notes?: boolean | Prisma.ResearchProject$notesArgs<ExtArgs>
   literatureReferences?: boolean | Prisma.ResearchProject$literatureReferencesArgs<ExtArgs>
+  zoteroReferences?: boolean | Prisma.ResearchProject$zoteroReferencesArgs<ExtArgs>
   outputs?: boolean | Prisma.ResearchProject$outputsArgs<ExtArgs>
   tasks?: boolean | Prisma.ResearchProject$tasksArgs<ExtArgs>
   lead?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  googleDriveFolders?: boolean | Prisma.ResearchProject$googleDriveFoldersArgs<ExtArgs>
   _count?: boolean | Prisma.ResearchProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ResearchProjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3878,9 +4503,11 @@ export type $ResearchProjectPayload<ExtArgs extends runtime.Types.Extensions.Int
     milestones: Prisma.$ProjectMilestonePayload<ExtArgs>[]
     notes: Prisma.$ProjectNotePayload<ExtArgs>[]
     literatureReferences: Prisma.$ProjectLiteratureReferencePayload<ExtArgs>[]
+    zoteroReferences: Prisma.$ProjectZoteroReferencePayload<ExtArgs>[]
     outputs: Prisma.$ProjectOutputPayload<ExtArgs>[]
     tasks: Prisma.$ProjectTaskPayload<ExtArgs>[]
     lead: Prisma.$UserPayload<ExtArgs>
+    googleDriveFolders: Prisma.$ProjectGoogleDriveFolderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3902,6 +4529,7 @@ export type $ResearchProjectPayload<ExtArgs extends runtime.Types.Extensions.Int
     customPhases: string[]
     isArchived: boolean
     inviteToken: string | null
+    driveFolderId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["researchProject"]>
@@ -4310,9 +4938,11 @@ export interface Prisma__ResearchProjectClient<T, Null = never, ExtArgs extends 
   milestones<T extends Prisma.ResearchProject$milestonesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResearchProject$milestonesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectMilestonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notes<T extends Prisma.ResearchProject$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResearchProject$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   literatureReferences<T extends Prisma.ResearchProject$literatureReferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResearchProject$literatureReferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectLiteratureReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  zoteroReferences<T extends Prisma.ResearchProject$zoteroReferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResearchProject$zoteroReferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectZoteroReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outputs<T extends Prisma.ResearchProject$outputsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResearchProject$outputsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectOutputPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tasks<T extends Prisma.ResearchProject$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResearchProject$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lead<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  googleDriveFolders<T extends Prisma.ResearchProject$googleDriveFoldersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResearchProject$googleDriveFoldersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectGoogleDriveFolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4361,6 +4991,7 @@ export interface ResearchProjectFieldRefs {
   readonly customPhases: Prisma.FieldRef<"ResearchProject", 'String[]'>
   readonly isArchived: Prisma.FieldRef<"ResearchProject", 'Boolean'>
   readonly inviteToken: Prisma.FieldRef<"ResearchProject", 'String'>
+  readonly driveFolderId: Prisma.FieldRef<"ResearchProject", 'String'>
   readonly createdAt: Prisma.FieldRef<"ResearchProject", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ResearchProject", 'DateTime'>
 }
@@ -5052,6 +5683,30 @@ export type ResearchProject$literatureReferencesArgs<ExtArgs extends runtime.Typ
 }
 
 /**
+ * ResearchProject.zoteroReferences
+ */
+export type ResearchProject$zoteroReferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectZoteroReference
+   */
+  select?: Prisma.ProjectZoteroReferenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectZoteroReference
+   */
+  omit?: Prisma.ProjectZoteroReferenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectZoteroReferenceInclude<ExtArgs> | null
+  where?: Prisma.ProjectZoteroReferenceWhereInput
+  orderBy?: Prisma.ProjectZoteroReferenceOrderByWithRelationInput | Prisma.ProjectZoteroReferenceOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectZoteroReferenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectZoteroReferenceScalarFieldEnum | Prisma.ProjectZoteroReferenceScalarFieldEnum[]
+}
+
+/**
  * ResearchProject.outputs
  */
 export type ResearchProject$outputsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5097,6 +5752,30 @@ export type ResearchProject$tasksArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.ProjectTaskScalarFieldEnum | Prisma.ProjectTaskScalarFieldEnum[]
+}
+
+/**
+ * ResearchProject.googleDriveFolders
+ */
+export type ResearchProject$googleDriveFoldersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectGoogleDriveFolder
+   */
+  select?: Prisma.ProjectGoogleDriveFolderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectGoogleDriveFolder
+   */
+  omit?: Prisma.ProjectGoogleDriveFolderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectGoogleDriveFolderInclude<ExtArgs> | null
+  where?: Prisma.ProjectGoogleDriveFolderWhereInput
+  orderBy?: Prisma.ProjectGoogleDriveFolderOrderByWithRelationInput | Prisma.ProjectGoogleDriveFolderOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectGoogleDriveFolderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectGoogleDriveFolderScalarFieldEnum | Prisma.ProjectGoogleDriveFolderScalarFieldEnum[]
 }
 
 /**

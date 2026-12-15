@@ -1,9 +1,9 @@
 import { createHash } from "crypto";
 
 export const PLATFORM_DOCUMENT_VERSIONS = {
-  TERMS: "2026-12-10",
-  PRIVACY: "2026-12-10",
-  SUMMARY: "2026-11-03",
+  TERMS: "2026-12-15.1",
+  PRIVACY: "2026-12-15.1",
+  SUMMARY: "2026-12-15.1",
 } as const;
 
 export interface DocumentSection {
@@ -18,7 +18,7 @@ export const TERMS_OF_USE_SECTIONS: DocumentSection[] = [
     id: "terms-acceptance",
     title: "1. Acceptance of Terms",
     paragraphs: [
-      "Updated 10 December 2026. These Terms of Use apply when you visit tinat.et, create an account, sign in, publish or participate in a study, or use any Tinat feature. By using Tinat, you agree to these terms. If you do not agree, do not use the platform.",
+      "Updated 15 December 2026. These Terms of Use apply when you visit tinat.et, create an account, sign in, publish or participate in a study, or use any Tinat feature. By using Tinat, you agree to these terms. If you do not agree, do not use the platform.",
       "These terms should be read together with the Tinat Privacy Notice and, when you participate in a study, that study's own consent notice and instructions.",
     ],
   },
@@ -44,6 +44,7 @@ export const TERMS_OF_USE_SECTIONS: DocumentSection[] = [
     paragraphs: [
       "Researchers are responsible for the studies they create and conduct. Before collecting data, obtain any required ethics approval, permissions, and informed consent; describe the study accurately; and collect and use information only for lawful, disclosed research purposes. Researchers must follow applicable laws, institutional requirements, and the study's approved protocol.",
       "Researchers must safeguard study data, restrict access to authorized team members, use exports responsibly, and set appropriate retention and deletion practices. Tinat provides tools to support research workflows but does not independently approve a study or guarantee that a researcher's study is lawful or ethically approved.",
+      "Researchers may optionally link an ORCID iD or import citation details from a personal Zotero library. ORCID linking verifies the researcher's identifier and does not let Tinat edit the ORCID record. Zotero imports are initiated by the researcher and include selected citation metadata only; notes and attachments are not imported, and Tinat does not write to Zotero. Researchers must ensure imported references are appropriate to share with project collaborators.",
     ],
   },
   {
@@ -66,7 +67,7 @@ export const TERMS_OF_USE_SECTIONS: DocumentSection[] = [
     id: "terms-ai",
     title: "7. Google Services and AI Features",
     paragraphs: [
-      "Tinat offers Google Sign-In. If you choose it, Google's sign-in service processes information as described in Google's own terms and privacy materials. Tinat also uses Google Gemini for text-based research assistance when external AI features are enabled. Depending on the feature and selected model, prompts, study details, and derived study statistics may be sent to Google Gemini or another configured AI provider. See the Privacy Notice for details about the information involved.",
+      "Tinat offers Google Sign-In and an optional Google Drive export. Google Sign-In is separate from Drive access. If a researcher connects Google Drive and explicitly exports a project dataset, Tinat creates a spreadsheet in that researcher's Google Drive. The researcher is responsible for ensuring the export and any subsequent sharing or retention comply with study consent, ethics approval, and institutional rules. Tinat also uses Google Gemini for text-based research assistance when external AI features are enabled. See the Privacy Notice for details about information sent to Google.",
       "AI-generated summaries and suggestions may be incomplete or inaccurate. Researchers are responsible for reviewing outputs and verifying them before relying on or publishing them. Tinat's Google integration does not provide image generation. You must not use Tinat or Google-powered features to create, facilitate, or distribute AI-generated non-consensual intimate imagery (NCII), or to violate the Google APIs Terms of Service.",
     ],
   },
@@ -117,7 +118,7 @@ export const PRIVACY_NOTICE_SECTIONS: DocumentSection[] = [
     id: "privacy-overview",
     title: "1. About This Notice and Who Is Responsible",
     paragraphs: [
-      "Updated 10 December 2026. This notice explains how Tinat collects, uses, stores, and shares personal information when you visit tinat.et, create an account, use research or collaboration features, or take part in a study on the platform.",
+      "Updated 15 December 2026. This notice explains how Tinat collects, uses, stores, and shares personal information when you visit tinat.et, create an account, use research or collaboration features, or take part in a study on the platform.",
       "For account, authentication, security, and platform-operation information, Tinat determines why and how the information is used. For information collected in a particular research study, the researcher or institution sponsoring that study determines the research purpose and is responsible for the study protocol and study-specific consent information; Tinat provides the platform and processes study data to support that study. Read the study's consent notice before participating.",
       "Tinat aims to handle personal information in accordance with applicable data-protection requirements, including Ethiopia's Personal Data Protection Proclamation No. 1321/2024. This notice supplements, and does not replace, the information provided by a study's researcher.",
     ],
@@ -133,6 +134,8 @@ export const PRIVACY_NOTICE_SECTIONS: DocumentSection[] = [
       "Research and collaboration content: study titles, descriptions, objectives, questionnaires and questions, project details, files, comments, messages, and other content you choose to submit or upload.",
       "Study participation information: consent choices, questionnaire answers, respondent code, study and collection method, language, and submission time. Answers may contain health, demographic, or other sensitive information depending on the study and what you choose to provide.",
       "Service and security information: session and consent records, activity and audit logs, request timestamps, IP addresses or derived IP hashes, device fingerprints, and information used to detect abuse and protect accounts.",
+      "Optional Google Drive export information: encrypted Google OAuth tokens and granted Drive scope, stored to create spreadsheets in a researcher's connected Google Drive.",
+      "Optional researcher integration information: a verified ORCID iD and encrypted Zotero API key. Citation metadata explicitly selected from Zotero may be stored with the project where it is imported.",
       "Tinat Credits records: non-cash credit balances and transaction history used to administer platform rewards and maintain an audit trail.",
     ],
   },
@@ -146,10 +149,13 @@ export const PRIVACY_NOTICE_SECTIONS: DocumentSection[] = [
   },
   {
     id: "privacy-google-sign-in",
-    title: "4. Google Sign-In",
+    title: "4. Connected Services: Google, ORCID, and Zotero",
     paragraphs: [
-      "If you choose Google Sign-In, Tinat uses Google's OpenID Connect sign-in flow with the openid, email, and profile permissions. Tinat receives your email address and its verification status, name, and profile image, and uses these details to create or access your Tinat account. Tinat does not receive your Google password and does not request access to Gmail, Google Drive, or Google Contacts.",
-      "Google processes information involved in its sign-in service under Google's own privacy terms. Tinat stores the account information needed to operate your Tinat account.",
+      "Google Sign-In uses Google's OpenID Connect flow with the openid, email, and profile permissions. It does not grant access to Google Drive. Researchers may separately connect a Google account when they choose to export a linked project dataset. For that feature, Tinat requests the narrow Google Drive file scope (drive.file) and stores the access and refresh tokens encrypted on Tinat's server. Tinat does not receive your Google password and does not request access to Gmail, Calendar, or Google Contacts.",
+      "The Drive connection is used to create a project folder and spreadsheet in the connected researcher's Google Drive. Tinat does not search or read existing Drive files as part of this export feature. When the researcher explicitly exports, Tinat sends study names, question text, submission timestamps, and answer values to Google Sheets. Direct participant account IDs and respondent codes are not included, but free-text answers may identify someone. Researchers must check study consent, ethics approval, and institutional rules before exporting.",
+      "Google processes account authorization and any spreadsheet data under Google's own terms and privacy materials. Researchers control access, sharing, and retention of the resulting Google files. Disconnecting or revoking the Google grant prevents future Tinat exports; it does not delete spreadsheets already created in Drive.",
+      "Researchers may link an ORCID account to verify their ORCID iD. Tinat requests only the `/authenticate` permission and stores the verified identifier; it does not retain the ORCID access token or update the ORCID record. Researchers may revoke Tinat's authorization from the trusted-organizations settings in their ORCID account.",
+      "Researchers may connect Zotero and explicitly select citation records to add to a project. Tinat requests read-only access to the personal library, not notes, attachments, group libraries, or write access. Selected item titles, creators, dates, publication titles, DOI values, and URLs are stored with the project. The Zotero API key is encrypted on Tinat's server and revoked when the researcher disconnects Zotero. Existing project citations remain after disconnecting.",
     ],
   },
   {
@@ -175,6 +181,7 @@ export const PRIVACY_NOTICE_SECTIONS: DocumentSection[] = [
     title: "7. When Information Is Shared",
     paragraphs: [
       "We share study responses with the researcher or institution responsible for the relevant study so they can conduct the study described in its consent notice. Responses are associated with respondent codes in research workflows, but answer content may itself identify a participant.",
+      "If a researcher explicitly exports a project dataset to Google Sheets, the exported study names, question text, submission timestamps, and answer values are sent to that researcher's connected Google account. This is a copy outside Tinat; the researcher is responsible for checking participant notices and approvals and for managing access to the resulting spreadsheet.",
       "We may share the minimum information needed with service providers that support hosting, database operations, email delivery, Google sign-in, or external AI features when enabled. These providers process information to provide their services to Tinat. We may also disclose information when required by law, to protect users and the platform, or to investigate security or misuse concerns.",
       "Study details or profile information you choose to make public may be visible to visitors or other users. We do not sell personal information to advertisers or data brokers.",
     ],
@@ -191,7 +198,7 @@ export const PRIVACY_NOTICE_SECTIONS: DocumentSection[] = [
     id: "privacy-cookies-security",
     title: "9. Cookies and Security",
     paragraphs: [
-      "Tinat uses essential cookies to maintain your signed-in session and protect the Google sign-in process. The session cookie is configured to expire after seven days. Temporary OAuth state and redirect cookies are used during sign-in and expire after about ten minutes. These cookies support core account functionality.",
+      "Tinat uses essential cookies to maintain your signed-in session and protect Google, ORCID, and Zotero authorization flows. The session cookie is configured to expire after seven days. Temporary OAuth state and redirect cookies expire after about ten minutes. Google Drive tokens and Zotero API credentials are stored encrypted on Tinat's server and are not sent to the browser.",
       "We use measures such as password hashing, access controls, and HTTPS in production to help protect information. No online service can guarantee absolute security, so please use a strong, unique password and contact us if you suspect account misuse.",
     ],
   },
@@ -232,6 +239,8 @@ export const DATA_USE_SUMMARY_SECTIONS: DocumentSection[] = [
       "Confidential & Coded: Your research answers are tied to a randomly generated Respondent Code, not your name, email, or phone number.",
       "Identity Isolation: Researchers receive only coded responses. Researchers do not see your personal identity, contact details, or National ID.",
       "Tinat Credits Have No Cash Value: Credits (TC) are non-monetary platform tokens. They cannot be exchanged for cash, Telebirr, or bank transfers.",
+      "Google Drive Exports: A researcher can explicitly copy a linked study dataset to their connected Google Drive. The copy may contain sensitive answers; researchers must follow study consent and control the spreadsheet's sharing.",
+      "Researcher Integrations: Researchers may link an ORCID iD or import selected Zotero citation details into a project. Participant answers are not sent to ORCID or Zotero through these features.",
       "Voluntary & Controllable: Participating in research is voluntary. You can stop answering questions or withdraw at any time.",
     ],
   },

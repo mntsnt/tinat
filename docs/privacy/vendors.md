@@ -1,14 +1,15 @@
 # Third-Party Sub-Processors & Vendor Register
 **Platform:** Tinat Health Research Ecosystem  
 **Governance Standard:** Ethiopian Personal Data Protection Proclamation 1321/2024  
-**Last Updated:** November 2026  
+**Last Updated:** December 2026
+
 **Status:** Active Compliance Register  
 
 ---
 
 ## 1. Overview & Vendor Management Principles
 
-Under Proclamation 1321/2024 Articles 19 and 20, Tinat maintains a public inventory of all third-party sub-processors, external APIs, and technical service providers. No participant data or clinical research records may be transmitted to any third party without a documented legal basis, valid data processing agreement (DPA), and explicit technical boundary controls.
+Under Proclamation 1321/2024 Articles 19 and 20, Tinat maintains a public inventory of third-party sub-processors, external APIs, and technical service providers. Participant data may be transmitted to a third party only for a documented purpose, with an appropriate legal basis and technical controls. Researchers remain responsible for study-specific notice, consent, ethics approval, and institutional requirements before using optional exports.
 
 ---
 
@@ -19,6 +20,9 @@ Under Proclamation 1321/2024 Articles 19 and 20, Tinat maintains a public invent
 | **Email Service (SMTP / SendGrid / Resend)** | Transactional Email | Recipient email address, recipient name, verification token links, system alert text. | TLS 1.3 in transit, API key restricted to transactional templates, zero answer payload. | `<!-- TODO: HUMAN TASK: Confirm hosting country (e.g. EU / US / Local) -->` | Standard Contractual Clauses (SCCs) / In-jurisdiction SMTP | ACTIVE (Operational) |
 | **Fayda National ID Program (NIDP / eSignet)** | Identity Verification | Salted SHA-256 hash of Fayda FAN / FIN, verification timestamp, verification status. *No raw biometric data or photos stored.* | TLS 1.3, asymmetric PKI signature verification, hashed identifiers only. | Ethiopia (Federal Democratic Republic of Ethiopia) | Sovereign Domestic Infrastructure | ACTIVE (National Identity Flow) |
 | **Google Cloud (Gemini API)** | External Artificial Intelligence | User-provided prompts and de-identified study summaries when Gemini is selected. Do not include direct participant identifiers. | HTTPS API; server-side keys; key rotation. Guarded by `AI_EXTERNAL_ENABLED`. | `<!-- TODO: HUMAN TASK: Confirm Google Cloud datacenter location (e.g. Belgium / US) -->` | User-selected provider; confirm DPA and international transfer basis before production use | **OPTIONAL; available when configured and external AI is enabled** |
+| **Google Workspace (Drive API / Sheets API)** | Research Data Export | On a researcher's explicit export action: linked study names, question text, submission timestamps, and answer values. Direct account IDs and respondent codes are omitted; free text may still identify people. | Per-user OAuth; `drive.file` scope; encrypted access and refresh tokens; server-side API calls; export is user initiated. | Google Workspace account holder's configured region | Researcher must confirm study notice, legal basis, ethics approval, and any applicable transfer requirements; exported copies are managed in the user's Google Drive | **OPTIONAL; researcher initiated** |
+| **ORCID** | Researcher Identity | Researcher's verified ORCID iD returned after explicit authorization. Tinat does not retain the ORCID access token. | Server-side authorization-code exchange; `/authenticate` scope only; signed state; HTTPS in production. | ORCID Registry infrastructure | Researcher-initiated identity linking; see ORCID terms and privacy materials | **OPTIONAL; researcher initiated** |
+| **Zotero Web API** | Reference Management | Citation fields explicitly selected for import: item title/type, creators, publication date/title, DOI, and URL. Notes and attachments are excluded. | Per-user OAuth 1.0a; personal-library read access only; no write or group access; encrypted API key at rest; server-side API calls. | Zotero API infrastructure | Researcher-initiated import into a project; see Zotero terms and privacy materials | **OPTIONAL; researcher initiated** |
 | **Groq (Llama 3.3 70B)** | External Artificial Intelligence | User-provided prompts and de-identified study summaries when Groq is selected. Do not include direct participant identifiers. | HTTPS API; server-side keys; key rotation and failover. Guarded by `AI_EXTERNAL_ENABLED`. | `<!-- TODO: HUMAN TASK: Confirm Groq processing region -->` | User-selected provider; confirm DPA and international transfer basis before production use | **OPTIONAL; available when configured and external AI is enabled** |
 | **OpenRouter / AI Inference Providers** | External Artificial Intelligence | Cohort aggregate analysis prompts *(Disabled by default)*. **Zero participant identifiers.** | TLS 1.3, ephemeral processing, zero training retention agreements. | `<!-- TODO: HUMAN TASK: Confirm OpenRouter inference cluster locations -->` | Explicit Admin Toggle + De-identified Cohorts Only | **DISABLED BY DEFAULT** (`AI_EXTERNAL_ENABLED=false`) |
 | **Object Storage (Local / AWS S3 / Cloudflare R2)** | File & Asset Storage | Study banner graphics, user profile avatars, research protocol attachments. | Encrypted at rest (AES-256), presigned expiring URLs, private bucket ACLs. | `<!-- TODO: HUMAN TASK: Finalize bucket region (In-country hosting required for clinical trials) -->` | Encrypted Storage Container | ACTIVE |

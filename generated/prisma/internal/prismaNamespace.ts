@@ -398,6 +398,10 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  GoogleWorkspaceConnection: 'GoogleWorkspaceConnection',
+  OrcidConnection: 'OrcidConnection',
+  ZoteroConnection: 'ZoteroConnection',
+  ZoteroOAuthRequest: 'ZoteroOAuthRequest',
   PasswordResetToken: 'PasswordResetToken',
   Study: 'Study',
   StudyBookmark: 'StudyBookmark',
@@ -438,6 +442,7 @@ export const ModelName = {
   ProjectFileVersion: 'ProjectFileVersion',
   ProjectNote: 'ProjectNote',
   ProjectLiteratureReference: 'ProjectLiteratureReference',
+  ProjectZoteroReference: 'ProjectZoteroReference',
   ProjectDiscussion: 'ProjectDiscussion',
   ProjectDiscussionReply: 'ProjectDiscussionReply',
   ProjectDiscussionReaction: 'ProjectDiscussionReaction',
@@ -446,6 +451,7 @@ export const ModelName = {
   ProjectActivity: 'ProjectActivity',
   ProjectChatMessage: 'ProjectChatMessage',
   ProjectLinkedStudy: 'ProjectLinkedStudy',
+  ProjectGoogleDriveFolder: 'ProjectGoogleDriveFolder',
   ProjectOutput: 'ProjectOutput',
   AIConversation: 'AIConversation',
   AIMessage: 'AIMessage',
@@ -485,7 +491,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "passwordResetToken" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
+    modelProps: "user" | "googleWorkspaceConnection" | "orcidConnection" | "zoteroConnection" | "zoteroOAuthRequest" | "passwordResetToken" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectZoteroReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectGoogleDriveFolder" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -560,6 +566,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    GoogleWorkspaceConnection: {
+      payload: Prisma.$GoogleWorkspaceConnectionPayload<ExtArgs>
+      fields: Prisma.GoogleWorkspaceConnectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GoogleWorkspaceConnectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GoogleWorkspaceConnectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload>
+        }
+        findFirst: {
+          args: Prisma.GoogleWorkspaceConnectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GoogleWorkspaceConnectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload>
+        }
+        findMany: {
+          args: Prisma.GoogleWorkspaceConnectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload>[]
+        }
+        create: {
+          args: Prisma.GoogleWorkspaceConnectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload>
+        }
+        createMany: {
+          args: Prisma.GoogleWorkspaceConnectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GoogleWorkspaceConnectionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload>[]
+        }
+        delete: {
+          args: Prisma.GoogleWorkspaceConnectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload>
+        }
+        update: {
+          args: Prisma.GoogleWorkspaceConnectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.GoogleWorkspaceConnectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GoogleWorkspaceConnectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GoogleWorkspaceConnectionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload>[]
+        }
+        upsert: {
+          args: Prisma.GoogleWorkspaceConnectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GoogleWorkspaceConnectionPayload>
+        }
+        aggregate: {
+          args: Prisma.GoogleWorkspaceConnectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGoogleWorkspaceConnection>
+        }
+        groupBy: {
+          args: Prisma.GoogleWorkspaceConnectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleWorkspaceConnectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GoogleWorkspaceConnectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GoogleWorkspaceConnectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    OrcidConnection: {
+      payload: Prisma.$OrcidConnectionPayload<ExtArgs>
+      fields: Prisma.OrcidConnectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OrcidConnectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OrcidConnectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload>
+        }
+        findFirst: {
+          args: Prisma.OrcidConnectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OrcidConnectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload>
+        }
+        findMany: {
+          args: Prisma.OrcidConnectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload>[]
+        }
+        create: {
+          args: Prisma.OrcidConnectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload>
+        }
+        createMany: {
+          args: Prisma.OrcidConnectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OrcidConnectionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload>[]
+        }
+        delete: {
+          args: Prisma.OrcidConnectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload>
+        }
+        update: {
+          args: Prisma.OrcidConnectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.OrcidConnectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OrcidConnectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OrcidConnectionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload>[]
+        }
+        upsert: {
+          args: Prisma.OrcidConnectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrcidConnectionPayload>
+        }
+        aggregate: {
+          args: Prisma.OrcidConnectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOrcidConnection>
+        }
+        groupBy: {
+          args: Prisma.OrcidConnectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrcidConnectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OrcidConnectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrcidConnectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    ZoteroConnection: {
+      payload: Prisma.$ZoteroConnectionPayload<ExtArgs>
+      fields: Prisma.ZoteroConnectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ZoteroConnectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ZoteroConnectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload>
+        }
+        findFirst: {
+          args: Prisma.ZoteroConnectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ZoteroConnectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload>
+        }
+        findMany: {
+          args: Prisma.ZoteroConnectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload>[]
+        }
+        create: {
+          args: Prisma.ZoteroConnectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload>
+        }
+        createMany: {
+          args: Prisma.ZoteroConnectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ZoteroConnectionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload>[]
+        }
+        delete: {
+          args: Prisma.ZoteroConnectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload>
+        }
+        update: {
+          args: Prisma.ZoteroConnectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ZoteroConnectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ZoteroConnectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ZoteroConnectionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ZoteroConnectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroConnectionPayload>
+        }
+        aggregate: {
+          args: Prisma.ZoteroConnectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateZoteroConnection>
+        }
+        groupBy: {
+          args: Prisma.ZoteroConnectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ZoteroConnectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ZoteroConnectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ZoteroConnectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    ZoteroOAuthRequest: {
+      payload: Prisma.$ZoteroOAuthRequestPayload<ExtArgs>
+      fields: Prisma.ZoteroOAuthRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ZoteroOAuthRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ZoteroOAuthRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.ZoteroOAuthRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ZoteroOAuthRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload>
+        }
+        findMany: {
+          args: Prisma.ZoteroOAuthRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload>[]
+        }
+        create: {
+          args: Prisma.ZoteroOAuthRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload>
+        }
+        createMany: {
+          args: Prisma.ZoteroOAuthRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ZoteroOAuthRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.ZoteroOAuthRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload>
+        }
+        update: {
+          args: Prisma.ZoteroOAuthRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.ZoteroOAuthRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ZoteroOAuthRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ZoteroOAuthRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.ZoteroOAuthRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZoteroOAuthRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.ZoteroOAuthRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateZoteroOAuthRequest>
+        }
+        groupBy: {
+          args: Prisma.ZoteroOAuthRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ZoteroOAuthRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ZoteroOAuthRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ZoteroOAuthRequestCountAggregateOutputType> | number
         }
       }
     }
@@ -3523,6 +3825,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ProjectZoteroReference: {
+      payload: Prisma.$ProjectZoteroReferencePayload<ExtArgs>
+      fields: Prisma.ProjectZoteroReferenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProjectZoteroReferenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProjectZoteroReferenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload>
+        }
+        findFirst: {
+          args: Prisma.ProjectZoteroReferenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProjectZoteroReferenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload>
+        }
+        findMany: {
+          args: Prisma.ProjectZoteroReferenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload>[]
+        }
+        create: {
+          args: Prisma.ProjectZoteroReferenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload>
+        }
+        createMany: {
+          args: Prisma.ProjectZoteroReferenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProjectZoteroReferenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload>[]
+        }
+        delete: {
+          args: Prisma.ProjectZoteroReferenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload>
+        }
+        update: {
+          args: Prisma.ProjectZoteroReferenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload>
+        }
+        deleteMany: {
+          args: Prisma.ProjectZoteroReferenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProjectZoteroReferenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProjectZoteroReferenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload>[]
+        }
+        upsert: {
+          args: Prisma.ProjectZoteroReferenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectZoteroReferencePayload>
+        }
+        aggregate: {
+          args: Prisma.ProjectZoteroReferenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProjectZoteroReference>
+        }
+        groupBy: {
+          args: Prisma.ProjectZoteroReferenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProjectZoteroReferenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProjectZoteroReferenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProjectZoteroReferenceCountAggregateOutputType> | number
+        }
+      }
+    }
     ProjectDiscussion: {
       payload: Prisma.$ProjectDiscussionPayload<ExtArgs>
       fields: Prisma.ProjectDiscussionFieldRefs
@@ -4112,6 +4488,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ProjectLinkedStudyCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ProjectLinkedStudyCountAggregateOutputType> | number
+        }
+      }
+    }
+    ProjectGoogleDriveFolder: {
+      payload: Prisma.$ProjectGoogleDriveFolderPayload<ExtArgs>
+      fields: Prisma.ProjectGoogleDriveFolderFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProjectGoogleDriveFolderFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProjectGoogleDriveFolderFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload>
+        }
+        findFirst: {
+          args: Prisma.ProjectGoogleDriveFolderFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProjectGoogleDriveFolderFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload>
+        }
+        findMany: {
+          args: Prisma.ProjectGoogleDriveFolderFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload>[]
+        }
+        create: {
+          args: Prisma.ProjectGoogleDriveFolderCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload>
+        }
+        createMany: {
+          args: Prisma.ProjectGoogleDriveFolderCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProjectGoogleDriveFolderCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload>[]
+        }
+        delete: {
+          args: Prisma.ProjectGoogleDriveFolderDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload>
+        }
+        update: {
+          args: Prisma.ProjectGoogleDriveFolderUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProjectGoogleDriveFolderDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProjectGoogleDriveFolderUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProjectGoogleDriveFolderUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProjectGoogleDriveFolderUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectGoogleDriveFolderPayload>
+        }
+        aggregate: {
+          args: Prisma.ProjectGoogleDriveFolderAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProjectGoogleDriveFolder>
+        }
+        groupBy: {
+          args: Prisma.ProjectGoogleDriveFolderGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProjectGoogleDriveFolderGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProjectGoogleDriveFolderCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProjectGoogleDriveFolderCountAggregateOutputType> | number
         }
       }
     }
@@ -5968,6 +6418,52 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const GoogleWorkspaceConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  encryptedRefreshToken: 'encryptedRefreshToken',
+  encryptedAccessToken: 'encryptedAccessToken',
+  expiryDate: 'expiryDate',
+  scopes: 'scopes',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GoogleWorkspaceConnectionScalarFieldEnum = (typeof GoogleWorkspaceConnectionScalarFieldEnum)[keyof typeof GoogleWorkspaceConnectionScalarFieldEnum]
+
+
+export const OrcidConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  orcidId: 'orcidId',
+  connectedAt: 'connectedAt'
+} as const
+
+export type OrcidConnectionScalarFieldEnum = (typeof OrcidConnectionScalarFieldEnum)[keyof typeof OrcidConnectionScalarFieldEnum]
+
+
+export const ZoteroConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  zoteroUserId: 'zoteroUserId',
+  encryptedApiKey: 'encryptedApiKey',
+  connectedAt: 'connectedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ZoteroConnectionScalarFieldEnum = (typeof ZoteroConnectionScalarFieldEnum)[keyof typeof ZoteroConnectionScalarFieldEnum]
+
+
+export const ZoteroOAuthRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  oauthToken: 'oauthToken',
+  encryptedTokenSecret: 'encryptedTokenSecret',
+  expiresAt: 'expiresAt'
+} as const
+
+export type ZoteroOAuthRequestScalarFieldEnum = (typeof ZoteroOAuthRequestScalarFieldEnum)[keyof typeof ZoteroOAuthRequestScalarFieldEnum]
+
+
 export const PasswordResetTokenScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -6454,6 +6950,7 @@ export const ResearchProjectScalarFieldEnum = {
   customPhases: 'customPhases',
   isArchived: 'isArchived',
   inviteToken: 'inviteToken',
+  driveFolderId: 'driveFolderId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -6595,6 +7092,25 @@ export const ProjectLiteratureReferenceScalarFieldEnum = {
 export type ProjectLiteratureReferenceScalarFieldEnum = (typeof ProjectLiteratureReferenceScalarFieldEnum)[keyof typeof ProjectLiteratureReferenceScalarFieldEnum]
 
 
+export const ProjectZoteroReferenceScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  importedById: 'importedById',
+  zoteroUserId: 'zoteroUserId',
+  itemKey: 'itemKey',
+  itemType: 'itemType',
+  title: 'title',
+  creators: 'creators',
+  publicationDate: 'publicationDate',
+  publicationTitle: 'publicationTitle',
+  doi: 'doi',
+  url: 'url',
+  importedAt: 'importedAt'
+} as const
+
+export type ProjectZoteroReferenceScalarFieldEnum = (typeof ProjectZoteroReferenceScalarFieldEnum)[keyof typeof ProjectZoteroReferenceScalarFieldEnum]
+
+
 export const ProjectDiscussionScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
@@ -6694,6 +7210,18 @@ export const ProjectLinkedStudyScalarFieldEnum = {
 } as const
 
 export type ProjectLinkedStudyScalarFieldEnum = (typeof ProjectLinkedStudyScalarFieldEnum)[keyof typeof ProjectLinkedStudyScalarFieldEnum]
+
+
+export const ProjectGoogleDriveFolderScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  userId: 'userId',
+  driveFolderId: 'driveFolderId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectGoogleDriveFolderScalarFieldEnum = (typeof ProjectGoogleDriveFolderScalarFieldEnum)[keyof typeof ProjectGoogleDriveFolderScalarFieldEnum]
 
 
 export const ProjectOutputScalarFieldEnum = {
@@ -7835,6 +8363,10 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionOmit
+  orcidConnection?: Prisma.OrcidConnectionOmit
+  zoteroConnection?: Prisma.ZoteroConnectionOmit
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
   study?: Prisma.StudyOmit
   studyBookmark?: Prisma.StudyBookmarkOmit
@@ -7875,6 +8407,7 @@ export type GlobalOmitConfig = {
   projectFileVersion?: Prisma.ProjectFileVersionOmit
   projectNote?: Prisma.ProjectNoteOmit
   projectLiteratureReference?: Prisma.ProjectLiteratureReferenceOmit
+  projectZoteroReference?: Prisma.ProjectZoteroReferenceOmit
   projectDiscussion?: Prisma.ProjectDiscussionOmit
   projectDiscussionReply?: Prisma.ProjectDiscussionReplyOmit
   projectDiscussionReaction?: Prisma.ProjectDiscussionReactionOmit
@@ -7883,6 +8416,7 @@ export type GlobalOmitConfig = {
   projectActivity?: Prisma.ProjectActivityOmit
   projectChatMessage?: Prisma.ProjectChatMessageOmit
   projectLinkedStudy?: Prisma.ProjectLinkedStudyOmit
+  projectGoogleDriveFolder?: Prisma.ProjectGoogleDriveFolderOmit
   projectOutput?: Prisma.ProjectOutputOmit
   aIConversation?: Prisma.AIConversationOmit
   aIMessage?: Prisma.AIMessageOmit

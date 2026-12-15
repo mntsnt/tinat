@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { authorizeProjectAccess, logProjectActivity } from "@/lib/projects/auth";
+import {
+  authorizeProjectAccess,
+  isInvitableProjectRole,
+  logProjectActivity,
+} from "@/lib/projects/auth";
 import { ProjectRole, InvitationStatus } from "@/generated/prisma/enums";
 import crypto from "crypto";
 import { sendProjectInvitationEmail } from "@/lib/emailService";
@@ -64,7 +68,17 @@ export async function GET(
 
     const pendingInvitations = await prisma.projectInvitation.findMany({
       where: { projectId: id, status: InvitationStatus.PENDING },
-      include: {
+      select: {
+        id: true,
+        projectId: true,
+        inviterId: true,
+        inviteeEmail: true,
+        role: true,
+        message: true,
+        ...(auth.canManageTeam ? { token: true } : {}),
+        status: true,
+        expiresAt: true,
+        createdAt: true,
         inviter: { select: { id: true, name: true } },
       },
       orderBy: { createdAt: "desc" },
@@ -104,6 +118,14 @@ export async function POST(
     if (!email || typeof email !== "string" || !email.includes("@")) {
       return NextResponse.json(
         { error: "A valid email address is required to invite a collaborator." },
+        { status: 400 }
+      );
+    }
+
+    const invitationRole = role ?? ProjectRole.RESEARCHER;
+    if (!isInvitableProjectRole(invitationRole)) {
+      return NextResponse.json(
+        { error: "A valid, non-owner project role is required." },
         { status: 400 }
       );
     }
@@ -152,7 +174,7 @@ export async function POST(
       invitation = await prisma.projectInvitation.update({
         where: { id: existingInvite.id },
         data: {
-          role: role || ProjectRole.RESEARCHER,
+          role: invitationRole,
           token,
           expiresAt,
           message: message?.trim() || existingInvite.message,
@@ -164,7 +186,7 @@ export async function POST(
           projectId: id,
           inviterId: auth.userId,
           inviteeEmail: normalizedEmail,
-          role: role || ProjectRole.RESEARCHER,
+          role: invitationRole,
           message: message?.trim() || null,
           token,
           expiresAt,
