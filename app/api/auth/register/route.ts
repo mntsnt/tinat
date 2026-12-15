@@ -5,6 +5,8 @@ import { prisma } from "../../../../lib/prisma";
 import { logActivity } from "../../../../lib/activityLog";
 import { generate6DigitCode, generateVerificationToken } from "@/lib/emailVerification";
 import { sendVerificationEmail } from "@/lib/emailService";
+import { notifyPlatformAdminByEmail } from "@/lib/platformEmailNotifications";
+import { SITE_URL } from "@/lib/siteUrl";
 import { getBaseUrl } from "@/lib/getRedirectUri";
 import {
   PLATFORM_DOCUMENT_VERSIONS,
@@ -132,6 +134,18 @@ export async function POST(request: Request) {
         message: "Welcome to Tinat! Explore active research studies, ask questions on Tinat Ask, or contribute as a field data collector.",
         linkUrl: user.role === "RESEARCHER" ? "/researcher" : "/participant",
       },
+    });
+
+    await notifyPlatformAdminByEmail({
+      subject: "New Tinat account registration",
+      heading: "New account registered",
+      message: "A new account has been created on the Tinat platform.",
+      items: [{
+        title: user.name,
+        description: `Account type: ${user.role}`,
+        href: `${SITE_URL}/admin/users`,
+        actionLabel: "Open user administration",
+      }],
     });
 
     let emailDeliveryFailed = false;

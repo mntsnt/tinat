@@ -5,6 +5,7 @@ import path from 'node:path';
 import 'dotenv/config';
 
 process.env.AUTH_SECRET = process.env.AUTH_SECRET || "tinat-auth-secret-for-matrix-tests-min-32-chars!";
+process.env.CRON_SECRET = process.env.CRON_SECRET || "tinat-cron-secret-for-matrix-tests";
 (process.env as Record<string, string>).NODE_ENV = "test";
 import { SignJWT } from 'jose';
 import { prisma } from '../lib/prisma';
@@ -53,6 +54,14 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     researcher_other: [400],
     collector: [400],
     admin: [400]
+  },
+  "POST /api/cron/daily-study-digest": {
+    anonymous: [401],
+    participant: [401],
+    researcher_owner: [401],
+    researcher_other: [401],
+    collector: [401],
+    admin: [401]
   },
   "POST /api/auth/logout": {
     anonymous: [200],
@@ -1943,6 +1952,7 @@ describe("Automated API Route Authorization Matrix (Deny by Default)", async () 
       { key: "GET /api/studies/[id]/export", path: `/api/studies/${sampleStudyId}/export`, method: "GET" },
       { key: "POST /api/studies/[id]/fund", path: `/api/studies/${sampleStudyId}/fund`, method: "POST" },
       { key: "POST /api/auth/withdrawals", path: "/api/auth/withdrawals", method: "POST" },
+      { key: "POST /api/cron/daily-study-digest", path: "/api/cron/daily-study-digest", method: "POST" },
       { key: "GET /api/collector/studies/[id]/sessions", path: `/api/collector/studies/${sampleStudyId}/sessions`, method: "GET" },
       { key: "GET /api/projects/[id]", path: `/api/projects/${sampleProjectId}`, method: "GET" },
       { key: "POST /api/projects/[id]/chat", path: `/api/projects/${sampleProjectId}/chat`, method: "POST" },

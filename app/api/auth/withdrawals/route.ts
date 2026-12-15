@@ -3,6 +3,8 @@ import { requireUser } from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
 import { prisma } from "../../../../lib/prisma";
 import { logActivity } from "../../../../lib/activityLog";
+import { notifyPlatformAdminByEmail } from "@/lib/platformEmailNotifications";
+import { SITE_URL } from "@/lib/siteUrl";
 import { FEATURES, CREDITS_DISCLAIMER } from "../../../../lib/config/features";
 
 const ALLOWED_METHODS = [
@@ -211,6 +213,17 @@ export async function POST(request: Request) {
   description: `Participant requested withdrawal of ${amount} via ${method}`,
   resourceId: result.withdrawal.id,
   resourceType: "Withdrawal",
+});
+await notifyPlatformAdminByEmail({
+  subject: "New participant withdrawal request",
+  heading: "Withdrawal request received",
+  message: "A participant has submitted a withdrawal request for review.",
+  items: [{
+    title: `${result.withdrawal.amount} TC via ${result.withdrawal.method}`,
+    description: `Requester: ${user.name}`,
+    href: `${SITE_URL}/admin/withdrawals`,
+    actionLabel: "Review withdrawal requests",
+  }],
 });
 return NextResponse.json(
       {

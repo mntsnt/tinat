@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-14T07:55:30.104Z<br />
+**Generated At:** 2026-12-14T08:29:01.860Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -218,7 +218,7 @@
 
 ---
 
-## 4. API Route Handlers (139 Handlers)
+## 4. API Route Handlers (140 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -291,6 +291,7 @@
 | `/api/collector/studies` | `GET` | `SESSION_CHECKED` | `app/api/collector/studies/route.ts` |
 | `/api/collector/studies/[id]/sessions` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/collector/studies/[id]/sessions/route.ts` |
 | `/api/collector/withdrawals` | `GET` `POST` `PATCH` | `AUTHENTICATED_USER` | `app/api/collector/withdrawals/route.ts` |
+| `/api/cron/daily-study-digest` | `POST` | `CRON_SECRET (BEARER TOKEN)` | `app/api/cron/daily-study-digest/route.ts` |
 | `/api/f/[id]` | `GET` | `PUBLIC / UNGUARDED` | `app/api/f/[id]/route.ts` |
 | `/api/f/[id]/submit` | `POST` | `SESSION_CHECKED` | `app/api/f/[id]/submit/route.ts` |
 | `/api/forms` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/forms/route.ts` |

@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import { executeBalancedReward } from "@/lib/ledger";
 import { calculateStudyRewardCredits } from "@/lib/credits/studyRewards";
+import { notifyResearcherStudyProgress } from "@/lib/platformEmailNotifications";
 import { CREDITS_DISCLAIMER } from "@/lib/config/features";
 import { getOrCreateParticipantLink, hasUserParticipated } from "@/lib/identity/linkService";
 import { checkPlatformConsent } from "@/lib/legal/consentService";
@@ -491,6 +492,8 @@ export async function POST(
       resourceId: studyId,
       resourceType: "Study",
     });
+
+    await notifyResearcherStudyProgress(studyId);
 
     return NextResponse.json({
       message:

@@ -6,6 +6,7 @@ import { logActivity } from "@/lib/activityLog";
 import { FEATURES } from "@/lib/config/features";
 import { canStudyBecomeActive } from "@/lib/ethics/service";
 import { calculateCollectorBudgetCents } from "@/lib/payments/collectorCompensation";
+import { recordPublicStudyPublication } from "@/lib/platformEmailNotifications";
 
 const allowedStatuses = ["ACTIVE", "PAUSED", "COMPLETED"] as const;
 type AllowedStatus = (typeof allowedStatuses)[number];
@@ -171,6 +172,10 @@ if (study.status === "COMPLETED") {
       resourceId: updatedStudy.id,
       resourceType: "Study",
     });
+
+    if (updatedStudy.status === "ACTIVE") {
+      await recordPublicStudyPublication(updatedStudy.id, user.id);
+    }
 
     return NextResponse.json({
       message: "Study status updated successfully.",

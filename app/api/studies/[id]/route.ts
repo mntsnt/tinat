@@ -8,6 +8,7 @@ import {
 import { jsonError } from "@/lib/validation";
 import { logActivity } from "@/lib/activityLog";
 import { isTinatFormRecord } from "@/lib/forms/classification";
+import { recordPublicStudyPublication } from "@/lib/platformEmailNotifications";
 
 export async function GET(
   req: Request,
@@ -103,6 +104,10 @@ export async function PATCH(
       action: "STUDY_UPDATED",
       description: `Updated study settings: ${updatedStudy.title}`,
     });
+
+    if (updatedStudy.status === "ACTIVE" && !updatedStudy.isPrivate) {
+      await recordPublicStudyPublication(updatedStudy.id, auth.user.id);
+    }
 
     return NextResponse.json({
       success: true,

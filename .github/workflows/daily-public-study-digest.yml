@@ -1,0 +1,22 @@
+name: Daily public study email digest
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send opted-in participant digest
+        env:
+          TINAT_APP_URL: ${{ secrets.TINAT_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          test -n "$TINAT_APP_URL"
+          test -n "$CRON_SECRET"
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --header "Authorization: Bearer $CRON_SECRET" \
+            "${TINAT_APP_URL%/}/api/cron/daily-study-digest"

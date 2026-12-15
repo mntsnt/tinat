@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { FEATURES } from "@/lib/config/features";
 import { getCollectorEtbSummary } from "@/lib/payments/collectorWithdrawals";
 import { logActivity } from "@/lib/activityLog";
+import { notifyPlatformAdminByEmail } from "@/lib/platformEmailNotifications";
+import { SITE_URL } from "@/lib/siteUrl";
 
 export async function GET(request: Request) {
   try {
@@ -199,6 +201,20 @@ export async function PATCH(request: Request) {
       description: `${action === "APPROVE_AND_PAY" ? "Paid" : "Rejected"} collector withdrawal request ${requestId} (${(updated.amountCents / 100).toFixed(2)} ETB to ${updated.telebirrNumber}).`,
       resourceId: requestId,
       resourceType: "CollectorWithdrawalRequest",
+    });
+
+    await notifyPlatformAdminByEmail({
+      subject: "Collector payout status changed",
+      heading: action === "APPROVE_AND_PAY" ? "Collector payout completed" : "Collector payout rejected",
+      message: action === "APPROVE_AND_PAY"
+        ? "A field collector payout request was marked as paid."
+        : "A field collector payout request was rejected.",
+      items: [{
+        title: `${(updated.amountCents / 100).toFixed(2)} ETB`,
+        description: `Request status: ${updated.status}`,
+        href: `${SITE_URL}/admin/withdrawals`,
+        actionLabel: "Open collector payouts",
+      }],
     });
 
     return NextResponse.json({ success: true, request: updated });

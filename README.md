@@ -102,6 +102,14 @@ Tinat is built around respectful participation, responsible data handling, and p
 
 Setting `AI_EXTERNAL_ENABLED=false` disables external AI processing. Otherwise, configuring an AI provider key enables it by default. When AI is used, prompts and relevant research context may be sent to the selected provider. Do not include participant identifiers in prompts, and use AI features in accordance with study consent and institutional requirements.
 
+## Email Notifications
+
+Platform email notifications use the existing branded SMTP service. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, and `SUPPORT_EMAIL` in the deployment environment. Without SMTP credentials, delivery is simulated and notifications are not sent.
+
+The application emails `iammintesnot@gmail.com` about new registrations, public study publications, moderation reports, and participant or field-collector payout requests and status changes. Researchers receive one-time progress emails when a study reaches 25%, 50%, 75%, and 100% of its response target.
+
+Verified participants receive a daily digest only when their latest platform consent record opts into relevant-study emails. The GitHub Actions workflow runs at 06:00 UTC. Configure the repository Actions secrets `TINAT_APP_URL` (the production base URL) and `CRON_SECRET`, and set the same `CRON_SECRET` in the application environment. The workflow can also be started manually from the Actions tab.
+
 ## Contributing
 
 Tinat welcomes thoughtful contributions. Open an issue to discuss a significant change before submitting a pull request. Pull requests should explain the problem being solved, summarize the implementation, and include relevant validation results.

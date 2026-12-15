@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import { getBaseUrl } from "@/lib/getRedirectUri";
+import { recordPublicStudyPublication } from "@/lib/platformEmailNotifications";
 
 type ChapaVerifyResponse = {
   status?: string;
@@ -238,6 +239,8 @@ export async function GET(request: Request) {
         resourceId: payment.studyId,
         resourceType: "Study",
       });
+
+      await recordPublicStudyPublication(payment.studyId, payment.researcherId);
 
     console.log(
       `Study ${payment.studyId} successfully funded and activated.`

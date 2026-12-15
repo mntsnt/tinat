@@ -4,6 +4,8 @@ import { requireRole } from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
 import { logActivity } from "@/lib/activityLog";
 import { FEATURES, CREDITS_DISCLAIMER } from "@/lib/config/features";
+import { notifyPlatformAdminByEmail } from "@/lib/platformEmailNotifications";
+import { SITE_URL } from "@/lib/siteUrl";
 
 type Params = {
   params: Promise<{
@@ -123,6 +125,18 @@ export async function PATCH(request: Request, { params }: Params) {
         resourceType: "Withdrawal",
       });
 
+      await notifyPlatformAdminByEmail({
+        subject: "Participant withdrawal status changed",
+        heading: "Withdrawal rejected",
+        message: "A participant withdrawal request was rejected and the credits were refunded.",
+        items: [{
+          title: `${withdrawal.amount} TC via ${withdrawal.method}`,
+          description: `Requester: ${withdrawal.user.name}`,
+          href: `${SITE_URL}/admin/withdrawals`,
+          actionLabel: "Open withdrawal requests",
+        }],
+      });
+
       return NextResponse.json({
         message: "Withdrawal rejected and credits refunded to participant.",
         withdrawal: updatedWithdrawal,
@@ -225,6 +239,18 @@ export async function PATCH(request: Request, { params }: Params) {
         resourceType: "Withdrawal",
       });
 
+      await notifyPlatformAdminByEmail({
+        subject: "Participant withdrawal status changed",
+        heading: "Withdrawal approved",
+        message: "A participant withdrawal request was approved and its payout was processed.",
+        items: [{
+          title: `${withdrawal.amount} TC via ${withdrawal.method}`,
+          description: `Requester: ${withdrawal.user.name}`,
+          href: `${SITE_URL}/admin/withdrawals`,
+          actionLabel: "Open withdrawal requests",
+        }],
+      });
+
       return NextResponse.json({
         message: "Withdrawal approved and payout processed.",
         withdrawal: updatedWithdrawal,
@@ -255,6 +281,18 @@ export async function PATCH(request: Request, { params }: Params) {
         description: `Admin approved withdrawal ${id} of ${withdrawal.amount} TC as manually paid (${withdrawal.method}: ${withdrawal.accountInfo})`,
         resourceId: id,
         resourceType: "Withdrawal",
+      });
+
+      await notifyPlatformAdminByEmail({
+        subject: "Participant withdrawal status changed",
+        heading: "Withdrawal approved manually",
+        message: "A participant withdrawal request was marked as manually paid.",
+        items: [{
+          title: `${withdrawal.amount} TC via ${withdrawal.method}`,
+          description: `Requester: ${withdrawal.user.name}`,
+          href: `${SITE_URL}/admin/withdrawals`,
+          actionLabel: "Open withdrawal requests",
+        }],
       });
 
       return NextResponse.json({

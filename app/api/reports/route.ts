@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { logActivity } from "@/lib/activityLog";
+import { notifyPlatformAdminByEmail } from "@/lib/platformEmailNotifications";
+import { SITE_URL } from "@/lib/siteUrl";
 
 export async function POST(req: Request) {
   try {
@@ -57,6 +59,18 @@ export async function POST(req: Request) {
         resourceType: "ModerationReport",
       });
     }
+
+    await notifyPlatformAdminByEmail({
+      subject: "New moderation report submitted",
+      heading: "A report needs review",
+      message: "A new report has been submitted to the moderation queue.",
+      items: [{
+        title: `${resourceType} report`,
+        description: `Reason: ${reason.trim()}`,
+        href: `${SITE_URL}/admin/moderation`,
+        actionLabel: "Open moderation queue",
+      }],
+    });
 
     return NextResponse.json({
       message: "Report submitted successfully to the moderation queue.",

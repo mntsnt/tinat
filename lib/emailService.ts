@@ -106,6 +106,20 @@ export interface SendCollectorInvitationEmailParams {
   dashboardLink: string;
 }
 
+export interface SendPlatformNotificationEmailParams {
+  to: string;
+  name?: string;
+  subject: string;
+  heading: string;
+  message: string;
+  items?: Array<{
+    title: string;
+    description?: string | null;
+    href?: string;
+    actionLabel?: string;
+  }>;
+}
+
 /**
  * Creates a configured Nodemailer transporter.
  */
@@ -185,6 +199,49 @@ async function deliverEmail(mailOptions: {
       throw new Error(`Failed to deliver email to ${mailOptions.to}: ${fallbackError instanceof Error ? fallbackError.message : "SMTP transport error"}`);
     }
   }
+}
+
+export async function sendPlatformNotificationEmail({
+  to,
+  name,
+  subject,
+  heading,
+  message,
+  items = [],
+}: SendPlatformNotificationEmailParams): Promise<{ success: boolean; simulated: boolean }> {
+  const recipientEmail = to.trim().toLowerCase();
+  const safeName = name?.trim() ? escapeHtml(name.trim()) : "";
+  const safeHeading = escapeHtml(heading);
+  const safeMessage = escapeHtml(message);
+  const safeItems = items.map((item) => ({
+    title: escapeHtml(item.title),
+    description: item.description ? escapeHtml(item.description) : "",
+    href: item.href ? escapeHtml(item.href) : "",
+    actionLabel: escapeHtml(item.actionLabel || "View details"),
+  }));
+  const greeting = safeName ? `<p style="margin:0 0 14px;font-size:14px;line-height:21px;color:#46534c;">Hello ${safeName},</p>` : "";
+  const itemsHtml = safeItems.map((item) => `
+    <div style="padding:14px 0;border-top:1px solid #edf0ee;">
+      <p style="margin:0 0 5px;font-size:14px;line-height:20px;font-weight:700;color:#15231d;">${item.title}</p>
+      ${item.description ? `<p style="margin:0;font-size:13px;line-height:19px;color:#65736c;">${item.description}</p>` : ""}
+      ${item.href ? `<p style="margin:10px 0 0;"><a href="${item.href}" style="color:#087f5b;font-size:13px;font-weight:700;text-decoration:none;">${item.actionLabel}</a></p>` : ""}
+    </div>
+  `).join("");
+  const textItems = items.map((item) =>
+    `\n\n${item.title}${item.description ? `\n${item.description}` : ""}${item.href ? `\n${item.actionLabel || "View details"}: ${item.href}` : ""}`,
+  ).join("");
+
+  return deliverEmail({
+    to: recipientEmail,
+    subject,
+    text: `${name?.trim() ? `Hello ${name.trim()},\n\n` : ""}${heading}\n\n${message}${textItems}`,
+    html: `
+      <h1 style="margin:0 0 12px;font-size:20px;line-height:28px;color:#15231d;">${safeHeading}</h1>
+      ${greeting}
+      <p style="margin:0 0 16px;font-size:14px;line-height:21px;color:#46534c;">${safeMessage}</p>
+      ${itemsHtml}
+    `,
+  });
 }
 
 /**

@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
 import { executeBalancedReward } from "@/lib/ledger";
 import { getOrCreateParticipantLink } from "@/lib/identity/linkService";
+import { notifyResearcherStudyProgress } from "@/lib/platformEmailNotifications";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -181,6 +182,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         }
         throw err;
       }
+      await notifyResearcherStudyProgress(id);
       return NextResponse.json({ success: true, response: result });
     }
 

@@ -4,6 +4,7 @@ import { requireStudyOwnerOrAdmin } from "@/lib/authGuard";
 import { jsonError } from "@/lib/validation";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
+import { recordPublicStudyPublication } from "@/lib/platformEmailNotifications";
 import { FEATURES, CREDITS_DISCLAIMER } from "@/lib/config/features";
 
 type RouteParams = {
@@ -166,6 +167,8 @@ export async function POST(request: Request, props: Props) {
         resourceId: id,
         resourceType: "Study",
       });
+
+      await recordPublicStudyPublication(study.id, auth.user.id);
 
       // Return redirect to study page
       return NextResponse.json({

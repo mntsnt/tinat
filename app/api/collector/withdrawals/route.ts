@@ -9,6 +9,8 @@ import {
   normalizeTelebirrNumber,
 } from "@/lib/payments/collectorWithdrawals";
 import { logActivity } from "@/lib/activityLog";
+import { notifyPlatformAdminByEmail } from "@/lib/platformEmailNotifications";
+import { SITE_URL } from "@/lib/siteUrl";
 
 export async function GET(request: Request) {
   try {
@@ -184,6 +186,18 @@ export async function POST(request: Request) {
       description: `Requested ${(amountCents / 100).toFixed(2)} ETB payout to registered Telebirr ${user.telebirrNumber}.`,
       resourceId: created.id,
       resourceType: "CollectorWithdrawalRequest",
+    });
+
+    await notifyPlatformAdminByEmail({
+      subject: "New collector payout request",
+      heading: "Collector payout request received",
+      message: "A field collector has submitted a payout request for review.",
+      items: [{
+        title: `${(amountCents / 100).toFixed(2)} ETB requested`,
+        description: `Requester: ${user.name}`,
+        href: `${SITE_URL}/admin/withdrawals`,
+        actionLabel: "Review collector payouts",
+      }],
     });
 
     return NextResponse.json({ success: true, request: created }, { status: 201 });

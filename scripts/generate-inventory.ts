@@ -151,6 +151,8 @@ function findApiHandlers(): ApiHandlerInfo[] {
           roles = "AUTHENTICATED_USER";
         } else if (content.includes("getSession") || content.includes("getCurrentUser")) {
           roles = "SESSION_CHECKED";
+        } else if (content.includes("CRON_SECRET") && content.includes("timingSafeEqual")) {
+          roles = "CRON_SECRET (BEARER TOKEN)";
         }
 
         if (content.includes("requireDataDeletionAdmin")) {

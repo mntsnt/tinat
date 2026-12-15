@@ -11,6 +11,8 @@ import {
   computeDocumentHash,
 } from "@/lib/legal/platformDocuments";
 import { getSafeInternalRedirectPath } from "@/lib/safeRedirect";
+import { notifyPlatformAdminByEmail } from "@/lib/platformEmailNotifications";
+import { SITE_URL } from "@/lib/siteUrl";
 
 const OAUTH_NONCE_COOKIE = "tinat_google_oauth_nonce";
 const OAUTH_REDIRECT_COOKIE = "tinat_google_oauth_redirect";
@@ -213,6 +215,18 @@ export async function GET(request: NextRequest) {
           message: "Welcome to Tinat! Explore active research studies, ask questions on Tinat Ask, or contribute as a field data collector.",
           linkUrl: requestedRole === "RESEARCHER" ? "/researcher" : "/participant",
         },
+      });
+
+      await notifyPlatformAdminByEmail({
+        subject: "New Tinat account registration",
+        heading: "New account registered",
+        message: "A new account has been created on the Tinat platform.",
+        items: [{
+          title: user.name,
+          description: `Account type: ${user.role}`,
+          href: `${SITE_URL}/admin/users`,
+          actionLabel: "Open user administration",
+        }],
       });
     } else {
       if (!user.isVerified) {
