@@ -99,7 +99,7 @@ export default async function ProfilePage({
           <div className="h-28 bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 sm:h-36" />
           <CardContent className="px-5 pb-6 sm:px-8 sm:pb-8">
             <div className="-mt-8 flex flex-col gap-4 sm:-mt-10 sm:flex-row sm:items-end sm:justify-between">
-              <div className="flex min-w-0 items-end gap-4">
+              <div className="flex min-w-0 items-start gap-4 sm:flex-1">
                 <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-emerald-700 text-2xl font-semibold text-white shadow-sm sm:h-28 sm:w-28">
                   {user.avatarUrl ? (
                     <Image
@@ -119,13 +119,13 @@ export default async function ProfilePage({
                       .toUpperCase()
                   )}
                 </div>
-                <div className="min-w-0 pb-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h1 className="truncate text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                      {user.name}
-                    </h1>
+                <div className="min-w-0 flex-1 pb-1 pt-12">
+                  <h1 className="max-w-full text-xl font-bold tracking-tight text-foreground [overflow-wrap:anywhere] sm:text-2xl">
+                    {user.name}
+                  </h1>
+                  <div className="mt-2 flex min-w-0 flex-wrap items-center gap-2">
                     {user.username && (
-                      <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 font-mono bg-emerald-500/10 px-2.5 py-0.5 rounded-sm">
+                      <span className="min-w-0 max-w-full rounded-sm bg-emerald-500/10 px-2.5 py-0.5 font-mono text-sm font-semibold text-emerald-600 [overflow-wrap:anywhere] dark:text-emerald-400">
                         @{user.username}
                       </span>
                     )}
@@ -147,11 +147,9 @@ export default async function ProfilePage({
                       </Badge>
                     )}
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-3">
-                    <p className="text-sm font-medium text-muted-foreground">
-                      {ROLE_LABELS[user.role] || "Tinat member"}
-                    </p>
-                  </div>
+                  <p className="mt-2 text-sm font-medium text-muted-foreground">
+                    {ROLE_LABELS[user.role] || "Tinat member"}
+                  </p>
                 </div>
               </div>
               {isOwnProfile ? (
