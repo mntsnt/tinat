@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, FileText, Sparkles } from "lucide-react";
+import { ArrowLeft, FileText } from "lucide-react";
+import { TinatLogo } from "../../components/ui/TinatLogo";
 
 interface AcademyHeaderProps {
   moduleNumber: number;
@@ -45,7 +46,7 @@ export function AcademyHeader({
           aria-label={isAiOpen ? "Close AI study assistant" : "Open AI study assistant"}
           className="inline-flex h-9 items-center gap-2 rounded-md border border-primary/30 px-3 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
         >
-          <Sparkles className="h-4 w-4" />
+          <TinatLogo size={16} variant="color" />
           <span className="hidden sm:inline">AI Assistant</span>
           <span className="sm:hidden">AI</span>
         </button>

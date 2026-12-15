@@ -6,6 +6,7 @@ import { Badge } from "../../components/ui/Badge";
 import { RatingForm } from "./RatingForm";
 import Link from "next/link";
 import { ButtonLink } from "../../components/ui/Button";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export default async function HistoryPage() {
   const session = await getSession();
@@ -15,6 +16,9 @@ export default async function HistoryPage() {
     where: { id: session.userId },
     include: {
       participantLinks: {
+        where: {
+          study: { is: NON_FORM_STUDY_WHERE },
+        },
         include: {
           study: {
             include: {

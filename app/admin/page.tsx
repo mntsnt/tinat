@@ -11,7 +11,7 @@ import {
   Mail,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
+  Cpu,
   Users,
 } from "lucide-react";
 import { getSession } from "../../lib/auth";
@@ -139,7 +139,7 @@ export default async function AdminDashboard() {
       name: "AI assistance",
       detail: aiConfigured ? "Configured" : "Not configured",
       configured: aiConfigured,
-      icon: Sparkles,
+      icon: Cpu,
     },
     {
       name: "Email delivery",

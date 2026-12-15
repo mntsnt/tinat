@@ -12,7 +12,6 @@ import {
   AlertCircle,
   Users,
   FileText,
-  Sparkles,
   Activity,
   MessageSquare,
   Scale,
@@ -997,7 +996,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <div className="w-10 h-10 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
             Loading Research Workspace...
           </p>
         </div>
@@ -1207,7 +1206,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               { id: "studies", label: "Linked Studies", icon: Activity, count: project.linkedStudies?.length ?? 0 },
               { id: "records", label: "Research Log", icon: BookOpen, count: null },
               { id: "chat", label: "Team Chat", icon: MessagesSquare, count: null },
-              { id: "ai", label: "Project AI", icon: Sparkles, count: null },
+              { id: "ai", label: "Project AI", icon: Activity, count: null },
               { id: "settings", label: "Settings", icon: Settings, count: null },
             ].map((tab) => {
               const Icon = tab.icon;
@@ -1227,11 +1226,15 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Icon
-                      className={`h-4 w-4 shrink-0 transition-colors ${
-                        isActive ? "text-primary" : "text-muted-foreground"
-                      }`}
-                    />
+                    {tab.id === "ai" ? (
+                      <TinatLogo size={16} variant="color" />
+                    ) : (
+                      <Icon
+                        className={`h-4 w-4 shrink-0 transition-colors ${
+                          isActive ? "text-primary" : "text-muted-foreground"
+                        }`}
+                      />
+                    )}
                     <span className="truncate">{tab.label}</span>
                   </div>
                   {tab.count !== null && (
@@ -1269,7 +1272,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               { id: "studies", label: "Studies", icon: Activity, count: project.linkedStudies?.length ?? 0 },
               { id: "records", label: "Records", icon: BookOpen },
               { id: "chat", label: "Chat", icon: MessagesSquare },
-              { id: "ai", label: "AI", icon: Sparkles },
+              { id: "ai", label: "AI", icon: Activity },
               { id: "settings", label: "Settings", icon: Settings },
             ].map((tab) => {
               const Icon = tab.icon;
@@ -1285,7 +1288,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  {tab.id === "ai" ? (
+                    <TinatLogo size={14} variant="color" />
+                  ) : (
+                    <Icon className="h-3.5 w-3.5" />
+                  )}
                   <span>{tab.label}</span>
                   {tab.count !== undefined && tab.count > 0 && (
                     <span
@@ -1716,7 +1723,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                               >
                                 {task.priority}
                               </span>
-                              <span className="text-[10px] text-slate-400 font-medium">{task.phase}</span>
+                              <span className="text-[10px] text-muted-foreground font-medium">{task.phase}</span>
                             </div>
 
                             <h4 className="font-semibold text-foreground leading-snug">
@@ -1750,7 +1757,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         ))}
 
                         {tasksInCol.length === 0 && (
-                          <div className="h-20 rounded-md border border-dashed border-border/60 flex items-center justify-center text-muted-foreground/60 text-xs italic">
+                          <div className="h-20 rounded-md border border-dashed border-border/60 flex items-center justify-center text-muted-foreground text-xs italic">
                             No {col.label.toLowerCase()} tasks
                           </div>
                         )}
@@ -1801,13 +1808,13 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           <h4
                             className={`font-semibold ${
                               task.status === "COMPLETED"
-                                ? "line-through text-slate-400"
+                                ? "line-through text-muted-foreground"
                                 : "text-slate-900 dark:text-white"
                             }`}
                           >
                             {task.title}
                           </h4>
-                          <div className="flex items-center gap-2 text-[10px] text-slate-400 mt-0.5">
+                          <div className="flex items-center gap-2 text-[10px] text-muted-foreground mt-0.5">
                             <span>Phase: {task.phase}</span>
                             <span>•</span>
                             <span>Priority: {task.priority}</span>
@@ -1929,7 +1936,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             Cleared
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-muted-foreground">
                             <Lock className="w-3 h-3" />
                             Restricted
                           </span>
@@ -2109,7 +2116,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               <div className="space-y-5">
                 <div>
                   <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Research log</h2>
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     Keep milestones, notes, discussions, decisions, deliverables, and literature references together.
                   </p>
                 </div>
@@ -2134,10 +2141,10 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       className={`shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors ${
                         recordTab === id
                           ? "border-primary text-primary"
-                          : "border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                          : "border-transparent text-muted-foreground hover:text-slate-900 dark:hover:text-white"
                       }`}
                     >
-                      {label} {count !== null && <span className="ml-1 text-xs text-slate-400">{count}</span>}
+                      {label} {count !== null && <span className="ml-1 text-xs text-muted-foreground">{count}</span>}
                     </button>
                   ))}
                 </div>
@@ -2154,7 +2161,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <h3 className="font-semibold text-slate-900 dark:text-white">Project milestones</h3>
-                        <p className="text-sm text-slate-500">Track major research checkpoints and completion.</p>
+                        <p className="text-sm text-muted-foreground">Track major research checkpoints and completion.</p>
                       </div>
                       {(auth?.canManageProject || auth?.canMakeDecisions) && (
                         <button onClick={() => setShowMilestoneModal(true)} className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">
@@ -2177,17 +2184,17 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             </button>
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                                <h4 className={`font-medium ${milestone.isCompleted ? "text-slate-500 line-through" : "text-slate-900 dark:text-white"}`}>{milestone.title}</h4>
+                                <h4 className={`font-medium ${milestone.isCompleted ? "text-muted-foreground line-through" : "text-slate-900 dark:text-white"}`}>{milestone.title}</h4>
                                 <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">{milestone.phase?.replace(/_/g, " ")}</span>
                               </div>
                               {milestone.description && <p className="mt-1 whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">{milestone.description}</p>}
-                              <p className="mt-2 text-xs text-slate-500">
+                              <p className="mt-2 text-xs text-muted-foreground">
                                 {milestone.deadline ? `Due ${new Date(milestone.deadline).toLocaleDateString()}` : "No due date"}
                                 {milestone.tasks?.length ? ` · ${milestone.tasks.length} linked task${milestone.tasks.length === 1 ? "" : "s"}` : ""}
                               </p>
                             </div>
                             {auth?.canManageProject && (
-                              <button type="button" onClick={() => handleDeleteMilestone(milestone.id, milestone.title)} aria-label={`Delete ${milestone.title}`} className="rounded p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/30">
+                              <button type="button" onClick={() => handleDeleteMilestone(milestone.id, milestone.title)} aria-label={`Delete ${milestone.title}`} className="rounded p-2 text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/30">
                                 <Trash2 className="h-4 w-4" />
                               </button>
                             )}
@@ -2195,7 +2202,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
+                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-muted-foreground dark:border-slate-700">
                         No milestones yet. Add the first checkpoint for this project.
                       </div>
                     )}
@@ -2207,7 +2214,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <h3 className="font-semibold text-slate-900 dark:text-white">Research notes</h3>
-                        <p className="text-sm text-slate-500">Store meeting notes, literature observations, and protocol details.</p>
+                        <p className="text-sm text-muted-foreground">Store meeting notes, literature observations, and protocol details.</p>
                       </div>
                       {(auth?.canEditTasks || auth?.canMakeDecisions) && (
                         <button onClick={() => setShowNoteModal(true)} className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Plus className="h-4 w-4" /> New note</button>
@@ -2223,11 +2230,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                   <h4 className="font-semibold text-slate-900 dark:text-white">{note.title}</h4>
                                   {note.isPinned && <span className="rounded bg-primary/10 px-2 py-0.5 text-xs text-primary">Pinned</span>}
                                 </div>
-                                <p className="mt-1 text-xs text-slate-500">{note.category} · {note.author?.name || "Research team"} · {new Date(note.updatedAt).toLocaleDateString()}</p>
+                                <p className="mt-1 text-xs text-muted-foreground">{note.category} · {note.author?.name || "Research team"} · {new Date(note.updatedAt).toLocaleDateString()}</p>
                               </div>
                               <div className="flex shrink-0 gap-1">
                                 {(auth?.canEditTasks || auth?.canMakeDecisions) && <button type="button" onClick={() => handleToggleNotePinned(note.id, note.isPinned)} className="rounded px-2 py-1 text-xs text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">{note.isPinned ? "Unpin" : "Pin"}</button>}
-                                {(auth?.canManageProject || auth?.canMakeDecisions) && <button type="button" onClick={() => handleDeleteNote(note.id, note.title)} aria-label={`Delete note ${note.title}`} className="rounded p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/30"><Trash2 className="h-4 w-4" /></button>}
+                                {(auth?.canManageProject || auth?.canMakeDecisions) && <button type="button" onClick={() => handleDeleteNote(note.id, note.title)} aria-label={`Delete note ${note.title}`} className="rounded p-2 text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/30"><Trash2 className="h-4 w-4" /></button>}
                               </div>
                             </div>
                             <div className="mt-4 border-t border-border/70 pt-3">
@@ -2237,7 +2244,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">No notes yet. Create a shared research note for the team.</div>
+                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-muted-foreground dark:border-slate-700">No notes yet. Create a shared research note for the team.</div>
                     )}
                   </section>
                 )}
@@ -2247,7 +2254,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <h3 className="font-semibold text-slate-900 dark:text-white">Team discussions</h3>
-                        <p className="text-sm text-slate-500">Discuss study methods and keep replies attached to their topic.</p>
+                        <p className="text-sm text-muted-foreground">Discuss study methods and keep replies attached to their topic.</p>
                       </div>
                       <button onClick={() => setShowDiscussionModal(true)} className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Plus className="h-4 w-4" /> Start discussion</button>
                     </div>
@@ -2262,7 +2269,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                     <h4 className="font-semibold text-slate-900 dark:text-white">{discussion.title}</h4>
                                     <span className={`rounded px-2 py-0.5 text-xs ${discussion.isResolved ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"}`}>{discussion.isResolved ? "Resolved" : "Open"}</span>
                                   </div>
-                                  <p className="mt-1 text-xs text-slate-500">{discussion.category} · {discussion.author?.name || "Research team"} · {new Date(discussion.createdAt).toLocaleDateString()}</p>
+                                  <p className="mt-1 text-xs text-muted-foreground">{discussion.category} · {discussion.author?.name || "Research team"} · {new Date(discussion.createdAt).toLocaleDateString()}</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                   <button type="button" onClick={() => setActiveDiscussion(activeDiscussion === discussion.id ? null : discussion.id)} className="inline-flex items-center gap-1 rounded px-2 py-1 text-sm text-primary hover:bg-primary/5">
@@ -2283,7 +2290,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                     {discussion._count?.reactions ?? 0}
                                   </button>
                                   {(auth?.canManageProject || discussion.author?.id === currentUserId) && <button type="button" onClick={() => handleToggleDiscussionResolved(discussion.id, discussion.isResolved)} className="rounded px-2 py-1 text-xs text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">{discussion.isResolved ? "Reopen" : "Resolve"}</button>}
-                                  {(auth?.canManageProject || discussion.author?.id === currentUserId) && <button type="button" onClick={() => handleDeleteDiscussion(discussion.id, discussion.title)} aria-label={`Delete discussion ${discussion.title}`} className="rounded p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/30"><Trash2 className="h-4 w-4" /></button>}
+                                  {(auth?.canManageProject || discussion.author?.id === currentUserId) && <button type="button" onClick={() => handleDeleteDiscussion(discussion.id, discussion.title)} aria-label={`Delete discussion ${discussion.title}`} className="rounded p-2 text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/30"><Trash2 className="h-4 w-4" /></button>}
                                 </div>
                               </div>
                               <div className="mt-4 border-t border-border/70 pt-3">
@@ -2291,12 +2298,12 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                               </div>
                             </div>
                             {activeDiscussion === discussion.id && (
-                              <div className="space-y-3 border-t border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/30">
+                              <div className="space-y-3 border-t border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-muted/30">
                                 {discussion.replies?.map((reply: ProjectDiscussionReplyView) => (
                                   <div key={reply.id} className="rounded-md border border-border/60 bg-card p-3.5">
                                     <ArtifactRenderer content={reply.content} />
                                     <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-2.5">
-                                      <p className="text-xs text-slate-500">{reply.author?.name || "Team member"} · {new Date(reply.createdAt).toLocaleString()}</p>
+                                      <p className="text-xs text-muted-foreground">{reply.author?.name || "Team member"} · {new Date(reply.createdAt).toLocaleString()}</p>
                                       <button
                                         type="button"
                                         onClick={() => handleReplyReaction(discussion.id, reply.id, Boolean(reply.reactions?.length))}
@@ -2324,7 +2331,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">No discussions yet. Start a thread to gather the team’s input.</div>
+                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-muted-foreground dark:border-slate-700">No discussions yet. Start a thread to gather the team’s input.</div>
                     )}
                   </section>
                 )}
@@ -2334,7 +2341,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <h3 className="font-semibold text-slate-900 dark:text-white">Methodological decisions</h3>
-                        <p className="text-sm text-slate-500">Record the rationale behind important changes to the research plan.</p>
+                        <p className="text-sm text-muted-foreground">Record the rationale behind important changes to the research plan.</p>
                       </div>
                       {auth?.canMakeDecisions && <button onClick={() => setShowDecisionModal(true)} className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Plus className="h-4 w-4" /> Log decision</button>}
                     </div>
@@ -2347,7 +2354,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                 <span className="font-semibold text-primary">Decision #{decision.decisionNumber}</span>
                                 <span className={`rounded px-2 py-0.5 text-xs ${decision.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}>{decision.status}</span>
                               </div>
-                              <span className="text-xs text-slate-500">{new Date(decision.date).toLocaleDateString()} · {decision.madeBy?.name || "Research lead"}</span>
+                              <span className="text-xs text-muted-foreground">{new Date(decision.date).toLocaleDateString()} · {decision.madeBy?.name || "Research lead"}</span>
                             </div>
                             <p className="mt-3 font-medium text-slate-900 dark:text-white">{decision.decision}</p>
                             {decision.reason && <p className="mt-2 whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">{decision.reason}</p>}
@@ -2361,7 +2368,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         ))}
                       </ol>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">No methodological decisions recorded yet.</div>
+                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-muted-foreground dark:border-slate-700">No methodological decisions recorded yet.</div>
                     )}
                   </section>
                 )}
@@ -2371,7 +2378,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <h3 className="font-semibold text-slate-900 dark:text-white">Research deliverables</h3>
-                        <p className="text-sm text-slate-500">Track papers, abstracts, datasets, and publication status.</p>
+                        <p className="text-sm text-muted-foreground">Track papers, abstracts, datasets, and publication status.</p>
                       </div>
                       {auth?.canEditTasks && <button onClick={() => setShowOutputModal(true)} className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Plus className="h-4 w-4" /> Add deliverable</button>}
                     </div>
@@ -2383,11 +2390,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             <div key={output.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                               <div className="min-w-0">
                                 <h4 className="font-semibold text-slate-900 dark:text-white">{output.title}</h4>
-                                <p className="mt-1 text-xs text-slate-500">{output.type.replace(/_/g, " ")}{output.targetJournal ? ` · ${output.targetJournal}` : ""}{output.submissionDeadline ? ` · Due ${new Date(output.submissionDeadline).toLocaleDateString()}` : ""}</p>
+                                <p className="mt-1 text-xs text-muted-foreground">{output.type.replace(/_/g, " ")}{output.targetJournal ? ` · ${output.targetJournal}` : ""}{output.submissionDeadline ? ` · Due ${new Date(output.submissionDeadline).toLocaleDateString()}` : ""}</p>
                                 {deliverableUrl && <a href={deliverableUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-sm text-primary hover:underline"><ExternalLink className="h-3.5 w-3.5" /> Open deliverable</a>}
                               </div>
                               {auth?.canEditTasks ? (
-                                <label className="flex shrink-0 items-center gap-2 text-xs text-slate-500">
+                                <label className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
                                   Status
                                   <select value={output.status} onChange={(event) => handleUpdateOutputStatus(output.id, event.target.value)} className="rounded-md border border-input bg-background px-2.5 py-2 text-sm text-foreground">
                                     <option value="DRAFT">Draft</option>
@@ -2405,7 +2412,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         })}
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">No deliverables registered yet.</div>
+                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-muted-foreground dark:border-slate-700">No deliverables registered yet.</div>
                     )}
                   </section>
                 )}
@@ -2413,7 +2420,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             )}
               <div className={activeTab === "records" ? "hidden" : "flex items-center justify-between"}>
                 <div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-muted-foreground">
                   Link live clinical surveys, trials, or questionnaires created on Tinat to automatically track recruitment.
                 </p>
               </div>
@@ -2430,7 +2437,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
             <div className={activeTab === "records" ? "hidden" : "grid grid-cols-1 md:grid-cols-2 gap-4"}>
               {project.linkedStudies?.length === 0 ? (
-                <div className="col-span-full p-6 text-center text-slate-400 rounded-md border border-dashed border-slate-200 dark:border-slate-800">
+                <div className="col-span-full p-6 text-center text-muted-foreground rounded-md border border-dashed border-slate-200 dark:border-slate-800">
                   No data-collection studies linked to this project yet. Connect a study to see live participant metrics.
                 </div>
               ) : (
@@ -2448,7 +2455,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       </span>
                     </div>
 
-                    <p className="text-slate-500 dark:text-slate-400 line-clamp-2 mb-4">
+                    <p className="text-muted-foreground line-clamp-2 mb-4">
                       {ls.study.description || "Tinat participant data collection study"}
                     </p>
 
@@ -2457,17 +2464,17 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         <div className="text-base font-bold text-primary dark:text-primary">
                           {ls.study._count?.responses || 0}
                         </div>
-                        <span className="text-[10px] text-slate-400">Participant Responses</span>
+                        <span className="text-[10px] text-muted-foreground">Participant Responses</span>
                       </div>
                       <div>
                         <div className="text-base font-bold text-slate-800 dark:text-slate-200">
                           {ls.study._count?.questions || 0}
                         </div>
-                        <span className="text-[10px] text-slate-400">Instrument Questions</span>
+                        <span className="text-[10px] text-muted-foreground">Instrument Questions</span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400">
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-muted-foreground">
                       <span>Linked by {ls.linkedBy?.name}</span>
                       <Link
                         href={`/researcher/studies`}
@@ -2500,7 +2507,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/20 px-4 py-2.5 sm:px-6">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                    <Sparkles className="h-4 w-4" />
+                    <TinatLogo size={16} variant="color" />
                   </span>
                   <div>
                     <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
@@ -2514,7 +2521,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
                 <div className="flex items-center gap-2 shrink-0">
                   <label className="relative flex max-w-[190px] items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 text-xs text-foreground">
-                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
+                    <TinatLogo size={14} variant="color" />
                     <span className="sr-only">Project AI model</span>
                     <select
                       aria-label="Project AI model"
@@ -2599,7 +2606,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 {aiHistory.length === 0 ? (
                   <div className="flex h-full min-h-[300px] flex-col items-center justify-center p-6 text-center text-muted-foreground">
                     <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-md border border-primary/20 bg-primary/10">
-                      <Sparkles className="h-7 w-7 text-primary" />
+                      <TinatLogo size={28} variant="color" />
                     </span>
                     <h4 className="text-base font-semibold text-foreground sm:text-lg">
                       Research, with your project in context
@@ -2645,7 +2652,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                               </>
                             ) : (
                               <>
-                                <Sparkles className="w-3.5 h-3.5 text-primary" />
+                                <TinatLogo size={14} variant="color" />
                                 <span>Project AI</span>
                               </>
                             )
@@ -2672,7 +2679,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                 <>
                                   {formatted.title && (
                                     <div className="inline-flex items-center gap-1.5 rounded-md border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
-                                      <Sparkles className="h-3 w-3" />
+                                      <TinatLogo size={12} variant="color" />
                                       <span>{formatted.title}</span>
                                     </div>
                                   )}
@@ -3115,7 +3122,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   required
                   value={noteContent}
                   onChange={(e) => setNoteContent(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-mono"
+                  className="w-full px-3.5 py-2 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-background font-mono"
                 />
               </div>
 
@@ -3212,7 +3219,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               <div>
                 <label className="block font-medium mb-1">Select Study Owned by You *</label>
                 {availableStudies.length === 0 ? (
-                  <p className="p-3 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500">
+                  <p className="p-3 rounded-md bg-slate-50 dark:bg-slate-800 text-muted-foreground">
                     No available studies found. You can create a new data-collection study in the Study Manager.
                   </p>
                 ) : (

@@ -11,7 +11,6 @@ import {
   Check,
   MoveUp,
   MoveDown,
-  Sparkles,
   AlignLeft,
   CircleDot,
   CheckSquare,
@@ -291,7 +290,7 @@ export default function NewFormPage() {
             disabled={saving}
             className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium shadow-sm flex items-center gap-1.5"
           >
-            <Sparkles className="h-4 w-4" />
+            <Share2 className="h-4 w-4" />
             {saving ? "Publishing..." : "Publish & Share"}
           </Button>
         </div>
@@ -608,7 +607,7 @@ export default function NewFormPage() {
           disabled={saving}
           className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-8 py-5 rounded-sm shadow-sm flex items-center gap-2 w-full sm:w-auto"
         >
-          <Sparkles className="h-4 w-4" />
+          <Share2 className="h-4 w-4" />
           <span>{saving ? "Publishing..." : "Publish & Share Form"}</span>
         </Button>
       </div>
@@ -618,7 +617,7 @@ export default function NewFormPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-card border rounded-md max-w-md w-full p-6 shadow-2xl space-y-6 text-center animate-in fade-in zoom-in-95 duration-200">
             <div className="inline-flex p-4 rounded-full bg-emerald-500/10 text-emerald-600">
-              <Sparkles className="h-10 w-10" />
+              <Check className="h-10 w-10" />
             </div>
 
             <div>

@@ -80,7 +80,7 @@ export function IntroAnimation({ force = false }: IntroAnimationProps) {
           {/* Subtle ambient backglow */}
           <div className="absolute -inset-2 rounded-lg bg-black/5 dark:bg-white/10 blur-xl transition-all" />
           
-          <div className="relative flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-md bg-[#09090b] text-white shadow-2xl border border-zinc-800/80 transition-transform">
+          <div className="relative flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-md bg-emerald-950 text-white shadow-xl shadow-emerald-950/20 border border-emerald-900 transition-transform">
             <span className="font-extrabold text-2xl sm:text-3xl tracking-tight select-none">
               T
             </span>

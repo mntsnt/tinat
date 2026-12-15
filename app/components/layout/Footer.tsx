@@ -27,10 +27,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border bg-muted/20 text-foreground dark:bg-neutral-950 dark:text-neutral-300 transition-colors duration-200">
+    <footer className="border-t border-border bg-muted/20 text-foreground dark:bg-card dark:text-foreground transition-colors duration-200">
       <div className="container mx-auto max-w-7xl px-4 pt-16 pb-12 sm:px-6 lg:px-8">
         {/* Top Navigation Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-border dark:border-neutral-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-border">
           {/* Brand & Mission Statement */}
           <div className="md:col-span-5 space-y-4">
             <Link
@@ -46,20 +46,20 @@ export function Footer() {
             >
               <TinatLogo size={32} showText variant="color" />
             </Link>
-            <p className="text-sm text-muted-foreground dark:text-neutral-400 leading-relaxed max-w-sm">
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
               Ethiopia&apos;s academic research platform for verified health surveys, observational data collection, and collaborative investigations.
             </p>
-            <p className="pt-1 text-xs text-muted-foreground dark:text-neutral-400">
+            <p className="pt-1 text-xs text-muted-foreground">
               Addis Ababa, Ethiopia
             </p>
           </div>
 
           {/* Column 1: Navigate */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground dark:text-neutral-200">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">
               Navigate
             </h4>
-            <ul className="space-y-2.5 text-sm text-muted-foreground dark:text-neutral-400">
+            <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li>
                 <Link
                   href="/#how-it-works"
@@ -96,10 +96,10 @@ export function Footer() {
 
           {/* Column 2: Terms & Policies */}
           <div className="md:col-span-4 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground dark:text-neutral-200">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">
               Terms & Policies
             </h4>
-            <ul className="space-y-2.5 text-sm text-muted-foreground dark:text-neutral-400">
+            <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li>
                 <Link href="/terms" className="hover:text-foreground dark:hover:text-white transition-colors">
                   Terms of Service
@@ -137,25 +137,25 @@ export function Footer() {
             <h2 className="text-[15vw] sm:text-[16vw] font-black tracking-tighter leading-none uppercase bg-gradient-to-r from-neutral-800 via-emerald-600 to-neutral-800 dark:from-neutral-200 dark:via-emerald-400 dark:to-neutral-200 bg-clip-text text-transparent animate-tinat-shimmer transition-all duration-500 ease-out group-hover:tracking-normal group-hover:drop-shadow-[0_0_40px_rgba(16,185,129,0.35)]">
               Tinat
             </h2>
-            <span className="inline-flex items-center gap-1.5 mt-2 text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-muted-foreground/60 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-300">
+            <span className="inline-flex items-center gap-1.5 mt-2 text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-muted-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-300">
               Back to top &uarr;
             </span>
           </Link>
         </div>
 
         {/* Medical & Institutional Disclaimer Notice */}
-        <div className="py-4 px-5 rounded-md border border-border bg-card text-muted-foreground dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400 mb-8 text-xs leading-relaxed flex flex-col sm:flex-row items-start sm:items-center gap-3 shadow-sm">
+        <div className="py-4 px-5 rounded-md border border-border bg-card text-muted-foreground mb-8 text-xs leading-relaxed flex flex-col sm:flex-row items-start sm:items-center gap-3 shadow-sm">
           <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
           <p>
-            <strong className="text-foreground dark:text-neutral-200">Ethical Research Invariant:</strong> Tinat facilitates academic health surveys, questionnaires, and observational research. Tinat does not provide medical diagnosis, treatment, or clinical trials. Platform verification does not replace independent Institutional Review Board (IRB) approval.
+            <strong className="text-foreground">Ethical Research Invariant:</strong> Tinat facilitates academic health surveys, questionnaires, and observational research. Tinat does not provide medical diagnosis, treatment, or clinical trials. Platform verification does not replace independent Institutional Review Board (IRB) approval.
           </p>
         </div>
 
         {/* Bottom Bar: Copyright & Social Links */}
-        <div className="pt-6 border-t border-border dark:border-neutral-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground dark:text-neutral-400">
+        <div className="pt-6 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
           <p>© {currentYear} Tinat Health Research Ecosystem. All rights reserved.</p>
 
-          <div className="flex items-center gap-4 text-muted-foreground dark:text-neutral-400">
+          <div className="flex items-center gap-4 text-muted-foreground">
             {/* X / Twitter */}
             <a
               href="https://x.com/tinat_et"

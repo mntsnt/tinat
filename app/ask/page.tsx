@@ -5,13 +5,13 @@ import { prisma } from "@/lib/prisma";
 import { ensureDefaultAskSession } from "@/lib/askSessions";
 import { AskDashboardClient } from "./components/AskDashboardClient";
 import {
-  Sparkles,
   ShieldCheck,
   Lock,
   ArrowRight,
   MessageCircleQuestion,
   Smartphone,
   Eye,
+  Layers,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -148,7 +148,7 @@ export default async function AskPage() {
       {/* Hero Section */}
       <div className="text-center space-y-5">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-2xs">
-          <Sparkles className="w-3.5 h-3.5" />
+          <MessageCircleQuestion className="w-3.5 h-3.5" />
           Tinat Ask &bull; Direct Q&A &amp; Visual Decks
         </div>
 
@@ -212,7 +212,7 @@ export default async function AskPage() {
         {/* Card 2 */}
         <div className="bg-card border border-border/80 rounded-md p-5 space-y-3 shadow-2xs hover:border-emerald-500/30 transition-colors">
           <div className="w-9 h-9 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <Sparkles className="w-4.5 h-4.5" />
+            <Layers className="w-4.5 h-4.5" />
           </div>
           <h3 className="text-sm font-bold text-foreground">Visual Question Decks</h3>
           <p className="text-xs text-muted-foreground leading-relaxed">

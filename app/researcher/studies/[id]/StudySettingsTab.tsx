@@ -17,7 +17,6 @@ import {
   FileText,
   Tag,
   Target,
-  Sparkles,
   Globe,
   Lock,
   UserPlus,
@@ -573,7 +572,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Users className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <CardTitle className="text-base">Study Recruitment Status</CardTitle>
             </div>
             <Badge

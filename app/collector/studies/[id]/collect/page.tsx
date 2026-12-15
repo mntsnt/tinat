@@ -22,7 +22,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   ListOrdered,
-  Sparkles,
   Edit3,
   Users,
 } from "lucide-react";
@@ -1267,7 +1266,7 @@ export default function FieldCollectionPage() {
                 </span>
                 {currentSkip.skipped ? (
                   <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 px-2 py-0.5 text-[10px] font-bold border border-amber-500/30">
-                    <Sparkles className="w-3 h-3" />
+                    <SkipForward className="w-3 h-3" />
                     Skipped by Logic
                   </span>
                 ) : q.required ? (
@@ -1292,7 +1291,7 @@ export default function FieldCollectionPage() {
             {currentSkip.skipped ? (
               <div className="rounded-md border-2 border-dashed border-amber-500/30 bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent p-6 sm:p-8 text-center space-y-4 max-w-xl mx-auto my-6 animate-in zoom-in-95 duration-200 shadow-sm">
                 <div className="w-14 h-14 rounded-md bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto shadow-xs">
-                  <Sparkles className="w-7 h-7" />
+                  <SkipForward className="w-7 h-7" />
                 </div>
                 <div className="space-y-1.5">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-500/20 px-3 py-1 rounded-sm border border-amber-500/30 inline-block">
@@ -1382,7 +1381,7 @@ export default function FieldCollectionPage() {
                               {questionTranslations[q.id]?.options?.[opt.id] || opt.text}
                             </span>
                           </div>
-                          <span className="hidden sm:inline-block text-[10px] font-mono font-semibold text-muted-foreground/60 shrink-0">
+                          <span className="hidden sm:inline-block text-[10px] font-mono font-semibold text-muted-foreground shrink-0">
                             [{optIndex + 1}]
                           </span>
                         </button>
@@ -1486,7 +1485,7 @@ export default function FieldCollectionPage() {
                     {/* Census auto-sync notice on Q13 and Q14 */}
                     {(q.order === 12 || q.order === 13) && answers[q.id] !== undefined && (
                       <div className="p-3 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 shrink-0 text-emerald-600" />
+                        <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
                         <span>Pre-filled from Household Roster (Q12). You can adjust if needed.</span>
                       </div>
                     )}
@@ -1743,7 +1742,7 @@ export default function FieldCollectionPage() {
             <div className="hidden md:flex items-center gap-2 text-[11px] text-muted-foreground font-medium">
               {currentSkip.skipped ? (
                 <span className="text-amber-600 dark:text-amber-400 text-xs font-semibold flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <SkipForward className="w-3.5 h-3.5" />
                   <span>Skipped by survey branching logic</span>
                 </span>
               ) : canAdvance ? (
@@ -1901,7 +1900,7 @@ export default function FieldCollectionPage() {
 
 function skipStatusClass(isSkipped: boolean, isAnswered: boolean): string {
   if (isSkipped) {
-    return "bg-muted/40 text-muted-foreground/60 border border-border/40 hover:bg-muted";
+    return "bg-muted/40 text-muted-foreground border border-border/40 hover:bg-muted";
   }
   if (isAnswered) {
     return "bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-500/30 hover:bg-emerald-500/25";

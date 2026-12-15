@@ -249,7 +249,7 @@ export default function PublicFormFillingPage({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-background flex flex-col items-center justify-center p-4">
         <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600 mb-3" />
         <div className="text-sm text-muted-foreground">Loading form...</div>
       </div>
@@ -258,7 +258,7 @@ export default function PublicFormFillingPage({
 
   if (error && !form) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-background flex flex-col items-center justify-center p-4">
         <div className="max-w-md w-full bg-card border rounded-md p-8 text-center space-y-4 shadow-sm">
           <div className="inline-flex p-3 rounded-full bg-destructive/10 text-destructive">
             <AlertCircle className="h-8 w-8" />
@@ -278,7 +278,7 @@ export default function PublicFormFillingPage({
   // Post-submission Screen with Referral / Account Recommendation
   if (submitted) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4 flex flex-col items-center">
+      <div className="min-h-screen bg-slate-50 dark:bg-background py-12 px-4 flex flex-col items-center">
         <div className="max-w-lg w-full space-y-6">
           {/* Post-submission Confirmation Card (Google-Forms style) */}
           <div className="bg-card border rounded-md shadow-sm p-8 text-center space-y-4 overflow-hidden relative">
@@ -319,7 +319,7 @@ export default function PublicFormFillingPage({
 
   // Active Answering Form View
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-8 sm:py-12 px-4">
+    <div className="min-h-screen bg-slate-50 dark:bg-background py-8 sm:py-12 px-4">
       <form onSubmit={handleSubmit} className="max-w-2xl mx-auto space-y-4">
         <div className="flex justify-end" role="status" aria-live="polite">
           <span className="rounded-sm border border-border bg-card px-3 py-1 text-[11px] font-semibold text-muted-foreground">

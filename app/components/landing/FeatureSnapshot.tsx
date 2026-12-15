@@ -8,7 +8,6 @@ import {
   Stethoscope,
   Users,
   MessageCircleQuestion,
-  Sparkles,
   ArrowRight,
   CheckCircle2,
   Layers,
@@ -145,7 +144,7 @@ const FEATURES: Feature[] = [
     title: "Tinat AI Scientific Assistant",
     summary:
       "Accelerate scientific workflows with Google Gemini and Groq to draft questionnaire schemas, synthesize literature, and advise on Ethiopian field methodologies.",
-    icon: Sparkles,
+    icon: BookOpen,
     brandLogo: true,
     highlights: [
       "Strict data protection under Ethiopian Proclamation 1321/2024 compliance",

@@ -7,6 +7,7 @@ html {
 }
 
 :root {
+  color-scheme: light;
   --font-figtree: 'Figtree', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   --font-outfit: 'Outfit', 'Noto Sans Ethiopic', var(--font-figtree), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-inter: var(--font-figtree);
@@ -27,7 +28,7 @@ html {
   --secondary-foreground: #18181b;
 
   --muted: #f4f4f5;
-  --muted-foreground: #71717a;
+  --muted-foreground: #555b65;
 
   --accent: #f4f4f5;
   --accent-foreground: #18181b;
@@ -46,35 +47,36 @@ html {
 }
 
 :root[class~="dark"], .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
+  color-scheme: dark;
+  --background: #111815;
+  --foreground: #f1f5f2;
 
-  --card: #18181b;
-  --card-foreground: #fafafa;
+  --card: #19231e;
+  --card-foreground: #f1f5f2;
 
-  --popover: #18181b;
-  --popover-foreground: #fafafa;
+  --popover: #1b2620;
+  --popover-foreground: #f1f5f2;
 
   --primary: #34d399;
   --primary-foreground: #052e22;
 
-  --secondary: #27272a;
-  --secondary-foreground: #fafafa;
+  --secondary: #25312a;
+  --secondary-foreground: #f1f5f2;
 
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
+  --muted: #25312a;
+  --muted-foreground: #b6c1b9;
 
-  --accent: #27272a;
-  --accent-foreground: #fafafa;
+  --accent: #25312a;
+  --accent-foreground: #f1f5f2;
 
   --destructive: #7f1d1d;
-  --destructive-foreground: #fafafa;
+  --destructive-foreground: #f1f5f2;
   
   --success: #059669;
   --success-foreground: #ffffff;
 
-  --border: #27272a;
-  --input: #27272a;
+  --border: #344238;
+  --input: #344238;
   --ring: #34d399;
 }
 

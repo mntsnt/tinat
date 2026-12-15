@@ -7,7 +7,6 @@ import {
   Check,
   CheckCheck,
   ClipboardList,
-  Sparkles,
   AlertCircle,
   ExternalLink,
 } from "lucide-react";
@@ -49,7 +48,7 @@ function getNotificationIcon(title: string) {
     return <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />;
   }
   if (lower.includes("feature") || lower.includes("new")) {
-    return <Sparkles className="w-4 h-4 text-amber-500" />;
+    return <Bell className="w-4 h-4 text-primary" />;
   }
   return <Bell className="w-4 h-4 text-primary" />;
 }

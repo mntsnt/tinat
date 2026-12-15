@@ -15,7 +15,7 @@ import {
   Search,
   Send,
   ShieldCheck,
-  Sparkles,
+  BarChart3,
   Users,
   X,
 } from "lucide-react";
@@ -78,7 +78,7 @@ const channels: Array<{
     id: "data",
     label: "data & analysis",
     description: "Data collection progress, statistical models, and findings.",
-    icon: Sparkles,
+    icon: BarChart3,
   },
   {
     id: "manuscript",

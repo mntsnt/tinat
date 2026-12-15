@@ -10,7 +10,6 @@ import {
   FileCode,
   Filter,
   Layers,
-  Sparkles,
 } from "lucide-react";
 import { Badge } from "@/app/components/ui/Badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/Card";

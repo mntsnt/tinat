@@ -507,7 +507,7 @@ export default function AIChatPage() {
                 placeholder="Search history..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-lg border border-border/60 bg-muted/30 py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground/70 outline-none focus:border-emerald-500/40 focus:bg-background transition-colors"
+                className="w-full rounded-lg border border-border/60 bg-muted/30 py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-emerald-500/40 focus:bg-background transition-colors"
               />
               {searchQuery && (
                 <button
@@ -590,7 +590,7 @@ export default function AIChatPage() {
                     <span className="truncate text-xs flex-1">
                       {displayTitle(conversation.title)}
                     </span>
-                    <span className="text-[10px] text-muted-foreground/60 shrink-0 font-normal">
+                    <span className="text-[10px] text-muted-foreground shrink-0 font-normal">
                       {formatChatDate(conversation.updatedAt)}
                     </span>
                   </button>
@@ -993,7 +993,7 @@ export default function AIChatPage() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="hidden sm:inline text-[10px] text-muted-foreground/70">
+                  <span className="hidden sm:inline text-[10px] text-muted-foreground">
                     Shift + Enter for new line
                   </span>
 
@@ -1014,7 +1014,7 @@ export default function AIChatPage() {
               </div>
             </div>
 
-            <p className="mt-1.5 text-center text-[10px] text-muted-foreground/70">
+            <p className="mt-1.5 text-center text-[10px] text-muted-foreground">
               Tinat AI models clinical hypotheses. Always verify vital medical decisions against primary field data.
             </p>
           </div>

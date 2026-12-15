@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { ImagePlus, Trash2, Replace, Sparkles, Check, Upload, ChevronDown, ChevronUp } from "lucide-react";
+import { ImagePlus, Trash2, Replace, Check, Upload, ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "./Button";
 import { cn } from "@/lib/utils";
 
@@ -177,7 +177,7 @@ export function ImageUploadField({
                 onClick={() => setIsPresetsOpen((prev) => !prev)}
                 className="gap-1.5 text-xs"
               >
-                <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
+                <ImagePlus className="h-3.5 w-3.5 text-emerald-600" />
                 {isPresetsOpen ? "Hide presets" : "Change preset"}
               </Button>
             )}
@@ -220,7 +220,7 @@ export function ImageUploadField({
                 )}
               >
                 <div className="mb-2 rounded-full bg-emerald-500/10 p-2.5 text-emerald-600 dark:text-emerald-400">
-                  <Sparkles className="h-5 w-5" />
+                  <ImagePlus className="h-5 w-5" />
                 </div>
                 <span className="text-xs font-semibold text-foreground">Select from Presets</span>
                 <span className="text-[11px] text-muted-foreground mt-0.5">
@@ -253,7 +253,7 @@ export function ImageUploadField({
         <div className="rounded-md border border-border bg-card p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-emerald-600" />
+              <ImagePlus className="h-4 w-4 text-emerald-600" />
               <span className="text-xs font-semibold text-foreground">Preset Cover Library</span>
             </div>
             <span className="text-[11px] text-muted-foreground">Click any image to select</span>

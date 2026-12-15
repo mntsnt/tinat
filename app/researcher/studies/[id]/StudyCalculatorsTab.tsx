@@ -4,7 +4,6 @@ import React, { useState, useMemo } from "react";
 import {
   Calculator,
   Target,
-  Sparkles,
   BarChart2,
   Check,
   RotateCcw,

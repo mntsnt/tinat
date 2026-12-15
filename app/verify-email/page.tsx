@@ -366,7 +366,7 @@ function VerifyEmailContent() {
                         placeholder="000000"
                         value={code}
                         onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                        className="flex h-14 w-full rounded-md border border-input bg-background px-3 py-2 text-center font-mono text-2xl font-bold tracking-[0.65em] text-foreground placeholder:text-muted-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors"
+                        className="flex h-14 w-full rounded-md border border-input bg-background px-3 py-2 text-center font-mono text-2xl font-bold tracking-[0.65em] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors"
                         required
                       />
                       <p id="verification-code-help" className="mt-2 text-xs leading-5 text-muted-foreground">

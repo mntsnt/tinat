@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Lightbulb, Wrench, AlertTriangle, MapPin, Sparkles } from "lucide-react";
+import { Lightbulb, Wrench, AlertTriangle, MapPin, Play } from "lucide-react";
 import { Callout, CalloutType } from "@/lib/academy/types";
 import { AcademyMarkdown } from "./AcademyMarkdown";
 
@@ -29,7 +29,7 @@ const calloutConfig: Record<
     badgeText: "ETHIOPIAN & AFRICAN CONTEXT",
   },
   "try-it": {
-    icon: Sparkles,
+    icon: Play,
     badgeText: "TRY IT YOURSELF",
   },
 };

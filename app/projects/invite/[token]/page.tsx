@@ -84,7 +84,7 @@ export default function ProjectInvitePage({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-background flex items-center justify-center p-4">
         <div className="text-center">
           <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
@@ -97,7 +97,7 @@ export default function ProjectInvitePage({
 
   if (error || !invitation) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-background flex items-center justify-center p-4">
         <div className="max-w-md w-full p-6 rounded-md border border-rose-200 dark:border-rose-900 bg-white dark:bg-slate-900 text-center shadow-xs">
           <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">Invitation Unavailable</h2>
@@ -118,7 +118,7 @@ export default function ProjectInvitePage({
   const { project, inviter } = invitation;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-slate-50 dark:bg-background flex items-center justify-center p-4">
       <div className="max-w-xl w-full rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xl">
         {actionDone === "ACCEPTED" ? (
           <div className="text-center py-6">
@@ -128,7 +128,7 @@ export default function ProjectInvitePage({
           </div>
         ) : actionDone === "DECLINED" ? (
           <div className="text-center py-6">
-            <XCircle className="w-12 h-12 text-slate-400 mx-auto mb-3" />
+            <XCircle className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Invitation Declined</h2>
             <p className="text-xs text-slate-500 mt-1">You have declined this project collaboration request.</p>
             <Link
@@ -170,20 +170,20 @@ export default function ProjectInvitePage({
             {/* Invitation Details Card */}
             <div className="mt-6 p-4 rounded-md bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Invited By:</span>
+                <span className="text-muted-foreground">Invited By:</span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">
                   {inviter.name} ({inviter.email})
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Offered Role:</span>
+                <span className="text-muted-foreground">Offered Role:</span>
                 <span className="font-bold text-primary dark:text-primary">
                   {invitation.role.replace(/_/g, " ")}
                 </span>
               </div>
               {invitation.message && (
                 <div className="pt-2 border-t border-slate-200 dark:border-slate-700">
-                  <span className="text-slate-400 font-medium">Personal Note:</span>
+                  <span className="text-muted-foreground font-medium">Personal Note:</span>
                   <p className="mt-0.5 text-slate-700 dark:text-slate-300 italic">
                     "{invitation.message}"
                   </p>

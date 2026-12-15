@@ -132,7 +132,7 @@ export function AskPublicClient({ profile, session, publicQuestions }: AskPublic
               value={questionText}
               onChange={(e) => setQuestionText(e.target.value)}
               placeholder="Write a question..."
-              className="w-full resize-none rounded-md border border-input bg-background p-3 text-sm leading-relaxed placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring/30"
+              className="w-full resize-none rounded-md border border-input bg-background p-3 text-sm leading-relaxed placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30"
               maxLength={maxChars}
               disabled={isSubmitting}
             />

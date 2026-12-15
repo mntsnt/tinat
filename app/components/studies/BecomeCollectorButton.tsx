@@ -9,7 +9,6 @@ import {
   X,
   Send,
   Loader2,
-  Sparkles,
   MapPin,
   Check,
 } from "lucide-react";

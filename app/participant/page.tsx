@@ -22,11 +22,17 @@ export default async function ParticipantDashboard() {
     where: { id: session.userId },
     include: {
       bookmarks: {
+        where: {
+          study: { is: NON_FORM_STUDY_WHERE },
+        },
         include: { study: true },
         orderBy: { createdAt: "desc" },
         take: 3,
       },
       participantLinks: {
+        where: {
+          study: { is: NON_FORM_STUDY_WHERE },
+        },
         include: {
           study: {
             select: {

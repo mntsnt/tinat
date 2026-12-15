@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { BookOpen, LoaderCircle, Send, Sparkles, X } from "lucide-react";
+import { BookOpen, LoaderCircle, Send, X } from "lucide-react";
+import { TinatLogo } from "../../components/ui/TinatLogo";
 import { AcademyMarkdown } from "./AcademyMarkdown";
 
 interface AcademyAIAssistantProps {
@@ -116,7 +117,7 @@ export function AcademyAIAssistant({
       <header className="flex items-center justify-between border-b border-border px-5 py-4">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <Sparkles className="h-4 w-4" />
+            <TinatLogo size={16} variant="color" />
           </span>
           <div className="min-w-0">
             <h2 id="academy-ai-title" className="m-0 truncate text-sm font-bold text-foreground">

@@ -3,8 +3,8 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { AVAILABLE_MODELS, getAIModel, type AIModelId } from "@/lib/ai/models";
 import { ResearchReportRenderer } from "./ResearchReportRenderer";
+import { TinatLogo } from "../../../components/ui/TinatLogo";
 import {
-  Sparkles,
   Send,
   LoaderCircle,
   Copy,
@@ -185,7 +185,7 @@ export function AIAnalysisTab({
     return (
       <div className="rounded-md border border-dashed border-border bg-card p-12 text-center shadow-xs">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <Sparkles className="h-6 w-6" />
+          <TinatLogo size={24} variant="color" />
         </div>
         <h3 className="mb-2 text-lg font-semibold text-foreground">No Empirical Data to Analyze Yet</h3>
         <p className="mx-auto mb-6 max-w-md text-sm text-muted-foreground leading-relaxed">
@@ -379,7 +379,7 @@ export function AIAnalysisTab({
         <header className="flex shrink-0 items-center justify-between border-b border-border bg-card px-4 py-2.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <Sparkles className="h-4 w-4" />
+              <TinatLogo size={16} variant="color" />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -407,7 +407,7 @@ export function AIAnalysisTab({
             </button>
 
             <label className="relative inline-flex max-w-[190px] items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs font-medium text-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <TinatLogo size={14} variant="color" />
               <span className="sr-only">AI model</span>
               <select
                 aria-label="AI model"
@@ -466,7 +466,7 @@ export function AIAnalysisTab({
           {chatMessages.length === 0 ? (
             <div className="flex h-full min-h-[260px] flex-col items-center justify-center text-center p-4">
               <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
-                <Sparkles className="h-5 w-5" />
+                <TinatLogo size={20} variant="color" />
               </div>
               <h4 className="text-sm font-semibold text-foreground">
                 Ask anything about this study dataset

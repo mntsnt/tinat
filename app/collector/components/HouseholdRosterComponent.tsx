@@ -6,7 +6,7 @@ import {
   UserPlus,
   Trash2,
   CheckCircle2,
-  Sparkles,
+  RefreshCw,
   User,
   GraduationCap,
   Heart,
@@ -282,7 +282,7 @@ export function HouseholdRosterComponent({
         </button>
 
         <div className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground bg-muted/30 px-3 py-1.5 rounded-lg border border-border/60">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+          <RefreshCw className="w-3.5 h-3.5 text-emerald-600" />
           <span>Auto-syncs male ({roster.maleCount}) &amp; female ({roster.femaleCount}) to census indicators</span>
         </div>
       </div>

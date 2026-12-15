@@ -1,7 +1,7 @@
 import React from "react";
 import {
   BookOpenCheck,
-  BrainCircuit,
+  Flag,
   ChartNoAxesCombined,
   ClipboardList,
   ClipboardClock,
@@ -62,7 +62,7 @@ export const adminLinks: SidebarLink[] = [
   { title: "Studies", href: "/admin/studies", icon: <ScanSearch /> },
   { title: "Collector Payouts", href: "/admin/withdrawals", icon: <Banknote /> },
   { title: "Verifications", href: "/admin/verifications", icon: <ShieldCheck /> },
-  { title: "Moderation", href: "/admin/moderation", icon: <BrainCircuit /> },
+  { title: "Moderation", href: "/admin/moderation", icon: <Flag /> },
   { title: "Ethics Board", href: "/admin/ethics-board", icon: <Building /> },
   { title: "Incidents", href: "/admin/incidents", icon: <ShieldAlert /> },
   { title: "Geographic", href: "/admin/geographic", icon: <MapPin /> },

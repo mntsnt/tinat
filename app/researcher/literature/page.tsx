@@ -612,7 +612,7 @@ export default function ResearcherLiteraturePage() {
                         </span>
                       )}
                       {paper.doi && (
-                        <span className="text-muted-foreground/70 truncate max-w-xs">
+                        <span className="text-muted-foreground truncate max-w-xs">
                           DOI: {paper.doi}
                         </span>
                       )}
@@ -1152,11 +1152,8 @@ export default function ResearcherLiteraturePage() {
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
               {isLoadingInsights ? (
                 <div className="flex flex-col items-center justify-center py-12 px-4 text-center space-y-6">
-                  <div className="relative">
-                    <div className="absolute -inset-4 rounded-full bg-purple-500/20 blur-xl animate-pulse" />
-                    <div className="relative flex h-16 w-16 items-center justify-center rounded-md bg-gradient-to-tr from-purple-600 to-indigo-600 text-white shadow-xl shadow-purple-500/25">
-                      <LoaderCircle className="h-8 w-8 animate-spin" />
-                    </div>
+                  <div className="flex h-16 w-16 items-center justify-center rounded-md bg-emerald-700 text-white shadow-sm shadow-emerald-900/10">
+                    <LoaderCircle className="h-8 w-8 animate-spin" />
                   </div>
 
                   <div className="space-y-1.5 max-w-md">

@@ -7,10 +7,10 @@ import { Badge } from "../../components/ui/Badge";
 import { formatCredits } from "@/lib/config/features";
 import { checkIsUserCollector } from "@/lib/collector/status";
 import { InteractiveWalletCard } from "./InteractiveWalletCard";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import {
   Wallet,
   ArrowRight,
-  Sparkles,
   ArrowUpRight,
   ClipboardList,
   ShieldCheck,
@@ -41,6 +41,9 @@ export default async function ParticipantWalletPage() {
         },
       },
       participantLinks: {
+        where: {
+          study: { is: NON_FORM_STUDY_WHERE },
+        },
         include: {
           study: {
             select: {
@@ -151,7 +154,7 @@ export default async function ParticipantWalletPage() {
             href="/participant/studies"
             className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Coins className="w-3.5 h-3.5" />
             Earn Credits
           </Link>
           {isCollector && (
@@ -322,7 +325,7 @@ export default async function ParticipantWalletPage() {
                   >
                     <div className="min-w-0 flex items-center gap-3">
                       <div className={`p-2 rounded-lg shrink-0 ${isPositive ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : "bg-muted text-muted-foreground"}`}>
-                        <Sparkles className="w-4 h-4" />
+                        <Coins className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs font-semibold text-foreground truncate">

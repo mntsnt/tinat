@@ -258,7 +258,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Longitudinal Genomic Biomarkers in Early Type 2 Diabetes"
-              className="w-full h-10 rounded-lg border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all disabled:opacity-60"
+              className="w-full h-10 rounded-lg border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all disabled:opacity-60"
             />
           </div>
 

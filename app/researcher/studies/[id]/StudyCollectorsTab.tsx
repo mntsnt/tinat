@@ -14,7 +14,6 @@ import {
   Loader2,
   AlertCircle,
   CheckCircle2,
-  Sparkles,
   Phone,
   GraduationCap,
 } from "lucide-react";

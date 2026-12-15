@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  Sparkles,
   Share2,
   Copy,
   Check,
@@ -30,6 +29,7 @@ import {
   QrCode,
   FolderPlus,
   CheckCheck,
+  Layers,
 } from "lucide-react";
 import { QuestionDeckModal, DeckTheme } from "./QuestionDeckModal";
 import { QrCodeModal } from "../../components/ui/QrCodeModal";
@@ -520,7 +520,7 @@ export function AskDashboardClient({
         <div className="max-w-xl mx-auto bg-card border border-border/80 rounded-md shadow-sm p-5 sm:p-8 space-y-6">
           <div className="text-center space-y-2">
             <div className="w-12 h-12 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto mb-2">
-              <Sparkles className="w-6 h-6" />
+              <MessageCircleQuestion className="w-6 h-6" />
             </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               Create Your Tinat Ask Link
@@ -603,7 +603,7 @@ export function AskDashboardClient({
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5" />
                   Launch Ask Page
                 </>
               )}
@@ -1053,7 +1053,7 @@ export function AskDashboardClient({
                   {/* Question Header */}
                   <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                     <span className="flex items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400">
-                      <Sparkles className="w-3 h-3" />
+                      <MessageCircleQuestion className="w-3 h-3" />
                       Private Question
                     </span>
                     <span>{formatRelativeTime(q.createdAt)}</span>
@@ -1118,7 +1118,7 @@ export function AskDashboardClient({
                             disabled={isSavingAnswer || !answerDraft.trim()}
                             className="px-3.5 py-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 text-xs font-semibold shadow-xs transition-all disabled:opacity-50 flex items-center gap-1.5"
                           >
-                            <Sparkles className="w-3.5 h-3.5" />
+                            <Layers className="w-3.5 h-3.5" />
                             Save &amp; Create Deck
                           </button>
                         </div>

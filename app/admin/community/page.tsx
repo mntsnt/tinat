@@ -14,7 +14,6 @@ import {
   Search,
   Send,
   ShieldCheck,
-  Sparkles,
   Users,
   X,
 } from "lucide-react";
@@ -542,7 +541,7 @@ export default function AdminCommunityPage() {
 
           <div className="shrink-0 border-t border-border bg-emerald-500/[0.04] p-3.5">
             <div className="flex items-start gap-2.5">
-              <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <div>
                 <p className="text-xs font-semibold text-foreground">Admin community guidelines</p>
                 <p className="mt-1 text-[10px] leading-4 text-muted-foreground">Keep conversations constructive. Don’t share passwords, access tokens, or private participant data.</p>
