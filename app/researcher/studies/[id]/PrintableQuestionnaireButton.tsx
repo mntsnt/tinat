@@ -284,7 +284,7 @@ export function PrintableQuestionnaireButton({
     <button
       type="button"
       onClick={handlePrint}
-      className={getButtonClasses("outline", "md", "w-full justify-start gap-2")}
+      className={getButtonClasses("outline", "sm", "gap-2")}
     >
       <Printer className="w-4 h-4" />
       <span>Printable Paper Questionnaire</span>

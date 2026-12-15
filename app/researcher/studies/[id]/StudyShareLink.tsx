@@ -32,18 +32,11 @@ export function StudyShareLink({ studyId, studyTitle }: StudyShareLinkProps) {
   };
 
   return (
-    <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-4 sm:p-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
-            <Share2 className="h-4 w-4" />
-          </span>
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">Share Study Link</h3>
-            <p className="text-xs text-muted-foreground">
-              Send this link to participants via WhatsApp, Telegram, email, or social media to participate in this study.
-            </p>
-          </div>
+    <section aria-label="Share study" className="space-y-2 border-b border-border pb-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2">
+          <Share2 className="h-4 w-4 text-muted-foreground" />
+          <h2 className="text-sm font-medium text-foreground">Share study</h2>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -74,7 +67,7 @@ export function StudyShareLink({ studyId, studyTitle }: StudyShareLinkProps) {
             className="h-8 gap-1.5 text-xs"
           >
             <QrCode className="h-3.5 w-3.5 text-emerald-600" />
-            QR Code
+            QR code
           </Button>
 
           <a
@@ -84,12 +77,12 @@ export function StudyShareLink({ studyId, studyTitle }: StudyShareLinkProps) {
             className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground hover:bg-muted"
           >
             <ExternalLink className="h-3.5 w-3.5" />
-            Open Study
+            Open
           </a>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-muted-foreground font-mono">
+      <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono">
         <Link2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
         <span className="truncate flex-1 select-all">{getFullUrl()}</span>
       </div>
@@ -103,6 +96,6 @@ export function StudyShareLink({ studyId, studyTitle }: StudyShareLinkProps) {
         subtitle="Participants can scan this QR code to open the study questionnaire."
         filenamePrefix={`study-${studyId.slice(0, 8)}`}
       />
-    </div>
+    </section>
   );
 }

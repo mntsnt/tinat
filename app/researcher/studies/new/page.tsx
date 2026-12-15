@@ -51,6 +51,22 @@ type Question = {
   scaleMaxLabel?: string;
 };
 
+type RequiredAgreement = "code-of-conduct" | "dpa";
+
+const REQUIRED_AGREEMENTS: Record<
+  RequiredAgreement,
+  { label: string; href: string }
+> = {
+  "code-of-conduct": {
+    label: "Researcher Code of Conduct",
+    href: "/code-of-conduct",
+  },
+  dpa: {
+    label: "Data Processing Agreement (DPA)",
+    href: "/dpa",
+  },
+};
+
 export default function CreateStudyPage() {
   return (
     <Suspense
@@ -125,6 +141,7 @@ function CreateStudyForm() {
   const rewardCredits = calculateStudyRewardCredits(estimatedMinutes, questions.length);
 
   const [error, setError] = useState("");
+  const [missingAgreements, setMissingAgreements] = useState<RequiredAgreement[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadingDraft, setLoadingDraft] = useState(false);
   const [draftLoaded, setDraftLoaded] = useState(false);
@@ -371,6 +388,7 @@ function CreateStudyForm() {
   async function handleSubmit(saveAsDraft = false) {
     const savingDraft = saveAsDraft || Boolean(draftId);
     setError("");
+    setMissingAgreements([]);
 
     if (!savingDraft && !title.trim()) return setError("Please enter a study title.");
     if (!savingDraft && !category) return setError("Please select a health research category.");
@@ -475,6 +493,17 @@ function CreateStudyForm() {
       const data = await response.json();
 
       if (!response.ok) {
+        if (
+          data.code === "RESEARCHER_AGREEMENTS_REQUIRED" &&
+          Array.isArray(data.missingPolicies)
+        ) {
+          setMissingAgreements(
+            data.missingPolicies.filter(
+              (policy: unknown): policy is RequiredAgreement =>
+                policy === "code-of-conduct" || policy === "dpa"
+            )
+          );
+        }
         setError(data.error || "Failed to create study.");
         return;
       }
@@ -537,9 +566,37 @@ function CreateStudyForm() {
       )}
 
       {error && (
-        <div className="rounded-lg bg-destructive/10 border border-destructive/20 p-4 mb-8 text-destructive text-sm font-medium flex items-center gap-3">
-          <AlertCircle className="w-5 h-5 shrink-0" />
-          <span>{error}</span>
+        <div
+          role="alert"
+          className="rounded-md border border-destructive/20 bg-destructive/5 p-3 mb-6 text-sm text-destructive flex items-start gap-3"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="min-w-0">
+            <p>{error}</p>
+            {missingAgreements.length > 0 && (
+              <>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                  {missingAgreements.map((agreement) => {
+                    const policy = REQUIRED_AGREEMENTS[agreement];
+                    return (
+                      <Link
+                        key={agreement}
+                        href={policy.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline underline-offset-2 hover:text-foreground"
+                      >
+                        Review and accept {policy.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Accept in the new tab, then return here to finish creating your study.
+                </p>
+              </>
+            )}
+          </div>
         </div>
       )}
       {draftId && (

@@ -15,7 +15,7 @@ import { StudyShareLink } from "./StudyShareLink";
 import { StudySettingsTab } from "./StudySettingsTab";
 import { StudyCalculatorsTab } from "./StudyCalculatorsTab";
 import { PrintableQuestionnaireButton } from "./PrintableQuestionnaireButton";
-import { Star, Paperclip, ShieldAlert, ArrowLeft, BarChart3, Globe, Lock } from "lucide-react";
+import { Star, Paperclip, ArrowLeft, BarChart3 } from "lucide-react";
 import { TinatLogo } from "../../../components/ui/TinatLogo";
 import { ThemeToggle } from "../../../components/ThemeToggle";
 import { DashboardNotificationBell } from "../../../components/layout/DashboardNotificationBell";
@@ -184,132 +184,118 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
         ) : (
           /* ── Scrollable Main Content for Standard Views ── */
           <main className="flex-1 min-h-0 overflow-y-auto [scrollbar-gutter:stable] bg-muted/10 px-4 sm:px-6 lg:px-8 xl:px-10 py-6 pb-20">
-            <div className="w-full max-w-[1600px] mx-auto space-y-6 transition-all duration-200">
+            <div className="w-full max-w-6xl mx-auto space-y-5 transition-all duration-200">
         {/* Study Info Header on Overview */}
         {activeView === "overview" && (
-          <div className="mb-6 space-y-2">
-            <div className="flex items-center gap-2 flex-wrap">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
               {study.category && (
-                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-sm">
-                  {study.category}
-                </span>
+                <>
+                  <span className="text-foreground/80">{study.category}</span>
+                  <span aria-hidden="true">·</span>
+                </>
               )}
-              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-sm">
-                Data Collection Study &bull; Participant Reward: {study.rewardCredits} TC
-              </span>
-              <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-sm inline-flex items-center gap-1 ${
-                study.isPrivate
-                  ? "text-amber-800 dark:text-amber-300 bg-amber-500/15"
-                  : "text-emerald-700 dark:text-emerald-300 bg-emerald-500/10"
-              }`}>
-                {study.isPrivate ? <Lock className="w-3 h-3" /> : <Globe className="w-3 h-3" />}
-                {study.isPrivate ? "Private Study" : "Public Study"}
-              </span>
+              <span>{study.isPrivate ? "Private" : "Public"}</span>
               {study.collectorsNeeded > 0 && (
-                <span className="text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2.5 py-0.5 rounded-sm">
-                  Field Collection: {study.collectorsNeeded} {study.collectorPayRateCents > 0 ? "collectors (Paid ETB)" : "collectors (Volunteer)"}
-                </span>
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {study.collectorsNeeded} field collectors ·{" "}
+                    {study.collectorPayRateCents > 0 ? "Paid" : "Volunteer"}
+                  </span>
+                </>
               )}
               {study.estimatedMinutes && (
-                <span className="text-xs text-muted-foreground">
-                  ~{study.estimatedMinutes} mins completion
-                </span>
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{study.estimatedMinutes} min</span>
+                </>
               )}
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">{study.title}</h1>
+            <h1 className="text-xl font-semibold tracking-tight text-foreground">{study.title}</h1>
           </div>
         )}
 
         {/* ── View 1: Overview ── */}
         {activeView === "overview" && (
-          <div className="space-y-6">
+          <div className="space-y-5">
           {(study.objective || study.targetPopulation || study.description) && (
-            <Card>
-              <CardContent className="pt-4 space-y-2.5">
-                {study.objective && (
-                  <div className="rounded-lg bg-muted/40 p-3 border border-border">
-                    <span className="font-semibold text-xs uppercase tracking-wider text-muted-foreground block mb-0.5">Research Objective:</span>
-                    <p className="text-sm font-medium text-foreground italic">"{study.objective}"</p>
-                  </div>
-                )}
-                {study.targetPopulation && (
-                  <p className="text-xs text-muted-foreground">
-                    <span className="font-semibold text-foreground">Target Cohort:</span> {study.targetPopulation}
-                  </p>
-                )}
-                {study.description && (
-                  <p className="text-xs text-muted-foreground leading-relaxed">{study.description}</p>
-                )}
-              </CardContent>
-            </Card>
+            <section aria-label="Study overview" className="max-w-3xl space-y-3 border-b border-border pb-5">
+              {study.objective && (
+                <div>
+                  <h2 className="text-xs font-medium text-muted-foreground">Objective</h2>
+                  <p className="mt-1 text-sm leading-6 text-foreground">{study.objective}</p>
+                </div>
+              )}
+              {study.targetPopulation && (
+                <p className="text-sm text-muted-foreground">
+                  <span className="font-medium text-foreground">Target population</span>
+                  <span aria-hidden="true"> · </span>
+                  {study.targetPopulation}
+                </p>
+              )}
+              {study.description && (
+                <p className="text-sm leading-6 text-muted-foreground">{study.description}</p>
+              )}
+            </section>
           )}
 
           <StudyShareLink studyId={study.id} studyTitle={study.title} />
 
-          <div className="grid gap-6 md:grid-cols-3">
-        <Card className="md:col-span-2">
-          <CardHeader>
-            <CardTitle>Study Status</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,1fr)]">
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold text-foreground">Study status</h2>
             {study.status === "DRAFT" && (
-              <div className="rounded-lg bg-primary/10 border border-primary/20 p-5">
-                <p className="text-sm font-semibold text-foreground mb-1">
-                  This health study is currently in Draft status.
-                </p>
+              <div className="flex flex-col gap-3 rounded-md bg-muted/40 p-3 sm:flex-row sm:items-center sm:justify-between">
                 {!researcher?.faydaVerified ? (
-                  <div className="mt-3 p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-200">
-                    <p className="font-semibold text-sm mb-1 flex items-center gap-1.5 text-foreground">
-                      <ShieldAlert className="w-4 h-4 text-amber-600" />
-                      Fayda National ID Verification Required to Publish
-                    </p>
-                    <p className="text-muted-foreground mb-3">
-                      Researchers are required to verify their identity with their Ethiopian Fayda National ID before publishing this research study.
-                    </p>
-                    <ButtonLink href="/researcher/settings#verification" variant="outline" size="sm" className="gap-1 border-amber-500/30 text-xs">
-                      Verify with Fayda in Settings
+                  <>
+                    <div className="text-sm">
+                      <p className="font-medium text-foreground">Verify Fayda to publish</p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">
+                        Required to activate researcher studies.
+                      </p>
+                    </div>
+                    <ButtonLink href="/researcher/settings#verification" variant="outline" size="sm" className="shrink-0">
+                      Verify Fayda
                     </ButtonLink>
-                  </div>
+                  </>
                 ) : (
-                  <div>
-                    <p className="text-xs text-muted-foreground mb-4">
-                      Publish this study now to make it active and open for participant data collection. Participants automatically receive {study.rewardCredits} TC upon verified completion.
-                    </p>
-                    <PublishUnfundedButton studyId={study.id} label="Publish Health Study Now" />
-                  </div>
+                  <>
+                    <div className="text-sm">
+                      <p className="font-medium text-foreground">Draft</p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">
+                        Open the study to participants. They receive {study.rewardCredits} TC per verified response.
+                      </p>
+                    </div>
+                    <PublishUnfundedButton studyId={study.id} label="Publish study" />
+                  </>
                 )}
               </div>
             )}
-            {study.status === "ACTIVE" && <p className="text-muted-foreground">This health study is currently active and collecting responses from participants.</p>}
-            {study.status === "PAUSED" && <p className="text-muted-foreground">This study is paused and is currently not accepting participant responses.</p>}
-            {study.status === "COMPLETED" && <p className="text-muted-foreground">This study has concluded data collection.</p>}
-            
-            {participantTargetReached && (
-              <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-3 mt-4">
-                <p className="text-sm font-medium text-success">The participant target has been reached.</p>
-              </div>
-            )}
-            
-            {fundingComplete && (
-              <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-3 mt-2">
-                <p className="text-sm font-medium text-success">The full study budget has been funded.</p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+            {study.status === "ACTIVE" && <p className="text-sm text-muted-foreground">Accepting participant responses.</p>}
+            {study.status === "PAUSED" && <p className="text-sm text-muted-foreground">Not accepting responses while paused.</p>}
+            {study.status === "COMPLETED" && <p className="text-sm text-muted-foreground">Data collection is complete.</p>}
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Export Data</CardTitle>
-            <CardDescription>Download the responses collected.</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <a href={`/api/auth/studies/${study.id}/export`} className={getButtonClasses("outline", "md", "w-full justify-start")}>
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            <div className="space-y-1">
+            {participantTargetReached && (
+              <p className="text-xs text-emerald-700 dark:text-emerald-300">Participant target reached.</p>
+            )}
+            {fundingComplete && (
+              <p className="text-xs text-emerald-700 dark:text-emerald-300">Study budget fully funded.</p>
+            )}
+            </div>
+        </section>
+
+        <section className="space-y-3">
+          <div>
+            <h2 className="text-sm font-semibold text-foreground">Export data</h2>
+            <p className="mt-0.5 text-xs text-muted-foreground">Download collected responses.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <a href={`/api/auth/studies/${study.id}/export`} className={getButtonClasses("outline", "sm")}>
               Export CSV
             </a>
-            <a href={`/api/auth/studies/${study.id}/export/excel`} className={getButtonClasses("outline", "md", "w-full justify-start")}>
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            <a href={`/api/auth/studies/${study.id}/export/excel`} className={getButtonClasses("outline", "sm")}>
               Export Excel
             </a>
             <PrintableQuestionnaireButton
@@ -318,42 +304,38 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
               studyObjective={study.objective}
               questions={study.questions}
             />
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </div>
 
-          <div className="grid items-start gap-6 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>At a glance</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <dl className="grid grid-cols-2 gap-4">
-              <div className="bg-muted/50 p-4 rounded-lg border border-border">
-                <dt className="text-sm text-muted-foreground mb-1">Participants</dt>
-                <dd className="text-2xl font-bold text-foreground">
+          <section className="space-y-4 border-t border-border pt-4">
+            <h2 className="sr-only">Study details</h2>
+            <dl className="grid max-w-md grid-cols-2 gap-4">
+              <div>
+                <dt className="text-xs text-muted-foreground">Participants</dt>
+                <dd className="mt-1 text-xl font-semibold text-foreground">
                   {totalResponses}
-                  {study.participantTarget > 0 && <span className="text-lg font-normal text-muted-foreground"> / {study.participantTarget}</span>}
+                  {study.participantTarget > 0 && <span className="text-sm font-normal text-muted-foreground"> / {study.participantTarget}</span>}
                 </dd>
               </div>
-              <div className="bg-muted/50 p-4 rounded-lg border border-border">
-                <dt className="text-sm text-muted-foreground mb-1">Questions</dt>
-                <dd className="text-2xl font-bold text-foreground">{study.questions.length}</dd>
+              <div>
+                <dt className="text-xs text-muted-foreground">Questions</dt>
+                <dd className="mt-1 text-xl font-semibold text-foreground">{study.questions.length}</dd>
               </div>
             </dl>
-            
+
             {fieldCollectedResponses > 0 && (
-              <details className="mt-6 border-t border-border pt-4">
-                <summary className="cursor-pointer text-sm font-semibold text-foreground">
+              <details className="border-t border-border pt-3">
+                <summary className="cursor-pointer text-xs font-medium text-foreground">
                   Collection breakdown
                 </summary>
                 <div className="mt-3">
                   <dl className="grid grid-cols-2 gap-4">
-                    <div className="bg-muted/30 p-3 rounded-lg border border-border">
+                    <div>
                       <dt className="text-xs text-muted-foreground mb-1">Self Responses</dt>
                       <dd className="text-lg font-bold">{selfResponses}</dd>
                     </div>
-                    <div className="bg-muted/30 p-3 rounded-lg border border-border">
+                    <div>
                       <dt className="text-xs text-muted-foreground mb-1">Field Collected</dt>
                       <dd className="text-lg font-bold">{fieldCollectedResponses}</dd>
                     </div>
@@ -363,7 +345,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                     <dl className="mt-4 space-y-2">
                       <dt className="text-xs text-muted-foreground">By data collector</dt>
                       {Object.entries(collectorStats).map(([name, count]) => (
-                        <div key={name} className="flex justify-between text-sm items-center bg-muted/20 px-3 py-2 rounded">
+                        <div key={name} className="flex justify-between text-sm items-center py-1">
                           <dt className="font-medium text-foreground">{name}</dt>
                           <dd className="text-muted-foreground">{count} responses</dd>
                         </div>
@@ -373,35 +355,33 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                 </div>
               </details>
             )}
-          </CardContent>
-        </Card>
 
-        <details className="rounded-md border border-border bg-card">
-          <summary className="cursor-pointer p-6 text-base font-semibold text-foreground">
-            Participation &amp; rewards
-          </summary>
-          <div className="px-6 pb-6">
-            <dl className="space-y-4">
-              <div className="flex justify-between items-center pb-4 border-b border-border">
-                <dt className="text-sm text-muted-foreground">Participant Reward</dt>
-                <dd className="font-semibold text-emerald-600 dark:text-emerald-400">+{study.rewardCredits} TC / response</dd>
-              </div>
-              <div className="flex justify-between items-center pb-4 border-b border-border">
-                <dt className="text-sm text-muted-foreground">Target Responses</dt>
-                <dd className="font-semibold text-foreground">{study.participantTarget > 0 ? study.participantTarget : "No limit"}</dd>
-              </div>
-              <div className="flex justify-between items-center pb-4 border-b border-border">
-                <dt className="text-sm text-muted-foreground">Responses Collected</dt>
-                <dd className="font-semibold text-foreground">{totalResponses}</dd>
-              </div>
-              <div className="flex justify-between items-center pb-4 border-b border-border">
-                <dt className="text-sm text-muted-foreground">Platform Credits Issued</dt>
-                <dd className="font-semibold text-foreground">{totalResponses * study.rewardCredits} TC</dd>
-              </div>
-            </dl>
+            <details className="border-t border-border pt-3">
+              <summary className="cursor-pointer text-xs font-medium text-foreground">
+                Participation &amp; rewards
+              </summary>
+              <div className="mt-3 max-w-3xl">
+                <dl className="divide-y divide-border">
+                  <div className="flex justify-between gap-4 py-2 text-sm">
+                    <dt className="text-muted-foreground">Participant reward</dt>
+                    <dd className="font-medium text-foreground">+{study.rewardCredits} TC / response</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 py-2 text-sm">
+                    <dt className="text-muted-foreground">Target responses</dt>
+                    <dd className="font-medium text-foreground">{study.participantTarget > 0 ? study.participantTarget : "No limit"}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 py-2 text-sm">
+                    <dt className="text-muted-foreground">Responses collected</dt>
+                    <dd className="font-medium text-foreground">{totalResponses}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 py-2 text-sm">
+                    <dt className="text-muted-foreground">Platform credits issued</dt>
+                    <dd className="font-medium text-foreground">{totalResponses * study.rewardCredits} TC</dd>
+                  </div>
+                </dl>
 
             {study.participantTarget > 0 && (
-              <div className="mt-6 pt-2">
+              <div className="mt-4">
                 <div className="flex justify-between text-sm mb-1">
                   <span className="text-muted-foreground">Target Progress</span>
                   <span className="font-medium text-foreground">{Math.min(100, Math.round((totalResponses / study.participantTarget) * 100))}%</span>
@@ -414,9 +394,9 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                 </div>
               </div>
             )}
-          </div>
-        </details>
-      </div>
+              </div>
+            </details>
+          </section>
         </div>
       )}
 

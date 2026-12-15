@@ -128,7 +128,10 @@ if (study.status === "COMPLETED") {
         });
         if (!verifiedFunding) {
           return NextResponse.json(
-            { error: "Verify the full ETB collector budget before activating this study." },
+            {
+              error: "Verify the full ETB collector budget before activating this study.",
+              code: "COLLECTOR_BUDGET_VERIFICATION_REQUIRED",
+            },
             { status: 400 }
           );
         }

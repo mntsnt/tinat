@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Button } from "./ui/Button";
 
 type PublishUnfundedButtonProps = {
@@ -14,10 +15,12 @@ export default function PublishUnfundedButton({
 }: PublishUnfundedButtonProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [collectorFundingRequired, setCollectorFundingRequired] = useState(false);
 
   async function handlePublish() {
     setLoading(true);
     setError("");
+    setCollectorFundingRequired(false);
 
     try {
       const response = await fetch(`/api/auth/studies/${studyId}/status`, {
@@ -32,6 +35,9 @@ export default function PublishUnfundedButton({
 
       if (!response.ok) {
         setError(data.error || "Failed to publish study.");
+        setCollectorFundingRequired(
+          data.code === "COLLECTOR_BUDGET_VERIFICATION_REQUIRED"
+        );
         return;
       }
 
@@ -56,7 +62,19 @@ export default function PublishUnfundedButton({
         {loading ? "Publishing..." : label}
       </Button>
 
-      {error && <p className="mt-2 text-sm font-medium text-red-600">{error}</p>}
+      {error && (
+        <div className="mt-2 text-sm font-medium text-red-600">
+          <p>{error}</p>
+          {collectorFundingRequired && (
+            <Link
+              href={`/researcher/studies/${studyId}?view=collectors`}
+              className="mt-1 inline-block underline underline-offset-2"
+            >
+              Verify collector payment
+            </Link>
+          )}
+        </div>
+      )}
     </div>
   );
 }

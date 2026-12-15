@@ -240,7 +240,15 @@ export async function POST(request: Request) {
     if (!agreements.canCreateStudy && user.role !== "ADMIN") {
       return NextResponse.json(
         {
-          error: `You must accept the ${agreements.missing.join(" and ")} before creating studies on Tinat. Please review and accept them at /code-of-conduct and /dpa.`,
+          error: `Accept the ${agreements.missing.join(" and ")} before creating a study.`,
+          code: "RESEARCHER_AGREEMENTS_REQUIRED",
+          missingPolicies: agreements.missing.flatMap((agreement) =>
+            agreement === "Code of Conduct"
+              ? ["code-of-conduct"]
+              : agreement === "Data Processing Agreement (DPA)"
+                ? ["dpa"]
+                : []
+          ),
         },
         { status: 403 }
       );

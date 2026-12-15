@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Settings,
@@ -155,7 +156,11 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
   // Status and submission states
   const [saving, setSaving] = useState(false);
   const [statusLoading, setStatusLoading] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [statusMessage, setStatusMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+    action?: "collector-funding";
+  } | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   // Save General Settings
@@ -214,7 +219,14 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || `Failed to change status to ${newStatus}`);
+        setStatusMessage({
+          type: "error",
+          text: data.error || `Failed to change status to ${newStatus}`,
+          ...(data.code === "COLLECTOR_BUDGET_VERIFICATION_REQUIRED"
+            ? { action: "collector-funding" as const }
+            : {}),
+        });
+        return;
       }
 
       setStatusMessage({
@@ -245,7 +257,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
 
       {statusMessage && (
         <div
-          className={`p-3.5 rounded-md text-xs flex items-center gap-2.5 ${
+          className={`p-3.5 rounded-md text-xs flex items-start gap-2.5 ${
             statusMessage.type === "success"
               ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
               : "bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30"
@@ -256,7 +268,17 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
           ) : (
             <AlertCircle className="w-4 h-4 shrink-0" />
           )}
-          <span>{statusMessage.text}</span>
+          <div>
+            <p>{statusMessage.text}</p>
+            {statusMessage.action === "collector-funding" && (
+              <Link
+                href={`/researcher/studies/${study.id}?view=collectors`}
+                className="mt-1 inline-block font-semibold underline underline-offset-2"
+              >
+                Verify collector payment
+              </Link>
+            )}
+          </div>
         </div>
       )}
 
