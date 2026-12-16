@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getSession } from "../../lib/auth";
@@ -6,9 +5,9 @@ import { prisma } from "../../lib/prisma";
 import {
   Card, CardContent, CardFooter, CardHeader, CardTitle,
 } from "../components/ui/Card";
-import { Button, ButtonLink } from "../components/ui/Button";
+import { ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
-import { CheckCircle, BookOpen, Compass, ArrowRight, ClipboardList, GraduationCap } from "lucide-react";
+import { CheckCircle, BookOpen, ArrowRight, ClipboardList } from "lucide-react";
 import { StudyBanner } from "../components/studies/StudyBanner";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { checkIsUserCollector } from "@/lib/collector/status";
@@ -25,7 +24,11 @@ export default async function ParticipantDashboard() {
         where: {
           study: { is: NON_FORM_STUDY_WHERE },
         },
-        include: { study: true },
+        include: {
+          study: {
+            select: { id: true, title: true, rewardCredits: true },
+          },
+        },
         orderBy: { createdAt: "desc" },
         take: 3,
       },
@@ -36,10 +39,8 @@ export default async function ParticipantDashboard() {
         include: {
           study: {
             select: {
-              id: true,
               title: true,
               rewardCredits: true,
-              researcher: { select: { name: true } },
             },
           },
         },
@@ -65,7 +66,6 @@ export default async function ParticipantDashboard() {
       ],
     },
     include: {
-      researcher: { select: { name: true } },
       _count: { select: { questions: true, responses: true } },
     },
     orderBy: { createdAt: "desc" },
@@ -81,33 +81,6 @@ export default async function ParticipantDashboard() {
 
   const isCollector = await checkIsUserCollector(user.id);
 
-  const statsCards = [
-    {
-      label: "Studies Completed",
-      value: user.participantLinks.length,
-      sub: "All time submissions",
-      icon: <CheckCircle className="w-5 h-5" />,
-      color: "text-primary bg-primary/5 dark:bg-primary/15",
-      href: "/participant/history",
-    },
-    {
-      label: "Available Studies",
-      value: availableStudies.length,
-      sub: "Open for participation",
-      icon: <Compass className="w-5 h-5" />,
-      color: "text-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 dark:text-cyan-300",
-      href: "/participant/studies",
-    },
-    {
-      label: "Saved Studies",
-      value: user.bookmarks.length,
-      sub: "Bookmarked by you",
-      icon: <BookOpen className="w-5 h-5" />,
-      color: "text-amber-600 bg-amber-50 dark:bg-amber-900/20 dark:text-amber-400",
-      href: "/participant/studies",
-    },
-  ];
-
   return (
     <div className="w-full px-4 py-5 md:px-6 md:py-6">
       {/* Page Header */}
@@ -116,8 +89,8 @@ export default async function ParticipantDashboard() {
           userId={user.id}
           firstName={user.name.split(" ")[0]}
           hasPriorActivity={user.participantLinks.length > 0}
-          firstTimeSubtitle="Explore available health research studies to get started."
-          returningSubtitle="Here's what's happening with your account today."
+          firstTimeSubtitle="Find a study that interests you."
+          returningSubtitle="Your studies and activity, in one place."
         />
       </div>
 
@@ -130,76 +103,95 @@ export default async function ParticipantDashboard() {
             </div>
             <div>
               <p className="text-sm font-bold text-foreground">
-                Active Field Data Collector
+                Field data collector
               </p>
               <p className="text-xs text-muted-foreground">
-                Conduct in-person surveys on behalf of researchers.
+                Collect responses in person for researchers.
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <ButtonLink href="/collector/dashboard" size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs">
-              Field Collection Portal
-            </ButtonLink>
-          </div>
+          <ButtonLink href="/collector/dashboard" size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs">
+            Open field workspace
+          </ButtonLink>
         </div>
       )}
 
-      {/* Stat Cards */}
-      <div className="grid gap-3 sm:grid-cols-3 mb-6">
-        {statsCards.map((card) => (
-          <Link key={card.label} href={card.href}>
-            <Card className="hover:border-primary/40 transition-colors cursor-pointer h-full">
-              <CardContent className="p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
-                      {card.label}
-                    </p>
-                    <p className="text-2xl font-bold text-foreground leading-none">{card.value}</p>
-                    <p className="text-xs text-muted-foreground mt-1.5">{card.sub}</p>
+      {/* Available Studies */}
+      <section id="available-studies" className="mb-8">
+        <div className="mb-4 flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-foreground">Studies for you</h2>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              {availableStudies.length} {availableStudies.length === 1 ? "study" : "studies"} open
+            </p>
+          </div>
+          {availableStudies.length > 0 && (
+            <ButtonLink href="/participant/studies" variant="outline" size="sm">
+              View all
+            </ButtonLink>
+          )}
+        </div>
+        {availableStudies.length > 0 ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {availableStudies.slice(0, 3).map((study) => (
+              <Card key={study.id} className="overflow-hidden hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors">
+                {study.coverImageUrl ? (
+                  <div className="relative h-20 w-full overflow-hidden bg-muted">
+                    <Image
+                      src={study.coverImageUrl}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-center"
+                    />
                   </div>
-                  <div className={`flex-shrink-0 rounded-md p-2 ${card.color}`}>
-                    {card.icon}
+                ) : (
+                  <StudyBanner theme={study.bannerTheme} className="h-20" />
+                )}
+                <CardHeader className="pb-3">
+                  <div className="mb-1 flex items-center justify-between gap-2">
+                    {study.rewardCredits > 0 ? (
+                      <Badge variant="success">{study.rewardCredits} TC</Badge>
+                    ) : (
+                      <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300">Open Data</Badge>
+                    )}
+                    <span className="text-xs text-muted-foreground">
+                      {study._count.questions} questions
+                    </span>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-        ))}
-      </div>
-
-      {/* Tinat Academy Feature for Participants */}
-      <div className="mb-8">
-        <Link href="/academy" className="group block">
-          <Card className="border-border hover:border-primary/40 transition-colors p-1">
-            <CardContent className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="flex items-start gap-3.5">
-                <div className="rounded-md bg-emerald-600/15 p-2.5 text-emerald-700 dark:text-emerald-300 shrink-0">
-                  <GraduationCap className="h-6 w-6" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[10px] uppercase font-bold">
-                      Open Health Education
-                    </Badge>
-                    <span className="text-xs text-muted-foreground">13 Interactive Modules &bull; Free &amp; Self-Paced</span>
-                  </div>
-                  <h3 className="font-bold text-base text-foreground mt-1 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
-                    Tinat Academy: Learn Health &amp; Clinical Research
-                  </h3>
-                  <p className="text-xs text-muted-foreground mt-1 max-w-2xl leading-relaxed">
-                    Explore healthcare research methodology, ethical participant rights, epidemiology, and health data literacy with real Ethiopian case studies.
+                  {study.category && (
+                    <span className="mb-1 w-fit rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                      {study.category}
+                    </span>
+                  )}
+                  <CardTitle className="text-sm leading-snug line-clamp-2">
+                    {study.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="pb-3">
+                  <p className="text-xs text-muted-foreground line-clamp-2">
+                    {study.description || "No description provided."}
                   </p>
-                </div>
-              </div>
-              <Button size="sm" className="shrink-0 gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold">
-                Explore Academy <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </Button>
+                </CardContent>
+                <CardFooter className="pt-0">
+                  <ButtonLink href={`/participant/studies/${study.id}`} variant="outline" size="sm" className="w-full">
+                    View study
+                  </ButtonLink>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <Card>
+            <CardContent className="flex items-center justify-between gap-4 p-4">
+              <p className="text-sm text-muted-foreground">No studies are open right now.</p>
+              <ButtonLink href="/participant/studies" variant="outline" size="sm">
+                Browse studies
+              </ButtonLink>
             </CardContent>
           </Card>
-        </Link>
-      </div>
+        )}
+      </section>
 
       {/* Main Grid */}
       <div className="grid gap-6 lg:grid-cols-2">
@@ -217,11 +209,8 @@ export default async function ParticipantDashboard() {
                 <CheckCircle className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
                 <p className="text-sm font-medium text-foreground">No submissions yet</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Complete a study to see your history here.
+                  Completed studies will appear here.
                 </p>
-                <ButtonLink href="/participant/studies" size="sm" className="mt-4">
-                  Browse Studies
-                </ButtonLink>
               </div>
             ) : (
               <div className="space-y-3">
@@ -254,11 +243,8 @@ export default async function ParticipantDashboard() {
 
         {/* Saved / Bookmarked Studies */}
         <Card>
-          <CardHeader className="pb-3 flex flex-row items-center justify-between">
+          <CardHeader className="pb-3">
             <CardTitle className="text-base">Saved Studies</CardTitle>
-            <ButtonLink href="/participant/studies" variant="ghost" size="sm" className="gap-1 text-xs">
-              Browse more <ArrowRight className="w-3.5 h-3.5" />
-            </ButtonLink>
           </CardHeader>
           <CardContent>
             {user.bookmarks.length === 0 ? (
@@ -266,11 +252,8 @@ export default async function ParticipantDashboard() {
                 <BookOpen className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
                 <p className="text-sm font-medium text-foreground">No saved studies</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Bookmark studies you want to come back to.
+                  Studies you bookmark will appear here.
                 </p>
-                <ButtonLink href="/participant/studies" size="sm" className="mt-4">
-                  Discover Studies
-                </ButtonLink>
               </div>
             ) : (
               <div className="space-y-3">
@@ -298,69 +281,6 @@ export default async function ParticipantDashboard() {
         </Card>
       </div>
 
-      {/* Available Studies Preview */}
-      {availableStudies.length > 0 && (
-        <div className="mt-8">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-lg font-bold text-foreground">New Studies Available</h2>
-              <p className="text-xs text-muted-foreground mt-0.5">{availableStudies.length} studies open for you</p>
-            </div>
-            <ButtonLink href="/participant/studies" variant="outline" size="sm">View All</ButtonLink>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {availableStudies.slice(0, 3).map((study) => (
-              <Card key={study.id} className="overflow-hidden hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors">
-                {study.coverImageUrl ? (
-                  <div className="relative h-20 w-full overflow-hidden bg-muted">
-                    <Image
-                      src={study.coverImageUrl}
-                      alt=""
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-center"
-                    />
-                  </div>
-                ) : (
-                  <StudyBanner theme={study.bannerTheme} className="h-20" />
-                )}
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    {study.rewardCredits > 0 ? (
-                      <Badge variant="success">{study.rewardCredits} TC</Badge>
-                    ) : (
-                      <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300">Open Data</Badge>
-                    )}
-                    <span className="text-xs text-muted-foreground">
-                      {study._count.questions} questions
-                    </span>
-                  </div>
-                  {study.category && (
-                    <div className="mb-1">
-                      <span className="text-[10px] font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
-                        {study.category}
-                      </span>
-                    </div>
-                  )}
-                  <CardTitle className="text-sm leading-snug line-clamp-2">
-                    {study.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="pb-3">
-                  <p className="text-xs text-muted-foreground line-clamp-2">
-                    {study.description || "No description provided."}
-                  </p>
-                </CardContent>
-                <CardFooter className="pt-0">
-                  <ButtonLink href={`/participant/studies/${study.id}`} variant="outline" size="sm" className="w-full">
-                    Start Study
-                  </ButtonLink>
-                </CardFooter>
-              </Card>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-14T08:29:01.860Z<br />
+**Generated At:** 2026-12-16T14:24:15.516Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -21,7 +21,7 @@
 
 ## 2. Database Schema Summary
 
-- **Total Models:** 73
+- **Total Models:** 80
 - **Total Enums:** 36
 
 ### 2.1 Enums (36 Enums)
@@ -65,7 +65,7 @@
 | `VerificationType` | 2 | `RESEARCHER`, `DATA_COLLECTOR` |
 | `WithdrawalStatus` | 5 | `PENDING`, `PROCESSING`, `APPROVED`, `REJECTED`, `COMPLETED` |
 
-### 2.2 Models (73 Models)
+### 2.2 Models (80 Models)
 
 | Model Name | Field Count | Primary Key / Index Summary |
 | :--- | :--- | :--- |
@@ -95,14 +95,17 @@
 | `EthicsApproval` | 16 | `id: String` |
 | `EthicsBoardDecision` | 8 | `id: String` |
 | `EthicsBoardMember` | 9 | `id: String` |
+| `GoogleWorkspaceConnection` | 8 | `id: String` |
 | `IncidentLog` | 13 | `id: String` |
 | `LedgerAccount` | 8 | `id: String` |
 | `LedgerEntry` | 8 | `id: String` |
 | `LedgerJournal` | 7 | `id: String` |
 | `ModerationReport` | 16 | `id: String` |
 | `Notification` | 8 | `id: String` |
+| `OrcidConnection` | 5 | `id: String` |
 | `ParticipantLink` | 7 | `id: String` |
 | `PasswordResetToken` | 6 | `id: String` |
+| `PaymentReferenceClaim` | 3 | `id: String` |
 | `PlatformConsentRecord` | 12 | `id: String` |
 | `ProjectActivity` | 9 | `id: String` |
 | `ProjectChatMessage` | 9 | `id: String` |
@@ -113,6 +116,7 @@
 | `ProjectDiscussionReplyReaction` | 6 | `id: String` |
 | `ProjectFile` | 16 | `id: String` |
 | `ProjectFileVersion` | 10 | `id: String` |
+| `ProjectGoogleDriveFolder` | 8 | `id: String` |
 | `ProjectInvitation` | 12 | `id: String` |
 | `ProjectLinkedStudy` | 9 | `id: String` |
 | `ProjectLiteratureReference` | 14 | `id: String` |
@@ -121,11 +125,12 @@
 | `ProjectNote` | 11 | `id: String` |
 | `ProjectOutput` | 15 | `id: String` |
 | `ProjectTask` | 20 | `id: String` |
+| `ProjectZoteroReference` | 15 | `id: String` |
 | `Question` | 20 | `id: String` |
 | `QuestionOption` | 7 | `id: String` |
 | `QuestionRow` | 6 | `id: String` |
 | `QuestionTranslation` | 8 | `id: String` |
-| `ResearchProject` | 36 | `id: String` |
+| `ResearchProject` | 39 | `id: String` |
 | `Response` | 15 | `id: String` |
 | `Study` | 63 | `id: String` |
 | `StudyBookmark` | 6 | `id: String` |
@@ -133,19 +138,21 @@
 | `StudyDataCollector` | 6 | `id: String` |
 | `StudyLike` | 6 | `id: String` |
 | `StudyParticipant` | 6 | `id: String` |
-| `StudyPayment` | 12 | `id: String` |
+| `StudyPayment` | 16 | `id: String` |
 | `StudyRating` | 8 | `id: String` |
 | `StudyTranslation` | 10 | `id: String` |
 | `TinatCreditTransaction` | 9 | `id: String` |
-| `User` | 88 | `id: String` |
+| `User` | 94 | `id: String` |
 | `Verification` | 13 | `id: String` |
 | `VerifyEtWebhookEvent` | 4 | `id: String` |
 | `Wallet` | 10 | `id: String` |
 | `Withdrawal` | 9 | `id: String` |
+| `ZoteroConnection` | 7 | `id: String` |
+| `ZoteroOAuthRequest` | 6 | `id: String` |
 
 ---
 
-## 3. Web Application Page Routes (66 Pages)
+## 3. Web Application Page Routes (65 Pages)
 
 | Page Route | Relative Path |
 | :--- | :--- |
@@ -161,7 +168,6 @@
 | `/admin/ai` | `app/admin/ai/page.tsx` |
 | `/admin/community` | `app/admin/community/page.tsx` |
 | `/admin/ethics-board` | `app/admin/ethics-board/page.tsx` |
-| `/admin/geographic` | `app/admin/geographic/page.tsx` |
 | `/admin/incidents` | `app/admin/incidents/page.tsx` |
 | `/admin/logs` | `app/admin/logs/page.tsx` |
 | `/admin/moderation` | `app/admin/moderation/page.tsx` |
@@ -218,7 +224,7 @@
 
 ---
 
-## 4. API Route Handlers (140 Handlers)
+## 4. API Route Handlers (158 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -298,6 +304,16 @@
 | `/api/forms/[id]` | `GET` `PATCH` `DELETE` | `AUTHENTICATED_USER` | `app/api/forms/[id]/route.ts` |
 | `/api/forms/[id]/export` | `GET` | `SESSION_CHECKED` | `app/api/forms/[id]/export/route.ts` |
 | `/api/forms/[id]/responses` | `GET` | `SESSION_CHECKED` | `app/api/forms/[id]/responses/route.ts` |
+| `/api/integrations/google/callback` | `GET` | `AUTHENTICATED_USER` | `app/api/integrations/google/callback/route.ts` |
+| `/api/integrations/google/connect` | `GET` | `AUTHENTICATED_USER` | `app/api/integrations/google/connect/route.ts` |
+| `/api/integrations/google/status` | `GET` | `AUTHENTICATED_USER` | `app/api/integrations/google/status/route.ts` |
+| `/api/integrations/orcid/callback` | `GET` | `RESEARCHER` | `app/api/integrations/orcid/callback/route.ts` |
+| `/api/integrations/orcid/connect` | `GET` | `RESEARCHER` | `app/api/integrations/orcid/connect/route.ts` |
+| `/api/integrations/orcid/status` | `GET` `DELETE` | `RESEARCHER` | `app/api/integrations/orcid/status/route.ts` |
+| `/api/integrations/zotero/callback` | `GET` | `RESEARCHER` | `app/api/integrations/zotero/callback/route.ts` |
+| `/api/integrations/zotero/connect` | `GET` | `RESEARCHER` | `app/api/integrations/zotero/connect/route.ts` |
+| `/api/integrations/zotero/items` | `GET` | `RESEARCHER` | `app/api/integrations/zotero/items/route.ts` |
+| `/api/integrations/zotero/status` | `GET` `DELETE` | `RESEARCHER` | `app/api/integrations/zotero/status/route.ts` |
 | `/api/literature` | `GET` `POST` | `SESSION_CHECKED` | `app/api/literature/route.ts` |
 | `/api/literature/insights` | `POST` | `SESSION_CHECKED` | `app/api/literature/insights/route.ts` |
 | `/api/literature/projects` | `GET` | `SESSION_CHECKED` | `app/api/literature/projects/route.ts` |
@@ -312,10 +328,16 @@
 | `/api/projects/[id]/discussions/[discussionId]/reaction` | `DELETE` `PUT` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/discussions/[discussionId]/reaction/route.ts` |
 | `/api/projects/[id]/discussions/[discussionId]/replies/[replyId]/reaction` | `DELETE` `PUT` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/discussions/[discussionId]/replies/[replyId]/reaction/route.ts` |
 | `/api/projects/[id]/discussions/[discussionId]/reply` | `POST` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/discussions/[discussionId]/reply/route.ts` |
+| `/api/projects/[id]/export/r` | `POST` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/export/r/route.ts` |
+| `/api/projects/[id]/export/sheets` | `POST` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/export/sheets/route.ts` |
+| `/api/projects/[id]/export/stata` | `POST` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/export/stata/route.ts` |
+| `/api/projects/[id]/export/stata/direct` | `GET` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/export/stata/direct/route.ts` |
 | `/api/projects/[id]/files` | `GET` `POST` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/files/route.ts` |
 | `/api/projects/[id]/files/[fileId]` | `PATCH` `DELETE` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/files/[fileId]/route.ts` |
 | `/api/projects/[id]/literature` | `GET` `POST` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/literature/route.ts` |
 | `/api/projects/[id]/literature/[referenceId]` | `DELETE` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/literature/[referenceId]/route.ts` |
+| `/api/projects/[id]/literature/zotero` | `POST` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/literature/zotero/route.ts` |
+| `/api/projects/[id]/literature/zotero/[referenceId]` | `DELETE` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/literature/zotero/[referenceId]/route.ts` |
 | `/api/projects/[id]/members` | `GET` `POST` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/members/route.ts` |
 | `/api/projects/[id]/members/[memberId]` | `PATCH` `DELETE` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/members/[memberId]/route.ts` |
 | `/api/projects/[id]/milestones` | `GET` `POST` | `PUBLIC / UNGUARDED` | `app/api/projects/[id]/milestones/route.ts` |
@@ -331,7 +353,7 @@
 | `/api/reports` | `POST` | `SESSION_CHECKED` | `app/api/reports/route.ts` |
 | `/api/research-images` | `POST` | `AUTHENTICATED_USER` | `app/api/research-images/route.ts` |
 | `/api/studies` | `GET` `POST` | `[RESEARCHER]` | `app/api/studies/route.ts` |
-| `/api/studies/[id]` | `GET` `PATCH` `DELETE` | `RESEARCHER (OWNER) | ADMIN; DELETE: owner or designated admin` | `app/api/studies/[id]/route.ts` |
+| `/api/studies/[id]` | `GET` `PATCH` `DELETE` | `RESEARCHER (OWNER) | ADMIN; DELETE: designated admin` | `app/api/studies/[id]/route.ts` |
 | `/api/studies/[id]/applications` | `GET` | `SESSION_CHECKED` | `app/api/studies/[id]/applications/route.ts` |
 | `/api/studies/[id]/applications/[applicationId]` | `PATCH` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/applications/[applicationId]/route.ts` |
 | `/api/studies/[id]/apply-collector` | `POST` | `SESSION_CHECKED` | `app/api/studies/[id]/apply-collector/route.ts` |
@@ -344,7 +366,9 @@
 | `/api/studies/[id]/ethics/document` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/ethics/document/route.ts` |
 | `/api/studies/[id]/export` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/route.ts` |
 | `/api/studies/[id]/export/excel` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/excel/route.ts` |
-| `/api/studies/[id]/fund` | `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/fund/route.ts` |
+| `/api/studies/[id]/export/r` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/r/route.ts` |
+| `/api/studies/[id]/export/stata` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/stata/route.ts` |
+| `/api/studies/[id]/fund` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/fund/route.ts` |
 | `/api/studies/[id]/like` | `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/like/route.ts` |
 | `/api/studies/[id]/participants` | `GET` `POST` `DELETE` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/participants/route.ts` |
 | `/api/studies/[id]/rate` | `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/rate/route.ts` |

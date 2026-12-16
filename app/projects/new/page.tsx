@@ -336,7 +336,7 @@ export default function NewProjectPage() {
               {/* Visibility */}
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">Visibility</label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
                   {([
                     { id: "TEAM", title: "Team only", icon: Lock },
                     { id: "PRIVATE", title: "Private", icon: Lock },

@@ -11,6 +11,7 @@
     "inventory:generate": "tsx scripts/generate-inventory.ts",
     "inventory:check": "tsx scripts/generate-inventory.ts --check",
     "check:claims": "tsx scripts/check-claims.ts",
+    "seed:local-test": "tsx scripts/seed_local_synthetic_study.ts",
     "test": "tsx --test --test-concurrency=1 tests/*.test.ts",
     "check:page-weight": "tsx scripts/check-page-weight.ts"
   },

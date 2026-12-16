@@ -109,8 +109,8 @@ export default function AdminVerificationsPage() {
           {verifications.map((v) => (
             <div key={v.id} className="bg-card border border-border rounded-lg p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <h3 className="text-lg font-bold text-foreground">{v.user.name}</h3>
+                <div className="mb-2 flex flex-wrap items-center gap-2 sm:gap-3">
+                  <h3 className="min-w-0 break-words text-base font-bold text-foreground sm:text-lg">{v.user.name}</h3>
                   <span className="px-2 py-1 bg-muted text-muted-foreground text-xs font-semibold rounded-sm">
                     {v.verificationType}
                   </span>
@@ -121,9 +121,9 @@ export default function AdminVerificationsPage() {
                     {v.status}
                   </span>
                 </div>
-                <div className="text-sm text-muted-foreground grid grid-cols-2 gap-x-8 gap-y-1">
-                  <p><strong>Email:</strong> {v.user.email}</p>
-                  <p><strong>Ref (FAN):</strong> {v.verificationReference || "N/A"}</p>
+                <div className="grid grid-cols-1 gap-y-1 text-sm text-muted-foreground sm:grid-cols-2 sm:gap-x-8">
+                  <p className="min-w-0 break-all sm:break-normal"><strong>Email:</strong> {v.user.email}</p>
+                  <p className="min-w-0 break-all sm:break-normal"><strong>Ref (FAN):</strong> {v.verificationReference || "N/A"}</p>
                   <p><strong>Submitted:</strong> {new Date(v.submittedAt).toLocaleDateString()}</p>
                   {v.reviewedBy && <p><strong>Reviewed by:</strong> {v.reviewedBy.name}</p>}
                 </div>

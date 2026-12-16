@@ -9,7 +9,7 @@ test("admin deletion password must be configured", () => {
   try {
     assert.equal(checkAdminDeletePassword("a valid candidate"), "not_configured");
     process.env.ADMIN_DELETE_PASSWORD = "short";
-    assert.equal(checkAdminDeletePassword("short"), "not_configured");
+    assert.equal(checkAdminDeletePassword("short"), "too_short");
   } finally {
     if (originalPassword === undefined) {
       delete process.env.ADMIN_DELETE_PASSWORD;

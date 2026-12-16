@@ -6,12 +6,12 @@ import { TinatLogo } from "../components/ui/TinatLogo";
 import {
   AlertCircle,
   ArrowUp,
-  BrainCircuit,
   Check,
   ChevronDown,
   Copy,
   Database,
   History,
+  Layers,
   Loader2,
   Menu,
   MessageSquare,
@@ -702,7 +702,7 @@ export default function AIChatPage() {
             {/* Desktop Model Selector Pill */}
             <div className="relative hidden md:block">
               <label className="flex items-center gap-1.5 rounded-lg border border-border/80 bg-card/80 px-2.5 py-1.5 text-xs text-foreground hover:border-emerald-500/40 transition-colors cursor-pointer">
-                <BrainCircuit className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                <Layers className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                 <select
                   value={selectedModel}
                   disabled={isBusy}
@@ -1063,7 +1063,7 @@ export default function AIChatPage() {
             {/* Model Select */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                <BrainCircuit className="h-3.5 w-3.5 text-emerald-500" />
+                <Layers className="h-3.5 w-3.5 text-emerald-500" />
                 Intelligence Model
               </label>
               <select

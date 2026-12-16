@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Copy, ExternalLink, Link2, QrCode, Share2 } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { QrCodeModal } from "@/app/components/ui/QrCodeModal";
@@ -13,17 +13,18 @@ interface StudyShareLinkProps {
 export function StudyShareLink({ studyId, studyTitle }: StudyShareLinkProps) {
   const [copied, setCopied] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
+  const [origin, setOrigin] = useState("");
 
-  const getFullUrl = () => {
-    if (typeof window !== "undefined") {
-      return `${window.location.origin}/participant/studies/${studyId}`;
-    }
-    return `/participant/studies/${studyId}`;
-  };
+  const sharePath = `/participant/studies/${studyId}`;
+  const shareUrl = origin ? `${origin}${sharePath}` : sharePath;
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(getFullUrl());
+      await navigator.clipboard.writeText(`${window.location.origin}${sharePath}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -63,7 +64,10 @@ export function StudyShareLink({ studyId, studyTitle }: StudyShareLinkProps) {
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => setQrOpen(true)}
+            onClick={() => {
+              setOrigin(window.location.origin);
+              setQrOpen(true);
+            }}
             className="h-8 gap-1.5 text-xs"
           >
             <QrCode className="h-3.5 w-3.5 text-emerald-600" />
@@ -84,13 +88,13 @@ export function StudyShareLink({ studyId, studyTitle }: StudyShareLinkProps) {
 
       <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono">
         <Link2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-        <span className="truncate flex-1 select-all">{getFullUrl()}</span>
+        <span className="truncate flex-1 select-all">{shareUrl}</span>
       </div>
 
       <QrCodeModal
         isOpen={qrOpen}
         onClose={() => setQrOpen(false)}
-        url={getFullUrl()}
+        url={shareUrl}
         title={studyTitle || "Tinat Research Study"}
         badgeText="Tinat Study"
         subtitle="Participants can scan this QR code to open the study questionnaire."

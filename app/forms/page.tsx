@@ -347,7 +347,7 @@ export default function FormsDashboardPage() {
                     </div>
                   ) : (
                     <>
-                  <div className="grid grid-cols-3 gap-2 w-full">
+                  <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-3">
                     <Link
                       href={`/forms/${form.id}/edit`}
                       className={cn(buttonVariants({ variant: "outline", size: "sm" }), "w-full text-xs flex items-center justify-center")}

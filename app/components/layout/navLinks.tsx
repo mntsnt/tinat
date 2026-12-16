@@ -19,7 +19,6 @@ import {
   Layers,
   HelpCircle,
   BookOpen,
-  MapPin,
   GraduationCap,
   Building,
   ShieldAlert,
@@ -65,7 +64,6 @@ export const adminLinks: SidebarLink[] = [
   { title: "Moderation", href: "/admin/moderation", icon: <Flag /> },
   { title: "Ethics Board", href: "/admin/ethics-board", icon: <Building /> },
   { title: "Incidents", href: "/admin/incidents", icon: <ShieldAlert /> },
-  { title: "Geographic", href: "/admin/geographic", icon: <MapPin /> },
   { title: "Logs", href: "/admin/logs", icon: <ScrollText /> },
   { title: "Tinat AI", href: "/admin/ai", icon: <TinatLogo size={18} variant="color" /> },
 ];

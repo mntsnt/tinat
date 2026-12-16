@@ -142,17 +142,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
       <div className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden">
         {/* Top Header Bar */}
         <header className="hidden md:flex sticky top-0 z-20 shrink-0 h-14 border-b border-border bg-card/95 backdrop-blur-md px-4 sm:px-6 items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="truncate text-xs sm:text-sm font-semibold text-foreground/90 block max-w-sm sm:max-w-md">
-              {study.title}
-            </span>
-          </div>
-
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <Badge variant={study.status === "ACTIVE" ? "success" : study.status === "COMPLETED" ? "secondary" : "warning"} className="text-xs">
-              {study.status}
-            </Badge>
-            <div className="h-4 w-px bg-border" />
             <ThemeToggle />
             <DashboardNotificationBell />
           </div>
@@ -380,14 +370,6 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                   <div className="flex justify-between gap-4 py-2 text-sm">
                     <dt className="text-muted-foreground">Participant reward</dt>
                     <dd className="font-medium text-foreground">+{study.rewardCredits} TC / response</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-2 text-sm">
-                    <dt className="text-muted-foreground">Target responses</dt>
-                    <dd className="font-medium text-foreground">{study.participantTarget > 0 ? study.participantTarget : "No limit"}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-2 text-sm">
-                    <dt className="text-muted-foreground">Responses collected</dt>
-                    <dd className="font-medium text-foreground">{totalResponses}</dd>
                   </div>
                   <div className="flex justify-between gap-4 py-2 text-sm">
                     <dt className="text-muted-foreground">Platform credits issued</dt>

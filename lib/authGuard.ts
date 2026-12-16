@@ -392,6 +392,16 @@ export function verifyAdminDeletePassword(
       ),
     };
   }
+  if (result === "too_short") {
+    return {
+      ok: false,
+      response: jsonError(
+        "ADMIN_DELETE_PASSWORD must be at least 8 characters long.",
+        503,
+        "DELETE_PASSWORD_TOO_SHORT"
+      ),
+    };
+  }
   if (result === "missing") {
     return {
       ok: false,

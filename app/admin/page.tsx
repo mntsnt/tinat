@@ -6,18 +6,16 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  Compass,
   Database,
   Mail,
   ShieldAlert,
   ShieldCheck,
-  Cpu,
+  MessageSquareText,
   Users,
 } from "lucide-react";
 import { getSession } from "../../lib/auth";
 import { prisma } from "../../lib/prisma";
 import { getPlatformActivityTimeline } from "../../lib/admin/activity";
-import { getGeographicDistribution } from "../../lib/admin/geographic";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/Card";
 import { AdminCharts } from "./AdminCharts";
@@ -66,7 +64,6 @@ export default async function AdminDashboard() {
     failedPayments,
     recentLogs,
     activityTimeline,
-    geographicSnapshot,
   ] = await Promise.all([
     (async () => {
       const startedAt = process.hrtime.bigint();
@@ -114,7 +111,6 @@ export default async function AdminDashboard() {
       []
     ),
     getPlatformActivityTimeline(),
-    getGeographicDistribution(),
   ]);
 
   const aiConfigured = isAnyKeySet(
@@ -139,7 +135,7 @@ export default async function AdminDashboard() {
       name: "AI assistance",
       detail: aiConfigured ? "Configured" : "Not configured",
       configured: aiConfigured,
-      icon: Cpu,
+      icon: MessageSquareText,
     },
     {
       name: "Email delivery",
@@ -242,8 +238,8 @@ export default async function AdminDashboard() {
       <section className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">Queues &amp; reach</CardTitle>
-            <CardDescription>Pending reviews, geographic spread, and services</CardDescription>
+            <CardTitle className="text-base">Queues &amp; services</CardTitle>
+            <CardDescription>Pending reviews, moderation, and service status</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2.5">
             <Link
@@ -264,17 +260,6 @@ export default async function AdminDashboard() {
               <span className="text-xs text-muted-foreground">
                 {openModerationReports} open
                 {overdueModerationReports > 0 && ` · ${overdueModerationReports} overdue`}
-              </span>
-              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
-            </Link>
-            <Link
-              href="/admin/geographic"
-              className="flex items-center gap-3 rounded-md border border-border p-3 transition-colors hover:bg-muted/50"
-            >
-              <Compass className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span className="flex-1 text-xs font-medium text-foreground">Geographic reach</span>
-              <span className="text-xs text-muted-foreground">
-                {geographicSnapshot.totals.activeHubs} active hubs · {geographicSnapshot.totals.mappedUsers} mapped
               </span>
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>

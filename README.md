@@ -145,6 +145,23 @@ Set `INTEGRATION_TOKEN_ENCRYPTION_KEY` to a server-only base64-encoded 32-byte k
 
    Open [http://localhost:3000](http://localhost:3000).
 
+### Local synthetic researcher, participant, and study fixture
+
+The optional `seed:local-test` command creates clearly labeled synthetic researcher and participant accounts, an active test study, and 60 generated responses. Both accounts are email-verified, Fayda-verified, and marked as having accepted current platform agreements only to exercise authenticated local UI flows; the fixture is not a real person or research dataset. The command never reads `.env` or `.env.local` and requires an explicit `LOCAL_TEST_DATABASE_URL` pointing to PostgreSQL on `localhost`, `127.0.0.1`, or `::1`, with the database named `tinat_test`, plus `APP_ENV=local-test` and `RUN_LOCAL_TEST_SEED=YES`.
+
+In PowerShell, point schema setup and seeding at the dedicated local database:
+
+```powershell
+$env:LOCAL_TEST_DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/tinat_test"
+$env:APP_ENV = "local-test"
+$env:RUN_LOCAL_TEST_SEED = "YES"
+$env:DATABASE_URL = $env:LOCAL_TEST_DATABASE_URL
+npx prisma db push
+npm run seed:local-test
+```
+
+The seed command generates separate fresh passwords for both accounts and prints them once. It resets both passwords when rerun. Do not use a production or staging connection string for this fixture.
+
 ## External AI and Data
 
 Setting `AI_EXTERNAL_ENABLED=false` disables external AI processing. Otherwise, configuring an AI provider key enables it by default. When AI is used, prompts and relevant research context may be sent to the selected provider. Do not include participant identifiers in prompts, and use AI features in accordance with study consent and institutional requirements.
@@ -156,6 +173,8 @@ Platform email notifications use the existing branded SMTP service. Configure `S
 The application emails `iammintesnot@gmail.com` about new registrations, public study publications, moderation reports, and participant or field-collector payout requests and status changes. Researchers receive one-time progress emails when a study reaches 25%, 50%, 75%, and 100% of its response target.
 
 Verified participants receive a weekly digest only when their latest platform consent record opts into relevant-study emails. The GitHub Actions workflow runs every Monday at 06:00 UTC and includes newly published studies since the previous successful digest. Configure the repository Actions secrets `TINAT_APP_URL` (the production base URL) and `CRON_SECRET`, and set the same `CRON_SECRET` in the application environment. These must be repository-level Actions secrets unless the workflow job explicitly uses an environment. SMTP credentials belong in the application hosting environment, not GitHub; without them delivery is simulated and the digest is marked failed. The workflow can also be started manually from the Actions tab.
+
+The CI workflow runs on pushes and pull requests targeting `main`, and can also be started manually. It uses a disposable PostgreSQL service and runs lint, tests, inventory and page-weight checks, and a production build; it does not use production credentials.
 
 ## Contributing
 

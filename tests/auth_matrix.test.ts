@@ -451,6 +451,14 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     collector: [403],
     admin: [200, 400, 401, 404]
   },
+  "DELETE /api/admin/users/[id]": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [403],
+    researcher_other: [403],
+    collector: [403],
+    admin: [401, 403, 503]
+  },
   "GET /api/admin/verifications": {
     anonymous: [401],
     participant: [403],
@@ -2113,6 +2121,7 @@ describe("Automated API Route Authorization Matrix (Deny by Default)", async () 
       { key: "GET /api/admin/dashboard/stats", path: "/api/admin/dashboard/stats", method: "GET" },
       { key: "GET /api/admin/studies", path: "/api/admin/studies", method: "GET" },
       { key: "GET /api/admin/users", path: "/api/admin/users", method: "GET" },
+      { key: "DELETE /api/admin/users/[id]", path: "/api/admin/users/test-matrix-target", method: "DELETE" },
       { key: "GET /api/auth/admin/withdrawals", path: "/api/auth/admin/withdrawals", method: "GET" },
       { key: "GET /api/studies", path: "/api/studies", method: "GET" },
       { key: "POST /api/studies", path: "/api/studies", method: "POST" },
@@ -2170,6 +2179,7 @@ describe("Automated API Route Authorization Matrix (Deny by Default)", async () 
         const paramsObj: Record<string, string> = {};
         if (ep.path.includes(sampleStudyId)) paramsObj['id'] = sampleStudyId;
         if (ep.path.includes(sampleProjectId)) paramsObj['id'] = sampleProjectId;
+        if (ep.key === "DELETE /api/admin/users/[id]") paramsObj['id'] = "test-matrix-target";
 
         const res = await handler(req, { params: Promise.resolve(paramsObj) });
         const expectedStatuses = rule[role];

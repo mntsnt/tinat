@@ -4,15 +4,15 @@ export type AdminDeletePasswordCheck =
   | "valid"
   | "missing"
   | "invalid"
-  | "not_configured";
+  | "not_configured"
+  | "too_short";
 
 export function checkAdminDeletePassword(
   candidatePassword: unknown
 ): AdminDeletePasswordCheck {
   const expectedPassword = process.env.ADMIN_DELETE_PASSWORD;
-  if (!expectedPassword || expectedPassword.length < 8) {
-    return "not_configured";
-  }
+  if (!expectedPassword) return "not_configured";
+  if (expectedPassword.length < 8) return "too_short";
   if (typeof candidatePassword !== "string" || !candidatePassword) {
     return "missing";
   }

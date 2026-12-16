@@ -278,33 +278,38 @@ describe("Tinat Ethics Approval Gate, Consent & Research Governance", () => {
   });
 
   test("Consent records prevent study and form deletion without removing retained evidence", async () => {
-    let studyId: string | undefined;
+    const studyIds: string[] = [];
 
     try {
-      const study = await prisma.study.create({
-        data: {
-          title: "Consent retention deletion test",
-          researcherId,
-          category: "Tinat Form",
-          fundingType: "FREE",
-          status: "DRAFT",
-        },
-      });
-      studyId = study.id;
+      const createConsentFixture = async (title: string, category: string) => {
+        const study = await prisma.study.create({
+          data: {
+            title,
+            researcherId,
+            category,
+            fundingType: "FREE",
+            status: "DRAFT",
+          },
+        });
+        studyIds.push(study.id);
 
-      const consentForm = await getOrCreateConsentForm(study.id, "en");
-      const { respondentCode } = await getOrCreateParticipantLink({
-        userId: participantId,
-        studyId: study.id,
-      });
-      const consentRecord = await prisma.consentRecord.create({
-        data: {
-          respondentCode,
-          consentFormId: consentForm.id,
-          comprehensionAnswers: {},
-          language: "en",
-        },
-      });
+        const consentForm = await getOrCreateConsentForm(study.id, "en");
+        const { respondentCode } = await getOrCreateParticipantLink({
+          userId: participantId,
+          studyId: study.id,
+        });
+        const consentRecord = await prisma.consentRecord.create({
+          data: {
+            respondentCode,
+            consentFormId: consentForm.id,
+            comprehensionAnswers: {},
+            language: "en",
+          },
+        });
+
+        return { study, consentForm, consentRecord };
+      };
+
       const token = await new SignJWT({ userId: researcherId })
         .setProtectedHeader({ alg: "HS256" })
         .setIssuedAt()
@@ -316,23 +321,35 @@ describe("Tinat Ethics Approval Gate, Consent & Research Governance", () => {
           headers: { Authorization: `Bearer ${token}` },
         });
 
-      const studyResponse = await deleteStudy(request(`/api/studies/${study.id}`), {
-        params: Promise.resolve({ id: study.id }),
-      });
+      const studyFixture = await createConsentFixture(
+        "Consent retention study deletion test",
+        "Observational"
+      );
+      const studyResponse = await deleteStudy(
+        request(`/api/studies/${studyFixture.study.id}`),
+        { params: Promise.resolve({ id: studyFixture.study.id }) }
+      );
       assert.strictEqual(studyResponse.status, 409);
       assert.match((await studyResponse.json()).error, /consent records.*retained/i);
 
-      const formResponse = await deleteForm(request(`/api/forms/${study.id}`), {
-        params: Promise.resolve({ id: study.id }),
-      });
+      const formFixture = await createConsentFixture(
+        "Consent retention form deletion test",
+        "Tinat Form"
+      );
+      const formResponse = await deleteForm(
+        request(`/api/forms/${formFixture.study.id}`),
+        { params: Promise.resolve({ id: formFixture.study.id }) }
+      );
       assert.strictEqual(formResponse.status, 409);
       assert.match((await formResponse.json()).error, /consent records.*retained/i);
 
-      assert.ok(await prisma.study.findUnique({ where: { id: study.id } }));
-      assert.ok(await prisma.consentForm.findUnique({ where: { id: consentForm.id } }));
-      assert.ok(await prisma.consentRecord.findUnique({ where: { id: consentRecord.id } }));
+      for (const fixture of [studyFixture, formFixture]) {
+        assert.ok(await prisma.study.findUnique({ where: { id: fixture.study.id } }));
+        assert.ok(await prisma.consentForm.findUnique({ where: { id: fixture.consentForm.id } }));
+        assert.ok(await prisma.consentRecord.findUnique({ where: { id: fixture.consentRecord.id } }));
+      }
     } finally {
-      if (studyId) {
+      for (const studyId of studyIds) {
         await prisma.consentRecord.deleteMany({
           where: { consentForm: { studyId } },
         });

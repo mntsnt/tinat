@@ -2,20 +2,21 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Search,
   X,
   ShieldCheck,
   Building2,
-  GraduationCap,
-  Users,
-  Filter,
   ArrowUpRight,
-  UserCheck,
 } from "lucide-react";
 import { Badge } from "../../components/ui/Badge";
 import { Card, CardContent } from "../../components/ui/Card";
 import { AdminDeleteButton } from "../AdminDeleteButton";
+import {
+  deleteAdminUsersIndividually,
+  type AdminBulkDeleteResult,
+} from "../../../lib/adminBulkDelete";
 
 export interface AdminUserItem {
   id: string;
@@ -48,9 +49,16 @@ export function AdminUsersClient({
   currentUserId,
   canDeletePlatformData,
 }: AdminUsersClientProps) {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<RoleFilter>("ALL");
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [selectedUserIds, setSelectedUserIds] = useState<string[]>([]);
+  const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
+  const [adminDeletePassword, setAdminDeletePassword] = useState("");
+  const [bulkDeleteConfirmation, setBulkDeleteConfirmation] = useState("");
+  const [isBulkDeleting, setIsBulkDeleting] = useState(false);
+  const [bulkDeleteResults, setBulkDeleteResults] = useState<AdminBulkDeleteResult[]>([]);
 
   // Compute role counts for pills
   const counts = useMemo(() => {
@@ -91,6 +99,84 @@ export function AdminUsersClient({
       return nameMatch || emailMatch || instMatch || fieldMatch || roleMatch;
     });
   }, [initialUsers, searchQuery, roleFilter, verifiedOnly]);
+
+  const selectedUserIdSet = useMemo(
+    () => new Set(selectedUserIds),
+    [selectedUserIds]
+  );
+  const selectedUsers = useMemo(
+    () =>
+      initialUsers.filter(
+        (user) => user.id !== currentUserId && selectedUserIdSet.has(user.id)
+      ),
+    [initialUsers, currentUserId, selectedUserIdSet]
+  );
+  const visibleSelectableUserIds = useMemo(
+    () =>
+      filteredUsers
+        .filter((user) => user.id !== currentUserId)
+        .map((user) => user.id),
+    [filteredUsers, currentUserId]
+  );
+  const allVisibleUsersSelected =
+    visibleSelectableUserIds.length > 0 &&
+    visibleSelectableUserIds.every((id) => selectedUserIdSet.has(id));
+
+  function toggleUserSelection(id: string, selected: boolean) {
+    setSelectedUserIds((current) => {
+      if (selected) {
+        return current.includes(id) ? current : [...current, id];
+      }
+      return current.filter((selectedId) => selectedId !== id);
+    });
+  }
+
+  function toggleVisibleUsers() {
+    setSelectedUserIds((current) => {
+      const next = new Set(current);
+      for (const id of visibleSelectableUserIds) {
+        if (allVisibleUsersSelected) {
+          next.delete(id);
+        } else {
+          next.add(id);
+        }
+      }
+      return [...next];
+    });
+  }
+
+  async function handleBulkDelete(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (
+      isBulkDeleting ||
+      selectedUsers.length === 0 ||
+      !adminDeletePassword ||
+      bulkDeleteConfirmation !== "DELETE"
+    ) {
+      return;
+    }
+
+    setIsBulkDeleting(true);
+    const results = await deleteAdminUsersIndividually(
+      selectedUsers,
+      adminDeletePassword
+    );
+
+    const deletedIds = new Set(
+      results.filter((result) => result.success).map((result) => result.id)
+    );
+    setBulkDeleteResults(results);
+    setSelectedUserIds((current) =>
+      current.filter((id) => !deletedIds.has(id))
+    );
+    setIsBulkDeleteOpen(false);
+    setAdminDeletePassword("");
+    setBulkDeleteConfirmation("");
+    setIsBulkDeleting(false);
+    if (deletedIds.size > 0) {
+      router.refresh();
+    }
+  }
 
   return (
     <div className="space-y-4">
@@ -206,6 +292,65 @@ export function AdminUsersClient({
         </div>
       </div>
 
+      {canDeletePlatformData && selectedUsers.length > 0 && (
+        <div className="flex flex-col gap-3 rounded-md border border-amber-500/30 bg-amber-500/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm font-medium text-foreground">
+            {selectedUsers.length} account{selectedUsers.length === 1 ? "" : "s"} selected
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setBulkDeleteResults([]);
+                setIsBulkDeleteOpen(true);
+              }}
+              className="rounded-md bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700"
+            >
+              Delete selected accounts
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedUserIds([])}
+              className="rounded-md border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+            >
+              Clear selection
+            </button>
+          </div>
+        </div>
+      )}
+
+      {bulkDeleteResults.length > 0 && (
+        <div
+          role={
+            bulkDeleteResults.some((result) => !result.success)
+              ? "alert"
+              : "status"
+          }
+          className="rounded-md border border-border bg-card p-4 text-sm"
+        >
+          <p className="font-semibold text-foreground">
+            {bulkDeleteResults.filter((result) => result.success).length} deleted;{" "}
+            {bulkDeleteResults.filter((result) => !result.success).length} not deleted.
+          </p>
+          <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+            {bulkDeleteResults.map((result) => (
+              <li key={result.id}>
+                <span
+                  className={
+                    result.success
+                      ? "text-emerald-700 dark:text-emerald-400"
+                      : "text-red-700 dark:text-red-400"
+                  }
+                >
+                  {result.success ? "Deleted" : "Not deleted"}: {result.name} ({result.email})
+                </span>
+                {result.error && <span> — {result.error}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {/* Users Table or Empty Results */}
       {filteredUsers.length === 0 ? (
         <Card className="bg-muted/30 border border-dashed border-border">
@@ -244,6 +389,18 @@ export function AdminUsersClient({
             <table className="w-full text-sm text-left">
               <thead className="bg-muted/40 text-xs uppercase text-muted-foreground font-semibold border-b border-border">
                 <tr>
+                  {canDeletePlatformData && (
+                    <th scope="col" className="px-3 py-3.5">
+                      <input
+                        type="checkbox"
+                        aria-label="Select all other users currently shown"
+                        checked={allVisibleUsersSelected}
+                        onChange={toggleVisibleUsers}
+                        disabled={visibleSelectableUserIds.length === 0}
+                        className="h-4 w-4 rounded border-border accent-emerald-600"
+                      />
+                    </th>
+                  )}
                   <th scope="col" className="px-6 py-3.5">User</th>
                   <th scope="col" className="px-6 py-3.5">Role</th>
                   <th scope="col" className="px-6 py-3.5">Academic & Institutional</th>
@@ -264,6 +421,23 @@ export function AdminUsersClient({
                       key={user.id}
                       className="hover:bg-muted/40 transition-colors"
                     >
+                      {canDeletePlatformData && (
+                        <td className="px-3 py-4 align-top">
+                          {user.id === currentUserId ? (
+                            <span className="text-xs text-muted-foreground">You</span>
+                          ) : (
+                            <input
+                              type="checkbox"
+                              aria-label={`Select ${user.name} (${user.email})`}
+                              checked={selectedUserIdSet.has(user.id)}
+                              onChange={(event) =>
+                                toggleUserSelection(user.id, event.target.checked)
+                              }
+                              className="h-4 w-4 rounded border-border accent-emerald-600"
+                            />
+                          )}
+                        </td>
+                      )}
                       <td className="px-6 py-4 align-top">
                         <div className="font-semibold text-foreground flex items-center gap-2">
                           <Link
@@ -404,6 +578,91 @@ export function AdminUsersClient({
               </tbody>
             </table>
           </div>
+        </div>
+      )}
+
+      {isBulkDeleteOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          role="presentation"
+        >
+          <form
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bulk-delete-title"
+            onSubmit={handleBulkDelete}
+            className="w-full max-w-lg space-y-4 rounded-lg border border-border bg-card p-5 shadow-xl"
+          >
+            <div>
+              <h2 id="bulk-delete-title" className="text-lg font-bold text-foreground">
+                Delete {selectedUsers.length} selected account{selectedUsers.length === 1 ? "" : "s"}?
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Each account will go through the normal deletion checks. Blocked accounts will remain and be reported individually.
+              </p>
+            </div>
+
+            <ul className="max-h-40 space-y-1 overflow-y-auto rounded-md border border-border bg-muted/30 p-3 text-xs">
+              {selectedUsers.map((user) => (
+                <li key={user.id} className="text-foreground">
+                  {user.name} ({user.email}) — {user.role}
+                </li>
+              ))}
+            </ul>
+
+            <label className="block space-y-1 text-sm font-medium text-foreground">
+              Admin deletion password
+              <input
+                type="password"
+                value={adminDeletePassword}
+                onChange={(event) => setAdminDeletePassword(event.target.value)}
+                autoComplete="off"
+                required
+                disabled={isBulkDeleting}
+                className="h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
+              />
+            </label>
+
+            <label className="block space-y-1 text-sm font-medium text-foreground">
+              Type DELETE to confirm
+              <input
+                type="text"
+                value={bulkDeleteConfirmation}
+                onChange={(event) => setBulkDeleteConfirmation(event.target.value)}
+                autoComplete="off"
+                required
+                disabled={isBulkDeleting}
+                className="h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
+              />
+            </label>
+
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsBulkDeleteOpen(false);
+                  setAdminDeletePassword("");
+                  setBulkDeleteConfirmation("");
+                }}
+                disabled={isBulkDeleting}
+                className="rounded-md border border-border px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={
+                  isBulkDeleting ||
+                  !adminDeletePassword ||
+                  bulkDeleteConfirmation !== "DELETE" ||
+                  selectedUsers.length === 0
+                }
+                className="rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isBulkDeleting ? "Deleting..." : "Delete accounts"}
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </div>

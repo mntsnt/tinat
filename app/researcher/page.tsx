@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "../../lib/auth";
 import { prisma } from "../../lib/prisma";
@@ -8,7 +7,7 @@ import {
 import { ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
-import { BookOpen, Users, TrendingUp, ArrowRight, FilePlus } from "lucide-react";
+import { BookOpen, ArrowRight, FilePlus } from "lucide-react";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export default async function ResearcherDashboard() {
@@ -31,31 +30,10 @@ export default async function ResearcherDashboard() {
   const totalSpend = studies.reduce((sum, s) => sum + s.creditsPaid, 0);
   const recentStudies = studies.slice(0, 3);
 
-  const statCards = [
-    {
-      label: "Your studies",
-      value: studies.length,
-      sub: "All research studies",
-      icon: <BookOpen className="w-5 h-5" />,
-      color: "text-cyan-900 bg-cyan-50 dark:bg-cyan-950/40 dark:text-cyan-300",
-      href: "/researcher/studies",
-    },
-    {
-      label: "Active studies",
-      value: activeStudies,
-      sub: "Collecting responses now",
-      icon: <Users className="w-5 h-5" />,
-      color: "text-primary bg-primary/5 dark:bg-primary/15",
-      href: "/researcher/studies",
-    },
-    {
-      label: "Responses",
-      value: totalResponses,
-      sub: "Across your studies",
-      icon: <TrendingUp className="w-5 h-5" />,
-      color: "text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-400",
-      href: "/researcher/studies",
-    },
+  const stats = [
+    { label: "Studies", value: studies.length },
+    { label: "Active studies", value: activeStudies },
+    { label: "Responses", value: totalResponses },
   ];
 
   function statusVariant(status: string) {
@@ -72,8 +50,8 @@ export default async function ResearcherDashboard() {
           userId={user.id}
           firstName={user.name.split(" ")[0]}
           hasPriorActivity={studies.length > 0}
-          firstTimeSubtitle="Create your first study to collect data and analyze results."
-          returningSubtitle="A quick overview of your research activity."
+          firstTimeSubtitle="Your research workspace is ready."
+          returningSubtitle="Your research at a glance."
         />
         {studies.length > 0 && (
           <ButtonLink href="/researcher/studies/new" className="gap-2">
@@ -83,30 +61,22 @@ export default async function ResearcherDashboard() {
         )}
       </div>
 
-      {/* Stat Cards */}
+      {/* Study summary */}
       {studies.length > 0 && (
-        <div className="mb-6 grid gap-3 sm:grid-cols-3">
-          {statCards.map((card) => (
-            <Link key={card.label} href={card.href}>
-              <Card className="h-full cursor-pointer transition-colors hover:border-primary/40">
-                <CardContent className="flex items-center justify-between gap-3 p-4">
-                  <div>
-                    <p className="text-xs font-medium text-muted-foreground">{card.label}</p>
-                    <p className="mt-1 text-2xl font-bold leading-none text-foreground">{card.value}</p>
-                    <p className="mt-1.5 text-xs text-muted-foreground">{card.sub}</p>
-                  </div>
-                  <div className={`shrink-0 rounded-md p-2 ${card.color}`}>{card.icon}</div>
-                </CardContent>
-              </Card>
-            </Link>
+        <dl className="mb-6 grid grid-cols-3 divide-x divide-border rounded-md border border-border bg-card">
+          {stats.map((stat) => (
+            <div key={stat.label} className="px-3 py-3 text-center sm:px-4">
+              <dt className="text-xs text-muted-foreground">{stat.label}</dt>
+              <dd className="mt-1 text-lg font-semibold text-foreground">{stat.value}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       )}
 
       {/* Studies Section */}
       <div>
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-lg font-bold text-foreground">My Research Studies</h2>
+          <h2 className="text-lg font-bold text-foreground">Your studies</h2>
           {studies.length > 0 && (
             <ButtonLink href="/researcher/studies" variant="ghost" size="sm" className="gap-1 text-xs">
               View all <ArrowRight className="w-3.5 h-3.5" />
@@ -122,7 +92,7 @@ export default async function ResearcherDashboard() {
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-1">Start with one study</h3>
               <p className="text-sm text-muted-foreground mb-6 max-w-sm">
-                Set up a questionnaire, choose how to collect responses, and manage everything from your study workspace.
+                Create a questionnaire and choose how to collect responses.
               </p>
               <ButtonLink href="/researcher/studies/new" className="gap-2">
                 <FilePlus className="w-4 h-4" />

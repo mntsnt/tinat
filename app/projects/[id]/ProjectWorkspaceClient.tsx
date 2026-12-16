@@ -1252,7 +1252,6 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
   };
   const currentPhase = project.currentPhase || "PLANNING";
   const currentPhaseIndex = Math.max(0, LIFECYCLE_PHASES.indexOf(currentPhase));
-  const phaseProgress = ((currentPhaseIndex + 1) / LIFECYCLE_PHASES.length) * 100;
 
   return (
     <div className="fixed inset-0 flex flex-col overflow-hidden bg-background text-foreground">
@@ -1277,10 +1276,6 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             <ArrowLeft className="h-4 w-4 text-primary transition-transform group-hover:-translate-x-0.5" />
             <span className="hidden sm:inline">All Research Projects</span>
           </Link>
-          <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/40" />
-          <span className="truncate text-xs font-semibold text-foreground max-w-[140px] sm:max-w-xs md:max-w-md">
-            {project.title}
-          </span>
         </div>
 
         {/* Right: Quick Action CTAs & Health Pill */}
@@ -1489,19 +1484,19 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   <div className="flex flex-wrap items-center gap-2">
                     {/* Study Design Badge */}
                     <span className="rounded-md border border-border/80 bg-muted/60 px-2 py-0.5 text-[11px] font-semibold text-foreground uppercase tracking-wider">
-                      {project.studyDesign || project.category || "Observational Study"}
+                      {project.studyDesign || "Research project"}
                     </span>
 
                     {/* Visibility Badge */}
                     {project.visibility === "PUBLIC" ? (
                       <span className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                         <Globe2 className="h-3 w-3" />
-                        Public Study
+                        Public project
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                         <Lock className="h-3 w-3" />
-                        Team Workspace
+                        Private project
                       </span>
                     )}
                   </div>
@@ -1555,45 +1550,21 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     Step <strong className="text-foreground">{currentPhaseIndex + 1}</strong> of {LIFECYCLE_PHASES.length}
                   </span>
                 </div>
-
-                <div className="flex items-center gap-3 sm:w-1/3">
-                  <div
-                    className="h-2 flex-1 overflow-hidden rounded-full bg-muted border border-border/40"
-                    role="progressbar"
-                    aria-label="Research lifecycle progress"
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={Math.round(phaseProgress)}
-                  >
-                    <div
-                      className="h-full rounded-full bg-primary transition-[width] duration-300"
-                      style={{ width: `${phaseProgress}%` }}
-                    />
-                  </div>
-                  <span className="text-xs font-bold text-foreground tabular-nums">
-                    {Math.round(phaseProgress)}%
-                  </span>
-                </div>
               </div>
             </div>
           ) : (
             <div className="shrink-0 border-b border-border/60 bg-card/60 backdrop-blur-xs px-4 py-2 sm:px-6 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="rounded-md border border-border/80 bg-muted/60 px-2 py-0.5 text-[11px] font-semibold text-foreground uppercase tracking-wider shrink-0">
-                  {project.studyDesign || project.category || "Observational Study"}
+                  {project.studyDesign || project.category || "Research project"}
                 </span>
                 <span className="text-sm font-semibold text-foreground truncate">
                   {project.title}
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 shrink-0 text-xs text-muted-foreground">
-                <span className="hidden sm:inline">
-                  Phase: <strong className="text-foreground">{currentPhase.replace(/_/g, " ")}</strong>
-                </span>
-                <span className="rounded-sm bg-primary/10 px-2 py-0.5 text-[11px] font-bold text-primary">
-                  {Math.round(phaseProgress)}%
-                </span>
-              </div>
+              <span className="shrink-0 whitespace-nowrap text-xs text-muted-foreground">
+                Step <strong className="text-foreground">{currentPhaseIndex + 1}</strong> of {LIFECYCLE_PHASES.length}
+              </span>
             </div>
           )}
 

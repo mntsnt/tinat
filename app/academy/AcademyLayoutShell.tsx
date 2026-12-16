@@ -31,32 +31,33 @@ export function AcademyLayoutShell({
     return (
       <div className="min-h-[100dvh] flex flex-col bg-background">
         <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
-          <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-            <div className="flex items-center gap-3">
+          <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <Link href="/" className="inline-flex items-center gap-2">
-                <TinatLogo size={26} showText variant="color" />
+                <TinatLogo size={22} showText variant="color" />
               </Link>
-              <span className="text-border">/</span>
+              <span className="hidden text-border sm:inline">/</span>
               <Link
                 href="/academy"
-                className="text-sm font-semibold text-foreground hover:text-emerald-600 transition-colors"
+                className="hidden text-sm font-semibold text-foreground hover:text-emerald-600 transition-colors sm:inline"
               >
                 Academy
               </Link>
             </div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
               <ThemeToggle />
               <Link
                 href="/login?redirect=%2Facademy"
-                className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+                className="rounded-lg border border-border px-2 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors sm:px-3"
               >
                 Sign in
               </Link>
               <Link
                 href="/register"
-                className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 transition-colors"
+                className="rounded-lg bg-emerald-700 px-2 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 transition-colors sm:px-3"
               >
-                Create account
+                <span className="sm:hidden">Join</span>
+                <span className="hidden sm:inline">Create account</span>
               </Link>
             </div>
           </div>

@@ -909,7 +909,7 @@ export default function StudyQuestionnaire({
             </div>
           )}
           {/* STUDY HEADER BANNER (Hidden or simplified in Low-Bandwidth Mode) */}
-          {!lowBandwidth && study.bannerTheme ? (
+          {!lowBandwidth && study.bannerTheme && !study.coverImageUrl ? (
             <div className="mb-6">
               <div className="relative mb-6 rounded-md overflow-hidden border border-border">
                 <StudyBanner theme={study.bannerTheme} className="h-28 sm:h-36 w-full" />

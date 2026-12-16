@@ -11,7 +11,6 @@ import {
   Check,
   ChevronDown,
   Trash2,
-  Cpu,
   Info,
   ShieldCheck,
   ArrowDown,
