@@ -12,6 +12,7 @@ import {
 } from "@/lib/export/r";
 
 const dataset: ProjectDataset = {
+  title: "Community Health Study",
   project: {
     id: "project_1",
     title: "Community Health Study",

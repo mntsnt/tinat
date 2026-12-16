@@ -1,7 +1,7 @@
 import archiver from "archiver";
 import { spawn } from "node:child_process";
 import { join } from "node:path";
-import type { ProjectDataset, ProjectDatasetCell } from "@/lib/projects/projectDatasetExport";
+import type { ResearchDataset, ProjectDatasetCell } from "@/lib/projects/projectDatasetExport";
 
 const PREFER_NOT_TO_ANSWER = new Set([
   "PREFER_NOT_TO_ANSWER",
@@ -129,7 +129,7 @@ function uniqueFactorLabel(label: string, used: Set<string>): string {
 }
 
 function createCategoricalLevels(
-  column: ProjectDataset["columns"][number],
+  column: ResearchDataset["columns"][number],
   values: ProjectDatasetCell[]
 ): { levels: RExportLevel[]; ordered: boolean } {
   const levels: RExportLevel[] = [];
@@ -205,7 +205,7 @@ function createCategoricalLevels(
 }
 
 function prepareColumns(
-  dataset: ProjectDataset,
+  dataset: ResearchDataset,
   mapping: RVariableMapEntry[]
 ): RExportColumn[] {
   return dataset.columns.map((column, index) => {
@@ -236,7 +236,7 @@ function prepareColumns(
 }
 
 function prepareRows(
-  dataset: ProjectDataset,
+  dataset: ResearchDataset,
   columns: RExportColumn[]
 ): RdsPayload["rows"] {
   return dataset.rows.map((row) =>
@@ -448,7 +448,7 @@ function writeRds(payload: RdsPayload): Promise<Buffer> {
 }
 
 export async function buildRExportArtifacts(
-  dataset: ProjectDataset
+  dataset: ResearchDataset
 ): Promise<RExportArtifacts> {
   const mapping = sanitizeRVariableNames(
     dataset.columns.map((column) => column.originalName)

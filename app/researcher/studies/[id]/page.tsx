@@ -296,7 +296,9 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
         <section className="space-y-3">
           <div>
             <h2 className="text-sm font-semibold text-foreground">Export data</h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">Download collected responses.</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Download de-identified responses for analysis.
+            </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <a href={`/api/auth/studies/${study.id}/export`} className={getButtonClasses("outline", "sm")}>
@@ -304,6 +306,12 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
             </a>
             <a href={`/api/auth/studies/${study.id}/export/excel`} className={getButtonClasses("outline", "sm")}>
               Export Excel
+            </a>
+            <a href={`/api/studies/${study.id}/export/stata`} className={getButtonClasses("outline", "sm")}>
+              Export Stata
+            </a>
+            <a href={`/api/studies/${study.id}/export/r`} className={getButtonClasses("outline", "sm")}>
+              Export R / RStudio
             </a>
             <PrintableQuestionnaireButton
               studyTitle={study.title}

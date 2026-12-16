@@ -3,12 +3,21 @@ import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export const MAX_PROJECT_EXPORT_RESPONSES = 10_000;
 
-export class ProjectDatasetExportError extends Error {
+export const MAX_RESEARCH_EXPORT_RESPONSES = MAX_PROJECT_EXPORT_RESPONSES;
+
+export class ResearchDatasetExportError extends Error {
   constructor(
     message: string,
     readonly statusCode: number
   ) {
     super(message);
+    this.name = "ResearchDatasetExportError";
+  }
+}
+
+export class ProjectDatasetExportError extends ResearchDatasetExportError {
+  constructor(message: string, statusCode: number) {
+    super(message, statusCode);
     this.name = "ProjectDatasetExportError";
   }
 }
@@ -37,16 +46,27 @@ export interface ProjectDatasetColumn {
   question?: ProjectDatasetQuestion;
 }
 
-export interface ProjectDataset {
+export interface ResearchDataset {
+  title: string;
+  columns: ProjectDatasetColumn[];
+  rows: ProjectDatasetCell[][];
+  responseCount: number;
+}
+
+export interface ProjectDataset extends ResearchDataset {
   project: {
     id: string;
     title: string;
     slug: string | null;
     driveFolderId: string | null;
   };
-  columns: ProjectDatasetColumn[];
-  rows: ProjectDatasetCell[][];
-  responseCount: number;
+}
+
+export interface StudyDataset extends ResearchDataset {
+  study: {
+    id: string;
+    title: string;
+  };
 }
 
 function questionDataType(type: string): ProjectDatasetColumn["type"] {
@@ -178,7 +198,7 @@ export async function loadProjectDataset(
     responseCount += responses.length;
   }
 
-  return { project, columns, rows, responseCount };
+  return { project, title: project.title, columns, rows, responseCount };
 }
 
 export function toGoogleSheetRows(dataset: ProjectDataset): string[][] {

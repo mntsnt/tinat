@@ -31,6 +31,7 @@ describe("Stata export helpers", () => {
   it("writes Stata 118 UTF-8 data with variable, categorical, and missing-value labels", async () => {
     const questionText = "How satisfied are you with your overall care?";
     const dataset: ProjectDataset = {
+      title: "Community Health Study",
       project: {
         id: "project_1",
         title: "Community Health Study",

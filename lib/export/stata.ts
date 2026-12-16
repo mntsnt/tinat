@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type {
-  ProjectDataset,
+  ResearchDataset,
   ProjectDatasetCell,
   ProjectDatasetColumn,
 } from "@/lib/projects/projectDatasetExport";
@@ -583,7 +583,7 @@ export function generateStataDoFile(): string {
   ].join("\n");
 }
 
-export async function buildStataArtifacts(dataset: ProjectDataset): Promise<{
+export async function buildStataArtifacts(dataset: ResearchDataset): Promise<{
   dataset: Uint8Array;
   analysisDo: string;
   variableMapCsv: string;
@@ -620,7 +620,7 @@ export async function buildStataArtifacts(dataset: ProjectDataset): Promise<{
   );
 
   return {
-    dataset: await writeDta(variables, rows, dataset.project.title),
+    dataset: await writeDta(variables, rows, dataset.title),
     analysisDo: generateStataDoFile(),
     variableMapCsv: makeVariableMapCsv(mapping),
   };
