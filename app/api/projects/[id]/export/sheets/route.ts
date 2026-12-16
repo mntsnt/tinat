@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { authorizeProjectAccess } from "@/lib/projects/auth";
-import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import {
+  loadProjectDataset,
+  ProjectDatasetExportError,
+  toGoogleSheetRows,
+} from "@/lib/projects/projectDatasetExport";
 import {
   createGoogleApiClient,
   ensureProjectDriveFolder,
@@ -14,7 +18,6 @@ import {
 
 const GOOGLE_FOLDER_MIME_TYPE = "application/vnd.google-apps.folder";
 const GOOGLE_SPREADSHEET_MIME_TYPE = "application/vnd.google-apps.spreadsheet";
-const MAX_EXPORT_RESPONSES = 10_000;
 
 interface GoogleDriveFile {
   id?: string;
@@ -50,36 +53,8 @@ export async function POST(
       );
     }
 
-    const project = await prisma.researchProject.findUnique({
-      where: { id: projectId },
-      select: { id: true, title: true, driveFolderId: true },
-    });
-    if (!project) {
-      return NextResponse.json({ error: "Project not found." }, { status: 404 });
-    }
-
-    const linkedStudies = await prisma.projectLinkedStudy.findMany({
-      where: { projectId, study: NON_FORM_STUDY_WHERE },
-      select: {
-        study: {
-          select: {
-            id: true,
-            title: true,
-            questions: {
-              select: { id: true, text: true, order: true },
-              orderBy: { order: "asc" },
-            },
-          },
-        },
-      },
-      orderBy: { createdAt: "asc" },
-    });
-    if (linkedStudies.length === 0) {
-      return NextResponse.json(
-        { error: "Link at least one data-collection study before exporting." },
-        { status: 400 }
-      );
-    }
+    const dataset = await loadProjectDataset(projectId);
+    const project = dataset.project;
 
     const savedFolder = await prisma.projectGoogleDriveFolder.findUnique({
         where: {
@@ -91,67 +66,7 @@ export async function POST(
         select: { driveFolderId: true },
     });
 
-    const studies = linkedStudies.map(({ study }) => study);
-    const questionColumns = studies.flatMap((study) =>
-      study.questions.map((question) => ({
-        ...question,
-        studyId: study.id,
-        studyTitle: study.title,
-      }))
-    );
-    const rows: string[][] = [[
-      "Study",
-      "Submission #",
-      "Submitted At",
-      ...questionColumns.map(
-        (question) =>
-          `${question.studyTitle} - Q${question.order + 1}: ${question.text}`
-      ),
-    ]];
-
-    let responseCount = 0;
-    for (const study of studies) {
-      const remaining = MAX_EXPORT_RESPONSES - responseCount;
-      const responses = await prisma.response.findMany({
-        where: { studyId: study.id },
-        orderBy: { submittedAt: "asc" },
-        take: remaining + 1,
-        select: {
-          submittedAt: true,
-          answers: {
-            select: { questionId: true, textValue: true, numberValue: true },
-          },
-        },
-      });
-      if (responses.length > remaining) {
-        return NextResponse.json(
-          { error: `This export is limited to ${MAX_EXPORT_RESPONSES.toLocaleString()} responses.` },
-          { status: 413 }
-        );
-      }
-
-      for (const [index, response] of responses.entries()) {
-        const answerByQuestionId = new Map(
-          response.answers.map((answer) => [
-            answer.questionId,
-            answer.textValue ?? (
-              answer.numberValue === null ? "" : String(answer.numberValue)
-            ),
-          ])
-        );
-        rows.push([
-          study.title,
-          String(index + 1),
-          response.submittedAt.toISOString(),
-          ...questionColumns.map((question) =>
-            question.studyId === study.id
-              ? answerByQuestionId.get(question.id) || ""
-              : ""
-          ),
-        ]);
-      }
-      responseCount += responses.length;
-    }
+    const rows = toGoogleSheetRows(dataset);
 
     const google = createGoogleApiClient(auth.userId);
     const driveFolderId = await ensureProjectDriveFolder(
@@ -239,6 +154,12 @@ export async function POST(
     if (error instanceof GoogleIntegrationError) {
       return NextResponse.json(
         { error: error.message, code: error.code },
+        { status: error.statusCode }
+      );
+    }
+    if (error instanceof ProjectDatasetExportError) {
+      return NextResponse.json(
+        { error: error.message },
         { status: error.statusCode }
       );
     }

@@ -425,6 +425,7 @@ export const ModelName = {
   LedgerJournal: 'LedgerJournal',
   LedgerEntry: 'LedgerEntry',
   StudyPayment: 'StudyPayment',
+  PaymentReferenceClaim: 'PaymentReferenceClaim',
   CollectorFundingVerification: 'CollectorFundingVerification',
   VerifyEtWebhookEvent: 'VerifyEtWebhookEvent',
   CollectorPayout: 'CollectorPayout',
@@ -491,7 +492,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "googleWorkspaceConnection" | "orcidConnection" | "zoteroConnection" | "zoteroOAuthRequest" | "passwordResetToken" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectZoteroReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectGoogleDriveFolder" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
+    modelProps: "user" | "googleWorkspaceConnection" | "orcidConnection" | "zoteroConnection" | "zoteroOAuthRequest" | "passwordResetToken" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "paymentReferenceClaim" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectZoteroReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectGoogleDriveFolder" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2564,6 +2565,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.StudyPaymentCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.StudyPaymentCountAggregateOutputType> | number
+        }
+      }
+    }
+    PaymentReferenceClaim: {
+      payload: Prisma.$PaymentReferenceClaimPayload<ExtArgs>
+      fields: Prisma.PaymentReferenceClaimFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PaymentReferenceClaimFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PaymentReferenceClaimFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload>
+        }
+        findFirst: {
+          args: Prisma.PaymentReferenceClaimFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PaymentReferenceClaimFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload>
+        }
+        findMany: {
+          args: Prisma.PaymentReferenceClaimFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload>[]
+        }
+        create: {
+          args: Prisma.PaymentReferenceClaimCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload>
+        }
+        createMany: {
+          args: Prisma.PaymentReferenceClaimCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PaymentReferenceClaimCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload>[]
+        }
+        delete: {
+          args: Prisma.PaymentReferenceClaimDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload>
+        }
+        update: {
+          args: Prisma.PaymentReferenceClaimUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload>
+        }
+        deleteMany: {
+          args: Prisma.PaymentReferenceClaimDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PaymentReferenceClaimUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PaymentReferenceClaimUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload>[]
+        }
+        upsert: {
+          args: Prisma.PaymentReferenceClaimUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentReferenceClaimPayload>
+        }
+        aggregate: {
+          args: Prisma.PaymentReferenceClaimAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePaymentReferenceClaim>
+        }
+        groupBy: {
+          args: Prisma.PaymentReferenceClaimGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaymentReferenceClaimGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PaymentReferenceClaimCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaymentReferenceClaimCountAggregateOutputType> | number
         }
       }
     }
@@ -6795,12 +6870,25 @@ export const StudyPaymentScalarFieldEnum = {
   currency: 'currency',
   txRef: 'txRef',
   chapaRef: 'chapaRef',
+  paymentProvider: 'paymentProvider',
+  paymentReference: 'paymentReference',
+  verifyEtRequestId: 'verifyEtRequestId',
+  failureReason: 'failureReason',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type StudyPaymentScalarFieldEnum = (typeof StudyPaymentScalarFieldEnum)[keyof typeof StudyPaymentScalarFieldEnum]
+
+
+export const PaymentReferenceClaimScalarFieldEnum = {
+  reference: 'reference',
+  source: 'source',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentReferenceClaimScalarFieldEnum = (typeof PaymentReferenceClaimScalarFieldEnum)[keyof typeof PaymentReferenceClaimScalarFieldEnum]
 
 
 export const CollectorFundingVerificationScalarFieldEnum = {
@@ -8390,6 +8478,7 @@ export type GlobalOmitConfig = {
   ledgerJournal?: Prisma.LedgerJournalOmit
   ledgerEntry?: Prisma.LedgerEntryOmit
   studyPayment?: Prisma.StudyPaymentOmit
+  paymentReferenceClaim?: Prisma.PaymentReferenceClaimOmit
   collectorFundingVerification?: Prisma.CollectorFundingVerificationOmit
   verifyEtWebhookEvent?: Prisma.VerifyEtWebhookEventOmit
   collectorPayout?: Prisma.CollectorPayoutOmit

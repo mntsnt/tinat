@@ -63,6 +63,22 @@ Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to the existing web OAuth clie
 
 Exported spreadsheets contain linked study names, question text, submission timestamps, and answer values. Exports omit account IDs and respondent codes, but free-text answers may identify participants. Researchers must follow study consent, ethics approval, and institutional rules before exporting.
 
+### Stata dataset export
+
+The project Datasets section can export a Stata 14+ version 118 `.dta` file or a ZIP containing the dataset, a starter `analysis.do`, and a variable-name map. Export generation runs on the server using the `@irbisadm/statfmt` and `archiver` npm dependencies; it requires neither a Stata server license nor cloud OAuth. The optional direct-load command uses a project-scoped, 15-minute signed token. Keep `AUTH_SECRET` private and configured on the server. As with other exports, free-text responses may identify participants.
+
+### R and RStudio dataset export
+
+The project Datasets section can export an `.rds` dataset and a Quarto report template with publication-ready starter figures. The server uses Python 3 and the pure-Python `rdata` package; install it in the runtime environment with `python -m pip install -r requirements-r-export.txt`. Set `R_EXPORT_PYTHON` only when the Python executable is not available as `python` (Windows) or `python3` (Linux/macOS). Rendering the report requires R, Quarto, and the R packages listed in the template; PDF output may additionally require a LaTeX installation. Neither an R license nor cloud OAuth is required on Tinat.
+
+### Telebirr payments
+
+New researcher study funding and collector-budget deposits use Telebirr transaction references verified by Verify.et. Participant withdrawal requests accept Telebirr numbers only; collector payouts are recorded against each collector's registered Telebirr phone number. Existing historical bank withdrawal records remain available to administrators for processing.
+
+Configure `TELEBIRR_RECIPIENT_NAME` and `TELEBIRR_RECIPIENT_NUMBER` as private server environment variables, alongside `VERIFY_ET_API_KEY` and `VERIFY_ET_WEBHOOK_SECRET`. Configure Verify.et's webhook to call `https://tinat.et/api/webhooks/verify-et` in production. Do not commit the recipient values or expose them through `NEXT_PUBLIC_` variables. The recipient details are returned only to an authenticated owner of the relevant study. Apply the Telebirr payment migration with the deployment's normal Prisma migration process before deploying.
+
+Cash payments remain disabled by default. Enable `CASH_PAYMENTS_ENABLED` only after the required legal approval is complete and `LEGAL_APPROVAL_REF` is set; production startup rejects enabling real-money flows without that approval reference. Chapa is no longer used to initialize new study-funding checkouts.
+
 ### Optional ORCID and Zotero connections
 
 ORCID linking uses the ORCID authorization-code flow with only the `/authenticate` scope. Tinat stores the verified ORCID iD, not the ORCID access token. Register exact callbacks with the relevant ORCID client:
@@ -139,7 +155,7 @@ Platform email notifications use the existing branded SMTP service. Configure `S
 
 The application emails `iammintesnot@gmail.com` about new registrations, public study publications, moderation reports, and participant or field-collector payout requests and status changes. Researchers receive one-time progress emails when a study reaches 25%, 50%, 75%, and 100% of its response target.
 
-Verified participants receive a daily digest only when their latest platform consent record opts into relevant-study emails. The GitHub Actions workflow runs at 06:00 UTC. Configure the repository Actions secrets `TINAT_APP_URL` (the production base URL) and `CRON_SECRET`, and set the same `CRON_SECRET` in the application environment. The workflow can also be started manually from the Actions tab.
+Verified participants receive a weekly digest only when their latest platform consent record opts into relevant-study emails. The GitHub Actions workflow runs every Monday at 06:00 UTC and includes newly published studies since the previous successful digest. Configure the repository Actions secrets `TINAT_APP_URL` (the production base URL) and `CRON_SECRET`, and set the same `CRON_SECRET` in the application environment. These must be repository-level Actions secrets unless the workflow job explicitly uses an environment. SMTP credentials belong in the application hosting environment, not GitHub; without them delivery is simulated and the digest is marked failed. The workflow can also be started manually from the Actions tab.
 
 ## Contributing
 

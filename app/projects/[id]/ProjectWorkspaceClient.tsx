@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import type { DragEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   FolderKanban,
@@ -216,6 +217,12 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
   const [isExportingSheets, setIsExportingSheets] = useState(false);
   const [spreadsheetUrl, setSpreadsheetUrl] = useState<string | null>(null);
   const [sheetsExportError, setSheetsExportError] = useState<string | null>(null);
+  const [isExportingStata, setIsExportingStata] = useState(false);
+  const [stataExportError, setStataExportError] = useState<string | null>(null);
+  const [stataDirectCommand, setStataDirectCommand] = useState<string | null>(null);
+  const [stataCommandCopied, setStataCommandCopied] = useState(false);
+  const [isExportingR, setIsExportingR] = useState(false);
+  const [rExportError, setRExportError] = useState<string | null>(null);
 
   // Active Tab
   const [activeTab, setActiveTab] = useState<
@@ -556,6 +563,102 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       );
     } finally {
       setIsExportingSheets(false);
+    }
+  }
+
+  async function exportDatasetForStata() {
+    setIsExportingStata(true);
+    setStataExportError(null);
+    setStataDirectCommand(null);
+    setStataCommandCopied(false);
+    try {
+      const response = await fetch(`/api/projects/${projectId}/export/stata`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          format: "zip",
+          includeDirectLoadCommand: true,
+        }),
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Could not export the dataset for Stata.");
+      }
+
+      const directCommand = response.headers.get(
+        "X-Stata-Direct-Load-Command"
+      );
+      if (!directCommand) {
+        throw new Error("The direct-load command could not be generated.");
+      }
+
+      const blob = await response.blob();
+      const downloadUrl = window.URL.createObjectURL(blob);
+      const downloadLink = document.createElement("a");
+      const disposition = response.headers.get("Content-Disposition") || "";
+      const fileName = disposition.match(/filename="([^"]+)"/i)?.[1];
+      downloadLink.href = downloadUrl;
+      downloadLink.download = fileName || "tinat-stata.zip";
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(() => window.URL.revokeObjectURL(downloadUrl), 1000);
+      setStataDirectCommand(directCommand);
+    } catch (exportError) {
+      setStataExportError(
+        exportError instanceof Error
+          ? exportError.message
+          : "Could not export the dataset for Stata."
+      );
+    } finally {
+      setIsExportingStata(false);
+    }
+  }
+
+  async function copyStataDirectCommand() {
+    if (!stataDirectCommand) return;
+    setStataExportError(null);
+    try {
+      await navigator.clipboard.writeText(stataDirectCommand);
+      setStataCommandCopied(true);
+    } catch {
+      setStataExportError(
+        "Could not copy the Stata command. Select and copy it instead."
+      );
+    }
+  }
+
+  async function exportDatasetForR() {
+    setIsExportingR(true);
+    setRExportError(null);
+    try {
+      const response = await fetch(`/api/projects/${projectId}/export/r`, {
+        method: "POST",
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Could not export the dataset for R.");
+      }
+
+      const blob = await response.blob();
+      const downloadUrl = window.URL.createObjectURL(blob);
+      const downloadLink = document.createElement("a");
+      const disposition = response.headers.get("Content-Disposition") || "";
+      const fileName = disposition.match(/filename="([^"]+)"/i)?.[1];
+      downloadLink.href = downloadUrl;
+      downloadLink.download = fileName || "tinat-r.zip";
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(() => window.URL.revokeObjectURL(downloadUrl), 1000);
+    } catch (exportError) {
+      setRExportError(
+        exportError instanceof Error
+          ? exportError.message
+          : "Could not export the dataset for R."
+      );
+    } finally {
+      setIsExportingR(false);
     }
   }
 
@@ -2184,51 +2287,155 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             </div>
 
             {activeTab === "studies" && auth?.canAccessHealthData && (
-              <section className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-foreground">Google Sheets dataset export</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Export linked study responses to a spreadsheet in your Google Drive.
-                  </p>
-                  {sheetsExportError && (
-                    <p role="alert" className="mt-2 text-xs text-destructive">
-                      {sheetsExportError}
+              <div className="grid gap-3 md:grid-cols-2">
+                <section className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold text-foreground">Google Sheets dataset export</h3>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Export linked study responses to a spreadsheet in your Google Drive.
                     </p>
-                  )}
-                  {spreadsheetUrl && (
-                    <a
-                      href={spreadsheetUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-                    >
-                      Open exported spreadsheet <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                </div>
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  {googleDriveConnected === "connected" ? (
+                    {sheetsExportError && (
+                      <p role="alert" className="mt-2 text-xs text-destructive">
+                        {sheetsExportError}
+                      </p>
+                    )}
+                    {spreadsheetUrl && (
+                      <a
+                        href={spreadsheetUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                      >
+                        Open exported spreadsheet <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    {googleDriveConnected === "connected" ? (
+                      <button
+                        type="button"
+                        onClick={exportDatasetToSheets}
+                        disabled={isExportingSheets || !project.linkedStudies?.length}
+                        className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        {isExportingSheets ? "Exporting..." : "Export dataset to Google Sheets"}
+                      </button>
+                    ) : googleDriveConnected === "checking" ? (
+                      <span className="text-xs text-muted-foreground">Checking Google connection...</span>
+                    ) : (
+                      <a
+                        href={`/api/integrations/google/connect?projectId=${encodeURIComponent(projectId)}`}
+                        className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+                      >
+                        Connect Google Drive
+                      </a>
+                    )}
+                  </div>
+                </section>
+
+                <section className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-3">
+                      <Image
+                        src="/logos/stata-logo.png"
+                        alt=""
+                        width={512}
+                        height={512}
+                        className="h-9 w-[72px] shrink-0 rounded object-cover"
+                      />
+                      <h3 className="text-sm font-semibold text-foreground">
+                        Stata dataset export
+                      </h3>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Download a Stata 14+ dataset, starter analysis script, and variable map.
+                      No Stata license or Google connection is needed on Tinat.
+                    </p>
+                    {stataExportError && (
+                      <p role="alert" className="mt-2 text-xs text-destructive">
+                        {stataExportError}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
-                      onClick={exportDatasetToSheets}
-                      disabled={isExportingSheets || !project.linkedStudies?.length}
+                      onClick={exportDatasetForStata}
+                      disabled={isExportingStata || !project.linkedStudies?.length}
                       className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Download className="h-3.5 w-3.5" />
-                      {isExportingSheets ? "Exporting..." : "Export dataset to Google Sheets"}
+                      {isExportingStata
+                        ? "Preparing Stata export..."
+                        : "Export for Stata (.dta + .do)"}
                     </button>
-                  ) : googleDriveConnected === "checking" ? (
-                    <span className="text-xs text-muted-foreground">Checking Google connection...</span>
-                  ) : (
-                    <a
-                      href={`/api/integrations/google/connect?projectId=${encodeURIComponent(projectId)}`}
-                      className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
-                    >
-                      Connect Google Drive
-                    </a>
+                  </div>
+                  {stataDirectCommand && (
+                    <div className="space-y-2 border-t border-border pt-3">
+                      <p className="text-xs text-muted-foreground">
+                        Direct-load link expires in 15 minutes.
+                      </p>
+                      <div className="flex items-start gap-2">
+                        <code className="min-w-0 flex-1 break-all rounded bg-muted p-2 text-xs text-foreground">
+                          {stataDirectCommand}
+                        </code>
+                        <button
+                          type="button"
+                          onClick={() => void copyStataDirectCommand()}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border px-2 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
+                        >
+                          {stataCommandCopied ? (
+                            <Check className="h-3.5 w-3.5" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                          {stataCommandCopied ? "Copied" : "Copy command"}
+                        </button>
+                      </div>
+                    </div>
                   )}
-                </div>
-              </section>
+                </section>
+
+                <section className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-3">
+                      <Image
+                        src="/logos/r-logo.png"
+                        alt=""
+                        width={724}
+                        height={561}
+                        className="h-10 w-12 shrink-0 object-contain"
+                      />
+                      <h3 className="text-sm font-semibold text-foreground">
+                        R / RStudio dataset export
+                      </h3>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Download a labelled R dataset, Quarto report, variable map, and
+                      publication-ready starter figure.
+                    </p>
+                    {rExportError && (
+                      <p role="alert" className="mt-2 text-xs text-destructive">
+                        {rExportError}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={exportDatasetForR}
+                      disabled={isExportingR || !project.linkedStudies?.length}
+                      className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      {isExportingR
+                        ? "Preparing R export..."
+                        : "Export for R / RStudio (.rds + .qmd)"}
+                    </button>
+                  </div>
+                </section>
+              </div>
             )}
 
             {activeTab === "records" && (

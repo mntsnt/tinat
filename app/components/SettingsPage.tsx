@@ -293,7 +293,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
             { id: "security", label: "Security", icon: ShieldCheck },
             { id: "appearance", label: "Appearance", icon: Palette },
             ...(user.role === "RESEARCHER"
-              ? [{ id: "integrations", label: "Research integrations", icon: Link2 }]
+              ? [{ id: "integrations", label: "Apps", icon: Link2 }]
               : []),
             ...(user.faydaVerified !== undefined
               ? [{ id: "verification", label: "Verification", icon: CheckCircle }]

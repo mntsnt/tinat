@@ -6,6 +6,7 @@ import { z } from "zod";
 import { sendCollectorInvitationEmail } from "@/lib/emailService";
 import { getBaseUrl } from "@/lib/getRedirectUri";
 import { calculateCollectorBudgetCents } from "@/lib/payments/collectorCompensation";
+import { getTelebirrRecipient } from "@/lib/payments/telebirr";
 import { FEATURES } from "@/lib/config/features";
 
 const inviteCollectorSchema = z.object({
@@ -152,7 +153,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         payRateCents: study.collectorPayRateCents,
         budgetCents: collectorBudgetCents,
         paymentsEnabled: FEATURES.CASH_PAYMENTS_ENABLED &&
-          Boolean(process.env.VERIFY_ET_API_KEY),
+          Boolean(process.env.VERIFY_ET_API_KEY) &&
+          Boolean(getTelebirrRecipient()),
+        paymentRecipient: getTelebirrRecipient(),
         payments: fundingPayments,
         payouts: payoutRecords,
       },

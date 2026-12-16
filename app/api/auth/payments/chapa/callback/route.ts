@@ -58,6 +58,7 @@ export async function GET(request: Request) {
     const payment = await prisma.studyPayment.findUnique({
       where: {
         txRef,
+        paymentProvider: "CHAPA",
       },
     });
 

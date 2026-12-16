@@ -3,6 +3,10 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendPlatformNotificationEmail } from "@/lib/emailService";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import {
+  digestWindowStartFromDescription,
+  formatDigestActivity,
+} from "@/lib/email/digestWindow";
 import { SITE_URL } from "@/lib/siteUrl";
 
 const DIGEST_CLAIM_TIMEOUT_MS = 5 * 60 * 1000;
@@ -79,10 +83,13 @@ async function sendDigestToParticipant(userId: string): Promise<"sent" | "failed
       return null;
     }
 
-    const defaultWindowStart = pending
-      ? new Date(pending.createdAt.getTime() - 24 * 60 * 60 * 1000)
-      : new Date(Date.now() - 24 * 60 * 60 * 1000);
-    const windowStart = latestSent?.createdAt || defaultWindowStart;
+    const windowStart =
+      latestSent?.createdAt ||
+      digestWindowStartFromDescription(pending?.description) ||
+      new Date(
+        (pending?.createdAt.getTime() ?? Date.now()) -
+          7 * 24 * 60 * 60 * 1000,
+      );
     const publicationEvents = await tx.activityLog.findMany({
       where: {
         action: "PUBLIC_STUDY_PUBLISHED",
@@ -124,14 +131,22 @@ async function sendDigestToParticipant(userId: string): Promise<"sent" | "failed
           where: { id: pending.id },
           data: {
             action: "PUBLIC_STUDY_DIGEST_PENDING",
-            description: `Daily public study digest queued with ${studies.length} studies.`,
+            description: formatDigestActivity(
+              "Scheduled public study digest queued",
+              studies.length,
+              windowStart,
+            ),
           },
         })
       : await tx.activityLog.create({
           data: {
             userId,
             action: "PUBLIC_STUDY_DIGEST_PENDING",
-            description: `Daily public study digest queued with ${studies.length} studies.`,
+            description: formatDigestActivity(
+              "Scheduled public study digest queued",
+              studies.length,
+              windowStart,
+            ),
             resourceType: "PublicStudyDigest",
           },
         });
@@ -141,6 +156,7 @@ async function sendDigestToParticipant(userId: string): Promise<"sent" | "failed
       recipientEmail: recipient.email,
       markerId: marker.id,
       studies,
+      windowStart,
     };
   });
 
@@ -167,9 +183,13 @@ async function sendDigestToParticipant(userId: string): Promise<"sent" | "failed
         action: result.success
           ? "PUBLIC_STUDY_DIGEST_SENT"
           : "PUBLIC_STUDY_DIGEST_FAILED",
-        description: result.success
-          ? `Daily public study digest sent with ${claim.studies.length} studies.`
-          : `Daily public study digest delivery failed for ${claim.studies.length} studies.`,
+        description: formatDigestActivity(
+          result.success
+            ? "Scheduled public study digest sent"
+            : "Scheduled public study digest delivery failed",
+          claim.studies.length,
+          claim.windowStart,
+        ),
       },
     });
 
@@ -179,7 +199,11 @@ async function sendDigestToParticipant(userId: string): Promise<"sent" | "failed
       where: { id: claim.markerId },
       data: {
         action: "PUBLIC_STUDY_DIGEST_FAILED",
-        description: "Daily public study digest delivery failed.",
+        description: formatDigestActivity(
+          "Scheduled public study digest delivery failed",
+          claim.studies.length,
+          claim.windowStart,
+        ),
       },
     });
     throw error;
@@ -189,7 +213,7 @@ async function sendDigestToParticipant(userId: string): Promise<"sent" | "failed
 export async function POST(request: Request) {
   if (!process.env.CRON_SECRET) {
     return NextResponse.json(
-      { error: "Daily digest scheduling is not configured." },
+      { error: "Study digest scheduling is not configured." },
       { status: 503 },
     );
   }
@@ -228,7 +252,7 @@ export async function POST(request: Request) {
               return await sendDigestToParticipant(id);
             } catch (error) {
               console.error(
-                `[Daily study digest] Failed to process participant ${id}.`,
+                `[Study digest] Failed to process participant ${id}.`,
                 error,
               );
               return "failed" as const;
@@ -247,11 +271,14 @@ export async function POST(request: Request) {
       if (participants.length < PARTICIPANT_BATCH_SIZE) break;
     }
 
-    return NextResponse.json({ success: true, sent, failed, skipped });
-  } catch (error) {
-    console.error("[Daily study digest] Job failed.", error);
     return NextResponse.json(
-      { error: "Daily study digest job failed.", sent, failed, skipped },
+      { success: failed === 0, sent, failed, skipped },
+      { status: failed === 0 ? 200 : 502 },
+    );
+  } catch (error) {
+    console.error("[Study digest] Job failed.", error);
+    return NextResponse.json(
+      { error: "Study digest job failed.", sent, failed, skipped },
       { status: 500 },
     );
   }

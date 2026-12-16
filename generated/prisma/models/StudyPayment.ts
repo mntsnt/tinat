@@ -42,6 +42,10 @@ export type StudyPaymentMinAggregateOutputType = {
   currency: string | null
   txRef: string | null
   chapaRef: string | null
+  paymentProvider: string | null
+  paymentReference: string | null
+  verifyEtRequestId: string | null
+  failureReason: string | null
   status: $Enums.PaymentStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -55,6 +59,10 @@ export type StudyPaymentMaxAggregateOutputType = {
   currency: string | null
   txRef: string | null
   chapaRef: string | null
+  paymentProvider: string | null
+  paymentReference: string | null
+  verifyEtRequestId: string | null
+  failureReason: string | null
   status: $Enums.PaymentStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -68,6 +76,10 @@ export type StudyPaymentCountAggregateOutputType = {
   currency: number
   txRef: number
   chapaRef: number
+  paymentProvider: number
+  paymentReference: number
+  verifyEtRequestId: number
+  failureReason: number
   status: number
   createdAt: number
   updatedAt: number
@@ -91,6 +103,10 @@ export type StudyPaymentMinAggregateInputType = {
   currency?: true
   txRef?: true
   chapaRef?: true
+  paymentProvider?: true
+  paymentReference?: true
+  verifyEtRequestId?: true
+  failureReason?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -104,6 +120,10 @@ export type StudyPaymentMaxAggregateInputType = {
   currency?: true
   txRef?: true
   chapaRef?: true
+  paymentProvider?: true
+  paymentReference?: true
+  verifyEtRequestId?: true
+  failureReason?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -117,6 +137,10 @@ export type StudyPaymentCountAggregateInputType = {
   currency?: true
   txRef?: true
   chapaRef?: true
+  paymentProvider?: true
+  paymentReference?: true
+  verifyEtRequestId?: true
+  failureReason?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -217,6 +241,10 @@ export type StudyPaymentGroupByOutputType = {
   currency: string
   txRef: string
   chapaRef: string | null
+  paymentProvider: string
+  paymentReference: string | null
+  verifyEtRequestId: string | null
+  failureReason: string | null
   status: $Enums.PaymentStatus
   createdAt: Date
   updatedAt: Date
@@ -253,6 +281,10 @@ export type StudyPaymentWhereInput = {
   currency?: Prisma.StringFilter<"StudyPayment"> | string
   txRef?: Prisma.StringFilter<"StudyPayment"> | string
   chapaRef?: Prisma.StringNullableFilter<"StudyPayment"> | string | null
+  paymentProvider?: Prisma.StringFilter<"StudyPayment"> | string
+  paymentReference?: Prisma.StringNullableFilter<"StudyPayment"> | string | null
+  verifyEtRequestId?: Prisma.StringNullableFilter<"StudyPayment"> | string | null
+  failureReason?: Prisma.StringNullableFilter<"StudyPayment"> | string | null
   status?: Prisma.EnumPaymentStatusFilter<"StudyPayment"> | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFilter<"StudyPayment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StudyPayment"> | Date | string
@@ -268,6 +300,10 @@ export type StudyPaymentOrderByWithRelationInput = {
   currency?: Prisma.SortOrder
   txRef?: Prisma.SortOrder
   chapaRef?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentProvider?: Prisma.SortOrder
+  paymentReference?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifyEtRequestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  failureReason?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -278,6 +314,8 @@ export type StudyPaymentOrderByWithRelationInput = {
 export type StudyPaymentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   txRef?: string
+  paymentReference?: string
+  verifyEtRequestId?: string
   AND?: Prisma.StudyPaymentWhereInput | Prisma.StudyPaymentWhereInput[]
   OR?: Prisma.StudyPaymentWhereInput[]
   NOT?: Prisma.StudyPaymentWhereInput | Prisma.StudyPaymentWhereInput[]
@@ -286,12 +324,14 @@ export type StudyPaymentWhereUniqueInput = Prisma.AtLeast<{
   amount?: Prisma.FloatFilter<"StudyPayment"> | number
   currency?: Prisma.StringFilter<"StudyPayment"> | string
   chapaRef?: Prisma.StringNullableFilter<"StudyPayment"> | string | null
+  paymentProvider?: Prisma.StringFilter<"StudyPayment"> | string
+  failureReason?: Prisma.StringNullableFilter<"StudyPayment"> | string | null
   status?: Prisma.EnumPaymentStatusFilter<"StudyPayment"> | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFilter<"StudyPayment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StudyPayment"> | Date | string
   researcher?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   study?: Prisma.XOR<Prisma.StudyScalarRelationFilter, Prisma.StudyWhereInput>
-}, "id" | "txRef">
+}, "id" | "txRef" | "paymentReference" | "verifyEtRequestId">
 
 export type StudyPaymentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -301,6 +341,10 @@ export type StudyPaymentOrderByWithAggregationInput = {
   currency?: Prisma.SortOrder
   txRef?: Prisma.SortOrder
   chapaRef?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentProvider?: Prisma.SortOrder
+  paymentReference?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifyEtRequestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  failureReason?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -322,6 +366,10 @@ export type StudyPaymentScalarWhereWithAggregatesInput = {
   currency?: Prisma.StringWithAggregatesFilter<"StudyPayment"> | string
   txRef?: Prisma.StringWithAggregatesFilter<"StudyPayment"> | string
   chapaRef?: Prisma.StringNullableWithAggregatesFilter<"StudyPayment"> | string | null
+  paymentProvider?: Prisma.StringWithAggregatesFilter<"StudyPayment"> | string
+  paymentReference?: Prisma.StringNullableWithAggregatesFilter<"StudyPayment"> | string | null
+  verifyEtRequestId?: Prisma.StringNullableWithAggregatesFilter<"StudyPayment"> | string | null
+  failureReason?: Prisma.StringNullableWithAggregatesFilter<"StudyPayment"> | string | null
   status?: Prisma.EnumPaymentStatusWithAggregatesFilter<"StudyPayment"> | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StudyPayment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"StudyPayment"> | Date | string
@@ -333,6 +381,10 @@ export type StudyPaymentCreateInput = {
   currency?: string
   txRef: string
   chapaRef?: string | null
+  paymentProvider?: string
+  paymentReference?: string | null
+  verifyEtRequestId?: string | null
+  failureReason?: string | null
   status?: $Enums.PaymentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -348,6 +400,10 @@ export type StudyPaymentUncheckedCreateInput = {
   currency?: string
   txRef: string
   chapaRef?: string | null
+  paymentProvider?: string
+  paymentReference?: string | null
+  verifyEtRequestId?: string | null
+  failureReason?: string | null
   status?: $Enums.PaymentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -359,6 +415,10 @@ export type StudyPaymentUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
   chapaRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentProvider?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyEtRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -374,6 +434,10 @@ export type StudyPaymentUncheckedUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
   chapaRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentProvider?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyEtRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -387,6 +451,10 @@ export type StudyPaymentCreateManyInput = {
   currency?: string
   txRef: string
   chapaRef?: string | null
+  paymentProvider?: string
+  paymentReference?: string | null
+  verifyEtRequestId?: string | null
+  failureReason?: string | null
   status?: $Enums.PaymentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -398,6 +466,10 @@ export type StudyPaymentUpdateManyMutationInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
   chapaRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentProvider?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyEtRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,6 +483,10 @@ export type StudyPaymentUncheckedUpdateManyInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
   chapaRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentProvider?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyEtRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -434,6 +510,10 @@ export type StudyPaymentCountOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   txRef?: Prisma.SortOrder
   chapaRef?: Prisma.SortOrder
+  paymentProvider?: Prisma.SortOrder
+  paymentReference?: Prisma.SortOrder
+  verifyEtRequestId?: Prisma.SortOrder
+  failureReason?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -451,6 +531,10 @@ export type StudyPaymentMaxOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   txRef?: Prisma.SortOrder
   chapaRef?: Prisma.SortOrder
+  paymentProvider?: Prisma.SortOrder
+  paymentReference?: Prisma.SortOrder
+  verifyEtRequestId?: Prisma.SortOrder
+  failureReason?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -464,6 +548,10 @@ export type StudyPaymentMinOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   txRef?: Prisma.SortOrder
   chapaRef?: Prisma.SortOrder
+  paymentProvider?: Prisma.SortOrder
+  paymentReference?: Prisma.SortOrder
+  verifyEtRequestId?: Prisma.SortOrder
+  failureReason?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -575,6 +663,10 @@ export type StudyPaymentCreateWithoutResearcherInput = {
   currency?: string
   txRef: string
   chapaRef?: string | null
+  paymentProvider?: string
+  paymentReference?: string | null
+  verifyEtRequestId?: string | null
+  failureReason?: string | null
   status?: $Enums.PaymentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -588,6 +680,10 @@ export type StudyPaymentUncheckedCreateWithoutResearcherInput = {
   currency?: string
   txRef: string
   chapaRef?: string | null
+  paymentProvider?: string
+  paymentReference?: string | null
+  verifyEtRequestId?: string | null
+  failureReason?: string | null
   status?: $Enums.PaymentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -630,6 +726,10 @@ export type StudyPaymentScalarWhereInput = {
   currency?: Prisma.StringFilter<"StudyPayment"> | string
   txRef?: Prisma.StringFilter<"StudyPayment"> | string
   chapaRef?: Prisma.StringNullableFilter<"StudyPayment"> | string | null
+  paymentProvider?: Prisma.StringFilter<"StudyPayment"> | string
+  paymentReference?: Prisma.StringNullableFilter<"StudyPayment"> | string | null
+  verifyEtRequestId?: Prisma.StringNullableFilter<"StudyPayment"> | string | null
+  failureReason?: Prisma.StringNullableFilter<"StudyPayment"> | string | null
   status?: Prisma.EnumPaymentStatusFilter<"StudyPayment"> | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFilter<"StudyPayment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StudyPayment"> | Date | string
@@ -641,6 +741,10 @@ export type StudyPaymentCreateWithoutStudyInput = {
   currency?: string
   txRef: string
   chapaRef?: string | null
+  paymentProvider?: string
+  paymentReference?: string | null
+  verifyEtRequestId?: string | null
+  failureReason?: string | null
   status?: $Enums.PaymentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -654,6 +758,10 @@ export type StudyPaymentUncheckedCreateWithoutStudyInput = {
   currency?: string
   txRef: string
   chapaRef?: string | null
+  paymentProvider?: string
+  paymentReference?: string | null
+  verifyEtRequestId?: string | null
+  failureReason?: string | null
   status?: $Enums.PaymentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -692,6 +800,10 @@ export type StudyPaymentCreateManyResearcherInput = {
   currency?: string
   txRef: string
   chapaRef?: string | null
+  paymentProvider?: string
+  paymentReference?: string | null
+  verifyEtRequestId?: string | null
+  failureReason?: string | null
   status?: $Enums.PaymentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -703,6 +815,10 @@ export type StudyPaymentUpdateWithoutResearcherInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
   chapaRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentProvider?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyEtRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -716,6 +832,10 @@ export type StudyPaymentUncheckedUpdateWithoutResearcherInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
   chapaRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentProvider?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyEtRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -728,6 +848,10 @@ export type StudyPaymentUncheckedUpdateManyWithoutResearcherInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
   chapaRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentProvider?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyEtRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -740,6 +864,10 @@ export type StudyPaymentCreateManyStudyInput = {
   currency?: string
   txRef: string
   chapaRef?: string | null
+  paymentProvider?: string
+  paymentReference?: string | null
+  verifyEtRequestId?: string | null
+  failureReason?: string | null
   status?: $Enums.PaymentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -751,6 +879,10 @@ export type StudyPaymentUpdateWithoutStudyInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
   chapaRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentProvider?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyEtRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -764,6 +896,10 @@ export type StudyPaymentUncheckedUpdateWithoutStudyInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
   chapaRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentProvider?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyEtRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -776,6 +912,10 @@ export type StudyPaymentUncheckedUpdateManyWithoutStudyInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
   chapaRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentProvider?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyEtRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -791,6 +931,10 @@ export type StudyPaymentSelect<ExtArgs extends runtime.Types.Extensions.Internal
   currency?: boolean
   txRef?: boolean
   chapaRef?: boolean
+  paymentProvider?: boolean
+  paymentReference?: boolean
+  verifyEtRequestId?: boolean
+  failureReason?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -806,6 +950,10 @@ export type StudyPaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   currency?: boolean
   txRef?: boolean
   chapaRef?: boolean
+  paymentProvider?: boolean
+  paymentReference?: boolean
+  verifyEtRequestId?: boolean
+  failureReason?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -821,6 +969,10 @@ export type StudyPaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   currency?: boolean
   txRef?: boolean
   chapaRef?: boolean
+  paymentProvider?: boolean
+  paymentReference?: boolean
+  verifyEtRequestId?: boolean
+  failureReason?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -836,12 +988,16 @@ export type StudyPaymentSelectScalar = {
   currency?: boolean
   txRef?: boolean
   chapaRef?: boolean
+  paymentProvider?: boolean
+  paymentReference?: boolean
+  verifyEtRequestId?: boolean
+  failureReason?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type StudyPaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studyId" | "researcherId" | "amount" | "currency" | "txRef" | "chapaRef" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["studyPayment"]>
+export type StudyPaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studyId" | "researcherId" | "amount" | "currency" | "txRef" | "chapaRef" | "paymentProvider" | "paymentReference" | "verifyEtRequestId" | "failureReason" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["studyPayment"]>
 export type StudyPaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   researcher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   study?: boolean | Prisma.StudyDefaultArgs<ExtArgs>
@@ -869,6 +1025,10 @@ export type $StudyPaymentPayload<ExtArgs extends runtime.Types.Extensions.Intern
     currency: string
     txRef: string
     chapaRef: string | null
+    paymentProvider: string
+    paymentReference: string | null
+    verifyEtRequestId: string | null
+    failureReason: string | null
     status: $Enums.PaymentStatus
     createdAt: Date
     updatedAt: Date
@@ -1304,6 +1464,10 @@ export interface StudyPaymentFieldRefs {
   readonly currency: Prisma.FieldRef<"StudyPayment", 'String'>
   readonly txRef: Prisma.FieldRef<"StudyPayment", 'String'>
   readonly chapaRef: Prisma.FieldRef<"StudyPayment", 'String'>
+  readonly paymentProvider: Prisma.FieldRef<"StudyPayment", 'String'>
+  readonly paymentReference: Prisma.FieldRef<"StudyPayment", 'String'>
+  readonly verifyEtRequestId: Prisma.FieldRef<"StudyPayment", 'String'>
+  readonly failureReason: Prisma.FieldRef<"StudyPayment", 'String'>
   readonly status: Prisma.FieldRef<"StudyPayment", 'PaymentStatus'>
   readonly createdAt: Prisma.FieldRef<"StudyPayment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"StudyPayment", 'DateTime'>

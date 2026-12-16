@@ -875,6 +875,14 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     collector: [403],
     admin: [403]
   },
+  "GET /api/studies/[id]/fund": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200],
+    researcher_other: [403],
+    collector: [403],
+    admin: [200]
+  },
   "POST /api/studies/[id]/collector-funding": {
     anonymous: [401],
     participant: [403],
@@ -1855,6 +1863,30 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     collector: [403],
     admin: [200, 400, 401, 403, 404, 413, 500, 503]
   },
+  "POST /api/projects/[id]/export/stata": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200, 400, 401, 403, 404, 413, 500],
+    researcher_other: [403, 404],
+    collector: [403],
+    admin: [200, 400, 401, 403, 404, 413, 500]
+  },
+  "GET /api/projects/[id]/export/stata/direct": {
+    anonymous: [401],
+    participant: [401],
+    researcher_owner: [401],
+    researcher_other: [401],
+    collector: [401],
+    admin: [401]
+  },
+  "POST /api/projects/[id]/export/r": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200, 400, 401, 403, 404, 413, 500, 503],
+    researcher_other: [403, 404],
+    collector: [403],
+    admin: [200, 400, 401, 403, 404, 413, 500, 503]
+  },
   "POST /api/projects/[id]/literature/zotero": {
     anonymous: [401],
     participant: [403],
@@ -2071,6 +2103,7 @@ describe("Automated API Route Authorization Matrix (Deny by Default)", async () 
       { key: "GET /api/studies/[id]/collectors", path: `/api/studies/${sampleStudyId}/collectors`, method: "GET" },
       { key: "GET /api/studies/[id]/export", path: `/api/studies/${sampleStudyId}/export`, method: "GET" },
       { key: "POST /api/studies/[id]/fund", path: `/api/studies/${sampleStudyId}/fund`, method: "POST" },
+      { key: "GET /api/studies/[id]/fund", path: `/api/studies/${sampleStudyId}/fund`, method: "GET" },
       { key: "POST /api/auth/withdrawals", path: "/api/auth/withdrawals", method: "POST" },
       { key: "POST /api/cron/daily-study-digest", path: "/api/cron/daily-study-digest", method: "POST" },
       { key: "GET /api/collector/studies/[id]/sessions", path: `/api/collector/studies/${sampleStudyId}/sessions`, method: "GET" },

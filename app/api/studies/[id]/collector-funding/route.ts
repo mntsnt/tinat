@@ -4,21 +4,9 @@ import { requireStudyOwnerOrAdmin } from "@/lib/authGuard";
 import { FEATURES } from "@/lib/config/features";
 import { calculateCollectorBudgetCents } from "@/lib/payments/collectorCompensation";
 import { evaluateCollectorFundingResult } from "@/lib/payments/collectorFunding";
+import { getTelebirrRecipient, isTelebirrPaymentMethod } from "@/lib/payments/telebirr";
 import { submitVerifyEtCheck } from "@/lib/payments/verifyEt";
 import { prisma } from "@/lib/prisma";
-
-const supportedBanks = new Set([
-  "cbe",
-  "boa",
-  "telebirr",
-  "mpesa",
-  "cbebirr",
-  "dashen",
-  "awash",
-  "siinqee",
-  "kaafiebirr",
-  "coopayebirr",
-]);
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -39,8 +27,14 @@ export async function POST(request: Request, { params }: RouteContext) {
       { status: 503 }
     );
   }
+  if (!getTelebirrRecipient()) {
+    return NextResponse.json(
+      { error: "Telebirr payments are not configured on this server." },
+      { status: 503 }
+    );
+  }
 
-  let body: { bank?: unknown; reference?: unknown; accountSuffix?: unknown; phone?: unknown };
+  let body: { bank?: unknown; reference?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -49,21 +43,9 @@ export async function POST(request: Request, { params }: RouteContext) {
 
   const bank = typeof body.bank === "string" ? body.bank.trim().toLowerCase() : "";
   const reference = typeof body.reference === "string" ? body.reference.trim() : "";
-  const accountSuffix = typeof body.accountSuffix === "string" ? body.accountSuffix.trim() : "";
-  const phone = typeof body.phone === "string" ? body.phone.trim() : "";
-  if (!supportedBanks.has(bank) || !reference || reference.length > 255) {
+  if (!isTelebirrPaymentMethod(bank) || !reference || reference.length > 255) {
     return NextResponse.json(
-      { error: "Choose a supported bank and provide a valid transaction reference." },
-      { status: 400 }
-    );
-  }
-  if (
-    (bank === "boa" && !/^\d{5}$/.test(accountSuffix)) ||
-    (bank === "cbe" && accountSuffix && !/^\d{8}$/.test(accountSuffix)) ||
-    (bank === "cbebirr" && !/^(09\d{8}|2519\d{8})$/.test(phone))
-  ) {
-    return NextResponse.json(
-      { error: "Provide the required five-digit account suffix or valid CBE Birr phone number for this bank." },
+      { error: "Telebirr is the only supported payment method. Provide a valid transaction reference." },
       { status: 400 }
     );
   }
@@ -153,14 +135,19 @@ export async function POST(request: Request, { params }: RouteContext) {
     }
 
     try {
-      payment = await prisma.collectorFundingVerification.create({
-        data: {
-          studyId,
-          researcherId: auth.user.id,
-          bank,
-          transactionReference: reference,
-          expectedAmountCents,
-        },
+      payment = await prisma.$transaction(async (tx) => {
+        await tx.paymentReferenceClaim.create({
+          data: { reference, source: `collector-funding:${studyId}` },
+        });
+        return tx.collectorFundingVerification.create({
+          data: {
+            studyId,
+            researcherId: auth.user.id,
+            bank,
+            transactionReference: reference,
+            expectedAmountCents,
+          },
+        });
       });
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
@@ -192,8 +179,6 @@ export async function POST(request: Request, { params }: RouteContext) {
     verification = await submitVerifyEtCheck({
       bank,
       reference,
-      accountSuffix: accountSuffix || undefined,
-      phone: phone || undefined,
       idempotencyKey: `collector-funding-${payment.id}`,
     });
   } catch (error) {

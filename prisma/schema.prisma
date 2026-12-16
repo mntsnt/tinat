@@ -531,21 +531,31 @@ model LedgerEntry {
 }
 
 model StudyPayment {
-  id           String        @id @default(cuid())
-  studyId      String
-  researcherId String
-  amount       Float
-  currency     String        @default("ETB")
-  txRef        String        @unique
-  chapaRef     String?
-  status       PaymentStatus @default(PENDING)
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
-  researcher   User          @relation(fields: [researcherId], references: [id], onDelete: Cascade)
-  study        Study         @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  id                    String        @id @default(cuid())
+  studyId               String
+  researcherId          String
+  amount                Float
+  currency              String        @default("ETB")
+  txRef                 String        @unique
+  chapaRef              String?
+  paymentProvider       String        @default("CHAPA")
+  paymentReference      String?       @unique
+  verifyEtRequestId     String?       @unique
+  failureReason         String?
+  status                PaymentStatus @default(PENDING)
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  researcher            User          @relation(fields: [researcherId], references: [id], onDelete: Cascade)
+  study                 Study         @relation(fields: [studyId], references: [id], onDelete: Cascade)
 
   @@index([studyId])
   @@index([researcherId])
+}
+
+model PaymentReferenceClaim {
+  reference String   @id
+  source    String
+  createdAt DateTime @default(now())
 }
 
 model CollectorFundingVerification {

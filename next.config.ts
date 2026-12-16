@@ -37,6 +37,9 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   output: "standalone",
+  outputFileTracingIncludes: {
+    "/api/projects/[id]/export/r": ["./scripts/write_rds.py"],
+  },
   serverExternalPackages: ["fayda-decoder"],
   webpack: (config, { isServer }) => {
     if (!isServer) {

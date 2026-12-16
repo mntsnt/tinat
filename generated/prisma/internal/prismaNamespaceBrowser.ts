@@ -79,6 +79,7 @@ export const ModelName = {
   LedgerJournal: 'LedgerJournal',
   LedgerEntry: 'LedgerEntry',
   StudyPayment: 'StudyPayment',
+  PaymentReferenceClaim: 'PaymentReferenceClaim',
   CollectorFundingVerification: 'CollectorFundingVerification',
   VerifyEtWebhookEvent: 'VerifyEtWebhookEvent',
   CollectorPayout: 'CollectorPayout',
@@ -563,12 +564,25 @@ export const StudyPaymentScalarFieldEnum = {
   currency: 'currency',
   txRef: 'txRef',
   chapaRef: 'chapaRef',
+  paymentProvider: 'paymentProvider',
+  paymentReference: 'paymentReference',
+  verifyEtRequestId: 'verifyEtRequestId',
+  failureReason: 'failureReason',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type StudyPaymentScalarFieldEnum = (typeof StudyPaymentScalarFieldEnum)[keyof typeof StudyPaymentScalarFieldEnum]
+
+
+export const PaymentReferenceClaimScalarFieldEnum = {
+  reference: 'reference',
+  source: 'source',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentReferenceClaimScalarFieldEnum = (typeof PaymentReferenceClaimScalarFieldEnum)[keyof typeof PaymentReferenceClaimScalarFieldEnum]
 
 
 export const CollectorFundingVerificationScalarFieldEnum = {

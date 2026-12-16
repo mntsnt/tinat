@@ -62,6 +62,7 @@ interface CollectorFunding {
   payRateCents: number;
   budgetCents: number;
   paymentsEnabled: boolean;
+  paymentRecipient: { name: string; phone: string } | null;
   payments: Array<{
     id: string;
     bank: string;
@@ -93,10 +94,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
   const [collectorFunding, setCollectorFunding] = useState<CollectorFunding | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
-  const [fundingBank, setFundingBank] = useState("cbe");
   const [fundingReference, setFundingReference] = useState("");
-  const [fundingAccountSuffix, setFundingAccountSuffix] = useState("");
-  const [fundingPhone, setFundingPhone] = useState("");
   const [fundingLoading, setFundingLoading] = useState(false);
   const [fundingMessage, setFundingMessage] = useState<string | null>(null);
   const [payoutInputs, setPayoutInputs] = useState<Record<string, { amount: string; reference: string }>>({});
@@ -141,10 +139,8 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          bank: fundingBank,
+          bank: "telebirr",
           reference: fundingReference.trim(),
-          accountSuffix: fundingAccountSuffix.trim(),
-          phone: fundingPhone.trim(),
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -352,7 +348,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
               <div>
                 <p className="text-sm font-semibold text-foreground">Free (Volunteer) Field Collection</p>
                 <p className="text-xs text-muted-foreground">
-                  This study is configured for {collectorFunding.collectorsNeeded} volunteer field enumerator{collectorFunding.collectorsNeeded === 1 ? "" : "s"}. No bank deposit or verification required.
+                  This study is configured for {collectorFunding.collectorsNeeded} volunteer field enumerator{collectorFunding.collectorsNeeded === 1 ? "" : "s"}. No payment or verification is required.
                 </p>
               </div>
             </div>
@@ -394,26 +390,15 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
             ) : collectorFunding.paymentsEnabled ? (
               <form onSubmit={handleVerifyFunding} className="space-y-3">
                 <p className="text-sm text-muted-foreground">
-                  Transfer the exact amount to Tinat’s registered settlement account, then enter the transaction details for verification.
+                  Transfer the exact amount by Telebirr to the account below, then enter the transaction reference for verification.
                 </p>
-                <div className="grid gap-3 sm:grid-cols-[1fr_2fr_auto]">
-                  <select
-                    className="h-10 rounded-md border border-input bg-background px-3 text-sm"
-                    value={fundingBank}
-                    onChange={(e) => setFundingBank(e.target.value)}
-                    aria-label="Payment bank or wallet"
-                  >
-                    <option value="cbe">CBE</option>
-                    <option value="boa">Bank of Abyssinia</option>
-                    <option value="telebirr">Telebirr</option>
-                    <option value="mpesa">M-Pesa</option>
-                    <option value="cbebirr">CBE Birr</option>
-                    <option value="dashen">Dashen</option>
-                    <option value="awash">Awash</option>
-                    <option value="siinqee">Siinqee</option>
-                    <option value="kaafiebirr">Kaafi E-Birr</option>
-                    <option value="coopayebirr">Coopay E-Birr</option>
-                  </select>
+                {collectorFunding.paymentRecipient && (
+                  <div className="rounded-lg border border-border bg-muted/40 p-3 text-sm">
+                    <p className="font-medium text-foreground">{collectorFunding.paymentRecipient.name}</p>
+                    <p className="text-muted-foreground">Telebirr · {collectorFunding.paymentRecipient.phone}</p>
+                  </div>
+                )}
+                <div className="grid gap-3 sm:grid-cols-[2fr_auto]">
                   <Input
                     value={fundingReference}
                     onChange={(e) => setFundingReference(e.target.value)}
@@ -425,34 +410,6 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
                     {fundingLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Verify transfer"}
                   </Button>
                 </div>
-                {fundingBank === "boa" && (
-                  <Input
-                    inputMode="numeric"
-                    value={fundingAccountSuffix}
-                    onChange={(e) => setFundingAccountSuffix(e.target.value)}
-                    placeholder="Bank of Abyssinia 5-digit account suffix"
-                    maxLength={5}
-                    required
-                  />
-                )}
-                {fundingBank === "cbe" && (
-                  <Input
-                    inputMode="numeric"
-                    value={fundingAccountSuffix}
-                    onChange={(e) => setFundingAccountSuffix(e.target.value)}
-                    placeholder="Optional 8-digit suffix for legacy CBE FT references"
-                    maxLength={8}
-                  />
-                )}
-                {fundingBank === "cbebirr" && (
-                  <Input
-                    inputMode="tel"
-                    value={fundingPhone}
-                    onChange={(e) => setFundingPhone(e.target.value)}
-                    placeholder="CBE Birr phone number"
-                    required
-                  />
-                )}
                 {fundingMessage && <p role="status" className="text-sm text-muted-foreground">{fundingMessage}</p>}
                 {collectorFunding.payments.some((payment) => payment.status === "PENDING") && (
                   <Button type="button" variant="outline" size="sm" onClick={fetchCollectorData}>
@@ -766,6 +723,9 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
                         )}
                         {collectorFunding && collectorFunding.budgetCents > 0 && c.outstandingAmountCents > 0 && collectorFunding?.paymentsEnabled && (
                           <div className="mt-2 flex min-w-56 flex-col gap-2">
+                            <p className="text-[11px] text-muted-foreground">
+                              Telebirr payout to: {c.user.phone || "No phone number on profile"}
+                            </p>
                             <Input
                               type="number"
                               min="0.01"
@@ -798,7 +758,8 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
                               disabled={
                                 actionLoading === `payout_${c.userId}` ||
                                 !payoutInputs[c.userId]?.amount ||
-                                !payoutInputs[c.userId]?.reference?.trim()
+                                !payoutInputs[c.userId]?.reference?.trim() ||
+                                !c.user.phone
                               }
                               onClick={() => handleRecordPayout(c.userId)}
                             >

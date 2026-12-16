@@ -13,7 +13,6 @@ export default function WithdrawalForm({ balance }: Props) {
   const router = useRouter();
 
   const [amount, setAmount] = useState("");
-  const [method, setMethod] = useState("TELEBIRR");
   const [accountInfo, setAccountInfo] = useState("");
 
   const [error, setError] = useState("");
@@ -50,7 +49,7 @@ export default function WithdrawalForm({ balance }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           amount: withdrawalAmount,
-          method,
+          method: "TELEBIRR",
           accountInfo: accountInfo.trim(),
         }),
       });
@@ -112,29 +111,14 @@ export default function WithdrawalForm({ balance }: Props) {
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="method" className="block text-sm font-medium text-foreground">
-          Withdrawal method
-        </label>
-        <select
-          id="method"
-          value={method}
-          onChange={(e) => setMethod(e.target.value)}
-          disabled={loading}
-          className="flex h-10 w-full rounded-md border border-border bg-card px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <option value="TELEBIRR">Telebirr</option>
-          <option value="BANK">Bank Transfer</option>
-        </select>
-      </div>
-
-      <div className="space-y-1">
         <Input
           id="accountInfo"
-          label={method === "TELEBIRR" ? "Telebirr phone number" : "Bank account information"}
+          label="Telebirr phone number"
           type="text"
           value={accountInfo}
           onChange={(e) => setAccountInfo(e.target.value)}
-          placeholder={method === "TELEBIRR" ? "09XXXXXXXX" : "Bank name and account number"}
+          placeholder="09XXXXXXXX or 07XXXXXXXX"
+          inputMode="tel"
           maxLength={100}
           disabled={loading}
         />

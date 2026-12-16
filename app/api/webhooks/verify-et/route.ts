@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@/generated/prisma/client";
 import { evaluateCollectorFundingResult } from "@/lib/payments/collectorFunding";
+import {
+  applyStudyFundingVerification,
+  recordStudyFundingSuccess,
+} from "@/lib/payments/studyFunding";
 import { isValidVerifyEtSignature, type VerifyEtResult } from "@/lib/payments/verifyEt";
 import { prisma } from "@/lib/prisma";
 
@@ -57,16 +61,23 @@ export async function POST(request: Request) {
   }
   const requestId = event.requestId;
   const eventName = event.event;
+  const result = event.data;
 
-  const payment = await prisma.collectorFundingVerification.findUnique({
-    where: { verificationRequestId: requestId },
-    select: { id: true, expectedAmountCents: true },
-  });
-  if (!payment) {
+  const [collectorPayment, studyPayment] = await Promise.all([
+    prisma.collectorFundingVerification.findUnique({
+      where: { verificationRequestId: requestId },
+      select: { id: true, expectedAmountCents: true },
+    }),
+    prisma.studyPayment.findUnique({
+      where: { verifyEtRequestId: requestId },
+      select: { id: true },
+    }),
+  ]);
+  if (!collectorPayment && !studyPayment) {
     return NextResponse.json({ error: "Payment verification request is not registered yet." }, { status: 503 });
   }
 
-  const decision = evaluateCollectorFundingResult(event.data, payment.expectedAmountCents);
+  let studyFundingOutcome = null;
   try {
     await prisma.$transaction(async (tx) => {
       await tx.verifyEtWebhookEvent.create({
@@ -77,13 +88,25 @@ export async function POST(request: Request) {
         },
       });
 
-      await tx.collectorFundingVerification.update({
-        where: { id: payment.id },
-        data: {
-          ...decision,
-          verifiedAt: decision.status === "VERIFIED" ? new Date() : null,
-        },
-      });
+      if (collectorPayment) {
+        const decision = evaluateCollectorFundingResult(
+          result,
+          collectorPayment.expectedAmountCents
+        );
+        await tx.collectorFundingVerification.update({
+          where: { id: collectorPayment.id },
+          data: {
+            ...decision,
+            verifiedAt: decision.status === "VERIFIED" ? new Date() : null,
+          },
+        });
+      } else if (studyPayment) {
+        studyFundingOutcome = await applyStudyFundingVerification(
+          tx,
+          studyPayment.id,
+          result
+        );
+      }
     });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
@@ -93,5 +116,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Could not process payment verification." }, { status: 500 });
   }
 
+  await recordStudyFundingSuccess(studyFundingOutcome);
   return new NextResponse(null, { status: 204 });
 }

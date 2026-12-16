@@ -158,6 +158,11 @@ export type LedgerEntry = Prisma.LedgerEntryModel
  */
 export type StudyPayment = Prisma.StudyPaymentModel
 /**
+ * Model PaymentReferenceClaim
+ * 
+ */
+export type PaymentReferenceClaim = Prisma.PaymentReferenceClaimModel
+/**
  * Model CollectorFundingVerification
  * 
  */

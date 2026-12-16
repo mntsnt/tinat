@@ -1,22 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/prisma/client";
+import { normalizeTelebirrPhone } from "@/lib/payments/telebirr";
 
-/**
- * Normalizes and validates an Ethiopian mobile number for Telebirr payouts.
- * Accepts 09XXXXXXXX, 07XXXXXXXX, +2519XXXXXXXX, 2519XXXXXXXX, +2517XXXXXXXX, 2517XXXXXXXX.
- * Returns canonical 10-digit format (e.g. "0912345678") or null if invalid.
- */
-export function normalizeTelebirrNumber(input: unknown): string | null {
-  if (typeof input !== "string") return null;
-  const digits = input.replace(/[\s\-().+]/g, "");
-  if (/^0[79]\d{8}$/.test(digits)) {
-    return digits;
-  }
-  if (/^251[79]\d{8}$/.test(digits)) {
-    return `0${digits.slice(3)}`;
-  }
-  return null;
-}
+export const normalizeTelebirrNumber = normalizeTelebirrPhone;
 
 export interface StudyEtbBreakdown {
   studyId: string;

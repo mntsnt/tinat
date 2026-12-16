@@ -1,8 +1,8 @@
-name: Daily public study email digest
+name: Weekly public study email digest
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 jobs:
@@ -14,8 +14,14 @@ jobs:
           TINAT_APP_URL: ${{ secrets.TINAT_APP_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          test -n "$TINAT_APP_URL"
-          test -n "$CRON_SECRET"
+          if [ -z "$TINAT_APP_URL" ]; then
+            echo "::error::Repository Actions secret TINAT_APP_URL is missing."
+            exit 1
+          fi
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::Repository Actions secret CRON_SECRET is missing."
+            exit 1
+          fi
           curl --fail-with-body --silent --show-error \
             --request POST \
             --header "Authorization: Bearer $CRON_SECRET" \

@@ -6,11 +6,7 @@ import { logActivity } from "../../../../lib/activityLog";
 import { notifyPlatformAdminByEmail } from "@/lib/platformEmailNotifications";
 import { SITE_URL } from "@/lib/siteUrl";
 import { FEATURES, CREDITS_DISCLAIMER } from "../../../../lib/config/features";
-
-const ALLOWED_METHODS = [
-  "TELEBIRR",
-  "BANK",
-];
+import { normalizeTelebirrPhone } from "@/lib/payments/telebirr";
 
 export async function POST(request: Request) {
   try {
@@ -87,11 +83,10 @@ export async function POST(request: Request) {
     // 5. Validate withdrawal method
     // ---------------------------------------------
 
-    if (!ALLOWED_METHODS.includes(method)) {
+    if (method !== "TELEBIRR") {
       return NextResponse.json(
         {
-          error:
-            "Please select a valid withdrawal method.",
+          error: "Telebirr is the only supported withdrawal method.",
         },
         { status: 400 }
       );
@@ -117,6 +112,13 @@ export async function POST(request: Request) {
           error:
             "Account information is too long.",
         },
+        { status: 400 }
+      );
+    }
+    const telebirrPhone = normalizeTelebirrPhone(accountInfo);
+    if (!telebirrPhone) {
+      return NextResponse.json(
+        { error: "Enter a valid Ethiopian Telebirr number, such as 09XXXXXXXX, 07XXXXXXXX, or +2519XXXXXXXX." },
         { status: 400 }
       );
     }
@@ -177,7 +179,7 @@ export async function POST(request: Request) {
               userId: user.id,
               amount,
               method,
-              accountInfo,
+              accountInfo: telebirrPhone,
               status: "PENDING",
             },
           });

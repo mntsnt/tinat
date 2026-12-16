@@ -3,6 +3,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { requireStudyOwnerOrAdmin } from "@/lib/authGuard";
 import { FEATURES } from "@/lib/config/features";
 import { calculateCollectorBudgetCents, parseEtbCents } from "@/lib/payments/collectorCompensation";
+import { normalizeTelebirrPhone } from "@/lib/payments/telebirr";
 import { prisma } from "@/lib/prisma";
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -49,9 +50,12 @@ export async function POST(request: Request, { params }: RouteContext) {
 
       const assignment = await tx.studyDataCollector.findUnique({
         where: { studyId_userId: { studyId, userId: collectorUserId } },
-        select: { id: true },
+        include: { user: { select: { phone: true } } },
       });
       if (!assignment) throw new Error("COLLECTOR_NOT_ASSIGNED");
+      if (!normalizeTelebirrPhone(assignment.user.phone || "")) {
+        throw new Error("COLLECTOR_TELEBIRR_PHONE_MISSING");
+      }
 
       const budgetCents = calculateCollectorBudgetCents({
         collectorPayType: study.collectorPayType,
@@ -112,6 +116,12 @@ export async function POST(request: Request, { params }: RouteContext) {
     }
     if (error instanceof Error && error.message === "COLLECTOR_NOT_ASSIGNED") {
       return NextResponse.json({ error: "This user is not an assigned collector for this study." }, { status: 400 });
+    }
+    if (error instanceof Error && error.message === "COLLECTOR_TELEBIRR_PHONE_MISSING") {
+      return NextResponse.json(
+        { error: "This collector needs a valid Telebirr number on their profile before a payout can be recorded." },
+        { status: 400 }
+      );
     }
     if (error instanceof Error && error.message === "COLLECTOR_FUNDING_NOT_VERIFIED") {
       return NextResponse.json({ error: "Verify the collector budget before recording a payout." }, { status: 400 });

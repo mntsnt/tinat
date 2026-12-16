@@ -242,6 +242,13 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
 
           <StudyShareLink studyId={study.id} studyTitle={study.title} />
 
+          {study.status === "DRAFT" && study.budgetCredits > study.creditsPaid && (
+            <FundStudyButton
+              studyId={study.id}
+              amount={study.budgetCredits - study.creditsPaid}
+            />
+          )}
+
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,1fr)]">
         <section className="space-y-3">
           <h2 className="text-sm font-semibold text-foreground">Study status</h2>
