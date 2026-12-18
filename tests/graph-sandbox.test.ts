@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { disposeGraphSandbox, runPlotInSandbox } from "../lib/graphSandbox";
 
 test("runPlotInSandbox uses loadTimeoutMs while downloading runtime and timeoutMs once ready", async () => {
@@ -45,4 +47,13 @@ test("runPlotInSandbox uses loadTimeoutMs while downloading runtime and timeoutM
     (globalThis as { window?: unknown }).window = previousWindow;
     (globalThis as { Worker?: unknown }).Worker = previousWorker;
   }
+});
+
+test("pyodide worker returns top-level _tinat_image expression and stubs plt.show", () => {
+  const workerSource = fs.readFileSync(
+    path.join(process.cwd(), "public", "workers", "pyodide-worker.js"),
+    "utf8"
+  );
+  assert.match(workerSource, /\n_tinat_image\n`\);/);
+  assert.match(workerSource, /plt\.show = lambda/);
 });

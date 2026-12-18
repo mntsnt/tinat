@@ -44,7 +44,7 @@ async function runPlot(request) {
     }
 
     pyodide.runPython(
-      "import matplotlib; matplotlib.use('Agg', force=True); import matplotlib.pyplot as plt; plt.close('all')"
+      "import matplotlib; matplotlib.use('Agg', force=True); import matplotlib.pyplot as plt; plt.close('all'); plt.show = lambda *args, **kwargs: None"
     );
 
     const pythonCode = `
@@ -72,28 +72,41 @@ with contextlib.redirect_stdout(_tinat_stdout), contextlib.redirect_stderr(_tina
       return;
     }
 
+    // Must evaluate _tinat_image at top level (not inside an if/else statement)
+    // so pyodide.runPython returns the rendered image string instead of None.
     const image = pyodide.runPython(`
 import base64
 import io
 import matplotlib.pyplot as plt
 
-_tinat_figures = plt.get_fignums()
-if not _tinat_figures:
-    None
-else:
-    _tinat_figure = plt.gcf()
-    _tinat_empty = not _tinat_figure.axes or not any(axis.has_data() for axis in _tinat_figure.axes)
-    if _tinat_empty:
-        None
-    else:
+_tinat_image = None
+for _tinat_num in reversed(plt.get_fignums()):
+    _tinat_figure = plt.figure(_tinat_num)
+    _tinat_has_content = bool(
+        _tinat_figure.axes
+        and any(
+            axis.has_data()
+            or axis.lines
+            or axis.patches
+            or axis.collections
+            or axis.images
+            or axis.texts
+            or axis.tables
+            for axis in _tinat_figure.axes
+        )
+    )
+    if _tinat_has_content:
         _tinat_buffer = io.BytesIO()
         _tinat_save_options = {"format": "${format}", "bbox_inches": "tight"}
         ${format === "png" ? '_tinat_save_options["dpi"] = 150' : ""}
         _tinat_figure.savefig(_tinat_buffer, **_tinat_save_options)
-        "data:image/${format === "svg" ? "svg+xml" : "png"};base64," + base64.b64encode(_tinat_buffer.getvalue()).decode("ascii")
+        _tinat_image = "data:image/${format === "svg" ? "svg+xml" : "png"};base64," + base64.b64encode(_tinat_buffer.getvalue()).decode("ascii")
+        break
+
+_tinat_image
 `);
     const emptyPlot = !image;
-    self.postMessage({ id, image, emptyPlot, stdout, stderr });
+    self.postMessage({ id, image: image ?? null, emptyPlot, stdout, stderr });
   } catch (error) {
     self.postMessage({
       id,
