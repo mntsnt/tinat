@@ -321,9 +321,9 @@ function AskPanel() {
 
 function FormsPanel() {
   const responses = [
-    { label: "Anonymous response", time: "Today, 10:42 AM", status: "Complete" },
-    { label: "Anonymous response", time: "Today, 9:18 AM", status: "Complete" },
-    { label: "Anonymous response", time: "Yesterday, 4:06 PM", status: "Reviewed" },
+    { label: "Form submission", time: "Today, 10:42 AM", status: "Complete" },
+    { label: "Form submission", time: "Today, 9:18 AM", status: "Complete" },
+    { label: "Form submission", time: "Yesterday, 4:06 PM", status: "Reviewed" },
   ];
 
   return (

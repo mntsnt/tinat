@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-16T14:24:15.516Z<br />
+**Generated At:** 2026-12-18T13:14:45.173Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -152,7 +152,7 @@
 
 ---
 
-## 3. Web Application Page Routes (65 Pages)
+## 3. Web Application Page Routes (67 Pages)
 
 | Page Route | Relative Path |
 | :--- | :--- |
@@ -209,6 +209,8 @@
 | `/projects/invite/[token]` | `app/projects/invite/[token]/page.tsx` |
 | `/projects/new` | `app/projects/new/page.tsx` |
 | `/register` | `app/register/page.tsx` |
+| `/research-tools` | `app/research-tools/page.tsx` |
+| `/research-tools/graph-builder` | `app/research-tools/graph-builder/page.tsx` |
 | `/research-tools/sample-size-calculator` | `app/research-tools/sample-size-calculator/page.tsx` |
 | `/research-tools/statistical-calculator` | `app/research-tools/statistical-calculator/page.tsx` |
 | `/researcher` | `app/researcher/page.tsx` |
@@ -224,7 +226,7 @@
 
 ---
 
-## 4. API Route Handlers (158 Handlers)
+## 4. API Route Handlers (159 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -367,6 +369,7 @@
 | `/api/studies/[id]/export` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/route.ts` |
 | `/api/studies/[id]/export/excel` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/excel/route.ts` |
 | `/api/studies/[id]/export/r` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/r/route.ts` |
+| `/api/studies/[id]/export/spss` | `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/spss/route.ts` |
 | `/api/studies/[id]/export/stata` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/stata/route.ts` |
 | `/api/studies/[id]/fund` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/fund/route.ts` |
 | `/api/studies/[id]/like` | `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/like/route.ts` |

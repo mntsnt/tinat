@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Play, X, ExternalLink } from "lucide-react";
+import { Button } from "../ui/Button";
 
 const DEMO_VIDEO_ID = "T3CD-YTRSPo";
 const DEMO_WATCH_URL = `https://youtu.be/${DEMO_VIDEO_ID}`;
 const DEMO_EMBED_URL = `https://www.youtube.com/embed/${DEMO_VIDEO_ID}?autoplay=1&rel=0`;
 
 /**
- * Minimal text trigger in the Hero that opens a clean YouTube demo deck modal.
+ * Minimal Hero button that opens a clean YouTube demo deck modal.
  */
 export function ViewDemoButton() {
   const [open, setOpen] = useState(false);
@@ -35,14 +36,16 @@ export function ViewDemoButton() {
 
   return (
     <>
-      <button
+      <Button
         type="button"
+        variant="outline"
+        size="lg"
         onClick={() => setOpen(true)}
-        className="group inline-flex h-11 items-center justify-center gap-1.5 px-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="group h-11 w-full rounded-sm border-border bg-card px-5 text-sm font-semibold text-foreground hover:bg-muted sm:w-auto"
       >
-        <Play className="h-3.5 w-3.5 text-emerald-700 transition-transform group-hover:translate-x-0.5 dark:text-emerald-400" />
-        <span className="underline-offset-4 group-hover:underline">View demo</span>
-      </button>
+        <Play className="mr-2 h-3.5 w-3.5 text-emerald-700 transition-transform group-hover:translate-x-0.5 dark:text-emerald-400" />
+        <span>View Demo</span>
+      </Button>
 
       {open &&
         typeof document !== "undefined" &&
