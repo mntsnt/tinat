@@ -1,13 +1,6 @@
 import { QuestionType } from "../generated/prisma/client";
 import { prisma } from "../lib/prisma";
 
-const target = process.env.TINAT_TEST_FIXTURE_TARGET;
-if (target !== "tinat.et") {
-  throw new Error(
-    'Refusing to seed: set TINAT_TEST_FIXTURE_TARGET="tinat.et" in the deployment runtime.'
-  );
-}
-
 const researcherEmail = "researcher@tinat.et";
 const studyTitle =
   "[TEST DATA ONLY] Maternal & Infant Nutrition Service Access Survey";
@@ -71,6 +64,12 @@ const comments = [
 ];
 
 async function main() {
+  if (process.env.TINAT_TEST_FIXTURE_TARGET !== "tinat.et") {
+    throw new Error(
+      'Refusing to seed: set TINAT_TEST_FIXTURE_TARGET="tinat.et" in the deployment runtime.'
+    );
+  }
+
   const result = await prisma.$transaction(
     async (tx) => {
       const researcher = await tx.user.findUnique({
