@@ -1,0 +1,104 @@
+const PYODIDE_VERSION = "314.0.8";
+const PYODIDE_BASE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+
+let pyodidePromise;
+
+async function getPyodide() {
+  if (!pyodidePromise) {
+    self.postMessage({ type: "status", status: "loading" });
+    pyodidePromise = (async () => {
+      const { loadPyodide } = await import(`${PYODIDE_BASE_URL}pyodide.mjs`);
+      const pyodide = await loadPyodide({ indexURL: PYODIDE_BASE_URL });
+      await pyodide.loadPackage(["matplotlib", "pandas"]);
+      self.postMessage({ type: "status", status: "ready" });
+      return pyodide;
+    })().catch((error) => {
+      pyodidePromise = undefined;
+      throw error;
+    });
+  }
+
+  return pyodidePromise;
+}
+
+async function runPlot(request) {
+  const { id, code, csvText, format } = request;
+
+  try {
+    if (format !== "png" && format !== "svg") {
+      throw new Error("Unsupported chart format.");
+    }
+
+    const pyodide = await getPyodide();
+
+    if (csvText) {
+      pyodide.FS.writeFile("/dataset.csv", csvText);
+    } else if (pyodide.FS.analyzePath("/dataset.csv").exists) {
+      pyodide.FS.unlink("/dataset.csv");
+    }
+
+    await pyodide.loadPackagesFromImports(code);
+    pyodide.runPython(
+      "import matplotlib; matplotlib.use('Agg', force=True); import matplotlib.pyplot as plt; plt.close('all')"
+    );
+
+    const pythonCode = `
+import contextlib
+import io
+import traceback
+
+_tinat_stdout = io.StringIO()
+_tinat_stderr = io.StringIO()
+_tinat_error = ""
+with contextlib.redirect_stdout(_tinat_stdout), contextlib.redirect_stderr(_tinat_stderr):
+    try:
+        exec(compile(${JSON.stringify(code)}, "<researcher-script>", "exec"), {"__name__": "__main__"})
+    except BaseException:
+        _tinat_error = traceback.format_exc()
+`;
+    await pyodide.runPythonAsync(pythonCode);
+
+    const stdout = pyodide.runPython("_tinat_stdout.getvalue()");
+    const stderr = pyodide.runPython("_tinat_stderr.getvalue()");
+    const error = pyodide.runPython("_tinat_error");
+
+    if (error) {
+      self.postMessage({ id, error, stdout, stderr });
+      return;
+    }
+
+    const image = pyodide.runPython(`
+import base64
+import io
+import matplotlib.pyplot as plt
+
+_tinat_figures = plt.get_fignums()
+if not _tinat_figures:
+    None
+else:
+    _tinat_figure = plt.gcf()
+    _tinat_empty = not _tinat_figure.axes or not any(axis.has_data() for axis in _tinat_figure.axes)
+    if _tinat_empty:
+        None
+    else:
+        _tinat_buffer = io.BytesIO()
+        _tinat_save_options = {"format": "${format}", "bbox_inches": "tight"}
+        ${format === "png" ? '_tinat_save_options["dpi"] = 150' : ""}
+        _tinat_figure.savefig(_tinat_buffer, **_tinat_save_options)
+        "data:image/${format === "svg" ? "svg+xml" : "png"};base64," + base64.b64encode(_tinat_buffer.getvalue()).decode("ascii")
+`);
+    const emptyPlot = !image;
+    self.postMessage({ id, image, emptyPlot, stdout, stderr });
+  } catch (error) {
+    self.postMessage({
+      id,
+      error: error instanceof Error ? error.message : String(error),
+      stdout: "",
+      stderr: "",
+    });
+  }
+}
+
+self.addEventListener("message", (event) => {
+  void runPlot(event.data);
+});

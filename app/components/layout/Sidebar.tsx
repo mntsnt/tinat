@@ -268,6 +268,7 @@ export function Sidebar({
       ...links.filter(isResearcherToolLink),
       { title: "Sample Size Calculator", href: "/research-tools/sample-size-calculator", icon: <Calculator /> },
       { title: "Statistical Calculator", href: "/research-tools/statistical-calculator", icon: <ChartSpline /> },
+      { title: "Python Graph Builder", href: "/research-tools/graph-builder", icon: <ChartSpline /> },
     ];
     const primaryLinks = links.filter((link) => !isResearcherToolLink(link));
     const toolsNavigationId = mobile
