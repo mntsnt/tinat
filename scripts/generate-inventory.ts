@@ -27,6 +27,10 @@ interface ApiHandlerInfo {
 const ROOT_APP = path.resolve(__dirname, "..");
 const ROOT_PROJECT = path.resolve(ROOT_APP, "..");
 
+function compareAscii(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 function parseSchemaPrisma(): { models: ModelInfo[]; enums: EnumInfo[] } {
   const schemaPath = path.join(ROOT_APP, "prisma", "schema.prisma");
   const content = fs.readFileSync(schemaPath, "utf8");
@@ -82,8 +86,8 @@ function parseSchemaPrisma(): { models: ModelInfo[]; enums: EnumInfo[] } {
     });
   }
 
-  models.sort((a, b) => a.name.localeCompare(b.name));
-  enums.sort((a, b) => a.name.localeCompare(b.name));
+  models.sort((a, b) => compareAscii(a.name, b.name));
+  enums.sort((a, b) => compareAscii(a.name, b.name));
 
   return { models, enums };
 }
@@ -109,7 +113,7 @@ function findPageRoutes(): PageRouteInfo[] {
   }
 
   walk(appDir);
-  pages.sort((a, b) => a.route.localeCompare(b.route));
+  pages.sort((a, b) => compareAscii(a.route, b.route));
   return pages;
 }
 
@@ -173,7 +177,7 @@ function findApiHandlers(): ApiHandlerInfo[] {
   }
 
   walk(apiDir);
-  handlers.sort((a, b) => a.path.localeCompare(b.path));
+  handlers.sort((a, b) => compareAscii(a.path, b.path));
   return handlers;
 }
 
@@ -198,6 +202,16 @@ function getVersions(): Record<string, string> {
     const mobilePkg = JSON.parse(fs.readFileSync(mobilePkgPath, "utf8"));
     expoVersion = mobilePkg.dependencies?.expo || "N/A";
     reactNativeVersion = mobilePkg.dependencies?.["react-native"] || "N/A";
+  } else {
+    // In single-repo CI checkouts, sibling ../apps/admin-mobile is absent; preserve committed versions.
+    const existingInventoryPath = path.join(ROOT_APP, "docs", "inventory.md");
+    if (fs.existsSync(existingInventoryPath)) {
+      const existing = fs.readFileSync(existingInventoryPath, "utf8");
+      const expoMatch = existing.match(/\|\s*\*\*Expo SDK\*\*\s*\|[^|]+\|\s*`([^`]+)`\s*\|/);
+      const rnMatch = existing.match(/\|\s*\*\*React Native\*\*\s*\|[^|]+\|\s*`([^`]+)`\s*\|/);
+      if (expoMatch) expoVersion = expoMatch[1];
+      if (rnMatch) reactNativeVersion = rnMatch[1];
+    }
   }
 
   return {
@@ -295,10 +309,10 @@ if (require.main === module) {
       console.error("[ERROR] docs/inventory.md does not exist. Run 'npm run inventory:generate'.");
       process.exit(1);
     }
-    const current = fs.readFileSync(outputPath, "utf8");
+    const current = fs.readFileSync(outputPath, "utf8").replace(/\r\n/g, "\n");
     // Strip timestamps for comparison
     const cleanCurrent = current.replace(/\*\*Generated At:\*\* [^\n]+/, "");
-    const cleanGenerated = generated.replace(/\*\*Generated At:\*\* [^\n]+/, "");
+    const cleanGenerated = generated.replace(/\r\n/g, "\n").replace(/\*\*Generated At:\*\* [^\n]+/, "");
 
     if (cleanCurrent !== cleanGenerated) {
       console.error("[ERROR] Documentation drift detected in docs/inventory.md! Run 'npm run inventory:generate' to update.");

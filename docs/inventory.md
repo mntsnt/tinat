@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-18T13:14:45.173Z<br />
+**Generated At:** 2026-12-18T13:36:00.378Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -69,16 +69,16 @@
 
 | Model Name | Field Count | Primary Key / Index Summary |
 | :--- | :--- | :--- |
+| `AIArtifact` | 9 | `id: String` |
+| `AIConversation` | 15 | `id: String` |
+| `AIMessage` | 8 | `id: String` |
+| `AIUsage` | 12 | `id: String` |
 | `AcademyCertificate` | 10 | `id: String` |
 | `AcademyNote` | 8 | `id: String` |
 | `AcademyProgress` | 10 | `id: String` |
 | `AcademyQuizAttempt` | 10 | `id: String` |
 | `ActivityLog` | 8 | `id: String` |
 | `AdminChatMessage` | 6 | `id: String` |
-| `AIArtifact` | 9 | `id: String` |
-| `AIConversation` | 15 | `id: String` |
-| `AIMessage` | 8 | `id: String` |
-| `AIUsage` | 12 | `id: String` |
 | `Answer` | 8 | `id: String` |
 | `AskProfile` | 14 | `id: String` |
 | `AskQuestion` | 15 | `id: String` |
