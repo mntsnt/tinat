@@ -24,6 +24,8 @@ const DASHBOARD_PREFIXES = [
   "/register",
   "/login",
   "/verify-email",
+  "/forgot-password",
+  "/reset-password",
 ];
 const FOOTER_PATHS = new Set([
   "/",
@@ -34,7 +36,6 @@ const FOOTER_PATHS = new Set([
   "/transparency",
   "/dpa",
   "/academy",
-  "/research-tools",
 ]);
 
 interface ClientShellProps {
