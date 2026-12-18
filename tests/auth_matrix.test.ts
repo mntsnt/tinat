@@ -891,6 +891,14 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     collector: [403],
     admin: [200]
   },
+  "POST /api/studies/[id]/export/spss": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [400],
+    researcher_other: [403],
+    collector: [403],
+    admin: [400]
+  },
   "POST /api/studies/[id]/fund": {
     anonymous: [401],
     participant: [403],
@@ -2129,6 +2137,7 @@ describe("Automated API Route Authorization Matrix (Deny by Default)", async () 
       { key: "GET /api/studies/[id]/export", path: `/api/studies/${sampleStudyId}/export`, method: "GET" },
       { key: "GET /api/studies/[id]/export/stata", path: `/api/studies/${sampleStudyId}/export/stata`, method: "GET" },
       { key: "GET /api/studies/[id]/export/r", path: `/api/studies/${sampleStudyId}/export/r`, method: "GET" },
+      { key: "POST /api/studies/[id]/export/spss", path: `/api/studies/${sampleStudyId}/export/spss`, method: "POST" },
       { key: "POST /api/studies/[id]/fund", path: `/api/studies/${sampleStudyId}/fund`, method: "POST" },
       { key: "GET /api/studies/[id]/fund", path: `/api/studies/${sampleStudyId}/fund`, method: "GET" },
       { key: "POST /api/auth/withdrawals", path: "/api/auth/withdrawals", method: "POST" },
