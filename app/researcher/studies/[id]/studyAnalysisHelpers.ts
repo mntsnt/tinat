@@ -50,6 +50,15 @@ export type RecodeRule =
       kind: "category_map";
       mapping: Record<string, string>;
       fallbackLabel: string;
+    }
+  | {
+      id: string;
+      name: string;
+      kind: "composite_score";
+      sourceQuestionIds: string[];
+      method: "sum" | "mean";
+      reverseQuestionIds: string[];
+      reverseRanges: Record<string, { min: number; max: number }>;
     };
 
 export type FilterOperator =
@@ -82,10 +91,85 @@ export interface AnalysisVariable {
 export interface ResponseQualityAudit {
   flaggedIds: Set<string>;
   missingRequiredIds: Set<string>;
+  missingCellsByQuestion: Map<string, number>;
+  missingCellsByResponseId: Map<
+    string,
+    Array<{ questionId: string; rowLabel?: string }>
+  >;
   duplicateSignatureIds: Set<string>;
   outlierResponseIds: Set<string>;
   reasonsByResponseId: Map<string, string[]>;
   outlierCountsByQuestion: Map<string, number>;
+}
+
+const MISSING_ANSWER_VALUES = new Set([
+  "PREFER_NOT_TO_ANSWER",
+  "__PREFER_NOT_TO_ANSWER__",
+]);
+
+function hasValue(value: unknown): boolean {
+  if (typeof value === "number") return Number.isFinite(value);
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    return Boolean(trimmed) && !MISSING_ANSWER_VALUES.has(trimmed);
+  }
+  if (Array.isArray(value)) return value.some(hasValue);
+  if (typeof value === "object" && value !== null) {
+    return Object.values(value).some(hasValue);
+  }
+  return value === true;
+}
+
+function parseAnswerValue(answer: AnswerData | undefined): unknown {
+  if (!answer) return null;
+  if (typeof answer.numberValue === "number" && Number.isFinite(answer.numberValue)) {
+    return answer.numberValue;
+  }
+  if (answer.selectedOptions?.length) return answer.selectedOptions;
+  if (answer.matrixAnswers !== undefined) return answer.matrixAnswers;
+  const text = answer.textValue?.trim();
+  if (!text) return null;
+  if (!text.startsWith("[") && !text.startsWith("{")) return text;
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return text;
+  }
+}
+
+export function hasAnswerValue(answer: AnswerData | undefined): boolean {
+  return hasValue(parseAnswerValue(answer));
+}
+
+export function getMissingCellsForQuestion(
+  response: ResponseItem,
+  question: QuestionData
+): Array<{ questionId: string; rowLabel?: string }> {
+  const answer = response.answers.find((item) => item.questionId === question.id);
+  if (
+    question.type === "MULTIPLE_CHOICE_GRID" ||
+    question.type === "CHECKBOX_GRID"
+  ) {
+    let grid: Record<string, unknown> = {};
+    const raw = answer?.matrixAnswers ?? answer?.textValue;
+    if (typeof raw === "string") {
+      try {
+        const parsed: unknown = JSON.parse(raw);
+        if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) {
+          grid = parsed as Record<string, unknown>;
+        }
+      } catch {
+        grid = {};
+      }
+    } else if (typeof raw === "object" && raw !== null && !Array.isArray(raw)) {
+      grid = raw as Record<string, unknown>;
+    }
+
+    return (question.rows || [])
+      .filter((row) => !hasValue(grid[row.value || row.id]))
+      .map((row) => ({ questionId: question.id, rowLabel: row.text }));
+  }
+  return hasAnswerValue(answer) ? [] : [{ questionId: question.id }];
 }
 
 /** Resolves a question option stored value/text to its canonical display text */
@@ -177,6 +261,16 @@ export function buildAnalysisVariables(
   });
 
   const recodedVars: AnalysisVariable[] = recodes.map((rule, idx) => {
+    if (rule.kind === "composite_score") {
+      return {
+        id: rule.id,
+        code: `D${idx + 1}`,
+        label: rule.name,
+        kind: "numeric",
+        isRecoded: true,
+        recodeRule: rule,
+      };
+    }
     const categories =
       rule.kind === "numeric_bins"
         ? rule.bins.map((b) => b.label)
@@ -207,6 +301,7 @@ export function resolveVariableCategoricalValue(
 ): string | null {
   if (variable.isRecoded && variable.recodeRule) {
     const rule = variable.recodeRule;
+    if (rule.kind === "composite_score") return null;
     const srcQ = questions.find((q) => q.id === rule.sourceQuestionId);
     const ans = response.answers.find((a) => a.questionId === rule.sourceQuestionId);
     if (!ans) return null;
@@ -236,7 +331,22 @@ export function resolveVariableNumericValue(
   response: ResponseItem,
   variable: AnalysisVariable
 ): number | null {
-  if (variable.isRecoded) return null;
+  if (variable.isRecoded) {
+    const rule = variable.recodeRule;
+    if (!rule || rule.kind !== "composite_score") return null;
+    const values = rule.sourceQuestionIds.map((questionId) => {
+      const answer = response.answers.find((item) => item.questionId === questionId);
+      const value = extractNumericValue(answer);
+      if (value === null) return null;
+      if (!rule.reverseQuestionIds.includes(questionId)) return value;
+      const range = rule.reverseRanges[questionId];
+      if (!range) return null;
+      return range.min + range.max - value;
+    });
+    if (values.some((value) => value === null)) return null;
+    const total = (values as number[]).reduce((sum, value) => sum + value, 0);
+    return rule.method === "mean" ? total / values.length : total;
+  }
   const ans = response.answers.find((a) => a.questionId === variable.id);
   return extractNumericValue(ans);
 }
@@ -304,6 +414,11 @@ export function auditResponseQuality(
 ): ResponseQualityAudit {
   const flaggedIds = new Set<string>();
   const missingRequiredIds = new Set<string>();
+  const missingCellsByQuestion = new Map<string, number>();
+  const missingCellsByResponseId = new Map<
+    string,
+    Array<{ questionId: string; rowLabel?: string }>
+  >();
   const duplicateSignatureIds = new Set<string>();
   const outlierResponseIds = new Set<string>();
   const reasonsByResponseId = new Map<string, string[]>();
@@ -317,21 +432,31 @@ export function auditResponseQuality(
     }
   };
 
-  // 1. Missing required questions
-  const requiredQuestions = questions.filter((q) => q.required !== false);
+  // 1. Missing cells, including individual grid rows
   responses.forEach((resp) => {
-    let missingCount = 0;
-    requiredQuestions.forEach((q) => {
-      const ans = resp.answers.find((a) => a.questionId === q.id);
-      const hasVal =
-        Boolean(ans?.textValue?.trim()) ||
-        (typeof ans?.numberValue === "number" && Number.isFinite(ans.numberValue)) ||
-        (Array.isArray(ans?.selectedOptions) && ans.selectedOptions.length > 0);
-      if (!hasVal) missingCount++;
+    const allMissingCells: Array<{ questionId: string; rowLabel?: string }> = [];
+    const missingRequiredCells: Array<{ questionId: string; rowLabel?: string }> = [];
+    questions.forEach((question) => {
+      const missingCells = getMissingCellsForQuestion(resp, question);
+      if (missingCells.length > 0) {
+        allMissingCells.push(...missingCells);
+        missingCellsByQuestion.set(
+          question.id,
+          (missingCellsByQuestion.get(question.id) || 0) + missingCells.length
+        );
+        if (question.required !== false) {
+          missingRequiredCells.push(...missingCells);
+        }
+      } else if (!missingCellsByQuestion.has(question.id)) {
+        missingCellsByQuestion.set(question.id, 0);
+      }
     });
-    if (missingCount > 0) {
+    if (allMissingCells.length > 0) {
+      missingCellsByResponseId.set(resp.id, allMissingCells);
+    }
+    if (missingRequiredCells.length > 0) {
       missingRequiredIds.add(resp.id);
-      addReason(resp.id, `${missingCount} missing required item(s)`);
+      addReason(resp.id, `${missingRequiredCells.length} missing required item(s)`);
     }
   });
 
@@ -387,6 +512,8 @@ export function auditResponseQuality(
   return {
     flaggedIds,
     missingRequiredIds,
+    missingCellsByQuestion,
+    missingCellsByResponseId,
     duplicateSignatureIds,
     outlierResponseIds,
     reasonsByResponseId,

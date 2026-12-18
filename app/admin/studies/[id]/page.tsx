@@ -9,6 +9,7 @@ import { AdminStudyStatusControls } from "./AdminStudyStatusControls";
 import { AdminEthicsReviewPanel } from "./AdminEthicsReviewPanel";
 import { AdminStudyAnnouncementDeck } from "./AdminStudyAnnouncementDeck";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -117,7 +118,10 @@ export default async function AdminStudyDetailPage({ params }: Props) {
           <CardContent className="space-y-4 text-sm">
             <div>
               <strong className="text-foreground block mb-1">Description:</strong>
-              <p className="text-muted-foreground">{study.description || "No description provided."}</p>
+              <StudyDescription
+                content={study.description || "No description provided."}
+                className="text-muted-foreground"
+              />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>

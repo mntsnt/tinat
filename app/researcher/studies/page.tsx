@@ -8,6 +8,7 @@ import { ButtonLink } from "../../components/ui/Button";
 import { BookOpen, FilePlus, ArrowRight } from "lucide-react";
 import { StudyBanner } from "../../components/studies/StudyBanner";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 
 export default async function ResearcherStudiesPage() {
   const session = await getSession();
@@ -104,9 +105,10 @@ export default async function ResearcherStudiesPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 pb-3">
-                <p className="mb-4 line-clamp-2 text-xs text-muted-foreground">
-                  {study.description || "No description provided."}
-                </p>
+                <StudyDescription
+                  content={study.description || "No description provided."}
+                  className="mb-4 max-h-10 overflow-hidden text-xs text-muted-foreground"
+                />
                 <div className="flex items-center justify-between gap-3 text-xs">
                   <span className="text-muted-foreground">{study._count.questions} questions</span>
                   <span className="font-medium text-foreground">

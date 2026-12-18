@@ -21,6 +21,7 @@ import { ThemeToggle } from "../../../components/ThemeToggle";
 import { DashboardNotificationBell } from "../../../components/layout/DashboardNotificationBell";
 import { StudyDetailSidebar } from "./StudyDetailSidebar";
 import { isTinatFormRecord } from "@/lib/forms/classification";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -225,7 +226,10 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                 </p>
               )}
               {study.description && (
-                <p className="text-sm leading-6 text-muted-foreground">{study.description}</p>
+                <StudyDescription
+                  content={study.description}
+                  className="text-sm text-muted-foreground"
+                />
               )}
             </section>
           )}
@@ -287,7 +291,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
           <div>
             <h2 className="text-sm font-semibold text-foreground">Export data</h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Download de-identified responses for analysis.
+              Download the full de-identified dataset, or clean the analysis cohort before exporting an SPSS file.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -303,6 +307,12 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
             <a href={`/api/studies/${study.id}/export/r`} className={getButtonClasses("outline", "sm")}>
               Export R / RStudio
             </a>
+            <Link
+              href={`/researcher/studies/${study.id}?view=visualizations`}
+              className={getButtonClasses("outline", "sm")}
+            >
+              Clean &amp; Export SPSS
+            </Link>
             <PrintableQuestionnaireButton
               studyTitle={study.title}
               studyCategory={study.category}
@@ -403,6 +413,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
           {totalResponses > 0 ? (
             <div className="mb-6">
               <DataVisualizationStudio
+                studyId={study.id}
                 studyTitle={study.title}
                 questions={study.questions}
                 responses={study.responses}

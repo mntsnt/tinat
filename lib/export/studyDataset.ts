@@ -27,6 +27,18 @@ interface StudyExportData {
   responses: StudyExportResponse[];
 }
 
+export interface StudyOperationalizedScore {
+  name: string;
+  sourceQuestionIds: string[];
+  method: "sum" | "mean";
+  reverseQuestionIds: string[];
+}
+
+export interface StudyAnalysisDatasetOptions {
+  includedResponseIds?: string[];
+  operationalizedScores?: StudyOperationalizedScore[];
+}
+
 function answerValue(
   answer: StudyExportResponse["answers"][number]
 ): string | number | null {
@@ -62,13 +74,128 @@ function questionDataType(
 export function createStudyAnalysisDataset(
   study: Pick<StudyExportData, "id" | "title" | "objective">,
   questions: ProjectDatasetQuestion[],
-  responses: StudyExportResponse[]
+  responses: StudyExportResponse[],
+  options: Pick<StudyAnalysisDatasetOptions, "operationalizedScores"> = {}
 ): StudyDataset {
+  const operationalizedScores = options.operationalizedScores || [];
+  if (operationalizedScores.length > 50) {
+    throw new ResearchDatasetExportError(
+      "An export can include at most 50 operationalized variables.",
+      400
+    );
+  }
+
+  const questionById = new Map(questions.map((question) => [question.id, question]));
+  const derivedQuestions = operationalizedScores.map((score, index) => {
+    const name = score.name.trim();
+    const sourceIds = [...new Set(score.sourceQuestionIds)];
+    if (
+      !name ||
+      name.length > 80 ||
+      sourceIds.length < 2 ||
+      sourceIds.length !== score.sourceQuestionIds.length ||
+      !["sum", "mean"].includes(score.method)
+    ) {
+      throw new ResearchDatasetExportError(
+        "An operationalized score has an invalid name, method, or set of source questions.",
+        400
+      );
+    }
+
+    const sourceQuestions = sourceIds.map((id) => questionById.get(id));
+    if (
+      sourceQuestions.some(
+        (question) =>
+          !question ||
+          (question.type !== "NUMBER" && question.type !== "LINEAR_SCALE")
+      )
+    ) {
+      throw new ResearchDatasetExportError(
+        "Operationalized scores can only use numeric or linear-scale questions from this study.",
+        400
+      );
+    }
+    if (
+      sourceQuestions.some(
+        (question) =>
+          question !== undefined &&
+          /\bage\b|how old|year of birth/i.test(question.text)
+      )
+    ) {
+      throw new ResearchDatasetExportError(
+        "Age questions cannot be used to create exported scores because exports apply age banding.",
+        400
+      );
+    }
+
+    const reverseIds = [...new Set(score.reverseQuestionIds)];
+    if (
+      reverseIds.length !== score.reverseQuestionIds.length ||
+      reverseIds.some(
+        (id) =>
+          !sourceIds.includes(id) ||
+          questionById.get(id)?.type !== "LINEAR_SCALE"
+      )
+    ) {
+      throw new ResearchDatasetExportError(
+        "Only selected linear-scale items can be reverse-coded.",
+        400
+      );
+    }
+
+    return {
+      id: `operationalized_${index + 1}`,
+      studyId: study.id,
+      studyTitle: study.title,
+      text: name,
+      order: questions.length + index,
+      type: "NUMBER",
+      options: [],
+      rows: [],
+      scaleMin: null,
+      scaleMinLabel: null,
+      scaleMax: null,
+      scaleMaxLabel: null,
+      sourceQuestionIds: sourceIds,
+      reverseQuestionIds: reverseIds,
+      method: score.method,
+    };
+  });
+
   const normalizedResponses = responses.map((response) => {
     const answers: Record<string, string | number | null> = {};
     for (const answer of response.answers) {
       answers[answer.questionId] = answerValue(answer);
     }
+
+    for (const [index, score] of operationalizedScores.entries()) {
+      const derivedQuestion = derivedQuestions[index];
+      const values = derivedQuestion.sourceQuestionIds.map((questionId) => {
+        const rawValue = answers[questionId];
+        const numericValue =
+          typeof rawValue === "number"
+            ? rawValue
+            : typeof rawValue === "string" && rawValue.trim()
+              ? Number(rawValue)
+              : Number.NaN;
+        if (!Number.isFinite(numericValue)) return null;
+        if (!derivedQuestion.reverseQuestionIds.includes(questionId)) {
+          return numericValue;
+        }
+        const source = questionById.get(questionId)!;
+        const minimum = source.scaleMin ?? 1;
+        const maximum = source.scaleMax ?? 5;
+        return minimum + maximum - numericValue;
+      });
+      if (values.every((value): value is number => value !== null)) {
+        const total = values.reduce((sum, value) => sum + value, 0);
+        answers[derivedQuestion.id] =
+          score.method === "mean" ? total / values.length : total;
+      } else {
+        answers[derivedQuestion.id] = null;
+      }
+    }
+
     return {
       id: response.id,
       respondentCode: response.respondentCode,
@@ -76,7 +203,7 @@ export function createStudyAnalysisDataset(
       answers,
     };
   });
-  const analysisQuestions = questions.map((question) => {
+  const analysisQuestions = [...questions, ...derivedQuestions].map((question) => {
     if (
       !["SINGLE_CHOICE", "DROPDOWN", "YES_NO"].includes(question.type)
     ) {
@@ -133,7 +260,10 @@ export function createStudyAnalysisDataset(
   ];
 
   const rows = deidentified.rows.map((row) =>
-    deidentified.headers.map((header) => row[header] ?? null)
+    deidentified.headers.map((header) => {
+      const value = row[header];
+      return value === undefined || value === "" ? null : value;
+    })
   );
 
   return {
@@ -146,8 +276,18 @@ export function createStudyAnalysisDataset(
 }
 
 export async function loadStudyAnalysisDataset(
-  studyId: string
+  studyId: string,
+  options: StudyAnalysisDatasetOptions = {}
 ): Promise<StudyDataset> {
+  if (
+    options.includedResponseIds &&
+    options.includedResponseIds.length > MAX_RESEARCH_EXPORT_RESPONSES
+  ) {
+    throw new ResearchDatasetExportError(
+      `This export is limited to ${MAX_RESEARCH_EXPORT_RESPONSES.toLocaleString()} responses.`,
+      413
+    );
+  }
   const study = await prisma.study.findUnique({
     where: { id: studyId },
     select: {
@@ -176,6 +316,9 @@ export async function loadStudyAnalysisDataset(
         orderBy: { order: "asc" },
       },
       responses: {
+        ...(options.includedResponseIds
+          ? { where: { id: { in: options.includedResponseIds } } }
+          : {}),
         select: {
           id: true,
           respondentCode: true,
@@ -207,7 +350,7 @@ export async function loadStudyAnalysisDataset(
     })
   );
 
-  return createStudyAnalysisDataset(study, questions, study.responses);
+  return createStudyAnalysisDataset(study, questions, study.responses, options);
 }
 
 export function studyExportSlug(title: string): string {

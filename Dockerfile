@@ -26,11 +26,12 @@ RUN apt-get update \
 
 COPY requirements-r-export.txt ./
 RUN /opt/venv/bin/python -m pip install --no-cache-dir -r requirements-r-export.txt \
-    && /opt/venv/bin/python -c "import numpy, pandas, rdata"
+    && /opt/venv/bin/python -c "import numpy, pandas, pyreadstat, rdata"
 
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 COPY --from=builder --chown=node:node /app/scripts/write_rds.py ./scripts/write_rds.py
+COPY --from=builder --chown=node:node /app/scripts/write_spss.py ./scripts/write_spss.py
 RUN chown -R node:node /app/.next
 
 USER node

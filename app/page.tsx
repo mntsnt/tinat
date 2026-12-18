@@ -25,6 +25,7 @@ import { HEALTH_CATEGORIES } from "@/lib/healthCategories";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { LandingFaq } from "./components/landing/LandingFaq";
 import { LandingProductShowcase } from "./components/landing/LandingProductShowcase";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import {
   FadeIn,
   StaggerContainer,
@@ -211,9 +212,10 @@ export default async function Home() {
                         <p className="text-base font-semibold leading-snug text-foreground">
                           {featuredStudy.title}
                         </p>
-                        <p className="text-xs text-muted-foreground mt-2 line-clamp-2 leading-relaxed">
-                          {featuredStudy.objective || featuredStudy.description || "Healthcare research study collecting participant responses on Tinat."}
-                        </p>
+                        <StudyDescription
+                          content={featuredStudy.objective || featuredStudy.description || "Healthcare research study collecting participant responses on Tinat."}
+                          className="mt-2 max-h-10 overflow-hidden text-xs text-muted-foreground"
+                        />
                       </div>
 
                       <div className="grid grid-cols-3 gap-3">

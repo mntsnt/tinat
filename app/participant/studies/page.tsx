@@ -12,6 +12,7 @@ import { StudyBanner } from "../../components/studies/StudyBanner";
 import { BecomeCollectorButton } from "../../components/studies/BecomeCollectorButton";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import type { Prisma } from "@/generated/prisma/client";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 
 export default async function StudyDiscoveryPage({
   searchParams,
@@ -330,14 +331,16 @@ export default async function StudyDiscoveryPage({
                 <CardContent className="flex-1 space-y-3 pb-4">
                   {study.objective ? (
                     <div className="rounded-md bg-muted/40 p-2.5">
-                      <p className="text-xs text-foreground/80 italic leading-relaxed line-clamp-3 break-words">
-                        &quot;{study.objective}&quot;
-                      </p>
+                      <StudyDescription
+                        content={`"${study.objective}"`}
+                        className="max-h-14 overflow-hidden text-xs italic text-foreground/80"
+                      />
                     </div>
                   ) : (
-                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed break-words">
-                      {study.description || "No description provided."}
-                    </p>
+                    <StudyDescription
+                      content={study.description || "No description provided."}
+                      className="max-h-14 overflow-hidden text-xs text-muted-foreground"
+                    />
                   )}
 
                   <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-muted-foreground pt-1">

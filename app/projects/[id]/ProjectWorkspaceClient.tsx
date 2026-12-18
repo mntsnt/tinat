@@ -60,6 +60,7 @@ import { ProjectSettingsTab } from "./ProjectSettingsTab";
 import { useConfirm } from "@/app/components/ui/ConfirmDialog";
 import { AIRequestProgress } from "@/app/components/ui/AIRequestProgress";
 import { TinatLogo } from "@/app/components/ui/TinatLogo";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { AVAILABLE_MODELS, getAIModel, type AIModelId } from "@/lib/ai/models";
 
 interface ProjectWorkspaceClientProps {
@@ -2753,9 +2754,10 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       </span>
                     </div>
 
-                    <p className="text-muted-foreground line-clamp-2 mb-4">
-                      {ls.study.description || "Tinat participant data collection study"}
-                    </p>
+                    <StudyDescription
+                      content={ls.study.description || "Tinat participant data collection study"}
+                      className="mb-4 max-h-10 overflow-hidden text-sm text-muted-foreground"
+                    />
 
                     <div className="grid grid-cols-2 gap-3 p-3 rounded-md bg-slate-50 dark:bg-slate-800/40 text-center mb-3">
                       <div>

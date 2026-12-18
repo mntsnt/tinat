@@ -45,6 +45,7 @@ import {
 export type { QuestionData, AnswerData, ResponseItem };
 
 interface DataVisualizationStudioProps {
+  studyId: string;
   studyTitle: string;
   questions: QuestionData[];
   responses: ResponseItem[];
@@ -327,12 +328,13 @@ function ResponseVolumeChart({ data }: { data: Array<{ date: string; count: numb
 }
 
 export function DataVisualizationStudio({
+  studyId,
   studyTitle,
   questions,
   responses,
   participantTarget = 50,
 }: DataVisualizationStudioProps) {
-  const { success: toastSuccess } = useToast();
+  const { success: toastSuccess, error: toastError } = useToast();
   const [activeTab, setActiveTab] = useState<
     "charts" | "table1" | "contingency" | "groups" | "regression" | "simulation"
   >("charts");
@@ -346,7 +348,9 @@ export function DataVisualizationStudio({
   const [showFilterBuilder, setShowFilterBuilder] = useState(false);
 
   const [excludeFlagged, setExcludeFlagged] = useState(false);
+  const [excludeIncomplete, setExcludeIncomplete] = useState(false);
   const [manualExcludedIds, setManualExcludedIds] = useState<Set<string>>(new Set());
+  const [spssExporting, setSpssExporting] = useState(false);
 
   const [recodes, setRecodes] = useState<RecodeRule[]>([]);
   const [showRecoder, setShowRecoder] = useState(false);
@@ -355,6 +359,10 @@ export function DataVisualizationStudio({
   const [recodeCutoff, setRecodeCutoff] = useState<string>("25");
   const [recodeBinsSpec, setRecodeBinsSpec] = useState<string>("<25, 25-44, >=45");
   const [recodePositiveCats, setRecodePositiveCats] = useState<string[]>([]);
+  const [operationalizationMode, setOperationalizationMode] = useState<"recode" | "score">("recode");
+  const [scoreQuestionIds, setScoreQuestionIds] = useState<string[]>([]);
+  const [reverseScoreQuestionIds, setReverseScoreQuestionIds] = useState<string[]>([]);
+  const [scoreMethod, setScoreMethod] = useState<"sum" | "mean">("mean");
 
   const variables = useMemo(
     () => buildAnalysisVariables(questions, recodes),
@@ -387,6 +395,7 @@ export function DataVisualizationStudio({
   const filteredResponses = useMemo(() => {
     return responses.filter((resp) => {
       if (manualExcludedIds.has(resp.id)) return false;
+      if (excludeIncomplete && qualityAudit.missingRequiredIds.has(resp.id)) return false;
       if (excludeFlagged && qualityAudit.flaggedIds.has(resp.id)) return false;
 
       if (filterQuestionId && filterValue) {
@@ -419,6 +428,7 @@ export function DataVisualizationStudio({
   }, [
     responses,
     manualExcludedIds,
+    excludeIncomplete,
     excludeFlagged,
     qualityAudit,
     filterQuestionId,
@@ -934,6 +944,133 @@ export function DataVisualizationStudio({
     toastSuccess("Derived variable created", "Now available in Table 1, Cross-Tabs, Group Tests, and Logistic Regression.");
   };
 
+  const handleCreateCompositeScore = () => {
+    const selectedIds = [...new Set(scoreQuestionIds)];
+    if (recodeName.trim().length === 0 || selectedIds.length < 2) {
+      toastError("Choose a name and at least two numeric questions to build a score.");
+      return;
+    }
+    if (selectedIds.length > 20) {
+      toastError("A score can use at most 20 source questions.");
+      return;
+    }
+    if (recodes.filter((rule) => rule.kind === "composite_score").length >= 50) {
+      toastError("A study can include at most 50 operationalized score variables.");
+      return;
+    }
+
+    const selectedQuestions = selectedIds.map((id) =>
+      questions.find((question) => question.id === id)
+    );
+    if (
+      selectedQuestions.some(
+        (question) =>
+          !question ||
+          (question.type !== "NUMBER" && question.type !== "LINEAR_SCALE")
+      )
+    ) {
+      toastError("Composite scores can only use numeric or linear-scale questions.");
+      return;
+    }
+
+    const validReverseIds = reverseScoreQuestionIds.filter((id) =>
+      selectedQuestions.some(
+        (question) => question?.id === id && question.type === "LINEAR_SCALE"
+      )
+    );
+    const reverseRanges = Object.fromEntries(
+      selectedQuestions
+        .filter(
+          (question): question is QuestionData =>
+            Boolean(question && validReverseIds.includes(question.id))
+        )
+        .map((question) => [
+          question.id,
+          { min: question.scaleMin ?? 1, max: question.scaleMax ?? 5 },
+        ])
+    );
+
+    const newRule: RecodeRule = {
+      id: `score_${Date.now()}`,
+      name: recodeName.trim(),
+      kind: "composite_score",
+      sourceQuestionIds: selectedIds,
+      method: scoreMethod,
+      reverseQuestionIds: validReverseIds,
+      reverseRanges,
+    };
+    setRecodes((prev) => [...prev, newRule]);
+    setRecodeName("");
+    setScoreQuestionIds([]);
+    setReverseScoreQuestionIds([]);
+    setShowRecoder(false);
+    toastSuccess(
+      "Operationalized score created",
+      "The score is available in Table 1, group tests, regression, and SPSS export. It is missing if any source item is unanswered."
+    );
+  };
+
+  const handleExportSpss = async () => {
+    if (filteredResponses.length === 0) {
+      toastError("No responses in the current analysis cohort to export.");
+      return;
+    }
+
+    setSpssExporting(true);
+    try {
+      const response = await fetch(`/api/studies/${studyId}/export/spss`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          includedResponseIds: filteredResponses.map((item) => item.id),
+          operationalizedScores: recodes
+            .filter(
+              (rule): rule is Extract<RecodeRule, { kind: "composite_score" }> =>
+                rule.kind === "composite_score"
+            )
+            .map((rule) => ({
+              id: rule.id,
+              name: rule.name,
+              sourceQuestionIds: rule.sourceQuestionIds,
+              method: rule.method,
+              reverseQuestionIds: rule.reverseQuestionIds,
+            })),
+        }),
+      });
+
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as
+          | { error?: string }
+          | null;
+        throw new Error(payload?.error || "Could not export the SPSS dataset.");
+      }
+
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = `${studyTitle
+        .normalize("NFKD")
+        .replace(/\p{M}/gu, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "tinat-study"}-cleaned.sav`;
+      anchor.click();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      toastSuccess(
+        "SPSS dataset downloaded",
+        `${filteredResponses.length} responses from the current analysis cohort.`
+      );
+    } catch (error) {
+      toastError(
+        "SPSS export failed",
+        error instanceof Error ? error.message : "Could not export the SPSS dataset."
+      );
+    } finally {
+      setSpssExporting(false);
+    }
+  };
+
   const recodeSourceQ = questions.find((q) => q.id === recodeSourceId);
 
   return (
@@ -962,6 +1099,24 @@ export function DataVisualizationStudio({
               Filter{filterRules.length > 0 ? ` (${filterRules.length})` : ""}
             </button>
 
+            {qualityAudit.missingRequiredIds.size > 0 && (
+              <button
+                type="button"
+                aria-pressed={excludeIncomplete}
+                onClick={() => setExcludeIncomplete((value) => !value)}
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  excludeIncomplete
+                    ? "border-amber-600 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                    : "border-border bg-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                {excludeIncomplete
+                  ? `Incomplete excluded (${qualityAudit.missingRequiredIds.size})`
+                  : `Exclude incomplete (${qualityAudit.missingRequiredIds.size})`}
+              </button>
+            )}
+
             {qualityAudit.flaggedIds.size > 0 && (
               <button
                 type="button"
@@ -987,8 +1142,21 @@ export function DataVisualizationStudio({
               }`}
             >
               <Tags className="h-3.5 w-3.5" />
-              Recode{recodes.length > 0 ? ` (${recodes.length})` : ""}
+              Operationalize{recodes.length > 0 ? ` (${recodes.length})` : ""}
             </button>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={spssExporting || filteredResponses.length === 0}
+              onClick={handleExportSpss}
+              className="h-8 gap-1.5 text-xs"
+              title="Export the current cleaned analysis cohort as an SPSS .sav file"
+            >
+              <Download className="h-3.5 w-3.5" />
+              {spssExporting ? "Exporting SPSS…" : "Export SPSS"}
+            </Button>
 
             <button
               type="button"
@@ -1191,97 +1359,198 @@ export function DataVisualizationStudio({
           </div>
         )}
 
-        {/* Variable Recoder Drawer */}
+        {/* Variable operationalization controls */}
         {showRecoder && (
           <div className="rounded-md border border-border bg-muted/20 p-3.5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-xs font-semibold text-foreground">Recode / Group a Study Variable</p>
+                <p className="text-xs font-semibold text-foreground">Operationalize a Study Variable</p>
                 <p className="text-[11px] text-muted-foreground">
-                  Bin continuous values (e.g. Age &lt;25, 25-44, &gt;=45) or combine options into binary outcomes for Table 1 and Logistic Regression.
+                  Define a derived measure for this analysis. These definitions are not saved to participant responses.
                 </p>
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-3">
-              <div>
-                <label className="text-[11px] font-medium block mb-1">Source Question</label>
-                <select
-                  value={recodeSourceId}
-                  onChange={(e) => {
-                    setRecodeSourceId(e.target.value);
-                    setRecodePositiveCats([]);
-                  }}
-                  className="w-full rounded-md border border-border bg-card px-2 py-1.5 text-xs"
-                >
-                  {questions.map((q, idx) => (
-                    <option key={q.id} value={q.id}>
-                      Q{idx + 1}: {q.text.slice(0, 34)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="text-[11px] font-medium block mb-1">New Variable Name</label>
-                <input
-                  type="text"
-                  value={recodeName}
-                  onChange={(e) => setRecodeName(e.target.value)}
-                  placeholder="e.g. Age Group / High Score"
-                  className="w-full rounded-md border border-border bg-card px-2.5 py-1.5 text-xs"
-                />
-              </div>
-
-              {recodeSourceQ && (recodeSourceQ.type === "NUMBER" || recodeSourceQ.type === "LINEAR_SCALE") ? (
-                <div>
-                  <label className="text-[11px] font-medium block mb-1">
-                    Bins (e.g. &lt;25, 25-44, &gt;=45)
-                  </label>
-                  <div className="flex gap-1.5">
-                    <input
-                      type="text"
-                      value={recodeBinsSpec}
-                      onChange={(e) => setRecodeBinsSpec(e.target.value)}
-                      className="flex-1 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-mono"
-                    />
-                    <input
-                      type="number"
-                      value={recodeCutoff}
-                      onChange={(e) => {
-                        setRecodeCutoff(e.target.value);
-                        setRecodeBinsSpec("<cutoff, >=cutoff");
-                      }}
-                      title="Quick median/threshold cutoff"
-                      className="w-16 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-mono"
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div>
-                  <label className="text-[11px] font-medium block mb-1">
-                    Options Mapped to &ldquo;Target / Positive&rdquo;
-                  </label>
-                  <div className="max-h-20 overflow-y-auto rounded-md border border-border bg-card p-1.5 space-y-1">
-                    {(recodeSourceQ ? getQuestionCategories(recodeSourceQ) : []).map((cat) => (
-                      <label key={cat} className="flex items-center gap-1.5 text-[11px] cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={recodePositiveCats.includes(cat)}
-                          onChange={(e) =>
-                            setRecodePositiveCats((prev) =>
-                              e.target.checked ? [...prev, cat] : prev.filter((x) => x !== cat)
-                            )
-                          }
-                          className="accent-emerald-600"
-                        />
-                        <span className="truncate">{cat}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              )}
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                aria-pressed={operationalizationMode === "recode"}
+                onClick={() => setOperationalizationMode("recode")}
+                className={`rounded-md border px-2.5 py-1.5 text-xs ${
+                  operationalizationMode === "recode"
+                    ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                    : "border-border bg-card text-muted-foreground"
+                }`}
+              >
+                Group or recode one item
+              </button>
+              <button
+                type="button"
+                aria-pressed={operationalizationMode === "score"}
+                onClick={() => setOperationalizationMode("score")}
+                className={`rounded-md border px-2.5 py-1.5 text-xs ${
+                  operationalizationMode === "score"
+                    ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                    : "border-border bg-card text-muted-foreground"
+                }`}
+              >
+                Build a numeric score
+              </button>
             </div>
+
+            <div className="max-w-sm">
+              <label className="text-[11px] font-medium block mb-1">New Variable Name</label>
+              <input
+                type="text"
+                value={recodeName}
+                onChange={(e) => setRecodeName(e.target.value)}
+                maxLength={80}
+                placeholder="e.g. Health literacy score"
+                className="w-full rounded-md border border-border bg-card px-2.5 py-1.5 text-xs"
+              />
+            </div>
+
+            {operationalizationMode === "recode" ? (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="text-[11px] font-medium block mb-1">Source Question</label>
+                  <select
+                    value={recodeSourceId}
+                    onChange={(e) => {
+                      setRecodeSourceId(e.target.value);
+                      setRecodePositiveCats([]);
+                    }}
+                    className="w-full rounded-md border border-border bg-card px-2 py-1.5 text-xs"
+                  >
+                    {questions.map((q, idx) => (
+                      <option key={q.id} value={q.id}>
+                        Q{idx + 1}: {q.text.slice(0, 60)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {recodeSourceQ && (recodeSourceQ.type === "NUMBER" || recodeSourceQ.type === "LINEAR_SCALE") ? (
+                  <div>
+                    <label className="text-[11px] font-medium block mb-1">
+                      Bins (e.g. &lt;25, 25-44, &gt;=45)
+                    </label>
+                    <div className="flex gap-1.5">
+                      <input
+                        type="text"
+                        value={recodeBinsSpec}
+                        onChange={(e) => setRecodeBinsSpec(e.target.value)}
+                        className="flex-1 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-mono"
+                      />
+                      <input
+                        type="number"
+                        value={recodeCutoff}
+                        onChange={(e) => {
+                          setRecodeCutoff(e.target.value);
+                          setRecodeBinsSpec("<cutoff, >=cutoff");
+                        }}
+                        title="Quick threshold cutoff"
+                        className="w-16 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-mono"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <label className="text-[11px] font-medium block mb-1">
+                      Options Mapped to &ldquo;Target / Positive&rdquo;
+                    </label>
+                    <div className="max-h-24 overflow-y-auto rounded-md border border-border bg-card p-1.5 space-y-1">
+                      {(recodeSourceQ ? getQuestionCategories(recodeSourceQ) : []).map((cat) => (
+                        <label key={cat} className="flex items-center gap-1.5 text-[11px] cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={recodePositiveCats.includes(cat)}
+                            onChange={(e) =>
+                              setRecodePositiveCats((prev) =>
+                                e.target.checked ? [...prev, cat] : prev.filter((x) => x !== cat)
+                              )
+                            }
+                            className="accent-emerald-600"
+                          />
+                          <span className="truncate">{cat}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <p className="text-[11px] text-muted-foreground">
+                  Select 2–20 numeric or linear-scale items. A score is left missing unless every selected item is answered.
+                </p>
+                <div className="max-h-52 overflow-y-auto rounded-md border border-border bg-card p-2 space-y-1.5">
+                  {questions
+                    .filter((question) => question.type === "NUMBER" || question.type === "LINEAR_SCALE")
+                    .map((question) => {
+                      const questionIndex = questions.findIndex((item) => item.id === question.id);
+                      const selected = scoreQuestionIds.includes(question.id);
+                      const reversed = reverseScoreQuestionIds.includes(question.id);
+                      return (
+                        <div key={question.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                          <label className="flex min-w-0 flex-1 items-center gap-1.5">
+                            <input
+                              type="checkbox"
+                              checked={selected}
+                              disabled={!selected && scoreQuestionIds.length >= 20}
+                              onChange={(event) => {
+                                setScoreQuestionIds((current) =>
+                                  event.target.checked
+                                    ? [...current, question.id]
+                                    : current.filter((id) => id !== question.id)
+                                );
+                                if (!event.target.checked) {
+                                  setReverseScoreQuestionIds((current) =>
+                                    current.filter((id) => id !== question.id)
+                                  );
+                                }
+                              }}
+                              className="accent-emerald-600"
+                            />
+                            <span className="truncate">Q{questionIndex + 1}: {question.text}</span>
+                          </label>
+                          {selected && question.type === "LINEAR_SCALE" && (
+                            <label className="flex items-center gap-1 text-muted-foreground">
+                              <input
+                                type="checkbox"
+                                checked={reversed}
+                                onChange={(event) =>
+                                  setReverseScoreQuestionIds((current) =>
+                                    event.target.checked
+                                      ? [...current, question.id]
+                                      : current.filter((id) => id !== question.id)
+                                  )
+                                }
+                                className="accent-emerald-600"
+                              />
+                              Reverse code
+                            </label>
+                          )}
+                        </div>
+                      );
+                    })}
+                  {questions.every((question) => question.type !== "NUMBER" && question.type !== "LINEAR_SCALE") && (
+                    <p className="text-muted-foreground">This study has no numeric or linear-scale questions.</p>
+                  )}
+                </div>
+                <label className="flex items-center gap-2 text-[11px] font-medium">
+                  Score calculation
+                  <select
+                    value={scoreMethod}
+                    onChange={(event) => setScoreMethod(event.target.value as "sum" | "mean")}
+                    className="rounded-md border border-border bg-card px-2 py-1"
+                  >
+                    <option value="mean">Mean of selected items</option>
+                    <option value="sum">Sum of selected items</option>
+                  </select>
+                </label>
+              </div>
+            )}
 
             <div className="flex items-center justify-between pt-1">
               <div className="flex flex-wrap gap-1.5">
@@ -1301,11 +1570,21 @@ export function DataVisualizationStudio({
               <Button
                 type="button"
                 size="sm"
-                onClick={handleCreateRecode}
-                disabled={!recodeName.trim()}
+                onClick={
+                  operationalizationMode === "score"
+                    ? handleCreateCompositeScore
+                    : handleCreateRecode
+                }
+                disabled={
+                  !recodeName.trim() ||
+                  (operationalizationMode === "score" &&
+                    (scoreQuestionIds.length < 2 ||
+                      scoreQuestionIds.length > 20 ||
+                      recodes.filter((rule) => rule.kind === "composite_score").length >= 50))
+                }
                 className="h-7 text-xs bg-emerald-600 hover:bg-emerald-700 text-white"
               >
-                Create Recoded Variable
+                {operationalizationMode === "score" ? "Create Score Variable" : "Create Recoded Variable"}
               </Button>
             </div>
           </div>
@@ -1470,6 +1749,7 @@ export function DataVisualizationStudio({
           filteredResponses={filteredResponses}
           qualityAudit={qualityAudit}
           excludedIds={manualExcludedIds}
+          includedResponseIds={new Set(filteredResponses.map((response) => response.id))}
           onToggleExcludeId={(id) =>
             setManualExcludedIds((prev) => {
               const next = new Set(prev);

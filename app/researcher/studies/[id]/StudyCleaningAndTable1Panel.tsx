@@ -31,6 +31,7 @@ import {
   ResponseItem,
   ResponseQualityAudit,
   extractNumericValue,
+  getMissingCellsForQuestion,
   normalizeOptionText,
   resolveVariableCategoricalValue,
   resolveVariableNumericValue,
@@ -44,6 +45,7 @@ interface StudyCleaningAndTable1PanelProps {
   filteredResponses: ResponseItem[];
   qualityAudit: ResponseQualityAudit;
   excludedIds: Set<string>;
+  includedResponseIds: Set<string>;
   onToggleExcludeId: (id: string) => void;
   onResetExcludedIds: () => void;
 }
@@ -72,6 +74,7 @@ export function StudyCleaningAndTable1Panel({
   filteredResponses,
   qualityAudit,
   excludedIds,
+  includedResponseIds,
   onToggleExcludeId,
   onResetExcludedIds,
 }: StudyCleaningAndTable1PanelProps) {
@@ -353,17 +356,18 @@ export function StudyCleaningAndTable1Panel({
   // Codebook summary
   const codebookRows = useMemo(() => {
     return questions.map((q, idx) => {
-      let valid = 0;
-      filteredResponses.forEach((r) => {
-        const ans = r.answers.find((a) => a.questionId === q.id);
-        const hasVal =
-          Boolean(ans?.textValue?.trim()) ||
-          (typeof ans?.numberValue === "number" && Number.isFinite(ans.numberValue)) ||
-          (Array.isArray(ans?.selectedOptions) && ans.selectedOptions.length > 0);
-        if (hasVal) valid++;
-      });
-      const missing = Math.max(0, filteredResponses.length - valid);
-      const missingPct = filteredResponses.length > 0 ? ((missing / filteredResponses.length) * 100).toFixed(1) : "0.0";
+      const expectedCellsPerResponse =
+        q.type === "MULTIPLE_CHOICE_GRID" || q.type === "CHECKBOX_GRID"
+          ? Math.max(1, q.rows?.length || 0)
+          : 1;
+      const possibleCells = filteredResponses.length * expectedCellsPerResponse;
+      const missing = filteredResponses.reduce(
+        (total, response) => total + getMissingCellsForQuestion(response, q).length,
+        0
+      );
+      const valid = Math.max(0, possibleCells - missing);
+      const missingPct =
+        possibleCells > 0 ? ((missing / possibleCells) * 100).toFixed(1) : "0.0";
       const outliers = qualityAudit.outlierCountsByQuestion.get(q.id) || 0;
       const valuesHint =
         q.type === "NUMBER"
@@ -599,7 +603,7 @@ export function StudyCleaningAndTable1Panel({
               <div>
                 <CardTitle className="text-base font-bold">Record-Level Cleaning Workbench</CardTitle>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Temporarily exclude noisy, duplicate, or incomplete records from your analysis without deleting raw submissions.
+                  Temporarily exclude noisy, duplicate, or required-incomplete records from analysis and SPSS export. Raw submissions are never deleted.
                 </p>
               </div>
               {excludedIds.size > 0 && (
@@ -618,6 +622,7 @@ export function StudyCleaningAndTable1Panel({
                       <th className="p-3">Mode</th>
                       <th className="p-3">Submitted</th>
                       <th className="p-3">Quality Status</th>
+                      <th className="p-3">Missing cells</th>
                       {questions.slice(0, 3).map((q, i) => (
                         <th key={q.id} className="p-3 max-w-[140px] truncate" title={q.text}>
                           Q{i + 1}: {q.text.slice(0, 22)}
@@ -629,9 +634,11 @@ export function StudyCleaningAndTable1Panel({
                   <tbody className="divide-y divide-border/60">
                     {allResponses.slice(0, 100).map((resp, idx) => {
                       const reasons = qualityAudit.reasonsByResponseId.get(resp.id) || [];
+                      const missingCells = qualityAudit.missingCellsByResponseId.get(resp.id) || [];
                       const isExcluded = excludedIds.has(resp.id);
+                      const includedInAnalysis = includedResponseIds.has(resp.id);
                       return (
-                        <tr key={resp.id} className={isExcluded ? "bg-muted/40 opacity-60" : "hover:bg-muted/20"}>
+                        <tr key={resp.id} className={includedInAnalysis ? "hover:bg-muted/20" : "bg-muted/40 opacity-60"}>
                           <td className="p-3 font-mono font-semibold">
                             {resp.respondentCode || `#${idx + 1}`}
                           </td>
@@ -652,14 +659,37 @@ export function StudyCleaningAndTable1Panel({
                                 {reasons[0]}
                               </span>
                             )}
+                            {!includedInAnalysis && (
+                              <span className="mt-1 block text-[10px] text-muted-foreground">
+                                Outside active analysis cohort
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-3 max-w-[220px] text-amber-700 dark:text-amber-300">
+                            {missingCells.length === 0 ? (
+                              <span className="text-muted-foreground">—</span>
+                            ) : (
+                              <span title={missingCells.map((cell) => {
+                                const questionIndex = questions.findIndex((q) => q.id === cell.questionId);
+                                const question = questions[questionIndex];
+                                return `Q${questionIndex + 1}${cell.rowLabel ? ` (${cell.rowLabel})` : ""}: ${question?.text || ""}`;
+                              }).join("\n")}>
+                                {missingCells.slice(0, 3).map((cell) => {
+                                  const questionIndex = questions.findIndex((q) => q.id === cell.questionId);
+                                  return `Q${questionIndex + 1}${cell.rowLabel ? ` · ${cell.rowLabel}` : ""}`;
+                                }).join(", ")}
+                                {missingCells.length > 3 ? ` +${missingCells.length - 3}` : ""}
+                              </span>
+                            )}
                           </td>
                           {questions.slice(0, 3).map((q) => {
                             const ans = resp.answers.find((a) => a.questionId === q.id);
                             const num = extractNumericValue(ans);
                             const txt = normalizeOptionText(q, ans?.textValue);
+                            const missing = getMissingCellsForQuestion(resp, q).length > 0;
                             return (
-                              <td key={q.id} className="p-3 max-w-[140px] truncate font-mono text-muted-foreground">
-                                {num !== null ? num : txt || "—"}
+                              <td key={q.id} className={`p-3 max-w-[140px] truncate font-mono ${missing ? "bg-amber-500/10 text-amber-700 dark:text-amber-300" : "text-muted-foreground"}`}>
+                                {num !== null ? num : txt || (missing ? "Missing" : "—")}
                               </td>
                             );
                           })}
@@ -709,7 +739,7 @@ export function StudyCleaningAndTable1Panel({
                   <th className="p-3">Var</th>
                   <th className="p-3">Question Label</th>
                   <th className="p-3">Type</th>
-                  <th className="p-3">Valid N</th>
+                  <th className="p-3">Valid cells</th>
                   <th className="p-3">Missing</th>
                   <th className="p-3">Values / Range</th>
                 </tr>

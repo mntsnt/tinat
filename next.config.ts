@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/projects/[id]/export/r": ["./scripts/write_rds.py"],
     "/api/studies/[id]/export/r": ["./scripts/write_rds.py"],
+    "/api/studies/[id]/export/spss": ["./scripts/write_spss.py"],
   },
   serverExternalPackages: ["fayda-decoder"],
   webpack: (config, { isServer }) => {

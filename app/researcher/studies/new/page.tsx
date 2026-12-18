@@ -468,7 +468,7 @@ function CreateStudyForm() {
           attachedLiterature.paperUrl || getLiteraturePaperLinks(attachedLiterature.arxivId).paperUrl;
         finalTags.push(`${attachedLiterature.source}:${referenceId}`);
         if (!description.includes(attachedLiterature.arxivId)) {
-          const groundingText = `\n\n---\n**Grounded in Scientific Literature:**\n"${attachedLiterature.title}" (${sourceLabel}: ${referenceId}) by ${attachedLiterature.authors || "the listed authors"}.\n${paperUrl}`;
+          const groundingText = `\n\nLiterature grounding (${sourceLabel}: ${referenceId}):\n"${attachedLiterature.title}" by ${attachedLiterature.authors || "the listed authors"}.\n${paperUrl}`;
           finalDescription = description.trim() ? `${description.trim()}${groundingText}` : groundingText.trim();
         }
       }
@@ -877,7 +877,7 @@ function CreateStudyForm() {
                       const sourceLabel = attachedLiterature.source === "pubmed" ? "PubMed PMID" : "arXiv";
                       const identifier = getLiteratureIdentifier(attachedLiterature.arxivId);
                       const paperUrl = attachedLiterature.paperUrl || getLiteraturePaperLinks(attachedLiterature.arxivId).paperUrl;
-                      const citation = `\n\n**Theoretical Literature Grounding (${sourceLabel}: ${identifier}):**\n"${attachedLiterature.title}" by ${attachedLiterature.authors || "the listed authors"}.\n${paperUrl}`;
+                      const citation = `\n\nTheoretical literature grounding (${sourceLabel}: ${identifier}):\n"${attachedLiterature.title}" by ${attachedLiterature.authors || "the listed authors"}.\n${paperUrl}`;
                       if (!description.includes(attachedLiterature.arxivId)) {
                         setDescription((prev) => (prev ? `${prev.trim()}${citation}` : citation.trim()));
                       }

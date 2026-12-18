@@ -12,6 +12,7 @@ import { StudyBanner } from "../components/studies/StudyBanner";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { checkIsUserCollector } from "@/lib/collector/status";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 
 export default async function ParticipantDashboard() {
   const session = await getSession();
@@ -169,9 +170,10 @@ export default async function ParticipantDashboard() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pb-3">
-                  <p className="text-xs text-muted-foreground line-clamp-2">
-                    {study.description || "No description provided."}
-                  </p>
+                  <StudyDescription
+                    content={study.description || "No description provided."}
+                    className="max-h-10 overflow-hidden text-xs text-muted-foreground"
+                  />
                 </CardContent>
                 <CardFooter className="pt-0">
                   <ButtonLink href={`/participant/studies/${study.id}`} variant="outline" size="sm" className="w-full">

@@ -22,6 +22,7 @@ import { StudyConsentGate } from "./StudyConsentGate";
 import { ReportProblemModal } from "../../../components/moderation/ReportProblemModal";
 import { StudyBanner } from "../../../components/studies/StudyBanner";
 import { BecomeCollectorButton } from "../../../components/studies/BecomeCollectorButton";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { SupportedLocale, getMessage } from "@/lib/i18n";
 import {
   queueOfflineSubmission,
@@ -931,9 +932,10 @@ export default function StudyQuestionnaire({
                   </div>
                   <h1 className="text-xl sm:text-2xl font-bold text-foreground">{activeTitle}</h1>
                   {activeDescription && (
-                    <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                      {activeDescription}
-                    </p>
+                    <StudyDescription
+                      content={activeDescription}
+                      className="mt-2 text-xs text-muted-foreground"
+                    />
                   )}
                 </div>
               </div>
@@ -948,9 +950,10 @@ export default function StudyQuestionnaire({
               </div>
               <h1 className="text-xl font-bold text-foreground">{activeTitle}</h1>
               {activeDescription && (
-                <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                  {activeDescription}
-                </p>
+                <StudyDescription
+                  content={activeDescription}
+                  className="mt-2 text-xs text-muted-foreground"
+                />
               )}
             </div>
           )}

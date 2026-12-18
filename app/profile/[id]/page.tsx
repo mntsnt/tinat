@@ -18,6 +18,7 @@ import { Badge } from "../../components/ui/Badge";
 import { Button, ButtonLink } from "../../components/ui/Button";
 import { Card, CardContent } from "../../components/ui/Card";
 import { StudyBanner } from "../../components/studies/StudyBanner";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 
 const ROLE_LABELS: Record<string, string> = {
   ADMIN: "Tinat administrator",
@@ -263,9 +264,10 @@ export default async function ProfilePage({
                         </span>
                       </div>
                       <h3 className="font-semibold leading-snug text-foreground">{study.title}</h3>
-                      <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                        {study.objective || study.description || "A health research study on Tinat."}
-                      </p>
+                      <StudyDescription
+                        content={study.objective || study.description || "A health research study on Tinat."}
+                        className="max-h-14 overflow-hidden text-sm text-muted-foreground"
+                      />
                       <div className="flex items-center justify-between border-t border-border pt-3 text-xs text-muted-foreground">
                         <span className="inline-flex items-center gap-1.5">
                           <ClipboardCheck className="h-3.5 w-3.5" />

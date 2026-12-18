@@ -9,6 +9,7 @@ import { Badge } from "../components/ui/Badge";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { BookOpen, ArrowRight, FilePlus } from "lucide-react";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 
 export default async function ResearcherDashboard() {
   const session = await getSession();
@@ -120,9 +121,10 @@ export default async function ResearcherDashboard() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="flex-1 space-y-3 pb-3">
-                  <p className="line-clamp-2 text-xs text-muted-foreground">
-                    {study.description || "No description added."}
-                  </p>
+                  <StudyDescription
+                    content={study.description || "No description added."}
+                    className="max-h-10 overflow-hidden text-xs text-muted-foreground"
+                  />
                   <div className="flex items-center justify-between gap-3 text-xs">
                     <span className="text-muted-foreground">Responses</span>
                     <span className="font-semibold text-foreground">

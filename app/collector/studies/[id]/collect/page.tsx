@@ -30,6 +30,7 @@ import {
   hasRequiredAnswer,
   hasAnswer,
 } from "@/lib/collectorAnswers";
+import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import {
   isQuestionSkipped,
   getNextActiveStep,
@@ -753,10 +754,13 @@ export default function FieldCollectionPage() {
               <p className="font-bold text-foreground">
                 Study: {study.title}
               </p>
-              <p>
-                {study.description ||
-                  "As part of academic community diagnosis requirements, 4th-year Medical Students are conducting a comprehensive assessment of community health indicators in this woreda."}
-              </p>
+              <StudyDescription
+                content={
+                  study.description ||
+                  "As part of academic community diagnosis requirements, 4th-year Medical Students are conducting a comprehensive assessment of community health indicators in this woreda."
+                }
+                className="text-foreground/90"
+              />
               <p className="text-xs text-muted-foreground">
                 Obtained information is used for the stated scientific and intervention planning purposes. Participant confidentiality is protected under the study safeguards, and participation is voluntary.
               </p>
