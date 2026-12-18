@@ -313,6 +313,12 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
             >
               Clean &amp; Export SPSS
             </Link>
+            <Link
+              href={`/research-tools/graph-builder?studyId=${study.id}`}
+              className={getButtonClasses("outline", "sm")}
+            >
+              Visualize in Python
+            </Link>
             <PrintableQuestionnaireButton
               studyTitle={study.title}
               studyCategory={study.category}

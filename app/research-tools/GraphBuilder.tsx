@@ -1,16 +1,16 @@
-
-
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
+  BookOpen,
   Download,
   FileCode2,
   Image as ImageIcon,
   Loader2,
   Play,
   RotateCcw,
+  Sparkles,
   Upload,
 } from "lucide-react";
 import {
@@ -19,6 +19,11 @@ import {
   type GraphOutputFormat,
   type GraphSandboxStatus,
 } from "@/lib/graphSandbox";
+import {
+  buildStarterScriptForStudy,
+  parseCsvPreview,
+  stripCodebookComments,
+} from "@/lib/graphStudyDataset";
 import { Button } from "../components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/Card";
 
@@ -48,11 +53,21 @@ fig.tight_layout()
 
 type RunState = "idle" | "loading" | "running" | "error";
 
+interface ResearcherStudySummary {
+  id: string;
+  title: string;
+  status: string;
+  _count?: {
+    responses: number;
+    questions: number;
+  };
+}
+
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "The graph could not be generated.";
 }
 
-export function GraphBuilder() {
+export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
   const [code, setCode] = useState(STARTER_CODE);
   const [csvText, setCsvText] = useState(SAMPLE_CSV);
   const [fileName, setFileName] = useState("");
@@ -65,7 +80,95 @@ export function GraphBuilder() {
   const [error, setError] = useState("");
   const runSequence = useRef(0);
 
+  const [studies, setStudies] = useState<ResearcherStudySummary[]>([]);
+  const [studiesLoading, setStudiesLoading] = useState(true);
+  const [selectedStudyId, setSelectedStudyId] = useState(initialStudyId || "");
+  const [loadingStudyCsv, setLoadingStudyCsv] = useState(false);
+  const [studyLoadError, setStudyLoadError] = useState("");
+  const [scriptCustomized, setScriptCustomized] = useState(false);
+  const [copiedColumn, setCopiedColumn] = useState("");
+  const initialLoadedRef = useRef(false);
+
+  const csvPreview = useMemo(() => parseCsvPreview(csvText), [csvText]);
+
   useEffect(() => () => disposeGraphSandbox(), []);
+
+  useEffect(() => {
+    let active = true;
+    async function loadStudies() {
+      try {
+        setStudiesLoading(true);
+        const res = await fetch("/api/studies");
+        if (!res.ok) return;
+        const data = (await res.json()) as { studies?: ResearcherStudySummary[] };
+        if (active && Array.isArray(data.studies)) {
+          setStudies(data.studies);
+        }
+      } catch {
+        // Non-blocking: sample and uploaded CSV datasets still work cleanly
+      } finally {
+        if (active) setStudiesLoading(false);
+      }
+    }
+    void loadStudies();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const loadStudyDataset = useCallback(
+    async (studyId: string, forceStarterScript = false) => {
+      setSelectedStudyId(studyId);
+      setStudyLoadError("");
+
+      if (!studyId) {
+        setCsvText(SAMPLE_CSV);
+        setFileName("");
+        if (!scriptCustomized || forceStarterScript) {
+          setCode(STARTER_CODE);
+          setScriptCustomized(false);
+        }
+        return;
+      }
+
+      setLoadingStudyCsv(true);
+      try {
+        const res = await fetch(`/api/studies/${encodeURIComponent(studyId)}/export`);
+        if (!res.ok) {
+          const payload = (await res.json().catch(() => null)) as { error?: string } | null;
+          throw new Error(payload?.error || "Could not load study dataset.");
+        }
+
+        const rawCsv = await res.text();
+        const cleanCsv = stripCodebookComments(rawCsv);
+        const studyTitle =
+          studies.find((s) => s.id === studyId)?.title || "Study Dataset";
+        const preview = parseCsvPreview(cleanCsv);
+
+        setCsvText(cleanCsv);
+        setFileName(`${studyTitle} (de-identified study data)`);
+        setError("");
+        setImage(null);
+        setEmptyPlot(false);
+
+        if (!scriptCustomized || forceStarterScript) {
+          setCode(buildStarterScriptForStudy(studyTitle, preview));
+          setScriptCustomized(false);
+        }
+      } catch (err) {
+        setStudyLoadError(errorMessage(err));
+      } finally {
+        setLoadingStudyCsv(false);
+      }
+    },
+    [studies, scriptCustomized]
+  );
+
+  useEffect(() => {
+    if (!initialStudyId || initialLoadedRef.current || studiesLoading) return;
+    initialLoadedRef.current = true;
+    void loadStudyDataset(initialStudyId, true);
+  }, [initialStudyId, studiesLoading, loadStudyDataset]);
 
   async function handleRun() {
     const runId = ++runSequence.current;
@@ -116,7 +219,10 @@ export function GraphBuilder() {
     if (!file) return;
 
     try {
-      setCsvText(await file.text());
+      const raw = await file.text();
+      setSelectedStudyId("");
+      setStudyLoadError("");
+      setCsvText(stripCodebookComments(raw));
       setFileName(file.name);
       setError("");
     } catch (fileError) {
@@ -124,6 +230,22 @@ export function GraphBuilder() {
     } finally {
       event.target.value = "";
     }
+  }
+
+  function handleCopyColumn(colName: string) {
+    const expr = `data[${JSON.stringify(colName)}]`;
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      void navigator.clipboard.writeText(expr);
+      setCopiedColumn(colName);
+      window.setTimeout(() => setCopiedColumn(""), 1500);
+    }
+  }
+
+  function handleGenerateStudyStarter() {
+    const studyTitle =
+      studies.find((s) => s.id === selectedStudyId)?.title || fileName || "Dataset";
+    setCode(buildStarterScriptForStudy(studyTitle, csvPreview));
+    setScriptCustomized(false);
   }
 
   function downloadScript() {
@@ -143,12 +265,126 @@ export function GraphBuilder() {
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Research tool</p>
         <h1 className="mt-1 text-xl font-bold tracking-tight text-foreground">Python Graph Builder</h1>
         <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
-          Create reproducible charts with pandas and matplotlib. Python runs in your browser in a dedicated worker; the runtime and packages download when you first run a script.
+          Create reproducible charts with pandas and matplotlib using your study&apos;s de-identified dataset, an uploaded CSV, or sample data. Python runs in your browser worker.
         </p>
       </header>
 
       <div className="grid items-start gap-5 xl:grid-cols-2">
         <div className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <BookOpen className="h-4 w-4 text-primary" />
+                Study dataset &amp; CSV data
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
+                <div className="flex-1 space-y-1">
+                  <label
+                    htmlFor="graph-study-select"
+                    className="block text-xs font-medium text-muted-foreground"
+                  >
+                    Load data from your study
+                  </label>
+                  <select
+                    id="graph-study-select"
+                    value={selectedStudyId}
+                    disabled={studiesLoading || loadingStudyCsv}
+                    onChange={(event) => void loadStudyDataset(event.target.value)}
+                    className="h-9 w-full rounded-sm border border-border bg-background px-3 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <option value="">
+                      {studiesLoading ? "Loading your studies..." : "Sample dataset (default)"}
+                    </option>
+                    {studies.map((study) => (
+                      <option key={study.id} value={study.id}>
+                        {study.title} ({study._count?.responses ?? 0} responses)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <label className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-sm border border-border bg-background px-3 text-xs font-medium transition-colors hover:bg-accent">
+                  <Upload className="h-3.5 w-3.5" />
+                  Upload CSV
+                  <input
+                    type="file"
+                    accept=".csv,text/csv"
+                    className="sr-only"
+                    onChange={handleFileChange}
+                  />
+                </label>
+              </div>
+
+              {loadingStudyCsv && (
+                <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  Loading de-identified study dataset...
+                </p>
+              )}
+
+              {studyLoadError && (
+                <p role="alert" className="text-xs font-medium text-destructive">
+                  {studyLoadError}
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span>
+                  {fileName
+                    ? `Loaded: ${fileName} (${csvPreview.rowCount} rows)`
+                    : `Sample data ready (${csvPreview.rowCount} rows)`}
+                </span>
+                {(selectedStudyId || fileName) && (
+                  <button
+                    type="button"
+                    onClick={handleGenerateStudyStarter}
+                    className="inline-flex items-center gap-1 font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                  >
+                    <Sparkles className="h-3 w-3" />
+                    Auto-generate script for columns
+                  </button>
+                )}
+              </div>
+
+              {csvPreview.headers.length > 0 && (
+                <div className="space-y-1.5">
+                  <p className="text-[11px] text-muted-foreground">
+                    Columns in <code className="font-mono">/dataset.csv</code> (click to copy Python accessor):
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+                    {csvPreview.headers.map((header) => (
+                      <button
+                        key={header}
+                        type="button"
+                        onClick={() => handleCopyColumn(header)}
+                        title={`Copy data[${JSON.stringify(header)}]`}
+                        className="rounded-sm border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-mono text-foreground transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/10"
+                      >
+                        {copiedColumn === header ? `Copied!` : header}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <label htmlFor="graph-csv-data" className="sr-only">Editable CSV data</label>
+              <textarea
+                id="graph-csv-data"
+                value={csvText}
+                onChange={(event) => {
+                  setCsvText(event.target.value);
+                  setFileName("");
+                  setSelectedStudyId("");
+                }}
+                spellCheck={false}
+                rows={7}
+                className="w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </CardContent>
+          </Card>
+
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
@@ -161,44 +397,12 @@ export function GraphBuilder() {
               <textarea
                 id="graph-python-code"
                 value={code}
-                onChange={(event) => setCode(event.target.value)}
-                spellCheck={false}
-                rows={20}
-                className="w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              />
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">CSV data</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs text-muted-foreground">
-                  {fileName ? `Loaded ${fileName}` : "Sample data is ready to run."}
-                </p>
-                <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-sm border border-border bg-background px-3 text-xs font-medium transition-colors hover:bg-accent">
-                  <Upload className="h-3.5 w-3.5" />
-                  Upload CSV
-                  <input
-                    type="file"
-                    accept=".csv,text/csv"
-                    className="sr-only"
-                    onChange={handleFileChange}
-                  />
-                </label>
-              </div>
-              <label htmlFor="graph-csv-data" className="sr-only">Editable CSV data</label>
-              <textarea
-                id="graph-csv-data"
-                value={csvText}
                 onChange={(event) => {
-                  setCsvText(event.target.value);
-                  setFileName("");
+                  setCode(event.target.value);
+                  setScriptCustomized(true);
                 }}
                 spellCheck={false}
-                rows={7}
+                rows={18}
                 className="w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </CardContent>
@@ -218,7 +422,7 @@ export function GraphBuilder() {
                 </button>
               ))}
             </div>
-            <Button onClick={handleRun} disabled={isRunning} className="gap-2">
+            <Button onClick={handleRun} disabled={isRunning || loadingStudyCsv} className="gap-2">
               {isRunning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
               {runState === "loading" ? "Downloading runtime…" : isRunning ? "Running…" : "Run"}
             </Button>
@@ -278,7 +482,7 @@ export function GraphBuilder() {
                 <div className="flex min-h-64 flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-muted/20 px-5 text-center">
                   <ImageIcon className="h-6 w-6 text-muted-foreground" />
                   <p className="text-sm font-medium text-foreground">Your chart will appear here</p>
-                  <p className="max-w-sm text-xs text-muted-foreground">Run the sample script or edit it to create a chart from your data.</p>
+                  <p className="max-w-sm text-xs text-muted-foreground">Select a study above or edit the script, then click Run to create a chart.</p>
                 </div>
               )}
             </CardContent>
@@ -317,7 +521,6 @@ export function GraphBuilder() {
               </CardContent>
             </Card>
           )}
-
         </div>
       </div>
     </div>

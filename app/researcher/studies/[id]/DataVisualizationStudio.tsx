@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useRef } from "react";
+import Link from "next/link";
 import {
   BarChart3,
   Activity,
@@ -1166,6 +1167,14 @@ export function DataVisualizationStudio({
               <FileText className="h-3.5 w-3.5 text-emerald-600" />
               Copy Summary
             </button>
+
+            <Link
+              href={`/research-tools/graph-builder?studyId=${studyId}`}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card hover:bg-muted px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors"
+            >
+              <BarChart3 className="h-3.5 w-3.5 text-emerald-600" />
+              Python Graph Builder
+            </Link>
 
             {activeTab === "charts" && (
               <Button variant="outline" size="sm" onClick={handleExportSvg} className="h-8 gap-1.5 text-xs">
