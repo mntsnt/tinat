@@ -3,14 +3,22 @@ import { prisma } from '../lib/prisma';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 
+function requireTestPassword(name: string): string {
+  const password = process.env[name];
+  if (!password) {
+    throw new Error(`${name} must be provided through the environment.`);
+  }
+  return password;
+}
+
 async function main() {
   console.log('========================================================');
   console.log('🚀 Generating Fully-Verified Developer Test Accounts');
   console.log('========================================================\n');
 
-  const sharedPassword = 'TinatDev2026!';
-  const passwordHash = await bcrypt.hash(sharedPassword, 10);
-  console.log('✅ Hashed shared password:', sharedPassword);
+  const adminPasswordHash = await bcrypt.hash(requireTestPassword('ADMIN_TEST_PASSWORD'), 10);
+  const researcherPasswordHash = await bcrypt.hash(requireTestPassword('RESEARCHER_TEST_PASSWORD'), 10);
+  const participantPasswordHash = await bcrypt.hash(requireTestPassword('PARTICIPANT_TEST_PASSWORD'), 10);
 
   // Common accepted legal terms and verification flags
   const legalConsent = {
@@ -38,7 +46,7 @@ async function main() {
   const admin = await prisma.user.upsert({
     where: { email: adminEmail },
     update: {
-      passwordHash,
+      passwordHash: adminPasswordHash,
       role: 'ADMIN',
       name: 'System Administrator',
       username: 'tinat_admin',
@@ -48,7 +56,7 @@ async function main() {
     },
     create: {
       email: adminEmail,
-      passwordHash,
+      passwordHash: adminPasswordHash,
       role: 'ADMIN',
       name: 'System Administrator',
       username: 'tinat_admin',
@@ -114,7 +122,7 @@ async function main() {
   const researcher = await prisma.user.upsert({
     where: { email: researcherEmail },
     update: {
-      passwordHash,
+      passwordHash: researcherPasswordHash,
       role: 'RESEARCHER',
       name: 'Dr. Dawit Alemayehu',
       username: 'dr_dawit',
@@ -126,7 +134,7 @@ async function main() {
     },
     create: {
       email: researcherEmail,
-      passwordHash,
+      passwordHash: researcherPasswordHash,
       role: 'RESEARCHER',
       name: 'Dr. Dawit Alemayehu',
       username: 'dr_dawit',
@@ -396,7 +404,7 @@ async function main() {
   const participant = await prisma.user.upsert({
     where: { email: participantEmail },
     update: {
-      passwordHash,
+      passwordHash: participantPasswordHash,
       role: 'PARTICIPANT',
       name: 'Bethlehem Tadesse',
       username: 'bethlehem_aau',
@@ -409,7 +417,7 @@ async function main() {
     },
     create: {
       email: participantEmail,
-      passwordHash,
+      passwordHash: participantPasswordHash,
       role: 'PARTICIPANT',
       name: 'Bethlehem Tadesse',
       username: 'bethlehem_aau',

@@ -52,7 +52,11 @@ async function main() {
     },
   ];
 
-  const passwordHash = await bcrypt.hash('Collector@Tinat2026!', 10);
+  const collectorPassword = process.env.TEST_COLLECTOR_PASSWORD;
+  if (!collectorPassword) {
+    throw new Error('TEST_COLLECTOR_PASSWORD must be provided through the environment.');
+  }
+  const passwordHash = await bcrypt.hash(collectorPassword, 10);
   const collectors: any[] = [];
 
   for (const c of collectorsData) {

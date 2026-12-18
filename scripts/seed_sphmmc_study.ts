@@ -10,7 +10,11 @@ async function main() {
   // 1. Create or update Researcher
   const email = 'dawit.tadesse@sphmmc.edu.et';
   const fanHash = crypto.createHash('sha256').update('ET-FAYDA-9842-1920-5501').digest('hex');
-  const passwordHash = await bcrypt.hash('Sphmmc@Tinat2026!', 10);
+  const accountPassword = process.env.SPHMMC_TEST_ACCOUNT_PASSWORD;
+  if (!accountPassword) {
+    throw new Error('SPHMMC_TEST_ACCOUNT_PASSWORD must be provided through the environment.');
+  }
+  const passwordHash = await bcrypt.hash(accountPassword, 10);
 
   let researcher = await prisma.user.findUnique({
     where: { email },

@@ -1,11 +1,9 @@
 import 'dotenv/config';
 import { prisma } from '../lib/prisma';
-import bcrypt from 'bcryptjs';
 
 async function verify() {
   console.log('--- Verifying Generated Developer Users ---');
   const emails = ['admin@tinat.et', 'researcher@tinat.et', 'participant@tinat.et'];
-  const testPassword = 'TinatDev2026!';
 
   for (const email of emails) {
     const user = await prisma.user.findUnique({
@@ -24,8 +22,6 @@ async function verify() {
       continue;
     }
 
-    const passwordMatches = await bcrypt.compare(testPassword, user.passwordHash);
-
     console.log(`\n========================================`);
     console.log(`Email: ${user.email}`);
     console.log(`Name: ${user.name}`);
@@ -33,7 +29,6 @@ async function verify() {
     console.log(`Username: ${user.username}`);
     console.log(`Email Verified: ${user.isVerified}`);
     console.log(`Fayda Verified: ${user.faydaVerified}`);
-    console.log(`Password Matches (${testPassword}): ${passwordMatches}`);
     console.log(`Wallet Balance: ${user.wallet?.balance} TC`);
     console.log(`Notifications: ${user.notifications.length}`);
 
