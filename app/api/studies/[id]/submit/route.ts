@@ -20,6 +20,7 @@ export async function POST(
     const auth = await requireRole(["PARTICIPANT"], request);
     if (!auth.ok) return auth.response;
     const user = auth.user;
+    const { id: studyId } = await params;
 
     const rateCheck = checkRateLimit(request, "SUBMISSION", user.id);
     if (!rateCheck.allowed) return rateCheck.response;
@@ -39,16 +40,11 @@ export async function POST(
         {
           error: "You must review and accept the latest platform legal agreements before participating in research studies.",
           code: "PLATFORM_AGREEMENT_REQUIRED",
+          agreementRedirect: `/agreement?redirect=${encodeURIComponent(`/participant/studies/${studyId}`)}`,
         },
         { status: 403 }
       );
     }
-
-    // ---------------------------------------------
-    // 3. Get study ID
-    // ---------------------------------------------
-
-    const { id: studyId } = await params;
 
     // ---------------------------------------------
     // 4. Load study

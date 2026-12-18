@@ -97,6 +97,8 @@ type SubmitResponse = {
   error?: string;
   creditsEarned?: number;
   newBalance?: number;
+  code?: string;
+  agreementRedirect?: string;
 };
 
 export default function StudyQuestionnaire({
@@ -116,6 +118,7 @@ export default function StudyQuestionnaire({
   // Core state
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [error, setError] = useState("");
+  const [agreementRedirect, setAgreementRedirect] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -365,6 +368,7 @@ export default function StudyQuestionnaire({
     if (loading || submitted) return;
 
     setError("");
+    setAgreementRedirect("");
     setSuccess("");
     setLoading(true);
 
@@ -395,6 +399,11 @@ export default function StudyQuestionnaire({
 
       if (!response.ok) {
         setError(data.error || "Failed to submit your response.");
+        setAgreementRedirect(
+          data.code === "PLATFORM_AGREEMENT_REQUIRED"
+            ? data.agreementRedirect || `/agreement?redirect=${encodeURIComponent(`/participant/studies/${study.id}`)}`
+            : ""
+        );
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -1019,6 +1028,14 @@ export default function StudyQuestionnaire({
           {error && (
             <div className="rounded-lg bg-red-50 border border-red-200 p-4 mb-6 dark:bg-red-950/20 dark:border-red-800">
               <p className="text-xs font-medium text-red-800 dark:text-red-300">{error}</p>
+              {agreementRedirect && (
+                <Link
+                  href={agreementRedirect}
+                  className="inline-flex mt-3 text-xs font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800 dark:text-emerald-300"
+                >
+                  Review and accept the platform agreements
+                </Link>
+              )}
             </div>
           )}
 

@@ -1,11 +1,11 @@
 import { notFound, redirect } from "next/navigation";
 import { getSession } from "../../../../lib/auth";
 import { prisma } from "../../../../lib/prisma";
-import Link from "next/link";
 import { Lock } from "lucide-react";
 import StudyQuestionnaire from "./StudyQuestionnaire";
 import { ButtonLink } from "../../../components/ui/Button";
 import { isTinatFormRecord } from "@/lib/forms/classification";
+import { checkPlatformConsent } from "@/lib/legal/consentService";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -134,6 +134,31 @@ export default async function StudyPage(props: Props) {
           <ButtonLink href="/participant/studies" className="w-full">
             Back to Discover
           </ButtonLink>
+        </div>
+      </div>
+    );
+  }
+
+  const consentCheck = await checkPlatformConsent(session.userId);
+  if (!consentCheck.hasValidConsent) {
+    const studyRedirect = `/participant/studies/${id}`;
+    const agreementHref = `/agreement?redirect=${encodeURIComponent(studyRedirect)}`;
+
+    return (
+      <div className="container mx-auto px-4 py-16 flex flex-col items-center text-center">
+        <div className="bg-card border border-border p-8 rounded-md max-w-md w-full shadow-sm space-y-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <Lock className="h-6 w-6" />
+          </div>
+          <h2 className="text-xl font-bold text-foreground">Platform Agreement Required</h2>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            You must review and accept the latest platform legal agreements before participating in research studies.
+          </p>
+          <div className="pt-2">
+            <ButtonLink href={agreementHref} className="w-full">
+              Review and Accept Agreements
+            </ButtonLink>
+          </div>
         </div>
       </div>
     );
