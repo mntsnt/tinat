@@ -10,7 +10,6 @@ async function getPyodide() {
       const { loadPyodide } = await import(`${PYODIDE_BASE_URL}pyodide.mjs`);
       const pyodide = await loadPyodide({ indexURL: PYODIDE_BASE_URL });
       await pyodide.loadPackage(["matplotlib", "pandas"]);
-      self.postMessage({ type: "status", status: "ready" });
       return pyodide;
     })().catch((error) => {
       pyodidePromise = undefined;
@@ -31,13 +30,19 @@ async function runPlot(request) {
 
     const pyodide = await getPyodide();
 
+    self.postMessage({ type: "status", status: "loading" });
+    await pyodide.loadPackagesFromImports(code);
+
+    // Signal ready right before executing user code so runtime/package downloads
+    // do not consume the script execution timeout.
+    self.postMessage({ type: "status", status: "ready" });
+
     if (csvText) {
       pyodide.FS.writeFile("/dataset.csv", csvText);
     } else if (pyodide.FS.analyzePath("/dataset.csv").exists) {
       pyodide.FS.unlink("/dataset.csv");
     }
 
-    await pyodide.loadPackagesFromImports(code);
     pyodide.runPython(
       "import matplotlib; matplotlib.use('Agg', force=True); import matplotlib.pyplot as plt; plt.close('all')"
     );

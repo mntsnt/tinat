@@ -28,6 +28,9 @@ interface ActiveRequest {
   reject: (error: Error) => void;
   onStatus?: (status: GraphSandboxStatus) => void;
   timeoutId: ReturnType<typeof setTimeout>;
+  phase: GraphSandboxStatus;
+  timeoutMs: number;
+  loadTimeoutMs: number;
 }
 
 export interface GraphSandboxResult {
@@ -42,6 +45,7 @@ interface RunPlotOptions {
   csvText: string;
   format?: GraphOutputFormat;
   timeoutMs?: number;
+  loadTimeoutMs?: number;
   onStatus?: (status: GraphSandboxStatus) => void;
 }
 
@@ -73,6 +77,22 @@ function resetWorker(error?: Error) {
   }
 }
 
+function scheduleRequestTimeout(request: ActiveRequest, ms: number, phase: GraphSandboxStatus) {
+  clearTimeout(request.timeoutId);
+  request.phase = phase;
+  request.timeoutId = setTimeout(() => {
+    if (activeRequest?.id !== request.id) return;
+    const expired = activeRequest;
+    activeRequest = null;
+    resetWorker();
+    const message =
+      phase === "loading"
+        ? `Downloading the Python runtime and packages timed out after ${Math.ceil(ms / 1000)} seconds. The worker was reset; check your connection and run again.`
+        : `Graph script execution timed out after ${Math.ceil(ms / 1000)} seconds. The worker was reset; run again to start fresh.`;
+    expired.reject(new Error(message));
+  }, ms);
+}
+
 function getWorker() {
   if (worker) return worker;
 
@@ -85,7 +105,14 @@ function getWorker() {
   nextWorker.onmessage = (event: MessageEvent<GraphSandboxMessage>) => {
     const message = event.data;
     if (message.type === "status") {
-      activeRequest?.onStatus?.(message.status);
+      if (activeRequest) {
+        if (message.status === "ready") {
+          scheduleRequestTimeout(activeRequest, activeRequest.timeoutMs, "ready");
+        } else if (message.status === "loading" && activeRequest.phase !== "loading") {
+          scheduleRequestTimeout(activeRequest, activeRequest.loadTimeoutMs, "loading");
+        }
+        activeRequest.onStatus?.(message.status);
+      }
       return;
     }
 
@@ -120,7 +147,8 @@ export function runPlotInSandbox({
   code,
   csvText,
   format = "png",
-  timeoutMs = 15000,
+  timeoutMs = 30000,
+  loadTimeoutMs = 120000,
   onStatus,
 }: RunPlotOptions): Promise<GraphSandboxResult> {
   if (typeof window === "undefined" || typeof Worker === "undefined") {
@@ -128,6 +156,9 @@ export function runPlotInSandbox({
   }
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
     return Promise.reject(new Error("timeoutMs must be a positive number."));
+  }
+  if (!Number.isFinite(loadTimeoutMs) || loadTimeoutMs <= 0) {
+    return Promise.reject(new Error("loadTimeoutMs must be a positive number."));
   }
   if (activeRequest) {
     return Promise.reject(new Error("A graph is already running in this sandbox."));
@@ -145,19 +176,18 @@ export function runPlotInSandbox({
   const id = ++requestSequence;
 
   return new Promise((resolve, reject) => {
-    const timeoutId = setTimeout(() => {
-      if (activeRequest?.id !== id) return;
-      const request = activeRequest;
-      activeRequest = null;
-      resetWorker();
-      request?.reject(
-        new Error(
-          `Graph generation timed out after ${Math.ceil(timeoutMs / 1000)} seconds. The worker was reset; run again to start fresh.`
-        )
-      );
-    }, timeoutMs);
-
-    activeRequest = { id, resolve, reject, onStatus, timeoutId };
+    const requestRecord: ActiveRequest = {
+      id,
+      resolve,
+      reject,
+      onStatus,
+      timeoutId: setTimeout(() => {}, 0),
+      phase: "loading",
+      timeoutMs,
+      loadTimeoutMs,
+    };
+    activeRequest = requestRecord;
+    scheduleRequestTimeout(requestRecord, loadTimeoutMs, "loading");
 
     try {
       const request: GraphSandboxRequest = { id, code, csvText, format };

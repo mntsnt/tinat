@@ -24,6 +24,7 @@ import { prisma } from "@/lib/prisma";
 import { HEALTH_CATEGORIES } from "@/lib/healthCategories";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { LandingFaq } from "./components/landing/LandingFaq";
+import { ViewDemoButton } from "./components/landing/ViewDemoButton";
 import { LandingProductShowcase } from "./components/landing/LandingProductShowcase";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import {
@@ -124,7 +125,7 @@ export default async function Home() {
                 Run health surveys with verified participants across Ethiopia. Collect data online or in the field.
               </p>
 
-              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
                 <ButtonLink
                   href="/researcher/studies/new"
                   size="lg"
@@ -141,6 +142,7 @@ export default async function Home() {
                 >
                   Browse Studies
                 </ButtonLink>
+                <ViewDemoButton />
               </div>
 
               {/* Feature Chips */}
