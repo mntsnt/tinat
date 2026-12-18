@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { TinatLogo } from "../../components/ui/TinatLogo";
+import { AIRequestProgress } from "@/app/components/ui/AIRequestProgress";
 import {
   Send,
   Users,
@@ -542,9 +543,15 @@ export default function AdminAIPage() {
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                   <TinatLogo size={26} variant="color" />
                 </div>
-                <div className="bg-card border border-border rounded-md rounded-bl-xs p-3.5 shadow-xs flex items-center gap-2.5 text-xs text-muted-foreground">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600" />
-                  <span>Querying platform telemetry &amp; synthesizing analysis...</span>
+                <div className="w-full max-w-md">
+                  <AIRequestProgress
+                    title="Reviewing the platform question"
+                    steps={[
+                      "Loading live user, study, form, and review metrics",
+                      "Preparing an answer from current platform data",
+                      "Using the configured AI provider or the local intelligence fallback",
+                    ]}
+                  />
                 </div>
               </div>
             )}

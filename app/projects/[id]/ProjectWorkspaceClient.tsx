@@ -58,6 +58,7 @@ import { ProjectTeamChat } from "./ProjectTeamChat";
 import { ProjectLiteratureTab } from "./ProjectLiteratureTab";
 import { ProjectSettingsTab } from "./ProjectSettingsTab";
 import { useConfirm } from "@/app/components/ui/ConfirmDialog";
+import { AIRequestProgress } from "@/app/components/ui/AIRequestProgress";
 import { TinatLogo } from "@/app/components/ui/TinatLogo";
 import { AVAILABLE_MODELS, getAIModel, type AIModelId } from "@/lib/ai/models";
 
@@ -2991,9 +2992,15 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   })
                 )}
                 {aiLoading && (
-                  <div className="mx-auto flex w-full max-w-5xl items-center gap-2 rounded-md border border-border bg-muted/50 p-4 text-sm text-muted-foreground" role="status">
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                    <span>Analyzing project data and formulating research response...</span>
+                  <div className="mx-auto w-full max-w-5xl">
+                    <AIRequestProgress
+                      title="Preparing a project-grounded answer"
+                      steps={[
+                        "Loading project milestones, tasks, decisions, studies, and outputs",
+                        "Combining verified project context with your question and recent chat",
+                        `Generating the research response with ${getAIModel(aiModel)?.name || "the selected model"}`,
+                      ]}
+                    />
                   </div>
                 )}
               </div>

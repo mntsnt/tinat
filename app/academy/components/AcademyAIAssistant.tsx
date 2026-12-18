@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { BookOpen, LoaderCircle, Send, X } from "lucide-react";
+import { AIRequestProgress } from "@/app/components/ui/AIRequestProgress";
 import { TinatLogo } from "../../components/ui/TinatLogo";
 import { AcademyMarkdown } from "./AcademyMarkdown";
 
@@ -186,10 +187,14 @@ export function AcademyAIAssistant({
             ))
           )}
           {isSending && (
-            <div className="flex items-center gap-2 text-sm text-muted-foreground" role="status">
-              <LoaderCircle className="h-4 w-4 animate-spin" />
-              Thinking…
-            </div>
+            <AIRequestProgress
+              title="Working on your question"
+              steps={[
+                `Reading ${moduleTitle} and ${lessonTitle}`,
+                "Using recent messages for follow-up context",
+                "Preparing a lesson-grounded answer",
+              ]}
+            />
           )}
           <div ref={messagesEndRef} />
         </div>

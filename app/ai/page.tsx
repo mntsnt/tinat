@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import Link from "next/link";
 import { TinatLogo } from "../components/ui/TinatLogo";
+import { AIRequestProgress } from "@/app/components/ui/AIRequestProgress";
 import {
   AlertCircle,
   ArrowUp,
@@ -919,11 +920,17 @@ export default function AIChatPage() {
 
             {/* Thinking / Generating Indicator */}
             {isGenerating && (
-              <div className="flex items-center gap-3 text-xs text-muted-foreground animate-in fade-in">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                </div>
-                <span>Tinat AI is analyzing your study context...</span>
+              <div className="mx-auto w-full max-w-md animate-in fade-in">
+                <AIRequestProgress
+                  title="Working through your question"
+                  steps={[
+                    "Reviewing your question and recent conversation",
+                    selectedStudyId
+                      ? `Using context from ${selectedStudyTitle}`
+                      : "Preparing a general research response",
+                    `Generating an answer with ${currentModelInfo.name}`,
+                  ]}
+                />
               </div>
             )}
 

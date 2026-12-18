@@ -35,6 +35,7 @@ import {
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArtifactRenderer } from "@/app/ai/components/ArtifactRenderer";
+import { AIRequestProgress } from "@/app/components/ui/AIRequestProgress";
 import {
   type LiteratureSource,
   type ScholarXivPaper,
@@ -1192,41 +1193,15 @@ export default function ResearcherLiteraturePage() {
             {/* Modal Body */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
               {isLoadingInsights ? (
-                <div className="flex flex-col items-center justify-center py-12 px-4 text-center space-y-6">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-md bg-emerald-700 text-white shadow-sm shadow-emerald-900/10">
-                    <LoaderCircle className="h-8 w-8 animate-spin" />
-                  </div>
-
-                  <div className="space-y-1.5 max-w-md">
-                    <h4 className="text-base font-bold text-foreground">
-                      Synthesizing Study Design Notes...
-                    </h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      Analyzing paper methodology, extracting research variables, and formulating localized recommendations for Ethiopian field collection.
-                    </p>
-                  </div>
-
-                  {/* Progress steps animation */}
-                  <div className="w-full max-w-sm rounded-md border border-border bg-muted/20 p-4 space-y-3 text-left">
-                    <div className="flex items-center gap-3 text-xs">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
-                        <Check className="h-3.5 w-3.5" />
-                      </span>
-                      <span className="text-foreground font-medium">Extracting paper abstract & research variables</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-xs">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-600 text-white animate-pulse">
-                        <TinatLogo size={16} variant="color" />
-                      </span>
-                      <span className="text-foreground font-medium">Formulating survey indicators & Likert scales</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted border border-border">
-                        <Globe className="h-3.5 w-3.5" />
-                      </span>
-                      <span>Adapting for low-resource & Ethiopian offline enumerators</span>
-                    </div>
-                  </div>
+                <div className="mx-auto w-full max-w-xl py-10">
+                  <AIRequestProgress
+                    title="Preparing paper-based study-design insights"
+                    steps={[
+                      `Reading ${insightsPaper?.title || "the selected paper"}, its abstract, and citation details`,
+                      "Generating methodology notes with AI when enabled, or using the built-in structured template",
+                      "Preparing survey question suggestions and Ethiopian field guidance",
+                    ]}
+                  />
                 </div>
               ) : insightsData ? (
                 <div>

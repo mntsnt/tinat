@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { AVAILABLE_MODELS, getAIModel, type AIModelId } from "@/lib/ai/models";
+import { AIRequestProgress } from "@/app/components/ui/AIRequestProgress";
 import { ResearchReportRenderer } from "./ResearchReportRenderer";
 import { TinatLogo } from "../../../components/ui/TinatLogo";
 import {
@@ -563,14 +564,14 @@ export function AIAnalysisTab({
           )}
 
           {chatLoading && (
-            <div className="flex gap-2.5 items-center text-muted-foreground text-xs py-1">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted border border-border text-xs font-semibold text-primary">
-                <LoaderCircle className="h-3.5 w-3.5 animate-spin text-primary" />
-              </span>
-              <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 shadow-2xs">
-                <span className="animate-pulse">Analyzing dataset...</span>
-              </div>
-            </div>
+            <AIRequestProgress
+              title="Analyzing this study"
+              steps={[
+                `Loading the study questions and ${responsesCount} participant responses`,
+                "Calculating descriptive summaries from the response data",
+                `Preparing an answer with ${getAIModel(selectedModel)?.name || "the selected model"}`,
+              ]}
+            />
           )}
 
           <div ref={messagesEndRef} />
