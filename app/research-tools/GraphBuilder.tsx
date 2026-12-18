@@ -3,14 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
-  BookOpen,
+  Code2,
   Download,
-  FileCode2,
   Image as ImageIcon,
   Loader2,
   Play,
   RotateCcw,
-  Sparkles,
+  Table2,
   Upload,
 } from "lucide-react";
 import {
@@ -21,11 +20,12 @@ import {
 } from "@/lib/graphSandbox";
 import {
   buildStarterScriptForStudy,
+  buildTemplateScriptForStudy,
   parseCsvPreview,
   stripCodebookComments,
+  type GraphTemplateKind,
 } from "@/lib/graphStudyDataset";
 import { Button } from "../components/ui/Button";
-import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/Card";
 
 const SAMPLE_CSV = `group,week,value
 Control,1,18.2
@@ -46,8 +46,9 @@ fig, ax = plt.subplots(figsize=(7, 4))
 for group, values in data.groupby("group"):
     ax.plot(values["week"], values["value"], marker="o", label=group)
 
+ax.spines[["top", "right"]].set_visible(False)
 ax.set(title="Outcome over time", xlabel="Week", ylabel="Mean score")
-ax.legend(title="Study group")
+ax.legend(frameon=False)
 fig.tight_layout()
 `;
 
@@ -87,6 +88,8 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
   const [studyLoadError, setStudyLoadError] = useState("");
   const [scriptCustomized, setScriptCustomized] = useState(false);
   const [copiedColumn, setCopiedColumn] = useState("");
+  const [editorTab, setEditorTab] = useState<"script" | "data">("script");
+  const [editingRawCsv, setEditingRawCsv] = useState(false);
   const initialLoadedRef = useRef(false);
 
   const csvPreview = useMemo(() => parseCsvPreview(csvText), [csvText]);
@@ -105,7 +108,7 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
           setStudies(data.studies);
         }
       } catch {
-        // Non-blocking: sample and uploaded CSV datasets still work cleanly
+        // Sample and uploaded CSV datasets remain available
       } finally {
         if (active) setStudiesLoading(false);
       }
@@ -146,7 +149,7 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
         const preview = parseCsvPreview(cleanCsv);
 
         setCsvText(cleanCsv);
-        setFileName(`${studyTitle} (de-identified study data)`);
+        setFileName(studyTitle);
         setError("");
         setImage(null);
         setEmptyPlot(false);
@@ -241,11 +244,16 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
     }
   }
 
-  function handleGenerateStudyStarter() {
-    const studyTitle =
-      studies.find((s) => s.id === selectedStudyId)?.title || fileName || "Dataset";
-    setCode(buildStarterScriptForStudy(studyTitle, csvPreview));
+  function applyTemplate(kind: GraphTemplateKind) {
+    const activeTitle =
+      studies.find((s) => s.id === selectedStudyId)?.title || fileName || "Outcome over time";
+    if (!selectedStudyId && !fileName && kind === "auto") {
+      setCode(STARTER_CODE);
+    } else {
+      setCode(buildTemplateScriptForStudy(kind, activeTitle, csvPreview));
+    }
     setScriptCustomized(false);
+    setEditorTab("script");
   }
 
   function downloadScript() {
@@ -260,116 +268,244 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
   const isRunning = runState === "loading" || runState === "running";
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-5 md:px-6 md:py-6">
-      <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Research tool</p>
-        <h1 className="mt-1 text-xl font-bold tracking-tight text-foreground">Python Graph Builder</h1>
-        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
-          Create reproducible charts with pandas and matplotlib using your study&apos;s de-identified dataset, an uploaded CSV, or sample data. Python runs in your browser worker.
-        </p>
+    <div className="mx-auto w-full max-w-7xl space-y-4 px-4 py-5 md:px-6 md:py-6">
+      {/* Compact Studio Header & Action Bar */}
+      <header className="flex flex-col gap-3 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <h1 className="text-lg font-semibold tracking-tight text-foreground">
+              Python Graph Builder
+            </h1>
+            <span className="rounded-sm border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              pandas · matplotlib
+            </span>
+          </div>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Visualize study data or CSVs cleanly in your browser. Press{" "}
+            <kbd className="rounded-xs border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">
+              Ctrl+Enter
+            </kbd>{" "}
+            to run.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            id="graph-study-select"
+            aria-label="Load data from your study"
+            value={selectedStudyId}
+            disabled={studiesLoading || loadingStudyCsv}
+            onChange={(event) => void loadStudyDataset(event.target.value, true)}
+            className="h-9 max-w-[240px] rounded-sm border border-border bg-background px-2.5 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          >
+            <option value="">
+              {studiesLoading ? "Loading studies…" : "Sample dataset"}
+            </option>
+            {studies.map((study) => (
+              <option key={study.id} value={study.id}>
+                {study.title} ({study._count?.responses ?? 0})
+              </option>
+            ))}
+          </select>
+
+          <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-sm border border-border bg-background px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted">
+            <Upload className="h-3.5 w-3.5 text-muted-foreground" />
+            <span>CSV</span>
+            <input
+              type="file"
+              accept=".csv,text/csv"
+              className="sr-only"
+              onChange={handleFileChange}
+            />
+          </label>
+
+          <div
+            className="inline-flex h-9 items-center rounded-sm border border-border bg-muted/40 p-0.5"
+            role="group"
+            aria-label="Chart output format"
+          >
+            {(["png", "svg"] as const).map((outputFormat) => (
+              <button
+                key={outputFormat}
+                type="button"
+                aria-pressed={format === outputFormat}
+                onClick={() => setFormat(outputFormat)}
+                className={`h-full rounded-xs px-2.5 text-[11px] font-medium uppercase transition-colors ${
+                  format === outputFormat
+                    ? "bg-background text-foreground shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {outputFormat}
+              </button>
+            ))}
+          </div>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={downloadScript}
+            className="h-9 gap-1.5 text-xs"
+            title="Download Python script (.py)"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">.py</span>
+          </Button>
+
+          {isRunning ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleCancel}
+              className="h-9 gap-1.5 text-xs"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Cancel
+            </Button>
+          ) : (
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleRun}
+              disabled={loadingStudyCsv}
+              className="h-9 gap-1.5 bg-emerald-700 px-4 text-xs text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700"
+            >
+              <Play className="h-3.5 w-3.5 fill-current" />
+              Run
+            </Button>
+          )}
+        </div>
       </header>
 
-      <div className="grid items-start gap-5 xl:grid-cols-2">
-        <div className="space-y-5">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <BookOpen className="h-4 w-4 text-primary" />
-                Study dataset &amp; CSV data
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-                <div className="flex-1 space-y-1">
-                  <label
-                    htmlFor="graph-study-select"
-                    className="block text-xs font-medium text-muted-foreground"
-                  >
-                    Load data from your study
-                  </label>
-                  <select
-                    id="graph-study-select"
-                    value={selectedStudyId}
-                    disabled={studiesLoading || loadingStudyCsv}
-                    onChange={(event) => void loadStudyDataset(event.target.value)}
-                    className="h-9 w-full rounded-sm border border-border bg-background px-3 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <option value="">
-                      {studiesLoading ? "Loading your studies..." : "Sample dataset (default)"}
-                    </option>
-                    {studies.map((study) => (
-                      <option key={study.id} value={study.id}>
-                        {study.title} ({study._count?.responses ?? 0} responses)
-                      </option>
-                    ))}
-                  </select>
-                </div>
+      {(loadingStudyCsv || studyLoadError) && (
+        <div className="flex items-center gap-2 text-xs">
+          {loadingStudyCsv && (
+            <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              Loading de-identified study dataset…
+            </span>
+          )}
+          {studyLoadError && (
+            <span role="alert" className="font-medium text-destructive">
+              {studyLoadError}
+            </span>
+          )}
+        </div>
+      )}
 
-                <label className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-sm border border-border bg-background px-3 text-xs font-medium transition-colors hover:bg-accent">
-                  <Upload className="h-3.5 w-3.5" />
-                  Upload CSV
-                  <input
-                    type="file"
-                    accept=".csv,text/csv"
-                    className="sr-only"
-                    onChange={handleFileChange}
-                  />
-                </label>
-              </div>
+      {/* Split Minimal Workbench */}
+      <div className="grid items-start gap-4 xl:grid-cols-12">
+        {/* Left: Unified Script / Data Card */}
+        <section className="xl:col-span-6 overflow-hidden rounded-md border border-border bg-card">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setEditorTab("script")}
+                className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs font-medium transition-colors ${
+                  editorTab === "script"
+                    ? "bg-muted text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Code2 className="h-3.5 w-3.5" />
+                Script
+              </button>
+              <button
+                type="button"
+                onClick={() => setEditorTab("data")}
+                className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs font-medium transition-colors ${
+                  editorTab === "data"
+                    ? "bg-muted text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Table2 className="h-3.5 w-3.5" />
+                Data ({csvPreview.rowCount})
+              </button>
+            </div>
 
-              {loadingStudyCsv && (
-                <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  Loading de-identified study dataset...
-                </p>
-              )}
-
-              {studyLoadError && (
-                <p role="alert" className="text-xs font-medium text-destructive">
-                  {studyLoadError}
-                </p>
-              )}
-
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-                <span>
-                  {fileName
-                    ? `Loaded: ${fileName} (${csvPreview.rowCount} rows)`
-                    : `Sample data ready (${csvPreview.rowCount} rows)`}
-                </span>
-                {(selectedStudyId || fileName) && (
+            {editorTab === "script" ? (
+              <div className="flex items-center gap-1 text-[11px]">
+                <span className="mr-1 hidden text-muted-foreground sm:inline">Templates:</span>
+                {(
+                  [
+                    { id: "auto", label: "Auto" },
+                    { id: "bar", label: "Bar" },
+                    { id: "hist", label: "Histogram" },
+                    { id: "scatter", label: "Scatter" },
+                  ] as const
+                ).map((tpl) => (
                   <button
+                    key={tpl.id}
                     type="button"
-                    onClick={handleGenerateStudyStarter}
-                    className="inline-flex items-center gap-1 font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                    onClick={() => applyTemplate(tpl.id)}
+                    className="rounded-xs px-2 py-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   >
-                    <Sparkles className="h-3 w-3" />
-                    Auto-generate script for columns
+                    {tpl.label}
                   </button>
-                )}
+                ))}
               </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setEditingRawCsv((v) => !v)}
+                className="text-[11px] font-medium text-muted-foreground hover:text-foreground hover:underline"
+              >
+                {editingRawCsv ? "Table preview" : "Edit raw CSV"}
+              </button>
+            )}
+          </div>
 
+          {editorTab === "script" ? (
+            <div>
               {csvPreview.headers.length > 0 && (
-                <div className="space-y-1.5">
-                  <p className="text-[11px] text-muted-foreground">
-                    Columns in <code className="font-mono">/dataset.csv</code> (click to copy Python accessor):
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
-                    {csvPreview.headers.map((header) => (
-                      <button
-                        key={header}
-                        type="button"
-                        onClick={() => handleCopyColumn(header)}
-                        title={`Copy data[${JSON.stringify(header)}]`}
-                        className="rounded-sm border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-mono text-foreground transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/10"
-                      >
-                        {copiedColumn === header ? `Copied!` : header}
-                      </button>
-                    ))}
-                  </div>
+                <div className="flex flex-wrap items-center gap-1.5 border-b border-border/70 bg-muted/20 px-3.5 py-2">
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                    Columns:
+                  </span>
+                  {csvPreview.headers.map((header) => (
+                    <button
+                      key={header}
+                      type="button"
+                      onClick={() => handleCopyColumn(header)}
+                      title={`Copy data[${JSON.stringify(header)}]`}
+                      className="rounded-xs border border-border/80 bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400"
+                    >
+                      {copiedColumn === header ? "Copied!" : header}
+                    </button>
+                  ))}
                 </div>
               )}
 
-              <label htmlFor="graph-csv-data" className="sr-only">Editable CSV data</label>
+              <label htmlFor="graph-python-code" className="sr-only">
+                Python graph script
+              </label>
+              <textarea
+                id="graph-python-code"
+                value={code}
+                onChange={(event) => {
+                  setCode(event.target.value);
+                  setScriptCustomized(true);
+                }}
+                onKeyDown={(event) => {
+                  if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && !isRunning) {
+                    event.preventDefault();
+                    void handleRun();
+                  }
+                }}
+                spellCheck={false}
+                rows={19}
+                className="block w-full resize-y bg-transparent px-4 py-3.5 font-mono text-xs leading-5 text-foreground outline-none"
+              />
+            </div>
+          ) : editingRawCsv ? (
+            <div className="p-3">
+              <label htmlFor="graph-csv-data" className="sr-only">
+                Editable CSV data
+              </label>
               <textarea
                 id="graph-csv-data"
                 value={csvText}
@@ -379,149 +515,158 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
                   setSelectedStudyId("");
                 }}
                 spellCheck={false}
-                rows={7}
-                className="w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              />
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <FileCode2 className="h-4 w-4 text-primary" />
-                Python script
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <label htmlFor="graph-python-code" className="sr-only">Python graph script</label>
-              <textarea
-                id="graph-python-code"
-                value={code}
-                onChange={(event) => {
-                  setCode(event.target.value);
-                  setScriptCustomized(true);
-                }}
-                spellCheck={false}
                 rows={18}
-                className="w-full resize-y rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="w-full resize-y rounded-sm border border-border bg-background px-3 py-2.5 font-mono text-xs leading-5 text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
               />
-            </CardContent>
-          </Card>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="mr-auto flex items-center gap-1 rounded-md border border-border bg-card p-1" role="group" aria-label="Chart output format">
-              {(["png", "svg"] as const).map((outputFormat) => (
-                <button
-                  key={outputFormat}
-                  type="button"
-                  aria-pressed={format === outputFormat}
-                  onClick={() => setFormat(outputFormat)}
-                  className={`rounded-sm px-3 py-1.5 text-xs font-medium transition-colors ${format === outputFormat ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
-                >
-                  {outputFormat.toUpperCase()}
-                </button>
-              ))}
             </div>
-            <Button onClick={handleRun} disabled={isRunning || loadingStudyCsv} className="gap-2">
-              {isRunning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-              {runState === "loading" ? "Downloading runtime…" : isRunning ? "Running…" : "Run"}
-            </Button>
-            <Button variant="outline" onClick={downloadScript} className="gap-2">
-              <Download className="h-4 w-4" />
-              Download .py script
-            </Button>
-            {isRunning && (
-              <Button variant="outline" onClick={handleCancel} className="gap-2">
-                <RotateCcw className="h-4 w-4" />
-                Cancel / Reset Worker
-              </Button>
-            )}
-          </div>
-        </div>
+          ) : (
+            <div className="max-h-[430px] overflow-auto">
+              <table className="w-full border-collapse text-left text-xs">
+                <thead className="sticky top-0 border-b border-border bg-muted/70 backdrop-blur-xs">
+                  <tr>
+                    <th className="w-10 px-3 py-2 font-mono text-[10px] text-muted-foreground">#</th>
+                    {csvPreview.headers.map((header) => (
+                      <th
+                        key={header}
+                        className="max-w-[180px] truncate px-3 py-2 font-medium text-foreground"
+                        title={header}
+                      >
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/60">
+                  {csvPreview.rows.length === 0 ? (
+                    <tr>
+                      <td
+                        colSpan={Math.max(1, csvPreview.headers.length + 1)}
+                        className="px-4 py-10 text-center text-muted-foreground"
+                      >
+                        No data rows in the current dataset.
+                      </td>
+                    </tr>
+                  ) : (
+                    csvPreview.rows.slice(0, 50).map((row, rowIndex) => (
+                      <tr key={rowIndex} className="hover:bg-muted/25">
+                        <td className="px-3 py-1.5 font-mono text-[10px] text-muted-foreground">
+                          {rowIndex + 1}
+                        </td>
+                        {csvPreview.headers.map((_, colIndex) => (
+                          <td
+                            key={colIndex}
+                            className="max-w-[180px] truncate px-3 py-1.5 text-foreground"
+                            title={row[colIndex] ?? ""}
+                          >
+                            {row[colIndex] ?? ""}
+                          </td>
+                        ))}
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
 
-        <div className="space-y-5">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <ImageIcon className="h-4 w-4 text-primary" />
-                Chart preview
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+        {/* Right: Minimal Chart Preview & Diagnostics */}
+        <section className="xl:col-span-6 space-y-4">
+          <div className="overflow-hidden rounded-md border border-border bg-card">
+            <div className="flex items-center justify-between border-b border-border px-3.5 py-2">
+              <div className="flex items-center gap-2">
+                <ImageIcon className="h-3.5 w-3.5 text-muted-foreground" />
+                <span className="text-xs font-medium text-foreground">
+                  {fileName ? fileName : "Chart preview"}
+                </span>
+              </div>
+              {image && (
+                <a
+                  href={image}
+                  download={`tinat-graph.${format}`}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Download {format.toUpperCase()}
+                </a>
+              )}
+            </div>
+
+            <div className="p-3.5">
               {isRunning ? (
-                <div className="flex min-h-64 flex-col items-center justify-center gap-3 rounded-md border border-dashed border-border bg-muted/20 text-center">
-                  <Loader2 className="h-6 w-6 animate-spin text-primary" />
-                  <p className="text-sm font-medium text-foreground">
-                    {runState === "loading" ? "Downloading the Python runtime and packages…" : "Executing your script…"}
+                <div className="flex min-h-[380px] flex-col items-center justify-center gap-2.5 rounded-sm border border-dashed border-border bg-muted/20 text-center">
+                  <Loader2 className="h-5 w-5 animate-spin text-emerald-600" />
+                  <p className="text-xs font-medium text-foreground">
+                    {runState === "loading"
+                      ? "Downloading Python runtime & packages…"
+                      : "Rendering figure…"}
                   </p>
                   {runState === "loading" && (
-                    <p className="max-w-sm text-xs text-muted-foreground">This first download can take a little while. It runs only in your browser.</p>
+                    <p className="max-w-xs text-[11px] text-muted-foreground">
+                      Only happens on your first run in this session.
+                    </p>
                   )}
                 </div>
               ) : image ? (
-                <div className="space-y-3">
-                  <div className="overflow-auto rounded-md border border-border bg-white p-3">
-                    <img src={image} alt="Generated chart from the Python script" className="mx-auto h-auto max-w-full" />
-                  </div>
-                  <a
-                    href={image}
-                    download={`tinat-graph.${format}`}
-                    className="inline-flex h-8 items-center gap-2 rounded-sm border border-border bg-background px-3 text-xs font-medium transition-colors hover:bg-accent"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    Download {format.toUpperCase()} chart
-                  </a>
+                <div className="overflow-auto rounded-sm border border-border/60 bg-white p-3">
+                  <img
+                    src={image}
+                    alt="Generated chart from the Python script"
+                    className="mx-auto h-auto max-w-full"
+                  />
                 </div>
               ) : emptyPlot ? (
-                <div className="flex min-h-64 flex-col items-center justify-center gap-2 rounded-md border border-dashed border-amber-500/40 bg-amber-500/5 px-5 text-center">
+                <div className="flex min-h-[380px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-amber-500/40 bg-amber-500/5 px-5 text-center">
                   <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
                   <p className="text-sm font-medium text-foreground">No chart data was produced</p>
-                  <p className="max-w-sm text-xs text-muted-foreground">Create a figure with plotted data in your script, then run it again.</p>
+                  <p className="max-w-xs text-xs text-muted-foreground">
+                    Plot data on a matplotlib figure in your script, then click Run.
+                  </p>
                 </div>
               ) : (
-                <div className="flex min-h-64 flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-muted/20 px-5 text-center">
-                  <ImageIcon className="h-6 w-6 text-muted-foreground" />
-                  <p className="text-sm font-medium text-foreground">Your chart will appear here</p>
-                  <p className="max-w-sm text-xs text-muted-foreground">Select a study above or edit the script, then click Run to create a chart.</p>
+                <div className="flex min-h-[380px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-border bg-muted/15 px-5 text-center">
+                  <ImageIcon className="h-5 w-5 text-muted-foreground/70" />
+                  <p className="text-xs font-medium text-foreground">Ready to plot</p>
+                  <p className="max-w-xs text-[11px] text-muted-foreground">
+                    Pick a study from the dropdown or click Run to generate your figure.
+                  </p>
                 </div>
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
           {error && (
-            <Card className="border-destructive/40">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base text-destructive">
-                  <AlertCircle className="h-4 w-4" />
-                  Python traceback / execution error
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-md bg-destructive/5 p-3 font-mono text-xs leading-5 text-foreground">{error}</pre>
-              </CardContent>
-            </Card>
+            <div className="overflow-hidden rounded-md border border-destructive/40 bg-card">
+              <div className="flex items-center gap-2 border-b border-destructive/20 bg-destructive/5 px-3.5 py-2 text-xs font-medium text-destructive">
+                <AlertCircle className="h-3.5 w-3.5" />
+                Python traceback / execution error
+              </div>
+              <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words p-3.5 font-mono text-xs leading-5 text-foreground">
+                {error}
+              </pre>
+            </div>
           )}
 
           {(stdout || stderr) && (
-            <Card>
-              <CardHeader><CardTitle className="text-base">Script output</CardTitle></CardHeader>
-              <CardContent className="space-y-3">
+            <div className="overflow-hidden rounded-md border border-border bg-card">
+              <div className="border-b border-border px-3.5 py-2 text-xs font-medium text-foreground">
+                Console output
+              </div>
+              <div className="space-y-2 p-3.5">
                 {stdout && (
-                  <div>
-                    <h3 className="mb-1 text-xs font-semibold text-foreground">stdout</h3>
-                    <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-md bg-muted/50 p-3 font-mono text-xs leading-5">{stdout}</pre>
-                  </div>
+                  <pre className="max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-sm bg-muted/40 p-2.5 font-mono text-xs leading-5">
+                    {stdout}
+                  </pre>
                 )}
                 {stderr && (
-                  <div>
-                    <h3 className="mb-1 text-xs font-semibold text-foreground">stderr</h3>
-                    <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-md bg-muted/50 p-3 font-mono text-xs leading-5">{stderr}</pre>
-                  </div>
+                  <pre className="max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-sm bg-muted/40 p-2.5 font-mono text-xs leading-5 text-amber-700 dark:text-amber-300">
+                    {stderr}
+                  </pre>
                 )}
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           )}
-        </div>
+        </section>
       </div>
     </div>
   );

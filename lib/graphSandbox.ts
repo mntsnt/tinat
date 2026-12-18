@@ -96,7 +96,7 @@ function scheduleRequestTimeout(request: ActiveRequest, ms: number, phase: Graph
 function getWorker() {
   if (worker) return worker;
 
-  const nextWorker = new Worker("/workers/pyodide-worker.js", {
+  const nextWorker = new Worker("/workers/pyodide-worker.js?v=3", {
     type: "module",
     name: "tinat-graph-sandbox",
   });

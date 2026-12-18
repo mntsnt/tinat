@@ -1,9 +1,12 @@
 export interface StudyCsvPreview {
   headers: string[];
+  rows: string[][];
   rowCount: number;
   numericColumns: string[];
   categoricalColumns: string[];
 }
+
+export type GraphTemplateKind = "auto" | "bar" | "hist" | "scatter";
 
 const METADATA_COLUMNS = new Set(["Respondent Code", "Submitted At"]);
 
@@ -56,7 +59,7 @@ function parseCsvLine(line: string): string[] {
 export function parseCsvPreview(cleanCsvText: string): StudyCsvPreview {
   const lines = cleanCsvText.split(/\r?\n/).filter((line) => line.trim().length > 0);
   if (lines.length === 0) {
-    return { headers: [], rowCount: 0, numericColumns: [], categoricalColumns: [] };
+    return { headers: [], rows: [], rowCount: 0, numericColumns: [], categoricalColumns: [] };
   }
 
   const headers = parseCsvLine(lines[0]).map((h) => h.trim()).filter(Boolean);
@@ -90,10 +93,84 @@ export function parseCsvPreview(cleanCsvText: string): StudyCsvPreview {
 
   return {
     headers,
+    rows: parsedRows.slice(0, 100),
     rowCount: parsedRows.length,
     numericColumns,
     categoricalColumns,
   };
+}
+
+/**
+ * Builds a clean matplotlib template ("auto" | "bar" | "hist" | "scatter") adapted to the active dataset.
+ */
+export function buildTemplateScriptForStudy(
+  template: GraphTemplateKind,
+  studyTitle: string,
+  preview: StudyCsvPreview
+): string {
+  if (template === "auto") {
+    return buildStarterScriptForStudy(studyTitle, preview);
+  }
+
+  const safeTitle = JSON.stringify(studyTitle || "Dataset");
+  const numCols = preview.numericColumns;
+  const catCol = preview.categoricalColumns[0];
+
+  if (template === "hist") {
+    const col = numCols[0];
+    if (!col) return buildStarterScriptForStudy(studyTitle, preview);
+    return `import pandas as pd
+import matplotlib.pyplot as plt
+
+data = pd.read_csv("/dataset.csv")
+col = ${JSON.stringify(col)}
+values = pd.to_numeric(data[col], errors="coerce").dropna()
+
+fig, ax = plt.subplots(figsize=(7, 4.2))
+ax.hist(values, bins=min(12, max(4, values.nunique())), color="#059669", edgecolor="white")
+ax.spines[["top", "right"]].set_visible(False)
+ax.set(title=${safeTitle}, xlabel=col, ylabel="Count")
+fig.tight_layout()
+`;
+  }
+
+  if (template === "scatter") {
+    const xCol = numCols[0];
+    const yCol = numCols[1] || numCols[0];
+    if (!xCol) return buildStarterScriptForStudy(studyTitle, preview);
+    return `import pandas as pd
+import matplotlib.pyplot as plt
+
+data = pd.read_csv("/dataset.csv")
+x_col = ${JSON.stringify(xCol)}
+y_col = ${JSON.stringify(yCol)}
+df = data[[x_col, y_col]].apply(pd.to_numeric, errors="coerce").dropna()
+
+fig, ax = plt.subplots(figsize=(7, 4.2))
+ax.scatter(df[x_col], df[y_col], color="#059669", alpha=0.8, edgecolors="white", linewidth=0.5)
+ax.spines[["top", "right"]].set_visible(False)
+ax.set(title=${safeTitle}, xlabel=x_col, ylabel=y_col)
+fig.tight_layout()
+`;
+  }
+
+  // "bar"
+  const barCat = catCol || preview.headers.find((h) => !METADATA_COLUMNS.has(h)) || preview.headers[0];
+  if (!barCat) return buildStarterScriptForStudy(studyTitle, preview);
+  return `import pandas as pd
+import matplotlib.pyplot as plt
+
+data = pd.read_csv("/dataset.csv")
+col = ${JSON.stringify(barCat)}
+counts = data[col].dropna().astype(str).value_counts().head(10)
+
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+counts.plot(kind="barh", ax=ax, color="#059669")
+ax.invert_yaxis()
+ax.spines[["top", "right"]].set_visible(False)
+ax.set(title=${safeTitle}, xlabel="Count", ylabel=col)
+fig.tight_layout()
+`;
 }
 
 /**

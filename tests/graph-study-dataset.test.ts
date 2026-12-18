@@ -36,6 +36,7 @@ test("parseCsvPreview detects numeric and categorical study columns while ignori
 test("buildStarterScriptForStudy produces valid scripts using detected study columns", () => {
   const script = buildStarterScriptForStudy("Maternal Study", {
     headers: ["Respondent Code", "Region", "Age Score"],
+    rows: [["r1", "Addis Ababa", "42"]],
     rowCount: 12,
     numericColumns: ["Age Score"],
     categoricalColumns: ["Region"],

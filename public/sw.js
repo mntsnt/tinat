@@ -1,4 +1,4 @@
-const STATIC_CACHE = "tinat-static-v4";
+const STATIC_CACHE = "tinat-static-v5";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -48,9 +48,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static assets (images, fonts, styles): Cache-First with network fallback
+  // Static assets (images, fonts, styles): Cache-First with network fallback (never cache /workers/)
   if (
     url.origin === self.location.origin &&
+    !url.pathname.startsWith("/workers/") &&
     (request.destination === "image" ||
       request.destination === "script" ||
       request.destination === "style")
