@@ -29,6 +29,7 @@ import {
   type GraphSandboxStatus,
 } from "@/lib/graphSandbox";
 import {
+  appendOperationalizedCsvColumns,
   buildFilteredCsv,
   buildTemplateScriptForStudy,
   GRAPH_TYPE_OPTIONS,
@@ -40,6 +41,7 @@ import {
   type GraphColumnMapping,
   type GraphTemplateKind,
 } from "@/lib/graphStudyDataset";
+import { loadStudyOperationalization } from "@/lib/operationalization";
 import { parseRowRangeIndices } from "@/lib/rowSelection";
 import { Button } from "../components/ui/Button";
 
@@ -263,7 +265,31 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
         }
 
         const rawCsv = await res.text();
-        const cleanCsv = stripCodebookComments(rawCsv);
+        let cleanCsv = stripCodebookComments(rawCsv);
+        const opStore = loadStudyOperationalization(studyId);
+        if (opStore.recodes.length > 0) {
+          const studyRes = await fetch(`/api/studies/${encodeURIComponent(studyId)}`);
+          if (studyRes.ok) {
+            const studyPayload = (await studyRes.json().catch(() => null)) as {
+              study?: {
+                questions?: Array<{
+                  id: string;
+                  text: string;
+                  scaleMin?: number | null;
+                  scaleMax?: number | null;
+                }>;
+              };
+            } | null;
+            const studyQuestions = studyPayload?.study?.questions;
+            if (Array.isArray(studyQuestions) && studyQuestions.length > 0) {
+              cleanCsv = appendOperationalizedCsvColumns(
+                cleanCsv,
+                studyQuestions,
+                opStore.recodes
+              );
+            }
+          }
+        }
         const studyTitle = studies.find((s) => s.id === studyId)?.title || "Study Dataset";
         setFileName(studyTitle);
         applyDataset(cleanCsv, studyTitle);

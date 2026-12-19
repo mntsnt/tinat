@@ -1,6 +1,6 @@
 const STATIC_CACHE = "tinat-static-v5";
 
-self.addEventListener("install", (event) => {
+self.addEventListener("install", () => {
   self.skipWaiting();
 });
 

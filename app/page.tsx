@@ -301,36 +301,38 @@ export default async function Home() {
 
       <LandingProductShowcase />
 
-      {/* Platform Activity Stats */}
-      <section className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <FadeIn direction="up" delay={0.1} distance={20} className="rounded-md border border-border bg-card p-5 sm:p-6 shadow-xs">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
-            <div>
-              <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                <AnimatedNumber value={stats?.totalResponses ?? 0} />
-              </p>
-              <p className="mt-1 text-xs font-semibold text-foreground">Responses Submitted</p>
-              <p className="text-[11px] text-muted-foreground">Across all health questionnaires</p>
-            </div>
+      {/* Platform Activity Stats (shown once live activity begins) */}
+      {stats && (stats.totalResponses > 0 || stats.totalUsers > 0) && (
+        <section className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+          <FadeIn direction="up" delay={0.1} distance={20} className="rounded-md border border-border bg-card p-5 sm:p-6 shadow-xs">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
+              <div>
+                <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  <AnimatedNumber value={stats.totalResponses} />
+                </p>
+                <p className="mt-1 text-xs font-semibold text-foreground">Responses Submitted</p>
+                <p className="text-[11px] text-muted-foreground">Across all health questionnaires</p>
+              </div>
 
-            <div>
-              <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                <AnimatedNumber value={stats?.totalUsers ?? 0} />
-              </p>
-              <p className="mt-1 text-xs font-semibold text-foreground">Members</p>
-              <p className="text-[11px] text-muted-foreground">Researchers &amp; participants</p>
-            </div>
+              <div>
+                <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  <AnimatedNumber value={stats.totalUsers} />
+                </p>
+                <p className="mt-1 text-xs font-semibold text-foreground">Members</p>
+                <p className="text-[11px] text-muted-foreground">Researchers &amp; participants</p>
+              </div>
 
-            <div>
-              <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                <AnimatedNumber value={HEALTH_CATEGORIES.length} />
-              </p>
-              <p className="mt-1 text-xs font-semibold text-foreground">Health Disciplines</p>
-              <p className="text-[11px] text-muted-foreground">From epidemiology to clinical care</p>
+              <div>
+                <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  <AnimatedNumber value={HEALTH_CATEGORIES.length} />
+                </p>
+                <p className="mt-1 text-xs font-semibold text-foreground">Health Disciplines</p>
+                <p className="text-[11px] text-muted-foreground">From epidemiology to clinical care</p>
+              </div>
             </div>
-          </div>
-        </FadeIn>
-      </section>
+          </FadeIn>
+        </section>
+      )}
 
       {/* How It Works for Researchers (3 Clean Steps) */}
       <section id="how-it-works" className="relative z-10 py-14 lg:py-18 bg-background border-b border-border scroll-mt-16">
@@ -385,9 +387,9 @@ export default async function Home() {
                   <div className="w-10 h-10 rounded-sm bg-muted text-muted-foreground flex items-center justify-center font-bold text-sm mb-4">
                     3
                   </div>
-                  <h3 className="text-base font-bold text-foreground mb-2">Download clean data</h3>
+                  <h3 className="text-base font-bold text-foreground mb-2">Analyze &amp; export clean data</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Export your results anytime in Excel or CSV format with coded answers, ready to open in SPSS, Stata, R, or Excel.
+                    Run Table 1, χ², t-tests, ANOVA, and logistic regression directly on Tinat, or export coded datasets for SPSS, R, Stata, Excel, and CSV.
                   </p>
                 </div>
               </HoverScale>

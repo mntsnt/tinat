@@ -191,6 +191,113 @@ export function buildFilteredCsv(
   return outLines.join("\n");
 }
 
+export interface GraphStudyRecodeRule {
+  id: string;
+  name: string;
+  kind: "numeric_bins" | "category_map" | "composite_score";
+  sourceQuestionId?: string;
+  bins?: Array<{ label: string; min: number | null; max: number | null }>;
+  mapping?: Record<string, string>;
+  fallbackLabel?: string;
+  sourceQuestionIds?: string[];
+  method?: "sum" | "mean";
+  reverseQuestionIds?: string[];
+  reverseRanges?: Record<string, { min: number; max: number }>;
+}
+
+/**
+ * Appends derived operationalized variables to a clean de-identified study CSV string.
+ */
+export function appendOperationalizedCsvColumns(
+  cleanCsvText: string,
+  studyQuestions: Array<{ id: string; text: string; scaleMin?: number | null; scaleMax?: number | null }>,
+  recodes: GraphStudyRecodeRule[]
+): string {
+  if (recodes.length === 0) return cleanCsvText;
+  const { headers, rows } = parseCsvTable(cleanCsvText);
+  if (headers.length === 0) return cleanCsvText;
+
+  // Export CSV columns start with Respondent Code, Submission Timestamp, then ordered study questions
+  const questionColById = new Map<string, number>();
+  studyQuestions.forEach((question, qIndex) => {
+    const exactMatch = headers.findIndex(
+      (h, idx) => idx >= 2 && (h === question.text || h.startsWith(`${question.text} [`))
+    );
+    if (exactMatch >= 0) {
+      questionColById.set(question.id, exactMatch);
+    } else if (2 + qIndex < headers.length) {
+      questionColById.set(question.id, 2 + qIndex);
+    }
+  });
+  const questionById = new Map(studyQuestions.map((q) => [q.id, q]));
+
+  const derivedColumns = recodes
+    .map((rule) => {
+      const title = rule.name.trim();
+      if (!title || headers.includes(title)) return null;
+      return { rule, title };
+    })
+    .filter((item): item is { rule: GraphStudyRecodeRule; title: string } => Boolean(item));
+
+  if (derivedColumns.length === 0) return cleanCsvText;
+
+  const outHeaders = [
+    ...headers,
+    ...derivedColumns.map((item) => item.title),
+  ];
+
+  const outLines: string[] = [outHeaders.map(escapeCsvCell).join(",")];
+  for (const row of rows) {
+    const derivedCells = derivedColumns.map(({ rule }) => {
+      if (rule.kind === "numeric_bins" && rule.sourceQuestionId && rule.bins) {
+        const colIdx = questionColById.get(rule.sourceQuestionId);
+        const raw = colIdx !== undefined ? (row[colIdx] ?? "").trim() : "";
+        const num = raw ? Number(raw) : Number.NaN;
+        if (!Number.isFinite(num)) return "";
+        const matched = rule.bins.find((bin) => {
+          const aboveMin = bin.min === null || num >= bin.min;
+          const belowMax = bin.max === null || num < bin.max;
+          return aboveMin && belowMax;
+        });
+        return matched ? matched.label : "";
+      }
+
+      if (rule.kind === "category_map" && rule.sourceQuestionId && rule.mapping) {
+        const colIdx = questionColById.get(rule.sourceQuestionId);
+        const raw = colIdx !== undefined ? (row[colIdx] ?? "").trim() : "";
+        if (!raw || raw.startsWith("<5 (Suppressed")) return "";
+        return rule.mapping[raw] || rule.fallbackLabel || "";
+      }
+
+      if (rule.kind === "composite_score" && rule.sourceQuestionIds?.length) {
+        const values = rule.sourceQuestionIds.map((qId) => {
+          const colIdx = questionColById.get(qId);
+          const raw = colIdx !== undefined ? (row[colIdx] ?? "").trim() : "";
+          const num = raw ? Number(raw) : Number.NaN;
+          if (!Number.isFinite(num)) return null;
+          if (!rule.reverseQuestionIds?.includes(qId)) return num;
+          const range = rule.reverseRanges?.[qId];
+          const srcQ = questionById.get(qId);
+          const min = range?.min ?? srcQ?.scaleMin ?? 1;
+          const max = range?.max ?? srcQ?.scaleMax ?? 5;
+          return min + max - num;
+        });
+        if (!values.every((v): v is number => v !== null)) return "";
+        const total = values.reduce((acc, v) => acc + v, 0);
+        const result = rule.method === "mean" ? total / values.length : total;
+        return Number.isInteger(result) ? String(result) : result.toFixed(2);
+      }
+
+      return "";
+    });
+
+    const paddedRow = headers.map((_, idx) => row[idx] ?? "");
+    outLines.push([...paddedRow, ...derivedCells].map(escapeCsvCell).join(","));
+  }
+
+  return outLines.join("\n");
+}
+
 function pickMeasurementNumeric(preview: StudyCsvPreview): string | undefined {
   const nonIndex = preview.numericColumns.find((col) => !INDEX_LIKE_COLUMN_PATTERN.test(col));
   return nonIndex || preview.numericColumns[0];

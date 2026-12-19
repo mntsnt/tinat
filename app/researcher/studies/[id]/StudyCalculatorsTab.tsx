@@ -86,14 +86,14 @@ export function StudyCalculatorsTab({
   // Statistical Calculator State
   const numericQuestions = useMemo(() => {
     return questions.filter(
-      (q) => q.type === "NUMERIC" || q.type === "RATING" || q.type === "SCALE"
+      (q) => q.type === "NUMBER" || q.type === "LINEAR_SCALE"
     );
   }, [questions]);
 
   const [selectedQuestionId, setSelectedQuestionId] = useState<string>(
     numericQuestions[0]?.id || "manual"
   );
-  const [manualInput, setManualInput] = useState<string>("12, 18, 22, 25, 30, 35, 42");
+  const [manualInput, setManualInput] = useState<string>("");
 
   // Extract numbers for analysis
   const dataset = useMemo(() => {

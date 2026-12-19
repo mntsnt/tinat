@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  appendOperationalizedCsvColumns,
   buildFilteredCsv,
   buildStarterScriptForStudy,
   buildTemplateScriptForStudy,
@@ -122,4 +123,53 @@ test("parseCsvTable and buildFilteredCsv slice arbitrary rows and columns cleanl
     filtered,
     ['region,score', '"Addis, Bole",18.2', 'Tigray,19.1'].join("\n")
   );
+});
+
+test("appendOperationalizedCsvColumns derives binned and composite score columns", () => {
+  const csv = [
+    '"Respondent Code","Submission Timestamp","Sleep Hours","Stress Scale"',
+    '"R1","2026-12-19","8","2"',
+    '"R2","2026-12-19","5","4"',
+  ].join("\n");
+
+  const updated = appendOperationalizedCsvColumns(
+    csv,
+    [
+      { id: "q1", text: "Sleep Hours" },
+      { id: "q2", text: "Stress Scale", scaleMin: 1, scaleMax: 5 },
+    ],
+    [
+      {
+        id: "r1",
+        name: "Sleep Adequacy",
+        kind: "numeric_bins",
+        sourceQuestionId: "q1",
+        bins: [
+          { label: "Insufficient", min: null, max: 7 },
+          { label: "Adequate", min: 7, max: null },
+        ],
+      },
+      {
+        id: "s1",
+        name: "Wellbeing Score",
+        kind: "composite_score",
+        sourceQuestionIds: ["q1", "q2"],
+        method: "mean",
+        reverseQuestionIds: ["q2"],
+        reverseRanges: { q2: { min: 1, max: 5 } },
+      },
+    ]
+  );
+
+  const parsed = parseCsvTable(updated);
+  assert.deepEqual(parsed.headers, [
+    "Respondent Code",
+    "Submission Timestamp",
+    "Sleep Hours",
+    "Stress Scale",
+    "Sleep Adequacy",
+    "Wellbeing Score",
+  ]);
+  assert.deepEqual(parsed.rows[0], ["R1", "2026-12-19", "8", "2", "Adequate", "6"]);
+  assert.deepEqual(parsed.rows[1], ["R2", "2026-12-19", "5", "4", "Insufficient", "3.50"]);
 });

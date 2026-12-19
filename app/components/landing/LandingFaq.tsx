@@ -32,7 +32,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "download-data",
     question: "In what format can I download my data?",
     answer:
-      "You can export your dataset anytime as an Excel (.xlsx) or CSV file. Responses are coded cleanly, ready to open in SPSS, Stata, R, or Excel.",
+      "You can run Table 1, hypothesis tests, and Odds Ratios directly on Tinat, or export de-identified coded datasets anytime in CSV, Excel (.xlsx), SPSS (.sav), R (.zip), and Stata (.zip) formats.",
   },
   {
     id: "privacy-protection",
