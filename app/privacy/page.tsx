@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
             <Shield className="w-3.5 h-3.5" />
             Legal & Data Privacy
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Privacy Notice
           </h1>
           <p className="text-sm text-muted-foreground mt-2">

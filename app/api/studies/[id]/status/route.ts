@@ -141,7 +141,7 @@ if (study.status === "COMPLETED") {
       const ethicsGate = await canStudyBecomeActive(id);
       if (!ethicsGate.canActivate) {
         return NextResponse.json(
-          { error: ethicsGate.error },
+          { error: ethicsGate.error, code: "ETHICS_APPROVAL_REQUIRED" },
           { status: 400 }
         );
       }

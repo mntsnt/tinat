@@ -55,11 +55,11 @@ export function ViewDemoButton() {
             aria-modal="true"
             aria-labelledby="tinat-demo-modal-title"
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-md p-3 sm:p-6"
           >
             <div
               onClick={(event) => event.stopPropagation()}
-              className="w-full max-w-4xl overflow-hidden rounded-md border border-border bg-card shadow-2xl"
+              className="w-full max-w-6xl overflow-hidden rounded-md border border-border bg-card shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
                 <h2

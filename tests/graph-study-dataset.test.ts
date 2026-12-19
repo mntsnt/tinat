@@ -2,7 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildStarterScriptForStudy,
+  buildTemplateScriptForStudy,
+  GRAPH_TYPE_OPTIONS,
+  inferDefaultMapping,
   parseCsvPreview,
+  recommendTemplateForStudy,
   stripCodebookComments,
 } from "../lib/graphStudyDataset";
 
@@ -45,4 +49,56 @@ test("buildStarterScriptForStudy produces valid scripts using detected study col
   assert.match(script, /pd\.read_csv\("\/dataset\.csv"\)/);
   assert.match(script, /"Region"/);
   assert.match(script, /"Age Score"/);
+});
+
+test("buildTemplateScriptForStudy generates distinct scripts for every graph type", () => {
+  const csv = [
+    "group,region,week,score",
+    "Control,Addis,1,18.2",
+    "Control,Oromia,2,19.4",
+    "Intervention,Addis,1,21.0",
+    "Intervention,Oromia,2,25.5",
+  ].join("\n");
+  const preview = parseCsvPreview(csv);
+
+  assert.equal(recommendTemplateForStudy(preview), "line");
+  assert.equal(GRAPH_TYPE_OPTIONS.length, 9);
+
+  const expectedPatterns: Record<string, RegExp> = {
+    bar: /kind="barh"/,
+    grouped_bar: /pd\.crosstab|kind="bar"/,
+    line: /ax\.plot\(/,
+    area: /ax\.fill_between\(/,
+    hist: /ax\.hist\(/,
+    box: /ax\.boxplot\(/,
+    scatter: /ax\.scatter\(/,
+    pie: /ax\.pie\(/,
+    heatmap: /ax\.imshow\(/,
+  };
+
+  for (const option of GRAPH_TYPE_OPTIONS) {
+    const mapping = inferDefaultMapping(option.id, preview);
+    const script = buildTemplateScriptForStudy(option.id, "Clinical Trial", preview, mapping);
+    assert.match(script, /pd\.read_csv\("\/dataset\.csv"\)/, `${option.id} reads /dataset.csv`);
+    assert.match(
+      script,
+      expectedPatterns[option.id],
+      `${option.id} generates expected matplotlib call`
+    );
+  }
+});
+
+test("buildTemplateScriptForStudy respects explicit custom column mapping", () => {
+  const preview = parseCsvPreview(
+    ["group,region,age,score", "Control,Addis,24,78", "Intervention,Oromia,31,84"].join("\n")
+  );
+  const script = buildTemplateScriptForStudy("scatter", "Custom Plot", preview, {
+    xCol: "age",
+    yCol: "score",
+    groupCol: "region",
+  });
+
+  assert.match(script, /"age"/);
+  assert.match(script, /"score"/);
+  assert.match(script, /"region"/);
 });

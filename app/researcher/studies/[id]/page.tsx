@@ -72,6 +72,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
         orderBy: { createdAt: "desc" }
       },
       dataCollectors: { select: { id: true } },
+      ethicsApproval: { select: { status: true } },
     },
   });
 
@@ -268,7 +269,12 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                         Open the study to participants. They receive {study.rewardCredits} TC per verified response.
                       </p>
                     </div>
-                    <PublishUnfundedButton studyId={study.id} label="Publish study" />
+                    <PublishUnfundedButton
+                      studyId={study.id}
+                      label="Publish study"
+                      ethicsStatus={activeStudy.ethicsApproval?.status ?? null}
+                      ethicsExempt={activeStudy.ethicsExempt}
+                    />
                   </>
                 )}
               </div>

@@ -39,6 +39,10 @@ import { StudyBanner as StudyBannerPreview } from "../../../components/studies/S
 import { calculateStudyRewardCredits } from "@/lib/credits/studyRewards";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
 import {
+  StudyEthicsComplianceModal,
+  type ResearcherPolicyKey,
+} from "../../../components/studies/StudyEthicsComplianceModal";
+import {
   type LiteratureSource,
   getLiteratureIdentifier,
   getLiteraturePaperLinks,
@@ -149,6 +153,7 @@ function CreateStudyForm() {
 
   const [error, setError] = useState("");
   const [missingAgreements, setMissingAgreements] = useState<RequiredAgreement[]>([]);
+  const [agreementsModalOpen, setAgreementsModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [loadingDraft, setLoadingDraft] = useState(false);
   const [draftLoaded, setDraftLoaded] = useState(false);
@@ -521,6 +526,7 @@ function CreateStudyForm() {
                 policy === "code-of-conduct" || policy === "dpa"
             )
           );
+          setAgreementsModalOpen(true);
         }
         setError(data.error || "Failed to create study.");
         return;
@@ -1765,6 +1771,19 @@ function CreateStudyForm() {
           </Button>
         </div>
       </div>
+
+      <StudyEthicsComplianceModal
+        open={agreementsModalOpen}
+        onClose={() => setAgreementsModalOpen(false)}
+        initialError={error || undefined}
+        missingPolicies={missingAgreements as ResearcherPolicyKey[]}
+        onAgreementsAccepted={() => {
+          setAgreementsModalOpen(false);
+          setMissingAgreements([]);
+          setError("");
+          void handleSubmit(Boolean(draftId));
+        }}
+      />
     </div>
   );
 }

@@ -3,13 +3,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
+  AreaChart,
+  BarChart2,
+  BarChart3,
+  BoxSelect,
   Code2,
   Download,
+  Grid3x3,
   Image as ImageIcon,
   Loader2,
+  PieChart,
   Play,
   RotateCcw,
+  ScatterChart,
   Table2,
+  TrendingUp,
   Upload,
 } from "lucide-react";
 import {
@@ -19,10 +27,13 @@ import {
   type GraphSandboxStatus,
 } from "@/lib/graphSandbox";
 import {
-  buildStarterScriptForStudy,
   buildTemplateScriptForStudy,
+  GRAPH_TYPE_OPTIONS,
+  inferDefaultMapping,
   parseCsvPreview,
+  recommendTemplateForStudy,
   stripCodebookComments,
+  type GraphColumnMapping,
   type GraphTemplateKind,
 } from "@/lib/graphStudyDataset";
 import { Button } from "../components/ui/Button";
@@ -37,21 +48,7 @@ Intervention,2,21.3
 Intervention,3,24.6
 Intervention,4,27.2`;
 
-const STARTER_CODE = `import pandas as pd
-import matplotlib.pyplot as plt
-
-data = pd.read_csv("/dataset.csv")
-
-fig, ax = plt.subplots(figsize=(7, 4))
-for group, values in data.groupby("group"):
-    ax.plot(values["week"], values["value"], marker="o", label=group)
-
-ax.spines[["top", "right"]].set_visible(False)
-ax.set(title="Outcome over time", xlabel="Week", ylabel="Mean score")
-ax.legend(frameon=False)
-fig.tight_layout()
-`;
-
+type ChartKind = Exclude<GraphTemplateKind, "auto">;
 type RunState = "idle" | "loading" | "running" | "error";
 
 interface ResearcherStudySummary {
@@ -64,14 +61,37 @@ interface ResearcherStudySummary {
   };
 }
 
+const CHART_ICONS: Record<ChartKind, typeof BarChart2> = {
+  bar: BarChart2,
+  grouped_bar: BarChart3,
+  line: TrendingUp,
+  area: AreaChart,
+  hist: BarChart2,
+  box: BoxSelect,
+  scatter: ScatterChart,
+  pie: PieChart,
+  heatmap: Grid3x3,
+};
+
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "The graph could not be generated.";
 }
 
 export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
-  const [code, setCode] = useState(STARTER_CODE);
+  const initialPreview = useMemo(() => parseCsvPreview(SAMPLE_CSV), []);
+  const initialChart = useMemo(() => recommendTemplateForStudy(initialPreview), [initialPreview]);
+  const initialMapping = useMemo(
+    () => inferDefaultMapping(initialChart, initialPreview),
+    [initialChart, initialPreview]
+  );
+
   const [csvText, setCsvText] = useState(SAMPLE_CSV);
   const [fileName, setFileName] = useState("");
+  const [activeChart, setActiveChart] = useState<ChartKind>(initialChart);
+  const [mapping, setMapping] = useState<GraphColumnMapping>(initialMapping);
+  const [code, setCode] = useState(() =>
+    buildTemplateScriptForStudy(initialChart, "Outcome over time", initialPreview, initialMapping)
+  );
   const [format, setFormat] = useState<GraphOutputFormat>("png");
   const [runState, setRunState] = useState<RunState>("idle");
   const [image, setImage] = useState<string | null>(null);
@@ -79,6 +99,7 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
   const [stdout, setStdout] = useState("");
   const [stderr, setStderr] = useState("");
   const [error, setError] = useState("");
+  const [hasExecutedOnce, setHasExecutedOnce] = useState(false);
   const runSequence = useRef(0);
 
   const [studies, setStudies] = useState<ResearcherStudySummary[]>([]);
@@ -86,13 +107,16 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
   const [selectedStudyId, setSelectedStudyId] = useState(initialStudyId || "");
   const [loadingStudyCsv, setLoadingStudyCsv] = useState(false);
   const [studyLoadError, setStudyLoadError] = useState("");
-  const [scriptCustomized, setScriptCustomized] = useState(false);
   const [copiedColumn, setCopiedColumn] = useState("");
   const [editorTab, setEditorTab] = useState<"script" | "data">("script");
   const [editingRawCsv, setEditingRawCsv] = useState(false);
   const initialLoadedRef = useRef(false);
 
   const csvPreview = useMemo(() => parseCsvPreview(csvText), [csvText]);
+  const activeDatasetTitle = useMemo(
+    () => studies.find((s) => s.id === selectedStudyId)?.title || fileName || "Outcome over time",
+    [studies, selectedStudyId, fileName]
+  );
 
   useEffect(() => () => disposeGraphSandbox(), []);
 
@@ -119,18 +143,64 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
     };
   }, []);
 
+  const executeCode = useCallback(
+    async (scriptToRun: string, csvToRun: string, outputFormat: GraphOutputFormat) => {
+      const runId = ++runSequence.current;
+      setRunState("running");
+      setImage(null);
+      setEmptyPlot(false);
+      setStdout("");
+      setStderr("");
+      setError("");
+
+      try {
+        const result = await runPlotInSandbox({
+          code: scriptToRun,
+          csvText: csvToRun,
+          format: outputFormat,
+          onStatus: (status: GraphSandboxStatus) => {
+            if (runSequence.current === runId) {
+              setRunState(status === "loading" ? "loading" : "running");
+            }
+          },
+        });
+        if (runSequence.current !== runId) return;
+        setHasExecutedOnce(true);
+        setImage(result.image);
+        setEmptyPlot(result.emptyPlot);
+        setStdout(result.stdout);
+        setStderr(result.stderr);
+        setRunState("idle");
+      } catch (runError) {
+        if (runSequence.current !== runId) return;
+        if (runError instanceof Error && runError.name === "AbortError") {
+          setRunState("idle");
+          return;
+        }
+        setError(errorMessage(runError));
+        setRunState("error");
+      }
+    },
+    []
+  );
+
   const loadStudyDataset = useCallback(
-    async (studyId: string, forceStarterScript = false) => {
+    async (studyId: string) => {
       setSelectedStudyId(studyId);
       setStudyLoadError("");
 
       if (!studyId) {
+        const samplePreview = parseCsvPreview(SAMPLE_CSV);
+        const recChart = recommendTemplateForStudy(samplePreview);
+        const recMap = inferDefaultMapping(recChart, samplePreview);
         setCsvText(SAMPLE_CSV);
         setFileName("");
-        if (!scriptCustomized || forceStarterScript) {
-          setCode(STARTER_CODE);
-          setScriptCustomized(false);
-        }
+        setActiveChart(recChart);
+        setMapping(recMap);
+        setCode(buildTemplateScriptForStudy(recChart, "Outcome over time", samplePreview, recMap));
+        setImage(null);
+        setEmptyPlot(false);
+        setError("");
         return;
       }
 
@@ -144,70 +214,37 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
 
         const rawCsv = await res.text();
         const cleanCsv = stripCodebookComments(rawCsv);
-        const studyTitle =
-          studies.find((s) => s.id === studyId)?.title || "Study Dataset";
+        const studyTitle = studies.find((s) => s.id === studyId)?.title || "Study Dataset";
         const preview = parseCsvPreview(cleanCsv);
+        const recChart = recommendTemplateForStudy(preview);
+        const recMap = inferDefaultMapping(recChart, preview);
+        const nextCode = buildTemplateScriptForStudy(recChart, studyTitle, preview, recMap);
 
         setCsvText(cleanCsv);
         setFileName(studyTitle);
+        setActiveChart(recChart);
+        setMapping(recMap);
+        setCode(nextCode);
         setError("");
         setImage(null);
         setEmptyPlot(false);
-
-        if (!scriptCustomized || forceStarterScript) {
-          setCode(buildStarterScriptForStudy(studyTitle, preview));
-          setScriptCustomized(false);
-        }
       } catch (err) {
         setStudyLoadError(errorMessage(err));
       } finally {
         setLoadingStudyCsv(false);
       }
     },
-    [studies, scriptCustomized]
+    [studies]
   );
 
   useEffect(() => {
     if (!initialStudyId || initialLoadedRef.current || studiesLoading) return;
     initialLoadedRef.current = true;
-    void loadStudyDataset(initialStudyId, true);
+    void loadStudyDataset(initialStudyId);
   }, [initialStudyId, studiesLoading, loadStudyDataset]);
 
-  async function handleRun() {
-    const runId = ++runSequence.current;
-    setRunState("running");
-    setImage(null);
-    setEmptyPlot(false);
-    setStdout("");
-    setStderr("");
-    setError("");
-
-    try {
-      const result = await runPlotInSandbox({
-        code,
-        csvText,
-        format,
-        onStatus: (status: GraphSandboxStatus) => {
-          if (runSequence.current === runId) {
-            setRunState(status === "loading" ? "loading" : "running");
-          }
-        },
-      });
-      if (runSequence.current !== runId) return;
-      setImage(result.image);
-      setEmptyPlot(result.emptyPlot);
-      setStdout(result.stdout);
-      setStderr(result.stderr);
-      setRunState("idle");
-    } catch (runError) {
-      if (runSequence.current !== runId) return;
-      if (runError instanceof Error && runError.name === "AbortError") {
-        setRunState("idle");
-        return;
-      }
-      setError(errorMessage(runError));
-      setRunState("error");
-    }
+  function handleRun() {
+    void executeCode(code, csvText, format);
   }
 
   function handleCancel() {
@@ -223,11 +260,19 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
 
     try {
       const raw = await file.text();
+      const clean = stripCodebookComments(raw);
+      const preview = parseCsvPreview(clean);
+      const recChart = recommendTemplateForStudy(preview);
+      const recMap = inferDefaultMapping(recChart, preview);
       setSelectedStudyId("");
       setStudyLoadError("");
-      setCsvText(stripCodebookComments(raw));
+      setCsvText(clean);
       setFileName(file.name);
+      setActiveChart(recChart);
+      setMapping(recMap);
+      setCode(buildTemplateScriptForStudy(recChart, file.name, preview, recMap));
       setError("");
+      setImage(null);
     } catch (fileError) {
       setError(`Unable to read the selected CSV: ${errorMessage(fileError)}`);
     } finally {
@@ -244,16 +289,33 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
     }
   }
 
-  function applyTemplate(kind: GraphTemplateKind) {
-    const activeTitle =
-      studies.find((s) => s.id === selectedStudyId)?.title || fileName || "Outcome over time";
-    if (!selectedStudyId && !fileName && kind === "auto") {
-      setCode(STARTER_CODE);
-    } else {
-      setCode(buildTemplateScriptForStudy(kind, activeTitle, csvPreview));
+  function selectChartType(kind: ChartKind) {
+    const nextMapping = inferDefaultMapping(kind, csvPreview);
+    const nextCode = buildTemplateScriptForStudy(kind, activeDatasetTitle, csvPreview, nextMapping);
+    setActiveChart(kind);
+    setMapping(nextMapping);
+    setCode(nextCode);
+    if (hasExecutedOnce) {
+      void executeCode(nextCode, csvText, format);
     }
-    setScriptCustomized(false);
-    setEditorTab("script");
+  }
+
+  function updateMappingField(field: keyof GraphColumnMapping, value: string) {
+    const nextMapping: GraphColumnMapping = {
+      ...mapping,
+      [field]: value || undefined,
+    };
+    const nextCode = buildTemplateScriptForStudy(
+      activeChart,
+      activeDatasetTitle,
+      csvPreview,
+      nextMapping
+    );
+    setMapping(nextMapping);
+    setCode(nextCode);
+    if (hasExecutedOnce) {
+      void executeCode(nextCode, csvText, format);
+    }
   }
 
   function downloadScript() {
@@ -266,22 +328,29 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
   }
 
   const isRunning = runState === "loading" || runState === "running";
+  const selectableColumns = useMemo(
+    () => csvPreview.headers.filter((h) => !h.includes("[FREE_TEXT_NEEDS_REVIEW]")),
+    [csvPreview.headers]
+  );
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-4 px-4 py-5 md:px-6 md:py-6">
-      {/* Compact Studio Header & Action Bar */}
-      <header className="flex flex-col gap-3 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* Consistent Research Tools Header */}
+      <header className="flex flex-col gap-3 border-b border-border pb-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-semibold tracking-tight text-foreground">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            Research analysis
+          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <h1 className="text-xl font-bold tracking-tight text-foreground">
               Python Graph Builder
             </h1>
             <span className="rounded-sm border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
               pandas · matplotlib
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            Visualize study data or CSVs cleanly in your browser. Press{" "}
+          <p className="mt-1 text-xs text-muted-foreground">
+            Choose a graph type, map study columns, or edit Python directly. Press{" "}
             <kbd className="rounded-xs border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">
               Ctrl+Enter
             </kbd>{" "}
@@ -295,12 +364,10 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
             aria-label="Load data from your study"
             value={selectedStudyId}
             disabled={studiesLoading || loadingStudyCsv}
-            onChange={(event) => void loadStudyDataset(event.target.value, true)}
+            onChange={(event) => void loadStudyDataset(event.target.value)}
             className="h-9 max-w-[240px] rounded-sm border border-border bg-background px-2.5 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
-            <option value="">
-              {studiesLoading ? "Loading studies…" : "Sample dataset"}
-            </option>
+            <option value="">{studiesLoading ? "Loading studies…" : "Sample dataset"}</option>
             {studies.map((study) => (
               <option key={study.id} value={study.id}>
                 {study.title} ({study._count?.responses ?? 0})
@@ -379,6 +446,91 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
         </div>
       </header>
 
+      {/* Chart Type Selector + Column Mapping Toolbar */}
+      <section
+        aria-label="Graph type and column mapping"
+        className="rounded-md border border-border bg-card p-3 space-y-2.5"
+      >
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Chart type">
+          {GRAPH_TYPE_OPTIONS.map((option) => {
+            const Icon = CHART_ICONS[option.id];
+            const isActive = activeChart === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={isActive}
+                title={option.description}
+                onClick={() => selectChartType(option.id)}
+                className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  isActive
+                    ? "border-emerald-600/50 bg-emerald-600/10 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300"
+                    : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span>{option.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {selectableColumns.length > 0 && (
+          <div className="flex flex-wrap items-center gap-3 border-t border-border/70 pt-2.5 text-xs">
+            <label className="flex items-center gap-1.5">
+              <span className="text-[11px] font-medium text-muted-foreground">X / Category</span>
+              <select
+                aria-label="X or category column"
+                value={mapping.xCol || ""}
+                onChange={(event) => updateMappingField("xCol", event.target.value)}
+                className="h-8 max-w-[180px] rounded-sm border border-border bg-background px-2 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              >
+                <option value="">Auto</option>
+                {selectableColumns.map((col) => (
+                  <option key={col} value={col}>
+                    {col}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="flex items-center gap-1.5">
+              <span className="text-[11px] font-medium text-muted-foreground">Y / Metric</span>
+              <select
+                aria-label="Y or metric column"
+                value={mapping.yCol || ""}
+                onChange={(event) => updateMappingField("yCol", event.target.value)}
+                className="h-8 max-w-[180px] rounded-sm border border-border bg-background px-2 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              >
+                <option value="">Auto</option>
+                {selectableColumns.map((col) => (
+                  <option key={col} value={col}>
+                    {col}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="flex items-center gap-1.5">
+              <span className="text-[11px] font-medium text-muted-foreground">Group</span>
+              <select
+                aria-label="Grouping column"
+                value={mapping.groupCol || ""}
+                onChange={(event) => updateMappingField("groupCol", event.target.value)}
+                className="h-8 max-w-[180px] rounded-sm border border-border bg-background px-2 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              >
+                <option value="">None</option>
+                {selectableColumns.map((col) => (
+                  <option key={col} value={col}>
+                    {col}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
+      </section>
+
       {(loadingStudyCsv || studyLoadError) && (
         <div className="flex items-center gap-2 text-xs">
           {loadingStudyCsv && (
@@ -428,26 +580,13 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
             </div>
 
             {editorTab === "script" ? (
-              <div className="flex items-center gap-1 text-[11px]">
-                <span className="mr-1 hidden text-muted-foreground sm:inline">Templates:</span>
-                {(
-                  [
-                    { id: "auto", label: "Auto" },
-                    { id: "bar", label: "Bar" },
-                    { id: "hist", label: "Histogram" },
-                    { id: "scatter", label: "Scatter" },
-                  ] as const
-                ).map((tpl) => (
-                  <button
-                    key={tpl.id}
-                    type="button"
-                    onClick={() => applyTemplate(tpl.id)}
-                    className="rounded-xs px-2 py-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                  >
-                    {tpl.label}
-                  </button>
-                ))}
-              </div>
+              <button
+                type="button"
+                onClick={() => selectChartType(activeChart)}
+                className="text-[11px] font-medium text-muted-foreground hover:text-foreground hover:underline"
+              >
+                Reset template
+              </button>
             ) : (
               <button
                 type="button"
@@ -488,16 +627,15 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
                 value={code}
                 onChange={(event) => {
                   setCode(event.target.value);
-                  setScriptCustomized(true);
                 }}
                 onKeyDown={(event) => {
                   if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && !isRunning) {
                     event.preventDefault();
-                    void handleRun();
+                    handleRun();
                   }
                 }}
                 spellCheck={false}
-                rows={19}
+                rows={18}
                 className="block w-full resize-y bg-transparent px-4 py-3.5 font-mono text-xs leading-5 text-foreground outline-none"
               />
             </div>
@@ -583,7 +721,7 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
               {image && (
                 <a
                   href={image}
-                  download={`tinat-graph.${format}`}
+                  download={`tinat-${activeChart}.${format}`}
                   className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
                 >
                   <Download className="h-3.5 w-3.5" />
@@ -611,7 +749,7 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
                 <div className="overflow-auto rounded-sm border border-border/60 bg-white p-3">
                   <img
                     src={image}
-                    alt="Generated chart from the Python script"
+                    alt={`Generated ${activeChart} chart from the Python script`}
                     className="mx-auto h-auto max-w-full"
                   />
                 </div>
@@ -628,7 +766,7 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
                   <ImageIcon className="h-5 w-5 text-muted-foreground/70" />
                   <p className="text-xs font-medium text-foreground">Ready to plot</p>
                   <p className="max-w-xs text-[11px] text-muted-foreground">
-                    Pick a study from the dropdown or click Run to generate your figure.
+                    Choose a chart type above or click Run to render your figure.
                   </p>
                 </div>
               )}

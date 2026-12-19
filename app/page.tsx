@@ -60,13 +60,12 @@ export default async function Home() {
   const session = await getSession();
   if (session) redirect("/dashboard");
 
-  let stats: { totalUsers: number; activeStudies: number; totalResponses: number } | null = null;
+  let stats: { totalUsers: number; totalResponses: number } | null = null;
   let featuredStudy: FeaturedStudy | null = null;
 
   try {
-    const [users, active, responses, study] = await Promise.all([
+    const [users, responses, study] = await Promise.all([
       prisma.user.count(),
-      prisma.study.count({ where: { status: "ACTIVE", isPrivate: false, ...NON_FORM_STUDY_WHERE } }),
       prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }),
       prisma.study.findFirst({
         where: { status: "ACTIVE", isPrivate: false, ...NON_FORM_STUDY_WHERE },
@@ -78,7 +77,6 @@ export default async function Home() {
     ]);
     stats = {
       totalUsers: users,
-      activeStudies: active,
       totalResponses: responses,
     };
     featuredStudy = study;
@@ -164,18 +162,12 @@ export default async function Home() {
             {/* Right Column: Active Study Snapshot Card */}
             <FloatingCard className="relative z-10" delay={0.12}>
               <div className="group rounded-md border border-border bg-card p-4 shadow-xl shadow-black/5 transition-all duration-300 hover:-translate-y-1 hover:border-border hover:shadow-2xl hover:shadow-black/10 sm:p-6">
-                  <div className="mb-4 flex flex-col gap-2 border-b border-border pb-3 sm:mb-5 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="rounded-md bg-muted p-1.5 text-muted-foreground">
-                        <Activity className="h-4 w-4" />
-                      </div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                        Live Study on Tinat
-                      </span>
+                  <div className="mb-4 flex items-center gap-2 border-b border-border pb-3 sm:mb-5">
+                    <div className="rounded-md bg-muted p-1.5 text-muted-foreground">
+                      <Activity className="h-4 w-4" />
                     </div>
-                    <span className="inline-flex self-start items-center gap-1.5 rounded-sm bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-800 sm:self-auto dark:text-emerald-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
-                      Active &bull; Accepting Responses
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                      {featuredStudy ? "Featured Study on Tinat" : "Health Study Snapshot"}
                     </span>
                   </div>
 
@@ -312,15 +304,7 @@ export default async function Home() {
       {/* Platform Activity Stats */}
       <section className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <FadeIn direction="up" delay={0.1} distance={20} className="rounded-md border border-border bg-card p-5 sm:p-6 shadow-xs">
-          <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-6">
-            <div>
-              <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                <AnimatedNumber value={stats?.activeStudies ?? 0} />
-              </p>
-              <p className="mt-1 text-xs font-semibold text-foreground">Active Studies</p>
-              <p className="text-[11px] text-muted-foreground">Collecting responses right now</p>
-            </div>
-
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
             <div>
               <p className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                 <AnimatedNumber value={stats?.totalResponses ?? 0} />

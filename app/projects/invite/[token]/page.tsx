@@ -2,18 +2,14 @@
 
 import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { Button, ButtonLink } from "../../../components/ui/Button";
 import {
   FolderKanban,
   CheckCircle2,
   XCircle,
   AlertCircle,
-  Users,
-  ShieldCheck,
   Building,
-  Mail,
   ArrowRight,
-  Clock,
 } from "lucide-react";
 
 export default function ProjectInvitePage({
@@ -84,10 +80,10 @@ export default function ProjectInvitePage({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-background flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <div className="text-center">
           <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
             Loading Collaboration Invitation...
           </p>
         </div>
@@ -97,19 +93,16 @@ export default function ProjectInvitePage({
 
   if (error || !invitation) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-background flex items-center justify-center p-4">
-        <div className="max-w-md w-full p-6 rounded-md border border-rose-200 dark:border-rose-900 bg-white dark:bg-slate-900 text-center shadow-xs">
-          <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">Invitation Unavailable</h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <div className="max-w-md w-full p-6 rounded-md border border-destructive/30 bg-card text-center shadow-sm">
+          <AlertCircle className="w-10 h-10 text-destructive mx-auto mb-3" />
+          <h2 className="text-lg font-bold text-foreground">Invitation Unavailable</h2>
+          <p className="text-xs text-muted-foreground mt-1">
             {error || "This invitation link is invalid or has expired."}
           </p>
-          <Link
-            href="/projects"
-            className="mt-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold"
-          >
+          <ButtonLink href="/projects" size="sm" className="mt-6 text-xs">
             Go to Projects
-          </Link>
+          </ButtonLink>
         </div>
       </div>
     );
@@ -118,43 +111,40 @@ export default function ProjectInvitePage({
   const { project, inviter } = invitation;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-background flex items-center justify-center p-4">
-      <div className="max-w-xl w-full rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xl">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="max-w-xl w-full rounded-md border border-border bg-card p-6 shadow-sm">
         {actionDone === "ACCEPTED" ? (
           <div className="text-center py-6">
-            <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-3" />
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Invitation Accepted!</h2>
-            <p className="text-xs text-slate-500 mt-1">Redirecting you to the research workspace...</p>
+            <CheckCircle2 className="w-12 h-12 text-emerald-600 dark:text-emerald-400 mx-auto mb-3" />
+            <h2 className="text-xl font-bold text-foreground">Invitation Accepted!</h2>
+            <p className="text-xs text-muted-foreground mt-1">Redirecting you to the research workspace...</p>
           </div>
         ) : actionDone === "DECLINED" ? (
           <div className="text-center py-6">
             <XCircle className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Invitation Declined</h2>
-            <p className="text-xs text-slate-500 mt-1">You have declined this project collaboration request.</p>
-            <Link
-              href="/projects"
-              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold"
-            >
+            <h2 className="text-xl font-bold text-foreground">Invitation Declined</h2>
+            <p className="text-xs text-muted-foreground mt-1">You have declined this project collaboration request.</p>
+            <ButtonLink href="/projects" variant="outline" size="sm" className="mt-4 text-xs">
               Back to Projects
-            </Link>
+            </ButtonLink>
           </div>
         ) : (
           <div>
-            <div className="flex items-center gap-2 text-primary dark:text-primary font-semibold text-xs mb-2 uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-semibold text-xs mb-2 uppercase tracking-wider">
               <FolderKanban className="w-4 h-4" />
               Research Collaboration Request
             </div>
 
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
               {project.title}
             </h1>
 
             <div className="flex items-center gap-2 mt-2 flex-wrap">
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-sm bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                 {project.studyDesign}
               </span>
               {project.institution && (
-                <span className="text-xs text-slate-500 flex items-center gap-1">
+                <span className="text-xs text-muted-foreground flex items-center gap-1">
                   <Building className="w-3.5 h-3.5" />
                   {project.institution}
                 </span>
@@ -162,50 +152,53 @@ export default function ProjectInvitePage({
             </div>
 
             {project.description && (
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+              <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
                 {project.description}
               </p>
             )}
 
             {/* Invitation Details Card */}
-            <div className="mt-6 p-4 rounded-md bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
-              <div className="flex items-center justify-between">
+            <div className="mt-6 p-4 rounded-sm bg-muted/40 border border-border space-y-2 text-xs">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-muted-foreground">Invited By:</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">
+                <span className="font-semibold text-foreground text-right">
                   {inviter.name} ({inviter.email})
                 </span>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-muted-foreground">Offered Role:</span>
-                <span className="font-bold text-primary dark:text-primary">
+                <span className="font-bold text-emerald-700 dark:text-emerald-400">
                   {invitation.role.replace(/_/g, " ")}
                 </span>
               </div>
               {invitation.message && (
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-700">
+                <div className="pt-2 border-t border-border">
                   <span className="text-muted-foreground font-medium">Personal Note:</span>
-                  <p className="mt-0.5 text-slate-700 dark:text-slate-300 italic">
-                    "{invitation.message}"
+                  <p className="mt-0.5 text-foreground/90 italic">
+                    &ldquo;{invitation.message}&rdquo;
                   </p>
                 </div>
               )}
             </div>
 
             {/* Actions */}
-            <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
-              <button
+            <div className="mt-6 pt-5 border-t border-border flex items-center justify-end gap-3">
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
                 disabled={acting}
                 onClick={() => handleAction("DECLINE")}
-                className="px-4 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors"
+                className="text-xs"
               >
                 Decline
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                size="sm"
                 disabled={acting}
                 onClick={() => handleAction("ACCEPT")}
-                className="px-6 py-2.5 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center gap-1.5"
+                className="gap-1.5 bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700 text-xs font-semibold"
               >
                 {acting ? (
                   <>
@@ -218,7 +211,7 @@ export default function ProjectInvitePage({
                     <ArrowRight className="w-3.5 h-3.5" />
                   </>
                 )}
-              </button>
+              </Button>
             </div>
           </div>
         )}

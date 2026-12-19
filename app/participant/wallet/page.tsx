@@ -133,7 +133,7 @@ export default async function ParticipantWalletPage() {
   const cardMemberId = user.id.slice(-4).toUpperCase();
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8 space-y-8 max-w-6xl mx-auto">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-6 max-w-6xl mx-auto">
       {/* Minimal Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -144,7 +144,7 @@ export default async function ParticipantWalletPage() {
             <span>/</span>
             <span className="text-foreground font-medium">Wallet &amp; Card</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             My Wallet
           </h1>
         </div>

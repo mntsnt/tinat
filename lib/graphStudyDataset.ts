@@ -6,9 +6,45 @@ export interface StudyCsvPreview {
   categoricalColumns: string[];
 }
 
-export type GraphTemplateKind = "auto" | "bar" | "hist" | "scatter";
+export type GraphTemplateKind =
+  | "auto"
+  | "line"
+  | "bar"
+  | "grouped_bar"
+  | "hist"
+  | "box"
+  | "scatter"
+  | "pie"
+  | "heatmap"
+  | "area";
+
+export interface GraphColumnMapping {
+  xCol?: string;
+  yCol?: string;
+  groupCol?: string;
+}
+
+export interface GraphTypeOption {
+  id: Exclude<GraphTemplateKind, "auto">;
+  label: string;
+  description: string;
+}
+
+export const GRAPH_TYPE_OPTIONS: GraphTypeOption[] = [
+  { id: "bar", label: "Bar", description: "Compare categories or group means" },
+  { id: "grouped_bar", label: "Grouped Bar", description: "Cross-tabulate or compare sub-groups" },
+  { id: "line", label: "Line", description: "Track trends across ordered intervals" },
+  { id: "area", label: "Area", description: "Visualize cumulative or filled trends" },
+  { id: "hist", label: "Histogram", description: "Inspect numeric score distributions" },
+  { id: "box", label: "Box Plot", description: "Compare medians, quartiles & outliers" },
+  { id: "scatter", label: "Scatter", description: "Explore correlation between two metrics" },
+  { id: "pie", label: "Donut", description: "Show percentage share across categories" },
+  { id: "heatmap", label: "Heatmap", description: "Correlations or 2-way category matrix" },
+];
 
 const METADATA_COLUMNS = new Set(["Respondent Code", "Submitted At"]);
+const INDEX_LIKE_COLUMN_PATTERN = /^(id|index|row|week|day|month|year|step|order|time)$/i;
+const TINAT_COLORS_PY = `["#059669", "#0d9488", "#0284c7", "#d97706", "#475569", "#7c3aed", "#db2777"]`;
 
 /**
  * Strips leading codebook comment lines (`# ...`) emitted by /api/studies/[id]/export
@@ -100,89 +136,106 @@ export function parseCsvPreview(cleanCsvText: string): StudyCsvPreview {
   };
 }
 
-/**
- * Builds a clean matplotlib template ("auto" | "bar" | "hist" | "scatter") adapted to the active dataset.
- */
-export function buildTemplateScriptForStudy(
-  template: GraphTemplateKind,
-  studyTitle: string,
-  preview: StudyCsvPreview
-): string {
-  if (template === "auto") {
-    return buildStarterScriptForStudy(studyTitle, preview);
-  }
+function pickMeasurementNumeric(preview: StudyCsvPreview): string | undefined {
+  const nonIndex = preview.numericColumns.find((col) => !INDEX_LIKE_COLUMN_PATTERN.test(col));
+  return nonIndex || preview.numericColumns[0];
+}
 
-  const safeTitle = JSON.stringify(studyTitle || "Dataset");
-  const numCols = preview.numericColumns;
-  const catCol = preview.categoricalColumns[0];
+function pickOrderNumeric(preview: StudyCsvPreview): string | undefined {
+  const indexLike = preview.numericColumns.find((col) => INDEX_LIKE_COLUMN_PATTERN.test(col));
+  return indexLike || preview.numericColumns[0];
+}
 
-  if (template === "hist") {
-    const col = numCols[0];
-    if (!col) return buildStarterScriptForStudy(studyTitle, preview);
-    return `import pandas as pd
-import matplotlib.pyplot as plt
-
-data = pd.read_csv("/dataset.csv")
-col = ${JSON.stringify(col)}
-values = pd.to_numeric(data[col], errors="coerce").dropna()
-
-fig, ax = plt.subplots(figsize=(7, 4.2))
-ax.hist(values, bins=min(12, max(4, values.nunique())), color="#059669", edgecolor="white")
-ax.spines[["top", "right"]].set_visible(False)
-ax.set(title=${safeTitle}, xlabel=col, ylabel="Count")
-fig.tight_layout()
-`;
-  }
-
-  if (template === "scatter") {
-    const xCol = numCols[0];
-    const yCol = numCols[1] || numCols[0];
-    if (!xCol) return buildStarterScriptForStudy(studyTitle, preview);
-    return `import pandas as pd
-import matplotlib.pyplot as plt
-
-data = pd.read_csv("/dataset.csv")
-x_col = ${JSON.stringify(xCol)}
-y_col = ${JSON.stringify(yCol)}
-df = data[[x_col, y_col]].apply(pd.to_numeric, errors="coerce").dropna()
-
-fig, ax = plt.subplots(figsize=(7, 4.2))
-ax.scatter(df[x_col], df[y_col], color="#059669", alpha=0.8, edgecolors="white", linewidth=0.5)
-ax.spines[["top", "right"]].set_visible(False)
-ax.set(title=${safeTitle}, xlabel=x_col, ylabel=y_col)
-fig.tight_layout()
-`;
-  }
-
-  // "bar"
-  const barCat = catCol || preview.headers.find((h) => !METADATA_COLUMNS.has(h)) || preview.headers[0];
-  if (!barCat) return buildStarterScriptForStudy(studyTitle, preview);
-  return `import pandas as pd
-import matplotlib.pyplot as plt
-
-data = pd.read_csv("/dataset.csv")
-col = ${JSON.stringify(barCat)}
-counts = data[col].dropna().astype(str).value_counts().head(10)
-
-fig, ax = plt.subplots(figsize=(7.2, 4.2))
-counts.plot(kind="barh", ax=ax, color="#059669")
-ax.invert_yaxis()
-ax.spines[["top", "right"]].set_visible(False)
-ax.set(title=${safeTitle}, xlabel="Count", ylabel=col)
-fig.tight_layout()
-`;
+function pickFallbackColumn(preview: StudyCsvPreview, exclude?: string): string | undefined {
+  return (
+    preview.headers.find((h) => h !== exclude && !METADATA_COLUMNS.has(h)) ||
+    preview.headers.find((h) => h !== exclude) ||
+    preview.headers[0]
+  );
 }
 
 /**
- * Generates a ready-to-run pandas + matplotlib starter script tailored to the loaded study dataset.
+ * Recommends the most natural default chart type for a loaded dataset.
  */
-export function buildStarterScriptForStudy(studyTitle: string, preview: StudyCsvPreview): string {
-  const safeTitle = JSON.stringify(studyTitle || "Study Dataset");
-  const numCol = preview.numericColumns[0];
-  const catCol = preview.categoricalColumns[0];
+export function recommendTemplateForStudy(preview: StudyCsvPreview): Exclude<GraphTemplateKind, "auto"> {
+  if (preview.rowCount === 0) return "bar";
+  if (preview.numericColumns.length >= 2 && preview.categoricalColumns.length >= 1) {
+    const hasTimeAxis = preview.numericColumns.some((c) => INDEX_LIKE_COLUMN_PATTERN.test(c));
+    return hasTimeAxis ? "line" : "bar";
+  }
+  if (preview.categoricalColumns.length >= 1 && preview.numericColumns.length >= 1) return "bar";
+  if (preview.numericColumns.length >= 1) return "hist";
+  return "bar";
+}
 
-  if (preview.rowCount === 0) {
-    return `import pandas as pd
+/**
+ * Resolves effective X, Y, and Group columns for the given chart type and dataset.
+ */
+export function inferDefaultMapping(
+  template: GraphTemplateKind,
+  preview: StudyCsvPreview
+): GraphColumnMapping {
+  const resolvedKind = template === "auto" ? recommendTemplateForStudy(preview) : template;
+  const cat1 = preview.categoricalColumns[0];
+  const cat2 = preview.categoricalColumns[1];
+  const measureNum = pickMeasurementNumeric(preview);
+  const orderNum = pickOrderNumeric(preview);
+  const otherNum = preview.numericColumns.find((c) => c !== measureNum);
+
+  switch (resolvedKind) {
+    case "line":
+    case "area":
+      return {
+        xCol: orderNum && orderNum !== measureNum ? orderNum : cat1 || (preview.headers.includes("Submitted At") ? "Submitted At" : orderNum),
+        yCol: measureNum,
+        groupCol: cat1,
+      };
+    case "scatter":
+      return {
+        xCol: otherNum || preview.numericColumns[0],
+        yCol: measureNum || preview.numericColumns[1] || preview.numericColumns[0],
+        groupCol: cat1,
+      };
+    case "hist":
+      return {
+        xCol: measureNum,
+        yCol: measureNum,
+        groupCol: cat1,
+      };
+    case "box":
+      return {
+        xCol: cat1,
+        yCol: measureNum,
+        groupCol: cat1,
+      };
+    case "grouped_bar":
+      return {
+        xCol: cat1 || pickFallbackColumn(preview),
+        yCol: measureNum,
+        groupCol: cat2 || (cat1 && measureNum ? cat1 : undefined),
+      };
+    case "pie":
+      return {
+        xCol: cat1 || pickFallbackColumn(preview),
+      };
+    case "heatmap":
+      return {
+        xCol: cat1 || orderNum,
+        yCol: cat2 || measureNum,
+      };
+    case "bar":
+    default:
+      return {
+        xCol: cat1 || pickFallbackColumn(preview),
+        yCol: measureNum,
+        groupCol: cat2,
+      };
+  }
+}
+
+function emptyDatasetScript(studyTitle: string): string {
+  const safeTitle = JSON.stringify(studyTitle || "Study Dataset");
+  return `import pandas as pd
 import matplotlib.pyplot as plt
 
 data = pd.read_csv("/dataset.csv")
@@ -190,81 +243,449 @@ print("Columns:", list(data.columns))
 print("Rows:", len(data))
 
 # This study has 0 responses yet; collect responses or add sample rows below to plot.
-fig, ax = plt.subplots(figsize=(7, 3.5))
+fig, ax = plt.subplots(figsize=(7, 3.6))
 ax.text(0.5, 0.5, f"No responses yet ({len(data.columns)} columns loaded)", ha="center", va="center")
+ax.set_axis_off()
 ax.set_title(${safeTitle})
 fig.tight_layout()
 `;
-  }
+}
 
-  if (catCol && numCol) {
-    return `import pandas as pd
-import matplotlib.pyplot as plt
-
-data = pd.read_csv("/dataset.csv")
-cat_col = ${JSON.stringify(catCol)}
-num_col = ${JSON.stringify(numCol)}
-
-data[num_col] = pd.to_numeric(data[num_col], errors="coerce")
-summary = (
-    data.dropna(subset=[cat_col, num_col])
-    .groupby(cat_col)[num_col]
-    .mean()
-    .sort_values(ascending=False)
-    .head(10)
-)
-
-fig, ax = plt.subplots(figsize=(7.5, 4.2))
-summary.plot(kind="barh", ax=ax, color="#059669")
-ax.invert_yaxis()
-ax.set_title(${safeTitle})
-ax.set_xlabel(f"Mean {num_col}")
-ax.set_ylabel(cat_col)
-fig.tight_layout()
-`;
-  }
-
-  if (numCol) {
-    return `import pandas as pd
-import matplotlib.pyplot as plt
-
-data = pd.read_csv("/dataset.csv")
-num_col = ${JSON.stringify(numCol)}
-values = pd.to_numeric(data[num_col], errors="coerce").dropna()
-
-fig, ax = plt.subplots(figsize=(7, 4))
-ax.hist(values, bins=min(12, max(4, values.nunique())), color="#059669", edgecolor="white")
-ax.set_title(${safeTitle})
-ax.set_xlabel(num_col)
-ax.set_ylabel("Participants")
-fig.tight_layout()
-`;
-  }
-
-  if (catCol) {
-    return `import pandas as pd
-import matplotlib.pyplot as plt
-
-data = pd.read_csv("/dataset.csv")
-col = ${JSON.stringify(catCol)}
-counts = data[col].dropna().astype(str).value_counts().head(10)
-
-fig, ax = plt.subplots(figsize=(7.5, 4.2))
-counts.plot(kind="barh", ax=ax, color="#059669")
-ax.invert_yaxis()
-ax.set_title(${safeTitle})
-ax.set_xlabel("Responses")
-ax.set_ylabel(col)
-fig.tight_layout()
-`;
-  }
-
+function wrapPlotScript(studyTitle: string, body: string): string {
   return `import pandas as pd
 import matplotlib.pyplot as plt
 
 data = pd.read_csv("/dataset.csv")
-print("Columns:", list(data.columns))
+COLORS = ${TINAT_COLORS_PY}
+TITLE = ${JSON.stringify(studyTitle || "Study Visualization")}
 
+${body.trim()}
+
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+`;
+}
+
+function buildBarFallback(col: string, studyTitle: string): string {
+  return wrapPlotScript(
+    studyTitle,
+    `
+col = ${JSON.stringify(col)}
+counts = data[col].dropna().astype(str).value_counts().head(10)
+
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+counts.plot(kind="barh", ax=ax, color="#059669")
+ax.invert_yaxis()
+ax.set(title=TITLE, xlabel="Responses", ylabel=col)
+`
+  );
+}
+
+/**
+ * Builds a clean pandas + matplotlib script for any supported chart type,
+ * adapting cleanly to explicit column mappings or dataset structure.
+ */
+export function buildTemplateScriptForStudy(
+  template: GraphTemplateKind,
+  studyTitle: string,
+  preview: StudyCsvPreview,
+  mapping?: GraphColumnMapping
+): string {
+  if (preview.rowCount === 0) {
+    return emptyDatasetScript(studyTitle);
+  }
+
+  const resolvedKind = template === "auto" ? recommendTemplateForStudy(preview) : template;
+  const defaults = inferDefaultMapping(resolvedKind, preview);
+  const xCol = mapping?.xCol ?? defaults.xCol;
+  const yCol = mapping?.yCol ?? defaults.yCol;
+  const groupCol = mapping?.groupCol ?? defaults.groupCol;
+
+  const isNumeric = (col?: string) => Boolean(col && preview.numericColumns.includes(col));
+  const fallbackCat =
+    preview.categoricalColumns[0] || pickFallbackColumn(preview) || preview.headers[0] || "";
+
+  if (resolvedKind === "hist") {
+    const targetCol = isNumeric(yCol) ? yCol : isNumeric(xCol) ? xCol : pickMeasurementNumeric(preview);
+    if (!targetCol) {
+      return buildBarFallback(fallbackCat, studyTitle);
+    }
+    return wrapPlotScript(
+      studyTitle,
+      `
+col = ${JSON.stringify(targetCol)}
+values = pd.to_numeric(data[col], errors="coerce").dropna()
+
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+ax.hist(values, bins=min(12, max(4, values.nunique())), color="#059669", edgecolor="white", alpha=0.9)
+if len(values) > 0:
+    mean_val = values.mean()
+    ax.axvline(mean_val, color="#0f172a", linestyle="--", linewidth=1.2, label=f"Mean: {mean_val:.2f}")
+    ax.legend(frameon=False)
+ax.set(title=TITLE, xlabel=col, ylabel="Participants")
+`
+    );
+  }
+
+  if (resolvedKind === "scatter") {
+    const xNum = isNumeric(xCol) ? xCol : preview.numericColumns[0];
+    const yNum = isNumeric(yCol)
+      ? yCol
+      : preview.numericColumns.find((c) => c !== xNum) || preview.numericColumns[0];
+    if (!xNum || !yNum) {
+      return buildBarFallback(fallbackCat, studyTitle);
+    }
+    if (groupCol && groupCol !== xNum && groupCol !== yNum) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+x_col = ${JSON.stringify(xNum)}
+y_col = ${JSON.stringify(yNum)}
+g_col = ${JSON.stringify(groupCol)}
+df = data[[x_col, y_col, g_col]].copy()
+df[x_col] = pd.to_numeric(df[x_col], errors="coerce")
+df[y_col] = pd.to_numeric(df[y_col], errors="coerce")
+df = df.dropna()
+
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+for idx, (grp, sub) in enumerate(df.groupby(g_col)):
+    ax.scatter(
+        sub[x_col],
+        sub[y_col],
+        color=COLORS[idx % len(COLORS)],
+        alpha=0.85,
+        s=55,
+        edgecolors="white",
+        linewidth=0.6,
+        label=str(grp),
+    )
+ax.legend(frameon=False, title=g_col)
+ax.set(title=TITLE, xlabel=x_col, ylabel=y_col)
+`
+      );
+    }
+    return wrapPlotScript(
+      studyTitle,
+      `
+x_col = ${JSON.stringify(xNum)}
+y_col = ${JSON.stringify(yNum)}
+df = data[[x_col, y_col]].apply(pd.to_numeric, errors="coerce").dropna()
+
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+ax.scatter(df[x_col], df[y_col], color="#059669", alpha=0.85, s=55, edgecolors="white", linewidth=0.6)
+ax.set(title=TITLE, xlabel=x_col, ylabel=y_col)
+`
+    );
+  }
+
+  if (resolvedKind === "box") {
+    const valCol = isNumeric(yCol) ? yCol : pickMeasurementNumeric(preview);
+    const byCol = groupCol && !isNumeric(groupCol) ? groupCol : xCol && !isNumeric(xCol) ? xCol : preview.categoricalColumns[0];
+
+    if (valCol && byCol) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+val_col = ${JSON.stringify(valCol)}
+by_col = ${JSON.stringify(byCol)}
+df = data[[by_col, val_col]].copy()
+df[val_col] = pd.to_numeric(df[val_col], errors="coerce")
+df = df.dropna()
+
+top_groups = df[by_col].astype(str).value_counts().head(8).index.tolist()
+grouped_vals = [df.loc[df[by_col].astype(str) == g, val_col].values for g in top_groups]
+
+fig, ax = plt.subplots(figsize=(7.4, 4.3))
+bp = ax.boxplot(grouped_vals, patch_artist=True, widths=0.5)
+for idx, patch in enumerate(bp["boxes"]):
+    patch.set_facecolor(COLORS[idx % len(COLORS)])
+    patch.set_alpha(0.75)
+    patch.set_edgecolor("#1e293b")
+for median in bp["medians"]:
+    median.set(color="#0f172a", linewidth=1.8)
+ax.set_xticks(range(1, len(top_groups) + 1))
+ax.set_xticklabels(top_groups, rotation=15 if len(top_groups) > 4 else 0)
+ax.set(title=TITLE, xlabel=by_col, ylabel=val_col)
+`
+      );
+    }
+
+    if (preview.numericColumns.length >= 1) {
+      const cols = preview.numericColumns.slice(0, 6);
+      return wrapPlotScript(
+        studyTitle,
+        `
+num_cols = ${JSON.stringify(cols)}
+series = [pd.to_numeric(data[c], errors="coerce").dropna().values for c in num_cols]
+valid = [(c, s) for c, s in zip(num_cols, series) if len(s) > 0]
+
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+bp = ax.boxplot([s for _, s in valid], patch_artist=True, widths=0.45)
+for idx, patch in enumerate(bp["boxes"]):
+    patch.set_facecolor(COLORS[idx % len(COLORS)])
+    patch.set_alpha(0.75)
+for median in bp["medians"]:
+    median.set(color="#0f172a", linewidth=1.8)
+ax.set_xticks(range(1, len(valid) + 1))
+ax.set_xticklabels([c for c, _ in valid])
+ax.set(title=TITLE, ylabel="Value")
+`
+      );
+    }
+    return buildBarFallback(fallbackCat, studyTitle);
+  }
+
+  if (resolvedKind === "pie") {
+    const cat = xCol || fallbackCat;
+    if (isNumeric(cat) && preview.categoricalColumns.length === 0) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+col = ${JSON.stringify(cat)}
+values = pd.to_numeric(data[col], errors="coerce").dropna()
+binned = pd.qcut(values, q=min(4, max(2, values.nunique())), duplicates="drop").astype(str).value_counts()
+
+fig, ax = plt.subplots(figsize=(6.8, 4.4))
+ax.pie(
+    binned.values,
+    labels=binned.index,
+    autopct="%1.1f%%",
+    startangle=90,
+    colors=COLORS[: len(binned)],
+    wedgeprops={"width": 0.45, "edgecolor": "white", "linewidth": 2},
+)
+ax.set_title(f"{TITLE} ({col})")
+`
+      );
+    }
+    return wrapPlotScript(
+      studyTitle,
+      `
+col = ${JSON.stringify(cat)}
+counts = data[col].dropna().astype(str).value_counts()
+if len(counts) > 6:
+    top = counts.iloc[:6]
+    top["Other"] = counts.iloc[6:].sum()
+    counts = top
+
+fig, ax = plt.subplots(figsize=(6.8, 4.4))
+ax.pie(
+    counts.values,
+    labels=counts.index,
+    autopct="%1.1f%%",
+    startangle=90,
+    colors=COLORS[: len(counts)],
+    wedgeprops={"width": 0.45, "edgecolor": "white", "linewidth": 2},
+)
+ax.set_title(f"{TITLE} — {col}")
+`
+    );
+  }
+
+  if (resolvedKind === "heatmap") {
+    if (preview.numericColumns.length >= 2) {
+      const cols = preview.numericColumns.slice(0, 8);
+      return wrapPlotScript(
+        studyTitle,
+        `
+num_cols = ${JSON.stringify(cols)}
+corr = data[num_cols].apply(pd.to_numeric, errors="coerce").corr().fillna(0)
+
+fig, ax = plt.subplots(figsize=(6.8, 4.6))
+im = ax.imshow(corr.values, cmap="YlGn", vmin=-1, vmax=1)
+ax.set_xticks(range(len(num_cols)))
+ax.set_yticks(range(len(num_cols)))
+ax.set_xticklabels(num_cols, rotation=25, ha="right")
+ax.set_yticklabels(num_cols)
+for i in range(len(num_cols)):
+    for j in range(len(num_cols)):
+        val = corr.values[i, j]
+        ax.text(j, i, f"{val:.2f}", ha="center", va="center", color="#0f172a" if abs(val) < 0.6 else "white", fontsize=9)
+fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+ax.set_title(f"{TITLE} (Correlation Matrix)")
+`
+      );
+    }
+
+    const c1 = xCol && xCol !== yCol ? xCol : preview.categoricalColumns[0];
+    const c2 = yCol && yCol !== c1 ? yCol : preview.categoricalColumns[1];
+    if (c1 && c2) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+row_col = ${JSON.stringify(c1)}
+col_col = ${JSON.stringify(c2)}
+ct = pd.crosstab(data[row_col].astype(str), data[col_col].astype(str)).iloc[:8, :8]
+
+fig, ax = plt.subplots(figsize=(7.0, 4.5))
+im = ax.imshow(ct.values, cmap="YlGn")
+ax.set_xticks(range(len(ct.columns)))
+ax.set_yticks(range(len(ct.index)))
+ax.set_xticklabels(ct.columns, rotation=25, ha="right")
+ax.set_yticklabels(ct.index)
+for i in range(len(ct.index)):
+    for j in range(len(ct.columns)):
+        ax.text(j, i, str(ct.values[i, j]), ha="center", va="center", color="#0f172a", fontsize=9)
+fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+ax.set(title=TITLE, xlabel=col_col, ylabel=row_col)
+`
+      );
+    }
+    return buildBarFallback(fallbackCat, studyTitle);
+  }
+
+  if (resolvedKind === "grouped_bar") {
+    const primaryCat = xCol && !isNumeric(xCol) ? xCol : preview.categoricalColumns[0];
+    const secondCat =
+      groupCol && groupCol !== primaryCat && !isNumeric(groupCol)
+        ? groupCol
+        : preview.categoricalColumns.find((c) => c !== primaryCat);
+    const valCol = isNumeric(yCol) ? yCol : pickMeasurementNumeric(preview);
+
+    if (primaryCat && secondCat) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+cat_a = ${JSON.stringify(primaryCat)}
+cat_b = ${JSON.stringify(secondCat)}
+ct = pd.crosstab(data[cat_a].astype(str), data[cat_b].astype(str)).head(8)
+
+fig, ax = plt.subplots(figsize=(7.4, 4.2))
+ct.plot(kind="bar", ax=ax, width=0.75, color=COLORS[: len(ct.columns)])
+ax.tick_params(axis="x", rotation=15)
+ax.legend(frameon=False, title=cat_b)
+ax.set(title=TITLE, xlabel=cat_a, ylabel="Participants")
+`
+      );
+    }
+
+    if (primaryCat && valCol) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+cat_col = ${JSON.stringify(primaryCat)}
+val_col = ${JSON.stringify(valCol)}
+df = data[[cat_col, val_col]].copy()
+df[val_col] = pd.to_numeric(df[val_col], errors="coerce")
+summary = df.dropna().groupby(cat_col)[val_col].agg(["mean", "median"]).head(8)
+
+fig, ax = plt.subplots(figsize=(7.4, 4.2))
+summary.plot(kind="bar", ax=ax, width=0.7, color=["#059669", "#0284c7"])
+ax.tick_params(axis="x", rotation=15)
+ax.legend(["Mean", "Median"], frameon=False)
+ax.set(title=TITLE, xlabel=cat_col, ylabel=val_col)
+`
+      );
+    }
+    return buildBarFallback(fallbackCat, studyTitle);
+  }
+
+  if (resolvedKind === "line" || resolvedKind === "area") {
+    const isArea = resolvedKind === "area";
+    const xAxis = xCol || (isNumeric(preview.numericColumns[0]) ? preview.numericColumns[0] : fallbackCat);
+    const yAxis = isNumeric(yCol) ? yCol : pickMeasurementNumeric(preview);
+    const grp = groupCol && groupCol !== xAxis && groupCol !== yAxis ? groupCol : undefined;
+
+    if (xAxis && yAxis && grp) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+x_col = ${JSON.stringify(xAxis)}
+y_col = ${JSON.stringify(yAxis)}
+g_col = ${JSON.stringify(grp)}
+df = data[[x_col, y_col, g_col]].copy()
+df[y_col] = pd.to_numeric(df[y_col], errors="coerce")
+df = df.dropna()
+
+fig, ax = plt.subplots(figsize=(7.4, 4.2))
+for idx, (label, sub) in enumerate(df.groupby(g_col)):
+    sub_sorted = sub.sort_values(x_col)
+    c = COLORS[idx % len(COLORS)]
+    ax.plot(sub_sorted[x_col], sub_sorted[y_col], marker="o", linewidth=2, color=c, label=str(label))
+    ${isArea ? `ax.fill_between(sub_sorted[x_col], sub_sorted[y_col], alpha=0.18, color=c)` : ""}
+ax.legend(frameon=False, title=g_col)
+ax.set(title=TITLE, xlabel=x_col, ylabel=y_col)
+`
+      );
+    }
+
+    if (xAxis && yAxis) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+x_col = ${JSON.stringify(xAxis)}
+y_col = ${JSON.stringify(yAxis)}
+df = data[[x_col, y_col]].copy()
+df[y_col] = pd.to_numeric(df[y_col], errors="coerce")
+df = df.dropna().sort_values(x_col)
+
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+ax.plot(df[x_col], df[y_col], marker="o", linewidth=2, color="#059669")
+${isArea ? `ax.fill_between(df[x_col], df[y_col], alpha=0.22, color="#059669")` : ""}
+ax.set(title=TITLE, xlabel=x_col, ylabel=y_col)
+`
+      );
+    }
+
+    if (yAxis) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+y_col = ${JSON.stringify(yAxis)}
+values = pd.to_numeric(data[y_col], errors="coerce").dropna().reset_index(drop=True)
+x_vals = list(range(1, len(values) + 1))
+
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+ax.plot(x_vals, values.values, marker="o", linewidth=2, color="#059669")
+${isArea ? `ax.fill_between(x_vals, values.values, alpha=0.22, color="#059669")` : ""}
+ax.set(title=TITLE, xlabel="Observation #", ylabel=y_col)
+`
+      );
+    }
+
+    return wrapPlotScript(
+      studyTitle,
+      `
+col = ${JSON.stringify(fallbackCat)}
+counts = data[col].dropna().astype(str).value_counts().head(10)
+
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+ax.plot(counts.index, counts.values, marker="o", linewidth=2, color="#059669")
+${isArea ? `ax.fill_between(range(len(counts)), counts.values, alpha=0.22, color="#059669")` : ""}
+ax.tick_params(axis="x", rotation=15)
+ax.set(title=TITLE, xlabel=col, ylabel="Responses")
+`
+    );
+  }
+
+  // "bar"
+  const barCat = xCol && !isNumeric(xCol) ? xCol : fallbackCat;
+  const barVal = isNumeric(yCol) ? yCol : undefined;
+  if (barCat && barVal && barCat !== barVal) {
+    return wrapPlotScript(
+      studyTitle,
+      `
+cat_col = ${JSON.stringify(barCat)}
+val_col = ${JSON.stringify(barVal)}
+df = data[[cat_col, val_col]].copy()
+df[val_col] = pd.to_numeric(df[val_col], errors="coerce")
+summary = df.dropna().groupby(cat_col)[val_col].mean().sort_values(ascending=False).head(10)
+
+fig, ax = plt.subplots(figsize=(7.4, 4.2))
+summary.plot(kind="barh", ax=ax, color="#059669")
+ax.invert_yaxis()
+ax.set(title=TITLE, xlabel=f"Mean {val_col}", ylabel=cat_col)
+`
+    );
+  }
+
+  if (barCat) {
+    return buildBarFallback(barCat, studyTitle);
+  }
+
+  return wrapPlotScript(
+    studyTitle,
+    `
 fig, ax = plt.subplots(figsize=(7, 4))
 if "Submitted At" in data.columns:
     dates = pd.to_datetime(data["Submitted At"], errors="coerce").dt.date.value_counts().sort_index()
@@ -272,7 +693,14 @@ if "Submitted At" in data.columns:
     ax.set_ylabel("Responses")
 else:
     pd.Series([len(data)], index=["Total rows"]).plot(kind="bar", ax=ax, color="#059669")
-ax.set_title(${safeTitle})
-fig.tight_layout()
-`;
+ax.set_title(TITLE)
+`
+  );
+}
+
+/**
+ * Generates a ready-to-run pandas + matplotlib starter script tailored to the loaded study dataset.
+ */
+export function buildStarterScriptForStudy(studyTitle: string, preview: StudyCsvPreview): string {
+  return buildTemplateScriptForStudy("auto", studyTitle, preview);
 }

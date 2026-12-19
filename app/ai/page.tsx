@@ -454,25 +454,20 @@ export default function AIChatPage() {
             className="flex items-center gap-2 group transition-opacity hover:opacity-85"
           >
             <TinatLogo size={28} variant="color" />
-            <div>
-              <span className="text-sm font-bold tracking-tight text-foreground">Tinat AI</span>
-              <span className="ml-1.5 rounded-sm bg-emerald-500/10 px-1 py-0.2 text-[9px] font-semibold text-emerald-600 dark:text-emerald-400">
-                PRO
-              </span>
-            </div>
+            <span className="text-sm font-bold tracking-tight text-foreground">Tinat AI</span>
           </Link>
 
           <div className="flex items-center gap-1">
             <button
               onClick={() => setSidebarOpen(false)}
-              className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
+              className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
               aria-label="Close sidebar"
             >
               <X className="h-4 w-4" />
             </button>
             <button
               onClick={() => setIsDesktopSidebarCollapsed(true)}
-              className="hidden md:flex rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              className="hidden md:flex rounded-sm p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
               title="Collapse sidebar"
               aria-label="Collapse sidebar"
             >

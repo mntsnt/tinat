@@ -2,20 +2,28 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "./ui/Button";
+import { StudyEthicsComplianceModal } from "./studies/StudyEthicsComplianceModal";
 
 type PublishUnfundedButtonProps = {
   studyId: string;
   label?: string;
+  ethicsStatus?: string | null;
+  ethicsExempt?: boolean;
 };
 
 export default function PublishUnfundedButton({
   studyId,
   label = "Publish Health Study Now",
+  ethicsStatus,
+  ethicsExempt = false,
 }: PublishUnfundedButtonProps) {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [collectorFundingRequired, setCollectorFundingRequired] = useState(false);
+  const [ethicsModalOpen, setEthicsModalOpen] = useState(false);
 
   async function handlePublish() {
     setLoading(true);
@@ -34,7 +42,18 @@ export default function PublishUnfundedButton({
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || "Failed to publish study.");
+        const message = data.error || "Failed to publish study.";
+        const needsEthics =
+          data.code === "ETHICS_APPROVAL_REQUIRED" ||
+          /ethics approval/i.test(message);
+
+        if (needsEthics) {
+          setError(message);
+          setEthicsModalOpen(true);
+          return;
+        }
+
+        setError(message);
         setCollectorFundingRequired(
           data.code === "COLLECTOR_BUDGET_VERIFICATION_REQUIRED"
         );
@@ -42,8 +61,8 @@ export default function PublishUnfundedButton({
       }
 
       window.location.reload();
-    } catch (error) {
-      console.error("Publishing error:", error);
+    } catch (err) {
+      console.error("Publishing error:", err);
       setError("Unable to connect to the server.");
     } finally {
       setLoading(false);
@@ -52,18 +71,32 @@ export default function PublishUnfundedButton({
 
   return (
     <div>
-      <Button
-        type="button"
-        variant="primary"
-        className="bg-emerald-600 hover:bg-emerald-700 text-white"
-        onClick={handlePublish}
-        isLoading={loading}
-      >
-        {loading ? "Publishing..." : label}
-      </Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          variant="primary"
+          className="bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-600 dark:hover:bg-emerald-700"
+          onClick={handlePublish}
+          isLoading={loading}
+        >
+          {loading ? "Publishing..." : label}
+        </Button>
+
+        {!ethicsExempt && ethicsStatus !== "VERIFIED" && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setEthicsModalOpen(true)}
+            className="text-xs"
+          >
+            {ethicsStatus === "PENDING" ? "Ethics: Pending Review" : "Ethics & Agreement"}
+          </Button>
+        )}
+      </div>
 
       {error && (
-        <div className="mt-2 text-sm font-medium text-red-600">
+        <div className="mt-2 text-xs font-medium text-destructive">
           <p>{error}</p>
           {collectorFundingRequired && (
             <Link
@@ -75,6 +108,18 @@ export default function PublishUnfundedButton({
           )}
         </div>
       )}
+
+      <StudyEthicsComplianceModal
+        open={ethicsModalOpen}
+        onClose={() => setEthicsModalOpen(false)}
+        studyId={studyId}
+        initialError={error || undefined}
+        onEthicsSubmitted={() => {
+          setError("");
+          router.refresh();
+        }}
+        onRetryPublish={() => void handlePublish()}
+      />
     </div>
   );
 }

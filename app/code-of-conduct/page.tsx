@@ -24,7 +24,7 @@ export default function ResearcherCodeOfConductPage() {
             <UserCheck className="w-3.5 h-3.5" />
             Researcher Professional Standards
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Researcher Code of Conduct
           </h1>
           <p className="text-sm text-muted-foreground mt-2">

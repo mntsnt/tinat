@@ -27,17 +27,17 @@ export default async function AdminEthicsBoardPage() {
   }
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8 space-y-8">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-6">
       <div>
         <div className="flex items-center gap-2 mb-2">
-          <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600">
+          <div className="p-2 rounded-sm bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
             <Building className="w-5 h-5" />
           </div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
+          <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
             Institutional Oversight
           </span>
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+        <h1 className="text-xl font-bold tracking-tight text-foreground">
           Ethics Advisory Board Governance
         </h1>
         <p className="text-sm text-muted-foreground mt-1">

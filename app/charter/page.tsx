@@ -24,7 +24,7 @@ export default function ResearchEthicsCharterPage() {
             <BookOpen className="w-3.5 h-3.5" />
             Ethical Framework & Charter
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Tinat Research Ethics Charter
           </h1>
           <p className="text-sm text-muted-foreground mt-2">

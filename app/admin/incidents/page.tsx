@@ -117,7 +117,7 @@ export default function AdminIncidentsPage() {
       case "MEDIUM":
         return "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20";
       default:
-        return "bg-slate-500/10 text-slate-700 dark:text-slate-400 border-slate-500/20";
+        return "bg-muted text-muted-foreground border-border";
     }
   };
 
@@ -135,8 +135,8 @@ export default function AdminIncidentsPage() {
   };
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
         <div>
           <ButtonLink href="/admin" variant="ghost" size="sm" className="gap-2 text-xs mb-2">
             <ArrowLeft className="w-4 h-4" /> Back to Admin
@@ -145,7 +145,7 @@ export default function AdminIncidentsPage() {
             <ShieldAlert className="w-4 h-4" />
             Security &amp; Breach Governance
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-xl font-bold tracking-tight text-foreground">
             Security Incidents &amp; Breach Workflow
           </h1>
           <p className="text-xs text-muted-foreground mt-1">
@@ -165,7 +165,7 @@ export default function AdminIncidentsPage() {
 
       {message && (
         <div
-          className={`p-3 rounded-lg text-xs flex items-center gap-2 ${
+          className={`p-3 rounded-sm text-xs flex items-center gap-2 ${
             message.type === "success"
               ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
               : "bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/20"
@@ -254,7 +254,7 @@ export default function AdminIncidentsPage() {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-md border border-border bg-card p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-lg rounded-md border border-border bg-card p-6 shadow-lg space-y-4">
             <div className="flex items-center gap-2 text-red-600 font-bold text-base">
               <ShieldAlert className="w-5 h-5 shrink-0" />
               Log Security Incident / Breach
@@ -266,7 +266,7 @@ export default function AdminIncidentsPage() {
                 <select
                   value={form.type}
                   onChange={(e) => setForm({ ...form, type: e.target.value })}
-                  className="w-full rounded-lg border border-input bg-background p-2 text-foreground"
+                  className="w-full rounded-sm border border-input bg-background p-2 text-foreground"
                 >
                   <option value="UNAUTHORIZED_ACCESS_ATTEMPT">Unauthorized Access Attempt</option>
                   <option value="PERSONAL_DATA_BREACH">Personal Data Breach (Proclamation Art. 35)</option>
@@ -282,7 +282,7 @@ export default function AdminIncidentsPage() {
                   <select
                     value={form.severity}
                     onChange={(e) => setForm({ ...form, severity: e.target.value })}
-                    className="w-full rounded-lg border border-input bg-background p-2 text-foreground"
+                    className="w-full rounded-sm border border-input bg-background p-2 text-foreground"
                   >
                     <option value="LOW">LOW</option>
                     <option value="MEDIUM">MEDIUM</option>
@@ -295,7 +295,7 @@ export default function AdminIncidentsPage() {
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full rounded-lg border border-input bg-background p-2 text-foreground"
+                    className="w-full rounded-sm border border-input bg-background p-2 text-foreground"
                   >
                     <option value="OPEN">OPEN</option>
                     <option value="INVESTIGATING">INVESTIGATING</option>
@@ -313,7 +313,7 @@ export default function AdminIncidentsPage() {
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Detail the detection vector, timeline, affected services, and technical observations..."
-                  className="w-full rounded-lg border border-input bg-background p-2 text-foreground"
+                  className="w-full rounded-sm border border-input bg-background p-2 text-foreground"
                 />
               </div>
 
@@ -324,7 +324,7 @@ export default function AdminIncidentsPage() {
                   value={form.dataAffected}
                   onChange={(e) => setForm({ ...form, dataAffected: e.target.value })}
                   placeholder="e.g. 15 participant profiles, no research answers compromised"
-                  className="w-full rounded-lg border border-input bg-background p-2 text-foreground"
+                  className="w-full rounded-sm border border-input bg-background p-2 text-foreground"
                 />
               </div>
 
@@ -335,7 +335,7 @@ export default function AdminIncidentsPage() {
                   value={form.notifiedParties}
                   onChange={(e) => setForm({ ...form, notifiedParties: e.target.value })}
                   placeholder="e.g. DPO, Supervisory Authority, Affected Subjects"
-                  className="w-full rounded-lg border border-input bg-background p-2 text-foreground"
+                  className="w-full rounded-sm border border-input bg-background p-2 text-foreground"
                 />
               </div>
 

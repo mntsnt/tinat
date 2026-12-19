@@ -171,7 +171,7 @@ export default function StatisticalCalculatorPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-5 md:px-6 md:py-6">
       <div className="mb-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Research tool</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Biostatistics</p>
         <h1 className="mt-1 text-xl font-bold tracking-tight text-foreground">Statistical Calculator</h1>
         <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">Perform common descriptive and epidemiologic calculations. Review assumptions and consult a statistician for study planning or publication analysis.</p>
       </div>
@@ -181,7 +181,7 @@ export default function StatisticalCalculatorPage() {
           <CardHeader><CardTitle className="text-base">Calculation</CardTitle></CardHeader>
           <CardContent className="space-y-1">
             {methods.map((item) => (
-              <button key={item.id} type="button" onClick={() => { setMethod(item.id); setResults([]); setError(""); }} className={`w-full rounded-md px-3 py-2 text-left text-sm transition-colors ${method === item.id ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
+              <button key={item.id} type="button" onClick={() => { setMethod(item.id); setResults([]); setError(""); }} className={`w-full rounded-sm px-3 py-2 text-left text-sm transition-colors ${method === item.id ? "bg-emerald-600/10 font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
                 {item.label}
               </button>
             ))}

@@ -24,7 +24,7 @@ export default function DataProcessingAgreementPage() {
             <FileText className="w-3.5 h-3.5" />
             Data Protection Standard
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Data Processing Agreement (DPA)
           </h1>
           <p className="text-sm text-muted-foreground mt-2">

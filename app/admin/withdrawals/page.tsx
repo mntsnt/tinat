@@ -16,9 +16,9 @@ export default async function AdminWithdrawalsPage() {
   }
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8 space-y-6">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+        <h1 className="text-xl font-bold tracking-tight text-foreground">
           Field Collector Telebirr Payouts
         </h1>
         <p className="text-sm text-muted-foreground mt-1">

@@ -69,7 +69,7 @@ export default function SampleSizeCalculatorPage() {
               ["two-proportions", "Comparison of two proportions"],
               ["two-means", "Comparison of two means"],
             ] as Array<[Method, string]>).map(([id, label]) => (
-              <button key={id} type="button" onClick={() => { setMethod(id); setResult(null); setError(""); }} className={`w-full rounded-md px-3 py-2 text-left text-sm ${method === id ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:bg-muted"}`}>{label}</button>
+              <button key={id} type="button" onClick={() => { setMethod(id); setResult(null); setError(""); }} className={`w-full rounded-sm px-3 py-2 text-left text-sm transition-colors ${method === id ? "bg-emerald-600/10 font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>{label}</button>
             ))}
           </CardContent>
         </Card>

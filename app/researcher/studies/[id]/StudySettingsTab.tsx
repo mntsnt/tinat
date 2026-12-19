@@ -29,6 +29,7 @@ import { Badge } from "../../../components/ui/Badge";
 import { Input } from "../../../components/ui/Input";
 import { StudyDeleteButton } from "../../../components/StudyDeleteButton";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
+import { StudyEthicsComplianceModal } from "../../../components/studies/StudyEthicsComplianceModal";
 
 interface StudySettingsTabProps {
   study: {
@@ -162,6 +163,8 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
     action?: "collector-funding";
   } | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [ethicsModalOpen, setEthicsModalOpen] = useState(false);
+  const [ethicsModalError, setEthicsModalError] = useState<string | undefined>(undefined);
 
   // Save General Settings
   async function handleSaveSettings(e: React.FormEvent) {
@@ -219,9 +222,19 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
 
       const data = await res.json();
       if (!res.ok) {
+        const message = data.error || `Failed to change status to ${newStatus}`;
+        const needsEthics =
+          data.code === "ETHICS_APPROVAL_REQUIRED" ||
+          /ethics approval/i.test(message);
+
+        if (needsEthics) {
+          setEthicsModalError(message);
+          setEthicsModalOpen(true);
+        }
+
         setStatusMessage({
           type: "error",
-          text: data.error || `Failed to change status to ${newStatus}`,
+          text: message,
           ...(data.code === "COLLECTOR_BUDGET_VERIFICATION_REQUIRED"
             ? { action: "collector-funding" as const }
             : {}),
@@ -592,23 +605,37 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
       {/* ── CARD 2: RECRUITMENT & STATUS CONTROLS ── */}
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Users className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <CardTitle className="text-base">Study Recruitment Status</CardTitle>
             </div>
-            <Badge
-              variant={
-                study.status === "ACTIVE"
-                  ? "success"
-                  : study.status === "COMPLETED"
-                  ? "secondary"
-                  : "warning"
-              }
-              className="text-xs font-semibold"
-            >
-              {study.status}
-            </Badge>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setEthicsModalError(undefined);
+                  setEthicsModalOpen(true);
+                }}
+                className="h-7 text-xs"
+              >
+                Ethics &amp; Agreement
+              </Button>
+              <Badge
+                variant={
+                  study.status === "ACTIVE"
+                    ? "success"
+                    : study.status === "COMPLETED"
+                    ? "secondary"
+                    : "warning"
+                }
+                className="text-xs font-semibold"
+              >
+                {study.status}
+              </Badge>
+            </div>
           </div>
           <CardDescription>
             Control participant intake. Pausing prevents new submissions while preserving existing data.
@@ -710,6 +737,22 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
           </div>
         </CardContent>
       </Card>
+
+      <StudyEthicsComplianceModal
+        open={ethicsModalOpen}
+        onClose={() => setEthicsModalOpen(false)}
+        studyId={study.id}
+        initialError={ethicsModalError}
+        onEthicsSubmitted={() => {
+          setEthicsModalError(undefined);
+          setStatusMessage({
+            type: "success",
+            text: "Institutional Ethics Approval submitted for administrative verification.",
+          });
+          router.refresh();
+        }}
+        onRetryPublish={() => void handleStatusChange("ACTIVE")}
+      />
     </div>
   );
 }

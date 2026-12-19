@@ -37,8 +37,8 @@ export default async function HistoryPage() {
   const totalEarned = user.participantLinks.reduce((sum, link) => sum + link.study.rewardCredits, 0);
 
   return (
-    <div className="w-full px-4 py-6 md:px-7 md:py-8">
-      <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div className="w-full px-4 py-5 md:px-6 md:py-6">
+      <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-foreground">Research History</h1>
           <p className="text-muted-foreground mt-1">Review the studies you've participated in and the credits you've earned.</p>
