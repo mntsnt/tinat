@@ -301,8 +301,8 @@ export default async function Home() {
 
       <LandingProductShowcase />
 
-      {/* Platform Activity Stats (shown once live activity begins) */}
-      {stats && (stats.totalResponses > 0 || stats.totalUsers > 0) && (
+      {/* Platform Activity Stats (shown once responses begin) */}
+      {stats && stats.totalResponses > 0 && (
         <section className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <FadeIn direction="up" delay={0.1} distance={20} className="rounded-md border border-border bg-card p-5 sm:p-6 shadow-xs">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
