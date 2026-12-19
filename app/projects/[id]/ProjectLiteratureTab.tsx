@@ -9,13 +9,18 @@ import {
   Trash2,
   Quote,
   Check,
+  Download,
 } from "lucide-react";
 import {
-  type LiteratureSource,
+  type LiteratureSearchSource,
   type ScholarXivPaper,
   getLiteratureIdentifier,
   generateApaCitation,
 } from "@/lib/scholarxiv";
+import {
+  exportClinicalTrialsToCsv,
+  formatClinicalTrialPhases,
+} from "@/lib/clinicalTrials";
 
 interface SavedReference extends ScholarXivPaper {
   id: string;
@@ -56,6 +61,9 @@ interface ProjectLiteratureTabProps {
 
 function PaperDetails({ paper }: { paper: ScholarXivPaper }) {
   const [copiedCite, setCopiedCite] = useState(false);
+  const isTrial = paper.source === "clinicaltrials";
+  const identifier = getLiteratureIdentifier(paper.arxivId);
+  const phases = isTrial ? formatClinicalTrialPhases(paper.metadata?.phase) : [];
 
   function copyCitation() {
     const text = generateApaCitation(paper);
@@ -67,33 +75,56 @@ function PaperDetails({ paper }: { paper: ScholarXivPaper }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        {isTrial && (
+          <span className="rounded-sm bg-sky-500/10 px-2 py-0.5 font-semibold text-sky-700 dark:text-sky-300">
+            Clinical Trial
+          </span>
+        )}
+        {isTrial && paper.metadata?.status && (
+          <span className="rounded-sm bg-emerald-500/10 px-2 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300">
+            {paper.metadata.status}
+          </span>
+        )}
+        {isTrial &&
+          phases.map((phase) => (
+            <span key={phase} className="rounded-sm bg-muted px-2 py-0.5">
+              {phase}
+            </span>
+          ))}
         {paper.publishedAt && (
           <span>{new Date(paper.publishedAt).toLocaleDateString()}</span>
         )}
-        {paper.primaryCategory && (
+        {!isTrial && paper.primaryCategory && (
           <span className="rounded-sm bg-muted px-2 py-0.5">
             {paper.primaryCategory}
           </span>
         )}
         <span>
-          {paper.source === "pubmed" ? "PMID:" : "arXiv:"}
-          {getLiteratureIdentifier(paper.arxivId)}
+          {isTrial
+            ? identifier
+            : paper.source === "pubmed"
+              ? `PMID:${identifier}`
+              : `arXiv:${identifier}`}
         </span>
       </div>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        {paper.authors.length ? paper.authors.join(", ") : "Authors not listed"}
+        {isTrial
+          ? `Sponsor: ${paper.authorsOrSponsor || paper.authors[0] || "Sponsor not listed"}`
+          : paper.authors.length
+            ? paper.authors.join(", ")
+            : "Authors not listed"}
       </p>
       <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-foreground/90">
         {paper.abstract}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
         <a
-          href={paper.paperUrl}
+          href={paper.url || paper.paperUrl}
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-1 text-primary hover:underline"
         >
-          View paper <ExternalLink className="h-3.5 w-3.5" />
+          {isTrial ? "View trial" : "View paper"} <ExternalLink className="h-3.5 w-3.5" />
         </a>
         {paper.pdfUrl && (
           <a
@@ -143,7 +174,7 @@ export function ProjectLiteratureTab({
   canEdit,
 }: ProjectLiteratureTabProps) {
   const [query, setQuery] = useState("");
-  const [source, setSource] = useState<LiteratureSource>("scholarxiv");
+  const [source, setSource] = useState<LiteratureSearchSource>("all");
   const [papers, setPapers] = useState<ScholarXivPaper[]>([]);
   const [references, setReferences] = useState<SavedReference[]>([]);
   const [zoteroReferences, setZoteroReferences] = useState<ZoteroReference[]>([]);
@@ -153,6 +184,7 @@ export function ProjectLiteratureTab({
   const [selectedZoteroKeys, setSelectedZoteroKeys] = useState<string[]>([]);
   const [showZoteroPicker, setShowZoteroPicker] = useState(false);
   const [nextPage, setNextPage] = useState<number | null>(null);
+  const [nextPageToken, setNextPageToken] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [hasSearched, setHasSearched] = useState(false);
   const [isLoadingReferences, setIsLoadingReferences] = useState(true);
@@ -210,7 +242,7 @@ export function ProjectLiteratureTab({
     };
   }, []);
 
-  async function searchPapers(page: number) {
+  async function searchPapers(page: number, pageTokenArg?: string | null, append = false) {
     const trimmedQuery = query.trim();
     if (!trimmedQuery) {
       setError("Enter a title, topic, author, or keyword to search.");
@@ -225,11 +257,13 @@ export function ProjectLiteratureTab({
         page: String(page),
         source,
       });
+      if (pageTokenArg) params.set("pageToken", pageTokenArg);
+
       const response = await fetch(`/api/projects/${projectId}/literature?${params}`);
       const data = await response.json();
       if (!response.ok) {
         const retryAfter = response.headers.get("retry-after");
-        const message = data.error || `${source === "pubmed" ? "PubMed" : "ScholarXiv"} search failed.`;
+        const message = data.error || "Literature search failed.";
         throw new Error(
           response.status === 429 && retryAfter
             ? `${message} Try again in ${retryAfter} seconds.`
@@ -237,15 +271,39 @@ export function ProjectLiteratureTab({
         );
       }
 
-      setPapers(data.papers);
-      setCurrentPage(data.pagination.page);
-      setNextPage(data.pagination.nextPage);
+      const incoming: ScholarXivPaper[] = Array.isArray(data.papers) ? data.papers : [];
+      if (append) {
+        setPapers((current) => {
+          const seen = new Set(current.map((item) => item.arxivId));
+          return [...current, ...incoming.filter((item) => !seen.has(item.arxivId))];
+        });
+      } else {
+        setPapers(incoming);
+      }
+      setCurrentPage(data.pagination?.page ?? page);
+      setNextPage(data.pagination?.nextPage ?? null);
+      setNextPageToken(data.nextPageToken ?? data.pagination?.nextPageToken ?? null);
       setHasSearched(true);
     } catch (searchError) {
-      setError(searchError instanceof Error ? searchError.message : `${source === "pubmed" ? "PubMed" : "ScholarXiv"} search failed.`);
+      setError(searchError instanceof Error ? searchError.message : "Literature search failed.");
     } finally {
       setIsSearching(false);
     }
+  }
+
+  function exportProjectTrialsCsv(trialList: ScholarXivPaper[]) {
+    const trials = trialList.filter((item) => item.source === "clinicaltrials");
+    if (trials.length === 0) return;
+    const csv = exportClinicalTrialsToCsv(trials);
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `project-clinical-trials-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   }
 
   async function savePaper(paper: ScholarXivPaper) {
@@ -398,7 +456,7 @@ export function ProjectLiteratureTab({
         <div>
           <h3 className="font-semibold text-foreground">Literature discovery</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Search PubMed or ScholarXiv and keep useful references with this project.
+            Search ClinicalTrials.gov, PubMed, or ScholarXiv and keep useful references with this project.
           </p>
         </div>
         {canEdit && (
@@ -445,14 +503,18 @@ export function ProjectLiteratureTab({
           id="project-literature-source"
           value={source}
           onChange={(event) => {
-            setSource(event.target.value as LiteratureSource);
+            setSource(event.target.value as LiteratureSearchSource);
             setPapers([]);
+            setNextPage(null);
+            setNextPageToken(null);
             setHasSearched(false);
           }}
           className="rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground"
         >
-          <option value="scholarxiv">ScholarXiv</option>
+          <option value="all">All Sources</option>
+          <option value="clinicaltrials">ClinicalTrials.gov</option>
           <option value="pubmed">PubMed</option>
+          <option value="scholarxiv">ScholarXiv</option>
         </select>
         <label className="sr-only" htmlFor="project-literature-query">
           Search papers
@@ -462,7 +524,7 @@ export function ProjectLiteratureTab({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           maxLength={300}
-          placeholder="Search a topic, paper title, author, or keyword"
+          placeholder="Search a topic, paper title, sponsor, trial, or keyword"
           className="min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         />
         <button
@@ -475,7 +537,14 @@ export function ProjectLiteratureTab({
           ) : (
             <Search className="h-4 w-4" />
           )}
-          Search {source === "pubmed" ? "PubMed" : "ScholarXiv"}
+          Search{" "}
+          {source === "all"
+            ? "All"
+            : source === "clinicaltrials"
+              ? "ClinicalTrials.gov"
+              : source === "pubmed"
+                ? "PubMed"
+                : "ScholarXiv"}
         </button>
       </form>
 
@@ -578,7 +647,19 @@ export function ProjectLiteratureTab({
 
       {papers.length > 0 && (
         <div className="space-y-3">
-          <h4 className="font-medium text-foreground">Search results</h4>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h4 className="font-medium text-foreground">Search results</h4>
+            {papers.some((item) => item.source === "clinicaltrials") && (
+              <button
+                type="button"
+                onClick={() => exportProjectTrialsCsv(papers)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Export Trials CSV
+              </button>
+            )}
+          </div>
           {papers.map((paper) => {
             const isSaved = references.some((reference) => reference.arxivId === paper.arxivId);
             return (
@@ -610,25 +691,43 @@ export function ProjectLiteratureTab({
               </article>
             );
           })}
-          <div className="flex items-center justify-between">
-            <button
-              type="button"
-              disabled={isSearching || currentPage === 0}
-              onClick={() => void searchPapers(Math.max(0, currentPage - 1))}
-              className="rounded-md border border-border px-3 py-1.5 text-sm disabled:opacity-50"
-            >
-              Previous
-            </button>
-            <span className="text-sm text-muted-foreground">Page {currentPage + 1}</span>
-            <button
-              type="button"
-              disabled={isSearching || nextPage === null}
-              onClick={() => nextPage !== null && void searchPapers(nextPage)}
-              className="rounded-md border border-border px-3 py-1.5 text-sm disabled:opacity-50"
-            >
-              Next
-            </button>
-          </div>
+          {source === "clinicaltrials" || source === "all" ? (
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-muted-foreground">
+                Showing {papers.length} results
+              </span>
+              {nextPageToken ? (
+                <button
+                  type="button"
+                  disabled={isSearching}
+                  onClick={() => void searchPapers(currentPage + 1, nextPageToken, true)}
+                  className="rounded-md border border-border px-3 py-1.5 text-sm disabled:opacity-50"
+                >
+                  Load more results
+                </button>
+              ) : null}
+            </div>
+          ) : (
+            <div className="flex items-center justify-between">
+              <button
+                type="button"
+                disabled={isSearching || currentPage === 0}
+                onClick={() => void searchPapers(Math.max(0, currentPage - 1))}
+                className="rounded-md border border-border px-3 py-1.5 text-sm disabled:opacity-50"
+              >
+                Previous
+              </button>
+              <span className="text-sm text-muted-foreground">Page {currentPage + 1}</span>
+              <button
+                type="button"
+                disabled={isSearching || nextPage === null}
+                onClick={() => nextPage !== null && void searchPapers(nextPage)}
+                className="rounded-md border border-border px-3 py-1.5 text-sm disabled:opacity-50"
+              >
+                Next
+              </button>
+            </div>
+          )}
         </div>
       )}
 

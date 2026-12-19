@@ -50,6 +50,7 @@ import {
   type ResearcherPolicyKey,
 } from "../../../components/studies/StudyEthicsComplianceModal";
 import {
+  type LiteratureSearchSource,
   type LiteratureSource,
   getLiteratureIdentifier,
   getLiteraturePaperLinks,
@@ -206,7 +207,7 @@ function CreateStudyForm() {
 
   const [showLiteratureSearch, setShowLiteratureSearch] = useState(false);
   const [literatureSearchQuery, setLiteratureSearchQuery] = useState("");
-  const [literatureSearchSource, setLiteratureSearchSource] = useState<LiteratureSource>("scholarxiv");
+  const [literatureSearchSource, setLiteratureSearchSource] = useState<LiteratureSearchSource>("all");
   const [literatureSearching, setLiteratureSearching] = useState(false);
   const [literatureResults, setLiteratureResults] = useState<any[]>([]);
   const [literatureSearchError, setLiteratureSearchError] = useState("");
@@ -324,7 +325,7 @@ function CreateStudyForm() {
       const res = await fetch(`/api/literature?${params}`);
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || `Failed to search ${literatureSearchSource === "pubmed" ? "PubMed" : "ScholarXiv"}`);
+        throw new Error(data.error || "Failed to search literature");
       }
       const papers = Array.isArray(data.papers) ? data.papers : [];
       setLiteratureResults(papers);
@@ -913,8 +914,12 @@ function CreateStudyForm() {
                     </span>
                     <h4 className="text-sm font-semibold text-foreground">{attachedLiterature.title}</h4>
                     <p className="text-xs text-muted-foreground">
-                      {attachedLiterature.source === "pubmed" ? "PMID:" : "arXiv:"}
-                      {getLiteratureIdentifier(attachedLiterature.arxivId)} &bull; {attachedLiterature.authors || "Authors not listed"}
+                      {attachedLiterature.source === "clinicaltrials"
+                        ? ""
+                        : attachedLiterature.source === "pubmed"
+                          ? "PMID:"
+                          : "arXiv:"}
+                      {getLiteratureIdentifier(attachedLiterature.arxivId)} &bull; {attachedLiterature.authors || "Authors / sponsor not listed"}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -924,7 +929,13 @@ function CreateStudyForm() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 hover:underline"
                     >
-                      <span>{attachedLiterature.source === "pubmed" ? "PubMed" : "arXiv"}</span>
+                      <span>
+                        {attachedLiterature.source === "clinicaltrials"
+                          ? "ClinicalTrials.gov"
+                          : attachedLiterature.source === "pubmed"
+                            ? "PubMed"
+                            : "arXiv"}
+                      </span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                     <Button
@@ -945,7 +956,12 @@ function CreateStudyForm() {
                   <button
                     type="button"
                     onClick={() => {
-                      const sourceLabel = attachedLiterature.source === "pubmed" ? "PubMed PMID" : "arXiv";
+                      const sourceLabel =
+                        attachedLiterature.source === "clinicaltrials"
+                          ? "ClinicalTrials.gov"
+                          : attachedLiterature.source === "pubmed"
+                            ? "PubMed PMID"
+                            : "arXiv";
                       const identifier = getLiteratureIdentifier(attachedLiterature.arxivId);
                       const paperUrl = attachedLiterature.paperUrl || getLiteraturePaperLinks(attachedLiterature.arxivId).paperUrl;
                       const citation = `\n\nTheoretical literature grounding (${sourceLabel}: ${identifier}):\n"${attachedLiterature.title}" by ${attachedLiterature.authors || "the listed authors"}.\n${paperUrl}`;
@@ -996,13 +1012,15 @@ function CreateStudyForm() {
                     id="study-literature-source"
                     value={literatureSearchSource}
                     onChange={(event) => {
-                      setLiteratureSearchSource(event.target.value as LiteratureSource);
+                      setLiteratureSearchSource(event.target.value as LiteratureSearchSource);
                       setLiteratureResults([]);
                     }}
                     className="rounded-md border border-input bg-background px-3 py-2 text-xs"
                   >
-                    <option value="scholarxiv">ScholarXiv</option>
+                    <option value="all">All Sources</option>
+                    <option value="clinicaltrials">ClinicalTrials.gov</option>
                     <option value="pubmed">PubMed</option>
+                    <option value="scholarxiv">ScholarXiv</option>
                   </select>
                   <Input
                     placeholder="Search papers by keyword, disease, or intervention (e.g., malaria, hypertension, vaccine)..."
@@ -1030,7 +1048,11 @@ function CreateStudyForm() {
                         <div className="space-y-1 min-w-0 flex-1">
                           <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
                             <span className="font-semibold text-emerald-600">
-                              {paper.source === "pubmed" ? "PMID:" : "arXiv:"}
+                              {paper.source === "clinicaltrials"
+                                ? "Clinical Trial · "
+                                : paper.source === "pubmed"
+                                  ? "PMID:"
+                                  : "arXiv:"}
                               {getLiteratureIdentifier(paper.arxivId)}
                             </span>
                             {paper.primaryCategory && <span>&bull; {paper.primaryCategory}</span>}

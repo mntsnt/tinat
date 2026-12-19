@@ -84,7 +84,13 @@ function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "The graph could not be generated.";
 }
 
-export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
+export function GraphBuilder({
+  initialStudyId,
+  initialDatasetSource,
+}: {
+  initialStudyId?: string;
+  initialDatasetSource?: string;
+}) {
   const initialTable = useMemo(() => parseCsvTable(SAMPLE_CSV), []);
   const initialPreview = useMemo(() => parseCsvPreview(SAMPLE_CSV), []);
   const initialChart = useMemo(() => recommendTemplateForStudy(initialPreview), [initialPreview]);
@@ -307,6 +313,27 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
     initialLoadedRef.current = true;
     void loadStudyDataset(initialStudyId);
   }, [initialStudyId, studiesLoading, loadStudyDataset]);
+
+  useEffect(() => {
+    if (initialStudyId || initialDatasetSource !== "literature" || initialLoadedRef.current) return;
+    try {
+      const raw = window.sessionStorage.getItem("tinat_python_sandbox_prefill");
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as { title?: unknown; csvText?: unknown };
+      if (typeof parsed.csvText === "string" && parsed.csvText.trim()) {
+        const title =
+          typeof parsed.title === "string" && parsed.title.trim()
+            ? parsed.title.trim()
+            : "ClinicalTrials.gov Export";
+        initialLoadedRef.current = true;
+        setFileName(title);
+        applyDataset(parsed.csvText, title);
+        window.sessionStorage.removeItem("tinat_python_sandbox_prefill");
+      }
+    } catch {
+      // Ignore malformed sessionStorage payload
+    }
+  }, [initialStudyId, initialDatasetSource, applyDataset]);
 
   function handleRun() {
     if (selectedColumns.length === 0 || selectedRowIndices.length === 0) {

@@ -1,7 +1,19 @@
-export type LiteratureSource = "scholarxiv" | "pubmed";
+export type LiteratureSource = "scholarxiv" | "pubmed" | "clinicaltrials";
+export type LiteratureSearchSource = LiteratureSource | "all";
+
+export interface ClinicalTrialMetadata {
+  status: string | null;
+  phase: string[];
+  conditions: string[];
+  interventions: string[];
+  locations?: string[];
+  officialTitle?: string | null;
+  startDate?: string | null;
+  primaryCompletionDate?: string | null;
+}
 
 export interface LiteraturePaper {
-  /** Existing database identifier field; PubMed records use the "pubmed:" prefix. */
+  /** Existing database identifier field; PubMed uses "pubmed:" and ClinicalTrials.gov uses "nct:". */
   arxivId: string;
   source: LiteratureSource;
   title: string;
@@ -14,6 +26,12 @@ export interface LiteraturePaper {
   paperUrl: string;
   pdfUrl: string;
   journal?: string | null;
+  /** Unified metadata fields populated for ClinicalTrials.gov items. */
+  id?: string;
+  authorsOrSponsor?: string;
+  year?: number | null;
+  url?: string;
+  metadata?: ClinicalTrialMetadata;
 }
 
 export type ScholarXivPaper = LiteraturePaper;
@@ -34,31 +52,61 @@ export function getArxivPaperLinks(arxivId: string): Pick<ScholarXivPaper, "pape
 
 const PUBMED_ID_PREFIX = "pubmed:";
 const PMID_PATTERN = /^\d{1,10}$/;
+const CLINICAL_TRIAL_ID_PREFIX = "nct:";
+const NCT_ID_PATTERN = /^NCT\d{8}$/i;
 
 export function getLiteratureSource(identifier: string): LiteratureSource {
-  return identifier.startsWith(PUBMED_ID_PREFIX) ? "pubmed" : "scholarxiv";
+  const trimmed = identifier.trim();
+  if (trimmed.toLowerCase().startsWith(PUBMED_ID_PREFIX)) return "pubmed";
+  if (
+    trimmed.toLowerCase().startsWith(CLINICAL_TRIAL_ID_PREFIX) ||
+    NCT_ID_PATTERN.test(trimmed)
+  ) {
+    return "clinicaltrials";
+  }
+  return "scholarxiv";
 }
 
 export function isLiteratureIdentifier(identifier: string): boolean {
-  return getLiteratureSource(identifier) === "pubmed"
-    ? PMID_PATTERN.test(identifier.slice(PUBMED_ID_PREFIX.length))
-    : ARXIV_ID_PATTERN.test(identifier);
+  const source = getLiteratureSource(identifier);
+  const raw = getLiteratureIdentifier(identifier);
+  if (source === "pubmed") return PMID_PATTERN.test(raw);
+  if (source === "clinicaltrials") return NCT_ID_PATTERN.test(raw);
+  return ARXIV_ID_PATTERN.test(raw);
 }
 
 export function getLiteratureIdentifier(identifier: string): string {
-  return getLiteratureSource(identifier) === "pubmed"
-    ? identifier.slice(PUBMED_ID_PREFIX.length)
-    : identifier;
+  const trimmed = identifier.trim();
+  if (trimmed.toLowerCase().startsWith(PUBMED_ID_PREFIX)) {
+    return trimmed.slice(PUBMED_ID_PREFIX.length);
+  }
+  if (trimmed.toLowerCase().startsWith(CLINICAL_TRIAL_ID_PREFIX)) {
+    return trimmed.slice(CLINICAL_TRIAL_ID_PREFIX.length).toUpperCase();
+  }
+  if (NCT_ID_PATTERN.test(trimmed)) {
+    return trimmed.toUpperCase();
+  }
+  return trimmed;
 }
 
 export function getLiteraturePaperLinks(
   identifier: string
 ): Pick<ScholarXivPaper, "paperUrl" | "pdfUrl" | "source"> {
-  if (getLiteratureSource(identifier) === "pubmed") {
+  const source = getLiteratureSource(identifier);
+  if (source === "pubmed") {
     const pmid = getLiteratureIdentifier(identifier);
     if (!isLiteratureIdentifier(identifier)) throw new Error("Invalid PubMed identifier.");
     const paperUrl = `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
     return { source: "pubmed", paperUrl, pdfUrl: "" };
+  }
+
+  if (source === "clinicaltrials") {
+    const nctId = getLiteratureIdentifier(identifier);
+    if (!isLiteratureIdentifier(identifier)) {
+      throw new Error("Invalid ClinicalTrials.gov NCT identifier.");
+    }
+    const paperUrl = `https://clinicaltrials.gov/study/${nctId}`;
+    return { source: "clinicaltrials", paperUrl, pdfUrl: "" };
   }
 
   if (!isLiteratureIdentifier(identifier)) throw new Error("Invalid arXiv identifier.");
@@ -193,16 +241,29 @@ export const SCHOLARXIV_CATEGORIES = [
 ] as const;
 
 export function generateBibtex(paper: ScholarXivPaper): string {
-  const firstAuthorLastName = (paper.authors[0] || "Author")
+  const firstAuthorLastName = (paper.authorsOrSponsor || paper.authors[0] || "Author")
     .split(" ")
     .pop()
     ?.replace(/[^a-zA-Z]/g, "")
     .toLowerCase() || "paper";
-  const year = paper.publishedAt
-    ? new Date(paper.publishedAt).getFullYear()
-    : new Date().getFullYear();
+  const year = paper.year
+    ?? (paper.publishedAt ? new Date(paper.publishedAt).getFullYear() : new Date().getFullYear());
   const identifier = getLiteratureIdentifier(paper.arxivId);
   const citeKey = `${firstAuthorLastName}${year}${identifier.replace(/[^a-zA-Z0-9]/g, "")}`;
+
+  if (paper.source === "clinicaltrials") {
+    const sponsor = paper.authorsOrSponsor || paper.authors[0] || "ClinicalTrials.gov Sponsor";
+    const trialUrl = paper.url || paper.paperUrl || `https://clinicaltrials.gov/study/${identifier}`;
+    return `@misc{${citeKey},
+  title = {${paper.title}},
+  author = {{${sponsor}}},
+  year = {${year}},
+  howpublished = {ClinicalTrials.gov},
+  note = {Identifier: ${identifier}},
+  url = {${trialUrl}}
+}`;
+  }
+
   const authorsBib = paper.authors.join(" and ");
 
   return `@article{${citeKey},
@@ -214,9 +275,16 @@ ${paper.source === "pubmed" ? `  pmid = {${identifier}},\n  journal = {${paper.j
 }
 
 export function generateApaCitation(paper: ScholarXivPaper): string {
-  const year = paper.publishedAt
-    ? new Date(paper.publishedAt).getFullYear()
-    : "n.d.";
+  const year = paper.year
+    ?? (paper.publishedAt ? new Date(paper.publishedAt).getFullYear() : "n.d.");
+
+  if (paper.source === "clinicaltrials") {
+    const nctId = getLiteratureIdentifier(paper.arxivId);
+    const sponsor = paper.authorsOrSponsor || paper.authors[0] || "Sponsor not listed";
+    const trialUrl = paper.url || paper.paperUrl || `https://clinicaltrials.gov/study/${nctId}`;
+    return `${sponsor} (${year}). ${paper.title} [${nctId}]. ClinicalTrials.gov. ${trialUrl}`;
+  }
+
   const authorText =
     paper.authors.length > 0
       ? paper.authors.length <= 2
@@ -232,15 +300,25 @@ export function generateApaCitation(paper: ScholarXivPaper): string {
 }
 
 export function generateMlaCitation(paper: ScholarXivPaper): string {
+  const year = paper.year
+    ? String(paper.year)
+    : paper.publishedAt
+      ? String(new Date(paper.publishedAt).getFullYear())
+      : "";
+
+  if (paper.source === "clinicaltrials") {
+    const nctId = getLiteratureIdentifier(paper.arxivId);
+    const sponsor = paper.authorsOrSponsor || paper.authors[0] || "Sponsor not listed";
+    const trialUrl = paper.url || paper.paperUrl || `https://clinicaltrials.gov/study/${nctId}`;
+    return `${sponsor}. "${paper.title}." ClinicalTrials.gov, ${nctId}${year ? `, ${year}` : ""}, ${trialUrl}.`;
+  }
+
   const authorText =
     paper.authors.length > 0
       ? paper.authors.length === 1
         ? paper.authors[0]
         : `${paper.authors[0]}, et al.`
       : "Unknown";
-  const year = paper.publishedAt
-    ? new Date(paper.publishedAt).getFullYear()
-    : "";
 
   const sourceText =
     paper.source === "pubmed"
@@ -250,15 +328,22 @@ export function generateMlaCitation(paper: ScholarXivPaper): string {
 }
 
 export function generateChicagoCitation(paper: ScholarXivPaper): string {
+  const year = paper.year
+    ?? (paper.publishedAt ? new Date(paper.publishedAt).getFullYear() : "n.d.");
+
+  if (paper.source === "clinicaltrials") {
+    const nctId = getLiteratureIdentifier(paper.arxivId);
+    const sponsor = paper.authorsOrSponsor || paper.authors[0] || "Sponsor not listed";
+    const trialUrl = paper.url || paper.paperUrl || `https://clinicaltrials.gov/study/${nctId}`;
+    return `${sponsor}. "${paper.title}." ClinicalTrials.gov (${nctId}), ${year}. ${trialUrl}.`;
+  }
+
   const authorText =
     paper.authors.length > 0
       ? paper.authors.length <= 3
         ? paper.authors.join(", ")
         : `${paper.authors[0]} et al.`
       : "Unknown";
-  const year = paper.publishedAt
-    ? new Date(paper.publishedAt).getFullYear()
-    : "n.d.";
 
   const sourceText =
     paper.source === "pubmed"
@@ -268,8 +353,17 @@ export function generateChicagoCitation(paper: ScholarXivPaper): string {
 }
 
 export function generateStudyRationaleSnippet(paper: ScholarXivPaper): string {
+  const year = paper.year
+    ?? (paper.publishedAt ? new Date(paper.publishedAt).getFullYear() : "recent studies");
+
+  if (paper.source === "clinicaltrials") {
+    const nctId = getLiteratureIdentifier(paper.arxivId);
+    const sponsor = paper.authorsOrSponsor || paper.authors[0] || "the listed sponsor";
+    const trialUrl = paper.url || paper.paperUrl || `https://clinicaltrials.gov/study/${nctId}`;
+    return `Clinical trial ${nctId} sponsored by ${sponsor} (${year}) evaluating "${paper.title}" (${trialUrl}) informs intervention design and comparative outcome indicators for this study.`;
+  }
+
   const authorText = paper.authors.length > 0 ? `${paper.authors[0]} et al.` : "Recent research";
-  const year = paper.publishedAt ? new Date(paper.publishedAt).getFullYear() : "recent studies";
   const sourceText =
     paper.source === "pubmed"
       ? `PubMed PMID:${getLiteratureIdentifier(paper.arxivId)}`

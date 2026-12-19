@@ -2,12 +2,11 @@ import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import {
-  normalizePubMedPaper,
-  normalizeScholarXivPaper,
   generateApaCitation,
   generateBibtex,
   getLiteratureIdentifier,
 } from "@/lib/scholarxiv";
+import { normalizeLiteraturePaper } from "@/lib/literatureSearch";
 import { FEATURES } from "@/lib/config/features";
 import { isAIModelConfigured } from "@/lib/ai/providers";
 
@@ -37,14 +36,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
     }
 
-    const paper = normalizePubMedPaper(body.paper) ?? normalizeScholarXivPaper(body.paper);
+    const paper = normalizeLiteraturePaper(body.paper);
     if (!paper) {
       return NextResponse.json({ error: "A valid literature paper is required." }, { status: 400 });
     }
     const referenceId =
-      paper.source === "pubmed"
-        ? `PubMed PMID:${getLiteratureIdentifier(paper.arxivId)}`
-        : `arXiv:${paper.arxivId}`;
+      paper.source === "clinicaltrials"
+        ? `ClinicalTrials.gov ${getLiteratureIdentifier(paper.arxivId)}`
+        : paper.source === "pubmed"
+          ? `PubMed PMID:${getLiteratureIdentifier(paper.arxivId)}`
+          : `arXiv:${paper.arxivId}`;
+    const sourceDisplay =
+      paper.source === "clinicaltrials"
+        ? "ClinicalTrials.gov"
+        : paper.source === "pubmed"
+          ? "PubMed"
+          : "ScholarXIV";
 
     let aiInsights: string | null = null;
 
@@ -56,9 +63,9 @@ Analyze the following research paper and produce actionable research insights fo
 Keep your analysis structured, clear, and directly applicable.`;
 
         const userPrompt = `Title: ${paper.title}
-Authors: ${paper.authors.join(", ")}
+${paper.source === "clinicaltrials" ? "Sponsor" : "Authors"}: ${paper.authorsOrSponsor || paper.authors.join(", ")}
 Reference: ${referenceId}
-Source: ${paper.source === "pubmed" ? "PubMed" : "ScholarXiv"}
+Source: ${sourceDisplay}
 Categories: ${paper.categories.join(", ") || paper.primaryCategory || "Not specified"}
 Abstract: ${paper.abstract}
 

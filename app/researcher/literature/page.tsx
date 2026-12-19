@@ -27,10 +27,14 @@ import {
   ListChecks,
   Globe,
   ArrowRight,
+  Download,
+  FlaskConical,
+  MapPin,
 } from "lucide-react";
 import { ArtifactRenderer } from "@/app/ai/components/ArtifactRenderer";
 import { AIRequestProgress } from "@/app/components/ui/AIRequestProgress";
 import {
+  type LiteratureSearchSource,
   type LiteratureSource,
   type ScholarXivPaper,
   SCHOLARXIV_CATEGORIES,
@@ -41,6 +45,11 @@ import {
   generateChicagoCitation,
   generateStudyRationaleSnippet,
 } from "@/lib/scholarxiv";
+import {
+  CLINICAL_TRIAL_STATUS_OPTIONS,
+  exportClinicalTrialsToCsv,
+  formatClinicalTrialPhases,
+} from "@/lib/clinicalTrials";
 
 interface SavedReferenceItem extends ScholarXivPaper {
   id: string;
@@ -57,6 +66,72 @@ interface UserProject {
   title: string;
   currentPhase?: string;
   status: string;
+}
+
+interface SourceStatusesMap {
+  clinicaltrials?: { ok: boolean; count: number; error?: string };
+  pubmed?: { ok: boolean; count: number; error?: string };
+  scholarxiv?: { ok: boolean; count: number; error?: string };
+}
+
+interface SearchPaginationState {
+  page: number;
+  hasMore: boolean;
+  nextPage: number | null;
+  nextPageToken: string | null;
+  cursors?: {
+    clinicaltrials?: { nextPageToken: string | null; hasMore: boolean };
+    pubmed?: { nextPage: number | null; hasMore: boolean };
+    scholarxiv?: { nextPage: number | null; hasMore: boolean };
+  };
+}
+
+const SOURCE_TABS: Array<{ id: LiteratureSearchSource; label: string }> = [
+  { id: "all", label: "All" },
+  { id: "clinicaltrials", label: "ClinicalTrials.gov" },
+  { id: "pubmed", label: "PubMed" },
+  { id: "scholarxiv", label: "ScholarXiv" },
+];
+
+function getSourceDisplayName(source: LiteratureSearchSource): string {
+  switch (source) {
+    case "all":
+      return "All Sources";
+    case "clinicaltrials":
+      return "ClinicalTrials.gov";
+    case "pubmed":
+      return "PubMed";
+    case "scholarxiv":
+      return "ScholarXiv";
+  }
+}
+
+function getIdentifierBadgeText(paper: ScholarXivPaper): string {
+  const id = getLiteratureIdentifier(paper.arxivId);
+  if (paper.source === "clinicaltrials") return id;
+  if (paper.source === "pubmed") return `PMID:${id}`;
+  return `arXiv:${id}`;
+}
+
+function getStatusBadgeClass(status: string | null | undefined): string {
+  const upper = (status || "").toUpperCase();
+  if (upper === "RECRUITING") {
+    return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+  }
+  if (upper === "COMPLETED") {
+    return "border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300";
+  }
+  if (
+    upper === "ACTIVE_NOT_RECRUITING" ||
+    upper === "NOT_YET_RECRUITING" ||
+    upper === "ENROLLING_BY_INVITATION"
+  ) {
+    return "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300";
+  }
+  if (upper === "TERMINATED" || upper === "SUSPENDED" || upper === "WITHDRAWN") {
+    return "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300";
+  }
+  return "border-border bg-muted text-muted-foreground";
 }
 
 const QUICK_TOPICS = [
@@ -77,20 +152,28 @@ export default function ResearcherLiteraturePage() {
   // Search state
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
-  const [source, setSource] = useState<LiteratureSource>("scholarxiv");
+  const [condition, setCondition] = useState("");
+  const [trialStatus, setTrialStatus] = useState("");
+  const [location, setLocation] = useState("");
+  const [source, setSource] = useState<LiteratureSearchSource>("all");
   const [sortBy, setSortBy] = useState<"relevance" | "submittedDate">("relevance");
   const [sortOrder, setSortOrder] = useState<"descending" | "ascending">("descending");
   const [currentPage, setCurrentPage] = useState(0);
 
   // Results state
   const [papers, setPapers] = useState<ScholarXivPaper[]>([]);
+  const [selectedTrialIds, setSelectedTrialIds] = useState<string[]>([]);
   const [hasSearched, setHasSearched] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [pagination, setPagination] = useState<{
-    page: number;
-    hasMore: boolean;
-    nextPage: number | null;
-  }>({ page: 0, hasMore: false, nextPage: null });
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [pagination, setPagination] = useState<SearchPaginationState>({
+    page: 0,
+    hasMore: false,
+    nextPage: null,
+    nextPageToken: null,
+  });
+  const [sourceStatuses, setSourceStatuses] = useState<SourceStatusesMap>({});
+  const [warnings, setWarnings] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   // Saved references state
@@ -144,19 +227,42 @@ export default function ResearcherLiteraturePage() {
     pageToFetch,
     q,
     cat,
+    cond,
+    statusFilter,
+    locn,
     activeSource,
     activeSortBy,
     activeSortOrder,
+    pageToken,
+    pubmedPage,
+    scholarxivPage,
+    ctExhausted,
+    append = false,
   }: {
     pageToFetch: number;
     q: string;
     cat: string;
-    activeSource: LiteratureSource;
+    cond: string;
+    statusFilter: string;
+    locn: string;
+    activeSource: LiteratureSearchSource;
     activeSortBy: "relevance" | "submittedDate";
     activeSortOrder: "descending" | "ascending";
+    pageToken?: string | null;
+    pubmedPage?: number | null;
+    scholarxivPage?: number | null;
+    ctExhausted?: boolean;
+    append?: boolean;
   }) => {
-    setIsLoading(true);
+    if (append) {
+      setIsLoadingMore(true);
+    } else {
+      setIsLoading(true);
+    }
     setError(null);
+    if (!append) {
+      setWarnings([]);
+    }
     try {
       const params = new URLSearchParams({
         page: String(pageToFetch),
@@ -166,34 +272,71 @@ export default function ResearcherLiteraturePage() {
       });
       if (q.trim()) params.set("q", q.trim());
       if (cat.trim()) params.set("cat", cat.trim());
+      if (cond.trim()) params.set("cond", cond.trim());
+      if (statusFilter.trim()) params.set("status", statusFilter.trim());
+      if (locn.trim()) params.set("locn", locn.trim());
+      if (pageToken) params.set("pageToken", pageToken);
+      if (typeof pubmedPage === "number") params.set("pubmedPage", String(pubmedPage));
+      if (typeof scholarxivPage === "number") params.set("scholarxivPage", String(scholarxivPage));
+      if (ctExhausted) params.set("ctExhausted", "true");
 
       const res = await fetch(`/api/literature?${params.toString()}`);
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || `Failed to search ${activeSource === "pubmed" ? "PubMed" : "ScholarXiv"} papers.`);
+        throw new Error(data.error || `Failed to search ${getSourceDisplayName(activeSource)}.`);
       }
 
-      setPapers(data.papers || []);
-      setPagination(data.pagination || { page: pageToFetch, hasMore: false, nextPage: null });
+      const incoming: ScholarXivPaper[] = Array.isArray(data.papers) ? data.papers : [];
+      if (append) {
+        setPapers((prev) => {
+          const seen = new Set(prev.map((item) => item.arxivId));
+          const merged = [...prev];
+          for (const item of incoming) {
+            if (!seen.has(item.arxivId)) {
+              seen.add(item.arxivId);
+              merged.push(item);
+            }
+          }
+          return merged;
+        });
+      } else {
+        setPapers(incoming);
+        setSelectedTrialIds([]);
+      }
+
+      const nextPagination: SearchPaginationState = {
+        page: data.pagination?.page ?? pageToFetch,
+        hasMore: Boolean(data.pagination?.hasMore || data.nextPageToken),
+        nextPage: data.pagination?.nextPage ?? null,
+        nextPageToken: data.nextPageToken ?? data.pagination?.nextPageToken ?? null,
+        cursors: data.pagination?.cursors,
+      };
+      setPagination(nextPagination);
+      setSourceStatuses(data.sourceStatuses || {});
+      setWarnings(Array.isArray(data.warnings) ? data.warnings : []);
       setCurrentPage(pageToFetch);
       setHasSearched(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Search failed. Please try again.");
     } finally {
       setIsLoading(false);
+      setIsLoadingMore(false);
     }
   }, []);
 
   // Load initial saved literature or default search
   useEffect(() => {
     loadSavedReferences();
-    // Run an initial search for health/survey research
+    // Run an initial aggregated search for health/survey research
     void runSearchQuery({
       pageToFetch: 0,
       q: "health survey data",
       cat: "",
-      activeSource: "scholarxiv",
+      cond: "",
+      statusFilter: "",
+      locn: "",
+      activeSource: "all",
       activeSortBy: "relevance",
       activeSortOrder: "descending",
     });
@@ -203,19 +346,110 @@ export default function ResearcherLiteraturePage() {
     pageToFetch = 0,
     overrideQuery?: string,
     overrideCategory?: string,
-    overrideSource?: LiteratureSource
+    overrideSource?: LiteratureSearchSource,
+    options?: {
+      append?: boolean;
+      pageToken?: string | null;
+      pubmedPage?: number | null;
+      scholarxivPage?: number | null;
+      ctExhausted?: boolean;
+      overrideCondition?: string;
+      overrideStatus?: string;
+      overrideLocation?: string;
+    }
   ) {
     const q = overrideQuery !== undefined ? overrideQuery : query;
     const cat = overrideCategory !== undefined ? overrideCategory : category;
+    const cond = options?.overrideCondition !== undefined ? options.overrideCondition : condition;
+    const statusFilter = options?.overrideStatus !== undefined ? options.overrideStatus : trialStatus;
+    const locn = options?.overrideLocation !== undefined ? options.overrideLocation : location;
     const activeSource = overrideSource !== undefined ? overrideSource : source;
     await runSearchQuery({
       pageToFetch,
       q,
       cat,
+      cond,
+      statusFilter,
+      locn,
       activeSource,
       activeSortBy: sortBy,
       activeSortOrder: sortOrder,
+      pageToken: options?.pageToken,
+      pubmedPage: options?.pubmedPage,
+      scholarxivPage: options?.scholarxivPage,
+      ctExhausted: options?.ctExhausted,
+      append: options?.append,
     });
+  }
+
+  function handleLoadMore() {
+    if (source === "clinicaltrials") {
+      if (!pagination.nextPageToken) return;
+      void executeSearch(currentPage + 1, undefined, undefined, source, {
+        append: true,
+        pageToken: pagination.nextPageToken,
+      });
+      return;
+    }
+
+    if (source === "all") {
+      const ctCursor = pagination.cursors?.clinicaltrials;
+      const pmCursor = pagination.cursors?.pubmed;
+      const sxCursor = pagination.cursors?.scholarxiv;
+      void executeSearch(currentPage + 1, undefined, undefined, source, {
+        append: true,
+        pageToken: ctCursor?.nextPageToken ?? null,
+        ctExhausted: ctCursor ? !ctCursor.hasMore : true,
+        pubmedPage: pmCursor?.hasMore && pmCursor.nextPage !== null ? pmCursor.nextPage : -1,
+        scholarxivPage: sxCursor?.hasMore && sxCursor.nextPage !== null ? sxCursor.nextPage : -1,
+      });
+    }
+  }
+
+  function toggleTrialSelection(arxivId: string) {
+    setSelectedTrialIds((prev) =>
+      prev.includes(arxivId) ? prev.filter((id) => id !== arxivId) : [...prev, arxivId]
+    );
+  }
+
+  function getSelectedClinicalTrials(): ScholarXivPaper[] {
+    const clinicalTrials = papers.filter((p) => p.source === "clinicaltrials");
+    if (selectedTrialIds.length === 0) return [];
+    const selectedSet = new Set(selectedTrialIds);
+    return clinicalTrials.filter((trial) => selectedSet.has(trial.arxivId));
+  }
+
+  function handleExportSelectedTrialsCsv() {
+    const selected = getSelectedClinicalTrials();
+    if (selected.length === 0) return;
+    const csv = exportClinicalTrialsToCsv(selected);
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = `tinat-clinical-trials-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(blobUrl);
+  }
+
+  function handleOpenTrialsInPythonSandbox() {
+    const selected = getSelectedClinicalTrials();
+    if (selected.length === 0) return;
+    const csvText = exportClinicalTrialsToCsv(selected);
+    try {
+      window.sessionStorage.setItem(
+        "tinat_python_sandbox_prefill",
+        JSON.stringify({
+          title: `ClinicalTrials.gov (${selected.length} ${selected.length === 1 ? "trial" : "trials"})`,
+          csvText,
+        })
+      );
+    } catch {
+      // Ignore storage quota issues and still navigate
+    }
+    router.push("/research-tools/graph-builder?source=literature");
   }
 
   async function handleSaveToProject(paper: ScholarXivPaper, projectId: string) {
@@ -338,7 +572,7 @@ export default function ResearcherLiteraturePage() {
                 Literature
               </h1>
               <p className="text-xs text-muted-foreground sm:text-sm">
-                Search PubMed and ScholarXiv, copy formatted citations, and save references to your projects.
+                Search ClinicalTrials.gov, PubMed, and ScholarXiv, copy formatted citations, and export trial datasets.
               </p>
             </div>
           </div>
@@ -413,32 +647,63 @@ export default function ResearcherLiteraturePage() {
               }}
               className="space-y-3"
             >
+              {/* Source Filter Tabs */}
+              <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Literature sources">
+                {SOURCE_TABS.map((tab) => {
+                  const isActive = source === tab.id;
+                  const statusInfo =
+                    tab.id !== "all" ? sourceStatuses[tab.id as LiteratureSource] : undefined;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => {
+                        setSource(tab.id);
+                        if (tab.id !== "scholarxiv" && tab.id !== "all") {
+                          setCategory("");
+                        }
+                        void executeSearch(0, query, tab.id === "scholarxiv" || tab.id === "all" ? category : "", tab.id);
+                      }}
+                      className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
+                        isActive
+                          ? "border-emerald-600 bg-emerald-600 text-white shadow-xs"
+                          : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
+                      }`}
+                    >
+                      <span>{tab.label}</span>
+                      {source === "all" && hasSearched && statusInfo && (
+                        <span
+                          className={`rounded-sm px-1.5 py-0.2 text-[10px] font-bold ${
+                            isActive
+                              ? "bg-white/20 text-white"
+                              : statusInfo.ok
+                                ? "bg-muted text-foreground"
+                                : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                          }`}
+                        >
+                          {statusInfo.ok ? statusInfo.count : "!"}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
               <div className="flex flex-col gap-2 sm:flex-row">
-                <label className="sr-only" htmlFor="literature-source">
-                  Literature source
-                </label>
-                <select
-                  id="literature-source"
-                  value={source}
-                  onChange={(event) => {
-                    const nextSource = event.target.value as LiteratureSource;
-                    setSource(nextSource);
-                    setCategory("");
-                    void executeSearch(0, query, "", nextSource);
-                  }}
-                  className="rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground focus:border-emerald-600 focus:outline-none"
-                >
-                  <option value="scholarxiv">ScholarXiv</option>
-                  <option value="pubmed">PubMed</option>
-                </select>
                 <div className="relative flex-1">
                   <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground" />
                   <input
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search by topic, paper title, author, keyword, or hypothesis..."
-                    className="w-full rounded-md border border-input bg-background pl-10 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                    placeholder={
+                      source === "clinicaltrials"
+                        ? "Search clinical trials by topic, drug, NCT ID, or keyword..."
+                        : "Search by topic, paper title, author, keyword, or trial..."
+                    }
+                    className="w-full rounded-md border border-input bg-background pl-10 pr-9 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
                   />
                   {query && (
                     <button
@@ -462,13 +727,77 @@ export default function ResearcherLiteraturePage() {
                   ) : (
                     <Search className="h-4 w-4" />
                   )}
-                  <span>Search {source === "pubmed" ? "PubMed" : "ScholarXiv"}</span>
+                  <span>Search {getSourceDisplayName(source)}</span>
                 </button>
               </div>
 
+              {/* ClinicalTrials.gov Filters Row */}
+              {(source === "clinicaltrials" || source === "all") && (
+                <div className="grid grid-cols-1 gap-2 rounded-md border border-border/70 bg-muted/20 p-3 sm:grid-cols-3 text-xs">
+                  <div>
+                    <label
+                      htmlFor="ct-condition"
+                      className="mb-1 block text-[11px] font-semibold text-muted-foreground"
+                    >
+                      Condition / Disease (query.cond)
+                    </label>
+                    <input
+                      id="ct-condition"
+                      type="text"
+                      value={condition}
+                      onChange={(e) => setCondition(e.target.value)}
+                      placeholder="e.g. Malaria, Diabetes, Anemia"
+                      className="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:border-emerald-600 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="ct-status"
+                      className="mb-1 block text-[11px] font-semibold text-muted-foreground"
+                    >
+                      Recruitment Status
+                    </label>
+                    <select
+                      id="ct-status"
+                      value={trialStatus}
+                      onChange={(e) => {
+                        const nextStatus = e.target.value;
+                        setTrialStatus(nextStatus);
+                        void executeSearch(0, query, category, source, {
+                          overrideStatus: nextStatus,
+                        });
+                      }}
+                      className="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground focus:border-emerald-600 focus:outline-none"
+                    >
+                      {CLINICAL_TRIAL_STATUS_OPTIONS.map((opt) => (
+                        <option key={opt.value || "all-statuses"} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="ct-location"
+                      className="mb-1 block text-[11px] font-semibold text-muted-foreground"
+                    >
+                      Trial Location (query.locn)
+                    </label>
+                    <input
+                      id="ct-location"
+                      type="text"
+                      value={location}
+                      onChange={(e) => setLocation(e.target.value)}
+                      placeholder="e.g. Ethiopia, Addis Ababa, Kenya"
+                      className="w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:border-emerald-600 focus:outline-none"
+                    />
+                  </div>
+                </div>
+              )}
+
               {/* Filters Row */}
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
-                {source === "scholarxiv" && (
+                {(source === "scholarxiv" || source === "all") && (
                   <>
                     <div className="flex items-center gap-1.5 text-muted-foreground">
                       <Filter className="h-3.5 w-3.5" />
@@ -508,7 +837,7 @@ export default function ResearcherLiteraturePage() {
                   <option value="submittedDate">{source === "pubmed" ? "Publication Date" : "Submission Date"}</option>
                 </select>
 
-                {source === "scholarxiv" && (
+                {(source === "scholarxiv" || source === "all") && (
                   <select
                     value={sortOrder}
                     onChange={(e) => {
@@ -553,44 +882,154 @@ export default function ResearcherLiteraturePage() {
             </div>
           )}
 
+          {warnings.length > 0 && (
+            <div className="flex items-start gap-2.5 rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-800 dark:text-amber-300">
+              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+              <span>Partial results shown ({warnings.join("; ")})</span>
+            </div>
+          )}
+
           {/* Results List */}
           {isLoading ? (
             <div className="flex h-56 flex-col items-center justify-center gap-3 rounded-md border border-dashed border-border p-8 text-center">
               <LoaderCircle className="h-8 w-8 animate-spin text-emerald-600" />
-              <p className="text-sm font-medium text-foreground">Searching {source === "pubmed" ? "PubMed" : "ScholarXiv"}...</p>
+              <p className="text-sm font-medium text-foreground">
+                Searching {getSourceDisplayName(source)}...
+              </p>
               <p className="text-xs text-muted-foreground max-w-sm">
-                Fetching paper metadata, author citations, and available abstracts.
+                Fetching study metadata, citations, clinical trial statuses, and abstracts.
               </p>
             </div>
           ) : papers.length > 0 ? (
             <div className="space-y-4">
-              <div className="flex items-center justify-between px-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Showing {papers.length} Results
-                </p>
-                <p className="text-xs text-muted-foreground">Page {currentPage + 1}</p>
-              </div>
+              {(() => {
+                const clinicalTrialsInResults = papers.filter((p) => p.source === "clinicaltrials");
+                const selectedTrialCount = getSelectedClinicalTrials().length;
+                const allTrialsSelected =
+                  clinicalTrialsInResults.length > 0 &&
+                  clinicalTrialsInResults.every((trial) => selectedTrialIds.includes(trial.arxivId));
+
+                return (
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-1">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        Showing {papers.length} Results
+                      </p>
+                      <span className="text-xs text-muted-foreground">
+                        Page {currentPage + 1}
+                      </span>
+                    </div>
+
+                    {clinicalTrialsInResults.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (allTrialsSelected) {
+                              setSelectedTrialIds([]);
+                            } else {
+                              setSelectedTrialIds(clinicalTrialsInResults.map((t) => t.arxivId));
+                            }
+                          }}
+                          className="rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
+                        >
+                          {allTrialsSelected
+                            ? "Clear trial selection"
+                            : `Select all trials (${clinicalTrialsInResults.length})`}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={selectedTrialCount === 0}
+                          onClick={handleExportSelectedTrialsCsv}
+                          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-45 disabled:cursor-not-allowed transition"
+                        >
+                          <Download className="h-3.5 w-3.5 text-emerald-600" />
+                          <span>Export Selected CSV ({selectedTrialCount})</span>
+                        </button>
+                        <button
+                          type="button"
+                          disabled={selectedTrialCount === 0}
+                          onClick={handleOpenTrialsInPythonSandbox}
+                          className="inline-flex items-center gap-1.5 rounded-md border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-700 dark:text-sky-300 hover:bg-sky-500/15 disabled:opacity-45 disabled:cursor-not-allowed transition"
+                        >
+                          <FlaskConical className="h-3.5 w-3.5" />
+                          <span>Analyze in Python Sandbox</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
 
               {papers.map((paper) => {
                 const isExpanded = expandedAbstracts[paper.arxivId];
                 const isSaved = savedReferences.some((ref) => ref.arxivId === paper.arxivId);
+                const isTrial = paper.source === "clinicaltrials";
+                const isSelectedForCsv = isTrial && selectedTrialIds.includes(paper.arxivId);
+                const trialPhases = isTrial
+                  ? formatClinicalTrialPhases(paper.metadata?.phase)
+                  : [];
 
                 return (
                   <article
                     key={paper.arxivId}
-                    className="group rounded-md border border-border bg-card p-5 sm:p-6 transition hover:border-emerald-500/30 hover:shadow-xs"
+                    className={`group rounded-md border bg-card p-5 sm:p-6 transition hover:shadow-xs ${
+                      isSelectedForCsv
+                        ? "border-sky-500/50 ring-1 ring-sky-500/20"
+                        : "border-border hover:border-emerald-500/30"
+                    }`}
                   >
                     {/* Header meta */}
                     <div className="flex flex-wrap items-center gap-2 mb-2 text-xs text-muted-foreground">
+                      {isTrial && (
+                        <label className="inline-flex items-center gap-1.5 cursor-pointer select-none mr-1">
+                          <input
+                            type="checkbox"
+                            checked={isSelectedForCsv}
+                            onChange={() => toggleTrialSelection(paper.arxivId)}
+                            aria-label={`Select ${paper.title} for CSV export`}
+                            className="h-3.5 w-3.5 rounded border-input accent-emerald-600"
+                          />
+                          <span className="sr-only">Select trial for CSV export</span>
+                        </label>
+                      )}
+                      {isTrial && (
+                        <span className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 font-bold text-sky-700 dark:text-sky-300 text-[11px]">
+                          Clinical Trial
+                        </span>
+                      )}
                       <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-300 text-[11px]">
-                        {paper.source === "pubmed" ? "PMID:" : "arXiv:"}{getLiteratureIdentifier(paper.arxivId)}
+                        {getIdentifierBadgeText(paper)}
                       </span>
-                      {paper.primaryCategory && (
+                      {isTrial && paper.metadata?.status && (
+                        <span
+                          className={`rounded-md border px-2 py-0.5 font-semibold text-[11px] ${getStatusBadgeClass(
+                            paper.metadata.status
+                          )}`}
+                        >
+                          {paper.metadata.status}
+                        </span>
+                      )}
+                      {isTrial &&
+                        trialPhases.map((phaseLabel) => (
+                          <span
+                            key={phaseLabel}
+                            className="rounded-md bg-muted px-2 py-0.5 font-medium text-[11px] text-foreground"
+                          >
+                            {phaseLabel}
+                          </span>
+                        ))}
+                      {!isTrial && paper.primaryCategory && (
                         <span className="rounded-md bg-muted px-2 py-0.5 font-medium text-[11px]">
                           {paper.source === "pubmed" ? `Journal: ${paper.primaryCategory}` : paper.primaryCategory}
                         </span>
                       )}
-                      {paper.publishedAt && (
+                      {isTrial && (paper.year || paper.metadata?.startDate) && (
+                        <span>
+                          Started {paper.metadata?.startDate || paper.year}
+                        </span>
+                      )}
+                      {!isTrial && paper.publishedAt && (
                         <span>
                           Published {new Date(paper.publishedAt).toLocaleDateString(undefined, {
                             year: "numeric",
@@ -611,12 +1050,47 @@ export default function ResearcherLiteraturePage() {
                       {paper.title}
                     </h2>
 
-                    {/* Authors */}
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-3 font-medium">
-                      {paper.authors.length > 0
-                        ? paper.authors.join(", ")
-                        : "Authors not specified"}
+                    {/* Authors / Sponsor */}
+                    <p className="text-xs text-muted-foreground leading-relaxed mb-2.5 font-medium">
+                      {isTrial
+                        ? `Sponsor: ${paper.authorsOrSponsor || paper.authors[0] || "Not specified"}`
+                        : paper.authors.length > 0
+                          ? paper.authors.join(", ")
+                          : "Authors not specified"}
+                      {isTrial && paper.metadata?.locations && paper.metadata.locations.length > 0 && (
+                        <span className="ml-2 inline-flex items-center gap-1 text-muted-foreground">
+                          &bull; <MapPin className="h-3 w-3 inline" />{" "}
+                          {paper.metadata.locations.slice(0, 4).join(", ")}
+                          {paper.metadata.locations.length > 4
+                            ? ` +${paper.metadata.locations.length - 4}`
+                            : ""}
+                        </span>
+                      )}
                     </p>
+
+                    {/* Conditions & Interventions pills for Clinical Trials */}
+                    {isTrial &&
+                      ((paper.metadata?.conditions?.length ?? 0) > 0 ||
+                        (paper.metadata?.interventions?.length ?? 0) > 0) && (
+                        <div className="mb-3 flex flex-wrap gap-1.5 text-[11px]">
+                          {paper.metadata?.conditions?.slice(0, 4).map((cond) => (
+                            <span
+                              key={`cond-${cond}`}
+                              className="rounded-sm border border-border bg-muted/40 px-2 py-0.5 text-foreground/85"
+                            >
+                              {cond}
+                            </span>
+                          ))}
+                          {paper.metadata?.interventions?.slice(0, 3).map((intervention) => (
+                            <span
+                              key={`int-${intervention}`}
+                              className="rounded-sm border border-emerald-500/20 bg-emerald-500/5 px-2 py-0.5 text-emerald-700 dark:text-emerald-300"
+                            >
+                              {intervention}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
                     {/* Abstract */}
                     <div className="relative mb-4">
@@ -625,7 +1099,7 @@ export default function ResearcherLiteraturePage() {
                           isExpanded ? "" : "line-clamp-3"
                         }`}
                       >
-                        {paper.abstract}
+                        {paper.abstract || "No summary provided."}
                       </p>
                       {paper.abstract.length > 200 && (
                         <button
@@ -653,12 +1127,18 @@ export default function ResearcherLiteraturePage() {
                       {/* Left: External Links */}
                       <div className="flex flex-wrap items-center gap-2.5 text-xs">
                         <a
-                          href={paper.paperUrl}
+                          href={paper.url || paper.paperUrl}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 font-medium text-foreground hover:bg-muted transition"
                         >
-                          <span>{paper.source === "pubmed" ? "PubMed Record" : "arXiv Page"}</span>
+                          <span>
+                            {paper.source === "clinicaltrials"
+                              ? "ClinicalTrials.gov Record"
+                              : paper.source === "pubmed"
+                                ? "PubMed Record"
+                                : "arXiv Page"}
+                          </span>
                           <ExternalLink className="h-3 w-3 text-muted-foreground" />
                         </a>
                         {paper.pdfUrl && (
@@ -752,30 +1232,51 @@ export default function ResearcherLiteraturePage() {
               })}
 
               {/* Pagination */}
-              <div className="flex items-center justify-between border-t border-border pt-4">
-                <button
-                  type="button"
-                  disabled={isLoading || currentPage === 0}
-                  onClick={() => void executeSearch(Math.max(0, currentPage - 1))}
-                  className="rounded-md border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 transition"
-                >
-                  Previous Page
-                </button>
-                <span className="text-xs font-medium text-muted-foreground">
-                  Page {currentPage + 1}
-                </span>
-                <button
-                  type="button"
-                  disabled={isLoading || !pagination.hasMore}
-                  onClick={() => {
-                    const next = pagination.nextPage !== null ? pagination.nextPage : currentPage + 1;
-                    void executeSearch(next);
-                  }}
-                  className="rounded-md border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 transition"
-                >
-                  Next Page
-                </button>
-              </div>
+              {source === "clinicaltrials" || source === "all" ? (
+                <div className="flex items-center justify-between border-t border-border pt-4">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Showing {papers.length} loaded {papers.length === 1 ? "result" : "results"}
+                  </span>
+                  {pagination.hasMore ? (
+                    <button
+                      type="button"
+                      disabled={isLoading || isLoadingMore}
+                      onClick={handleLoadMore}
+                      className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 transition"
+                    >
+                      {isLoadingMore && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />}
+                      <span>{isLoadingMore ? "Loading more..." : "Load More Results"}</span>
+                    </button>
+                  ) : (
+                    <span className="text-xs text-muted-foreground">End of results</span>
+                  )}
+                </div>
+              ) : (
+                <div className="flex items-center justify-between border-t border-border pt-4">
+                  <button
+                    type="button"
+                    disabled={isLoading || currentPage === 0}
+                    onClick={() => void executeSearch(Math.max(0, currentPage - 1))}
+                    className="rounded-md border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 transition"
+                  >
+                    Previous Page
+                  </button>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Page {currentPage + 1}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={isLoading || !pagination.hasMore}
+                    onClick={() => {
+                      const next = pagination.nextPage !== null ? pagination.nextPage : currentPage + 1;
+                      void executeSearch(next);
+                    }}
+                    className="rounded-md border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 transition"
+                  >
+                    Next Page
+                  </button>
+                </div>
+              )}
             </div>
           ) : hasSearched ? (
             <div className="flex h-56 flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border p-8 text-center">
@@ -831,8 +1332,13 @@ export default function ResearcherLiteraturePage() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
+                      {ref.source === "clinicaltrials" && (
+                        <span className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 font-bold text-sky-700 dark:text-sky-300 text-[11px]">
+                          Clinical Trial
+                        </span>
+                      )}
                       <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-300 text-[11px]">
-                        {ref.source === "pubmed" ? "PMID:" : "arXiv:"}{getLiteratureIdentifier(ref.arxivId)}
+                        {getIdentifierBadgeText(ref)}
                       </span>
                       {ref.project && (
                         <Link
@@ -886,7 +1392,13 @@ export default function ResearcherLiteraturePage() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-emerald-600 hover:underline"
                     >
-                      View {ref.source === "pubmed" ? "on PubMed" : "on arXiv"} <ExternalLink className="h-3 w-3" />
+                      View{" "}
+                      {ref.source === "clinicaltrials"
+                        ? "on ClinicalTrials.gov"
+                        : ref.source === "pubmed"
+                          ? "on PubMed"
+                          : "on arXiv"}{" "}
+                      <ExternalLink className="h-3 w-3" />
                     </a>
                     {ref.pdfUrl && (
                       <a
@@ -939,8 +1451,10 @@ export default function ResearcherLiteraturePage() {
                 {citeModalPaper.title}
               </p>
               <p className="text-[11px] text-muted-foreground mt-0.5">
-                {citeModalPaper.source === "pubmed" ? "PMID:" : "arXiv:"}
-                {getLiteratureIdentifier(citeModalPaper.arxivId)} &bull; {citeModalPaper.authors.slice(0, 3).join(", ")}
+                {getIdentifierBadgeText(citeModalPaper)} &bull;{" "}
+                {(citeModalPaper.authorsOrSponsor ? [citeModalPaper.authorsOrSponsor] : citeModalPaper.authors)
+                  .slice(0, 3)
+                  .join(", ")}
               </p>
             </div>
 
@@ -1036,11 +1550,10 @@ export default function ResearcherLiteraturePage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hidden sm:inline-flex items-center gap-1 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
-                    title={`Open on ${insightsPaper.source === "pubmed" ? "PubMed" : "arXiv"}`}
+                    title={`Open on ${getSourceDisplayName(insightsPaper.source)}`}
                   >
                     <span>
-                      {insightsPaper.source === "pubmed" ? "PMID:" : "arXiv:"}
-                      {getLiteratureIdentifier(insightsPaper.arxivId)}
+                      {getIdentifierBadgeText(insightsPaper)}
                     </span>
                     <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
                   </a>
