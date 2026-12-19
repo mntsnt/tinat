@@ -54,7 +54,7 @@ const capstoneSections = [
     ],
     toolIntegration: {
       label: "Tinat Sample Size Calculator",
-      href: "/academy/sampling-sample-size/single-proportion",
+      href: "/research-tools/sample-size-calculator",
       description: "Test sample size parameters with real-time statistical power outputs.",
     },
   },
@@ -89,7 +89,7 @@ const capstoneSections = [
     ],
     toolIntegration: {
       label: "Tinat Statistical Calculator",
-      href: "/academy/biostatistics-foundations/measures-central-tendency",
+      href: "/research-tools/statistical-calculator",
       description: "Explore hypothesis testing, confidence intervals, and effect estimates.",
     },
   },
