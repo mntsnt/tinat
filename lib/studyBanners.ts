@@ -73,3 +73,35 @@ export function isStudyBannerTheme(value: unknown): value is StudyBannerTheme {
 export function getStudyBanner(theme: string | null | undefined) {
   return STUDY_BANNERS.find((banner) => banner.id === theme) ?? STUDY_BANNERS[0];
 }
+
+export const BANNER_ASPECT_RATIOS = ["16:9", "21:9", "3:1", "4:1"] as const;
+
+export type BannerAspectRatio = (typeof BANNER_ASPECT_RATIOS)[number];
+
+export const BANNER_ASPECT_OPTIONS: ReadonlyArray<{
+  value: BannerAspectRatio;
+  label: string;
+}> = [
+  { value: "16:9", label: "16:9 Landscape" },
+  { value: "21:9", label: "21:9 Wide banner" },
+  { value: "3:1", label: "3:1 Flat banner" },
+  { value: "4:1", label: "4:1 Slim banner" },
+];
+
+export const DEFAULT_BANNER_ASPECT: BannerAspectRatio = "16:9";
+
+export function isBannerAspectRatio(value: unknown): value is BannerAspectRatio {
+  return (
+    typeof value === "string" &&
+    (BANNER_ASPECT_RATIOS as readonly string[]).includes(value)
+  );
+}
+
+export function normalizeBannerAspect(value: unknown): BannerAspectRatio {
+  return isBannerAspectRatio(value) ? value : DEFAULT_BANNER_ASPECT;
+}
+
+export function bannerAspectCss(value: unknown): string {
+  return normalizeBannerAspect(value).replace(":", " / ");
+}
+

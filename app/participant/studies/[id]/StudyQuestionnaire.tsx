@@ -20,6 +20,7 @@ import {
 import { StudyConsentGate } from "./StudyConsentGate";
 import { ReportProblemModal } from "../../../components/moderation/ReportProblemModal";
 import { StudyBanner } from "../../../components/studies/StudyBanner";
+import { bannerAspectCss } from "@/lib/studyBanners";
 import { BecomeCollectorButton } from "../../../components/studies/BecomeCollectorButton";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { SupportedLocale } from "@/lib/i18n";
@@ -843,7 +844,7 @@ export default function StudyQuestionnaire({
           {!lowBandwidth && study.bannerTheme && !study.coverImageUrl ? (
             <div className="mb-6">
               <div className="relative mb-6 rounded-md overflow-hidden border border-border">
-                <StudyBanner theme={study.bannerTheme} className="h-28 sm:h-36 w-full" />
+                <StudyBanner theme={study.bannerTheme} className="h-20 sm:h-24 w-full" />
                 <div className="p-4 sm:p-5 bg-card">
                   <div className="flex items-center gap-2 mb-1">
                     {study.category && <Badge variant="secondary">{study.category}</Badge>}
@@ -983,7 +984,7 @@ export default function StudyQuestionnaire({
           {!submitted && (
             <form onSubmit={handleSubmit} className="space-y-6">
               {study.coverImageUrl && (
-                <div className="relative overflow-hidden rounded-md border border-border bg-muted" style={{ aspectRatio: study.coverImageAspect?.replace(":", " / ") || "16 / 9" }}>
+                <div className="relative w-full max-h-44 sm:max-h-48 overflow-hidden rounded-md border border-border bg-muted" style={{ aspectRatio: bannerAspectCss(study.coverImageAspect) }}>
                   <Image src={study.coverImageUrl} alt={`${activeTitle} cover`} fill sizes="(max-width: 768px) 100vw, 900px" className="object-cover" unoptimized />
                 </div>
               )}

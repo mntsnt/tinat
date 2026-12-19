@@ -272,7 +272,7 @@ export default function FormsDashboardPage() {
                 className="flex flex-col overflow-hidden hover:border-primary/40 transition-colors"
               >
                 {form.coverImageUrl ? (
-                  <div className="relative h-28 w-full overflow-hidden bg-muted">
+                  <div className="relative h-20 w-full overflow-hidden bg-muted">
                     <Image
                       src={form.coverImageUrl}
                       alt=""

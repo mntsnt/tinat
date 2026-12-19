@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button, ButtonLink } from "../../components/ui/Button";
 import { StudyBanner } from "../../components/studies/StudyBanner";
+import { bannerAspectCss } from "@/lib/studyBanners";
 import { cacheOfflineForm, getCachedOfflineForm, queueOfflineSubmission, updateOfflineSubmission, getOfflineSubmissions, deleteOfflineSubmission, type OfflineSubmissionStatus } from "@/lib/offlineQueue";
 
 type QuestionOption = {
@@ -334,11 +335,11 @@ export default function PublicFormFillingPage({
         {/* Form Header Card */}
         <div className="rounded-md border bg-card shadow-sm overflow-hidden relative">
           {form.coverImageUrl ? (
-            <div className="relative overflow-hidden bg-muted" style={{ aspectRatio: form.coverImageAspect?.replace(":", " / ") || "16 / 9" }}>
+            <div className="relative w-full max-h-44 sm:max-h-48 overflow-hidden bg-muted" style={{ aspectRatio: bannerAspectCss(form.coverImageAspect) }}>
               <Image src={form.coverImageUrl} alt="Form cover" fill sizes="(max-width: 768px) 100vw, 672px" className="object-cover" unoptimized />
             </div>
           ) : (
-            <StudyBanner theme="canopy" className="h-24 sm:h-32 w-full" />
+            <StudyBanner theme="canopy" className="h-20 sm:h-24 w-full" />
           )}
           <div className="p-6 space-y-3">
             <div className="flex items-center justify-between">

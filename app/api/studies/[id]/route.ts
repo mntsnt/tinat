@@ -11,7 +11,7 @@ import { logActivity } from "@/lib/activityLog";
 import { isTinatFormRecord } from "@/lib/forms/classification";
 import { recordPublicStudyPublication } from "@/lib/platformEmailNotifications";
 import { QuestionType } from "@/generated/prisma/client";
-import { isStudyBannerTheme } from "@/lib/studyBanners";
+import { isStudyBannerTheme, normalizeBannerAspect } from "@/lib/studyBanners";
 
 export async function GET(
   req: Request,
@@ -197,8 +197,8 @@ export async function PATCH(
     } else if (body.coverImageUrl === null) {
       updateData.coverImageUrl = null;
     }
-    if (["16:9", "1:1", "4:3", "3:4"].includes(body.coverImageAspect)) {
-      updateData.coverImageAspect = body.coverImageAspect;
+    if (body.coverImageAspect !== undefined) {
+      updateData.coverImageAspect = normalizeBannerAspect(body.coverImageAspect);
     }
 
     if (body.bannerTheme !== undefined) {

@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import type { QuestionType } from "@/generated/prisma/client";
 import { isTinatFormRecord } from "@/lib/forms/classification";
+import { normalizeBannerAspect } from "@/lib/studyBanners";
 
 export async function GET(
   req: Request,
@@ -166,8 +167,8 @@ export async function PATCH(
     } else if (body.coverImageUrl === null) {
       updateData.coverImageUrl = null;
     }
-    if (["16:9", "1:1", "4:3", "3:4"].includes(body.coverImageAspect)) {
-      updateData.coverImageAspect = body.coverImageAspect;
+    if (body.coverImageAspect !== undefined) {
+      updateData.coverImageAspect = normalizeBannerAspect(body.coverImageAspect);
     }
 
     if (Array.isArray(body.questions)) {

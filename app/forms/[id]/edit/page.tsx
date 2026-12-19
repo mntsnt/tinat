@@ -6,6 +6,7 @@ import { ArrowLeft, Plus, Save, Trash2 } from "lucide-react";
 import { Button, ButtonLink } from "../../../components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
+import { DEFAULT_BANNER_ASPECT, normalizeBannerAspect, type BannerAspectRatio } from "@/lib/studyBanners";
 
 type EditableQuestion = {
   id: string;
@@ -27,7 +28,7 @@ export default function EditFormPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(null);
-  const [coverImageAspect, setCoverImageAspect] = useState<"16:9" | "1:1" | "4:3" | "3:4">("16:9");
+  const [coverImageAspect, setCoverImageAspect] = useState<BannerAspectRatio>(DEFAULT_BANNER_ASPECT);
   const [questions, setQuestions] = useState<EditableQuestion[]>([]);
   const [formStatus, setFormStatus] = useState("DRAFT");
   const [loading, setLoading] = useState(true);
@@ -49,7 +50,7 @@ export default function EditFormPage() {
       setTitle(form.title || "");
       setDescription(form.description || "");
       setCoverImageUrl(form.coverImageUrl || null);
-      setCoverImageAspect(form.coverImageAspect || "16:9");
+      setCoverImageAspect(normalizeBannerAspect(form.coverImageAspect));
       setQuestions((form.questions || []).map((question: any) => ({
         id: question.id,
         text: question.text,

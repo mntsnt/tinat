@@ -25,6 +25,7 @@ import {
 import { Button, ButtonLink } from "../../components/ui/Button";
 import { useConfirm } from "../../components/ui/ConfirmDialog";
 import { ImageUploadField } from "../../components/ui/ImageUploadField";
+import { DEFAULT_BANNER_ASPECT, type BannerAspectRatio } from "@/lib/studyBanners";
 
 type QuestionTypeOption = {
   type: string;
@@ -68,7 +69,7 @@ export default function NewFormPage() {
   const [title, setTitle] = useState("Untitled Form");
   const [description, setDescription] = useState("");
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(null);
-  const [coverImageAspect, setCoverImageAspect] = useState<"16:9" | "1:1" | "4:3" | "3:4">("16:9");
+  const [coverImageAspect, setCoverImageAspect] = useState<BannerAspectRatio>(DEFAULT_BANNER_ASPECT);
   const [questions, setQuestions] = useState<FormQuestion[]>([
     {
       id: "q_1",

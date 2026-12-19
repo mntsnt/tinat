@@ -257,7 +257,7 @@ export default async function StudyDiscoveryPage({
                 className="flex flex-col group hover:border-primary/50 transition-all shadow-sm hover:shadow-md relative overflow-hidden"
               >
                 {study.coverImageUrl ? (
-                  <div className="relative h-24 w-full overflow-hidden bg-muted">
+                  <div className="relative h-20 w-full overflow-hidden bg-muted">
                     <img
                       src={study.coverImageUrl}
                       alt=""
@@ -266,7 +266,7 @@ export default async function StudyDiscoveryPage({
                     />
                   </div>
                 ) : (
-                  <StudyBanner theme={study.bannerTheme} className="h-24" />
+                  <StudyBanner theme={study.bannerTheme} className="h-20" />
                 )}
                 {/* Category Top Banner */}
                 <div className="px-6 pt-5 pb-0 flex items-center justify-between gap-2">

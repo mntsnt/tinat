@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import type { QuestionType } from "@/generated/prisma/client";
 import { TINAT_FORM_WHERE } from "@/lib/forms/classification";
+import { normalizeBannerAspect } from "@/lib/studyBanners";
 
 export async function GET(req: Request) {
   try {
@@ -107,7 +108,7 @@ export async function POST(req: Request) {
           (coverImageUrl.startsWith("data:image/") || coverImageUrl.startsWith("/") || coverImageUrl.startsWith("http"))
             ? coverImageUrl
             : null,
-        coverImageAspect: ["16:9", "1:1", "4:3", "3:4"].includes(coverImageAspect) ? coverImageAspect : "16:9",
+        coverImageAspect: normalizeBannerAspect(coverImageAspect),
         bannerTheme: "canopy",
         status: saveAsDraft ? "DRAFT" : "ACTIVE",
         isPrivate: true,

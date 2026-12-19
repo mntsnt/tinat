@@ -1,10 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ImagePlus, Trash2, Check, Upload } from "lucide-react";
 import { Button } from "./Button";
 import { cn } from "@/lib/utils";
+import {
+  BANNER_ASPECT_OPTIONS,
+  DEFAULT_BANNER_ASPECT,
+  bannerAspectCss,
+  normalizeBannerAspect,
+  type BannerAspectRatio,
+} from "@/lib/studyBanners";
 
 export interface PresetCover {
   id: string;
@@ -79,23 +86,29 @@ export const PRESET_COVER_IMAGES: PresetCover[] = [
 type Props = {
   label: string;
   value?: string | null;
-  aspect?: "16:9" | "1:1" | "4:3" | "3:4";
+  aspect?: BannerAspectRatio;
   showPresets?: boolean;
-  onChange: (value: string | null, aspect: "16:9" | "1:1" | "4:3" | "3:4") => void;
+  onChange: (value: string | null, aspect: BannerAspectRatio) => void;
 };
 
 export function ImageUploadField({
   label,
   value,
-  aspect = "16:9",
+  aspect = DEFAULT_BANNER_ASPECT,
   showPresets = true,
   onChange,
 }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
-  const [selectedAspect, setSelectedAspect] = useState(aspect);
+  const [selectedAspect, setSelectedAspect] = useState<BannerAspectRatio>(() =>
+    normalizeBannerAspect(aspect)
+  );
   const [isPresetsOpen, setIsPresetsOpen] = useState(false);
+
+  useEffect(() => {
+    setSelectedAspect(normalizeBannerAspect(aspect));
+  }, [aspect]);
 
   async function upload(file: File) {
     setError("");
@@ -137,17 +150,18 @@ export function ImageUploadField({
         <select
           value={selectedAspect}
           onChange={(event) => {
-            const next = event.target.value as "16:9" | "1:1" | "4:3" | "3:4";
+            const next = normalizeBannerAspect(event.target.value);
             setSelectedAspect(next);
             onChange(value || null, next);
           }}
           className="rounded-md border border-border bg-background px-2 py-1 text-xs"
           aria-label={`${label} aspect ratio`}
         >
-          <option value="16:9">16:9 Wide banner</option>
-          <option value="1:1">1:1 Square</option>
-          <option value="4:3">4:3 Landscape</option>
-          <option value="3:4">3:4 Portrait</option>
+          {BANNER_ASPECT_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
         </select>
       </div>
 
@@ -155,8 +169,8 @@ export function ImageUploadField({
       {value ? (
         <div className="space-y-2">
           <div
-            className="relative overflow-hidden rounded-md border border-border bg-muted shadow-xs"
-            style={{ aspectRatio: selectedAspect.replace(":", " / ") }}
+            className="relative w-full max-h-48 overflow-hidden rounded-md border border-border bg-muted shadow-xs"
+            style={{ aspectRatio: bannerAspectCss(selectedAspect) }}
           >
             <Image
               src={value}
@@ -274,7 +288,7 @@ export function ImageUploadField({
                       : "border-border hover:border-foreground/40 hover:shadow-xs"
                   )}
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                  <div className="relative aspect-video w-full overflow-hidden bg-muted">
                     <img
                       src={preset.url}
                       alt={preset.title}

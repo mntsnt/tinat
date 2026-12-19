@@ -28,6 +28,7 @@ import { Badge } from "../../../components/ui/Badge";
 import { Input } from "../../../components/ui/Input";
 import { StudyDeleteButton } from "../../../components/StudyDeleteButton";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
+import { normalizeBannerAspect, type BannerAspectRatio } from "@/lib/studyBanners";
 import {
   StudyEthicsComplianceModal,
   type ResearcherPolicyKey,
@@ -49,7 +50,7 @@ interface StudySettingsTabProps {
     responsesCount: number;
     isPrivate?: boolean;
     coverImageUrl?: string | null;
-    coverImageAspect?: "16:9" | "1:1" | "4:3" | "3:4";
+    coverImageAspect?: BannerAspectRatio;
   };
 }
 
@@ -85,7 +86,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
   );
   const [isPrivate, setIsPrivate] = useState(Boolean(study.isPrivate));
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(study.coverImageUrl || null);
-  const [coverImageAspect, setCoverImageAspect] = useState<"16:9" | "1:1" | "4:3" | "3:4">(study.coverImageAspect || "16:9");
+  const [coverImageAspect, setCoverImageAspect] = useState<BannerAspectRatio>(normalizeBannerAspect(study.coverImageAspect));
   const [participants, setParticipants] = useState<any[]>([]);
   const [loadingParticipants, setLoadingParticipants] = useState(false);
   const [newParticipantInput, setNewParticipantInput] = useState("");

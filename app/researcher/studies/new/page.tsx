@@ -34,7 +34,13 @@ import {
   Banknote,
   Lock,
 } from "lucide-react";
-import { STUDY_BANNERS, type StudyBannerTheme } from "@/lib/studyBanners";
+import {
+  DEFAULT_BANNER_ASPECT,
+  STUDY_BANNERS,
+  normalizeBannerAspect,
+  type BannerAspectRatio,
+  type StudyBannerTheme,
+} from "@/lib/studyBanners";
 import { StudyBanner as StudyBannerPreview } from "../../../components/studies/StudyBanner";
 import { StudyDeleteButton } from "../../../components/StudyDeleteButton";
 import { calculateStudyRewardCredits } from "@/lib/credits/studyRewards";
@@ -116,7 +122,7 @@ function CreateStudyForm() {
   const [estimatedMinutes, setEstimatedMinutes] = useState(5);
   const [bannerTheme, setBannerTheme] = useState<StudyBannerTheme>("canopy");
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(null);
-  const [coverImageAspect, setCoverImageAspect] = useState<"16:9" | "1:1" | "4:3" | "3:4">("16:9");
+  const [coverImageAspect, setCoverImageAspect] = useState<BannerAspectRatio>(DEFAULT_BANNER_ASPECT);
 
   const [participantTarget, setParticipantTarget] = useState(25);
   const [showSampleSizeHelper, setShowSampleSizeHelper] = useState(false);
@@ -242,9 +248,7 @@ function CreateStudyForm() {
         setEstimatedMinutes(Number(study.estimatedMinutes) || 5);
         setBannerTheme(study.bannerTheme as StudyBannerTheme);
         setCoverImageUrl(study.coverImageUrl || null);
-        if (["16:9", "1:1", "4:3", "3:4"].includes(study.coverImageAspect)) {
-          setCoverImageAspect(study.coverImageAspect);
-        }
+        setCoverImageAspect(normalizeBannerAspect(study.coverImageAspect));
         const savedCategory = HEALTH_CATEGORIES.find((value) => value === study.category);
         if (savedCategory) setCategory(savedCategory);
         setParticipantTarget(Number(study.participantTarget) || 0);

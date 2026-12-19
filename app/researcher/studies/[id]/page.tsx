@@ -22,6 +22,7 @@ import { DashboardNotificationBell } from "../../../components/layout/DashboardN
 import { StudyDetailSidebar } from "./StudyDetailSidebar";
 import { isTinatFormRecord } from "@/lib/forms/classification";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
+import { normalizeBannerAspect } from "@/lib/studyBanners";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -944,9 +945,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
               responsesCount: totalResponses,
               isPrivate: Boolean(study.isPrivate),
               coverImageUrl: study.coverImageUrl,
-              coverImageAspect: ["16:9", "1:1", "4:3", "3:4"].includes(study.coverImageAspect)
-                ? study.coverImageAspect as "16:9" | "1:1" | "4:3" | "3:4"
-                : "16:9",
+              coverImageAspect: normalizeBannerAspect(study.coverImageAspect),
             }}
           />
         </div>

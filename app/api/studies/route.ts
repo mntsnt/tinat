@@ -3,7 +3,7 @@ import { requireUser, requireRole } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { CollectorPayType, QuestionType } from "@/generated/prisma/client";
 import { logActivity } from "@/lib/activityLog";
-import { isStudyBannerTheme } from "@/lib/studyBanners";
+import { isStudyBannerTheme, normalizeBannerAspect } from "@/lib/studyBanners";
 import { checkResearcherAgreements } from "@/lib/governance/policies";
 import { calculateCollectorBudgetCents } from "@/lib/payments/collectorCompensation";
 import { calculateStudyRewardCredits } from "@/lib/credits/studyRewards";
@@ -544,7 +544,7 @@ export async function POST(request: Request) {
           (coverImageUrl.startsWith("data:image/") || coverImageUrl.startsWith("/") || coverImageUrl.startsWith("http"))
             ? coverImageUrl
             : null,
-        coverImageAspect: ["16:9", "1:1", "4:3", "3:4"].includes(coverImageAspect) ? coverImageAspect : "16:9",
+        coverImageAspect: normalizeBannerAspect(coverImageAspect),
         description:
           typeof description === "string" && description.trim()
             ? description.trim()
