@@ -564,7 +564,7 @@ export default function AIChatPage() {
               return (
                 <div
                   key={conversation.id}
-                  className={`group relative flex items-center rounded-lg transition-colors ${
+                  className={`group flex items-center gap-1 rounded-lg pr-1.5 transition-colors ${
                     isActive
                       ? "bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 font-medium"
                       : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
@@ -573,17 +573,17 @@ export default function AIChatPage() {
                   <button
                     onClick={() => void openConversation(conversation.id)}
                     disabled={isBusy}
-                    className="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 text-left"
+                    className="flex min-w-0 flex-1 items-center gap-2 py-2 pl-2.5 pr-1 text-left"
                   >
                     <MessageSquare
                       className={`h-3.5 w-3.5 shrink-0 ${
                         isActive ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground/70"
                       }`}
                     />
-                    <span className="truncate text-xs flex-1">
+                    <span className="min-w-0 flex-1 truncate text-xs">
                       {displayTitle(conversation.title)}
                     </span>
-                    <span className="text-[10px] text-muted-foreground shrink-0 font-normal">
+                    <span className="shrink-0 text-[10px] text-muted-foreground font-normal">
                       {formatChatDate(conversation.updatedAt)}
                     </span>
                   </button>
@@ -596,9 +596,9 @@ export default function AIChatPage() {
                       e.stopPropagation();
                       setDeletingConversationId(conversation.id);
                     }}
-                    className="absolute right-1.5 opacity-0 group-hover:opacity-100 p-1 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded transition-all"
+                    className="shrink-0 rounded p-1 text-muted-foreground/70 opacity-80 transition-colors hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100"
                   >
-                    <Trash2 className="h-3 w-3" />
+                    <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               );
