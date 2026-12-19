@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { getAcademyAccess } from "@/lib/academy/access";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { getLessonBySlug, getModuleBySlug } from "@/lib/academy/content";
 import { FEATURES } from "@/lib/config/features";
@@ -19,9 +19,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export async function POST(request: Request) {
-  const session = await getSession();
+  const { session, user } = await getAcademyAccess();
   if (!session?.userId) {
     return NextResponse.json({ error: "Sign in to use the Academy AI assistant." }, { status: 401 });
+  }
+  if (!user || !user.isVerified) {
+    return NextResponse.json({ error: "Verified account required to use the Academy AI assistant." }, { status: 403 });
   }
 
   const rateCheck = checkRateLimit(request, "CHAT", session.userId);

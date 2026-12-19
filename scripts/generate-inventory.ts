@@ -153,7 +153,7 @@ function findApiHandlers(): ApiHandlerInfo[] {
           roles = "PROJECT_MEMBER (ROLE_CHECKED)";
         } else if (content.includes("requireUser")) {
           roles = "AUTHENTICATED_USER";
-        } else if (content.includes("getSession") || content.includes("getCurrentUser")) {
+        } else if (content.includes("getSession") || content.includes("getCurrentUser") || content.includes("getAcademyAccess")) {
           roles = "SESSION_CHECKED";
         } else if (content.includes("CRON_SECRET") && content.includes("timingSafeEqual")) {
           roles = "CRON_SECRET (BEARER TOKEN)";

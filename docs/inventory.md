@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-19T07:01:44.631Z<br />
+**Generated At:** 2026-12-19T07:45:01.177Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -231,10 +231,10 @@
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
 | `/api/academy/ai` | `POST` | `SESSION_CHECKED` | `app/api/academy/ai/route.ts` |
-| `/api/academy/notes` | `GET` `POST` | `PUBLIC / UNGUARDED` | `app/api/academy/notes/route.ts` |
-| `/api/academy/progress` | `GET` `POST` | `PUBLIC / UNGUARDED` | `app/api/academy/progress/route.ts` |
-| `/api/academy/progress/toggle` | `POST` | `PUBLIC / UNGUARDED` | `app/api/academy/progress/toggle/route.ts` |
-| `/api/academy/quiz/grade` | `POST` | `PUBLIC / UNGUARDED` | `app/api/academy/quiz/grade/route.ts` |
+| `/api/academy/notes` | `GET` `POST` | `SESSION_CHECKED` | `app/api/academy/notes/route.ts` |
+| `/api/academy/progress` | `GET` `POST` | `SESSION_CHECKED` | `app/api/academy/progress/route.ts` |
+| `/api/academy/progress/toggle` | `POST` | `SESSION_CHECKED` | `app/api/academy/progress/toggle/route.ts` |
+| `/api/academy/quiz/grade` | `POST` | `SESSION_CHECKED` | `app/api/academy/quiz/grade/route.ts` |
 | `/api/admin/ai/chat` | `GET` `POST` `DELETE` | `SESSION_CHECKED` | `app/api/admin/ai/chat/route.ts` |
 | `/api/admin/ai/summary` | `GET` | `SESSION_CHECKED` | `app/api/admin/ai/summary/route.ts` |
 | `/api/admin/chat/members` | `GET` | `[ADMIN]` | `app/api/admin/chat/members/route.ts` |

@@ -21,6 +21,7 @@ interface LessonReaderContainerProps {
   prevLesson?: Lesson;
   nextLesson?: Lesson;
   nextModule?: AcademyModule;
+  isAuthenticated?: boolean;
 }
 
 export function LessonReaderContainer({
@@ -29,6 +30,7 @@ export function LessonReaderContainer({
   prevLesson,
   nextLesson,
   nextModule,
+  isAuthenticated = false,
 }: LessonReaderContainerProps) {
   const router = useRouter();
   const [isNotesOpen, setIsNotesOpen] = useState(false);
@@ -58,17 +60,21 @@ export function LessonReaderContainer({
       <AcademyHeader
         moduleNumber={module.number}
         moduleSlug={module.slug}
+        lessonSlug={lesson.slug}
         lessonTitle={lesson.title}
+        isAuthenticated={isAuthenticated}
         onNotesToggle={() => {
+          if (!isAuthenticated) return;
           setIsNotesOpen(!isNotesOpen);
           setIsAiOpen(false);
         }}
-        isNotesOpen={isNotesOpen}
+        isNotesOpen={isAuthenticated && isNotesOpen}
         onAiToggle={() => {
+          if (!isAuthenticated) return;
           setIsAiOpen(!isAiOpen);
           setIsNotesOpen(false);
         }}
-        isAiOpen={isAiOpen}
+        isAiOpen={isAuthenticated && isAiOpen}
       />
 
       <div className="flex w-full flex-1">
@@ -221,20 +227,24 @@ export function LessonReaderContainer({
         <TableOfContents sections={lesson.sections} readingTimeMinutes={lesson.readingTimeMinutes} />
       </div>
 
-      <LessonNotes
-        lessonSlug={lesson.slug}
-        isOpen={isNotesOpen}
-        onClose={() => setIsNotesOpen(false)}
-      />
-      <AcademyAIAssistant
-        key={`${module.slug}:${lesson.slug}`}
-        moduleSlug={module.slug}
-        moduleTitle={module.title}
-        lessonSlug={lesson.slug}
-        lessonTitle={lesson.title}
-        isOpen={isAiOpen}
-        onClose={() => setIsAiOpen(false)}
-      />
+      {isAuthenticated && (
+        <>
+          <LessonNotes
+            lessonSlug={lesson.slug}
+            isOpen={isNotesOpen}
+            onClose={() => setIsNotesOpen(false)}
+          />
+          <AcademyAIAssistant
+            key={`${module.slug}:${lesson.slug}`}
+            moduleSlug={module.slug}
+            moduleTitle={module.title}
+            lessonSlug={lesson.slug}
+            lessonTitle={lesson.title}
+            isOpen={isAiOpen}
+            onClose={() => setIsAiOpen(false)}
+          />
+        </>
+      )}
     </div>
   );
 }

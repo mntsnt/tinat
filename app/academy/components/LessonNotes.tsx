@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, Save, Check } from "lucide-react";
+import { X, Save, Check, LoaderCircle } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 
 export function LessonNotes({
@@ -14,17 +14,69 @@ export function LessonNotes({
   onClose: () => void;
 }) {
   const [content, setContent] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const savedNotes = localStorage.getItem(`tinat_academy_note_${lessonSlug}`) || "";
-    setContent(savedNotes);
-  }, [lessonSlug]);
+    if (!isOpen) return;
 
-  const handleSave = () => {
-    localStorage.setItem(`tinat_academy_note_${lessonSlug}`, content);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+
+    fetch(`/api/academy/notes?lessonSlug=${encodeURIComponent(lessonSlug)}`)
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(typeof data.error === "string" ? data.error : "Failed to load note");
+        }
+        return data;
+      })
+      .then((data) => {
+        if (cancelled) return;
+        const serverNote = typeof data?.note?.content === "string" ? data.note.content : null;
+        const localFallback = localStorage.getItem(`tinat_academy_note_${lessonSlug}`) || "";
+        setContent(serverNote !== null ? serverNote : localFallback);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setError(err instanceof Error ? err.message : "Could not load saved notes.");
+        setContent(localStorage.getItem(`tinat_academy_note_${lessonSlug}`) || "");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, lessonSlug]);
+
+  const handleSave = async () => {
+    if (saving) return;
+    setSaving(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/academy/notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lessonSlug, content }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(typeof data.error === "string" ? data.error : "Failed to save note");
+      }
+      localStorage.setItem(`tinat_academy_note_${lessonSlug}`, content);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to save note");
+    } finally {
+      setSaving(false);
+    }
   };
 
   if (!isOpen) return null;
@@ -35,7 +87,7 @@ export function LessonNotes({
         <div className="flex items-center justify-between border-b border-border pb-3 mb-4">
           <div>
             <h4 className="text-sm font-bold text-foreground m-0">Personal Study Notes</h4>
-            <span className="text-[10px] text-muted-foreground">Saved automatically to your device</span>
+            <span className="text-[10px] text-muted-foreground">Saved to your Tinat account</span>
           </div>
           <button
             type="button"
@@ -46,12 +98,28 @@ export function LessonNotes({
           </button>
         </div>
 
-        <textarea
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-          placeholder="Jot down key takeaways, questions for your mentor, or research ideas..."
-          className="h-96 w-full resize-none rounded-md border border-input bg-background p-3.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-ring"
-        />
+        {loading ? (
+          <div className="flex h-96 items-center justify-center rounded-md border border-border bg-muted/10 text-xs text-muted-foreground gap-2">
+            <LoaderCircle className="h-4 w-4 animate-spin" />
+            <span>Loading your notes...</span>
+          </div>
+        ) : (
+          <textarea
+            value={content}
+            onChange={(e) => {
+              setContent(e.target.value);
+              setSaved(false);
+            }}
+            placeholder="Jot down key takeaways, questions for your mentor, or research ideas..."
+            className="h-96 w-full resize-none rounded-md border border-input bg-background p-3.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-ring"
+          />
+        )}
+
+        {error && (
+          <p className="mt-2 text-xs text-destructive" role="alert">
+            {error}
+          </p>
+        )}
       </div>
 
       <div className="pt-4 border-t border-border flex items-center justify-between">
@@ -60,12 +128,15 @@ export function LessonNotes({
             <span className="flex items-center gap-1 font-medium text-foreground">
               <Check className="h-3 w-3" /> Saved
             </span>
+          ) : saving ? (
+            "Saving..."
           ) : (
-            "Unsaved edits"
+            "Ready to save"
           )}
         </span>
-        <Button size="sm" onClick={handleSave} className="gap-1.5">
-          <Save className="h-3.5 w-3.5" /> Save Note
+        <Button size="sm" onClick={handleSave} disabled={loading || saving} className="gap-1.5">
+          {saving ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
+          {saving ? "Saving..." : "Save Note"}
         </Button>
       </div>
     </aside>
