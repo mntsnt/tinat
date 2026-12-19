@@ -1966,6 +1966,14 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     researcher_other: [403, 404],
     collector: [403],
     admin: [200, 403, 404, 500]
+  },
+  "GET /api/status": {
+    anonymous: [200, 503],
+    participant: [200, 503],
+    researcher_owner: [200, 503],
+    researcher_other: [200, 503],
+    collector: [200, 503],
+    admin: [200, 503]
   }
 };
 

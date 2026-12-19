@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-19T07:45:01.177Z<br />
+**Generated At:** 2026-12-19T11:04:10.332Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -152,7 +152,7 @@
 
 ---
 
-## 3. Web Application Page Routes (67 Pages)
+## 3. Web Application Page Routes (68 Pages)
 
 | Page Route | Relative Path |
 | :--- | :--- |
@@ -220,13 +220,14 @@
 | `/researcher/studies/[id]` | `app/researcher/studies/[id]/page.tsx` |
 | `/researcher/studies/new` | `app/researcher/studies/new/page.tsx` |
 | `/reset-password` | `app/reset-password/page.tsx` |
+| `/status` | `app/status/page.tsx` |
 | `/terms` | `app/terms/page.tsx` |
 | `/transparency` | `app/transparency/page.tsx` |
 | `/verify-email` | `app/verify-email/page.tsx` |
 
 ---
 
-## 4. API Route Handlers (159 Handlers)
+## 4. API Route Handlers (160 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -354,6 +355,7 @@
 | `/api/projects/invite/[token]` | `GET` `POST` | `SESSION_CHECKED` | `app/api/projects/invite/[token]/route.ts` |
 | `/api/reports` | `POST` | `SESSION_CHECKED` | `app/api/reports/route.ts` |
 | `/api/research-images` | `POST` | `AUTHENTICATED_USER` | `app/api/research-images/route.ts` |
+| `/api/status` | `GET` | `PUBLIC / UNGUARDED` | `app/api/status/route.ts` |
 | `/api/studies` | `GET` `POST` | `[RESEARCHER]` | `app/api/studies/route.ts` |
 | `/api/studies/[id]` | `GET` `PATCH` `DELETE` | `RESEARCHER (OWNER) | ADMIN; DELETE: designated admin` | `app/api/studies/[id]/route.ts` |
 | `/api/studies/[id]/applications` | `GET` | `SESSION_CHECKED` | `app/api/studies/[id]/applications/route.ts` |

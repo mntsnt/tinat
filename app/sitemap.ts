@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/academy", priority: 0.9, changeFrequency: "weekly" },
     { path: "/ask", priority: 0.9, changeFrequency: "weekly" },
     { path: "/transparency", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/status", priority: 0.6, changeFrequency: "weekly" },
     { path: "/register", priority: 0.8, changeFrequency: "monthly" },
     { path: "/academy/capstone", priority: 0.8, changeFrequency: "monthly" },
     { path: "/login", priority: 0.7, changeFrequency: "monthly" },
