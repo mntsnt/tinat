@@ -28,7 +28,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ sessio
     });
 
     return NextResponse.json({ session: updatedSession });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Internal Error" }, { status: 500 });
   }
 }

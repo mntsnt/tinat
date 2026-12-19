@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { useEffect, useState, use, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Button, ButtonLink } from "../../../components/ui/Button";
 import {
@@ -26,11 +26,7 @@ export default function ProjectInvitePage({
   const [acting, setActing] = useState(false);
   const [actionDone, setActionDone] = useState<"ACCEPTED" | "DECLINED" | null>(null);
 
-  useEffect(() => {
-    fetchInvite();
-  }, [token]);
-
-  async function fetchInvite() {
+  const fetchInvite = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -45,7 +41,11 @@ export default function ProjectInvitePage({
     } finally {
       setLoading(false);
     }
-  }
+  }, [token]);
+
+  useEffect(() => {
+    fetchInvite();
+  }, [fetchInvite]);
 
   async function handleAction(action: "ACCEPT" | "DECLINE") {
     setActing(true);
@@ -60,7 +60,7 @@ export default function ProjectInvitePage({
 
       if (!res.ok) {
         if (res.status === 401) {
-          window.location.href = `/login?redirect=/projects/invite/${token}`;
+          router.push(`/login?redirect=/projects/invite/${token}`);
           return;
         }
         throw new Error(data.error || "Failed to process invitation");

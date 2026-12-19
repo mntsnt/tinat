@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useTransition } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { TinatLogo } from "../../components/ui/TinatLogo";
@@ -18,8 +18,6 @@ import {
   LoaderCircle,
   Filter,
   ArrowUpDown,
-  Share2,
-  FolderPlus,
   ChevronDown,
   ChevronUp,
   AlertCircle,
@@ -29,11 +27,7 @@ import {
   ListChecks,
   Globe,
   ArrowRight,
-  CheckCheck,
-  Layers,
 } from "lucide-react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { ArtifactRenderer } from "@/app/ai/components/ArtifactRenderer";
 import { AIRequestProgress } from "@/app/components/ui/AIRequestProgress";
 import {
@@ -75,77 +69,6 @@ const QUICK_TOPICS = [
   "Vaccine hesitancy survey",
   "Socioeconomic demographic indicators",
 ];
-
-const markdownComponents = {
-  h1: ({ children, ...props }: any) => (
-    <h2 className="text-base font-bold text-foreground mt-4 mb-2 pb-1.5 border-b border-border flex items-center gap-2" {...props}>
-      {children}
-    </h2>
-  ),
-  h2: ({ children, ...props }: any) => (
-    <h3 className="text-sm font-bold text-purple-700 dark:text-purple-300 mt-4 mb-2 flex items-center gap-1.5" {...props}>
-      {children}
-    </h3>
-  ),
-  h3: ({ children, ...props }: any) => (
-    <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mt-3 mb-1" {...props}>
-      {children}
-    </h4>
-  ),
-  p: ({ children, ...props }: any) => (
-    <p className="text-xs text-foreground/90 leading-relaxed mb-3 last:mb-0" {...props}>
-      {children}
-    </p>
-  ),
-  ul: ({ children, ...props }: any) => (
-    <ul className="space-y-1.5 text-xs text-foreground/90 mb-3 pl-4 list-disc marker:text-purple-500" {...props}>
-      {children}
-    </ul>
-  ),
-  ol: ({ children, ...props }: any) => (
-    <ol className="space-y-1.5 text-xs text-foreground/90 mb-3 pl-4 list-decimal marker:text-purple-500 font-medium" {...props}>
-      {children}
-    </ol>
-  ),
-  li: ({ children, ...props }: any) => (
-    <li className="leading-relaxed font-normal" {...props}>
-      {children}
-    </li>
-  ),
-  blockquote: ({ children, ...props }: any) => (
-    <blockquote className="border-l-4 border-purple-500 bg-purple-500/5 px-3.5 py-2.5 rounded-r-xl italic text-xs text-foreground/90 my-3" {...props}>
-      {children}
-    </blockquote>
-  ),
-  code: ({ children, ...props }: any) => (
-    <code className="px-1.5 py-0.5 rounded-md bg-muted font-mono text-[11px] text-purple-700 dark:text-purple-300 border border-border" {...props}>
-      {children}
-    </code>
-  ),
-  strong: ({ children, ...props }: any) => (
-    <strong className="font-semibold text-foreground" {...props}>
-      {children}
-    </strong>
-  ),
-  table: ({ children, ...props }: any) => (
-    <div className="overflow-x-auto my-3 rounded-md border border-border">
-      <table className="min-w-full divide-y divide-border text-xs" {...props}>
-        {children}
-      </table>
-    </div>
-  ),
-  th: ({ children, ...props }: any) => (
-    <th className="bg-muted/80 px-3 py-2 text-left text-[11px] font-semibold text-foreground" {...props}>
-      {children}
-    </th>
-  ),
-  td: ({ children, ...props }: any) => (
-    <td className="px-3 py-2 border-t border-border/50 text-foreground/90 text-xs" {...props}>
-      {children}
-    </td>
-  ),
-  hr: () => <hr className="my-3 border-border" />,
-};
 
 export default function ResearcherLiteraturePage() {
   const router = useRouter();
@@ -202,14 +125,7 @@ export default function ResearcherLiteraturePage() {
       .catch(() => {});
   }, []);
 
-  // Load initial saved literature or default search
-  useEffect(() => {
-    loadSavedReferences();
-    // Run an initial search for health/survey research
-    void executeSearch(0, "health survey data", "");
-  }, []);
-
-  async function loadSavedReferences() {
+  const loadSavedReferences = useCallback(async () => {
     setIsLoadingSaved(true);
     try {
       const res = await fetch("/api/literature?saved=true");
@@ -222,25 +138,30 @@ export default function ResearcherLiteraturePage() {
     } finally {
       setIsLoadingSaved(false);
     }
-  }
+  }, []);
 
-  async function executeSearch(
-    pageToFetch = 0,
-    overrideQuery?: string,
-    overrideCategory?: string,
-    overrideSource?: LiteratureSource
-  ) {
-    const q = overrideQuery !== undefined ? overrideQuery : query;
-    const cat = overrideCategory !== undefined ? overrideCategory : category;
-    const activeSource = overrideSource !== undefined ? overrideSource : source;
-
+  const runSearchQuery = useCallback(async ({
+    pageToFetch,
+    q,
+    cat,
+    activeSource,
+    activeSortBy,
+    activeSortOrder,
+  }: {
+    pageToFetch: number;
+    q: string;
+    cat: string;
+    activeSource: LiteratureSource;
+    activeSortBy: "relevance" | "submittedDate";
+    activeSortOrder: "descending" | "ascending";
+  }) => {
     setIsLoading(true);
     setError(null);
     try {
       const params = new URLSearchParams({
         page: String(pageToFetch),
-        sortBy,
-        sortOrder,
+        sortBy: activeSortBy,
+        sortOrder: activeSortOrder,
         source: activeSource,
       });
       if (q.trim()) params.set("q", q.trim());
@@ -262,6 +183,39 @@ export default function ResearcherLiteraturePage() {
     } finally {
       setIsLoading(false);
     }
+  }, []);
+
+  // Load initial saved literature or default search
+  useEffect(() => {
+    loadSavedReferences();
+    // Run an initial search for health/survey research
+    void runSearchQuery({
+      pageToFetch: 0,
+      q: "health survey data",
+      cat: "",
+      activeSource: "scholarxiv",
+      activeSortBy: "relevance",
+      activeSortOrder: "descending",
+    });
+  }, [loadSavedReferences, runSearchQuery]);
+
+  async function executeSearch(
+    pageToFetch = 0,
+    overrideQuery?: string,
+    overrideCategory?: string,
+    overrideSource?: LiteratureSource
+  ) {
+    const q = overrideQuery !== undefined ? overrideQuery : query;
+    const cat = overrideCategory !== undefined ? overrideCategory : category;
+    const activeSource = overrideSource !== undefined ? overrideSource : source;
+    await runSearchQuery({
+      pageToFetch,
+      q,
+      cat,
+      activeSource,
+      activeSortBy: sortBy,
+      activeSortOrder: sortOrder,
+    });
   }
 
   async function handleSaveToProject(paper: ScholarXivPaper, projectId: string) {

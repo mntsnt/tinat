@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/authGuard";
-import { jsonError } from "@/lib/validation";
 import { prisma } from "@/lib/prisma";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 

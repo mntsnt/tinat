@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/authGuard";
-import { jsonError } from "@/lib/validation";
 import { executeBalancedReward } from "@/lib/ledger";
 import { getOrCreateParticipantLink } from "@/lib/identity/linkService";
 import { notifyResearcherStudyProgress } from "@/lib/platformEmailNotifications";

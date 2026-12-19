@@ -4,19 +4,18 @@ import { getSession } from "../../../../lib/auth";
 import { prisma } from "../../../../lib/prisma";
 import FundStudyButton from "../../../components/FundStudyButton";
 import PublishUnfundedButton from "../../../components/PublishUnfundedButton";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "../../../components/ui/Card";
+import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { Badge } from "../../../components/ui/Badge";
-import { Button, ButtonLink, getButtonClasses } from "../../../components/ui/Button";
+import { ButtonLink, getButtonClasses } from "../../../components/ui/Button";
 import { AIAnalysisTab } from "./AIAnalysisTab";
 import { StudyCollectorsTab } from "./StudyCollectorsTab";
 import { DataVisualizationStudio } from "./DataVisualizationStudio";
-import { StudyEngagement } from "./StudyEngagement";
 import { StudyShareLink } from "./StudyShareLink";
 import { StudySettingsTab } from "./StudySettingsTab";
 import { StudyCalculatorsTab } from "./StudyCalculatorsTab";
 import { PrintableQuestionnaireButton } from "./PrintableQuestionnaireButton";
-import { Star, Paperclip, ArrowLeft, BarChart3 } from "lucide-react";
-import { TinatLogo } from "../../../components/ui/TinatLogo";
+import { StudyCustomExportModal } from "../../../components/studies/StudyCustomExportModal";
+import { Star, Paperclip, BarChart3 } from "lucide-react";
 import { ThemeToggle } from "../../../components/ThemeToggle";
 import { DashboardNotificationBell } from "../../../components/layout/DashboardNotificationBell";
 import { StudyDetailSidebar } from "./StudyDetailSidebar";
@@ -97,7 +96,6 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
 
   const totalResponses = activeStudy.responses.length;
   const totalComments = activeStudy.comments.reduce((total, comment) => total + 1 + comment.replies.length, 0);
-  const currentUserLiked = activeStudy.likes.some((like) => like.userId === session.userId);
   const fieldCollectedResponses = activeStudy.responses.filter(r => r.collectionMethod === "FIELD_COLLECTED").length;
   const selfResponses = totalResponses - fieldCollectedResponses;
 
@@ -110,7 +108,6 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
       return acc;
     }, {} as Record<string, number>);
 
-  const remainingCredits = Math.max(0, study.budgetCredits - study.creditsPaid);
   const participantTargetReached = study.participantTarget > 0 && totalResponses >= study.participantTarget;
   const fundingComplete = study.budgetCredits > 0 && study.creditsPaid >= study.budgetCredits;
 
@@ -325,6 +322,25 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
             >
               Visualize in Python
             </Link>
+            <StudyCustomExportModal
+              studyId={study.id}
+              studyTitle={study.title}
+              questions={study.questions.map((q) => ({
+                id: q.id,
+                text: q.text,
+                type: q.type,
+              }))}
+              responses={study.responses.map((r) => ({
+                id: r.id,
+                respondentCode: r.respondentCode,
+                submittedAt: r.submittedAt.toISOString(),
+                answers: r.answers.map((a) => ({
+                  questionId: a.questionId,
+                  textValue: a.textValue,
+                  numberValue: a.numberValue,
+                })),
+              }))}
+            />
             <PrintableQuestionnaireButton
               studyTitle={study.title}
               studyCategory={study.category}

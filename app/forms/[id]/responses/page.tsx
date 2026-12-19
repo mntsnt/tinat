@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { useEffect, useState, use, useCallback } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -9,14 +9,12 @@ import {
   Download,
   Copy,
   Check,
-  ExternalLink,
   Users,
   BarChart3,
   List,
   PauseCircle,
   PlayCircle,
   Search,
-  HelpCircle,
   QrCode,
 } from "lucide-react";
 import { Button, ButtonLink } from "../../../components/ui/Button";
@@ -74,11 +72,7 @@ export default function FormResponsesPage({
   const [search, setSearch] = useState("");
   const [qrOpen, setQrOpen] = useState(false);
 
-  useEffect(() => {
-    fetchData();
-  }, [formId]);
-
-  async function fetchData() {
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       const res = await fetch(`/api/forms/${formId}/responses`);
@@ -93,7 +87,11 @@ export default function FormResponsesPage({
     } finally {
       setLoading(false);
     }
-  }
+  }, [formId]);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
 
   function handleCopyShareLink() {
     const origin = typeof window !== "undefined" ? window.location.origin : "";

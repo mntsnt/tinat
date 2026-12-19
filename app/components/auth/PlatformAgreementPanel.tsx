@@ -1,17 +1,12 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import {
-  TERMS_OF_USE_SECTIONS,
-  PRIVACY_NOTICE_SECTIONS,
-  DATA_USE_SUMMARY_SECTIONS,
   PLATFORM_DOCUMENT_VERSIONS,
   getPlatformDocumentPayload,
 } from "@/lib/legal/platformDocuments";
 import {
   FileText,
-  Shield,
-  HelpCircle,
   AlertCircle,
   CheckCircle2,
   ArrowDown,

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { ShieldCheck, ShieldAlert, CheckCircle, XCircle } from "lucide-react";
 import { useConfirm } from "@/app/components/ui/ConfirmDialog";
+import { Button } from "@/app/components/ui/Button";
 
 type VerificationStatus = "UNVERIFIED" | "PENDING" | "VERIFIED" | "REJECTED" | "SUSPENDED";
 
@@ -22,6 +23,9 @@ export default function AdminVerificationsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<"PENDING" | "VERIFIED" | "REJECTED" | "SUSPENDED">("PENDING");
   const [error, setError] = useState("");
+  const [rejectTarget, setRejectTarget] = useState<Verification | null>(null);
+  const [rejectionReason, setRejectionReason] = useState("");
+  const [rejectSubmitting, setRejectSubmitting] = useState(false);
 
   const fetchVerifications = useCallback(async () => {
     try {
@@ -101,13 +105,13 @@ export default function AdminVerificationsPage() {
           </button>
         </div>
       ) : verifications.length === 0 ? (
-        <div className="py-12 text-center text-muted-foreground bg-muted/50 rounded-lg border border-dashed border-border">
+        <div className="py-12 text-center text-muted-foreground bg-muted/50 rounded-md border border-dashed border-border">
           No {activeTab.toLowerCase()} requests found.
         </div>
       ) : (
         <div className="space-y-4">
           {verifications.map((v) => (
-            <div key={v.id} className="bg-card border border-border rounded-lg p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div key={v.id} className="bg-card border border-border rounded-md p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="mb-2 flex flex-wrap items-center gap-2 sm:gap-3">
                   <h3 className="min-w-0 break-words text-base font-bold text-foreground sm:text-lg">{v.user.name}</h3>
@@ -131,18 +135,20 @@ export default function AdminVerificationsPage() {
               
               {activeTab === "PENDING" && (
                 <div className="flex gap-2 shrink-0">
-                  <button 
+                  <button
+                    type="button"
                     onClick={() => handleUpdateStatus(v.id, "VERIFIED")}
-                    className="flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-4 py-2 rounded-md hover:bg-emerald-100 transition text-sm font-medium"
+                    className="flex items-center gap-1 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 px-3.5 py-2 rounded-sm hover:bg-emerald-500/20 transition text-xs font-semibold"
                   >
                     <CheckCircle className="w-4 h-4" /> Approve
                   </button>
-                  <button 
-                    onClick={async () => {
-                      const reason = prompt("Enter rejection reason (optional):");
-                      if (reason !== null) handleUpdateStatus(v.id, "REJECTED", reason);
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRejectTarget(v);
+                      setRejectionReason("");
                     }}
-                    className="flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200 px-4 py-2 rounded-md hover:bg-rose-100 transition text-sm font-medium"
+                    className="flex items-center gap-1 bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30 px-3.5 py-2 rounded-sm hover:bg-rose-500/20 transition text-xs font-semibold"
                   >
                     <XCircle className="w-4 h-4" /> Reject
                   </button>
@@ -150,7 +156,8 @@ export default function AdminVerificationsPage() {
               )}
               {activeTab === "VERIFIED" && (
                 <div className="flex gap-2 shrink-0">
-                   <button 
+                  <button
+                    type="button"
                     onClick={async () => {
                       const ok = await confirm({
                         title: "Suspend Verification",
@@ -160,7 +167,7 @@ export default function AdminVerificationsPage() {
                       });
                       if (ok) handleUpdateStatus(v.id, "SUSPENDED");
                     }}
-                    className="flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200 px-4 py-2 rounded-md hover:bg-rose-100 transition text-sm font-medium"
+                    className="flex items-center gap-1 bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30 px-3.5 py-2 rounded-sm hover:bg-rose-500/20 transition text-xs font-semibold"
                   >
                     <ShieldAlert className="w-4 h-4" /> Suspend
                   </button>
@@ -168,9 +175,10 @@ export default function AdminVerificationsPage() {
               )}
               {activeTab === "SUSPENDED" && (
                 <div className="flex gap-2 shrink-0">
-                   <button 
+                  <button
+                    type="button"
                     onClick={() => handleUpdateStatus(v.id, "VERIFIED")}
-                    className="flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-4 py-2 rounded-md hover:bg-emerald-100 transition text-sm font-medium"
+                    className="flex items-center gap-1 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 px-3.5 py-2 rounded-sm hover:bg-emerald-500/20 transition text-xs font-semibold"
                   >
                     <CheckCircle className="w-4 h-4" /> Restore
                   </button>
@@ -178,6 +186,62 @@ export default function AdminVerificationsPage() {
               )}
             </div>
           ))}
+        </div>
+      )}
+
+      {rejectTarget && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reject-verification-title"
+          onClick={() => !rejectSubmitting && setRejectTarget(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-md border border-border bg-card p-5 shadow-lg space-y-4"
+          >
+            <div>
+              <h2 id="reject-verification-title" className="text-sm font-semibold text-foreground">
+                Reject Verification Request
+              </h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Optionally explain why {rejectTarget.user.name}&apos;s request is being rejected.
+              </p>
+            </div>
+            <textarea
+              rows={3}
+              value={rejectionReason}
+              onChange={(e) => setRejectionReason(e.target.value)}
+              placeholder="Enter rejection reason (optional)..."
+              className="w-full rounded-sm border border-input bg-background p-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            />
+            <div className="flex justify-end gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={rejectSubmitting}
+                onClick={() => setRejectTarget(null)}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                variant="danger"
+                size="sm"
+                disabled={rejectSubmitting}
+                onClick={async () => {
+                  setRejectSubmitting(true);
+                  await handleUpdateStatus(rejectTarget.id, "REJECTED", rejectionReason.trim());
+                  setRejectSubmitting(false);
+                  setRejectTarget(null);
+                }}
+              >
+                {rejectSubmitting ? "Rejecting…" : "Confirm Reject"}
+              </Button>
+            </div>
+          </div>
         </div>
       )}
     </div>

@@ -5,7 +5,7 @@ import { prisma } from "../../../lib/prisma";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../components/ui/Card";
 import { Button, ButtonLink } from "../../components/ui/Button";
 import { Badge } from "../../components/ui/Badge";
-import { Search, Bookmark, BookmarkCheck, Stethoscope, Coins, ClipboardCheck, Clock, Users, AlertCircle, Lock } from "lucide-react";
+import { Search, Bookmark, BookmarkCheck, Stethoscope, Clock, Users, AlertCircle, Lock } from "lucide-react";
 import { toggleBookmark } from "./actions";
 import { HEALTH_CATEGORIES, MEDICAL_DISCLAIMER } from "@/lib/healthCategories";
 import { StudyBanner } from "../../components/studies/StudyBanner";

@@ -23,8 +23,6 @@ import {
   Share2,
 } from "lucide-react";
 import { Button, ButtonLink } from "../../components/ui/Button";
-import { Card, CardContent } from "../../components/ui/Card";
-import { Badge } from "../../components/ui/Badge";
 import { useConfirm } from "../../components/ui/ConfirmDialog";
 import { ImageUploadField } from "../../components/ui/ImageUploadField";
 

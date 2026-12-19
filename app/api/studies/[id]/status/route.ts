@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { requireStudyOwnerOrAdmin } from "@/lib/authGuard";
-import { jsonError } from "@/lib/validation";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import { FEATURES } from "@/lib/config/features";

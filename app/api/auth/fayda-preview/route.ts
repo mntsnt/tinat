@@ -28,10 +28,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Fayda QR payload is missing the required cryptographic signature." }, { status: 400 });
     }
 
-    let isSignatureVerified = false;
     try {
       const verification = await verifySignature(result);
-      isSignatureVerified = verification.verified;
       if (!verification.verified && verification.reason === "MALFORMED_JWS") {
         return NextResponse.json({ error: "Fayda card authenticity verification failed. The signature is malformed or corrupted." }, { status: 403 });
       }

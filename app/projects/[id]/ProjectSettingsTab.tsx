@@ -15,12 +15,9 @@ import {
   FileText,
   Calendar,
   Lock,
-  Globe2,
   Layers,
   Activity,
   Archive,
-  ArrowRight,
-  HelpCircle,
 } from "lucide-react";
 import { useConfirm } from "@/app/components/ui/ConfirmDialog";
 

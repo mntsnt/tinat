@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-18T13:36:00.378Z<br />
+**Generated At:** 2026-12-19T07:01:44.631Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -366,11 +366,11 @@
 | `/api/studies/[id]/consent` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/consent/route.ts` |
 | `/api/studies/[id]/ethics` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/ethics/route.ts` |
 | `/api/studies/[id]/ethics/document` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/ethics/document/route.ts` |
-| `/api/studies/[id]/export` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/route.ts` |
-| `/api/studies/[id]/export/excel` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/excel/route.ts` |
-| `/api/studies/[id]/export/r` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/r/route.ts` |
+| `/api/studies/[id]/export` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/route.ts` |
+| `/api/studies/[id]/export/excel` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/excel/route.ts` |
+| `/api/studies/[id]/export/r` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/r/route.ts` |
 | `/api/studies/[id]/export/spss` | `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/spss/route.ts` |
-| `/api/studies/[id]/export/stata` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/stata/route.ts` |
+| `/api/studies/[id]/export/stata` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/export/stata/route.ts` |
 | `/api/studies/[id]/fund` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/fund/route.ts` |
 | `/api/studies/[id]/like` | `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/like/route.ts` |
 | `/api/studies/[id]/participants` | `GET` `POST` `DELETE` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/participants/route.ts` |

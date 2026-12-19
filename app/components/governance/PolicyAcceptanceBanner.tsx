@@ -15,7 +15,6 @@ export function PolicyAcceptanceBanner({
   policyName,
   version,
 }: PolicyAcceptanceBannerProps) {
-  const [loading, setLoading] = useState(true);
   const [acceptedAt, setAcceptedAt] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -38,8 +37,7 @@ export function PolicyAcceptanceBanner({
           setAcceptedAt(fieldMap[policyKey] || null);
         }
       })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+      .catch(() => {});
   }, [policyKey]);
 
   const handleAccept = async () => {

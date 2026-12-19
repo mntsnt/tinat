@@ -4,13 +4,10 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  AlertTriangle,
   CheckCircle2,
-  XCircle,
   ExternalLink,
   Loader2,
   Clock,
-  ShieldAlert,
 } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 
@@ -32,7 +29,7 @@ interface Report {
 
 export function AdminModerationList({ initialReports }: { initialReports: Report[] }) {
   const router = useRouter();
-  const [reports, setReports] = useState<Report[]>(initialReports);
+  const reports = initialReports;
   const [activeReportId, setActiveReportId] = useState<string | null>(null);
   const [resolutionNotes, setResolutionNotes] = useState("");
   const [takeDownStudy, setTakeDownStudy] = useState(false);

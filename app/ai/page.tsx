@@ -11,7 +11,6 @@ import {
   ChevronDown,
   Copy,
   Database,
-  History,
   Layers,
   Loader2,
   Menu,
@@ -19,10 +18,8 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
-  RefreshCw,
   Search,
   SlidersHorizontal,
-  Square,
   Trash2,
   X,
 } from "lucide-react";

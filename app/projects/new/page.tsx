@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   Check,
   Stethoscope,
-  Microscope,
   FileSearch,
   ClipboardList,
   GraduationCap,

@@ -3,26 +3,19 @@ import { redirect } from "next/navigation";
 import { getSession } from "../../../lib/auth";
 import { prisma } from "../../../lib/prisma";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../components/ui/Card";
-import { Badge } from "../../components/ui/Badge";
 import { formatCredits } from "@/lib/config/features";
 import { checkIsUserCollector } from "@/lib/collector/status";
 import { InteractiveWalletCard } from "./InteractiveWalletCard";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import {
-  Wallet,
   ArrowRight,
-  ArrowUpRight,
   ClipboardList,
   ShieldCheck,
   CheckCircle2,
   Coins,
-  CreditCard,
-  Wifi,
   History,
   TrendingUp,
   Banknote,
-  Gift,
-  ChevronRight,
 } from "lucide-react";
 
 export default async function ParticipantWalletPage() {

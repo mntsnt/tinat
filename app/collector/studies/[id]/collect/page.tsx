@@ -11,7 +11,6 @@ import {
   RotateCcw,
   ArrowRight,
   Check,
-  Globe,
   Minus,
   Plus,
   SkipForward,
@@ -23,7 +22,6 @@ import {
   PanelLeftOpen,
   ListOrdered,
   Edit3,
-  Users,
 } from "lucide-react";
 import {
   formatCollectorAnswers,
@@ -39,7 +37,7 @@ import {
   HouseholdRosterData,
 } from "@/lib/studyLogic";
 import { HouseholdRosterComponent } from "@/app/collector/components/HouseholdRosterComponent";
-import { SUPPORTED_LOCALES, SupportedLocale } from "@/lib/i18n";
+import { SupportedLocale } from "@/lib/i18n";
 import {
   cacheOfflineForm,
   deleteOfflineSubmission,
@@ -95,14 +93,8 @@ export default function FieldCollectionPage() {
   const [currentStep, setCurrentStep] = useState(-1); // -1: consent, 0+: question, questions.length: review
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [consentGiven, setConsentGiven] = useState(false);
-  const [language, setLanguage] = useState<SupportedLocale>("en");
-  const [availableLanguages, setAvailableLanguages] = useState<SupportedLocale[]>(["en", "am", "om"]);
-  const [questionTranslations, setQuestionTranslations] = useState<
-    Record<string, { text: string; options?: Record<string, string> }>
-  >({});
-  const [loadingTranslation, setLoadingTranslation] = useState(false);
-  const [languageWarning, setLanguageWarning] = useState<string | null>(null);
+  const language: SupportedLocale = "en";
+  const questionTranslations: Record<string, { text: string; options?: Record<string, string> }> = {};
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
@@ -281,26 +273,6 @@ export default function FieldCollectionPage() {
         } catch {
           // silent fallback
         }
-
-        try {
-          const languagesResponse = await fetch(
-            `/api/studies/${params.id}/translations?lang=en`
-          );
-          if (languagesResponse.ok) {
-            const languageData = await languagesResponse.json();
-            const languages = SUPPORTED_LOCALES
-              .map(({ code }) => code)
-              .filter((code) =>
-                Array.isArray(languageData.availableLanguages) &&
-                languageData.availableLanguages.includes(code)
-              );
-            if (!cancelled && languages.length > 0) {
-              setAvailableLanguages(languages);
-            }
-          }
-        } catch {
-          // keep default languages
-        }
       } catch (error) {
         if (!cancelled) {
           setErrorMessage(
@@ -391,50 +363,6 @@ export default function FieldCollectionPage() {
     };
   }, []);
 
-  async function handleLanguageChange(nextLanguage: SupportedLocale) {
-    setLanguage(nextLanguage);
-    setLanguageWarning(null);
-    if (nextLanguage === "en") {
-      setQuestionTranslations({});
-      return;
-    }
-
-    setLoadingTranslation(true);
-    try {
-      const response = await fetch(
-        `/api/studies/${params.id}/translations?lang=${nextLanguage}`
-      );
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || "Could not load translated questions.");
-      }
-      setQuestionTranslations(data.questions || {});
-      const translations = data.questions || {};
-      const incompleteTranslations = (study?.questions || []).some((question: any) => {
-        const translation = translations[question.id];
-        return (
-          !translation?.text ||
-          question.rows?.length > 0 ||
-          question.options?.some((option: any) => !translation?.options?.[option.id])
-        );
-      });
-      if (incompleteTranslations || Object.keys(translations).length === 0) {
-        setLanguageWarning(
-          "Some questions have no verified translation and will appear in English."
-        );
-      }
-    } catch (error) {
-      setQuestionTranslations({});
-      setLanguageWarning(
-        error instanceof Error
-          ? error.message
-          : "Could not load translated questions; the original text is shown."
-      );
-    } finally {
-      setLoadingTranslation(false);
-    }
-  }
-
   const handleSubmit = async () => {
     setIsSubmitting(true);
     setErrorMessage(null);
@@ -523,7 +451,6 @@ export default function FieldCollectionPage() {
   const handleStartAnother = () => {
     setIsSuccess(false);
     setCurrentStep(0);
-    setConsentGiven(true);
     setAnswers({});
     setErrorMessage(null);
     try {
@@ -533,7 +460,7 @@ export default function FieldCollectionPage() {
     }
   };
 
-  const questions: any[] = study?.questions || [];
+  const questions: any[] = useMemo(() => study?.questions || [], [study?.questions]);
   const sections: SectionDef[] = useMemo(() => getSectionsForStudy(questions), [questions]);
   const q = questions[currentStep];
 
@@ -800,7 +727,6 @@ export default function FieldCollectionPage() {
               <button
                 type="button"
                 onClick={() => {
-                  setConsentGiven(true);
                   setCurrentStep(0);
                 }}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 py-3.5 text-xs sm:text-sm font-bold text-white hover:from-emerald-700 hover:to-teal-700 transition shadow-md shadow-emerald-500/20 active:scale-[0.99]"

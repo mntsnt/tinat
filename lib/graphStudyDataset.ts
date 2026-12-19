@@ -136,6 +136,61 @@ export function parseCsvPreview(cleanCsvText: string): StudyCsvPreview {
   };
 }
 
+/**
+ * Parses all headers and rows from clean CSV text without truncation.
+ */
+export function parseCsvTable(cleanCsvText: string): {
+  headers: string[];
+  rows: string[][];
+} {
+  const lines = cleanCsvText.split(/\r?\n/).filter((line) => line.trim().length > 0);
+  if (lines.length === 0) return { headers: [], rows: [] };
+  const headers = parseCsvLine(lines[0]).map((h) => h.trim()).filter(Boolean);
+  const rows = lines.slice(1).map(parseCsvLine);
+  return { headers, rows };
+}
+
+function escapeCsvCell(value: string): string {
+  const str = String(value ?? "");
+  if (/[",\r\n]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+/**
+ * Builds a clean CSV subset containing only the selected columns and 0-based row indices.
+ */
+export function buildFilteredCsv(
+  cleanCsvText: string,
+  selectedHeaders: string[],
+  selectedRowIndices: number[]
+): string {
+  const { headers, rows } = parseCsvTable(cleanCsvText);
+  if (headers.length === 0) return "";
+
+  const headerIndexMap = new Map(headers.map((h, idx) => [h, idx]));
+  const colIndices = selectedHeaders
+    .map((h) => headerIndexMap.get(h))
+    .filter((idx): idx is number => idx !== undefined);
+
+  if (colIndices.length === 0) return "";
+
+  const validRowSet = new Set(
+    selectedRowIndices.filter((idx) => idx >= 0 && idx < rows.length)
+  );
+  const outLines: string[] = [
+    colIndices.map((idx) => escapeCsvCell(headers[idx])).join(","),
+  ];
+
+  rows.forEach((row, rowIdx) => {
+    if (!validRowSet.has(rowIdx)) return;
+    outLines.push(colIndices.map((idx) => escapeCsvCell(row[idx] ?? "")).join(","));
+  });
+
+  return outLines.join("\n");
+}
+
 function pickMeasurementNumeric(preview: StudyCsvPreview): string | undefined {
   const nonIndex = preview.numericColumns.find((col) => !INDEX_LIKE_COLUMN_PATTERN.test(col));
   return nonIndex || preview.numericColumns[0];

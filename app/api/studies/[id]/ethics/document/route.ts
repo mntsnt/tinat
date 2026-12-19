@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { requireStudyOwnerOrAdmin } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { getEthicsDocument } from "@/lib/ethics/storage";

@@ -9,7 +9,6 @@ import {
   X,
   Send,
   Loader2,
-  MapPin,
   Check,
 } from "lucide-react";
 import { Button, ButtonLink } from "../ui/Button";

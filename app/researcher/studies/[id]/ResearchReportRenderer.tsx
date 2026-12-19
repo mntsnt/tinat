@@ -744,7 +744,6 @@ function parseMarkdownBlocks(text: string): Block[] {
  */
 function ReportTableCard({
   block,
-  compact = false,
 }: {
   block: TableBlock;
   compact?: boolean;

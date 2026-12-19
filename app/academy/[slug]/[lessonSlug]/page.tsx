@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLessonBySlug, getAdjacentLessons, getAllModules } from "@/lib/academy/content";
+import { getLessonBySlug, getAdjacentLessons } from "@/lib/academy/content";
 import { LessonReaderContainer } from "../../components/LessonReaderContainer";
 
 type Props = {

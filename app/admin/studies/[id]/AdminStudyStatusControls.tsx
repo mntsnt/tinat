@@ -50,7 +50,7 @@ export function AdminStudyStatusControls({ studyId, status, budgetValid }: Props
       } else {
         router.refresh();
       }
-    } catch (err) {
+    } catch {
       await alert({
         title: "Connection Error",
         message: "An unexpected error occurred",

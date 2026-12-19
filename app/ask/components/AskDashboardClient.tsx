@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
-  Share2,
   Copy,
   Check,
   ExternalLink,
@@ -16,16 +15,11 @@ import {
   Send,
   Eye,
   EyeOff,
-  Palette,
   Power,
   RefreshCw,
-  PlusCircle,
-  HelpCircle,
   RotateCcw,
-  SlidersHorizontal,
   X,
   Smartphone,
-  ShieldCheck,
   QrCode,
   FolderPlus,
   CheckCheck,
@@ -173,11 +167,32 @@ export function AskDashboardClient({
 
   const profileId = profile?.id;
 
+  const fetchQuestions = useCallback(async (
+    currentTab: "unanswered" | "answered" | "archived",
+    sessId: string = selectedSessionId
+  ) => {
+    setLoadingQuestions(true);
+    try {
+      const params = new URLSearchParams({ tab: currentTab });
+      if (sessId && sessId !== "all") params.set("sessionId", sessId);
+      const res = await fetch(`/api/ask/questions?${params.toString()}`);
+      const data = await res.json();
+      if (res.ok) {
+        setQuestions(data.questions || []);
+        if (data.stats) setStats(data.stats);
+      }
+    } catch (err) {
+      console.error("Error fetching questions:", err);
+    } finally {
+      setLoadingQuestions(false);
+    }
+  }, [selectedSessionId]);
+
   useEffect(() => {
     if (profileId) {
       fetchQuestions(tab, selectedSessionId);
     }
-  }, [profileId, tab, selectedSessionId]);
+  }, [profileId, tab, selectedSessionId, fetchQuestions]);
 
   async function refreshSessions(preferredId?: string) {
     try {
@@ -197,27 +212,6 @@ export function AskDashboardClient({
       }
     } catch (err) {
       console.error("Error refreshing sessions:", err);
-    }
-  }
-
-  async function fetchQuestions(
-    currentTab: "unanswered" | "answered" | "archived",
-    sessId: string = selectedSessionId
-  ) {
-    setLoadingQuestions(true);
-    try {
-      const params = new URLSearchParams({ tab: currentTab });
-      if (sessId && sessId !== "all") params.set("sessionId", sessId);
-      const res = await fetch(`/api/ask/questions?${params.toString()}`);
-      const data = await res.json();
-      if (res.ok) {
-        setQuestions(data.questions || []);
-        if (data.stats) setStats(data.stats);
-      }
-    } catch (err) {
-      console.error("Error fetching questions:", err);
-    } finally {
-      setLoadingQuestions(false);
     }
   }
 

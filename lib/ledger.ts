@@ -177,7 +177,7 @@ export async function executeBalancedReward(params: AwardRewardParams) {
  * Ensures the system issuance account balances any manual credit grant or debit.
  */
 export async function executeBalancedAdminAdjustment(params: AdminAdjustmentParams) {
-  const { userId, amount, reason, adminId: _adminId, adminName, tx } = params;
+  const { userId, amount, reason, adminName, tx } = params;
 
   if (amount === 0) return null;
 

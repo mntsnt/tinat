@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { useEffect, useState, use, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -67,9 +67,34 @@ export default function PublicFormFillingPage({
     typeof navigator !== "undefined" && navigator.onLine ? "SYNCED" : "OFFLINE"
   );
 
+  const fetchForm = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const res = await fetch(`/api/f/${formId}`);
+      if (!res.ok) {
+        const cached = await getCachedOfflineForm(formId);
+        if (cached?.data) {
+          setForm((cached.data as { form: FormData }).form);
+          setSyncStatus("OFFLINE");
+          return;
+        }
+        const data = await res.json();
+        throw new Error(data.error || "Form not found");
+      }
+      const data = await res.json();
+      setForm(data.form);
+      await cacheOfflineForm(formId, data.form.updatedAt || new Date().toISOString(), data);
+    } catch (err: any) {
+      setError(err.message || "Failed to load form.");
+    } finally {
+      setLoading(false);
+    }
+  }, [formId]);
+
   useEffect(() => {
     fetchForm();
-  }, [formId]);
+  }, [fetchForm]);
 
   useEffect(() => {
     async function syncPending() {
@@ -115,31 +140,6 @@ export default function PublicFormFillingPage({
       window.removeEventListener("online", syncPending);
     };
   }, []);
-
-  async function fetchForm() {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await fetch(`/api/f/${formId}`);
-      if (!res.ok) {
-        const cached = await getCachedOfflineForm(formId);
-        if (cached?.data) {
-          setForm((cached.data as { form: FormData }).form);
-          setSyncStatus("OFFLINE");
-          return;
-        }
-        const data = await res.json();
-        throw new Error(data.error || "Form not found");
-      }
-      const data = await res.json();
-      setForm(data.form);
-      await cacheOfflineForm(formId, data.form.updatedAt || new Date().toISOString(), data);
-    } catch (err: any) {
-      setError(err.message || "Failed to load form.");
-    } finally {
-      setLoading(false);
-    }
-  }
 
   function handleAnswerChange(questionId: string, value: any) {
     setAnswers((prev) => ({

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/authGuard";
-import { jsonError } from "@/lib/validation";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export async function GET(
@@ -11,7 +10,6 @@ export async function GET(
   try {
     const auth = await requireRole(["ADMIN"], _req);
     if (!auth.ok) return auth.response;
-    const user = auth.user;
 
     const { id } = await context.params;
 

@@ -1,11 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  buildFilteredCsv,
   buildStarterScriptForStudy,
   buildTemplateScriptForStudy,
   GRAPH_TYPE_OPTIONS,
   inferDefaultMapping,
   parseCsvPreview,
+  parseCsvTable,
   recommendTemplateForStudy,
   stripCodebookComments,
 } from "../lib/graphStudyDataset";
@@ -101,4 +103,23 @@ test("buildTemplateScriptForStudy respects explicit custom column mapping", () =
   assert.match(script, /"age"/);
   assert.match(script, /"score"/);
   assert.match(script, /"region"/);
+});
+
+test("parseCsvTable and buildFilteredCsv slice arbitrary rows and columns cleanly", () => {
+  const rawCsv = [
+    'group,region,score',
+    'Control,"Addis, Bole",18.2',
+    'Intervention,Oromia,24.5',
+    'Control,Tigray,19.1',
+  ].join("\n");
+
+  const full = parseCsvTable(rawCsv);
+  assert.equal(full.rows.length, 3);
+  assert.deepEqual(full.headers, ["group", "region", "score"]);
+
+  const filtered = buildFilteredCsv(rawCsv, ["region", "score"], [0, 2]);
+  assert.equal(
+    filtered,
+    ['region,score', '"Addis, Bole",18.2', 'Tigray,19.1'].join("\n")
+  );
 });

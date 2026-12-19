@@ -16,7 +16,6 @@ export async function GET(
   try {
     const auth = await requireRole(["ADMIN"], _req);
     if (!auth.ok) return auth.response;
-    const admin = auth.user;
 
     const { id } = await context.params;
 

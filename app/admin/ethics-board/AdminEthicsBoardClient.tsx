@@ -4,11 +4,9 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Users,
-  Award,
   BookOpen,
   Plus,
   Loader2,
-  CheckCircle2,
   Building,
   Calendar,
 } from "lucide-react";
@@ -41,8 +39,8 @@ export function AdminEthicsBoardClient({
   initialDecisions: Decision[];
 }) {
   const router = useRouter();
-  const [members, setMembers] = useState<Member[]>(initialMembers);
-  const [decisions, setDecisions] = useState<Decision[]>(initialDecisions);
+  const members = initialMembers;
+  const decisions = initialDecisions;
 
   // Forms state
   const [showMemberModal, setShowMemberModal] = useState(false);

@@ -13,7 +13,6 @@ import {
   Layers,
   BookOpen,
   MapPin,
-  Coins,
 } from "lucide-react";
 
 interface Feature {

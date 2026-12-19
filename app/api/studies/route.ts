@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 import { requireUser, requireRole } from "@/lib/authGuard";
-import { jsonError } from "@/lib/validation";
 import { prisma } from "@/lib/prisma";
 import { CollectorPayType, QuestionType } from "@/generated/prisma/client";
 import { logActivity } from "@/lib/activityLog";
 import { isStudyBannerTheme } from "@/lib/studyBanners";
-import { FEATURES, CREDITS_DISCLAIMER } from "@/lib/config/features";
 import { checkResearcherAgreements } from "@/lib/governance/policies";
 import { calculateCollectorBudgetCents } from "@/lib/payments/collectorCompensation";
 import { calculateStudyRewardCredits } from "@/lib/credits/studyRewards";
@@ -192,10 +190,6 @@ export async function POST(request: Request) {
       bannerTheme = "canopy",
       coverImageUrl,
       coverImageAspect,
-      fundingType,
-      creditPerResponse,
-      creditBudget,
-      studyType = "FUNDED",
       category,
       objective,
       targetPopulation,
@@ -205,12 +199,10 @@ export async function POST(request: Request) {
       involvesMinors = false,
       safetyProtocolText,
       estimatedMinutes,
-      rewardCredits = 0,
       participantTarget,
       collectorsNeeded = 0,
       collectorPayType,
       collectorPayRateCents = 0,
-      budgetCredits,
       questions = [],
       publishImmediately = false,
       saveAsDraft = false,
@@ -260,8 +252,6 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-
-    const isFreeDataCollection = studyType === "FREE_DATA_COLLECTION" || fundingType === "FREE";
 
     /*
     |--------------------------------------------------------------------------

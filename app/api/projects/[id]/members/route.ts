@@ -113,7 +113,7 @@ export async function POST(
     }
 
     const body = await req.json();
-    const { email, role, title, message } = body;
+    const { email, role, message } = body;
 
     if (!email || typeof email !== "string" || !email.includes("@")) {
       return NextResponse.json(

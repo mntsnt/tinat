@@ -23,7 +23,6 @@ import {
   BookOpen,
   MessageSquare,
   Clock,
-  Target,
   FileQuestion,
   Coins,
   X,

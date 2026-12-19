@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { DashboardTopNav } from "../components/layout/DashboardTopNav";
 import { ReactNode } from "react";
 import { getSession } from "../../lib/auth";
 import { redirect } from "next/navigation";
-import { Sidebar } from "../components/layout/Sidebar";
 import { prisma } from "../../lib/prisma";
 import { getLinksForUser } from "../components/layout/navLinks";
 import { checkIsUserCollector } from "@/lib/collector/status";

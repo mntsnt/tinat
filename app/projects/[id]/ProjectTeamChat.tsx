@@ -6,7 +6,6 @@ import {
   AlertCircle,
   BookOpen,
   CalendarDays,
-  Check,
   Hash,
   LoaderCircle,
   Maximize2,

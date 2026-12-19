@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { requireRole, verifyAdminReauth } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
-import { FEATURES } from "@/lib/config/features";
 import { jsonError } from "@/lib/validation";
 import { canStudyBecomeActive, requiresFourEyesApproval } from "@/lib/ethics/service";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";

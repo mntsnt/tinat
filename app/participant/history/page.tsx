@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
 import { RatingForm } from "./RatingForm";
-import Link from "next/link";
 import { ButtonLink } from "../../components/ui/Button";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 

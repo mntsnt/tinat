@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/authGuard";
-import { jsonError } from "@/lib/validation";
 import type { StudyStatus } from "@/generated/prisma/client";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
@@ -9,7 +8,6 @@ export async function GET(req: Request) {
   try {
     const auth = await requireRole(["ADMIN"], req);
     if (!auth.ok) return auth.response;
-    const user = auth.user;
 
     const { searchParams } = new URL(req.url);
     const statusParam = searchParams.get("status");

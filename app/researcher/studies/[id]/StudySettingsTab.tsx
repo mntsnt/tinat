@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -16,7 +16,6 @@ import {
   Clock,
   Users,
   FileText,
-  Tag,
   Target,
   Globe,
   Lock,
@@ -90,7 +89,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
   const [participantActionLoading, setParticipantActionLoading] = useState(false);
   const [participantFeedback, setParticipantFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-  const loadParticipants = async () => {
+  const loadParticipants = useCallback(async () => {
     try {
       setLoadingParticipants(true);
       const res = await fetch(`/api/studies/${study.id}/participants`);
@@ -103,13 +102,13 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
     } finally {
       setLoadingParticipants(false);
     }
-  };
+  }, [study.id]);
 
   useEffect(() => {
     if (isPrivate) {
       loadParticipants();
     }
-  }, [isPrivate, study.id]);
+  }, [isPrivate, loadParticipants]);
 
   const handleAssignParticipant = async (e: React.FormEvent) => {
     e.preventDefault();

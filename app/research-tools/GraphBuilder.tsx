@@ -7,6 +7,7 @@ import {
   BarChart2,
   BarChart3,
   BoxSelect,
+  Check,
   Code2,
   Download,
   Grid3x3,
@@ -16,6 +17,7 @@ import {
   Play,
   RotateCcw,
   ScatterChart,
+  Search,
   Table2,
   TrendingUp,
   Upload,
@@ -27,15 +29,18 @@ import {
   type GraphSandboxStatus,
 } from "@/lib/graphSandbox";
 import {
+  buildFilteredCsv,
   buildTemplateScriptForStudy,
   GRAPH_TYPE_OPTIONS,
   inferDefaultMapping,
   parseCsvPreview,
+  parseCsvTable,
   recommendTemplateForStudy,
   stripCodebookComments,
   type GraphColumnMapping,
   type GraphTemplateKind,
 } from "@/lib/graphStudyDataset";
+import { parseRowRangeIndices } from "@/lib/rowSelection";
 import { Button } from "../components/ui/Button";
 
 const SAMPLE_CSV = `group,week,value
@@ -78,6 +83,7 @@ function errorMessage(error: unknown) {
 }
 
 export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
+  const initialTable = useMemo(() => parseCsvTable(SAMPLE_CSV), []);
   const initialPreview = useMemo(() => parseCsvPreview(SAMPLE_CSV), []);
   const initialChart = useMemo(() => recommendTemplateForStudy(initialPreview), [initialPreview]);
   const initialMapping = useMemo(
@@ -87,11 +93,19 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
 
   const [csvText, setCsvText] = useState(SAMPLE_CSV);
   const [fileName, setFileName] = useState("");
+  const [selectedColumns, setSelectedColumns] = useState<string[]>(initialTable.headers);
+  const [selectedRowIndices, setSelectedRowIndices] = useState<number[]>(() =>
+    initialTable.rows.map((_, idx) => idx)
+  );
+  const [rowFilterQuery, setRowFilterQuery] = useState("");
+  const [rowRangeInput, setRowRangeInput] = useState("");
+
   const [activeChart, setActiveChart] = useState<ChartKind>(initialChart);
   const [mapping, setMapping] = useState<GraphColumnMapping>(initialMapping);
   const [code, setCode] = useState(() =>
     buildTemplateScriptForStudy(initialChart, "Outcome over time", initialPreview, initialMapping)
   );
+  const [scriptCustomized, setScriptCustomized] = useState(false);
   const [format, setFormat] = useState<GraphOutputFormat>("png");
   const [runState, setRunState] = useState<RunState>("idle");
   const [image, setImage] = useState<string | null>(null);
@@ -112,11 +126,27 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
   const [editingRawCsv, setEditingRawCsv] = useState(false);
   const initialLoadedRef = useRef(false);
 
-  const csvPreview = useMemo(() => parseCsvPreview(csvText), [csvText]);
+  const fullTable = useMemo(() => parseCsvTable(csvText), [csvText]);
+  const filteredCsvText = useMemo(
+    () => buildFilteredCsv(csvText, selectedColumns, selectedRowIndices),
+    [csvText, selectedColumns, selectedRowIndices]
+  );
+  const filteredPreview = useMemo(() => parseCsvPreview(filteredCsvText), [filteredCsvText]);
+
   const activeDatasetTitle = useMemo(
     () => studies.find((s) => s.id === selectedStudyId)?.title || fileName || "Outcome over time",
     [studies, selectedStudyId, fileName]
   );
+
+  const matchingRows = useMemo(() => {
+    const q = rowFilterQuery.trim().toLowerCase();
+    return fullTable.rows
+      .map((row, idx) => ({ row, idx }))
+      .filter(({ row }) => !q || row.some((cell) => cell.toLowerCase().includes(q)));
+  }, [fullTable.rows, rowFilterQuery]);
+
+  const selectedRowSet = useMemo(() => new Set(selectedRowIndices), [selectedRowIndices]);
+  const selectedColumnSet = useMemo(() => new Set(selectedColumns), [selectedColumns]);
 
   useEffect(() => () => disposeGraphSandbox(), []);
 
@@ -143,8 +173,37 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
     };
   }, []);
 
+  const applyDataset = useCallback(
+    (nextCsv: string, nextTitle: string) => {
+      const table = parseCsvTable(nextCsv);
+      const preview = parseCsvPreview(nextCsv);
+      const recChart = recommendTemplateForStudy(preview);
+      const recMap = inferDefaultMapping(recChart, preview);
+
+      setCsvText(nextCsv);
+      setSelectedColumns(table.headers);
+      setSelectedRowIndices(table.rows.map((_, idx) => idx));
+      setRowFilterQuery("");
+      setRowRangeInput("");
+      setActiveChart(recChart);
+      setMapping(recMap);
+      setCode(buildTemplateScriptForStudy(recChart, nextTitle, preview, recMap));
+      setScriptCustomized(false);
+      setImage(null);
+      setEmptyPlot(false);
+      setError("");
+    },
+    []
+  );
+
   const executeCode = useCallback(
     async (scriptToRun: string, csvToRun: string, outputFormat: GraphOutputFormat) => {
+      if (!csvToRun.trim()) {
+        setError("Select at least 1 row and 1 column to plot.");
+        setRunState("error");
+        return;
+      }
+
       const runId = ++runSequence.current;
       setRunState("running");
       setImage(null);
@@ -190,17 +249,8 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
       setStudyLoadError("");
 
       if (!studyId) {
-        const samplePreview = parseCsvPreview(SAMPLE_CSV);
-        const recChart = recommendTemplateForStudy(samplePreview);
-        const recMap = inferDefaultMapping(recChart, samplePreview);
-        setCsvText(SAMPLE_CSV);
         setFileName("");
-        setActiveChart(recChart);
-        setMapping(recMap);
-        setCode(buildTemplateScriptForStudy(recChart, "Outcome over time", samplePreview, recMap));
-        setImage(null);
-        setEmptyPlot(false);
-        setError("");
+        applyDataset(SAMPLE_CSV, "Outcome over time");
         return;
       }
 
@@ -215,26 +265,15 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
         const rawCsv = await res.text();
         const cleanCsv = stripCodebookComments(rawCsv);
         const studyTitle = studies.find((s) => s.id === studyId)?.title || "Study Dataset";
-        const preview = parseCsvPreview(cleanCsv);
-        const recChart = recommendTemplateForStudy(preview);
-        const recMap = inferDefaultMapping(recChart, preview);
-        const nextCode = buildTemplateScriptForStudy(recChart, studyTitle, preview, recMap);
-
-        setCsvText(cleanCsv);
         setFileName(studyTitle);
-        setActiveChart(recChart);
-        setMapping(recMap);
-        setCode(nextCode);
-        setError("");
-        setImage(null);
-        setEmptyPlot(false);
+        applyDataset(cleanCsv, studyTitle);
       } catch (err) {
         setStudyLoadError(errorMessage(err));
       } finally {
         setLoadingStudyCsv(false);
       }
     },
-    [studies]
+    [studies, applyDataset]
   );
 
   useEffect(() => {
@@ -244,7 +283,12 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
   }, [initialStudyId, studiesLoading, loadStudyDataset]);
 
   function handleRun() {
-    void executeCode(code, csvText, format);
+    if (selectedColumns.length === 0 || selectedRowIndices.length === 0) {
+      setError("Select at least 1 row and 1 column before plotting.");
+      setRunState("error");
+      return;
+    }
+    void executeCode(code, filteredCsvText, format);
   }
 
   function handleCancel() {
@@ -261,18 +305,10 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
     try {
       const raw = await file.text();
       const clean = stripCodebookComments(raw);
-      const preview = parseCsvPreview(clean);
-      const recChart = recommendTemplateForStudy(preview);
-      const recMap = inferDefaultMapping(recChart, preview);
       setSelectedStudyId("");
       setStudyLoadError("");
-      setCsvText(clean);
       setFileName(file.name);
-      setActiveChart(recChart);
-      setMapping(recMap);
-      setCode(buildTemplateScriptForStudy(recChart, file.name, preview, recMap));
-      setError("");
-      setImage(null);
+      applyDataset(clean, file.name);
     } catch (fileError) {
       setError(`Unable to read the selected CSV: ${errorMessage(fileError)}`);
     } finally {
@@ -289,15 +325,31 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
     }
   }
 
+  function syncScriptAndMaybeRun(
+    nextChart: ChartKind,
+    nextMapping: GraphColumnMapping,
+    nextCsv: string,
+    autoRunIfExecuted: boolean
+  ) {
+    const nextPreview = parseCsvPreview(nextCsv);
+    const nextCode = buildTemplateScriptForStudy(
+      nextChart,
+      activeDatasetTitle,
+      nextPreview,
+      nextMapping
+    );
+    setCode(nextCode);
+    setScriptCustomized(false);
+    if (autoRunIfExecuted && hasExecutedOnce && nextCsv.trim()) {
+      void executeCode(nextCode, nextCsv, format);
+    }
+  }
+
   function selectChartType(kind: ChartKind) {
-    const nextMapping = inferDefaultMapping(kind, csvPreview);
-    const nextCode = buildTemplateScriptForStudy(kind, activeDatasetTitle, csvPreview, nextMapping);
+    const nextMapping = inferDefaultMapping(kind, filteredPreview);
     setActiveChart(kind);
     setMapping(nextMapping);
-    setCode(nextCode);
-    if (hasExecutedOnce) {
-      void executeCode(nextCode, csvText, format);
-    }
+    syncScriptAndMaybeRun(kind, nextMapping, filteredCsvText, true);
   }
 
   function updateMappingField(field: keyof GraphColumnMapping, value: string) {
@@ -305,17 +357,75 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
       ...mapping,
       [field]: value || undefined,
     };
-    const nextCode = buildTemplateScriptForStudy(
-      activeChart,
-      activeDatasetTitle,
-      csvPreview,
-      nextMapping
-    );
     setMapping(nextMapping);
-    setCode(nextCode);
-    if (hasExecutedOnce) {
-      void executeCode(nextCode, csvText, format);
+    syncScriptAndMaybeRun(activeChart, nextMapping, filteredCsvText, true);
+  }
+
+  function togglePlotColumn(header: string) {
+    const nextCols = selectedColumnSet.has(header)
+      ? selectedColumns.filter((h) => h !== header)
+      : fullTable.headers.filter((h) => h === header || selectedColumnSet.has(h));
+
+    setSelectedColumns(nextCols);
+    if (nextCols.length === 0) return;
+
+    const nextCsv = buildFilteredCsv(csvText, nextCols, selectedRowIndices);
+    const nextPreview = parseCsvPreview(nextCsv);
+    const nextMapping: GraphColumnMapping = {
+      xCol: mapping.xCol && nextCols.includes(mapping.xCol) ? mapping.xCol : undefined,
+      yCol: mapping.yCol && nextCols.includes(mapping.yCol) ? mapping.yCol : undefined,
+      groupCol:
+        mapping.groupCol && nextCols.includes(mapping.groupCol)
+          ? mapping.groupCol
+          : undefined,
+    };
+    const resolvedMapping =
+      !nextMapping.xCol && !nextMapping.yCol
+        ? inferDefaultMapping(activeChart, nextPreview)
+        : nextMapping;
+    setMapping(resolvedMapping);
+
+    if (!scriptCustomized) {
+      setCode(
+        buildTemplateScriptForStudy(
+          activeChart,
+          activeDatasetTitle,
+          nextPreview,
+          resolvedMapping
+        )
+      );
     }
+  }
+
+  function selectAllPlotColumns() {
+    setSelectedColumns(fullTable.headers);
+    const nextCsv = buildFilteredCsv(csvText, fullTable.headers, selectedRowIndices);
+    if (!scriptCustomized) {
+      const nextPreview = parseCsvPreview(nextCsv);
+      const nextMap = inferDefaultMapping(activeChart, nextPreview);
+      setMapping(nextMap);
+      setCode(
+        buildTemplateScriptForStudy(activeChart, activeDatasetTitle, nextPreview, nextMap)
+      );
+    }
+  }
+
+  function toggleRowIndex(idx: number) {
+    setSelectedRowIndices((prev) =>
+      prev.includes(idx)
+        ? prev.filter((item) => item !== idx)
+        : [...prev, idx].sort((a, b) => a - b)
+    );
+  }
+
+  function applyRowRange() {
+    const indices = parseRowRangeIndices(rowRangeInput, fullTable.rows.length);
+    if (indices.length === 0) {
+      setError(`Enter a valid row range between 1 and ${fullTable.rows.length} (e.g. 1-5, 8).`);
+      return;
+    }
+    setError("");
+    setSelectedRowIndices(indices);
   }
 
   function downloadScript() {
@@ -329,8 +439,8 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
 
   const isRunning = runState === "loading" || runState === "running";
   const selectableColumns = useMemo(
-    () => csvPreview.headers.filter((h) => !h.includes("[FREE_TEXT_NEEDS_REVIEW]")),
-    [csvPreview.headers]
+    () => selectedColumns.filter((h) => !h.includes("[FREE_TEXT_NEEDS_REVIEW]")),
+    [selectedColumns]
   );
 
   return (
@@ -350,7 +460,7 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
             </span>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            Choose a graph type, map study columns, or edit Python directly. Press{" "}
+            Choose a graph type, pick any rows and columns to plot, or edit Python directly. Press{" "}
             <kbd className="rounded-xs border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">
               Ctrl+Enter
             </kbd>{" "}
@@ -446,9 +556,9 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
         </div>
       </header>
 
-      {/* Chart Type Selector + Column Mapping Toolbar */}
+      {/* Chart Type + Column & Row Selection Toolbar */}
       <section
-        aria-label="Graph type and column mapping"
+        aria-label="Graph type and data selection"
         className="rounded-md border border-border bg-card p-3 space-y-2.5"
       >
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Chart type">
@@ -475,8 +585,9 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
           })}
         </div>
 
-        {selectableColumns.length > 0 && (
-          <div className="flex flex-wrap items-center gap-3 border-t border-border/70 pt-2.5 text-xs">
+        {/* Axis Mapping + Active Subset Indicators */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-2.5 text-xs">
+          <div className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-1.5">
               <span className="text-[11px] font-medium text-muted-foreground">X / Category</span>
               <select
@@ -528,6 +639,63 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
               </select>
             </label>
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setEditorTab("data");
+              setEditingRawCsv(false);
+            }}
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-muted"
+            title="Select which rows are included in the plot"
+          >
+            <Table2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
+            <span>
+              Rows: {selectedRowIndices.length} / {fullTable.rows.length}
+            </span>
+          </button>
+        </div>
+
+        {/* Column Selection Strip */}
+        {fullTable.headers.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-border/70 pt-2.5">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+              Columns ({selectedColumns.length}/{fullTable.headers.length}):
+            </span>
+            {fullTable.headers.map((header) => {
+              const included = selectedColumnSet.has(header);
+              return (
+                <button
+                  key={header}
+                  type="button"
+                  aria-pressed={included}
+                  onClick={() => togglePlotColumn(header)}
+                  className={`inline-flex items-center gap-1 rounded-xs border px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                    included
+                      ? "border-emerald-600/40 bg-emerald-600/10 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300"
+                      : "border-border bg-background text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {included && <Check className="h-3 w-3 shrink-0" />}
+                  <span>{header}</span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={selectAllPlotColumns}
+              className="ml-1 text-[11px] font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedColumns([])}
+              className="text-[11px] text-muted-foreground hover:text-foreground hover:underline"
+            >
+              Clear
+            </button>
+          </div>
         )}
       </section>
 
@@ -575,7 +743,7 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
                 }`}
               >
                 <Table2 className="h-3.5 w-3.5" />
-                Data ({csvPreview.rowCount})
+                Data ({selectedRowIndices.length}/{fullTable.rows.length})
               </button>
             </div>
 
@@ -593,19 +761,19 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
                 onClick={() => setEditingRawCsv((v) => !v)}
                 className="text-[11px] font-medium text-muted-foreground hover:text-foreground hover:underline"
               >
-                {editingRawCsv ? "Table preview" : "Edit raw CSV"}
+                {editingRawCsv ? "Select rows" : "Edit raw CSV"}
               </button>
             )}
           </div>
 
           {editorTab === "script" ? (
             <div>
-              {csvPreview.headers.length > 0 && (
+              {selectedColumns.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 border-b border-border/70 bg-muted/20 px-3.5 py-2">
                   <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                    Columns:
+                    Copy ref:
                   </span>
-                  {csvPreview.headers.map((header) => (
+                  {selectedColumns.map((header) => (
                     <button
                       key={header}
                       type="button"
@@ -627,6 +795,7 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
                 value={code}
                 onChange={(event) => {
                   setCode(event.target.value);
+                  setScriptCustomized(true);
                 }}
                 onKeyDown={(event) => {
                   if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && !isRunning) {
@@ -648,7 +817,11 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
                 id="graph-csv-data"
                 value={csvText}
                 onChange={(event) => {
-                  setCsvText(event.target.value);
+                  const next = event.target.value;
+                  const nextTable = parseCsvTable(next);
+                  setCsvText(next);
+                  setSelectedColumns(nextTable.headers);
+                  setSelectedRowIndices(nextTable.rows.map((_, idx) => idx));
                   setFileName("");
                   setSelectedStudyId("");
                 }}
@@ -658,52 +831,165 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
               />
             </div>
           ) : (
-            <div className="max-h-[430px] overflow-auto">
-              <table className="w-full border-collapse text-left text-xs">
-                <thead className="sticky top-0 border-b border-border bg-muted/70 backdrop-blur-xs">
-                  <tr>
-                    <th className="w-10 px-3 py-2 font-mono text-[10px] text-muted-foreground">#</th>
-                    {csvPreview.headers.map((header) => (
-                      <th
-                        key={header}
-                        className="max-w-[180px] truncate px-3 py-2 font-medium text-foreground"
-                        title={header}
-                      >
-                        {header}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/60">
-                  {csvPreview.rows.length === 0 ? (
+            <div>
+              {/* Row Filter & Range Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/20 px-3 py-2 text-xs">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-2 top-2 h-3.5 w-3.5 text-muted-foreground" />
+                    <input
+                      type="text"
+                      value={rowFilterQuery}
+                      onChange={(e) => setRowFilterQuery(e.target.value)}
+                      placeholder="Filter rows…"
+                      className="h-7 w-36 rounded-sm border border-border bg-background pl-7 pr-2 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={rowRangeInput}
+                    onChange={(e) => setRowRangeInput(e.target.value)}
+                    placeholder="Range: 1-5, 8"
+                    className="h-7 w-28 rounded-sm border border-border bg-background px-2 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  />
+                  <button
+                    type="button"
+                    onClick={applyRowRange}
+                    className="h-7 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-foreground hover:bg-muted"
+                  >
+                    Apply
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedRowIndices(matchingRows.map((item) => item.idx))
+                    }
+                    className="text-emerald-700 hover:underline dark:text-emerald-400"
+                  >
+                    Matching ({matchingRows.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedRowIndices(fullTable.rows.map((_, idx) => idx))
+                    }
+                    className="text-muted-foreground hover:text-foreground hover:underline"
+                  >
+                    All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRowIndices([])}
+                    className="text-muted-foreground hover:text-foreground hover:underline"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <div className="max-h-[390px] overflow-auto">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead className="sticky top-0 border-b border-border bg-muted/70 backdrop-blur-xs">
                     <tr>
-                      <td
-                        colSpan={Math.max(1, csvPreview.headers.length + 1)}
-                        className="px-4 py-10 text-center text-muted-foreground"
-                      >
-                        No data rows in the current dataset.
-                      </td>
+                      <th className="w-8 px-2.5 py-2">
+                        <input
+                          type="checkbox"
+                          aria-label="Toggle all matching rows"
+                          checked={
+                            matchingRows.length > 0 &&
+                            matchingRows.every((item) => selectedRowSet.has(item.idx))
+                          }
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setSelectedRowIndices((prev) =>
+                                Array.from(
+                                  new Set([...prev, ...matchingRows.map((m) => m.idx)])
+                                ).sort((a, b) => a - b)
+                              );
+                            } else {
+                              const matchingSet = new Set(matchingRows.map((m) => m.idx));
+                              setSelectedRowIndices((prev) =>
+                                prev.filter((idx) => !matchingSet.has(idx))
+                              );
+                            }
+                          }}
+                          className="h-3.5 w-3.5 rounded border-input text-emerald-600"
+                        />
+                      </th>
+                      <th className="w-10 px-2 py-2 font-mono text-[10px] text-muted-foreground">
+                        #
+                      </th>
+                      {fullTable.headers.map((header) => (
+                        <th
+                          key={header}
+                          className={`max-w-[160px] truncate px-3 py-2 font-medium ${
+                            selectedColumnSet.has(header)
+                              ? "text-foreground"
+                              : "text-muted-foreground/50 line-through"
+                          }`}
+                          title={header}
+                        >
+                          {header}
+                        </th>
+                      ))}
                     </tr>
-                  ) : (
-                    csvPreview.rows.slice(0, 50).map((row, rowIndex) => (
-                      <tr key={rowIndex} className="hover:bg-muted/25">
-                        <td className="px-3 py-1.5 font-mono text-[10px] text-muted-foreground">
-                          {rowIndex + 1}
+                  </thead>
+                  <tbody className="divide-y divide-border/60">
+                    {matchingRows.length === 0 ? (
+                      <tr>
+                        <td
+                          colSpan={Math.max(2, fullTable.headers.length + 2)}
+                          className="px-4 py-10 text-center text-muted-foreground"
+                        >
+                          No matching rows in the current dataset.
                         </td>
-                        {csvPreview.headers.map((_, colIndex) => (
-                          <td
-                            key={colIndex}
-                            className="max-w-[180px] truncate px-3 py-1.5 text-foreground"
-                            title={row[colIndex] ?? ""}
-                          >
-                            {row[colIndex] ?? ""}
-                          </td>
-                        ))}
                       </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
+                    ) : (
+                      matchingRows.slice(0, 150).map(({ row, idx }) => {
+                        const checked = selectedRowSet.has(idx);
+                        return (
+                          <tr
+                            key={idx}
+                            onClick={() => toggleRowIndex(idx)}
+                            className={`cursor-pointer hover:bg-muted/25 ${
+                              !checked ? "opacity-50" : ""
+                            }`}
+                          >
+                            <td className="px-2.5 py-1.5" onClick={(e) => e.stopPropagation()}>
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => toggleRowIndex(idx)}
+                                aria-label={`Select row ${idx + 1}`}
+                                className="h-3.5 w-3.5 rounded border-input text-emerald-600"
+                              />
+                            </td>
+                            <td className="px-2 py-1.5 font-mono text-[10px] text-muted-foreground">
+                              {idx + 1}
+                            </td>
+                            {fullTable.headers.map((header, colIndex) => (
+                              <td
+                                key={colIndex}
+                                className={`max-w-[160px] truncate px-3 py-1.5 ${
+                                  selectedColumnSet.has(header)
+                                    ? "text-foreground"
+                                    : "text-muted-foreground/40"
+                                }`}
+                                title={row[colIndex] ?? ""}
+                              >
+                                {row[colIndex] ?? ""}
+                              </td>
+                            ))}
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </section>
@@ -716,6 +1002,9 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
                 <ImageIcon className="h-3.5 w-3.5 text-muted-foreground" />
                 <span className="text-xs font-medium text-foreground">
                   {fileName ? fileName : "Chart preview"}
+                </span>
+                <span className="font-mono text-[10px] text-muted-foreground">
+                  ({selectedRowIndices.length}r × {selectedColumns.length}c)
                 </span>
               </div>
               {image && (
@@ -766,7 +1055,7 @@ export function GraphBuilder({ initialStudyId }: { initialStudyId?: string }) {
                   <ImageIcon className="h-5 w-5 text-muted-foreground/70" />
                   <p className="text-xs font-medium text-foreground">Ready to plot</p>
                   <p className="max-w-xs text-[11px] text-muted-foreground">
-                    Choose a chart type above or click Run to render your figure.
+                    Choose rows, columns, and chart type, then click Run to render your figure.
                   </p>
                 </div>
               )}

@@ -7,14 +7,18 @@ import {
   studyExportSlug,
   type StudyOperationalizedScore,
 } from "@/lib/export/studyDataset";
+import {
+  filterStudyDatasetColumns,
+  parseStudyExportSelection,
+  type StudyExportSelection,
+} from "@/lib/export/selection";
 import { buildSpssExport, SpssExportError } from "@/lib/export/spss";
 import { ResearchDatasetExportError } from "@/lib/projects/projectDatasetExport";
 
-const MAX_SELECTED_RESPONSES = 10_000;
 const MAX_OPERATIONALIZED_SCORES = 50;
 const MAX_ITEMS_PER_SCORE = 20;
 
-interface SpssExportRequest {
+interface SpssExportRequest extends StudyExportSelection {
   includedResponseIds: string[];
   operationalizedScores: StudyOperationalizedScore[];
 }
@@ -24,33 +28,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function parseSpssExportRequest(value: unknown): SpssExportRequest {
-  if (!isRecord(value)) {
-    throw new ResearchDatasetExportError("A valid export request is required.", 400);
-  }
-  const responseIds = value.includedResponseIds;
-  if (!Array.isArray(responseIds)) {
-    throw new ResearchDatasetExportError(
-      `Select between 1 and ${MAX_SELECTED_RESPONSES.toLocaleString()} unique responses to export.`,
-      400
-    );
-  }
-  const validResponseIds = responseIds.filter(
-    (id): id is string =>
-      typeof id === "string" && id.length > 0 && id.length <= 128
-  );
-  if (
-    responseIds.length === 0 ||
-    responseIds.length > MAX_SELECTED_RESPONSES ||
-    validResponseIds.length !== responseIds.length ||
-    new Set(validResponseIds).size !== responseIds.length
-  ) {
-    throw new ResearchDatasetExportError(
-      `Select between 1 and ${MAX_SELECTED_RESPONSES.toLocaleString()} unique responses to export.`,
-      responseIds.length > MAX_SELECTED_RESPONSES ? 413 : 400
-    );
-  }
-
-  const rawScores = value.operationalizedScores ?? [];
+  const selection = parseStudyExportSelection(value, { requireResponseIds: true });
+  const record = value as Record<string, unknown>;
+  const rawScores = record.operationalizedScores ?? [];
   if (
     !Array.isArray(rawScores) ||
     rawScores.length > MAX_OPERATIONALIZED_SCORES
@@ -119,7 +99,8 @@ function parseSpssExportRequest(value: unknown): SpssExportRequest {
   );
 
   return {
-    includedResponseIds: validResponseIds,
+    ...selection,
+    includedResponseIds: selection.includedResponseIds || [],
     operationalizedScores,
   };
 }
@@ -146,13 +127,14 @@ export async function POST(
       );
     }
     const exportRequest = parseSpssExportRequest(rawRequest);
-    const dataset = await loadStudyAnalysisDataset(id, exportRequest);
-    if (dataset.responseCount === 0) {
+    const rawDataset = await loadStudyAnalysisDataset(id, exportRequest);
+    if (rawDataset.responseCount === 0) {
       return NextResponse.json(
         { error: "No responses remain in the selected analysis cohort." },
         { status: 400 }
       );
     }
+    const dataset = filterStudyDatasetColumns(rawDataset, exportRequest);
 
     const savFile = await buildSpssExport(dataset);
     await logActivity({

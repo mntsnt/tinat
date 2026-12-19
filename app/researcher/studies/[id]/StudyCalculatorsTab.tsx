@@ -4,12 +4,7 @@ import React, { useState, useMemo } from "react";
 import {
   Calculator,
   Target,
-  BarChart2,
   Check,
-  RotateCcw,
-  BookOpen,
-  ArrowRight,
-  TrendingUp,
   Sigma,
 } from "lucide-react";
 import { singleProportion } from "@/lib/sampleSize";

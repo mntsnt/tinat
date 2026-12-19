@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   Flag,
   PhoneCall,
-  Loader2,
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
@@ -23,7 +22,7 @@ import { ReportProblemModal } from "../../../components/moderation/ReportProblem
 import { StudyBanner } from "../../../components/studies/StudyBanner";
 import { BecomeCollectorButton } from "../../../components/studies/BecomeCollectorButton";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
-import { SupportedLocale, getMessage } from "@/lib/i18n";
+import { SupportedLocale } from "@/lib/i18n";
 import {
   queueOfflineSubmission,
   getOfflineSubmissions,
@@ -104,9 +103,6 @@ type SubmitResponse = {
 
 export default function StudyQuestionnaire({
   study,
-  currentUserId,
-  initialHasLiked,
-  initialLikeCount,
 }: {
   study: Study;
   currentUserId: string;
@@ -125,9 +121,6 @@ export default function StudyQuestionnaire({
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const [consented, setConsented] = useState(false);
-  const [showWithdrawModal, setShowWithdrawModal] = useState(false);
-  const [withdrawReason, setWithdrawReason] = useState("");
-  const [withdrawing, setWithdrawing] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
 
   const answeredCount = useMemo(() => {
@@ -145,16 +138,8 @@ export default function StudyQuestionnaire({
     : 0;
 
   // Multilingual state
-  const [locale, setLocale] = useState<SupportedLocale>("en");
-  const [translatedStudy, setTranslatedStudy] = useState<{
-    title: string;
-    description: string | null;
-    safetyProtocolText: string | null;
-  } | null>(null);
-  const [questionTranslations, setQuestionTranslations] = useState<
-    Record<string, { text: string; options?: any }>
-  >({});
-  const [loadingTranslation, setLoadingTranslation] = useState(false);
+  const locale: SupportedLocale = "en";
+  const questionTranslations: Record<string, { text: string; options?: any }> = {};
 
   // Low-bandwidth & offline state
   const [lowBandwidth, setLowBandwidth] = useState(false);
@@ -258,49 +243,6 @@ export default function StudyQuestionnaire({
     }
   }, [answers, study.id, submitted]);
 
-  // Load language translations when locale changes
-  const handleLocaleChange = useCallback(
-    async (newLocale: SupportedLocale) => {
-      setLocale(newLocale);
-      if (newLocale === "en") {
-        setTranslatedStudy(null);
-        setQuestionTranslations({});
-        return;
-      }
-
-      setLoadingTranslation(true);
-      try {
-        const res = await fetch(`/api/studies/${study.id}/translations?lang=${newLocale}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.study) {
-            setTranslatedStudy({
-              title: data.study.title || study.title,
-              description: data.study.description || study.description,
-              safetyProtocolText: data.study.safetyProtocolText || study.safetyProtocolText,
-            });
-          }
-          if (data.questions) {
-            setQuestionTranslations(data.questions);
-          }
-        }
-      } catch (err) {
-        console.error("Failed to load translation:", err);
-      } finally {
-        setLoadingTranslation(false);
-      }
-    },
-    [study]
-  );
-
-  function toggleLowBandwidth() {
-    setLowBandwidth((prev) => {
-      const nextVal = !prev;
-      localStorage.setItem("tinat_low_bandwidth_enabled", String(nextVal));
-      return nextVal;
-    });
-  }
-
   function handleCopyLink() {
     navigator.clipboard.writeText(window.location.href);
     setCopied(true);
@@ -341,27 +283,6 @@ export default function StudyQuestionnaire({
       }
       return { ...previous, [questionId]: { ...currentGrid, [rowValue]: [...currentRow, optionValue] } };
     });
-  }
-
-  async function handleWithdraw() {
-    setWithdrawing(true);
-    try {
-      const res = await fetch(`/api/studies/${study.id}/withdraw`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reason: withdrawReason || "Participant voluntary withdrawal" }),
-      });
-      if (res.ok) {
-        localStorage.removeItem(`tinat_study_draft_${study.id}`);
-        router.push("/participant");
-        router.refresh();
-      }
-    } catch {
-      setError("Failed to withdraw from study. Please try again.");
-    } finally {
-      setWithdrawing(false);
-      setShowWithdrawModal(false);
-    }
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -458,10 +379,10 @@ export default function StudyQuestionnaire({
     }
   }
 
-  // Active titles and descriptions (translated with fallback)
-  const activeTitle = translatedStudy?.title || study.title;
-  const activeDescription = translatedStudy?.description || study.description;
-  const activeSafetyProtocol = translatedStudy?.safetyProtocolText || study.safetyProtocolText;
+  // Active titles and descriptions
+  const activeTitle = study.title;
+  const activeDescription = study.description;
+  const activeSafetyProtocol = study.safetyProtocolText;
   const hasRequiredFileUpload = study.questions.some(
     (question) => question.required && question.type === "FILE_UPLOAD"
   );

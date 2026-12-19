@@ -82,6 +82,9 @@ jobs:
       - name: Verify generated inventory
         run: npm run inventory:check
 
+      - name: Check platform claims
+        run: npm run check:claims
+
       - name: Check low-bandwidth page budgets
         run: npm run check:page-weight
 

@@ -4,25 +4,21 @@ import { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import {
   BarChart3,
-  Activity,
-  Sliders,
   Filter,
   Download,
   CheckCircle2,
   AlertCircle,
   TrendingUp,
   X,
-  Table as TableIcon,
   FileText,
   Plus,
   ShieldCheck,
   Tags,
-  GitCompare,
-  Sigma,
 } from "lucide-react";
 import { useToast } from "@/app/components/ui/Toast";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
+import { StudyCustomExportModal } from "../../../components/studies/StudyCustomExportModal";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { QuestionChartCard, PALETTE } from "./QuestionChartCard";
 import { StudyCleaningAndTable1Panel } from "./StudyCleaningAndTable1Panel";
@@ -1158,6 +1154,32 @@ export function DataVisualizationStudio({
               <Download className="h-3.5 w-3.5" />
               {spssExporting ? "Exporting SPSS…" : "Export SPSS"}
             </Button>
+
+            <StudyCustomExportModal
+              studyId={studyId}
+              studyTitle={studyTitle}
+              questions={questions.map((q) => ({
+                id: q.id,
+                text: q.text,
+                type: q.type,
+              }))}
+              responses={responses.map((r) => ({
+                id: r.id,
+                respondentCode: r.respondentCode || r.id,
+                submittedAt:
+                  typeof r.submittedAt === "string"
+                    ? r.submittedAt
+                    : r.submittedAt.toISOString(),
+                answers: r.answers.map((a) => ({
+                  questionId: a.questionId,
+                  textValue: a.textValue ?? null,
+                  numberValue: a.numberValue ?? null,
+                })),
+              }))}
+              initialSelectedResponseIds={filteredResponses.map((r) => r.id)}
+              buttonLabel="Custom Export"
+              buttonClassName="h-8"
+            />
 
             <button
               type="button"

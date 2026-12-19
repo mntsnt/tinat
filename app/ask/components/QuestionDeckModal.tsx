@@ -213,6 +213,7 @@ export function QuestionDeckModal({
     const scale = 2; // Always crisp 2x export
     canvas.width = cfg.w * scale;
     canvas.height = cfg.h * scale;
+    canvas.dataset.fontsReady = fontsReady ? "true" : "false";
 
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;

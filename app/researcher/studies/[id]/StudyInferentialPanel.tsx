@@ -2,13 +2,11 @@
 
 import { useMemo, useState } from "react";
 import {
-  Activity,
   AlertCircle,
   CheckCircle2,
   Copy,
   Check,
   GitCompare,
-  Sigma,
   TrendingUp,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";

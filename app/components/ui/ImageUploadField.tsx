@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { ImagePlus, Trash2, Replace, Check, Upload, ChevronDown, ChevronUp } from "lucide-react";
+import { ImagePlus, Trash2, Check, Upload } from "lucide-react";
 import { Button } from "./Button";
 import { cn } from "@/lib/utils";
 

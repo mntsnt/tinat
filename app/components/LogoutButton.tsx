@@ -16,7 +16,8 @@ export default function LogoutButton() {
         method: "POST",
       });
 
-      window.location.href = "/login";
+      router.push("/login");
+      router.refresh();
     } catch {
       setLoading(false);
     }

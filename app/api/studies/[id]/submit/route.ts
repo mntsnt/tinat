@@ -1,13 +1,11 @@
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/authGuard";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { jsonError } from "@/lib/validation";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import { executeBalancedReward } from "@/lib/ledger";
 import { calculateStudyRewardCredits } from "@/lib/credits/studyRewards";
 import { notifyResearcherStudyProgress } from "@/lib/platformEmailNotifications";
-import { CREDITS_DISCLAIMER } from "@/lib/config/features";
 import { getOrCreateParticipantLink, hasUserParticipated } from "@/lib/identity/linkService";
 import { checkPlatformConsent } from "@/lib/legal/consentService";
 import { isTinatFormRecord } from "@/lib/forms/classification";
@@ -145,15 +143,7 @@ export async function POST(
     }
 
     // ---------------------------------------------
-    // 7. Platform-Determined TC Reward
-    // ---------------------------------------------
-    const rewardPerResponse =
-      study.rewardCredits > 0
-        ? study.rewardCredits
-        : calculateStudyRewardCredits(study.estimatedMinutes, study.questions?.length || 1);
-
-    // ---------------------------------------------
-    // 8. Read answers
+    // 7. Read answers
     // ---------------------------------------------
 
     const body = await request.json();

@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Users,
   UserPlus,
   Trash2,
-  CheckCircle2,
   RefreshCw,
   User,
   GraduationCap,

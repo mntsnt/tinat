@@ -396,8 +396,8 @@ export function ProjectLiteratureTab({
     <section className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h3 className="font-semibold text-slate-900 dark:text-white">Literature discovery</h3>
-          <p className="mt-1 text-sm text-slate-500">
+          <h3 className="font-semibold text-foreground">Literature discovery</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
             Search PubMed or ScholarXiv and keep useful references with this project.
           </p>
         </div>
@@ -491,7 +491,7 @@ export function ProjectLiteratureTab({
       )}
 
       {showZoteroPicker && (
-        <div className="space-y-3 rounded-lg border border-border bg-card p-4">
+        <div className="space-y-3 rounded-md border border-border bg-card p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h4 className="font-medium text-foreground">Choose Zotero references</h4>
@@ -578,16 +578,16 @@ export function ProjectLiteratureTab({
 
       {papers.length > 0 && (
         <div className="space-y-3">
-          <h4 className="font-medium text-slate-900 dark:text-white">Search results</h4>
+          <h4 className="font-medium text-foreground">Search results</h4>
           {papers.map((paper) => {
             const isSaved = references.some((reference) => reference.arxivId === paper.arxivId);
             return (
               <article
                 key={paper.arxivId}
-                className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                className="rounded-md border border-border bg-card p-4"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <h5 className="font-semibold leading-6 text-slate-900 dark:text-white">
+                  <h5 className="font-semibold leading-6 text-foreground">
                     {paper.title}
                   </h5>
                   {canEdit && (
@@ -634,16 +634,16 @@ export function ProjectLiteratureTab({
 
       {references.length > 0 && (
         <div className="space-y-3 border-t border-border pt-5">
-          <h4 className="font-medium text-slate-900 dark:text-white">
+          <h4 className="font-medium text-foreground">
             Saved references <span className="text-sm text-muted-foreground">({references.length})</span>
           </h4>
           {references.map((reference) => (
             <article
               key={reference.id}
-              className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+              className="rounded-md border border-border bg-card p-4"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <h5 className="font-semibold leading-6 text-slate-900 dark:text-white">
+                <h5 className="font-semibold leading-6 text-foreground">
                   {reference.title}
                 </h5>
                 {canEdit && (
@@ -675,7 +675,7 @@ export function ProjectLiteratureTab({
 
       {zoteroReferences.length > 0 && (
         <div className="space-y-3 border-t border-border pt-5">
-          <h4 className="font-medium text-slate-900 dark:text-white">
+          <h4 className="font-medium text-foreground">
             Zotero references{" "}
             <span className="text-sm text-muted-foreground">
               ({zoteroReferences.length})
@@ -684,10 +684,10 @@ export function ProjectLiteratureTab({
           {zoteroReferences.map((reference) => (
             <article
               key={reference.id}
-              className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+              className="rounded-md border border-border bg-card p-4"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <h5 className="font-semibold leading-6 text-slate-900 dark:text-white">
+                <h5 className="font-semibold leading-6 text-foreground">
                   {reference.title}
                 </h5>
                 {canEdit && (
@@ -761,7 +761,7 @@ export function ProjectLiteratureTab({
       )}
 
       {!isLoadingReferences && references.length === 0 && papers.length === 0 && (
-        <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
+        <div className="rounded-md border border-dashed border-border p-8 text-center text-sm text-muted-foreground ">
           {hasSearched
             ? "No papers matched your search."
             : canEdit

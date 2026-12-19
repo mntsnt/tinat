@@ -867,6 +867,14 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     collector: [403],
     admin: [200]
   },
+  "POST /api/studies/[id]/export": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200, 400],
+    researcher_other: [403],
+    collector: [403],
+    admin: [200, 400]
+  },
   "GET /api/studies/[id]/export/excel": {
     anonymous: [401],
     participant: [403],
@@ -874,6 +882,14 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     researcher_other: [403],
     collector: [403],
     admin: [200]
+  },
+  "POST /api/studies/[id]/export/excel": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200, 400],
+    researcher_other: [403],
+    collector: [403],
+    admin: [200, 400]
   },
   "GET /api/studies/[id]/export/stata": {
     anonymous: [401],
@@ -883,6 +899,14 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     collector: [403],
     admin: [200]
   },
+  "POST /api/studies/[id]/export/stata": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200, 400],
+    researcher_other: [403],
+    collector: [403],
+    admin: [200, 400]
+  },
   "GET /api/studies/[id]/export/r": {
     anonymous: [401],
     participant: [403],
@@ -890,6 +914,14 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     researcher_other: [403],
     collector: [403],
     admin: [200]
+  },
+  "POST /api/studies/[id]/export/r": {
+    anonymous: [401],
+    participant: [403],
+    researcher_owner: [200, 400],
+    researcher_other: [403],
+    collector: [403],
+    admin: [200, 400]
   },
   "POST /api/studies/[id]/export/spss": {
     anonymous: [401],

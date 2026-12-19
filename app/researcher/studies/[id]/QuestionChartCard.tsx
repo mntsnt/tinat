@@ -8,10 +8,7 @@ import {
   ImageDown,
   Check,
   FileCode,
-  Filter,
-  Layers,
 } from "lucide-react";
-import { Badge } from "@/app/components/ui/Badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/Card";
 
 export const PALETTE = [
@@ -542,7 +539,6 @@ export function QuestionChartCard({
   studyTitle,
   items,
   totalAnswers,
-  totalStudyN,
   filterQuestionId,
   filterValue,
   onStratify,

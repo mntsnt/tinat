@@ -60,7 +60,7 @@ export function DataSubjectRightsSection({ userId }: { userId: string }) {
       document.body.removeChild(a);
       setMessage({ text: "Personal data exported successfully in structured JSON format.", type: "success" });
       loadRequests();
-    } catch (err) {
+    } catch {
       setMessage({ text: "Failed to download personal data. Please try again.", type: "error" });
     } finally {
       setDownloading(false);

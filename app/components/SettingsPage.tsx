@@ -24,6 +24,7 @@ import {
 import { ThemeToggle } from "./ThemeToggle";
 import { FaydaVerification } from "./FaydaVerification";
 import { Button } from "./ui/Button";
+import { useConfirm } from "./ui/ConfirmDialog";
 import { IntegrationConnections } from "./IntegrationConnections";
 
 type UserData = {
@@ -49,6 +50,7 @@ const inputClassName =
 
 export default function SettingsPage({ user }: { user: UserData }) {
   const router = useRouter();
+  const { confirm } = useConfirm();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -145,7 +147,13 @@ export default function SettingsPage({ user }: { user: UserData }) {
   }
 
   async function handleAvatarDelete() {
-    if (!confirm("Are you sure you want to remove your profile picture?")) return;
+    const ok = await confirm({
+      title: "Remove profile picture",
+      message: "Are you sure you want to remove your profile picture?",
+      variant: "danger",
+      confirmText: "Remove",
+    });
+    if (!ok) return;
     setAvatarLoading(true);
     setAvatarError("");
     setAvatarMessage("");

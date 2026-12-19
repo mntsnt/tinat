@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import {
   Users,
@@ -10,7 +10,6 @@ import {
   X,
   Clock,
   Trash2,
-  Mail,
   Loader2,
   AlertCircle,
   CheckCircle2,
@@ -87,7 +86,7 @@ interface Props {
   studyTitle: string;
 }
 
-export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
+export function StudyCollectorsTab({ studyId }: Props) {
   const { confirm, alert } = useConfirm();
   const [collectors, setCollectors] = useState<AssignedCollector[]>([]);
   const [applications, setApplications] = useState<CollectorApplication[]>([]);
@@ -111,7 +110,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
     text: string;
   } | null>(null);
 
-  const fetchCollectorData = async () => {
+  const fetchCollectorData = useCallback(async () => {
     try {
       setLoading(true);
       const res = await fetch(`/api/studies/${studyId}/collectors`);
@@ -126,7 +125,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [studyId]);
 
   const handleVerifyFunding = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -185,7 +184,7 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
 
   useEffect(() => {
     fetchCollectorData();
-  }, [studyId]);
+  }, [fetchCollectorData]);
 
   const handleApplicationDecision = async (applicationId: string, status: "APPROVED" | "DECLINED") => {
     try {
@@ -284,7 +283,6 @@ export function StudyCollectorsTab({ studyId, studyTitle }: Props) {
   };
 
   const pendingApps = applications.filter((a) => a.status === "PENDING");
-  const decidedApps = applications.filter((a) => a.status !== "PENDING");
 
   if (loading) {
     return (

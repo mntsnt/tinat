@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireStudyOwnerOrAdmin } from "@/lib/authGuard";
-import { resolveEffectiveLocale, SupportedLocale } from "@/lib/i18n";
 
 export async function GET(
   request: Request,

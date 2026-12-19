@@ -4,7 +4,6 @@ import { prisma } from "@/lib/prisma";
 import {
   generate6DigitCode,
   generateVerificationToken,
-  getActiveCodeForDebug,
 } from "@/lib/emailVerification";
 import { sendVerificationEmail } from "@/lib/emailService";
 import { getBaseUrl } from "@/lib/getRedirectUri";

@@ -1,30 +1,23 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useCallback } from "react";
 import type { DragEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import {
-  FolderKanban,
   ArrowLeft,
   CheckCircle2,
-  Clock,
   AlertCircle,
   Users,
   FileText,
   Activity,
   MessageSquare,
-  Scale,
   Plus,
-  Search,
-  Filter,
   ShieldCheck,
   ShieldAlert,
   Calendar,
   Lock,
   Globe2,
-  MoreVertical,
   Download,
   Copy,
   Trash2,
@@ -32,16 +25,11 @@ import {
   ExternalLink,
   ChevronRight,
   ChevronDown,
-  ChevronUp,
   BookOpen,
   Layers,
-  FileCode,
-  Tag,
-  Paperclip,
   Check,
   CheckSquare,
   Heart,
-  Info,
   MessagesSquare,
   Menu,
   X,
@@ -51,8 +39,6 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { Upload } from "lucide-react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { ArtifactRenderer } from "@/app/ai/components/ArtifactRenderer";
 import { ProjectTeamChat } from "./ProjectTeamChat";
 import { ProjectLiteratureTab } from "./ProjectLiteratureTab";
@@ -202,13 +188,8 @@ const FILE_FOLDERS = [
   { id: "MANUSCRIPT", label: "Manuscript Drafts" },
 ];
 
-const PROJECT_MARKDOWN_CLASS =
-  "prose prose-sm dark:prose-invert max-w-none break-words text-foreground [&>h1]:mb-3 [&>h1]:text-lg [&>h1]:font-semibold [&>h2]:mb-2 [&>h2]:mt-5 [&>h2]:text-base [&>h2]:font-semibold [&>h3]:mb-2 [&>h3]:mt-4 [&>h3]:text-sm [&>h3]:font-semibold [&>p]:my-3 [&>p]:leading-7 [&>ul]:my-3 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:my-3 [&>ol]:list-decimal [&>ol]:pl-5 [&>blockquote]:border-l-2 [&>blockquote]:border-primary/40 [&>blockquote]:pl-4 [&>blockquote]:text-muted-foreground [&>pre]:overflow-x-auto [&>pre]:rounded-lg [&>pre]:bg-muted [&>pre]:p-3 [&>table]:w-full [&>table]:border-collapse [&_th]:border [&_th]:border-border [&_th]:bg-muted/50 [&_th]:p-2 [&_th]:text-left [&_td]:border [&_td]:border-border [&_td]:p-2";
-
 export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWorkspaceClientProps) {
   const { confirm } = useConfirm();
-  const router = useRouter();
-  const [isDeletingProject, setIsDeletingProject] = useState(false);
   const [project, setProject] = useState<any>(null);
   const [auth, setAuth] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -265,7 +246,6 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
   const [dragOverStatus, setDragOverStatus] = useState<string | null>(null);
   const [fileFolderFilter, setFileFolderFilter] = useState("ALL");
-  const [notesCategoryFilter, setNotesCategoryFilter] = useState("ALL");
 
   // Modals state
   const [showTaskModal, setShowTaskModal] = useState(false);
@@ -285,7 +265,6 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
   const [uploadFileNotes, setUploadFileNotes] = useState("");
   const [isUploadingFile, setIsUploadingFile] = useState(false);
   const [deletingFileId, setDeletingFileId] = useState<string | null>(null);
-  const [isChatHeaderExpanded, setIsChatHeaderExpanded] = useState(false);
   const [isAiMaximized, setIsAiMaximized] = useState(false);
 
   useEffect(() => {
@@ -388,9 +367,36 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
     }
   }, [aiHistory, projectId]);
 
+  const fetchProject = useCallback(async (showLoading = true) => {
+    if (showLoading) {
+      setLoading(true);
+      setError(null);
+    }
+    try {
+      const res = await fetch(`/api/projects/${projectId}`);
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.error || "Failed to load project workspace");
+      }
+      const data = await res.json();
+      setProject(data.project);
+      setAuth(data.auth);
+      setTaskPhase(data.project.currentPhase || "PLANNING");
+      setMilestonePhase(data.project.currentPhase || "PLANNING");
+    } catch (err: any) {
+      if (showLoading) {
+        setError(err.message || "An error occurred");
+      } else {
+        setActionError("Your change was saved, but the project could not refresh. Reload to see the latest data.");
+      }
+    } finally {
+      if (showLoading) setLoading(false);
+    }
+  }, [projectId]);
+
   useEffect(() => {
     fetchProject();
-  }, [projectId]);
+  }, [fetchProject]);
 
   useEffect(() => {
     if (!auth?.canAccessHealthData) return;
@@ -454,33 +460,6 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
     }
   }
 
-  async function fetchProject(showLoading = true) {
-    if (showLoading) {
-      setLoading(true);
-      setError(null);
-    }
-    try {
-      const res = await fetch(`/api/projects/${projectId}`);
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}));
-        throw new Error(errorData.error || "Failed to load project workspace");
-      }
-      const data = await res.json();
-      setProject(data.project);
-      setAuth(data.auth);
-      setTaskPhase(data.project.currentPhase || "PLANNING");
-      setMilestonePhase(data.project.currentPhase || "PLANNING");
-    } catch (err: any) {
-      if (showLoading) {
-        setError(err.message || "An error occurred");
-      } else {
-        setActionError("Your change was saved, but the project could not refresh. Reload to see the latest data.");
-      }
-    } finally {
-      if (showLoading) setLoading(false);
-    }
-  }
-
   async function mutateProjectResource(
     path: string,
     method: "POST" | "PUT" | "PATCH" | "DELETE",
@@ -522,14 +501,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
   
 
-  // Load available studies when opening studies modal
-  useEffect(() => {
-    if (showStudyModal) {
-      fetchStudies();
-    }
-  }, [showStudyModal]);
-
-  async function fetchStudies() {
+  const fetchStudies = useCallback(async () => {
     try {
       const res = await fetch(`/api/projects/${projectId}/studies`);
       if (res.ok) {
@@ -539,7 +511,14 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
     } catch (e) {
       console.error(e);
     }
-  }
+  }, [projectId]);
+
+  // Load available studies when opening studies modal
+  useEffect(() => {
+    if (showStudyModal) {
+      fetchStudies();
+    }
+  }, [showStudyModal, fetchStudies]);
 
   async function exportDatasetToSheets() {
     setIsExportingSheets(true);
@@ -771,32 +750,6 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       undefined,
       "Milestone could not be deleted."
     );
-  }
-
-  // Delete Project
-  async function handleDeleteProject() {
-    const ok = await confirm({
-      title: "Delete Research Project",
-      message: `Are you sure you want to permanently delete "${project?.title}" and all its tasks, files, milestones, discussions, and activity logs? This action cannot be undone.`,
-      variant: "danger",
-      confirmText: "Delete Project",
-    });
-    if (!ok) return;
-
-    setIsDeletingProject(true);
-    try {
-      const res = await fetch(`/api/projects/${projectId}`, {
-        method: "DELETE",
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to delete project");
-      }
-      router.push("/projects");
-    } catch (err: any) {
-      setActionError(err.message || "Failed to delete project");
-      setIsDeletingProject(false);
-    }
   }
 
   // Send Invitation
@@ -1157,7 +1110,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
           { role: "assistant", content: `Error: ${data.error || "Project AI was unable to generate a response at this time. Please try again with a different query."}` },
         ]);
       }
-    } catch (err: any) {
+    } catch {
       setAiHistory([
         ...newHistory,
         { role: "assistant", content: `Error: Unable to connect to Project AI. Please check your internet connection and try again.` },
@@ -1390,7 +1343,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     setActiveTab(tab.id as any);
                     setSidebarOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-xs font-medium transition-colors ${
                     isActive
                       ? "bg-primary/10 text-primary font-semibold"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -1453,7 +1406,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${
                     isActive
                       ? "bg-primary/10 text-primary"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -1530,7 +1483,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               </div>
 
               {/* Research Phase Stepper Card */}
-              <div className="flex flex-col gap-2.5 rounded-lg border border-border/80 bg-muted/20 p-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-2.5 rounded-md border border-border/80 bg-muted/20 p-2.5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   <label htmlFor="project-phase" className="text-xs font-semibold text-muted-foreground">
                     Research Phase:
@@ -1591,7 +1544,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             {/* Top Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Progress Card */}
-              <div className="p-4 rounded-lg border border-border bg-card">
+              <div className="p-4 rounded-md border border-border bg-card">
                 <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
                   <span className="font-semibold uppercase tracking-wider">Project Progress</span>
                   <span className="font-bold text-primary dark:text-primary text-sm">
@@ -1621,7 +1574,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               </div>
 
               {/* Research Protocol Card */}
-              <div className="p-4 rounded-lg border border-border bg-card">
+              <div className="p-4 rounded-md border border-border bg-card">
                 <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                   Hypothesis / Research Question
                 </span>
@@ -1637,7 +1590,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               </div>
 
               {/* Ethics & Compliance Card */}
-              <div className="p-4 rounded-lg border border-border bg-card">
+              <div className="p-4 rounded-md border border-border bg-card">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-primary mb-2 uppercase tracking-wider">
                   <ShieldCheck className="w-4 h-4" />
                   IRB / Ethics Status
@@ -1658,7 +1611,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             {/* Upcoming Milestones & Recent Activity */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Upcoming Milestones */}
-              <div className="lg:col-span-2 p-4 rounded-lg border border-border bg-card">
+              <div className="lg:col-span-2 p-4 rounded-md border border-border bg-card">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-semibold text-sm text-foreground flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-primary" />
@@ -1671,7 +1624,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   {project.milestones?.slice(0, 4).map((m: any) => (
                     <div
                       key={m.id}
-                      className="flex items-center justify-between p-3 rounded-md bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 text-xs"
+                      className="flex items-center justify-between p-3 rounded-md bg-muted/40 border border-border text-xs"
                     >
                       <div className="flex items-center gap-3">
                         <button
@@ -1713,7 +1666,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
               </div>
 
               {/* Recent Activity Log */}
-              <div className="p-4 rounded-lg border border-border bg-card">
+              <div className="p-4 rounded-md border border-border bg-card">
                 <h3 className="font-semibold text-sm text-foreground mb-4 flex items-center gap-2">
                   <Activity className="w-4 h-4 text-primary" />
                   Recent Audit Activity
@@ -1745,23 +1698,23 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-2">
-                <div className="flex items-center p-1 rounded-md bg-slate-200/60 dark:bg-slate-800 text-xs font-semibold">
+                <div className="flex items-center p-1 rounded-md bg-muted text-xs font-semibold">
                   <button
                     onClick={() => setTaskView("kanban")}
-                    className={`px-3 py-1.5 rounded-lg transition-all ${
+                    className={`px-3 py-1.5 rounded-md transition-all ${
                       taskView === "kanban"
-                        ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-400"
+                        ? "bg-background text-foreground shadow-xs"
+                        : "text-muted-foreground"
                     }`}
                   >
                     Kanban Board
                   </button>
                   <button
                     onClick={() => setTaskView("list")}
-                    className={`px-3 py-1.5 rounded-lg transition-all ${
+                    className={`px-3 py-1.5 rounded-md transition-all ${
                       taskView === "list"
-                        ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-400"
+                        ? "bg-background text-foreground shadow-xs"
+                        : "text-muted-foreground"
                     }`}
                   >
                     List View
@@ -1810,7 +1763,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         }
                       }}
                       onDrop={(event) => void handleTaskDrop(event, col.id)}
-                      className={`min-h-[320px] rounded-lg border p-3.5 transition-colors ${
+                      className={`min-h-[320px] rounded-md border p-3.5 transition-colors ${
                         dragOverStatus === col.id
                           ? "border-primary bg-primary/10 ring-2 ring-primary/20"
                           : `border-border ${col.bg}`
@@ -1865,7 +1818,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                     ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
                                     : task.priority === "HIGH"
                                     ? "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
-                                    : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                                    : "bg-muted text-muted-foreground"
                                 }`}
                               >
                                 {task.priority}
@@ -1890,7 +1843,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                 <select
                                   value={task.status}
                                   onChange={(e) => handleTaskStatusChange(task.id, e.target.value)}
-                                  className="text-[10px] rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-0.5"
+                                  className="text-[10px] rounded border border-border bg-muted/40 p-0.5"
                                 >
                                   <option value="TODO">To Do</option>
                                   <option value="IN_PROGRESS">Progress</option>
@@ -1917,7 +1870,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             setTaskStatus(col.id);
                             setShowTaskModal(true);
                           }}
-                          className="mt-2.5 w-full py-2 px-3 rounded-lg border border-dashed border-border/80 hover:border-primary/50 hover:bg-background/80 text-muted-foreground hover:text-primary text-xs font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                          className="mt-2.5 w-full py-2 px-3 rounded-md border border-dashed border-border/80 hover:border-primary/50 hover:bg-background/80 text-muted-foreground hover:text-primary text-xs font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add task</span>
@@ -1930,7 +1883,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             ) : (
               /* List View */
               project.tasks?.length ? (
-                <div className="divide-y divide-border rounded-lg border border-border bg-card overflow-hidden text-xs">
+                <div className="divide-y divide-border rounded-md border border-border bg-card overflow-hidden text-xs">
                   {project.tasks.map((task: any) => (
                     <div key={task.id} className="p-4 flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
@@ -1956,7 +1909,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             className={`font-semibold ${
                               task.status === "COMPLETED"
                                 ? "line-through text-muted-foreground"
-                                : "text-slate-900 dark:text-white"
+                                : "text-foreground"
                             }`}
                           >
                             {task.title}
@@ -1976,14 +1929,14 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                        <span className="text-[11px] font-medium text-muted-foreground">
                           {task.assignee?.name || "Unassigned"}
                         </span>
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-sm ${
                             task.status === "COMPLETED"
                               ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-                              : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                              : "bg-muted text-muted-foreground"
                           }`}
                         >
                           {task.status}
@@ -2053,7 +2006,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 return (
                   <div
                     key={member.id}
-                    className="p-4 rounded-lg border border-border bg-card text-xs"
+                    className="p-4 rounded-md border border-border bg-card text-xs"
                   >
                     <div className="flex items-center gap-3 mb-3">
                       <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center text-sm uppercase">
@@ -2146,7 +2099,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             )}
 
             {/* Files List */}
-            <div className="divide-y divide-border rounded-lg border border-border bg-card overflow-hidden text-xs">
+            <div className="divide-y divide-border rounded-md border border-border bg-card overflow-hidden text-xs">
               {project.files?.filter((f: any) =>
                 fileFolderFilter === "ALL" ? true : f.folder === fileFolderFilter
               ).length === 0 ? (
@@ -2253,7 +2206,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
           <div className="space-y-6">
             <div className={activeTab === "records" ? "hidden" : "flex items-center justify-between"}>
               <div>
-                <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                <h3 className="font-bold text-base text-foreground">
                   Connected Tinat Data-Collection Studies
                 </h3>
               </div>
@@ -2261,7 +2214,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
             {activeTab === "studies" && auth?.canAccessHealthData && (
               <div className="grid gap-3 md:grid-cols-2">
-                <section className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
+                <section className="flex flex-col gap-3 rounded-md border border-border bg-card p-4">
                   <div className="min-w-0">
                     <h3 className="text-sm font-semibold text-foreground">Google Sheets dataset export</h3>
                     <p className="mt-1 text-xs text-muted-foreground">
@@ -2307,7 +2260,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   </div>
                 </section>
 
-                <section className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
+                <section className="flex flex-col gap-3 rounded-md border border-border bg-card p-4">
                   <div className="min-w-0">
                     <div className="flex items-center gap-3">
                       <Image
@@ -2370,7 +2323,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   )}
                 </section>
 
-                <section className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
+                <section className="flex flex-col gap-3 rounded-md border border-border bg-card p-4">
                   <div className="min-w-0">
                     <div className="flex items-center gap-3">
                       <Image
@@ -2414,13 +2367,13 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             {activeTab === "records" && (
               <div className="space-y-5">
                 <div>
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Research log</h2>
+                  <h2 className="text-lg font-semibold text-foreground">Research log</h2>
                   <p className="mt-1 text-sm text-muted-foreground">
                     Keep milestones, notes, discussions, decisions, deliverables, and literature references together.
                   </p>
                 </div>
 
-                <div className="flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-slate-800" role="tablist" aria-label="Research log sections">
+                <div className="flex gap-1 overflow-x-auto border-b border-border" role="tablist" aria-label="Research log sections">
                   {([
                     ["milestones", "Milestones", project.milestones?.length || 0],
                     ["notes", "Notes", project.notes?.length || 0],
@@ -2440,7 +2393,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       className={`shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors ${
                         recordTab === id
                           ? "border-primary text-primary"
-                          : "border-transparent text-muted-foreground hover:text-slate-900 dark:hover:text-white"
+                          : "border-transparent text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       {label} {count !== null && <span className="ml-1 text-xs text-muted-foreground">{count}</span>}
@@ -2459,7 +2412,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   <section className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <h3 className="font-semibold text-slate-900 dark:text-white">Project milestones</h3>
+                        <h3 className="font-semibold text-foreground">Project milestones</h3>
                         <p className="text-sm text-muted-foreground">Track major research checkpoints and completion.</p>
                       </div>
                       {(auth?.canManageProject || auth?.canMakeDecisions) && (
@@ -2469,7 +2422,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       )}
                     </div>
                     {project.milestones?.length ? (
-                      <div className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+                      <div className="divide-y divide-border rounded-md border border-border bg-card divide-border">
                         {project.milestones.map((milestone: ProjectMilestoneView) => (
                           <div key={milestone.id} className="flex items-start gap-3 p-4">
                             <button
@@ -2477,16 +2430,16 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                               disabled={!auth?.canEditTasks && !auth?.canManageProject}
                               onClick={() => handleToggleMilestone(milestone.id, milestone.isCompleted)}
                               aria-label={`${milestone.isCompleted ? "Reopen" : "Complete"} ${milestone.title}`}
-                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${milestone.isCompleted ? "border-emerald-600 bg-emerald-600 text-white" : "border-slate-300 dark:border-slate-600"} disabled:cursor-not-allowed disabled:opacity-50`}
+                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${milestone.isCompleted ? "border-emerald-600 bg-emerald-600 text-white" : "border-border"} disabled:cursor-not-allowed disabled:opacity-50`}
                             >
                               {milestone.isCompleted && <Check className="h-3.5 w-3.5" />}
                             </button>
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                                <h4 className={`font-medium ${milestone.isCompleted ? "text-muted-foreground line-through" : "text-slate-900 dark:text-white"}`}>{milestone.title}</h4>
-                                <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">{milestone.phase?.replace(/_/g, " ")}</span>
+                                <h4 className={`font-medium ${milestone.isCompleted ? "text-muted-foreground line-through" : "text-foreground"}`}>{milestone.title}</h4>
+                                <span className="rounded-sm bg-muted px-2 py-0.5 text-xs text-muted-foreground">{milestone.phase?.replace(/_/g, " ")}</span>
                               </div>
-                              {milestone.description && <p className="mt-1 whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">{milestone.description}</p>}
+                              {milestone.description && <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">{milestone.description}</p>}
                               <p className="mt-2 text-xs text-muted-foreground">
                                 {milestone.deadline ? `Due ${new Date(milestone.deadline).toLocaleDateString()}` : "No due date"}
                                 {milestone.tasks?.length ? ` · ${milestone.tasks.length} linked task${milestone.tasks.length === 1 ? "" : "s"}` : ""}
@@ -2501,7 +2454,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-muted-foreground dark:border-slate-700">
+                      <div className="rounded-md border border-dashed border-border p-8 text-center text-sm text-muted-foreground ">
                         No milestones yet. Add the first checkpoint for this project.
                       </div>
                     )}
@@ -2512,7 +2465,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   <section className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <h3 className="font-semibold text-slate-900 dark:text-white">Research notes</h3>
+                        <h3 className="font-semibold text-foreground">Research notes</h3>
                         <p className="text-sm text-muted-foreground">Store meeting notes, literature observations, and protocol details.</p>
                       </div>
                       {(auth?.canEditTasks || auth?.canMakeDecisions) && (
@@ -2522,17 +2475,17 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     {project.notes?.length ? (
                       <div className="grid gap-3 md:grid-cols-2">
                         {project.notes.map((note: ProjectNoteView) => (
-                          <article key={note.id} className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                          <article key={note.id} className="rounded-md border border-border bg-card p-4">
                             <div className="flex items-start justify-between gap-3">
                               <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <h4 className="font-semibold text-slate-900 dark:text-white">{note.title}</h4>
+                                  <h4 className="font-semibold text-foreground">{note.title}</h4>
                                   {note.isPinned && <span className="rounded bg-primary/10 px-2 py-0.5 text-xs text-primary">Pinned</span>}
                                 </div>
                                 <p className="mt-1 text-xs text-muted-foreground">{note.category} · {note.author?.name || "Research team"} · {new Date(note.updatedAt).toLocaleDateString()}</p>
                               </div>
                               <div className="flex shrink-0 gap-1">
-                                {(auth?.canEditTasks || auth?.canMakeDecisions) && <button type="button" onClick={() => handleToggleNotePinned(note.id, note.isPinned)} className="rounded px-2 py-1 text-xs text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">{note.isPinned ? "Unpin" : "Pin"}</button>}
+                                {(auth?.canEditTasks || auth?.canMakeDecisions) && <button type="button" onClick={() => handleToggleNotePinned(note.id, note.isPinned)} className="rounded-sm px-2 py-1 text-xs text-muted-foreground hover:bg-muted">{note.isPinned ? "Unpin" : "Pin"}</button>}
                                 {(auth?.canManageProject || auth?.canMakeDecisions) && <button type="button" onClick={() => handleDeleteNote(note.id, note.title)} aria-label={`Delete note ${note.title}`} className="rounded p-2 text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/30"><Trash2 className="h-4 w-4" /></button>}
                               </div>
                             </div>
@@ -2543,7 +2496,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-muted-foreground dark:border-slate-700">No notes yet. Create a shared research note for the team.</div>
+                      <div className="rounded-md border border-dashed border-border p-8 text-center text-sm text-muted-foreground ">No notes yet. Create a shared research note for the team.</div>
                     )}
                   </section>
                 )}
@@ -2552,7 +2505,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   <section className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <h3 className="font-semibold text-slate-900 dark:text-white">Team discussions</h3>
+                        <h3 className="font-semibold text-foreground">Team discussions</h3>
                         <p className="text-sm text-muted-foreground">Discuss study methods and keep replies attached to their topic.</p>
                       </div>
                       <button onClick={() => setShowDiscussionModal(true)} className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Plus className="h-4 w-4" /> Start discussion</button>
@@ -2560,13 +2513,13 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     {project.discussions?.length ? (
                       <div className="space-y-3">
                         {project.discussions.map((discussion: ProjectDiscussionView) => (
-                          <article key={discussion.id} className="rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+                          <article key={discussion.id} className="rounded-md border border-border bg-card">
                             <div className="p-4">
                               <div className="flex flex-wrap items-start justify-between gap-3">
                                 <div className="min-w-0">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <h4 className="font-semibold text-slate-900 dark:text-white">{discussion.title}</h4>
-                                    <span className={`rounded px-2 py-0.5 text-xs ${discussion.isResolved ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"}`}>{discussion.isResolved ? "Resolved" : "Open"}</span>
+                                    <h4 className="font-semibold text-foreground">{discussion.title}</h4>
+                                    <span className={`rounded px-2 py-0.5 text-xs ${discussion.isResolved ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" : "bg-muted text-muted-foreground"}`}>{discussion.isResolved ? "Resolved" : "Open"}</span>
                                   </div>
                                   <p className="mt-1 text-xs text-muted-foreground">{discussion.category} · {discussion.author?.name || "Research team"} · {new Date(discussion.createdAt).toLocaleDateString()}</p>
                                 </div>
@@ -2588,7 +2541,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                     <Heart className={`h-3.5 w-3.5 ${discussion.reactions?.length ? "fill-current" : ""}`} />
                                     {discussion._count?.reactions ?? 0}
                                   </button>
-                                  {(auth?.canManageProject || discussion.author?.id === currentUserId) && <button type="button" onClick={() => handleToggleDiscussionResolved(discussion.id, discussion.isResolved)} className="rounded px-2 py-1 text-xs text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">{discussion.isResolved ? "Reopen" : "Resolve"}</button>}
+                                  {(auth?.canManageProject || discussion.author?.id === currentUserId) && <button type="button" onClick={() => handleToggleDiscussionResolved(discussion.id, discussion.isResolved)} className="rounded-sm px-2 py-1 text-xs text-muted-foreground hover:bg-muted">{discussion.isResolved ? "Reopen" : "Resolve"}</button>}
                                   {(auth?.canManageProject || discussion.author?.id === currentUserId) && <button type="button" onClick={() => handleDeleteDiscussion(discussion.id, discussion.title)} aria-label={`Delete discussion ${discussion.title}`} className="rounded p-2 text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/30"><Trash2 className="h-4 w-4" /></button>}
                                 </div>
                               </div>
@@ -2597,7 +2550,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                               </div>
                             </div>
                             {activeDiscussion === discussion.id && (
-                              <div className="space-y-3 border-t border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-muted/30">
+                              <div className="space-y-3 border-t border-border bg-muted/30 p-4  ">
                                 {discussion.replies?.map((reply: ProjectDiscussionReplyView) => (
                                   <div key={reply.id} className="rounded-md border border-border/60 bg-card p-3.5">
                                     <ArtifactRenderer content={reply.content} />
@@ -2630,7 +2583,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-muted-foreground dark:border-slate-700">No discussions yet. Start a thread to gather the team’s input.</div>
+                      <div className="rounded-md border border-dashed border-border p-8 text-center text-sm text-muted-foreground ">No discussions yet. Start a thread to gather the team’s input.</div>
                     )}
                   </section>
                 )}
@@ -2639,7 +2592,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   <section className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <h3 className="font-semibold text-slate-900 dark:text-white">Methodological decisions</h3>
+                        <h3 className="font-semibold text-foreground">Methodological decisions</h3>
                         <p className="text-sm text-muted-foreground">Record the rationale behind important changes to the research plan.</p>
                       </div>
                       {auth?.canMakeDecisions && <button onClick={() => setShowDecisionModal(true)} className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Plus className="h-4 w-4" /> Log decision</button>}
@@ -2647,16 +2600,16 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     {project.decisions?.length ? (
                       <ol className="space-y-3">
                         {project.decisions.map((decision: ProjectDecisionView) => (
-                          <li key={decision.id} className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                          <li key={decision.id} className="rounded-md border border-border bg-card p-4">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 <span className="font-semibold text-primary">Decision #{decision.decisionNumber}</span>
-                                <span className={`rounded px-2 py-0.5 text-xs ${decision.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}>{decision.status}</span>
+                                <span className={`rounded-sm px-2 py-0.5 text-xs ${decision.status === "ACTIVE" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground"}`}>{decision.status}</span>
                               </div>
                               <span className="text-xs text-muted-foreground">{new Date(decision.date).toLocaleDateString()} · {decision.madeBy?.name || "Research lead"}</span>
                             </div>
-                            <p className="mt-3 font-medium text-slate-900 dark:text-white">{decision.decision}</p>
-                            {decision.reason && <p className="mt-2 whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">{decision.reason}</p>}
+                            <p className="mt-3 font-medium text-foreground">{decision.decision}</p>
+                            {decision.reason && <p className="mt-2 whitespace-pre-wrap text-sm text-muted-foreground">{decision.reason}</p>}
                             {decision.relatedDoc && (
                               <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-muted/50 px-2.5 py-1 text-xs text-muted-foreground">
                                 <span className="font-medium text-foreground">Document:</span>
@@ -2667,7 +2620,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         ))}
                       </ol>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-muted-foreground dark:border-slate-700">No methodological decisions recorded yet.</div>
+                      <div className="rounded-md border border-dashed border-border p-8 text-center text-sm text-muted-foreground ">No methodological decisions recorded yet.</div>
                     )}
                   </section>
                 )}
@@ -2676,19 +2629,19 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   <section className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <h3 className="font-semibold text-slate-900 dark:text-white">Research deliverables</h3>
+                        <h3 className="font-semibold text-foreground">Research deliverables</h3>
                         <p className="text-sm text-muted-foreground">Track papers, abstracts, datasets, and publication status.</p>
                       </div>
                       {auth?.canEditTasks && <button onClick={() => setShowOutputModal(true)} className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Plus className="h-4 w-4" /> Add deliverable</button>}
                     </div>
                     {project.outputs?.length ? (
-                      <div className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+                      <div className="divide-y divide-border rounded-md border border-border bg-card divide-border">
                         {project.outputs.map((output: ProjectOutputView) => {
                           const deliverableUrl = output.linkUrl || output.fileUrl;
                           return (
                             <div key={output.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                               <div className="min-w-0">
-                                <h4 className="font-semibold text-slate-900 dark:text-white">{output.title}</h4>
+                                <h4 className="font-semibold text-foreground">{output.title}</h4>
                                 <p className="mt-1 text-xs text-muted-foreground">{output.type.replace(/_/g, " ")}{output.targetJournal ? ` · ${output.targetJournal}` : ""}{output.submissionDeadline ? ` · Due ${new Date(output.submissionDeadline).toLocaleDateString()}` : ""}</p>
                                 {deliverableUrl && <a href={deliverableUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-sm text-primary hover:underline"><ExternalLink className="h-3.5 w-3.5" /> Open deliverable</a>}
                               </div>
@@ -2711,7 +2664,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         })}
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center text-sm text-muted-foreground dark:border-slate-700">No deliverables registered yet.</div>
+                      <div className="rounded-md border border-dashed border-border p-8 text-center text-sm text-muted-foreground ">No deliverables registered yet.</div>
                     )}
                   </section>
                 )}
@@ -2736,17 +2689,17 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
             <div className={activeTab === "records" ? "hidden" : "grid grid-cols-1 md:grid-cols-2 gap-4"}>
               {project.linkedStudies?.length === 0 ? (
-                <div className="col-span-full p-6 text-center text-muted-foreground rounded-md border border-dashed border-slate-200 dark:border-slate-800">
+                <div className="col-span-full p-6 text-center text-muted-foreground rounded-md border border-dashed border-border">
                   No data-collection studies linked to this project yet. Connect a study to see live participant metrics.
                 </div>
               ) : (
                 project.linkedStudies?.map((ls: any) => (
                   <div
                     key={ls.id}
-                    className="p-5 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs"
+                    className="p-5 rounded-md border border-border bg-card text-xs"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-bold text-sm text-slate-900 dark:text-white">
+                      <span className="font-bold text-sm text-foreground">
                         {ls.study.title}
                       </span>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
@@ -2759,7 +2712,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       className="mb-4 max-h-10 overflow-hidden text-sm text-muted-foreground"
                     />
 
-                    <div className="grid grid-cols-2 gap-3 p-3 rounded-md bg-slate-50 dark:bg-slate-800/40 text-center mb-3">
+                    <div className="grid grid-cols-2 gap-3 p-3 rounded-md bg-muted/40 text-center mb-3">
                       <div>
                         <div className="text-base font-bold text-primary dark:text-primary">
                           {ls.study._count?.responses || 0}
@@ -2767,14 +2720,14 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         <span className="text-[10px] text-muted-foreground">Participant Responses</span>
                       </div>
                       <div>
-                        <div className="text-base font-bold text-slate-800 dark:text-slate-200">
+                        <div className="text-base font-bold text-foreground">
                           {ls.study._count?.questions || 0}
                         </div>
                         <span className="text-[10px] text-muted-foreground">Instrument Questions</span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-muted-foreground">
+                    <div className="flex items-center justify-between pt-2 border-t border-border text-[10px] text-muted-foreground">
                       <span>Linked by {ls.linkedBy?.name}</span>
                       <Link
                         href={`/researcher/studies`}
@@ -2798,7 +2751,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
           <div
             className={
               isAiMaximized
-                ? "fixed inset-0 z-50 flex flex-col bg-background p-3 sm:p-5 shadow-2xl animate-in fade-in duration-150"
+                ? "fixed inset-0 z-50 flex flex-col bg-background p-3 sm:p-5 shadow-lg animate-in fade-in duration-150"
                 : "flex h-full min-h-0 flex-1 flex-col"
             }
           >
@@ -2820,7 +2773,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <label className="relative flex max-w-[190px] items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 text-xs text-foreground">
+                  <label className="relative flex max-w-[190px] items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs text-foreground">
                     <TinatLogo size={14} variant="color" />
                     <span className="sr-only">Project AI model</span>
                     <select
@@ -2855,7 +2808,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       }}
                       disabled={aiLoading}
                       title="Clear chat history"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors disabled:opacity-50"
                     >
                       <RotateCcw className="h-3.5 w-3.5 text-muted-foreground" />
                       <span className="hidden sm:inline">Clear Chat</span>
@@ -2865,7 +2818,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   <button
                     type="button"
                     onClick={() => setIsAiMaximized((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors shadow-2xs"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors shadow-2xs"
                     title={isAiMaximized ? "Exit Fullscreen (Esc)" : "Expand AI Workspace to Fullscreen"}
                   >
                     {isAiMaximized ? (
@@ -2894,7 +2847,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     disabled={aiLoading}
                     onClick={() => handleAskAI(undefined, act.id)}
                     title={act.desc}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border/80 bg-background px-3 py-1.5 text-xs font-medium text-foreground transition hover:border-primary/40 hover:bg-muted disabled:opacity-50"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border/80 bg-background px-3 py-1.5 text-xs font-medium text-foreground transition hover:border-primary/40 hover:bg-muted disabled:opacity-50"
                   >
                     <span>{act.label}</span>
                   </button>
@@ -3106,7 +3059,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
       {showMilestoneModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-lg rounded-lg border border-border bg-card p-5 shadow-xl">
+          <div className="w-full max-w-lg rounded-md border border-border bg-card p-5 shadow-lg">
             <h3 className="mb-4 text-base font-semibold text-foreground">Add project milestone</h3>
             <form onSubmit={handleCreateMilestone} className="space-y-4 text-sm">
               <div>
@@ -3141,8 +3094,8 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Task Modal */}
       {showTaskModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
+          <div className="bg-card rounded-md max-w-lg w-full p-5 border border-border shadow-lg">
+            <h3 className="text-base font-bold text-foreground mb-4">
               Add Research Task
             </h3>
             <form onSubmit={handleCreateTask} className="space-y-4 text-xs">
@@ -3239,11 +3192,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-2 pt-4 border-t border-border">
                 <button
                   type="button"
                   onClick={() => setShowTaskModal(false)}
-                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-border font-semibold"
                 >
                   Cancel
                 </button>
@@ -3262,8 +3215,8 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Invite Modal */}
       {showInviteModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-md max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
+          <div className="bg-card rounded-md max-w-md w-full p-5 border border-border shadow-lg">
+            <h3 className="text-base font-bold text-foreground mb-4">
               Invite Collaborator to Workspace
             </h3>
             <form onSubmit={handleInviteMember} className="space-y-4 text-xs">
@@ -3305,11 +3258,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-2 pt-4 border-t border-border">
                 <button
                   type="button"
                   onClick={() => setShowInviteModal(false)}
-                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-border font-semibold"
                 >
                   Cancel
                 </button>
@@ -3328,8 +3281,8 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Decision Modal */}
       {showDecisionModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
+          <div className="bg-card rounded-md max-w-lg w-full p-5 border border-border shadow-lg">
+            <h3 className="text-base font-bold text-foreground mb-4">
               Log Methodological Decision
             </h3>
             <form onSubmit={handleCreateDecision} className="space-y-4 text-xs">
@@ -3367,11 +3320,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-2 pt-4 border-t border-border">
                 <button
                   type="button"
                   onClick={() => setShowDecisionModal(false)}
-                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-border font-semibold"
                 >
                   Cancel
                 </button>
@@ -3390,8 +3343,8 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Note Modal */}
       {showNoteModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
+          <div className="bg-card rounded-md max-w-lg w-full p-5 border border-border shadow-lg">
+            <h3 className="text-base font-bold text-foreground mb-4">
               Create Research Note
             </h3>
             <form onSubmit={handleCreateNote} className="space-y-4 text-xs">
@@ -3428,15 +3381,15 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   required
                   value={noteContent}
                   onChange={(e) => setNoteContent(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-background font-mono"
+                  className="w-full px-3.5 py-2 rounded-md border border-border bg-muted/30 font-mono"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-2 pt-4 border-t border-border">
                 <button
                   type="button"
                   onClick={() => setShowNoteModal(false)}
-                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-border font-semibold"
                 >
                   Cancel
                 </button>
@@ -3455,8 +3408,8 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Discussion Modal */}
       {showDiscussionModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
+          <div className="bg-card rounded-md max-w-lg w-full p-5 border border-border shadow-lg">
+            <h3 className="text-base font-bold text-foreground mb-4">
               Start Methodological Discussion
             </h3>
             <form onSubmit={handleCreateDiscussion} className="space-y-4 text-xs">
@@ -3494,11 +3447,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-2 pt-4 border-t border-border">
                 <button
                   type="button"
                   onClick={() => setShowDiscussionModal(false)}
-                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-border font-semibold"
                 >
                   Cancel
                 </button>
@@ -3517,15 +3470,15 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Connect Study Modal */}
       {showStudyModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
+          <div className="bg-card rounded-md max-w-lg w-full p-5 border border-border shadow-lg">
+            <h3 className="text-base font-bold text-foreground mb-4">
               Connect Tinat Study
             </h3>
             <form onSubmit={handleLinkStudy} className="space-y-4 text-xs">
               <div>
                 <label className="block font-medium mb-1">Select Study Owned by You *</label>
                 {availableStudies.length === 0 ? (
-                  <p className="p-3 rounded-md bg-slate-50 dark:bg-slate-800 text-muted-foreground">
+                  <p className="p-3 rounded-md bg-muted/40 text-muted-foreground">
                     No available studies found. You can create a new data-collection study in the Study Manager.
                   </p>
                 ) : (
@@ -3556,11 +3509,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-2 pt-4 border-t border-border">
                 <button
                   type="button"
                   onClick={() => setShowStudyModal(false)}
-                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-border font-semibold"
                 >
                   Cancel
                 </button>
@@ -3580,7 +3533,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
             {/* MODAL: UPLOAD FILE */}
       {showFileModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-md border border-border bg-card p-6 shadow-2xl">
+          <div className="w-full max-w-lg rounded-md border border-border bg-card p-6 shadow-lg">
             <div className="flex items-center justify-between border-b border-border pb-3 mb-4">
               <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
                 <Upload className="w-4 h-4 text-primary" />
@@ -3683,8 +3636,8 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
       {/* Output Modal */}
       {showOutputModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-md max-w-lg w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4">
+          <div className="bg-card rounded-md max-w-lg w-full p-5 border border-border shadow-lg">
+            <h3 className="text-base font-bold text-foreground mb-4">
               Add Deliverable / Manuscript
             </h3>
             <form onSubmit={handleCreateOutput} className="space-y-4 text-xs">
@@ -3737,11 +3690,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-2 pt-4 border-t border-border">
                 <button
                   type="button"
                   onClick={() => setShowOutputModal(false)}
-                  className="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-800 font-semibold"
+                  className="px-4 py-2 rounded-md border border-border font-semibold"
                 >
                   Cancel
                 </button>
