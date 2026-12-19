@@ -28,6 +28,10 @@ const IGNORE_DIRS = [
   "generated",
   "scratch",
   ".agents",
+  ".claude",
+  ".windsurf",
+  ".cursor",
+  ".devin",
 ];
 
 const ROOT_APP = path.resolve(__dirname, "..");
