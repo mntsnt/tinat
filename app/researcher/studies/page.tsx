@@ -7,6 +7,7 @@ import { Badge } from "../../components/ui/Badge";
 import { ButtonLink } from "../../components/ui/Button";
 import { BookOpen, FilePlus, ArrowRight } from "lucide-react";
 import { StudyBanner } from "../../components/studies/StudyBanner";
+import { StudyDeleteButton } from "../../components/StudyDeleteButton";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 
@@ -120,15 +121,22 @@ export default async function ResearcherStudiesPage() {
                   </span>
                 </div>
               </CardContent>
-              <CardFooter className="mt-auto border-t border-border pt-3">
+              <CardFooter className="mt-auto border-t border-border pt-3 flex items-center gap-2">
                 <ButtonLink
                   href={study.status === "DRAFT" ? `/researcher/studies/new?draftId=${study.id}` : `/researcher/studies/${study.id}`}
                   variant="ghost"
                   size="sm"
-                  className="w-full justify-between"
+                  className="flex-1 justify-between"
                 >
                   {study.status === "DRAFT" ? "Continue editing" : "Open study"} <ArrowRight className="w-3.5 h-3.5" />
                 </ButtonLink>
+                {study.status === "DRAFT" && (
+                  <StudyDeleteButton
+                    studyId={study.id}
+                    studyTitle={study.title}
+                    status={study.status}
+                  />
+                )}
               </CardFooter>
             </Card>
           ))}

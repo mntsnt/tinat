@@ -7,6 +7,7 @@ import {
 import { ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
+import { StudyDeleteButton } from "../components/StudyDeleteButton";
 import { BookOpen, ArrowRight, FilePlus } from "lucide-react";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
@@ -154,10 +155,22 @@ export default async function ResearcherDashboard() {
                     </div>
                   )}
                 </CardContent>
-                <CardFooter className="mt-auto border-t border-border pt-3 flex gap-2">
-                  <ButtonLink href={`/researcher/studies/${study.id}`} variant="ghost" size="sm" className="flex-1 justify-between">
-                    Open study <ArrowRight className="w-3.5 h-3.5" />
+                <CardFooter className="mt-auto border-t border-border pt-3 flex items-center gap-2">
+                  <ButtonLink
+                    href={study.status === "DRAFT" ? `/researcher/studies/new?draftId=${study.id}` : `/researcher/studies/${study.id}`}
+                    variant="ghost"
+                    size="sm"
+                    className="flex-1 justify-between"
+                  >
+                    {study.status === "DRAFT" ? "Continue editing" : "Open study"} <ArrowRight className="w-3.5 h-3.5" />
                   </ButtonLink>
+                  {study.status === "DRAFT" && (
+                    <StudyDeleteButton
+                      studyId={study.id}
+                      studyTitle={study.title}
+                      status={study.status}
+                    />
+                  )}
                   {study._count.responses > 0 && (
                     <ButtonLink
                       href={`/researcher/studies/${study.id}?view=visualizations`}

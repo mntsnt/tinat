@@ -36,6 +36,7 @@ import {
 } from "lucide-react";
 import { STUDY_BANNERS, type StudyBannerTheme } from "@/lib/studyBanners";
 import { StudyBanner as StudyBannerPreview } from "../../../components/studies/StudyBanner";
+import { StudyDeleteButton } from "../../../components/StudyDeleteButton";
 import { calculateStudyRewardCredits } from "@/lib/credits/studyRewards";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
 import {
@@ -1747,7 +1748,19 @@ function CreateStudyForm() {
           </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-3 pt-6 border-t border-border sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-3 pt-6 border-t border-border sm:flex-row sm:justify-end sm:items-center">
+          {draftId && (
+            <div className="sm:mr-auto">
+              <StudyDeleteButton
+                studyId={draftId}
+                studyTitle={title.trim() || "Untitled study"}
+                redirectAfterDelete="/researcher/studies"
+                variant="button"
+                label="Delete Draft"
+                status="DRAFT"
+              />
+            </div>
+          )}
           {!draftId && (
             <Button
               type="button"

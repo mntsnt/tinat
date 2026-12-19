@@ -11,6 +11,8 @@ interface StudyDeleteButtonProps {
   studyTitle: string;
   redirectAfterDelete?: string;
   variant?: "icon" | "button";
+  label?: string;
+  status?: string;
 }
 
 export function StudyDeleteButton({
@@ -18,6 +20,8 @@ export function StudyDeleteButton({
   studyTitle,
   redirectAfterDelete,
   variant = "icon",
+  label,
+  status,
 }: StudyDeleteButtonProps) {
   const router = useRouter();
   const { confirm, alert } = useConfirm();
@@ -27,11 +31,14 @@ export function StudyDeleteButton({
     e.preventDefault();
     e.stopPropagation();
 
+    const isDraft = status === "DRAFT";
     const ok = await confirm({
-      title: "Delete Research Study",
-      message: `Are you sure you want to delete "${studyTitle}" and all its questions and collected responses? This action is permanent and cannot be undone.`,
+      title: isDraft ? "Delete Draft Study" : "Delete Research Study",
+      message: isDraft
+        ? `Are you sure you want to permanently delete the draft "${studyTitle}" and its saved questions?`
+        : `Are you sure you want to delete "${studyTitle}" and all its questions and collected responses? This action is permanent and cannot be undone.`,
       variant: "danger",
-      confirmText: "Delete Study",
+      confirmText: isDraft ? "Delete Draft" : "Delete Study",
     });
 
     if (!ok) return;
@@ -79,7 +86,7 @@ export function StudyDeleteButton({
         className="gap-1.5"
       >
         <Trash2 className="w-4 h-4" />
-        Delete Study
+        {label || (status === "DRAFT" ? "Delete Draft" : "Delete Study")}
       </Button>
     );
   }
@@ -89,8 +96,8 @@ export function StudyDeleteButton({
       type="button"
       onClick={handleDelete}
       disabled={loading}
-      aria-label={`Delete study ${studyTitle}`}
-      title="Delete study"
+      aria-label={`Delete ${status === "DRAFT" ? "draft study" : "study"} ${studyTitle}`}
+      title={status === "DRAFT" ? "Delete draft study" : "Delete study"}
       className="p-1.5 rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors disabled:opacity-50"
     >
       <Trash2 className="w-4 h-4" />

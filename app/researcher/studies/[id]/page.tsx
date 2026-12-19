@@ -4,6 +4,7 @@ import { getSession } from "../../../../lib/auth";
 import { prisma } from "../../../../lib/prisma";
 import FundStudyButton from "../../../components/FundStudyButton";
 import PublishUnfundedButton from "../../../components/PublishUnfundedButton";
+import { StudyDeleteButton } from "../../../components/StudyDeleteButton";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { Badge } from "../../../components/ui/Badge";
 import { ButtonLink, getButtonClasses } from "../../../components/ui/Button";
@@ -254,9 +255,19 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                         Required to activate researcher studies.
                       </p>
                     </div>
-                    <ButtonLink href="/researcher/settings#verification" variant="outline" size="sm" className="shrink-0">
-                      Verify Fayda
-                    </ButtonLink>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <ButtonLink href="/researcher/settings#verification" variant="outline" size="sm">
+                        Verify Fayda
+                      </ButtonLink>
+                      <StudyDeleteButton
+                        studyId={study.id}
+                        studyTitle={study.title}
+                        redirectAfterDelete="/researcher/studies"
+                        variant="button"
+                        label="Delete Draft"
+                        status="DRAFT"
+                      />
+                    </div>
                   </>
                 ) : (
                   <>
@@ -266,12 +277,22 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                         Open the study to participants. They receive {study.rewardCredits} TC per verified response.
                       </p>
                     </div>
-                    <PublishUnfundedButton
-                      studyId={study.id}
-                      label="Publish study"
-                      ethicsStatus={activeStudy.ethicsApproval?.status ?? null}
-                      ethicsExempt={activeStudy.ethicsExempt}
-                    />
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <PublishUnfundedButton
+                        studyId={study.id}
+                        label="Publish study"
+                        ethicsStatus={activeStudy.ethicsApproval?.status ?? null}
+                        ethicsExempt={activeStudy.ethicsExempt}
+                      />
+                      <StudyDeleteButton
+                        studyId={study.id}
+                        studyTitle={study.title}
+                        redirectAfterDelete="/researcher/studies"
+                        variant="button"
+                        label="Delete Draft"
+                        status="DRAFT"
+                      />
+                    </div>
                   </>
                 )}
               </div>
