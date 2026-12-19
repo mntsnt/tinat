@@ -32,7 +32,6 @@ const FOOTER_PATHS = new Set([
   "/terms",
   "/charter",
   "/code-of-conduct",
-  "/transparency",
   "/dpa",
   "/academy",
 ]);

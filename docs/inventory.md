@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-19T11:04:10.332Z<br />
+**Generated At:** 2026-12-19T11:44:56.436Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -152,7 +152,7 @@
 
 ---
 
-## 3. Web Application Page Routes (68 Pages)
+## 3. Web Application Page Routes (67 Pages)
 
 | Page Route | Relative Path |
 | :--- | :--- |
@@ -222,12 +222,11 @@
 | `/reset-password` | `app/reset-password/page.tsx` |
 | `/status` | `app/status/page.tsx` |
 | `/terms` | `app/terms/page.tsx` |
-| `/transparency` | `app/transparency/page.tsx` |
 | `/verify-email` | `app/verify-email/page.tsx` |
 
 ---
 
-## 4. API Route Handlers (160 Handlers)
+## 4. API Route Handlers (159 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -382,7 +381,6 @@
 | `/api/studies/[id]/submit` | `POST` | `[PARTICIPANT]` | `app/api/studies/[id]/submit/route.ts` |
 | `/api/studies/[id]/translations` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/translations/route.ts` |
 | `/api/studies/[id]/withdraw` | `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/withdraw/route.ts` |
-| `/api/transparency` | `GET` | `PUBLIC / UNGUARDED` | `app/api/transparency/route.ts` |
 | `/api/user/dsr/consent` | `POST` | `AUTHENTICATED_USER` | `app/api/user/dsr/consent/route.ts` |
 | `/api/user/dsr/delete` | `POST` | `AUTHENTICATED_USER` | `app/api/user/dsr/delete/route.ts` |
 | `/api/user/dsr/export` | `GET` | `AUTHENTICATED_USER` | `app/api/user/dsr/export/route.ts` |

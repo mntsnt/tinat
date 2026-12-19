@@ -1124,14 +1124,6 @@ export const ROUTE_AUTH_MATRIX: Record<string, MatrixRule> = {
     collector: [200, 400, 404],
     admin: [200, 400, 404]
   },
-  "GET /api/transparency": {
-    anonymous: [200],
-    participant: [200],
-    researcher_owner: [200],
-    researcher_other: [200],
-    collector: [200],
-    admin: [200]
-  },
   "GET /api/user/policy-acceptance": {
     anonymous: [401],
     participant: [200],

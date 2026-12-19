@@ -198,7 +198,7 @@ export function AdminEthicsBoardClient({
               Published Board Resolutions & Determinations
             </h2>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Formal guidance and ethical rulings published on the public transparency report.
+              Formal guidance and ethical rulings published by the Ethics Advisory Board.
             </p>
           </div>
           <Button

@@ -80,11 +80,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/transparency" className="hover:text-foreground dark:hover:text-white transition-colors">
-                  Transparency Report
-                </Link>
-              </li>
-              <li>
                 <Link href="/status" className="hover:text-foreground dark:hover:text-white transition-colors">
                   System Status
                 </Link>

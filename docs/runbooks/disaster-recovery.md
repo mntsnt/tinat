@@ -42,4 +42,4 @@ npx tsx scripts/reconcile-ledger.ts
 Verify that append-only ledger triggers (`prevent_ledger_journal_tampering`, `prevent_ledger_entry_tampering`) are active and reject UPDATE/DELETE statements.
 
 ### Step 5: Application Health Check & DNS Switch
-Probe health check endpoint `/api/transparency` and switch DNS target to restored application cluster.
+Probe health check endpoint `/api/status` and switch DNS target to restored application cluster.

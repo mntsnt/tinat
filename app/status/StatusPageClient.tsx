@@ -237,9 +237,6 @@ export function StatusPageClient({
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-muted-foreground sm:px-6">
           <span>Tinat Health Research Platform</span>
           <div className="flex items-center gap-4">
-            <Link href="/transparency" className="hover:text-foreground transition-colors">
-              Transparency Report
-            </Link>
             <Link href="/" className="hover:text-foreground transition-colors">
               tinat.et
             </Link>

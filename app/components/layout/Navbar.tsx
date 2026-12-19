@@ -33,7 +33,6 @@ const LANDING_NAV_ITEMS: NavItem[] = [
       },
     ],
   },
-  { title: "Transparency", href: "/transparency" },
   {
     title: "Contact",
     items: [
