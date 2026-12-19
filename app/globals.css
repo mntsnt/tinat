@@ -182,26 +182,6 @@ html {
   }
 }
 
-@keyframes tinat-mark-breathe {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.015);
-  }
-}
-
-@keyframes tinat-index-pulse {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scaleY(0.7);
-  }
-  50% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
-}
-
 @keyframes tinat-shimmer {
   0% {
     background-position: 0% 50%;
@@ -225,15 +205,6 @@ html {
   }
 }
 
-.animate-tinat-mark {
-  animation: 3.2s ease-in-out infinite tinat-mark-breathe;
-}
-
-.animate-tinat-index {
-  animation: 1.2s ease-in-out infinite tinat-index-pulse;
-  transform-origin: center;
-}
-
 .animate-tinat-shimmer {
   background-size: 200% auto;
   animation: 6s ease-in-out infinite tinat-shimmer;
@@ -244,8 +215,6 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-tinat-mark,
-  .animate-tinat-index,
   .animate-tinat-shimmer,
   .animate-tinat-glow {
     animation: none;

@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
-import { IntroAnimation } from "../ui/IntroAnimation";
 import { ToastProvider } from "../ui/Toast";
 
 // Routes that use their own shell, or auth screens that should not show the dashboard navbar.
@@ -59,7 +58,6 @@ export function ClientShell({ navbar, footer, children }: ClientShellProps) {
   if (isDashboard) {
     return (
       <ToastProvider>
-        <IntroAnimation />
         {children}
       </ToastProvider>
     );
@@ -67,7 +65,6 @@ export function ClientShell({ navbar, footer, children }: ClientShellProps) {
 
   return (
     <ToastProvider>
-      <IntroAnimation />
       {navbar}
       <main className="flex-1 flex flex-col">{children}</main>
       {shouldShowFooter && footer}
