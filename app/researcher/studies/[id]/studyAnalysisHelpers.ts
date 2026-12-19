@@ -1,3 +1,5 @@
+import type { VariableOperationalization } from "@/lib/operationalization";
+
 export interface QuestionOptionData {
   id: string;
   text: string;
@@ -239,7 +241,8 @@ export function isNumericQuestion(q: QuestionData): boolean {
 
 export function buildAnalysisVariables(
   questions: QuestionData[],
-  recodes: RecodeRule[]
+  recodes: RecodeRule[],
+  variableMeta?: Record<string, VariableOperationalization>
 ): AnalysisVariable[] {
   const baseVars: AnalysisVariable[] = questions.map((q, idx) => {
     const kind: AnalysisVariable["kind"] = isNumericQuestion(q)
@@ -249,10 +252,11 @@ export function buildAnalysisVariables(
       : isCategoricalQuestion(q)
       ? "categorical"
       : "text";
+    const metaCode = variableMeta?.[q.id]?.variableCode?.trim();
 
     return {
       id: q.id,
-      code: `Q${idx + 1}`,
+      code: metaCode || `Q${idx + 1}`,
       label: q.text,
       kind,
       categories: kind === "categorical" || kind === "multichoice" ? getQuestionCategories(q) : undefined,

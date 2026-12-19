@@ -66,7 +66,7 @@ export default function NewFormPage() {
   const router = useRouter();
   const { alert } = useConfirm();
 
-  const [title, setTitle] = useState("Untitled Form");
+  const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(null);
   const [coverImageAspect, setCoverImageAspect] = useState<BannerAspectRatio>(DEFAULT_BANNER_ASPECT);
@@ -76,7 +76,7 @@ export default function NewFormPage() {
       text: "",
       type: "SINGLE_CHOICE",
       required: true,
-      options: ["Option 1", "Option 2"],
+      options: ["", ""],
       optionImages: ["", ""],
     },
   ]);
@@ -106,7 +106,7 @@ export default function NewFormPage() {
       text: "",
       type: "SINGLE_CHOICE",
       required: false,
-      options: ["Option 1"],
+      options: [""],
       optionImages: [""],
     };
     setQuestions((prev) => [...prev, newQ]);
@@ -160,7 +160,7 @@ export default function NewFormPage() {
         if (q.id !== questionId) return q;
         return {
           ...q,
-          options: [...q.options, `Option ${q.options.length + 1}`],
+          options: [...q.options, ""],
           optionImages: [...(q.optionImages || []), ""],
         };
       })
@@ -207,6 +207,14 @@ export default function NewFormPage() {
           setActiveQuestionId(questions[i].id);
           return;
         }
+        if (["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN"].includes(questions[i].type)) {
+          const filledOptions = questions[i].options.map((opt) => opt.trim()).filter(Boolean);
+          if (filledOptions.length === 0) {
+            setError(`Question #${i + 1} needs at least one option.`);
+            setActiveQuestionId(questions[i].id);
+            return;
+          }
+        }
       }
     }
 
@@ -221,9 +229,6 @@ export default function NewFormPage() {
         questions: questions.map((q) => {
           const isChoice = ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN"].includes(q.type);
           let options = isChoice ? q.options.map((opt) => opt.trim()).filter(Boolean) : [];
-          if (!saveAsDraft && isChoice && options.length === 0) {
-            options = ["Option 1", "Option 2"];
-          }
           if (q.type === "YES_NO") {
             options = ["Yes", "No"];
           }
@@ -237,8 +242,8 @@ export default function NewFormPage() {
             imageAspect: q.imageAspect || "4:3",
             scaleMin: q.type === "LINEAR_SCALE" ? Number(q.scaleMin) || 1 : undefined,
             scaleMax: q.type === "LINEAR_SCALE" ? Number(q.scaleMax) || 5 : undefined,
-            scaleMinLabel: q.type === "LINEAR_SCALE" ? q.scaleMinLabel || "Poor" : undefined,
-            scaleMaxLabel: q.type === "LINEAR_SCALE" ? q.scaleMaxLabel || "Excellent" : undefined,
+            scaleMinLabel: q.type === "LINEAR_SCALE" ? q.scaleMinLabel?.trim() || undefined : undefined,
+            scaleMaxLabel: q.type === "LINEAR_SCALE" ? q.scaleMaxLabel?.trim() || undefined : undefined,
           };
         }),
       };
@@ -399,7 +404,7 @@ export default function NewFormPage() {
                           )
                             ? question.options.length > 0
                               ? question.options
-                              : ["Option 1"]
+                              : [""]
                             : [],
                         })
                       }

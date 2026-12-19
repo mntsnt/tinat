@@ -250,7 +250,15 @@ export async function PATCH(
           });
         }
       }
-      return updated;
+      return tx.study.findUniqueOrThrow({
+        where: { id: updated.id },
+        include: {
+          questions: {
+            select: { id: true, order: true, text: true },
+            orderBy: { order: "asc" },
+          },
+        },
+      });
     });
 
     await logActivity({

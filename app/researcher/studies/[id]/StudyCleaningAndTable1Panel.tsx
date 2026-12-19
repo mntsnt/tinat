@@ -28,6 +28,7 @@ import {
 import {
   AnalysisVariable,
   QuestionData,
+  RecodeRule,
   ResponseItem,
   ResponseQualityAudit,
   extractNumericValue,
@@ -36,11 +37,20 @@ import {
   resolveVariableCategoricalValue,
   resolveVariableNumericValue,
 } from "./studyAnalysisHelpers";
+import {
+  MEASUREMENT_LEVEL_OPTIONS,
+  sanitizeVariableCode,
+  type MeasurementLevel,
+  type VariableOperationalization,
+} from "@/lib/operationalization";
 
 interface StudyCleaningAndTable1PanelProps {
   studyTitle: string;
   questions: QuestionData[];
   variables: AnalysisVariable[];
+  variableMeta?: Record<string, VariableOperationalization>;
+  recodes?: RecodeRule[];
+  onUpdateVariableMeta?: (questionId: string, next: VariableOperationalization) => void;
   allResponses: ResponseItem[];
   filteredResponses: ResponseItem[];
   qualityAudit: ResponseQualityAudit;
@@ -70,6 +80,9 @@ export function StudyCleaningAndTable1Panel({
   studyTitle,
   questions,
   variables,
+  variableMeta = {},
+  recodes = [],
+  onUpdateVariableMeta,
   allResponses,
   filteredResponses,
   qualityAudit,
@@ -80,6 +93,7 @@ export function StudyCleaningAndTable1Panel({
 }: StudyCleaningAndTable1PanelProps) {
   const { success: toastSuccess } = useToast();
   const [subView, setSubView] = useState<"table1" | "cleaning" | "codebook">("table1");
+  const [editingCodebookId, setEditingCodebookId] = useState<string | null>(null);
   const [stratifyVarId, setStratifyVarId] = useState<string>("none");
   const [numericFormat, setNumericFormat] = useState<"mean_sd" | "median_iqr">("mean_sd");
   const [copiedTable, setCopiedTable] = useState(false);
@@ -381,8 +395,9 @@ export function StudyCleaningAndTable1Panel({
           : "Open text";
 
       return {
-        code: `Q${idx + 1}`,
+        code: variableMeta[q.id]?.variableCode?.trim() || `Q${idx + 1}`,
         question: q,
+        meta: variableMeta[q.id],
         valid,
         missing,
         missingPct,
@@ -390,7 +405,7 @@ export function StudyCleaningAndTable1Panel({
         valuesHint,
       };
     });
-  }, [questions, filteredResponses, qualityAudit]);
+  }, [questions, filteredResponses, qualityAudit, variableMeta]);
 
   return (
     <div className="space-y-5">
@@ -725,49 +740,171 @@ export function StudyCleaningAndTable1Panel({
 
       {/* ── VIEW 3: CODEBOOK & COMPLETENESS ── */}
       {subView === "codebook" && (
-        <Card>
-          <CardHeader className="border-b border-border">
-            <CardTitle className="text-base font-bold">Study Data Dictionary &amp; Variable Completeness</CardTitle>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              Variable codes, valid counts, missingness rates, and coding schema for your current filtered cohort.
-            </p>
-          </CardHeader>
-          <CardContent className="p-0 overflow-x-auto">
-            <table className="w-full text-xs sm:text-sm text-left border-collapse">
-              <thead className="bg-muted/50 border-b border-border text-[11px] uppercase text-muted-foreground">
-                <tr>
-                  <th className="p-3">Var</th>
-                  <th className="p-3">Question Label</th>
-                  <th className="p-3">Type</th>
-                  <th className="p-3">Valid cells</th>
-                  <th className="p-3">Missing</th>
-                  <th className="p-3">Values / Range</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/60">
-                {codebookRows.map((row) => (
-                  <tr key={row.question.id} className="hover:bg-muted/20">
-                    <td className="p-3 font-mono font-bold text-emerald-700 dark:text-emerald-400">{row.code}</td>
-                    <td className="p-3 font-medium text-foreground max-w-md">{row.question.text}</td>
-                    <td className="p-3">
-                      <Badge variant="outline" className="text-[10px] font-mono">{row.question.type}</Badge>
-                    </td>
-                    <td className="p-3 font-mono">{row.valid}</td>
-                    <td className="p-3 font-mono">
-                      <span className={Number(row.missingPct) > 10 ? "text-amber-600 font-semibold" : "text-muted-foreground"}>
-                        {row.missing} ({row.missingPct}%)
-                      </span>
-                      {row.outliers > 0 && (
-                        <span className="block text-[10px] text-blue-600">{row.outliers} IQR outliers</span>
-                      )}
-                    </td>
-                    <td className="p-3 text-xs text-muted-foreground max-w-xs">{row.valuesHint}</td>
+        <div className="space-y-4">
+          <Card>
+            <CardHeader className="border-b border-border">
+              <CardTitle className="text-base font-bold">Study Data Dictionary &amp; Variable Operationalization</CardTitle>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Variable codes, measurement levels, operational definitions, valid counts, and missingness for your current filtered cohort.
+              </p>
+            </CardHeader>
+            <CardContent className="p-0 overflow-x-auto">
+              <table className="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead className="bg-muted/50 border-b border-border text-[11px] uppercase text-muted-foreground">
+                  <tr>
+                    <th className="p-3">Var</th>
+                    <th className="p-3">Question Label &amp; Operationalization</th>
+                    <th className="p-3">Type / Scale</th>
+                    <th className="p-3">Valid cells</th>
+                    <th className="p-3">Missing</th>
+                    <th className="p-3">Values / Range</th>
+                    {onUpdateVariableMeta && <th className="p-3 text-right">Edit</th>}
                   </tr>
+                </thead>
+                <tbody className="divide-y divide-border/60">
+                  {codebookRows.map((row) => {
+                    const isEditing = editingCodebookId === row.question.id;
+                    const meta = row.meta;
+                    return (
+                      <tr key={row.question.id} className="hover:bg-muted/20 align-top">
+                        <td className="p-3 font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                          {row.code}
+                        </td>
+                        <td className="p-3 max-w-md space-y-1">
+                          <p className="font-medium text-foreground">{row.question.text}</p>
+                          {(meta?.operationalDefinition || meta?.unit || meta?.cutoffRule) && !isEditing && (
+                            <p className="text-[11px] text-muted-foreground">
+                              {meta.unit ? `[${meta.unit}] ` : ""}
+                              {meta.operationalDefinition || ""}
+                              {meta.cutoffRule ? ` (${meta.cutoffRule})` : ""}
+                            </p>
+                          )}
+                          {isEditing && onUpdateVariableMeta && (
+                            <div className="mt-2 space-y-2 rounded-md border border-border bg-muted/20 p-2.5">
+                              <div className="grid gap-2 sm:grid-cols-3">
+                                <input
+                                  type="text"
+                                  value={meta?.variableCode || ""}
+                                  onChange={(e) =>
+                                    onUpdateVariableMeta(row.question.id, {
+                                      ...meta,
+                                      variableCode: sanitizeVariableCode(e.target.value),
+                                    })
+                                  }
+                                  placeholder="Code (e.g. SLEEP_HRS)"
+                                  className="rounded border border-border bg-background px-2 py-1 text-xs font-mono"
+                                />
+                                <select
+                                  value={meta?.measurementLevel || ""}
+                                  onChange={(e) =>
+                                    onUpdateVariableMeta(row.question.id, {
+                                      ...meta,
+                                      measurementLevel: e.target.value as MeasurementLevel | "",
+                                    })
+                                  }
+                                  className="rounded border border-border bg-background px-2 py-1 text-xs"
+                                >
+                                  <option value="">Scale: Auto</option>
+                                  {MEASUREMENT_LEVEL_OPTIONS.map((opt) => (
+                                    <option key={opt.value} value={opt.value}>
+                                      {opt.label}
+                                    </option>
+                                  ))}
+                                </select>
+                                <input
+                                  type="text"
+                                  value={meta?.unit || ""}
+                                  onChange={(e) =>
+                                    onUpdateVariableMeta(row.question.id, {
+                                      ...meta,
+                                      unit: e.target.value,
+                                    })
+                                  }
+                                  placeholder="Unit (e.g. mmHg)"
+                                  className="rounded border border-border bg-background px-2 py-1 text-xs"
+                                />
+                              </div>
+                              <textarea
+                                rows={2}
+                                value={meta?.operationalDefinition || ""}
+                                onChange={(e) =>
+                                  onUpdateVariableMeta(row.question.id, {
+                                    ...meta,
+                                    operationalDefinition: e.target.value,
+                                  })
+                                }
+                                placeholder="Operational definition & coding criteria..."
+                                className="w-full rounded border border-border bg-background px-2 py-1 text-xs"
+                              />
+                            </div>
+                          )}
+                        </td>
+                        <td className="p-3 space-y-1">
+                          <Badge variant="outline" className="text-[10px] font-mono">{row.question.type}</Badge>
+                          {meta?.measurementLevel && (
+                            <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
+                              {meta.measurementLevel}
+                            </span>
+                          )}
+                        </td>
+                        <td className="p-3 font-mono">{row.valid}</td>
+                        <td className="p-3 font-mono">
+                          <span className={Number(row.missingPct) > 10 ? "text-amber-600 font-semibold" : "text-muted-foreground"}>
+                            {row.missing} ({row.missingPct}%)
+                          </span>
+                          {row.outliers > 0 && (
+                            <span className="block text-[10px] text-blue-600">{row.outliers} IQR outliers</span>
+                          )}
+                        </td>
+                        <td className="p-3 text-xs text-muted-foreground max-w-xs">{row.valuesHint}</td>
+                        {onUpdateVariableMeta && (
+                          <td className="p-3 text-right">
+                            <button
+                              type="button"
+                              onClick={() => setEditingCodebookId(isEditing ? null : row.question.id)}
+                              className="text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                            >
+                              {isEditing ? "Done" : "Operationalize"}
+                            </button>
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </CardContent>
+          </Card>
+
+          {recodes.length > 0 && (
+            <Card>
+              <CardHeader className="border-b border-border pb-3">
+                <CardTitle className="text-sm font-bold">Operationalized &amp; Derived Variables ({recodes.length})</CardTitle>
+              </CardHeader>
+              <CardContent className="divide-y divide-border/60 p-0">
+                {recodes.map((rule, idx) => (
+                  <div key={rule.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
+                    <div>
+                      <span className="mr-2 font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                        {rule.kind === "composite_score" ? `D${idx + 1}` : `R${idx + 1}`}
+                      </span>
+                      <span className="font-semibold text-foreground">{rule.name}</span>
+                    </div>
+                    <span className="text-[11px] text-muted-foreground">
+                      {rule.kind === "numeric_bins"
+                        ? `Cutoffs: ${rule.bins.map((b) => b.label).join(", ")}`
+                        : rule.kind === "category_map"
+                        ? `Mapped from ${Object.keys(rule.mapping).length} categories`
+                        : `${rule.method.toUpperCase()} across ${rule.sourceQuestionIds.length} items${
+                            rule.reverseQuestionIds.length > 0 ? ` (${rule.reverseQuestionIds.length} reverse-coded)` : ""
+                          }`}
+                    </span>
+                  </div>
                 ))}
-              </tbody>
-            </table>
-          </CardContent>
-        </Card>
+              </CardContent>
+            </Card>
+          )}
+        </div>
       )}
     </div>
   );

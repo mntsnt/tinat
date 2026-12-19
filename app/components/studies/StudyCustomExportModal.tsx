@@ -6,6 +6,7 @@ import { Download, Loader2, Search, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { parseRowRangeIndices } from "@/lib/rowSelection";
+import type { StudyOperationalizedScore } from "@/lib/export/studyDataset";
 
 export type StudyExportFormat = "csv" | "excel" | "spss" | "r" | "stata";
 
@@ -32,6 +33,7 @@ interface StudyCustomExportModalProps {
   questions: ExportQuestionOption[];
   responses: ExportResponsePreview[];
   initialSelectedResponseIds?: string[];
+  operationalizedScores?: StudyOperationalizedScore[];
   buttonLabel?: string;
   buttonClassName?: string;
 }
@@ -69,6 +71,7 @@ export function StudyCustomExportModal({
   questions,
   responses,
   initialSelectedResponseIds,
+  operationalizedScores = [],
   buttonLabel = "Custom Export",
   buttonClassName = "",
 }: StudyCustomExportModalProps) {
@@ -76,6 +79,7 @@ export function StudyCustomExportModal({
   const [format, setFormat] = useState<StudyExportFormat>("csv");
   const [includeRespondentCode, setIncludeRespondentCode] = useState(true);
   const [includeSubmittedAt, setIncludeSubmittedAt] = useState(true);
+  const [includeOperationalizedScores, setIncludeOperationalizedScores] = useState(true);
   const [selectedQuestionIds, setSelectedQuestionIds] = useState<Set<string>>(
     () => new Set(questions.map((q) => q.id))
   );
@@ -207,6 +211,7 @@ export function StudyCustomExportModal({
         .filter((r) => selectedResponseIds.has(r.id))
         .map((r) => r.id);
 
+      const supportsScores = format === "spss" || format === "r" || format === "stata";
       const res = await fetch(
         `/api/studies/${encodeURIComponent(studyId)}/export${formatConfig.endpointSuffix}`,
         {
@@ -217,6 +222,9 @@ export function StudyCustomExportModal({
             includedQuestionIds: orderedQuestionIds,
             includeRespondentCode,
             includeSubmittedAt,
+            ...(supportsScores && includeOperationalizedScores && operationalizedScores.length > 0
+              ? { operationalizedScores }
+              : {}),
           }),
         }
       );
@@ -402,6 +410,20 @@ export function StudyCustomExportModal({
                       <span className="font-medium text-foreground">Submission Timestamp</span>
                       <span className="ml-auto text-[10px] text-muted-foreground">DATETIME</span>
                     </label>
+                    {operationalizedScores.length > 0 && (format === "spss" || format === "r" || format === "stata") && (
+                      <label className="flex cursor-pointer items-center gap-2 rounded-xs bg-emerald-500/5 px-2 py-1.5 hover:bg-emerald-500/10">
+                        <input
+                          type="checkbox"
+                          checked={includeOperationalizedScores}
+                          onChange={(e) => setIncludeOperationalizedScores(e.target.checked)}
+                          className="h-3.5 w-3.5 rounded border-input text-emerald-600"
+                        />
+                        <span className="font-medium text-emerald-800 dark:text-emerald-300">
+                          Operationalized Scores ({operationalizedScores.length})
+                        </span>
+                        <span className="ml-auto text-[10px] text-emerald-700 dark:text-emerald-400">DERIVED</span>
+                      </label>
+                    )}
 
                     <div className="my-1 border-t border-border" />
 

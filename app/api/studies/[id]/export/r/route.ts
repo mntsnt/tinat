@@ -11,9 +11,11 @@ import {
 import {
   loadStudyAnalysisDataset,
   studyExportSlug,
+  type StudyOperationalizedScore,
 } from "@/lib/export/studyDataset";
 import {
   filterStudyDatasetColumns,
+  parseOperationalizedScores,
   parseStudyExportSelection,
   type StudyExportSelection,
 } from "@/lib/export/selection";
@@ -22,7 +24,8 @@ import { ResearchDatasetExportError } from "@/lib/projects/projectDatasetExport"
 async function handleRExport(
   request: Request,
   id: string,
-  selection?: StudyExportSelection
+  selection?: StudyExportSelection,
+  operationalizedScores?: StudyOperationalizedScore[]
 ) {
   if (!id) {
     return NextResponse.json({ error: "Study id is required." }, { status: 400 });
@@ -33,6 +36,7 @@ async function handleRExport(
 
   const rawDataset = await loadStudyAnalysisDataset(id, {
     includedResponseIds: selection?.includedResponseIds,
+    operationalizedScores,
   });
   if (selection?.includedResponseIds && rawDataset.responseCount === 0) {
     return NextResponse.json(
@@ -122,7 +126,8 @@ export async function POST(
       );
     }
     const selection = parseStudyExportSelection(body);
-    return await handleRExport(request, id, selection);
+    const operationalizedScores = parseOperationalizedScores(body);
+    return await handleRExport(request, id, selection, operationalizedScores);
   } catch (error) {
     if (
       error instanceof ResearchDatasetExportError ||

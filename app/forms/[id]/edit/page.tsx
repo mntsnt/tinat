@@ -161,11 +161,22 @@ export default function EditFormPage() {
           {successMessage && <p role="status" className="rounded-md border border-emerald-500/30 bg-emerald-500/5 px-3 py-2 text-sm text-emerald-700">{successMessage}</p>}
           <label className="block">
             <span className="mb-1.5 block text-xs font-semibold">Form title</span>
-            <input value={title} onChange={(event) => setTitle(event.target.value)} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
+            <input
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              placeholder="Form title"
+              className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+            />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-xs font-semibold">Description</span>
-            <textarea value={description} onChange={(event) => setDescription(event.target.value)} rows={3} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
+            <textarea
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              placeholder="Form description or instructions (optional)"
+              rows={3}
+              className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+            />
           </label>
           <ImageUploadField
             label="Form cover image"
@@ -177,7 +188,12 @@ export default function EditFormPage() {
             {questions.map((question, index) => (
               <div key={question.id} className="rounded-lg border border-border p-4">
                 <p className="mb-2 text-xs font-bold text-primary">QUESTION {index + 1}</p>
-                <input value={question.text} onChange={(event) => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, text: event.target.value } : item))} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
+                <input
+                  value={question.text}
+                  onChange={(event) => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, text: event.target.value } : item))}
+                  placeholder={`Question ${index + 1}`}
+                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                />
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                   <select value={question.type} onChange={(event) => setQuestions((prev) => prev.map((item) => {
                     if (item.id !== question.id) return item;
@@ -186,7 +202,7 @@ export default function EditFormPage() {
                     return {
                       ...item,
                       type,
-                      options: hasOptions ? (item.options.length > 0 ? item.options : [{ text: "Option 1" }]) : [],
+                      options: hasOptions ? (item.options.length > 0 ? item.options : [{ text: "" }]) : [],
                     };
                   }))} className="rounded-md border border-border bg-background px-2 py-1.5 text-xs">
                     {["SHORT_TEXT", "LONG_TEXT", "SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN", "LINEAR_SCALE", "YES_NO", "DATE", "NUMBER"].map((type) => <option key={type} value={type}>{type}</option>)}
@@ -208,6 +224,7 @@ export default function EditFormPage() {
                       <input
                         key={optionIndex}
                         value={option.text}
+                        placeholder={`Option ${optionIndex + 1}`}
                         onChange={(event) => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, options: item.options.map((value, idx) => idx === optionIndex ? { ...value, text: event.target.value } : value) } : item))}
                         className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
                       />

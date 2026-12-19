@@ -56,6 +56,17 @@ import {
   isLiteratureIdentifier,
   type ScholarXivPaper,
 } from "@/lib/scholarxiv";
+import {
+  MEASUREMENT_LEVEL_OPTIONS,
+  hasVariableOperationalization,
+  loadStudyOperationalization,
+  parseNumericBinsSpec,
+  sanitizeVariableCode,
+  saveStudyOperationalization,
+  type MeasurementLevel,
+  type VariableOperationalization,
+} from "@/lib/operationalization";
+import type { RecodeRule } from "../[id]/studyAnalysisHelpers";
 
 type Question = {
   text: string;
@@ -67,6 +78,7 @@ type Question = {
   scaleMax?: number;
   scaleMinLabel?: string;
   scaleMaxLabel?: string;
+  operationalization?: VariableOperationalization;
 };
 
 type RequiredAgreement = "code-of-conduct" | "dpa";
@@ -266,6 +278,7 @@ function CreateStudyForm() {
         setCollectorPayRate(((Number(study.collectorPayRateCents) || 0) / 100).toFixed(2));
         setIsPrivate(Boolean(study.isPrivate));
         setPublishImmediately(false);
+        const existingOp = loadStudyOperationalization(study.id);
         setQuestions(
           (study.questions || []).map((question: any) => ({
             text: question.text || "",
@@ -277,6 +290,7 @@ function CreateStudyForm() {
             scaleMax: question.scaleMax ?? undefined,
             scaleMinLabel: question.scaleMinLabel || undefined,
             scaleMaxLabel: question.scaleMaxLabel || undefined,
+            operationalization: existingOp.variableMeta[question.id] || undefined,
           }))
         );
       } catch (loadError) {
@@ -386,23 +400,23 @@ function CreateStudyForm() {
       if (type === "LINEAR_SCALE" && updated[index].scaleMin === undefined) {
         updated[index].scaleMin = 1;
         updated[index].scaleMax = 5;
-        updated[index].scaleMinLabel = "Low / Strongly Disagree";
-        updated[index].scaleMaxLabel = "High / Strongly Agree";
+        updated[index].scaleMinLabel = "";
+        updated[index].scaleMaxLabel = "";
       }
       if (
         (type === "MULTIPLE_CHOICE_GRID" || type === "CHECKBOX_GRID") &&
         (!updated[index].rows || updated[index].rows.length === 0)
       ) {
-        updated[index].rows = ["Item 1"];
+        updated[index].rows = [""];
         if (updated[index].options.length === 0) {
-          updated[index].options = ["Option 1"];
+          updated[index].options = [""];
         }
       }
       if (
         (type === "SINGLE_CHOICE" || type === "MULTIPLE_CHOICE" || type === "DROPDOWN") &&
         updated[index].options.length === 0
       ) {
-        updated[index].options = ["Option 1"];
+        updated[index].options = [""];
       }
     }
 
@@ -535,6 +549,52 @@ function CreateStudyForm() {
         }
         setError(data.error || "Failed to create study.");
         return;
+      }
+
+      const savedStudyId: string | undefined = data?.study?.id;
+      const savedQuestions: Array<{ id: string; order: number; text: string }> =
+        Array.isArray(data?.study?.questions) ? data.study.questions : [];
+      if (savedStudyId && savedQuestions.length > 0) {
+        const existingStore = loadStudyOperationalization(savedStudyId);
+        const variableMeta: Record<string, VariableOperationalization> = {};
+        const derivedRules: RecodeRule[] = [...existingStore.recodes.filter((rule) => !rule.id.startsWith("op_q_"))];
+
+        savedQuestions.forEach((savedQ, qIndex) => {
+          const sourceQ = questions[qIndex];
+          const op = sourceQ?.operationalization;
+          if (!op || !hasVariableOperationalization(op)) return;
+          const cleanedOp: VariableOperationalization = {
+            ...(op.variableCode?.trim() ? { variableCode: sanitizeVariableCode(op.variableCode) } : {}),
+            ...(op.measurementLevel ? { measurementLevel: op.measurementLevel } : {}),
+            ...(op.unit?.trim() ? { unit: op.unit.trim() } : {}),
+            ...(op.operationalDefinition?.trim() ? { operationalDefinition: op.operationalDefinition.trim() } : {}),
+            ...(op.cutoffRule?.trim() ? { cutoffRule: op.cutoffRule.trim() } : {}),
+          };
+          variableMeta[savedQ.id] = cleanedOp;
+
+          if (
+            cleanedOp.cutoffRule &&
+            (sourceQ.type === "NUMBER" || sourceQ.type === "LINEAR_SCALE")
+          ) {
+            const bins = parseNumericBinsSpec(cleanedOp.cutoffRule);
+            if (bins.length >= 2) {
+              derivedRules.push({
+                id: `op_q_${savedQ.id}`,
+                name: cleanedOp.variableCode || `${savedQ.text.slice(0, 32)} (Categorized)`,
+                sourceQuestionId: savedQ.id,
+                kind: "numeric_bins",
+                bins,
+              });
+            }
+          }
+        });
+
+        if (Object.keys(variableMeta).length > 0 || derivedRules.length > 0) {
+          saveStudyOperationalization(savedStudyId, {
+            variableMeta,
+            recodes: derivedRules,
+          });
+        }
       }
 
       router.push(`/researcher/studies/${data.study.id}`);
@@ -1729,6 +1789,109 @@ function CreateStudyForm() {
                       </div>
                     </div>
                   )}
+
+                  {/* Optional Variable Operationalization */}
+                  <details className="rounded-md border border-border/80 bg-muted/15 px-3 py-2">
+                    <summary className="cursor-pointer select-none text-xs font-medium text-muted-foreground hover:text-foreground flex items-center justify-between gap-2">
+                      <span>
+                        Variable operationalization <span className="font-normal">(optional — for codebook, recoding &amp; analysis)</span>
+                      </span>
+                      {hasVariableOperationalization(q.operationalization) && (
+                        <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                          {q.operationalization?.variableCode || "Configured"}
+                        </span>
+                      )}
+                    </summary>
+                    <div className="mt-3 space-y-3 pt-2 border-t border-border/60">
+                      <div className="grid gap-3 sm:grid-cols-3">
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-medium text-muted-foreground">Variable code</label>
+                          <Input
+                            value={q.operationalization?.variableCode || ""}
+                            onChange={(e) =>
+                              updateQuestion(idx, "operationalization", {
+                                ...q.operationalization,
+                                variableCode: e.target.value,
+                              })
+                            }
+                            placeholder="e.g., SLEEP_HRS"
+                            maxLength={32}
+                            className="h-8 text-xs font-mono"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-medium text-muted-foreground">Measurement scale</label>
+                          <select
+                            value={q.operationalization?.measurementLevel || ""}
+                            onChange={(e) =>
+                              updateQuestion(idx, "operationalization", {
+                                ...q.operationalization,
+                                measurementLevel: e.target.value as MeasurementLevel | "",
+                              })
+                            }
+                            className="flex h-8 w-full rounded-md border border-input bg-background px-2.5 text-xs"
+                          >
+                            <option value="">Auto (from question type)</option>
+                            {MEASUREMENT_LEVEL_OPTIONS.map((opt) => (
+                              <option key={opt.value} value={opt.value}>
+                                {opt.label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-medium text-muted-foreground">Unit (if numeric)</label>
+                          <Input
+                            value={q.operationalization?.unit || ""}
+                            onChange={(e) =>
+                              updateQuestion(idx, "operationalization", {
+                                ...q.operationalization,
+                                unit: e.target.value,
+                              })
+                            }
+                            placeholder="e.g., hours/night, mmHg"
+                            maxLength={40}
+                            className="h-8 text-xs"
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-medium text-muted-foreground">
+                          Operational definition &amp; coding criteria
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={q.operationalization?.operationalDefinition || ""}
+                          onChange={(e) =>
+                            updateQuestion(idx, "operationalization", {
+                              ...q.operationalization,
+                              operationalDefinition: e.target.value,
+                            })
+                          }
+                          placeholder="e.g., Self-reported nightly sleep duration; >=7 hrs classified as Adequate sleep."
+                          className="flex w-full rounded-md border border-input bg-background px-3 py-1.5 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        />
+                      </div>
+                      {(q.type === "NUMBER" || q.type === "LINEAR_SCALE") && (
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-medium text-muted-foreground">
+                            Optional cutoff / category rule (auto-available in Analysis)
+                          </label>
+                          <Input
+                            value={q.operationalization?.cutoffRule || ""}
+                            onChange={(e) =>
+                              updateQuestion(idx, "operationalization", {
+                                ...q.operationalization,
+                                cutoffRule: e.target.value,
+                              })
+                            }
+                            placeholder="e.g., Insufficient: <7, Adequate: >=7"
+                            className="h-8 text-xs font-mono"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </details>
                 </CardContent>
               </Card>
             ))}

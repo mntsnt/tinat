@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
 import {
   BarChart3,
@@ -37,7 +37,14 @@ import {
   getQuestionCategories,
   normalizeOptionText,
   resolveVariableCategoricalValue,
+  resolveVariableNumericValue,
 } from "./studyAnalysisHelpers";
+import {
+  loadStudyOperationalization,
+  parseNumericBinsSpec,
+  saveStudyOperationalization,
+  type VariableOperationalization,
+} from "@/lib/operationalization";
 
 export type { QuestionData, AnswerData, ResponseItem };
 
@@ -350,20 +357,52 @@ export function DataVisualizationStudio({
   const [spssExporting, setSpssExporting] = useState(false);
 
   const [recodes, setRecodes] = useState<RecodeRule[]>([]);
+  const [variableMeta, setVariableMeta] = useState<Record<string, VariableOperationalization>>({});
+  const [operationalizationHydrated, setOperationalizationHydrated] = useState(false);
   const [showRecoder, setShowRecoder] = useState(false);
   const [recodeSourceId, setRecodeSourceId] = useState<string>(questions[0]?.id || "");
   const [recodeName, setRecodeName] = useState<string>("");
-  const [recodeCutoff, setRecodeCutoff] = useState<string>("25");
-  const [recodeBinsSpec, setRecodeBinsSpec] = useState<string>("<25, 25-44, >=45");
+  const [recodeCutoff, setRecodeCutoff] = useState<string>("");
+  const [recodeBinsSpec, setRecodeBinsSpec] = useState<string>("");
   const [recodePositiveCats, setRecodePositiveCats] = useState<string[]>([]);
+  const [recodePositiveLabel, setRecodePositiveLabel] = useState<string>("");
+  const [recodeReferenceLabel, setRecodeReferenceLabel] = useState<string>("");
   const [operationalizationMode, setOperationalizationMode] = useState<"recode" | "score">("recode");
   const [scoreQuestionIds, setScoreQuestionIds] = useState<string[]>([]);
   const [reverseScoreQuestionIds, setReverseScoreQuestionIds] = useState<string[]>([]);
   const [scoreMethod, setScoreMethod] = useState<"sum" | "mean">("mean");
 
+  useEffect(() => {
+    const stored = loadStudyOperationalization(studyId);
+    setVariableMeta(stored.variableMeta);
+    setRecodes(stored.recodes);
+    setOperationalizationHydrated(true);
+  }, [studyId]);
+
+  useEffect(() => {
+    if (!operationalizationHydrated) return;
+    saveStudyOperationalization(studyId, { variableMeta, recodes });
+  }, [studyId, variableMeta, recodes, operationalizationHydrated]);
+
   const variables = useMemo(
-    () => buildAnalysisVariables(questions, recodes),
-    [questions, recodes]
+    () => buildAnalysisVariables(questions, recodes, variableMeta),
+    [questions, recodes, variableMeta]
+  );
+
+  const operationalizedExportScores = useMemo(
+    () =>
+      recodes
+        .filter(
+          (rule): rule is Extract<RecodeRule, { kind: "composite_score" }> =>
+            rule.kind === "composite_score"
+        )
+        .map((rule) => ({
+          name: rule.name,
+          sourceQuestionIds: rule.sourceQuestionIds,
+          method: rule.method,
+          reverseQuestionIds: rule.reverseQuestionIds,
+        })),
+    [recodes]
   );
 
   const qualityAudit = useMemo(
@@ -866,62 +905,31 @@ export function DataVisualizationStudio({
     if (!srcQ || !recodeName.trim()) return;
 
     if (srcQ.type === "NUMBER" || srcQ.type === "LINEAR_SCALE") {
-      const cutNum = Number(recodeCutoff);
-      if (recodeBinsSpec.trim() === "<cutoff, >=cutoff" && Number.isFinite(cutNum)) {
-        const rule: RecodeRule = {
+      const parsedBins = parseNumericBinsSpec(recodeBinsSpec, recodeCutoff);
+      if (parsedBins.length < 2) {
+        toastError(
+          "Invalid numeric cutoff",
+          "Enter at least two ranges (e.g. <25, 25-44, >=45 or Inadequate: <7, Adequate: >=7) or a numeric threshold."
+        );
+        return;
+      }
+      setRecodes((prev) => [
+        ...prev,
+        {
           id: `recode_${Date.now()}`,
           name: recodeName.trim(),
           sourceQuestionId: srcQ.id,
           kind: "numeric_bins",
-          bins: [
-            { label: `< ${cutNum}`, min: null, max: cutNum },
-            { label: `≥ ${cutNum}`, min: cutNum, max: null },
-          ],
-        };
-        setRecodes((prev) => [...prev, rule]);
-      } else {
-        const tokens = recodeBinsSpec.split(",").map((t) => t.trim()).filter(Boolean);
-        const parsedBins: Array<{ label: string; min: number | null; max: number | null }> = [];
-        tokens.forEach((tok) => {
-          const lt = tok.match(/^<\s*(-?\d+(?:\.\d+)?)$/);
-          const gte = tok.match(/^>=\s*(-?\d+(?:\.\d+)?)$/);
-          const rng = tok.match(/^(-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)$/);
-          if (lt) parsedBins.push({ label: tok, min: null, max: Number(lt[1]) });
-          else if (gte) parsedBins.push({ label: tok, min: Number(gte[1]), max: null });
-          else if (rng) parsedBins.push({ label: tok, min: Number(rng[1]), max: Number(rng[2]) + 1e-9 });
-        });
-        if (parsedBins.length >= 2) {
-          setRecodes((prev) => [
-            ...prev,
-            {
-              id: `recode_${Date.now()}`,
-              name: recodeName.trim(),
-              sourceQuestionId: srcQ.id,
-              kind: "numeric_bins",
-              bins: parsedBins,
-            },
-          ]);
-        } else if (Number.isFinite(cutNum)) {
-          setRecodes((prev) => [
-            ...prev,
-            {
-              id: `recode_${Date.now()}`,
-              name: recodeName.trim(),
-              sourceQuestionId: srcQ.id,
-              kind: "numeric_bins",
-              bins: [
-                { label: `< ${cutNum}`, min: null, max: cutNum },
-                { label: `≥ ${cutNum}`, min: cutNum, max: null },
-              ],
-            },
-          ]);
-        }
-      }
+          bins: parsedBins,
+        },
+      ]);
     } else {
+      const positiveLabel = recodePositiveLabel.trim() || "Target / Positive";
+      const referenceLabel = recodeReferenceLabel.trim() || "Reference / Other";
       const cats = getQuestionCategories(srcQ);
       const mapping: Record<string, string> = {};
       cats.forEach((c) => {
-        mapping[c] = recodePositiveCats.includes(c) ? "Target / Positive" : "Reference / Other";
+        mapping[c] = recodePositiveCats.includes(c) ? positiveLabel : referenceLabel;
       });
       setRecodes((prev) => [
         ...prev,
@@ -931,14 +939,18 @@ export function DataVisualizationStudio({
           sourceQuestionId: srcQ.id,
           kind: "category_map",
           mapping,
-          fallbackLabel: "Reference / Other",
+          fallbackLabel: referenceLabel,
         },
       ]);
     }
     setRecodeName("");
+    setRecodeCutoff("");
+    setRecodeBinsSpec("");
     setRecodePositiveCats([]);
+    setRecodePositiveLabel("");
+    setRecodeReferenceLabel("");
     setShowRecoder(false);
-    toastSuccess("Derived variable created", "Now available in Table 1, Cross-Tabs, Group Tests, and Logistic Regression.");
+    toastSuccess("Derived variable created", "Now available in Distributions, Table 1, Cross-Tabs, Group Tests, and Logistic Regression.");
   };
 
   const handleCreateCompositeScore = () => {
@@ -1020,18 +1032,7 @@ export function DataVisualizationStudio({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           includedResponseIds: filteredResponses.map((item) => item.id),
-          operationalizedScores: recodes
-            .filter(
-              (rule): rule is Extract<RecodeRule, { kind: "composite_score" }> =>
-                rule.kind === "composite_score"
-            )
-            .map((rule) => ({
-              id: rule.id,
-              name: rule.name,
-              sourceQuestionIds: rule.sourceQuestionIds,
-              method: rule.method,
-              reverseQuestionIds: rule.reverseQuestionIds,
-            })),
+          operationalizedScores: operationalizedExportScores,
         }),
       });
 
@@ -1177,6 +1178,7 @@ export function DataVisualizationStudio({
                 })),
               }))}
               initialSelectedResponseIds={filteredResponses.map((r) => r.id)}
+              operationalizedScores={operationalizedExportScores}
               buttonLabel="Custom Export"
               buttonClassName="h-8"
             />
@@ -1464,48 +1466,65 @@ export function DataVisualizationStudio({
                 {recodeSourceQ && (recodeSourceQ.type === "NUMBER" || recodeSourceQ.type === "LINEAR_SCALE") ? (
                   <div>
                     <label className="text-[11px] font-medium block mb-1">
-                      Bins (e.g. &lt;25, 25-44, &gt;=45)
+                      Bins / cutoffs (e.g. Insufficient: &lt;7, Adequate: &gt;=7)
                     </label>
                     <div className="flex gap-1.5">
                       <input
                         type="text"
                         value={recodeBinsSpec}
                         onChange={(e) => setRecodeBinsSpec(e.target.value)}
+                        placeholder="e.g. <25, 25-44, >=45"
                         className="flex-1 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-mono"
                       />
                       <input
                         type="number"
                         value={recodeCutoff}
-                        onChange={(e) => {
-                          setRecodeCutoff(e.target.value);
-                          setRecodeBinsSpec("<cutoff, >=cutoff");
-                        }}
-                        title="Quick threshold cutoff"
-                        className="w-16 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-mono"
+                        onChange={(e) => setRecodeCutoff(e.target.value)}
+                        placeholder="Cutoff"
+                        title="Quick binary threshold cutoff"
+                        className="w-20 rounded-md border border-border bg-card px-2 py-1.5 text-xs font-mono"
                       />
                     </div>
                   </div>
                 ) : (
-                  <div>
-                    <label className="text-[11px] font-medium block mb-1">
-                      Options Mapped to &ldquo;Target / Positive&rdquo;
-                    </label>
-                    <div className="max-h-24 overflow-y-auto rounded-md border border-border bg-card p-1.5 space-y-1">
-                      {(recodeSourceQ ? getQuestionCategories(recodeSourceQ) : []).map((cat) => (
-                        <label key={cat} className="flex items-center gap-1.5 text-[11px] cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={recodePositiveCats.includes(cat)}
-                            onChange={(e) =>
-                              setRecodePositiveCats((prev) =>
-                                e.target.checked ? [...prev, cat] : prev.filter((x) => x !== cat)
-                              )
-                            }
-                            className="accent-emerald-600"
-                          />
-                          <span className="truncate">{cat}</span>
-                        </label>
-                      ))}
+                  <div className="space-y-2">
+                    <div>
+                      <label className="text-[11px] font-medium block mb-1">
+                        Options Mapped to Target Category
+                      </label>
+                      <div className="max-h-24 overflow-y-auto rounded-md border border-border bg-card p-1.5 space-y-1">
+                        {(recodeSourceQ ? getQuestionCategories(recodeSourceQ) : []).map((cat) => (
+                          <label key={cat} className="flex items-center gap-1.5 text-[11px] cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={recodePositiveCats.includes(cat)}
+                              onChange={(e) =>
+                                setRecodePositiveCats((prev) =>
+                                  e.target.checked ? [...prev, cat] : prev.filter((x) => x !== cat)
+                                )
+                              }
+                              className="accent-emerald-600"
+                            />
+                            <span className="truncate">{cat}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <input
+                        type="text"
+                        value={recodePositiveLabel}
+                        onChange={(e) => setRecodePositiveLabel(e.target.value)}
+                        placeholder="Target / Positive"
+                        className="rounded-md border border-border bg-card px-2 py-1 text-xs"
+                      />
+                      <input
+                        type="text"
+                        value={recodeReferenceLabel}
+                        onChange={(e) => setRecodeReferenceLabel(e.target.value)}
+                        placeholder="Reference / Other"
+                        className="rounded-md border border-border bg-card px-2 py-1 text-xs"
+                      />
                     </div>
                   </div>
                 )}
@@ -1767,6 +1786,82 @@ export function DataVisualizationStudio({
               return null;
             })}
           </div>
+
+          {variables.some((v) => v.isRecoded) && (
+            <div className="space-y-3 pt-2 border-t border-border">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Operationalized &amp; Derived Variables
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {variables
+                  .filter((v) => v.isRecoded)
+                  .map((v, recIdx) => {
+                    if (v.kind === "numeric") {
+                      const vals = filteredResponses
+                        .map((resp) => resolveVariableNumericValue(resp, v))
+                        .filter((n): n is number => n !== null);
+                      if (vals.length === 0) return null;
+                      const sorted = [...vals].sort((a, b) => a - b);
+                      const sum = vals.reduce((acc, n) => acc + n, 0);
+                      const meanVal = (sum / vals.length).toFixed(2);
+                      const medianVal = sorted[Math.floor(sorted.length / 2)];
+                      return (
+                        <Card key={v.id} className="border-border/80 bg-card shadow-none">
+                          <CardHeader className="pb-2.5">
+                            <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1 flex-wrap">
+                              <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">{v.code}</span>
+                              <span>&middot;</span>
+                              <span>n = {vals.length}</span>
+                              <span>&middot;</span>
+                              <span className="font-mono text-foreground">
+                                Mean {meanVal} &middot; Median {medianVal} &middot; Range {sorted[0]}–{sorted[sorted.length - 1]}
+                              </span>
+                            </div>
+                            <CardTitle className="text-sm font-semibold text-foreground">{v.label}</CardTitle>
+                          </CardHeader>
+                          <CardContent className="pt-1 pb-4">
+                            <NumericDistributionChart values={vals} />
+                          </CardContent>
+                        </Card>
+                      );
+                    }
+
+                    const counts = new Map<string, number>();
+                    (v.categories || []).forEach((cat) => counts.set(cat, 0));
+                    let totalAnswered = 0;
+                    filteredResponses.forEach((resp) => {
+                      const label = resolveVariableCategoricalValue(resp, v, questions);
+                      if (label) {
+                        totalAnswered++;
+                        counts.set(label, (counts.get(label) || 0) + 1);
+                      }
+                    });
+                    const items = Array.from(counts.entries()).map(([label, count], idx) => ({
+                      label,
+                      count,
+                      percent: totalAnswered > 0 ? Math.round((count / totalAnswered) * 100) : 0,
+                      color: PALETTE[idx % PALETTE.length],
+                    }));
+                    return (
+                      <QuestionChartCard
+                        key={v.id}
+                        questionId={v.id}
+                        questionText={`${v.code}: ${v.label}`}
+                        questionType="OPERATIONALIZED"
+                        figureIndex={questions.length + recIdx + 1}
+                        studyTitle={studyTitle}
+                        items={items}
+                        totalAnswers={totalAnswered}
+                        totalStudyN={totalN}
+                        filterQuestionId={null}
+                        filterValue={null}
+                        onStratify={() => {}}
+                      />
+                    );
+                  })}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -1776,6 +1871,14 @@ export function DataVisualizationStudio({
           studyTitle={studyTitle}
           questions={questions}
           variables={variables}
+          variableMeta={variableMeta}
+          recodes={recodes}
+          onUpdateVariableMeta={(questionId, nextMeta) =>
+            setVariableMeta((prev) => ({
+              ...prev,
+              [questionId]: nextMeta,
+            }))
+          }
           allResponses={responses}
           filteredResponses={filteredResponses}
           qualityAudit={qualityAudit}

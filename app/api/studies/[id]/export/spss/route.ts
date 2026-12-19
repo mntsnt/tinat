@@ -9,94 +9,21 @@ import {
 } from "@/lib/export/studyDataset";
 import {
   filterStudyDatasetColumns,
+  parseOperationalizedScores,
   parseStudyExportSelection,
   type StudyExportSelection,
 } from "@/lib/export/selection";
 import { buildSpssExport, SpssExportError } from "@/lib/export/spss";
 import { ResearchDatasetExportError } from "@/lib/projects/projectDatasetExport";
 
-const MAX_OPERATIONALIZED_SCORES = 50;
-const MAX_ITEMS_PER_SCORE = 20;
-
 interface SpssExportRequest extends StudyExportSelection {
   includedResponseIds: string[];
   operationalizedScores: StudyOperationalizedScore[];
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
 function parseSpssExportRequest(value: unknown): SpssExportRequest {
   const selection = parseStudyExportSelection(value, { requireResponseIds: true });
-  const record = value as Record<string, unknown>;
-  const rawScores = record.operationalizedScores ?? [];
-  if (
-    !Array.isArray(rawScores) ||
-    rawScores.length > MAX_OPERATIONALIZED_SCORES
-  ) {
-    throw new ResearchDatasetExportError(
-      `An export can include at most ${MAX_OPERATIONALIZED_SCORES} operationalized variables.`,
-      400
-    );
-  }
-
-  const operationalizedScores: StudyOperationalizedScore[] = rawScores.map(
-    (item): StudyOperationalizedScore => {
-      if (!isRecord(item)) {
-        throw new ResearchDatasetExportError(
-          "An operationalized variable has an invalid definition.",
-          400
-        );
-      }
-      const { name, sourceQuestionIds, method, reverseQuestionIds } = item;
-      if (method !== "sum" && method !== "mean") {
-        throw new ResearchDatasetExportError(
-          "An operationalized variable has an invalid calculation method.",
-          400
-        );
-      }
-      if (
-        typeof name !== "string" ||
-        name.trim().length === 0 ||
-        name.length > 80 ||
-        !Array.isArray(sourceQuestionIds) ||
-        !Array.isArray(reverseQuestionIds)
-      ) {
-        throw new ResearchDatasetExportError(
-          "An operationalized variable has an invalid name or source question list.",
-          400
-        );
-      }
-      const validSourceIds = sourceQuestionIds.filter(
-        (id): id is string =>
-          typeof id === "string" && id.length > 0 && id.length <= 128
-      );
-      const validReverseIds = reverseQuestionIds.filter(
-        (id): id is string =>
-          typeof id === "string" && id.length > 0 && id.length <= 128
-      );
-      if (
-        sourceQuestionIds.length < 2 ||
-        sourceQuestionIds.length > MAX_ITEMS_PER_SCORE ||
-        validSourceIds.length !== sourceQuestionIds.length ||
-        new Set(validSourceIds).size !== sourceQuestionIds.length ||
-        validReverseIds.length !== reverseQuestionIds.length ||
-        new Set(validReverseIds).size !== reverseQuestionIds.length
-      ) {
-        throw new ResearchDatasetExportError(
-          "An operationalized variable has an invalid name, method, or set of source questions.",
-          400
-        );
-      }
-      return {
-        name: name.trim(),
-        sourceQuestionIds: validSourceIds,
-        method,
-        reverseQuestionIds: validReverseIds,
-      };
-    }
-  );
+  const operationalizedScores = parseOperationalizedScores(value);
 
   return {
     ...selection,
