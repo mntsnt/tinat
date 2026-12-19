@@ -14,9 +14,10 @@ jobs:
           TINAT_APP_URL: ${{ secrets.TINAT_APP_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          if [ -z "$TINAT_APP_URL" ]; then
-            echo "::error::Repository Actions secret TINAT_APP_URL is missing."
-            exit 1
+          TARGET_URL="${TINAT_APP_URL:-https://tinat.et}"
+          TARGET_URL="${TARGET_URL%/}"
+          if [ "$TARGET_URL" = "https://tinat.app.aletcloud.com" ]; then
+            TARGET_URL="https://tinat.et"
           fi
           if [ -z "$CRON_SECRET" ]; then
             echo "::error::Repository Actions secret CRON_SECRET is missing."
@@ -25,4 +26,4 @@ jobs:
           curl --fail-with-body --silent --show-error \
             --request POST \
             --header "Authorization: Bearer $CRON_SECRET" \
-            "${TINAT_APP_URL%/}/api/cron/daily-study-digest"
+            "${TARGET_URL}/api/cron/daily-study-digest"

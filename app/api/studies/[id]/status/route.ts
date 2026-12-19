@@ -3,7 +3,8 @@ import { requireStudyOwnerOrAdmin } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import { FEATURES } from "@/lib/config/features";
-import { canStudyBecomeActive } from "@/lib/ethics/service";
+import { canPublishStudyWithOptionalEthics } from "@/lib/ethics/service";
+import { checkResearcherPublishAgreements } from "@/lib/governance/policies";
 import { calculateCollectorBudgetCents } from "@/lib/payments/collectorCompensation";
 import { recordPublicStudyPublication } from "@/lib/platformEmailNotifications";
 
@@ -136,8 +137,23 @@ if (study.status === "COMPLETED") {
         }
       }
 
-      // Mandatory Ethics Approval Gate
-      const ethicsGate = await canStudyBecomeActive(id);
+      // Researcher Agreements Gate (Institutional Ethics Approval is optional)
+      if (user.role !== "ADMIN") {
+        const agreements = checkResearcherPublishAgreements(user);
+        if (!agreements.canPublishStudy) {
+          return NextResponse.json(
+            {
+              error: `Accept the ${agreements.missing.join(", ")} before publishing this study.`,
+              code: "RESEARCHER_AGREEMENTS_REQUIRED",
+              missingPolicies: agreements.missingPolicyKeys,
+            },
+            { status: 403 }
+          );
+        }
+      }
+
+      // Optional Ethics Approval check (only blocks rejected or expired submissions)
+      const ethicsGate = await canPublishStudyWithOptionalEthics(id);
       if (!ethicsGate.canActivate) {
         return NextResponse.json(
           { error: ethicsGate.error, code: "ETHICS_APPROVAL_REQUIRED" },

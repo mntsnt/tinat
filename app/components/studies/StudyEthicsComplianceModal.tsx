@@ -235,7 +235,37 @@ export function StudyEthicsComplianceModal({
 
     if (!attestationChecked) {
       setFormError(
-        "Please check the confirmation box accepting the Research Ethics Charter and Institutional Ethics Approval requirement."
+        "Please check the confirmation box accepting the Research Ethics Charter."
+      );
+      return;
+    }
+
+    const hasAnyEthicsField = Boolean(
+      committeeName.trim() || approvalNumber.trim() || approvalDate || expiryDate || documentFile
+    );
+    if (!hasAnyEthicsField) {
+      setSubmitting(true);
+      setFormError("");
+      setFormSuccess("");
+      try {
+        await acceptPolicies(RESEARCHER_POLICIES.map((p) => p.key));
+        setFormSuccess("Researcher agreements accepted.");
+        onAgreementsAccepted?.();
+        if (onRetryPublish) {
+          onClose();
+          onRetryPublish();
+        }
+      } catch (err) {
+        setFormError(err instanceof Error ? err.message : "Failed to accept agreements.");
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
+    if (!committeeName.trim() || !approvalNumber.trim() || !approvalDate || !expiryDate) {
+      setFormError(
+        "To attach Institutional Ethics Approval, fill in Committee Name, Approval Number, Approval Date, and Expiry Date — or leave all IRB fields blank to publish without one."
       );
       return;
     }
@@ -269,9 +299,13 @@ export function StudyEthicsComplianceModal({
       setEthicsApproval(data.ethicsApproval);
       setEditingSubmission(false);
       setFormSuccess(
-        "Institutional Ethics Approval submitted for administrative verification. Once an admin verifies it, you can publish this study."
+        "Optional Institutional Ethics Approval submitted for administrative verification."
       );
       onEthicsSubmitted?.();
+      if (onRetryPublish) {
+        onClose();
+        onRetryPublish();
+      }
     } catch (err) {
       setFormError(err instanceof Error ? err.message : "Submission failed.");
     } finally {
@@ -327,7 +361,7 @@ export function StudyEthicsComplianceModal({
               <span>
                 {initialError ||
                   (studyId
-                    ? "Study cannot become ACTIVE without submitted and verified Institutional Ethics Approval."
+                    ? "Accept the required researcher governance agreements below to publish your study. Submitting Institutional Ethics Approval is optional."
                     : "Review and accept the required researcher governance agreements to continue.")}
               </span>
             </p>
@@ -410,12 +444,14 @@ export function StudyEthicsComplianceModal({
                 </div>
               </section>
 
-              {/* Pre-creation agreements action */}
-              {!studyId && (
-                <div className="flex items-center justify-end gap-2 pt-1">
-                  <Button type="button" variant="outline" size="sm" onClick={onClose}>
-                    Cancel
-                  </Button>
+              {/* Pre-creation / Publish agreements action */}
+              {(!studyId || (studyId && (!allPoliciesAccepted || (missingPolicies && missingPolicies.length > 0)))) && (
+                <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+                  {!studyId && (
+                    <Button type="button" variant="outline" size="sm" onClick={onClose}>
+                      Cancel
+                    </Button>
+                  )}
                   <Button
                     type="button"
                     size="sm"
@@ -423,7 +459,11 @@ export function StudyEthicsComplianceModal({
                     onClick={() => void handleAcceptAllAndContinue()}
                     className="bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700"
                   >
-                    {submitting ? "Recording…" : "Accept Agreements & Continue"}
+                    {submitting
+                      ? "Recording…"
+                      : studyId
+                      ? "Accept Agreements & Publish Study"
+                      : "Accept Agreements & Continue"}
                   </Button>
                 </div>
               )}
@@ -433,7 +473,7 @@ export function StudyEthicsComplianceModal({
                 <section className="space-y-3">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      2. Study Institutional Ethics Approval
+                      2. Study Institutional Ethics Approval (Optional)
                     </h3>
                     {ethicsExempt ? (
                       <span className="rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
@@ -521,9 +561,23 @@ export function StudyEthicsComplianceModal({
                         >
                           Update Details
                         </Button>
-                        <Button type="button" size="sm" onClick={onClose}>
-                          Done
-                        </Button>
+                        {onRetryPublish ? (
+                          <Button
+                            type="button"
+                            size="sm"
+                            onClick={() => {
+                              onClose();
+                              onRetryPublish();
+                            }}
+                            className="bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700"
+                          >
+                            Publish Study Now
+                          </Button>
+                        ) : (
+                          <Button type="button" size="sm" onClick={onClose}>
+                            Done
+                          </Button>
+                        )}
                       </div>
                     </div>
                   ) : (
@@ -539,10 +593,9 @@ export function StudyEthicsComplianceModal({
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div className="sm:col-span-2">
                           <label className="mb-1 block text-xs font-medium text-foreground">
-                            Institutional Ethics Committee / IRB Name <span className="text-destructive">*</span>
+                            Institutional Ethics Committee / IRB Name <span className="text-muted-foreground font-normal">(optional)</span>
                           </label>
                           <Input
-                            required
                             value={committeeName}
                             onChange={(e) => setCommitteeName(e.target.value)}
                             placeholder="e.g. Addis Ababa University CHS Institutional Review Board"
@@ -552,10 +605,9 @@ export function StudyEthicsComplianceModal({
 
                         <div className="sm:col-span-2">
                           <label className="mb-1 block text-xs font-medium text-foreground">
-                            Approval Reference Number <span className="text-destructive">*</span>
+                            Approval Reference Number <span className="text-muted-foreground font-normal">(optional)</span>
                           </label>
                           <Input
-                            required
                             value={approvalNumber}
                             onChange={(e) => setApprovalNumber(e.target.value)}
                             placeholder="e.g. IRB/2026/041"
@@ -565,11 +617,10 @@ export function StudyEthicsComplianceModal({
 
                         <div>
                           <label className="mb-1 block text-xs font-medium text-foreground">
-                            Approval Date <span className="text-destructive">*</span>
+                            Approval Date <span className="text-muted-foreground font-normal">(optional)</span>
                           </label>
                           <Input
                             type="date"
-                            required
                             value={approvalDate}
                             onChange={(e) => setApprovalDate(e.target.value)}
                             className="text-xs"
@@ -578,11 +629,10 @@ export function StudyEthicsComplianceModal({
 
                         <div>
                           <label className="mb-1 block text-xs font-medium text-foreground">
-                            Expiry Date <span className="text-destructive">*</span>
+                            Expiry Date <span className="text-muted-foreground font-normal">(optional)</span>
                           </label>
                           <Input
                             type="date"
-                            required
                             value={expiryDate}
                             onChange={(e) => setExpiryDate(e.target.value)}
                             className="text-xs"
@@ -627,8 +677,8 @@ export function StudyEthicsComplianceModal({
                           >
                             Research Ethics Charter
                           </Link>{" "}
-                          and confirm that this study cannot become <strong>ACTIVE</strong> without
-                          submitted and verified Institutional Ethics Approval.
+                          and confirm that this study complies with Tinat ethical and participant
+                          protection requirements.
                         </span>
                       </label>
 
@@ -652,7 +702,15 @@ export function StudyEthicsComplianceModal({
                           disabled={submitting}
                           className="bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700"
                         >
-                          {submitting ? "Submitting…" : "Accept & Submit Ethics Approval"}
+                          {submitting
+                            ? "Submitting…"
+                            : committeeName.trim() || approvalNumber.trim() || approvalDate || expiryDate || documentFile
+                            ? onRetryPublish
+                              ? "Submit Ethics & Publish"
+                              : "Accept & Submit Ethics Approval"
+                            : onRetryPublish
+                            ? "Accept Agreements & Publish"
+                            : "Accept Charter & Continue"}
                         </Button>
                       </div>
                     </form>

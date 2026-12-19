@@ -98,3 +98,35 @@ export function checkResearcherAgreements(user: {
     missing,
   };
 }
+
+export function checkResearcherPublishAgreements(user: {
+  charterAcceptedAt?: Date | string | null;
+  codeOfConductAcceptedAt?: Date | string | null;
+  dpaAcceptedAt?: Date | string | null;
+}): {
+  canPublishStudy: boolean;
+  missing: string[];
+  missingPolicyKeys: Array<"charter" | "code-of-conduct" | "dpa">;
+} {
+  const missing: string[] = [];
+  const missingPolicyKeys: Array<"charter" | "code-of-conduct" | "dpa"> = [];
+
+  if (!user.charterAcceptedAt) {
+    missing.push("Research Ethics Charter");
+    missingPolicyKeys.push("charter");
+  }
+  if (!user.codeOfConductAcceptedAt) {
+    missing.push("Code of Conduct");
+    missingPolicyKeys.push("code-of-conduct");
+  }
+  if (!user.dpaAcceptedAt) {
+    missing.push("Data Processing Agreement (DPA)");
+    missingPolicyKeys.push("dpa");
+  }
+
+  return {
+    canPublishStudy: missing.length === 0,
+    missing,
+    missingPolicyKeys,
+  };
+}

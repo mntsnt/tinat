@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import {
   Bell,
@@ -59,7 +60,30 @@ export function DashboardNotificationBell() {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [panelStyle, setPanelStyle] = useState<{
+    top: number;
+    left: number;
+    width: number;
+  } | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const updatePanelPosition = useCallback(() => {
+    const button = buttonRef.current;
+    if (!button || typeof window === "undefined") return;
+
+    const rect = button.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const gutter = 12;
+    const panelWidth = viewportWidth < 640 ? Math.max(260, viewportWidth - gutter * 2) : Math.min(384, viewportWidth - gutter * 2);
+    const left =
+      viewportWidth < 640
+        ? gutter
+        : Math.max(gutter, Math.min(rect.right - panelWidth, viewportWidth - panelWidth - gutter));
+    const top = Math.min(rect.bottom + 8, window.innerHeight - 120);
+
+    setPanelStyle({ top, left, width: panelWidth });
+  }, []);
 
   const fetchNotifications = async () => {
     try {
@@ -81,16 +105,38 @@ export function DashboardNotificationBell() {
   }, []);
 
   useEffect(() => {
+    if (!isOpen) return;
+
+    updatePanelPosition();
+
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (
+        buttonRef.current?.contains(target) ||
+        panelRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setIsOpen(false);
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
         setIsOpen(false);
       }
     }
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isOpen]);
+
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("resize", updatePanelPosition);
+    window.addEventListener("scroll", updatePanelPosition, true);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("resize", updatePanelPosition);
+      window.removeEventListener("scroll", updatePanelPosition, true);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, updatePanelPosition]);
 
   const markAllAsRead = async () => {
     try {
@@ -130,12 +176,17 @@ export function DashboardNotificationBell() {
   };
 
   return (
-    <div className="relative inline-block" ref={dropdownRef}>
+    <div className="relative inline-block">
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => {
-          setIsOpen((prev) => !prev);
-          if (!isOpen) fetchNotifications();
+          const nextOpen = !isOpen;
+          setIsOpen(nextOpen);
+          if (nextOpen) {
+            updatePanelPosition();
+            fetchNotifications();
+          }
         }}
         aria-label="Open notifications"
         aria-expanded={isOpen}
@@ -154,85 +205,97 @@ export function DashboardNotificationBell() {
         )}
       </button>
 
-      {isOpen && (
-        <div className="fixed inset-x-3 top-14 z-50 overflow-hidden rounded-md border border-border bg-card shadow-2xl animate-in fade-in-95 slide-in-from-top-2 duration-150 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96">
-          {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/30">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-foreground uppercase tracking-wider">
-                Notifications
-              </span>
-              {unreadCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                  {unreadCount} new
+      {isOpen &&
+        typeof document !== "undefined" &&
+        panelStyle &&
+        createPortal(
+          <div
+            ref={panelRef}
+            style={{
+              top: panelStyle.top,
+              left: panelStyle.left,
+              width: panelStyle.width,
+            }}
+            className="fixed z-[90] overflow-hidden rounded-md border border-border bg-card shadow-2xl animate-in fade-in-95 slide-in-from-top-2 duration-150"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/30">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-foreground uppercase tracking-wider">
+                  Notifications
                 </span>
+                {unreadCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                    {unreadCount} new
+                  </span>
+                )}
+              </div>
+              {unreadCount > 0 && (
+                <button
+                  type="button"
+                  onClick={markAllAsRead}
+                  disabled={loading}
+                  className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
+                >
+                  <Check className="w-3 h-3" /> Mark all read
+                </button>
               )}
             </div>
-            {unreadCount > 0 && (
-              <button
-                type="button"
-                onClick={markAllAsRead}
-                disabled={loading}
-                className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
-              >
-                <Check className="w-3 h-3" /> Mark all read
-              </button>
-            )}
-          </div>
 
-          {/* List */}
-          <div className="max-h-[360px] overflow-y-auto divide-y divide-border">
-            {notifications.length === 0 ? (
-              <div className="p-8 text-center">
-                <div className="w-10 h-10 rounded-full bg-muted/60 flex items-center justify-center mx-auto mb-2 text-muted-foreground">
-                  <Bell className="w-5 h-5 opacity-40" />
+            {/* List */}
+            <div className="max-h-[360px] overflow-y-auto divide-y divide-border">
+              {notifications.length === 0 ? (
+                <div className="p-8 text-center">
+                  <div className="w-10 h-10 rounded-full bg-muted/60 flex items-center justify-center mx-auto mb-2 text-muted-foreground">
+                    <Bell className="w-5 h-5 opacity-40" />
+                  </div>
+                  <p className="text-xs font-semibold text-foreground">No notifications yet</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    You&apos;ll be notified here for assignments, approvals, and platform events.
+                  </p>
                 </div>
-                <p className="text-xs font-semibold text-foreground">No notifications yet</p>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
-                  You&apos;ll be notified here for assignments, approvals, and platform events.
-                </p>
-              </div>
-            ) : (
-              notifications.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNotificationClick(item)}
-                  className={cn(
-                    "w-full text-left p-3.5 flex items-start gap-3 transition-colors hover:bg-muted/60",
-                    !item.isRead && "bg-emerald-500/5 dark:bg-emerald-500/10"
-                  )}
-                >
-                  <div className="mt-0.5 p-1.5 rounded-md bg-muted/80 shrink-0">
-                    {getNotificationIcon(item.title)}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className={cn("text-xs font-semibold truncate", !item.isRead ? "text-foreground" : "text-foreground/80")}>
-                        {item.title}
-                      </p>
-                      <span className="text-[10px] text-muted-foreground whitespace-nowrap shrink-0">
-                        {timeAgo(item.createdAt)}
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2 leading-relaxed">
-                      {item.message}
-                    </p>
-                    {item.linkUrl && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 mt-1.5">
-                        View details <ExternalLink className="w-2.5 h-2.5" />
-                      </span>
+              ) : (
+                notifications.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNotificationClick(item)}
+                    className={cn(
+                      "w-full text-left p-3.5 flex items-start gap-3 transition-colors hover:bg-muted/60",
+                      !item.isRead && "bg-emerald-500/5 dark:bg-emerald-500/10"
                     )}
-                  </div>
-                  {!item.isRead && (
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mt-1.5" />
-                  )}
-                </button>
-              ))
-            )}
-          </div>
-        </div>
-      )}
+                  >
+                    <div className="mt-0.5 p-1.5 rounded-md bg-muted/80 shrink-0">
+                      {getNotificationIcon(item.title)}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className={cn("text-xs font-semibold truncate", !item.isRead ? "text-foreground" : "text-foreground/80")}>
+                          {item.title}
+                        </p>
+                        <span className="text-[10px] text-muted-foreground whitespace-nowrap shrink-0">
+                          {timeAgo(item.createdAt)}
+                        </span>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2 leading-relaxed">
+                        {item.message}
+                      </p>
+                      {item.linkUrl && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 mt-1.5">
+                          View details <ExternalLink className="w-2.5 h-2.5" />
+                        </span>
+                      )}
+                    </div>
+                    {!item.isRead && (
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mt-1.5" />
+                    )}
+                  </button>
+                ))
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

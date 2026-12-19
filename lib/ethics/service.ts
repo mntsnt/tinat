@@ -72,6 +72,51 @@ export async function canStudyBecomeActive(studyId: string): Promise<{
 }
 
 /**
+ * Validates study publication where Institutional Ethics Approval is optional.
+ * Allows publishing when no IRB approval is attached (or while pending review),
+ * while still blocking rejected or expired IRB records unless admin-exempt.
+ */
+export async function canPublishStudyWithOptionalEthics(studyId: string): Promise<{
+  canActivate: boolean;
+  error?: string;
+  study?: any;
+}> {
+  const study = await prisma.study.findUnique({
+    where: { id: studyId },
+    include: {
+      ethicsApproval: true,
+    },
+  });
+
+  if (!study) {
+    return { canActivate: false, error: "Study not found." };
+  }
+
+  if (study.ethicsExempt || !study.ethicsApproval) {
+    return { canActivate: true, study };
+  }
+
+  const approval = study.ethicsApproval;
+  if (approval.status === "REJECTED") {
+    return {
+      canActivate: false,
+      error: "Institutional Ethics Approval was rejected. Update the submission or contact an administrator.",
+      study,
+    };
+  }
+
+  if (new Date(approval.expiryDate).getTime() <= Date.now()) {
+    return {
+      canActivate: false,
+      error: `Ethics approval expired on ${new Date(approval.expiryDate).toISOString().slice(0, 10)}. Please renew and submit an updated approval.`,
+      study,
+    };
+  }
+
+  return { canActivate: true, study };
+}
+
+/**
  * Scans active studies and pauses any whose ethics approval has expired.
  */
 export async function pauseExpiredActiveStudies(): Promise<number> {

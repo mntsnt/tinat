@@ -409,7 +409,7 @@ export function StudyDetailSidebar({
       {/* ── DESKTOP STUDY SIDEBAR ── */}
       <aside
         className={cn(
-          "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-card/70 md:flex z-50 select-none transition-[width] duration-200 ease-in-out",
+          "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-card/70 md:flex z-30 select-none transition-[width] duration-200 ease-in-out",
           isCollapsed ? "w-16" : "w-60 xl:w-64"
         )}
       >

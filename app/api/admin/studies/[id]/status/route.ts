@@ -3,7 +3,7 @@ import { requireRole, verifyAdminReauth } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import { jsonError } from "@/lib/validation";
-import { canStudyBecomeActive, requiresFourEyesApproval } from "@/lib/ethics/service";
+import { canPublishStudyWithOptionalEthics, requiresFourEyesApproval } from "@/lib/ethics/service";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { recordPublicStudyPublication } from "@/lib/platformEmailNotifications";
 
@@ -72,8 +72,8 @@ export async function PATCH(
         );
       }
 
-      // Mandatory Ethics Approval Gate
-      const ethicsGate = await canStudyBecomeActive(id);
+      // Optional Ethics Approval check (only blocks rejected or expired submissions)
+      const ethicsGate = await canPublishStudyWithOptionalEthics(id);
       if (!ethicsGate.canActivate) {
         return NextResponse.json(
           { error: ethicsGate.error },

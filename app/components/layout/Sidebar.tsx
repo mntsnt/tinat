@@ -458,7 +458,7 @@ export function Sidebar({
         suppressHydrationWarning
         onTransitionEnd={() => setIsAnimating(false)}
         className={cn(
-          "sticky top-0 z-50 hidden h-full shrink-0 flex-col border-r border-border bg-card/70 md:flex",
+          "sticky top-0 z-30 hidden h-full shrink-0 flex-col border-r border-border bg-card/70 md:flex",
           isAnimating && "transition-[width] duration-200 ease-out",
           isCollapsed ? "w-16" : "w-56"
         )}

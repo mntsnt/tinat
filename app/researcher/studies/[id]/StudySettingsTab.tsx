@@ -28,7 +28,10 @@ import { Badge } from "../../../components/ui/Badge";
 import { Input } from "../../../components/ui/Input";
 import { StudyDeleteButton } from "../../../components/StudyDeleteButton";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
-import { StudyEthicsComplianceModal } from "../../../components/studies/StudyEthicsComplianceModal";
+import {
+  StudyEthicsComplianceModal,
+  type ResearcherPolicyKey,
+} from "../../../components/studies/StudyEthicsComplianceModal";
 
 interface StudySettingsTabProps {
   study: {
@@ -164,6 +167,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [ethicsModalOpen, setEthicsModalOpen] = useState(false);
   const [ethicsModalError, setEthicsModalError] = useState<string | undefined>(undefined);
+  const [missingPolicies, setMissingPolicies] = useState<ResearcherPolicyKey[] | undefined>(undefined);
 
   // Save General Settings
   async function handleSaveSettings(e: React.FormEvent) {
@@ -224,10 +228,12 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
         const message = data.error || `Failed to change status to ${newStatus}`;
         const needsEthics =
           data.code === "ETHICS_APPROVAL_REQUIRED" ||
+          data.code === "RESEARCHER_AGREEMENTS_REQUIRED" ||
           /ethics approval/i.test(message);
 
         if (needsEthics) {
           setEthicsModalError(message);
+          setMissingPolicies(Array.isArray(data.missingPolicies) ? data.missingPolicies : undefined);
           setEthicsModalOpen(true);
         }
 
@@ -742,13 +748,20 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
         onClose={() => setEthicsModalOpen(false)}
         studyId={study.id}
         initialError={ethicsModalError}
+        missingPolicies={missingPolicies}
         onEthicsSubmitted={() => {
           setEthicsModalError(undefined);
           setStatusMessage({
             type: "success",
-            text: "Institutional Ethics Approval submitted for administrative verification.",
+            text: "Optional Institutional Ethics Approval submitted for administrative verification.",
           });
           router.refresh();
+        }}
+        onAgreementsAccepted={() => {
+          setEthicsModalError(undefined);
+          setMissingPolicies(undefined);
+          setEthicsModalOpen(false);
+          void handleStatusChange("ACTIVE");
         }}
         onRetryPublish={() => void handleStatusChange("ACTIVE")}
       />

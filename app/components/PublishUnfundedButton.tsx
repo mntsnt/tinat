@@ -4,7 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "./ui/Button";
-import { StudyEthicsComplianceModal } from "./studies/StudyEthicsComplianceModal";
+import {
+  StudyEthicsComplianceModal,
+  type ResearcherPolicyKey,
+} from "./studies/StudyEthicsComplianceModal";
 
 type PublishUnfundedButtonProps = {
   studyId: string;
@@ -24,6 +27,7 @@ export default function PublishUnfundedButton({
   const [error, setError] = useState("");
   const [collectorFundingRequired, setCollectorFundingRequired] = useState(false);
   const [ethicsModalOpen, setEthicsModalOpen] = useState(false);
+  const [missingPolicies, setMissingPolicies] = useState<ResearcherPolicyKey[] | undefined>(undefined);
 
   async function handlePublish() {
     setLoading(true);
@@ -43,12 +47,14 @@ export default function PublishUnfundedButton({
 
       if (!response.ok) {
         const message = data.error || "Failed to publish study.";
-        const needsEthics =
+        const needsCompliance =
           data.code === "ETHICS_APPROVAL_REQUIRED" ||
+          data.code === "RESEARCHER_AGREEMENTS_REQUIRED" ||
           /ethics approval/i.test(message);
 
-        if (needsEthics) {
+        if (needsCompliance) {
           setError(message);
+          setMissingPolicies(Array.isArray(data.missingPolicies) ? data.missingPolicies : undefined);
           setEthicsModalOpen(true);
           return;
         }
@@ -114,9 +120,16 @@ export default function PublishUnfundedButton({
         onClose={() => setEthicsModalOpen(false)}
         studyId={studyId}
         initialError={error || undefined}
+        missingPolicies={missingPolicies}
         onEthicsSubmitted={() => {
           setError("");
           router.refresh();
+        }}
+        onAgreementsAccepted={() => {
+          setError("");
+          setMissingPolicies(undefined);
+          setEthicsModalOpen(false);
+          void handlePublish();
         }}
         onRetryPublish={() => void handlePublish()}
       />
