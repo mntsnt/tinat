@@ -103,7 +103,9 @@ export default function PublicFormFillingPage({
         setSyncStatus("OFFLINE");
         return;
       }
-      const pending = await getOfflineSubmissions();
+      const pending = (await getOfflineSubmissions()).filter(
+        (item) => item.kind === "form" && item.url === `/api/f/${formId}/submit`
+      );
       if (!pending.length) {
         setSyncStatus("SYNCED");
         return;
@@ -131,16 +133,20 @@ export default function PublicFormFillingPage({
           await updateOfflineSubmission({ ...item, status: "FAILED", attempts: item.attempts + 1, lastError: "Network unavailable." });
         }
       }
-      const remaining = await getOfflineSubmissions();
+      const remaining = (await getOfflineSubmissions()).filter(
+        (item) => item.kind === "form" && item.url === `/api/f/${formId}/submit`
+      );
       setSyncStatus(remaining.some((item) => item.status === "FAILED") ? "FAILED" : remaining.length ? "PENDING" : "SYNCED");
     }
     void syncPending();
+    const handleOffline = () => setSyncStatus("OFFLINE");
     window.addEventListener("online", syncPending);
-    window.addEventListener("offline", () => setSyncStatus("OFFLINE"));
+    window.addEventListener("offline", handleOffline);
     return () => {
       window.removeEventListener("online", syncPending);
+      window.removeEventListener("offline", handleOffline);
     };
-  }, []);
+  }, [formId]);
 
   function handleAnswerChange(questionId: string, value: any) {
     setAnswers((prev) => ({
@@ -228,7 +234,7 @@ export default function PublicFormFillingPage({
         return;
       }
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data.error || "Failed to submit response");
       }
@@ -413,7 +419,7 @@ export default function PublicFormFillingPage({
                 {q.type === "SHORT_TEXT" && (
                   <input
                     type="text"
-                    value={currentAnswer || ""}
+                    value={currentAnswer ?? ""}
                     onChange={(e) => handleAnswerChange(q.id, e.target.value)}
                     placeholder="Your answer"
                     className="w-full text-sm bg-transparent border-b border-border focus:border-emerald-500 focus:outline-none py-2 transition-colors"
@@ -423,7 +429,7 @@ export default function PublicFormFillingPage({
                 {/* Long Answer */}
                 {q.type === "LONG_TEXT" && (
                   <textarea
-                    value={currentAnswer || ""}
+                    value={currentAnswer ?? ""}
                     onChange={(e) => handleAnswerChange(q.id, e.target.value)}
                     placeholder="Your answer"
                     rows={3}
@@ -435,7 +441,7 @@ export default function PublicFormFillingPage({
                 {q.type === "NUMBER" && (
                   <input
                     type="number"
-                    value={currentAnswer || ""}
+                    value={currentAnswer ?? ""}
                     onChange={(e) => handleAnswerChange(q.id, e.target.value)}
                     placeholder="Enter a number"
                     className="w-full max-w-xs text-sm bg-transparent border-b border-border focus:border-emerald-500 focus:outline-none py-2 transition-colors"
@@ -446,7 +452,7 @@ export default function PublicFormFillingPage({
                 {q.type === "DATE" && (
                   <input
                     type="date"
-                    value={currentAnswer || ""}
+                    value={currentAnswer ?? ""}
                     onChange={(e) => handleAnswerChange(q.id, e.target.value)}
                     className="text-sm bg-transparent border rounded-lg px-3 py-2 border-border focus:border-emerald-500 focus:outline-none transition-colors"
                   />
@@ -502,11 +508,6 @@ export default function PublicFormFillingPage({
                             <Image src={opt.imageUrl} alt="" fill sizes="64px" className="object-cover" unoptimized />
                           </span>
                         )}
-                        {opt.imageUrl && (
-                          <span className="relative ml-auto h-12 w-16 shrink-0 overflow-hidden rounded-md bg-muted">
-                            <Image src={opt.imageUrl} alt="" fill sizes="64px" className="object-cover" unoptimized />
-                          </span>
-                        )}
                       </label>
                     ))}
                   </div>
@@ -541,7 +542,7 @@ export default function PublicFormFillingPage({
                 {/* Dropdown */}
                 {q.type === "DROPDOWN" && (
                   <select
-                    value={currentAnswer || ""}
+                    value={currentAnswer ?? ""}
                     onChange={(e) => handleAnswerChange(q.id, e.target.value)}
                     className="w-full text-sm bg-background border rounded-lg px-3 py-2.5 border-border focus:border-emerald-500 focus:outline-none cursor-pointer"
                   >

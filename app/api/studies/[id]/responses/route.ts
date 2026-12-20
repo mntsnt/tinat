@@ -16,6 +16,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const responseLanguage = typeof language === "string" ? language.slice(0, 10) : "en";
 
     if (collectionMethod === "FIELD_COLLECTED") {
+      if (!Array.isArray(answers)) {
+        return NextResponse.json({ error: "Invalid answers payload." }, { status: 400 });
+      }
       if (typeof submissionKey === "string" && submissionKey.trim()) {
         const existing = await prisma.response.findUnique({
           where: { submissionKey: submissionKey.trim() },
@@ -56,10 +59,24 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
           const currentStudy = await tx.study.findUnique({
             where: { id },
-            include: { _count: { select: { responses: true } } }
+            include: {
+              questions: { select: { id: true } },
+              _count: { select: { responses: true } },
+            },
           });
 
           if (!currentStudy) throw new Error("Study not found");
+          const validQuestionIds = new Set(currentStudy.questions.map((q) => q.id));
+          const sanitizedAnswers = answers.filter(
+            (ans: unknown): ans is { questionId: string; textValue?: string | null; numberValue?: number | null } =>
+              Boolean(
+                ans &&
+                typeof ans === "object" &&
+                "questionId" in ans &&
+                typeof (ans as { questionId?: unknown }).questionId === "string" &&
+                validQuestionIds.has((ans as { questionId: string }).questionId)
+              )
+          );
           if (currentStudy.status !== "ACTIVE") throw new Error("STUDY_NOT_ACTIVE");
           if (typeof formRevision === "string" && formRevision.trim()) {
             const cachedRevision = new Date(formRevision);
@@ -117,7 +134,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
               collectorId: user.id,
               collectionSessionId: collectionSessionId || undefined,
               answers: {
-                create: answers
+                create: sanitizedAnswers
               }
             }
           });

@@ -31,6 +31,7 @@ export default function EditFormPage() {
   const [coverImageAspect, setCoverImageAspect] = useState<BannerAspectRatio>(DEFAULT_BANNER_ASPECT);
   const [questions, setQuestions] = useState<EditableQuestion[]>([]);
   const [formStatus, setFormStatus] = useState("DRAFT");
+  const [responsesCount, setResponsesCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -47,6 +48,7 @@ export default function EditFormPage() {
       }
       const form = data.form;
       setFormStatus(form.status);
+      setResponsesCount(form._count?.responses ?? 0);
       setTitle(form.title || "");
       setDescription(form.description || "");
       setCoverImageUrl(form.coverImageUrl || null);
@@ -96,19 +98,23 @@ export default function EditFormPage() {
           coverImageAspect,
           saveAsDraft,
           ...(publish ? { status: "ACTIVE" } : {}),
-          questions: questions.map((question) => ({
-            text: question.text,
-            type: question.type,
-            required: question.required,
-            scaleMin: question.scaleMin,
-            scaleMax: question.scaleMax,
-            scaleMinLabel: question.scaleMinLabel,
-            scaleMaxLabel: question.scaleMaxLabel,
-            imageUrl: question.imageUrl,
-            imageAspect: question.imageAspect,
-            options: question.options.map((option) => option.text),
-            optionImages: question.options.map((option) => option.imageUrl || ""),
-          })),
+          ...(responsesCount === 0
+            ? {
+                questions: questions.map((question) => ({
+                  text: question.text,
+                  type: question.type,
+                  required: question.required,
+                  scaleMin: question.scaleMin,
+                  scaleMax: question.scaleMax,
+                  scaleMinLabel: question.scaleMinLabel,
+                  scaleMaxLabel: question.scaleMaxLabel,
+                  imageUrl: question.imageUrl,
+                  imageAspect: question.imageAspect,
+                  options: question.options.map((option) => option.text),
+                  optionImages: question.options.map((option) => option.imageUrl || ""),
+                })),
+              }
+            : {}),
         }),
       });
       const data = await response.json();
@@ -185,17 +191,23 @@ export default function EditFormPage() {
             onChange={(value, aspect) => { setCoverImageUrl(value); setCoverImageAspect(aspect); }}
           />
           <div className="space-y-4">
+            {responsesCount > 0 && (
+              <p className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+                Questions are locked because {responsesCount} {responsesCount === 1 ? "response has" : "responses have"} already been collected. You can still update the form title, description, and cover image.
+              </p>
+            )}
             {questions.map((question, index) => (
               <div key={question.id} className="rounded-lg border border-border p-4">
                 <p className="mb-2 text-xs font-bold text-primary">QUESTION {index + 1}</p>
                 <input
                   value={question.text}
+                  disabled={responsesCount > 0}
                   onChange={(event) => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, text: event.target.value } : item))}
                   placeholder={`Question ${index + 1}`}
-                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm disabled:opacity-70"
                 />
                 <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <select value={question.type} onChange={(event) => setQuestions((prev) => prev.map((item) => {
+                  <select value={question.type} disabled={responsesCount > 0} onChange={(event) => setQuestions((prev) => prev.map((item) => {
                     if (item.id !== question.id) return item;
                     const type = event.target.value;
                     const hasOptions = ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN"].includes(type);
@@ -204,11 +216,11 @@ export default function EditFormPage() {
                       type,
                       options: hasOptions ? (item.options.length > 0 ? item.options : [{ text: "" }]) : [],
                     };
-                  }))} className="rounded-md border border-border bg-background px-2 py-1.5 text-xs">
+                  }))} className="rounded-md border border-border bg-background px-2 py-1.5 text-xs disabled:opacity-70">
                     {["SHORT_TEXT", "LONG_TEXT", "SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN", "LINEAR_SCALE", "YES_NO", "DATE", "NUMBER"].map((type) => <option key={type} value={type}>{type}</option>)}
                   </select>
-                  <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={question.required} onChange={(event) => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, required: event.target.checked } : item))} /> Required</label>
-                  {formStatus === "DRAFT" && (
+                  <label className="flex items-center gap-2 text-xs"><input type="checkbox" disabled={responsesCount > 0} checked={question.required} onChange={(event) => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, required: event.target.checked } : item))} /> Required</label>
+                  {formStatus === "DRAFT" && responsesCount === 0 && (
                     <button
                       type="button"
                       onClick={() => setQuestions((prev) => prev.filter((item) => item.id !== question.id))}
@@ -224,12 +236,13 @@ export default function EditFormPage() {
                       <input
                         key={optionIndex}
                         value={option.text}
+                        disabled={responsesCount > 0}
                         placeholder={`Option ${optionIndex + 1}`}
                         onChange={(event) => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, options: item.options.map((value, idx) => idx === optionIndex ? { ...value, text: event.target.value } : value) } : item))}
-                        className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                        className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm disabled:opacity-70"
                       />
                     ))}
-                    {formStatus === "DRAFT" && (
+                    {formStatus === "DRAFT" && responsesCount === 0 && (
                       <button
                         type="button"
                         onClick={() => setQuestions((prev) => prev.map((item) => item.id === question.id ? { ...item, options: [...item.options, { text: "" }] } : item))}
@@ -243,7 +256,7 @@ export default function EditFormPage() {
               </div>
             ))}
           </div>
-          {formStatus === "DRAFT" && (
+          {formStatus === "DRAFT" && responsesCount === 0 && (
             <Button variant="outline" onClick={addQuestion} disabled={saving} className="gap-2">
               <Plus className="h-4 w-4" /> Add question
             </Button>

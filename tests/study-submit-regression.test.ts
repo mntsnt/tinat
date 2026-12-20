@@ -50,3 +50,29 @@ test("participant pages filter availability and history by submitted responses r
   const dashboardSrc = fs.readFileSync(files[0], "utf8");
   assert.match(dashboardSrc, /s\.fundingType !== "FUNDED"/);
 });
+
+test("forms PATCH protects collected answers and offline queues are scoped per resource", () => {
+  const formPatchSrc = fs.readFileSync(
+    path.join(ROOT, "app", "api", "forms", "[id]", "route.ts"),
+    "utf8"
+  );
+  assert.match(formPatchSrc, /hasResponses && serializedExisting !== serializedIncoming/);
+
+  const publicFormSrc = fs.readFileSync(
+    path.join(ROOT, "app", "f", "[id]", "page.tsx"),
+    "utf8"
+  );
+  assert.match(publicFormSrc, /item\.kind === "form" && item\.url === `\/api\/f\/\$\{formId\}\/submit`/);
+
+  const collectSrc = fs.readFileSync(
+    path.join(ROOT, "app", "collector", "studies", "[id]", "collect", "page.tsx"),
+    "utf8"
+  );
+  assert.match(collectSrc, /item\.kind === "study" && item\.url === `\/api\/studies\/\$\{params\.id\}\/responses`/);
+
+  const askPatchSrc = fs.readFileSync(
+    path.join(ROOT, "app", "api", "ask", "questions", "[id]", "route.ts"),
+    "utf8"
+  );
+  assert.match(askPatchSrc, /Answer text cannot be empty/);
+});

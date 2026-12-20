@@ -307,7 +307,9 @@ export default function FieldCollectionPage() {
         setSyncStatus("OFFLINE");
         return;
       }
-      const pending = await getOfflineSubmissions();
+      const pending = (await getOfflineSubmissions()).filter(
+        (item) => item.kind === "study" && item.url === `/api/studies/${params.id}/responses`
+      );
       if (!pending.length) {
         setSyncStatus("SYNCED");
         return;
@@ -349,7 +351,9 @@ export default function FieldCollectionPage() {
           });
         }
       }
-      const remaining = await getOfflineSubmissions();
+      const remaining = (await getOfflineSubmissions()).filter(
+        (item) => item.kind === "study" && item.url === `/api/studies/${params.id}/responses`
+      );
       setSyncStatus(remaining.some((item) => item.status === "FAILED") ? "FAILED" : remaining.length ? "PENDING" : "SYNCED");
     }
 
@@ -361,7 +365,7 @@ export default function FieldCollectionPage() {
       window.removeEventListener("online", syncPending);
       window.removeEventListener("offline", handleOffline);
     };
-  }, []);
+  }, [params.id]);
 
   const handleSubmit = async () => {
     setIsSubmitting(true);

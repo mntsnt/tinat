@@ -70,6 +70,9 @@ export async function PATCH(
           include: { options: { orderBy: { order: "asc" } } },
           orderBy: { order: "asc" },
         },
+        _count: {
+          select: { responses: true },
+        },
       },
     });
 
@@ -172,49 +175,83 @@ export async function PATCH(
     }
 
     if (Array.isArray(body.questions)) {
-      await prisma.$transaction(async (tx) => {
-        await tx.question.deleteMany({ where: { studyId: id } });
-        await tx.question.createMany({
-          data: body.questions.map((q: any, idx: number) => ({
-            studyId: id,
-            text: String(q.text || "").trim(),
-            type: ([
-              "SHORT_TEXT", "LONG_TEXT", "SINGLE_CHOICE", "MULTIPLE_CHOICE", "NUMBER",
-              "YES_NO", "DATE", "DROPDOWN", "LINEAR_SCALE",
-            ].includes(q.type) ? q.type : "SHORT_TEXT") as QuestionType,
-            required: Boolean(q.required),
-            order: idx,
-            scaleMin: q.type === "LINEAR_SCALE" ? Number(q.scaleMin) || 1 : null,
-            scaleMax: q.type === "LINEAR_SCALE" ? Number(q.scaleMax) || 5 : null,
-            scaleMinLabel: q.type === "LINEAR_SCALE" ? String(q.scaleMinLabel || "") : null,
-            scaleMaxLabel: q.type === "LINEAR_SCALE" ? String(q.scaleMaxLabel || "") : null,
-            imageUrl: typeof q.imageUrl === "string" && q.imageUrl.startsWith("data:image/") ? q.imageUrl : null,
-            imageAspect: ["16:9", "1:1", "4:3", "3:4"].includes(q.imageAspect) ? q.imageAspect : "4:3",
-          })),
-        });
-        const createdQuestions = await tx.question.findMany({
-          where: { studyId: id },
-          orderBy: { order: "asc" },
-        });
-        for (let idx = 0; idx < createdQuestions.length; idx++) {
-          const q = body.questions[idx];
-          const choices = Array.isArray(q.options) ? q.options.filter((option: unknown) => typeof option === "string" && String(option).trim()) : [];
-          if (q.type === "YES_NO") choices.splice(0, choices.length, "Yes", "No");
-          if (choices.length > 0) {
-            await tx.questionOption.createMany({
-              data: choices.map((option: string, optionIndex: number) => ({
-                questionId: createdQuestions[idx].id,
-                text: option.trim(),
-                value: option.trim(),
-                order: optionIndex,
-                imageUrl: Array.isArray(q.optionImages) && typeof q.optionImages[optionIndex] === "string" && q.optionImages[optionIndex].startsWith("data:image/")
-                  ? q.optionImages[optionIndex]
-                  : null,
-              })),
-            });
+      const hasResponses = existingForm._count.responses > 0;
+      const serializedExisting = JSON.stringify(
+        existingForm.questions.map((q) => ({
+          text: q.text.trim(),
+          type: q.type,
+          required: Boolean(q.required),
+          options: q.options.map((opt) => opt.text.trim()),
+        }))
+      );
+      const serializedIncoming = JSON.stringify(
+        body.questions.map((q: any) => ({
+          text: String(q.text || "").trim(),
+          type: validQuestionTypes.has(q.type) ? q.type : "SHORT_TEXT",
+          required: Boolean(q.required),
+          options:
+            q.type === "YES_NO"
+              ? ["Yes", "No"]
+              : Array.isArray(q.options)
+                ? q.options
+                    .filter((opt: unknown) => typeof opt === "string" && opt.trim())
+                    .map((opt: string) => opt.trim())
+                : [],
+        }))
+      );
+
+      if (hasResponses && serializedExisting !== serializedIncoming) {
+        return NextResponse.json(
+          { error: "Questions cannot be changed after responses have been collected." },
+          { status: 409 }
+        );
+      }
+
+      if (!hasResponses) {
+        await prisma.$transaction(async (tx) => {
+          await tx.question.deleteMany({ where: { studyId: id } });
+          await tx.question.createMany({
+            data: body.questions.map((q: any, idx: number) => ({
+              studyId: id,
+              text: String(q.text || "").trim(),
+              type: ([
+                "SHORT_TEXT", "LONG_TEXT", "SINGLE_CHOICE", "MULTIPLE_CHOICE", "NUMBER",
+                "YES_NO", "DATE", "DROPDOWN", "LINEAR_SCALE",
+              ].includes(q.type) ? q.type : "SHORT_TEXT") as QuestionType,
+              required: Boolean(q.required),
+              order: idx,
+              scaleMin: q.type === "LINEAR_SCALE" ? Number(q.scaleMin) || 1 : null,
+              scaleMax: q.type === "LINEAR_SCALE" ? Number(q.scaleMax) || 5 : null,
+              scaleMinLabel: q.type === "LINEAR_SCALE" ? String(q.scaleMinLabel || "") : null,
+              scaleMaxLabel: q.type === "LINEAR_SCALE" ? String(q.scaleMaxLabel || "") : null,
+              imageUrl: typeof q.imageUrl === "string" && q.imageUrl.startsWith("data:image/") ? q.imageUrl : null,
+              imageAspect: ["16:9", "1:1", "4:3", "3:4"].includes(q.imageAspect) ? q.imageAspect : "4:3",
+            })),
+          });
+          const createdQuestions = await tx.question.findMany({
+            where: { studyId: id },
+            orderBy: { order: "asc" },
+          });
+          for (let idx = 0; idx < createdQuestions.length; idx++) {
+            const q = body.questions[idx];
+            const choices = Array.isArray(q.options) ? q.options.filter((option: unknown) => typeof option === "string" && String(option).trim()) : [];
+            if (q.type === "YES_NO") choices.splice(0, choices.length, "Yes", "No");
+            if (choices.length > 0) {
+              await tx.questionOption.createMany({
+                data: choices.map((option: string, optionIndex: number) => ({
+                  questionId: createdQuestions[idx].id,
+                  text: option.trim(),
+                  value: option.trim(),
+                  order: optionIndex,
+                  imageUrl: Array.isArray(q.optionImages) && typeof q.optionImages[optionIndex] === "string" && q.optionImages[optionIndex].startsWith("data:image/")
+                    ? q.optionImages[optionIndex]
+                    : null,
+                })),
+              });
+            }
           }
-        }
-      });
+        });
+      }
     }
     if (body.status && ["ACTIVE", "PAUSED"].includes(body.status)) {
       updateData.status = body.status;

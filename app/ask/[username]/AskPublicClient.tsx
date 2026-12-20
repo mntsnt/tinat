@@ -60,7 +60,7 @@ export function AskPublicClient({ profile, session, publicQuestions }: AskPublic
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data.error || "Failed to send question.");
       }

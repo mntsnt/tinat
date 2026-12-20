@@ -40,7 +40,14 @@ export async function PATCH(
     const dataToUpdate: any = {};
 
     if (typeof answerText === "string") {
-      dataToUpdate.answerText = answerText.trim();
+      const trimmedAnswer = answerText.trim();
+      if (!trimmedAnswer) {
+        return NextResponse.json(
+          { error: "Answer text cannot be empty." },
+          { status: 400 }
+        );
+      }
+      dataToUpdate.answerText = trimmedAnswer;
       dataToUpdate.status = "ANSWERED";
       dataToUpdate.answeredAt = new Date();
     }
