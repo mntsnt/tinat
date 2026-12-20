@@ -124,6 +124,10 @@ export default function StudyQuestionnaire({
   const [consented, setConsented] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
 
+  const handleConsentComplete = useCallback(() => {
+    setConsented(true);
+  }, []);
+
   const answeredCount = useMemo(() => {
     return study.questions.filter((q) => {
       const val = answers[q.id];
@@ -318,7 +322,7 @@ export default function StudyQuestionnaire({
         body: JSON.stringify({ answers, language: locale }),
       });
 
-      const data = (await response.json()) as SubmitResponse;
+      const data = (await response.json().catch(() => ({}))) as SubmitResponse;
 
       if (!response.ok) {
         setError(data.error || "Failed to submit your response.");
@@ -791,7 +795,7 @@ export default function StudyQuestionnaire({
           studyId={study.id}
           containsSensitiveTopics={study.containsSensitiveTopics}
           safetyProtocolText={study.safetyProtocolText}
-          onConsentComplete={() => setConsented(true)}
+          onConsentComplete={handleConsentComplete}
         />
       )}
 

@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import { Prisma } from "@/generated/prisma/client";
+import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 /**
  * Link Service (Identity Separation Module)
@@ -65,6 +66,55 @@ export async function getOrCreateParticipantLink(params: {
     respondentCode: newLink.respondentCode,
     isNew: true,
   };
+}
+
+/**
+ * Returns only participant links that correspond to an actual saved Response
+ * so pending consent records never hide active studies or inflate submission counts.
+ */
+export async function getCompletedStudyLinksForUser(userId: string) {
+  const links = await prisma.participantLink.findMany({
+    where: {
+      userId,
+      study: { is: NON_FORM_STUDY_WHERE },
+    },
+    include: {
+      study: {
+        include: {
+          researcher: { select: { name: true } },
+          ratings: { where: { userId } },
+        },
+      },
+    },
+    orderBy: { createdAt: "desc" },
+  });
+
+  if (links.length === 0) return [];
+
+  const responses = await prisma.response.findMany({
+    where: {
+      respondentCode: { in: links.map((link) => link.respondentCode) },
+    },
+    select: {
+      respondentCode: true,
+      studyId: true,
+      submittedAt: true,
+    },
+  });
+
+  const responseByKey = new Map(
+    responses.map((response) => [
+      `${response.studyId}:${response.respondentCode}`,
+      response,
+    ])
+  );
+
+  return links
+    .map((link) => {
+      const response = responseByKey.get(`${link.studyId}:${link.respondentCode}`);
+      return response ? { ...link, submittedAt: response.submittedAt } : null;
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
 }
 
 /**

@@ -298,6 +298,10 @@ export async function POST(
 
     const result = await prisma.$transaction(
       async (tx) => {
+        await tx.$queryRaw<Array<{ id: string }>>`
+          SELECT "id" FROM "Study" WHERE "id" = ${studyId} FOR UPDATE;
+        `;
+
         // Check duplicate submission via LinkService
         const alreadyParticipated = await hasUserParticipated({
           userId: user.id,
@@ -342,11 +346,24 @@ export async function POST(
           throw new Error("PARTICIPANT_LIMIT");
         }
 
-        // Determine platform participant TC reward
-        const rewardAmount =
-          currentStudy.rewardCredits > 0
-            ? currentStudy.rewardCredits
-            : calculateStudyRewardCredits(currentStudy.estimatedMinutes, currentStudy._count.questions || 1);
+        const isFunded = currentStudy.fundingType === "FUNDED";
+        const rewardAmount = isFunded
+          ? (currentStudy.creditPerResponse > 0
+              ? currentStudy.creditPerResponse
+              : currentStudy.rewardCredits)
+          : (currentStudy.rewardCredits > 0
+              ? currentStudy.rewardCredits
+              : calculateStudyRewardCredits(
+                  currentStudy.estimatedMinutes,
+                  currentStudy._count.questions || 1
+                ));
+
+        if (isFunded && rewardAmount > 0) {
+          const remaining = currentStudy.creditBudget - currentStudy.creditsSpent;
+          if (remaining < rewardAmount) {
+            throw new Error("BUDGET_EXCEEDED");
+          }
+        }
 
         // -----------------------------------------
         // Create response
@@ -448,14 +465,20 @@ export async function POST(
 
         const newCreditsSpent = (currentStudy.creditsSpent || 0) + rewardAmount;
         const newResponseCount = currentStudy._count.responses + 1;
-        const targetReached = currentStudy.participantTarget > 0 && newResponseCount >= currentStudy.participantTarget;
+        const targetReached =
+          currentStudy.participantTarget > 0 &&
+          newResponseCount >= currentStudy.participantTarget;
+        const budgetReached =
+          isFunded &&
+          currentStudy.creditBudget > 0 &&
+          newCreditsSpent >= currentStudy.creditBudget;
 
         await tx.study.update({
           where: { id: studyId },
           data: {
             creditsSpent: newCreditsSpent,
             creditsPaid: newCreditsSpent,
-            status: targetReached ? "COMPLETED" : "ACTIVE",
+            status: targetReached ? "COMPLETED" : budgetReached ? "PAUSED" : "ACTIVE",
           },
         });
 
@@ -471,13 +494,17 @@ export async function POST(
     // 12. Success
     // ---------------------------------------------
 
-    await logActivity({
-      userId: user.id,
-      action: "STUDY_SUBMITTED",
-      description: `Participant submitted responses for study ${studyId}`,
-      resourceId: studyId,
-      resourceType: "Study",
-    });
+    try {
+      await logActivity({
+        userId: user.id,
+        action: "STUDY_SUBMITTED",
+        description: `Participant submitted responses for study ${studyId}`,
+        resourceId: studyId,
+        resourceType: "Study",
+      });
+    } catch (activityErr) {
+      console.error("Failed to write STUDY_SUBMITTED activity log:", activityErr);
+    }
 
     await notifyResearcherStudyProgress(studyId);
 

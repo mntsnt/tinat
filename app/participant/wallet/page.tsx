@@ -5,8 +5,8 @@ import { prisma } from "../../../lib/prisma";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../components/ui/Card";
 import { formatCredits } from "@/lib/config/features";
 import { checkIsUserCollector } from "@/lib/collector/status";
+import { getCompletedStudyLinksForUser } from "@/lib/identity/linkService";
 import { InteractiveWalletCard } from "./InteractiveWalletCard";
-import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import {
   ArrowRight,
   ClipboardList,
@@ -33,28 +33,14 @@ export default async function ParticipantWalletPage() {
           transactions: { orderBy: { createdAt: "desc" }, take: 15 },
         },
       },
-      participantLinks: {
-        where: {
-          study: { is: NON_FORM_STUDY_WHERE },
-        },
-        include: {
-          study: {
-            select: {
-              id: true,
-              title: true,
-              rewardCredits: true,
-            },
-          },
-        },
-        orderBy: { createdAt: "desc" },
-        take: 5,
-      },
     },
   });
 
   if (!user || (user.role !== "PARTICIPANT" && user.role !== "DATA_COLLECTOR")) {
     redirect("/dashboard");
   }
+
+  const completedLinks = await getCompletedStudyLinksForUser(user.id);
 
   // Check if user is a field data collector
   const isCollectorStatus =
@@ -209,7 +195,7 @@ export default async function ParticipantWalletPage() {
                 <span>Submissions</span>
               </div>
               <p className="text-xl font-bold text-foreground">
-                {user.participantLinks.length}
+                {completedLinks.length}
               </p>
               <p className="text-[11px] text-muted-foreground mt-0.5">
                 Completed studies

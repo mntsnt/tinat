@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../..
 import { Badge } from "../../components/ui/Badge";
 import { RatingForm } from "./RatingForm";
 import { ButtonLink } from "../../components/ui/Button";
-import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { getCompletedStudyLinksForUser } from "@/lib/identity/linkService";
 
 export default async function HistoryPage() {
   const session = await getSession();
@@ -13,27 +13,13 @@ export default async function HistoryPage() {
 
   const user = await prisma.user.findUnique({
     where: { id: session.userId },
-    include: {
-      participantLinks: {
-        where: {
-          study: { is: NON_FORM_STUDY_WHERE },
-        },
-        include: {
-          study: {
-            include: {
-              researcher: { select: { name: true } },
-              ratings: { where: { userId: session.userId } },
-            },
-          },
-        },
-        orderBy: { createdAt: "desc" },
-      },
-    },
+    select: { id: true, role: true },
   });
 
   if (!user || user.role !== "PARTICIPANT") redirect("/dashboard");
 
-  const totalEarned = user.participantLinks.reduce((sum, link) => sum + link.study.rewardCredits, 0);
+  const completedLinks = await getCompletedStudyLinksForUser(user.id);
+  const totalEarned = completedLinks.reduce((sum, link) => sum + link.study.rewardCredits, 0);
 
   return (
     <div className="w-full px-4 py-5 md:px-6 md:py-6">
@@ -47,7 +33,7 @@ export default async function HistoryPage() {
         </div>
       </div>
 
-      {user.participantLinks.length === 0 ? (
+      {completedLinks.length === 0 ? (
         <Card className="bg-muted/50 border-dashed text-center py-16">
           <CardContent>
             <h3 className="mb-2 text-xl font-semibold text-foreground">No history yet</h3>
@@ -57,7 +43,7 @@ export default async function HistoryPage() {
         </Card>
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {user.participantLinks.map((link) => {
+          {completedLinks.map((link) => {
             const study = link.study;
             const rating = study.ratings[0];
 
@@ -66,7 +52,7 @@ export default async function HistoryPage() {
                 <CardHeader>
                   <div className="mb-2 flex justify-between items-start">
                     <Badge variant="outline" className="text-muted-foreground">
-                      Completed on {link.createdAt.toLocaleDateString()}
+                      Completed on {link.submittedAt.toLocaleDateString()}
                     </Badge>
                     <Badge variant="success">+{study.rewardCredits} TC</Badge>
                   </div>

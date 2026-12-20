@@ -12,6 +12,7 @@ import { StudyBanner } from "../components/studies/StudyBanner";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { checkIsUserCollector } from "@/lib/collector/status";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { getCompletedStudyLinksForUser } from "@/lib/identity/linkService";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 
 export default async function ParticipantDashboard() {
@@ -33,24 +34,12 @@ export default async function ParticipantDashboard() {
         orderBy: { createdAt: "desc" },
         take: 3,
       },
-      participantLinks: {
-        where: {
-          study: { is: NON_FORM_STUDY_WHERE },
-        },
-        include: {
-          study: {
-            select: {
-              title: true,
-              rewardCredits: true,
-            },
-          },
-        },
-        orderBy: { createdAt: "desc" },
-      },
     },
   });
 
   if (!user || user.role !== "PARTICIPANT") redirect("/dashboard");
+
+  const completedLinks = await getCompletedStudyLinksForUser(user.id);
 
   const studies = await prisma.study.findMany({
     where: {
@@ -72,12 +61,13 @@ export default async function ParticipantDashboard() {
     orderBy: { createdAt: "desc" },
   });
 
-  const completedStudyIds = new Set(user.participantLinks.map((r) => r.studyId));
+  const completedStudyIds = new Set(completedLinks.map((r) => r.studyId));
   const availableStudies = studies.filter(
     (s) =>
       !completedStudyIds.has(s.id) &&
       (s.participantTarget === 0 || s._count.responses < s.participantTarget) &&
-      (s.rewardCredits <= 0 || s.budgetCredits - s.creditsPaid >= s.rewardCredits)
+      (s.fundingType !== "FUNDED" ||
+        s.creditBudget - s.creditsSpent >= (s.creditPerResponse || s.rewardCredits))
   );
 
   const isCollector = await checkIsUserCollector(user.id);
@@ -89,7 +79,7 @@ export default async function ParticipantDashboard() {
         <DashboardGreeting
           userId={user.id}
           firstName={user.name.split(" ")[0]}
-          hasPriorActivity={user.participantLinks.length > 0}
+          hasPriorActivity={completedLinks.length > 0}
           firstTimeSubtitle="Find a study that interests you."
           returningSubtitle="Your studies and activity, in one place."
         />
@@ -206,7 +196,7 @@ export default async function ParticipantDashboard() {
             </ButtonLink>
           </CardHeader>
           <CardContent>
-            {user.participantLinks.length === 0 ? (
+            {completedLinks.length === 0 ? (
               <div className="text-center py-10">
                 <CheckCircle className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
                 <p className="text-sm font-medium text-foreground">No submissions yet</p>
@@ -216,7 +206,7 @@ export default async function ParticipantDashboard() {
               </div>
             ) : (
               <div className="space-y-3">
-                {user.participantLinks.slice(0, 5).map((response) => (
+                {completedLinks.slice(0, 5).map((response) => (
                   <div
                     key={response.id}
                     className="flex items-center justify-between py-2.5 border-b border-border last:border-0"
@@ -226,7 +216,7 @@ export default async function ParticipantDashboard() {
                         {response.study.title}
                       </p>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        {response.createdAt.toLocaleDateString("en-US", {
+                        {response.submittedAt.toLocaleDateString("en-US", {
                           month: "short",
                           day: "numeric",
                           year: "numeric",

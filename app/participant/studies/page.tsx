@@ -11,6 +11,7 @@ import { HEALTH_CATEGORIES, MEDICAL_DISCLAIMER } from "@/lib/healthCategories";
 import { StudyBanner } from "../../components/studies/StudyBanner";
 import { BecomeCollectorButton } from "../../components/studies/BecomeCollectorButton";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { getCompletedStudyLinksForUser } from "@/lib/identity/linkService";
 import type { Prisma } from "@/generated/prisma/client";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 
@@ -24,10 +25,12 @@ export default async function StudyDiscoveryPage({
 
   const user = await prisma.user.findUnique({
     where: { id: session.userId },
-    include: { bookmarks: true, participantLinks: true },
+    include: { bookmarks: true },
   });
 
   if (!user || user.role !== "PARTICIPANT") redirect("/dashboard");
+
+  const completedLinks = await getCompletedStudyLinksForUser(user.id);
 
   const resolvedParams = await searchParams;
   const query = resolvedParams.q || "";
@@ -86,7 +89,7 @@ export default async function StudyDiscoveryPage({
     orderBy: { createdAt: "desc" },
   });
 
-  const completedStudyIds = new Set(user.participantLinks.map((r) => r.studyId));
+  const completedStudyIds = new Set(completedLinks.map((r) => r.studyId));
   const bookmarkedStudyIds = new Set(user.bookmarks.map((b) => b.studyId));
 
   const [assignedCollectorRecords, userApplications] = await Promise.all([
