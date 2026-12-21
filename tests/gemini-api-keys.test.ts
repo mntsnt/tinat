@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  GEMINI_DEFAULT_MODEL,
+  clearGeminiModelCooldownsForTest,
+  executeGeminiWithFailover,
   getGeminiApiKey,
   getGeminiApiKeys,
+  getGeminiCandidateModels,
+  getGeminiThinkingConfig,
 } from "../lib/ai/gemini";
 import { isAIModelConfigured } from "../lib/ai/providers";
 
@@ -41,4 +46,16 @@ test("rotates through numbered Gemini keys and supports the legacy key", () => {
       else process.env[name] = originalKeys[index];
     });
   }
+});
+
+test("uses fast non-overloaded Gemini fallback models and minimal thinking config", () => {
+  clearGeminiModelCooldownsForTest();
+  const candidates = getGeminiCandidateModels(GEMINI_DEFAULT_MODEL);
+  assert.equal(candidates[0], "gemini-3-flash-preview");
+  assert.ok(!candidates.includes("gemini-3.6-flash"));
+  assert.ok(candidates.includes("gemini-3.5-flash-lite"));
+
+  assert.equal(getGeminiThinkingConfig("gemini-3-flash-preview")?.thinkingLevel, "MINIMAL");
+  assert.equal(getGeminiThinkingConfig("gemini-3.5-flash-lite"), undefined);
+  assert.equal(typeof executeGeminiWithFailover, "function");
 });

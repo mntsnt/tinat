@@ -19,12 +19,27 @@ export interface AIProviderResponse {
   tokensUsed?: number;
 }
 
+export interface AIStreamChunk {
+  delta?: string;
+  done?: boolean;
+  modelUsed?: string;
+  tokensUsed?: number;
+}
+
 export interface AIProvider {
   /**
    * Generates a response for a multi-turn conversation.
    */
   chat(messages: AIChatMessage[], config: AIProviderConfig): Promise<AIProviderResponse>;
-  
+
+  /**
+   * Streams incremental text deltas for a multi-turn conversation when supported.
+   */
+  chatStream?(
+    messages: AIChatMessage[],
+    config: AIProviderConfig
+  ): AsyncGenerator<AIStreamChunk>;
+
   /**
    * Generates a response for a single-turn prompt.
    */

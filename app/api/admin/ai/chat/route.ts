@@ -60,17 +60,24 @@ export async function POST(request: Request) {
       conversationId = newConv.id;
     }
 
-    // Save user message
-    await prisma.aIMessage.create({
-      data: {
-        conversationId,
-        role: "USER",
-        content: trimmedContent,
-      },
-    });
+    // Save user message & fetch live platform statistics + recent history in parallel
+    const [userMessage, stats, historyRaw] = await Promise.all([
+      prisma.aIMessage.create({
+        data: {
+          conversationId,
+          role: "USER",
+          content: trimmedContent,
+        },
+        select: { id: true },
+      }),
+      getPlatformIntelligenceSummary(),
+      prisma.aIMessage.findMany({
+        where: { conversationId },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        take: 12,
+      }),
+    ]);
 
-    // 2. Fetch live real-time platform statistics
-    const stats = await getPlatformIntelligenceSummary();
     const systemPrompt = formatPlatformIntelligencePrompt(stats);
 
     // 3. Attempt LLM execution with graceful deterministic local fallback
@@ -84,16 +91,17 @@ export async function POST(request: Request) {
 
     if (canUseExternalAI) {
       try {
-        const history = await prisma.aIMessage.findMany({
-          where: { conversationId },
-          orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-          take: 12,
-        });
-
-        const aiMessages = history.reverse().map((msg) => ({
-          role: msg.role.toLowerCase() as "user" | "assistant" | "system" | "tool",
-          content: msg.content,
-        }));
+        const aiMessages = [
+          ...historyRaw
+            .filter((msg) => msg.id !== userMessage.id)
+            .slice(0, 11)
+            .reverse()
+            .map((msg) => ({
+              role: msg.role.toLowerCase() as "user" | "assistant" | "system" | "tool",
+              content: msg.content,
+            })),
+          { role: "user" as const, content: trimmedContent },
+        ];
 
         const provider = getProviderForModel(modelInfo.id);
         const aiResponse = await provider.chat(aiMessages, {
@@ -112,20 +120,20 @@ export async function POST(request: Request) {
       replyText = generateLocalPlatformAnswer(trimmedContent, stats);
     }
 
-    // Save Assistant message
-    const assistantMessage = await prisma.aIMessage.create({
-      data: {
-        conversationId,
-        role: "ASSISTANT",
-        content: replyText,
-      },
-    });
-
-    // Update conversation updatedAt
-    await prisma.aIConversation.update({
-      where: { id: conversationId },
-      data: { updatedAt: new Date(), model: modelInfo?.id || model },
-    });
+    // Save assistant message and bump conversation timestamp in parallel
+    const [assistantMessage] = await Promise.all([
+      prisma.aIMessage.create({
+        data: {
+          conversationId,
+          role: "ASSISTANT",
+          content: replyText,
+        },
+      }),
+      prisma.aIConversation.update({
+        where: { id: conversationId },
+        data: { updatedAt: new Date(), model: modelInfo?.id || model },
+      }),
+    ]);
 
     return NextResponse.json({
       conversationId,

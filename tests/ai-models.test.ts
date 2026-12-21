@@ -14,6 +14,8 @@ test("resolves Groq model IDs and provider model codes", () => {
 
 test("keeps Gemini as the default and rejects unknown model IDs", () => {
   assert.equal(getAIModel()?.id, "gemini");
+  assert.equal(getAIModel()?.modelCode, "gemini-3-flash-preview");
+  assert.equal(getAIModel("gemini-3.6-flash")?.id, "gemini");
   assert.equal(getAIModel("not-a-model"), null);
   assert.equal(getAIModel("nvidia-nemotron-lightning"), null);
 });

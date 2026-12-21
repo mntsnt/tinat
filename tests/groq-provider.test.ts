@@ -102,3 +102,44 @@ test("rotates Groq keys and retries another key after a rate limit", async () =>
     });
   }
 });
+
+test("streams incremental deltas via GroqProvider.chatStream", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalKey = process.env.GROQ_API_KEY_1;
+  process.env.GROQ_API_KEY_1 = "groq-stream-test";
+
+  const ssePayload = [
+    'data: {"model":"llama-3.3-70b-versatile","choices":[{"delta":{"content":"Hello "}}]}\n\n',
+    'data: {"model":"llama-3.3-70b-versatile","choices":[{"delta":{"content":"world"}}],"usage":{"total_tokens":14}}\n\n',
+    "data: [DONE]\n\n",
+  ].join("");
+
+  globalThis.fetch = async () =>
+    new Response(ssePayload, {
+      status: 200,
+      headers: { "Content-Type": "text/event-stream" },
+    });
+
+  try {
+    const provider = new GroqProvider();
+    const chunks = [];
+    for await (const chunk of provider.chatStream(
+      [{ role: "user", content: "Hi" }],
+      { model: "llama-3.3-70b-versatile" }
+    )) {
+      chunks.push(chunk);
+    }
+
+    assert.deepEqual(
+      chunks.filter((c) => c.delta).map((c) => c.delta),
+      ["Hello ", "world"]
+    );
+    const finalChunk = chunks.at(-1);
+    assert.equal(finalChunk?.done, true);
+    assert.equal(finalChunk?.tokensUsed, 14);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalKey === undefined) delete process.env.GROQ_API_KEY_1;
+    else process.env.GROQ_API_KEY_1 = originalKey;
+  }
+});

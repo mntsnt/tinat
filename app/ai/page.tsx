@@ -169,9 +169,12 @@ export default function AIChatPage() {
     };
   }, []);
 
-  // Smooth auto-scroll on new messages
+  // Smooth auto-scroll on new messages (avoid competing smooth animations during live token streaming)
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    messagesEndRef.current?.scrollIntoView({
+      behavior: isGenerating ? "auto" : "smooth",
+      block: "end",
+    });
   }, [messages, isGenerating]);
 
   const startNewChat = useCallback(() => {
@@ -308,33 +311,174 @@ export default function AIChatPage() {
 
       const response = await fetch(`/api/ai/conversations/${conversationId}/messages`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "text/event-stream, application/json",
+        },
         body: JSON.stringify({ content }),
       });
-      const data = (await response.json()) as {
-        message?: StoredMessage;
-        userMessage?: StoredMessage;
-        error?: string;
-      };
-      if (!response.ok || !data.message) {
-        throw new Error(errorMessage(data, "Tinat AI could not respond. Please try again."));
-      }
 
-      setMessages((previous) => {
-        const updated = [...previous];
-        if (data.userMessage && updated.length > 0) {
-          const lastIdx = updated.length - 1;
-          if (updated[lastIdx].role === "user" && !updated[lastIdx].id) {
-            updated[lastIdx] = { ...updated[lastIdx], id: data.userMessage.id };
+      const contentType = response.headers.get("content-type") || "";
+
+      if (response.ok && contentType.includes("text/event-stream") && response.body) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let streamedContent = "";
+        let finalDone: {
+          message?: StoredMessage;
+          userMessage?: StoredMessage;
+        } | null = null;
+        let streamErrorMsg: string | null = null;
+
+        const processEventBlock = (block: string) => {
+          const lines = block.split(/\r?\n/);
+          let eventName = "message";
+          const dataLines: string[] = [];
+          for (const line of lines) {
+            if (line.startsWith("event:")) {
+              eventName = line.slice(6).trim();
+            } else if (line.startsWith("data:")) {
+              dataLines.push(line.slice(5).trim());
+            }
+          }
+          if (dataLines.length === 0) return;
+
+          let parsed: any = null;
+          try {
+            parsed = JSON.parse(dataLines.join("\n"));
+          } catch {
+            return;
+          }
+
+          if (eventName === "meta" && parsed?.userMessage) {
+            setMessages((previous) => {
+              const updated = [...previous];
+              const idx = updated.findLastIndex((m) => m.role === "user" && !m.id);
+              if (idx >= 0) {
+                updated[idx] = { ...updated[idx], id: parsed.userMessage.id };
+              }
+              return updated;
+            });
+          } else if (eventName === "delta" && typeof parsed?.text === "string") {
+            streamedContent += parsed.text;
+            const currentText = streamedContent;
+            setMessages((previous) => {
+              const updated = [...previous];
+              const streamingIdx = updated.findIndex((m) => m.id === "streaming-assistant");
+              if (streamingIdx >= 0) {
+                updated[streamingIdx] = {
+                  ...updated[streamingIdx],
+                  content: currentText,
+                };
+              } else {
+                updated.push({
+                  id: "streaming-assistant",
+                  role: "assistant",
+                  content: currentText,
+                });
+              }
+              return updated;
+            });
+          } else if (eventName === "done") {
+            finalDone = parsed;
+          } else if (eventName === "error") {
+            streamErrorMsg =
+              typeof parsed?.error === "string"
+                ? parsed.error
+                : "Tinat AI could not respond. Please try again.";
+          }
+        };
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const blocks = buffer.split(/\r?\n\r?\n/);
+          buffer = blocks.pop() ?? "";
+          for (const block of blocks) {
+            if (block.trim()) processEventBlock(block);
           }
         }
+        if (buffer.trim()) {
+          processEventBlock(buffer);
+        }
+
+        if (streamErrorMsg) {
+          setMessages((previous) =>
+            previous.filter((m) => m.id !== "streaming-assistant")
+          );
+          throw new Error(streamErrorMsg);
+        }
+
+        const donePayload = finalDone as {
+          message?: StoredMessage;
+          userMessage?: StoredMessage;
+        } | null;
+
+        if (!donePayload?.message) {
+          setMessages((previous) =>
+            previous.filter((m) => m.id !== "streaming-assistant")
+          );
+          throw new Error("Tinat AI could not respond. Please try again.");
+        }
+
+        setMessages((previous) => {
+          const updated = previous.filter((m) => m.id !== "streaming-assistant");
+          if (donePayload.userMessage) {
+            const idx = updated.findLastIndex((m) => m.role === "user" && !m.id);
+            if (idx >= 0) {
+              updated[idx] = { ...updated[idx], id: donePayload.userMessage.id };
+            }
+          }
+          return [
+            ...updated,
+            {
+              id: donePayload.message!.id,
+              role: "assistant",
+              content: donePayload.message!.content,
+            },
+          ];
+        });
+      } else {
+        const data = (await response.json()) as {
+          message?: StoredMessage;
+          userMessage?: StoredMessage;
+          error?: string;
+        };
+        if (!response.ok || !data.message) {
+          throw new Error(errorMessage(data, "Tinat AI could not respond. Please try again."));
+        }
+
+        setMessages((previous) => {
+          const updated = [...previous];
+          if (data.userMessage && updated.length > 0) {
+            const lastIdx = updated.length - 1;
+            if (updated[lastIdx].role === "user" && !updated[lastIdx].id) {
+              updated[lastIdx] = { ...updated[lastIdx], id: data.userMessage.id };
+            }
+          }
+          return [
+            ...updated,
+            { id: data.message!.id, role: "assistant", content: data.message!.content },
+          ];
+        });
+      }
+
+      const nowIso = new Date().toISOString();
+      setConversations((previous) => {
+        const existing = previous.find((c) => c.id === conversationId);
+        if (!existing) return previous;
         return [
-          ...updated,
-          { id: data.message!.id, role: "assistant", content: data.message!.content },
+          { ...existing, updatedAt: nowIso },
+          ...previous.filter((c) => c.id !== conversationId),
         ];
       });
-      await loadConversations();
+      void loadConversations().catch(() => {});
     } catch (sendError) {
+      setMessages((previous) =>
+        previous.filter((m) => m.id !== "streaming-assistant")
+      );
       setError(sendError instanceof Error ? sendError.message : "Tinat AI could not respond.");
     } finally {
       setIsGenerating(false);
@@ -863,8 +1007,9 @@ export default function AIChatPage() {
                 }
 
                 // Assistant Message: Sleek, fluid, no clunky nested cards
+                const isStreamingMessage = message.id === "streaming-assistant";
                 return (
-                  <div key={index} className="flex gap-3 group">
+                  <div key={message.id || index} className="flex gap-3 group">
                     <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center">
                       <TinatLogo size={24} variant="color" />
                     </div>
@@ -875,43 +1020,45 @@ export default function AIChatPage() {
                       </div>
 
                       {/* Quiet Action Toolbar */}
-                      <div className="flex items-center gap-3 pt-1 text-[11px] text-muted-foreground opacity-60 group-hover:opacity-100 transition-opacity">
-                        <button
-                          type="button"
-                          onClick={() => handleCopyMessage(message.content, index)}
-                          className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-                        >
-                          {copiedIndex === index ? (
-                            <>
-                              <Check className="h-3 w-3 text-emerald-500" />
-                              <span className="text-emerald-500">Copied</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3 w-3" />
-                              <span>Copy response</span>
-                            </>
-                          )}
-                        </button>
+                      {!isStreamingMessage && (
+                        <div className="flex items-center gap-3 pt-1 text-[11px] text-muted-foreground opacity-60 group-hover:opacity-100 transition-opacity">
+                          <button
+                            type="button"
+                            onClick={() => handleCopyMessage(message.content, index)}
+                            className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+                          >
+                            {copiedIndex === index ? (
+                              <>
+                                <Check className="h-3 w-3 text-emerald-500" />
+                                <span className="text-emerald-500">Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3" />
+                                <span>Copy response</span>
+                              </>
+                            )}
+                          </button>
 
-                        <button
-                          type="button"
-                          onClick={() => void handleDeleteMessage(message.id, index)}
-                          className="inline-flex items-center gap-1 hover:text-destructive transition-colors"
-                          title="Delete response"
-                        >
-                          <Trash2 className="h-3 w-3" />
-                          <span>Delete</span>
-                        </button>
-                      </div>
+                          <button
+                            type="button"
+                            onClick={() => void handleDeleteMessage(message.id, index)}
+                            className="inline-flex items-center gap-1 hover:text-destructive transition-colors"
+                            title="Delete response"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                            <span>Delete</span>
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 );
               })
             )}
 
-            {/* Thinking / Generating Indicator */}
-            {isGenerating && (
+            {/* Thinking / Generating Indicator (hidden once live streamed text starts rendering) */}
+            {isGenerating && !messages.some((m) => m.id === "streaming-assistant") && (
               <div className="mx-auto w-full max-w-md animate-in fade-in">
                 <AIRequestProgress
                   title="Working through your question"

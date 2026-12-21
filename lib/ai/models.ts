@@ -22,7 +22,7 @@ export const AVAILABLE_MODELS: AIModelInfo[] = [
     providerId: "GEMINI",
     badge: "Clinical Intelligence",
     description: "Fast, highly grounded clinical research synthesis and biostatistical analysis",
-    modelCode: "gemini-3.6-flash",
+    modelCode: "gemini-3-flash-preview",
   },
   {
     id: "groq-llama-3.3-70b",
@@ -35,8 +35,17 @@ export const AVAILABLE_MODELS: AIModelInfo[] = [
   },
 ];
 
+const LEGACY_GEMINI_MODEL_CODES = new Set([
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-2.5-flash",
+]);
+
 export function getAIModel(modelId?: string | null): AIModelInfo | null {
   if (!modelId) return AVAILABLE_MODELS[0];
+  if (LEGACY_GEMINI_MODEL_CODES.has(modelId)) {
+    return AVAILABLE_MODELS[0];
+  }
   return AVAILABLE_MODELS.find(
     (model) => model.id === modelId || model.modelCode === modelId
   ) ?? null;

@@ -4,6 +4,7 @@ import {
   type AIProvider,
   type AIProviderConfig,
   type AIProviderResponse,
+  type AIStreamChunk,
 } from "./provider";
 
 const GROQ_CHAT_COMPLETIONS_URL =
@@ -49,23 +50,16 @@ function getMessageContent(payload: unknown): string {
     : "";
 }
 
-export class GroqProvider implements AIProvider {
-  async chat(
-    messages: AIChatMessage[],
-    config: AIProviderConfig
-  ): Promise<AIProviderResponse> {
-    const keys = getGroqApiKeys();
-    if (keys.length === 0) {
-      throw new AIProviderError(
-        "Groq models are not configured. Add one or more GROQ_API_KEY_1, GROQ_API_KEY_2, or GROQ_API_KEY_3 values to the server environment.",
-        "GROQ_API_KEY_NOT_CONFIGURED",
-        503
-      );
-    }
+const GROQ_REQUEST_TIMEOUT_MS = 20_000;
 
-    const requestMessages = [
-      ...(config.systemPrompt?.trim()
-        ? [{ role: "system" as const, content: config.systemPrompt }]
+export class GroqProvider implements AIProvider {
+  private buildRequestMessages(
+    messages: AIChatMessage[],
+    systemPrompt?: string
+  ) {
+    return [
+      ...(systemPrompt?.trim()
+        ? [{ role: "system" as const, content: systemPrompt }]
         : []),
       ...messages.map((message) => ({
         role:
@@ -77,9 +71,26 @@ export class GroqProvider implements AIProvider {
         content: message.content,
       })),
     ];
+  }
 
+  private async fetchWithFailover(
+    messages: AIChatMessage[],
+    config: AIProviderConfig,
+    stream: boolean
+  ): Promise<Response> {
+    const keys = getGroqApiKeys();
+    if (keys.length === 0) {
+      throw new AIProviderError(
+        "Groq models are not configured. Add one or more GROQ_API_KEY_1, GROQ_API_KEY_2, or GROQ_API_KEY_3 values to the server environment.",
+        "GROQ_API_KEY_NOT_CONFIGURED",
+        503
+      );
+    }
+
+    const requestMessages = this.buildRequestMessages(messages, config.systemPrompt);
     let response: Response | null = null;
     const failedStatuses: number[] = [];
+
     for (const apiKey of getNextKeyOrder(keys)) {
       try {
         response = await fetch(GROQ_CHAT_COMPLETIONS_URL, {
@@ -93,10 +104,10 @@ export class GroqProvider implements AIProvider {
             messages: requestMessages,
             temperature: config.temperature ?? 0.25,
             max_tokens: config.maxTokens ?? 2500,
-            stream: false,
+            stream,
           }),
           cache: "no-store",
-          signal: AbortSignal.timeout(90000),
+          signal: AbortSignal.timeout(GROQ_REQUEST_TIMEOUT_MS),
         });
       } catch (error) {
         const timedOut =
@@ -111,7 +122,7 @@ export class GroqProvider implements AIProvider {
         );
       }
 
-      if (response.ok) break;
+      if (response.ok) return response;
       if (
         response.status === 401 ||
         response.status === 403 ||
@@ -129,27 +140,32 @@ export class GroqProvider implements AIProvider {
       );
     }
 
-    if (!response?.ok) {
-      if (failedStatuses.every((status) => status === 401 || status === 403)) {
-        throw new AIProviderError(
-          "Groq rejected the configured API keys. Check GROQ_API_KEY_1, GROQ_API_KEY_2, and GROQ_API_KEY_3 on the server.",
-          "GROQ_AUTH_FAILED",
-          502
-        );
-      }
-      if (failedStatuses.some((status) => status === 429)) {
-        throw new AIProviderError(
-          "Groq request limits were reached for the configured API keys. Please try again later.",
-          "GROQ_RATE_LIMITED",
-          429
-        );
-      }
+    if (failedStatuses.every((status) => status === 401 || status === 403)) {
       throw new AIProviderError(
-        "Groq is temporarily unavailable. Please try again later.",
-        "GROQ_UNAVAILABLE",
-        503
+        "Groq rejected the configured API keys. Check GROQ_API_KEY_1, GROQ_API_KEY_2, and GROQ_API_KEY_3 on the server.",
+        "GROQ_AUTH_FAILED",
+        502
       );
     }
+    if (failedStatuses.some((status) => status === 429)) {
+      throw new AIProviderError(
+        "Groq request limits were reached for the configured API keys. Please try again later.",
+        "GROQ_RATE_LIMITED",
+        429
+      );
+    }
+    throw new AIProviderError(
+      "Groq is temporarily unavailable. Please try again later.",
+      "GROQ_UNAVAILABLE",
+      503
+    );
+  }
+
+  async chat(
+    messages: AIChatMessage[],
+    config: AIProviderConfig
+  ): Promise<AIProviderResponse> {
+    const response = await this.fetchWithFailover(messages, config, false);
 
     const payload: unknown = await response.json().catch(() => null);
     const content = getMessageContent(payload);
@@ -173,6 +189,73 @@ export class GroqProvider implements AIProvider {
           ? usage.total_tokens
           : undefined,
     };
+  }
+
+  async *chatStream(
+    messages: AIChatMessage[],
+    config: AIProviderConfig
+  ): AsyncGenerator<AIStreamChunk> {
+    const response = await this.fetchWithFailover(messages, config, true);
+    if (!response.body) {
+      const full = await this.chat(messages, config);
+      yield { delta: full.content, modelUsed: full.modelUsed };
+      yield { done: true, modelUsed: full.modelUsed, tokensUsed: full.tokensUsed };
+      return;
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let modelUsed = config.model;
+    let tokensUsed: number | undefined;
+    let emitted = false;
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() ?? "";
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith("data:")) continue;
+        const payloadText = trimmed.slice(5).trim();
+        if (!payloadText || payloadText === "[DONE]") continue;
+
+        let parsed: unknown = null;
+        try {
+          parsed = JSON.parse(payloadText);
+        } catch {
+          continue;
+        }
+        if (!isRecord(parsed)) continue;
+        if (typeof parsed.model === "string") modelUsed = parsed.model;
+        if (isRecord(parsed.usage) && typeof parsed.usage.total_tokens === "number") {
+          tokensUsed = parsed.usage.total_tokens;
+        }
+        const choices = Array.isArray(parsed.choices) ? parsed.choices : null;
+        const firstChoice = choices?.[0];
+        const deltaObj =
+          isRecord(firstChoice) && isRecord(firstChoice.delta) ? firstChoice.delta : null;
+        const deltaText =
+          deltaObj && typeof deltaObj.content === "string" ? deltaObj.content : "";
+        if (deltaText) {
+          emitted = true;
+          yield { delta: deltaText, modelUsed };
+        }
+      }
+    }
+
+    if (!emitted) {
+      throw new AIProviderError(
+        "Groq returned an empty response. Please try again.",
+        "GROQ_EMPTY_RESPONSE",
+        502
+      );
+    }
+
+    yield { done: true, modelUsed, tokensUsed };
   }
 
   async generateText(

@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 const GEMINI_API_KEY_ENV_VARS = [
   "GEMINI_API_KEY_1",
@@ -8,8 +8,22 @@ const GEMINI_API_KEY_ENV_VARS = [
 
 let nextGeminiApiKeyIndex = 0;
 
+const MODEL_COOLDOWN_MS = 60_000;
+const REQUEST_TIMEOUT_MS = 12_000;
+const STREAM_START_TIMEOUT_MS = 10_000;
+
+export const GEMINI_DEFAULT_MODEL = "gemini-3-flash-preview";
+export const GEMINI_FALLBACK_MODELS = [
+  "gemini-3-flash-preview",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-flash-lite-latest",
+] as const;
+
+const modelCooldownUntil = new Map<string, number>();
+
 /**
- * Resolves the Google Gemini API key from environment variables.
+ * Resolves all configured Google Gemini API keys in rotation order.
  * Numbered keys are preferred and rotated per process; legacy key names remain supported.
  */
 export function getGeminiApiKeys(): string[] {
@@ -67,6 +81,91 @@ export function getGeminiApiKey(): string | null {
   return keys[selectedIndex];
 }
 
+function getNextGeminiKeyOrder(keys: string[]): string[] {
+  if (keys.length <= 1) return keys;
+  const startIndex = nextGeminiApiKeyIndex % keys.length;
+  nextGeminiApiKeyIndex = (startIndex + 1) % keys.length;
+  return [...keys.slice(startIndex), ...keys.slice(0, startIndex)];
+}
+
+/**
+ * Orders candidate models, pushing temporarily unhealthy models to the back during cooldown.
+ */
+export function getGeminiCandidateModels(primaryModel?: string): string[] {
+  const primary = primaryModel?.trim() || GEMINI_DEFAULT_MODEL;
+  const unique = [
+    primary,
+    ...GEMINI_FALLBACK_MODELS.filter((candidate) => candidate !== primary),
+  ];
+  const now = Date.now();
+  const healthy: string[] = [];
+  const coolingDown: string[] = [];
+
+  for (const model of unique) {
+    const until = modelCooldownUntil.get(model) ?? 0;
+    if (until > now) {
+      coolingDown.push(model);
+    } else {
+      healthy.push(model);
+    }
+  }
+
+  return [...healthy, ...coolingDown];
+}
+
+/**
+ * Minimizes reasoning delay on Gemini 3.x models that spend time thinking by default.
+ */
+export function getGeminiThinkingConfig(model: string) {
+  if (model === "gemini-3-flash-preview" || model === "gemini-3.1-flash-lite") {
+    return { thinkingLevel: ThinkingLevel.MINIMAL };
+  }
+  return undefined;
+}
+
+export function clearGeminiModelCooldownsForTest() {
+  modelCooldownUntil.clear();
+}
+
+function classifyGeminiError(err: unknown): {
+  isKeyError: boolean;
+  isModelError: boolean;
+} {
+  const msg = (
+    err instanceof Error ? err.message : String(err ?? "")
+  ).toLowerCase();
+
+  const isKeyError =
+    msg.includes("429") ||
+    msg.includes("resource_exhausted") ||
+    msg.includes("quota") ||
+    msg.includes("api key") ||
+    msg.includes("unauthorized") ||
+    msg.includes("401") ||
+    msg.includes("403");
+
+  const isModelError =
+    msg.includes("404") ||
+    msg.includes("503") ||
+    msg.includes("504") ||
+    msg.includes("unavailable") ||
+    msg.includes("overloaded") ||
+    msg.includes("high demand") ||
+    msg.includes("not found") ||
+    msg.includes("unsupported") ||
+    msg.includes("deprecated") ||
+    msg.includes("timeout") ||
+    msg.includes("aborted") ||
+    msg.includes("aborterror") ||
+    msg.includes("timeouterror");
+
+  return { isKeyError, isModelError };
+}
+
+function markModelUnhealthy(model: string) {
+  modelCooldownUntil.set(model, Date.now() + MODEL_COOLDOWN_MS);
+}
+
 /**
  * Standard AI Generation Options
  */
@@ -87,6 +186,7 @@ export interface GenerateChatOptions {
   systemPrompt: string;
   messages: ChatMessage[];
   temperature?: number;
+  maxOutputTokens?: number;
   model?: string;
 }
 
@@ -96,138 +196,219 @@ export interface AIResponse {
   tokensUsed?: number;
 }
 
-const DEFAULT_MODEL = "gemini-3.6-flash";
-const FALLBACK_MODELS = ["gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-3.7-flash"];
+export interface GeminiContentRequest {
+  contents:
+    | string[]
+    | Array<{ role: "user" | "model"; parts: Array<{ text: string }> }>;
+  systemPrompt?: string;
+  temperature?: number;
+  maxOutputTokens?: number;
+  model?: string;
+}
+
+export async function executeGeminiWithFailover(
+  request: GeminiContentRequest
+): Promise<AIResponse> {
+  const keys = getGeminiApiKeys();
+  if (keys.length === 0) {
+    throw new Error("GEMINI_API_KEY_NOT_CONFIGURED");
+  }
+
+  const orderedKeys = getNextGeminiKeyOrder(keys);
+  const modelsToTry = getGeminiCandidateModels(request.model);
+  let lastError: unknown = null;
+
+  for (const model of modelsToTry) {
+    const thinkingConfig = getGeminiThinkingConfig(model);
+    let triedAnyKeyForModel = false;
+
+    for (const apiKey of orderedKeys) {
+      triedAnyKeyForModel = true;
+      const client = new GoogleGenAI({ apiKey });
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+      try {
+        const response = await client.models.generateContent({
+          model,
+          config: {
+            systemInstruction: request.systemPrompt,
+            temperature: request.temperature ?? 0.25,
+            maxOutputTokens: request.maxOutputTokens ?? 2500,
+            ...(thinkingConfig ? { thinkingConfig } : {}),
+            abortSignal: controller.signal,
+          },
+          contents: request.contents,
+        });
+
+        const text = response.text || "";
+        if (!text.trim()) {
+          throw new Error("Empty response from AI model.");
+        }
+
+        modelCooldownUntil.delete(model);
+        return {
+          content: text,
+          modelUsed: model,
+          tokensUsed: response.usageMetadata?.totalTokenCount,
+        };
+      } catch (err: unknown) {
+        lastError = err;
+        const { isKeyError, isModelError } = classifyGeminiError(err);
+        if (isKeyError) {
+          continue; // Try next configured Gemini key before switching models
+        }
+        if (isModelError) {
+          markModelUnhealthy(model);
+          break; // Switch immediately to next healthy model
+        }
+        throw err;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    if (triedAnyKeyForModel && lastError) {
+      const { isKeyError } = classifyGeminiError(lastError);
+      if (isKeyError) {
+        markModelUnhealthy(model);
+      }
+    }
+  }
+
+  throw lastError ?? new Error("Gemini request failed.");
+}
+
+export async function* streamGeminiWithFailover(
+  request: GeminiContentRequest
+): AsyncGenerator<{
+  delta?: string;
+  done?: boolean;
+  modelUsed?: string;
+  tokensUsed?: number;
+}> {
+  const keys = getGeminiApiKeys();
+  if (keys.length === 0) {
+    throw new Error("GEMINI_API_KEY_NOT_CONFIGURED");
+  }
+
+  const orderedKeys = getNextGeminiKeyOrder(keys);
+  const modelsToTry = getGeminiCandidateModels(request.model);
+  let lastError: unknown = null;
+
+  for (const model of modelsToTry) {
+    const thinkingConfig = getGeminiThinkingConfig(model);
+
+    for (const apiKey of orderedKeys) {
+      const client = new GoogleGenAI({ apiKey });
+      const controller = new AbortController();
+      let timeoutId: ReturnType<typeof setTimeout> | null = setTimeout(
+        () => controller.abort(),
+        STREAM_START_TIMEOUT_MS
+      );
+      let emittedText = false;
+
+      try {
+        const stream = await client.models.generateContentStream({
+          model,
+          config: {
+            systemInstruction: request.systemPrompt,
+            temperature: request.temperature ?? 0.25,
+            maxOutputTokens: request.maxOutputTokens ?? 2500,
+            ...(thinkingConfig ? { thinkingConfig } : {}),
+            abortSignal: controller.signal,
+          },
+          contents: request.contents,
+        });
+
+        let totalTokens: number | undefined;
+        for await (const chunk of stream) {
+          if (timeoutId) {
+            clearTimeout(timeoutId);
+            timeoutId = null;
+          }
+          if (typeof chunk.usageMetadata?.totalTokenCount === "number") {
+            totalTokens = chunk.usageMetadata.totalTokenCount;
+          }
+          const delta = chunk.text;
+          if (delta) {
+            emittedText = true;
+            yield { delta, modelUsed: model };
+          }
+        }
+
+        if (!emittedText) {
+          throw new Error("Empty response from AI model.");
+        }
+
+        modelCooldownUntil.delete(model);
+        yield { done: true, modelUsed: model, tokensUsed: totalTokens };
+        return;
+      } catch (err: unknown) {
+        if (timeoutId) {
+          clearTimeout(timeoutId);
+          timeoutId = null;
+        }
+        lastError = err;
+        // Once partial text was delivered to the caller, do not replay from scratch on another model.
+        if (emittedText) {
+          throw err;
+        }
+        const { isKeyError, isModelError } = classifyGeminiError(err);
+        if (isKeyError) {
+          continue;
+        }
+        if (isModelError) {
+          markModelUnhealthy(model);
+          break;
+        }
+        throw err;
+      }
+    }
+  }
+
+  throw lastError ?? new Error("Gemini streaming request failed.");
+}
 
 /**
  * Initializes and executes a Gemini generation request.
  */
 export async function generateGeminiResponse(options: GenerateOptions): Promise<AIResponse> {
-  const apiKey = getGeminiApiKey();
-  if (!apiKey) {
-    throw new Error("GEMINI_API_KEY_NOT_CONFIGURED");
+  try {
+    return await executeGeminiWithFailover({
+      contents: [options.userPrompt],
+      systemPrompt: options.systemPrompt,
+      temperature: options.temperature ?? 0.2,
+      maxOutputTokens: options.maxOutputTokens ?? 2500,
+      model: options.model,
+    });
+  } catch (err: any) {
+    handleGeminiError(err);
+    throw err;
   }
-
-  const client = new GoogleGenAI({ apiKey });
-  const modelToUse = options.model || DEFAULT_MODEL;
-
-  // Try primary model, fallback if needed
-  const modelsToTry = [modelToUse, ...FALLBACK_MODELS.filter((m) => m !== modelToUse)];
-  let lastError: any = null;
-
-  for (const model of modelsToTry) {
-    try {
-      const response = await client.models.generateContent({
-        model,
-        config: {
-          systemInstruction: options.systemPrompt,
-          temperature: options.temperature ?? 0.2, // Low temperature for factual medical research
-          maxOutputTokens: options.maxOutputTokens ?? 2500,
-        },
-        contents: [options.userPrompt],
-      });
-
-      const text = response.text || "";
-      if (!text.trim()) {
-        throw new Error("Empty response from AI model.");
-      }
-
-      return {
-        content: text,
-        modelUsed: model,
-      };
-    } catch (err: any) {
-      lastError = err;
-      // If error is model not found, busy, or quota, try fallback model
-      const msg = (err?.message || String(err)).toLowerCase();
-      const isRecoverableModelError =
-        msg.includes("404") ||
-        msg.includes("503") ||
-        msg.includes("unavailable") ||
-        msg.includes("overloaded") ||
-        msg.includes("high demand") ||
-        msg.includes("not found") ||
-        msg.includes("unsupported") ||
-        msg.includes("deprecated") ||
-        msg.includes("resource_exhausted") ||
-        msg.includes("429");
-
-      if (!isRecoverableModelError) {
-        break; // Non-model error (e.g. invalid key or network failure), do not retry
-      }
-    }
-  }
-
-  // If we reach here, format friendly error
-  handleGeminiError(lastError);
-  throw lastError;
 }
 
 /**
  * Multi-turn Conversational Generation for the Research Assistant
  */
 export async function generateGeminiChatResponse(options: GenerateChatOptions): Promise<AIResponse> {
-  const apiKey = getGeminiApiKey();
-  if (!apiKey) {
-    throw new Error("GEMINI_API_KEY_NOT_CONFIGURED");
+  try {
+    return await executeGeminiWithFailover({
+      contents: options.messages.map((msg) => ({
+        role: (msg.role === "assistant" || msg.role === "model" ? "model" : "user") as
+          | "user"
+          | "model",
+        parts: [{ text: msg.content }],
+      })),
+      systemPrompt: options.systemPrompt,
+      temperature: options.temperature ?? 0.25,
+      maxOutputTokens: options.maxOutputTokens ?? 2500,
+      model: options.model,
+    });
+  } catch (err: any) {
+    handleGeminiError(err);
+    throw err;
   }
-
-  const client = new GoogleGenAI({ apiKey });
-  const modelToUse = options.model || DEFAULT_MODEL;
-
-  // Build message history for Gemini SDK
-  // Gemini expects: { role: 'user' | 'model', parts: [{ text }] }
-  const formattedContents = options.messages.map((msg) => ({
-    role: msg.role === "assistant" || msg.role === "model" ? "model" : "user",
-    parts: [{ text: msg.content }],
-  }));
-
-  const modelsToTry = [modelToUse, ...FALLBACK_MODELS.filter((m) => m !== modelToUse)];
-  let lastError: any = null;
-
-  for (const model of modelsToTry) {
-    try {
-      const response = await client.models.generateContent({
-        model,
-        config: {
-          systemInstruction: options.systemPrompt,
-          temperature: options.temperature ?? 0.25,
-        },
-        contents: formattedContents,
-      });
-
-      const text = response.text || "";
-      if (!text.trim()) {
-        throw new Error("Empty response from AI model.");
-      }
-
-      return {
-        content: text,
-        modelUsed: model,
-      };
-    } catch (err: any) {
-      lastError = err;
-      const msg = (err?.message || String(err)).toLowerCase();
-      const isRecoverableModelError =
-        msg.includes("404") ||
-        msg.includes("503") ||
-        msg.includes("unavailable") ||
-        msg.includes("overloaded") ||
-        msg.includes("high demand") ||
-        msg.includes("not found") ||
-        msg.includes("unsupported") ||
-        msg.includes("deprecated") ||
-        msg.includes("resource_exhausted") ||
-        msg.includes("429");
-
-      if (!isRecoverableModelError) {
-        break;
-      }
-    }
-  }
-
-  handleGeminiError(lastError);
-  throw lastError;
 }
 
 /**
@@ -236,6 +417,10 @@ export async function generateGeminiChatResponse(options: GenerateChatOptions): 
  */
 function handleGeminiError(err: any): void {
   const message = (err?.message || "").toLowerCase();
+
+  if (message === "gemini_api_key_not_configured") {
+    throw err;
+  }
 
   if (message.includes("api key") || message.includes("unauthorized") || message.includes("401")) {
     const safeError: any = new Error("AI service authentication failed. Please verify the Gemini API configuration.");
@@ -251,7 +436,12 @@ function handleGeminiError(err: any): void {
     throw safeError;
   }
 
-  if (message.includes("timeout") || message.includes("deadline") || message.includes("network")) {
+  if (
+    message.includes("timeout") ||
+    message.includes("deadline") ||
+    message.includes("network") ||
+    message.includes("aborted")
+  ) {
     const safeError: any = new Error("The AI service timed out while analyzing data. Please try again with a narrower question.");
     safeError.code = "TIMEOUT";
     safeError.statusCode = 504;

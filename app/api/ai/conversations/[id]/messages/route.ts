@@ -106,10 +106,17 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       return jsonError(`${modelInfo.provider} is not configured. Add ${keyNames} to the server environment.`, 503);
     }
 
-    // Save user message only after AI access and provider configuration are validated.
-    const userMessage = await prisma.aIMessage.create({
-      data: { conversationId, role: "USER", content },
-    });
+    // Save user message and fetch recent conversation history concurrently after validation.
+    const [userMessage, historyRaw] = await Promise.all([
+      prisma.aIMessage.create({
+        data: { conversationId, role: "USER", content },
+      }),
+      prisma.aIMessage.findMany({
+        where: { conversationId },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        take: 20,
+      }),
+    ]);
 
     // Build system prompt
     let systemPrompt = MEDICAL_RESEARCH_SYSTEM_PROMPT;
@@ -120,44 +127,135 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       systemPrompt += `\n\n=======================================================\nCURRENT AUTHORIZED STUDY DATASET (STRICT GROUNDING CONTEXT):\n${contextText}\n=======================================================\nAlways ground your answers in the numbers and distributions above. If the user asks about a variable, relationship, or subgroup not collected in the data, state clearly: "The available dataset is insufficient to determine this."`;
     }
 
-    // Get message history
-    const history = await prisma.aIMessage.findMany({
-      where: { conversationId },
-      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-      take: 20,
-    });
+    const aiMessages = [
+      ...historyRaw
+        .filter((msg) => msg.id !== userMessage.id)
+        .slice(0, 19)
+        .reverse()
+        .map((msg) => ({
+          role: msg.role.toLowerCase() as "user" | "assistant" | "system" | "tool",
+          content: msg.content,
+        })),
+      { role: "user" as const, content },
+    ];
 
-    const aiMessages = history.reverse().map((msg) => ({
-      role: msg.role.toLowerCase() as "user" | "assistant" | "system" | "tool",
-      content: msg.content,
-    }));
-
-    // Generate AI response
     const provider = getProviderForModel(modelInfo.id);
+    const wantsStream =
+      request.headers.get("accept")?.includes("text/event-stream") ?? false;
+
+    if (wantsStream && provider.chatStream) {
+      const encoder = new TextEncoder();
+      const formatEvent = (event: string, data: unknown) =>
+        encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+
+      const stream = new ReadableStream({
+        async start(controller) {
+          controller.enqueue(formatEvent("meta", { userMessage }));
+
+          let fullContent = "";
+          let modelUsed = modelInfo.modelCode;
+          let tokensUsed = 0;
+
+          try {
+            for await (const chunk of provider.chatStream!(aiMessages, {
+              model: modelInfo.modelCode,
+              systemPrompt,
+            })) {
+              if (chunk.modelUsed) modelUsed = chunk.modelUsed;
+              if (typeof chunk.tokensUsed === "number") tokensUsed = chunk.tokensUsed;
+              if (chunk.delta) {
+                fullContent += chunk.delta;
+                controller.enqueue(formatEvent("delta", { text: chunk.delta }));
+              }
+            }
+
+            if (!fullContent.trim()) {
+              throw new Error("Empty response from AI model.");
+            }
+
+            const [assistantMessage] = await Promise.all([
+              prisma.aIMessage.create({
+                data: {
+                  conversationId,
+                  role: "ASSISTANT",
+                  content: fullContent,
+                },
+              }),
+              prisma.aIUsage.create({
+                data: {
+                  conversationId,
+                  userId: auth.user.id,
+                  provider: modelInfo.providerId,
+                  model: modelUsed,
+                  totalTokens: tokensUsed,
+                },
+              }),
+              prisma.aIConversation.update({
+                where: { id: conversationId },
+                data: { updatedAt: new Date() },
+              }),
+            ]);
+
+            controller.enqueue(
+              formatEvent("done", {
+                message: assistantMessage,
+                userMessage,
+                modelUsed,
+              })
+            );
+          } catch (streamErr: any) {
+            console.error("Error streaming AI message:", streamErr);
+            const message =
+              typeof streamErr?.statusCode === "number" &&
+              typeof streamErr?.code === "string" &&
+              streamErr.code.startsWith("GROQ_") &&
+              typeof streamErr?.message === "string"
+                ? streamErr.message
+                : "Failed to generate response";
+            controller.enqueue(formatEvent("error", { error: message }));
+          } finally {
+            controller.close();
+          }
+        },
+      });
+
+      return new Response(stream, {
+        headers: {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          Connection: "keep-alive",
+        },
+      });
+    }
+
+    // Standard JSON fallback for non-streaming clients
     const aiResponse = await provider.chat(aiMessages, {
       model: modelInfo.modelCode,
       systemPrompt,
     });
 
-    // Save AI message
-    const assistantMessage = await prisma.aIMessage.create({
-      data: {
-        conversationId,
-        role: "ASSISTANT",
-        content: aiResponse.content,
-      },
-    });
-
-    // Save Usage
-    await prisma.aIUsage.create({
-      data: {
-        conversationId,
-        userId: auth.user.id,
-        provider: modelInfo.providerId,
-        model: aiResponse.modelUsed,
-        totalTokens: aiResponse.tokensUsed || 0,
-      },
-    });
+    const [assistantMessage] = await Promise.all([
+      prisma.aIMessage.create({
+        data: {
+          conversationId,
+          role: "ASSISTANT",
+          content: aiResponse.content,
+        },
+      }),
+      prisma.aIUsage.create({
+        data: {
+          conversationId,
+          userId: auth.user.id,
+          provider: modelInfo.providerId,
+          model: aiResponse.modelUsed,
+          totalTokens: aiResponse.tokensUsed || 0,
+        },
+      }),
+      prisma.aIConversation.update({
+        where: { id: conversationId },
+        data: { updatedAt: new Date() },
+      }),
+    ]);
 
     return NextResponse.json({ message: assistantMessage, userMessage });
   } catch (err: any) {
