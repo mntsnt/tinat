@@ -7,12 +7,14 @@ const globalForPrisma = globalThis as unknown as {
   pool: Pool | undefined;
 };
 
+const poolMax = Number(process.env.PG_POOL_MAX);
+
 const pool =
   globalForPrisma.pool ??
   new Pool({
     connectionString: process.env.DATABASE_URL,
-    max: 4,
-    idleTimeoutMillis: 30000,
+    max: Number.isFinite(poolMax) && poolMax >= 1 ? Math.floor(poolMax) : 3,
+    idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 20000,
   });
 
