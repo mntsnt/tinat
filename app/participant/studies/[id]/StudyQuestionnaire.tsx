@@ -24,6 +24,7 @@ import { bannerAspectCss } from "@/lib/studyBanners";
 import { BecomeCollectorButton } from "../../../components/studies/BecomeCollectorButton";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { SupportedLocale } from "@/lib/i18n";
+import { parseNonNegativeNumber, sanitizeNonNegativeNumberInput } from "@/lib/nonNegativeNumber";
 import {
   queueOfflineSubmission,
   getOfflineSubmissions,
@@ -297,6 +298,25 @@ export default function StudyQuestionnaire({
     setError("");
     setAgreementRedirect("");
     setSuccess("");
+
+    for (const question of study.questions) {
+      if (question.type !== "NUMBER") continue;
+      const val = answers[question.id];
+      if (
+        val === undefined ||
+        val === null ||
+        val === "" ||
+        val === "__PREFER_NOT_TO_ANSWER__"
+      ) {
+        continue;
+      }
+      if (parseNonNegativeNumber(val) === null) {
+        setError(`"${question.text}" must be 0 or greater.`);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+    }
+
     setLoading(true);
 
     try {
@@ -434,10 +454,18 @@ export default function StudyQuestionnaire({
         return (
           <Input
             type="number"
+            min={0}
+            step="any"
+            inputMode="decimal"
             aria-label={questionText}
             aria-required={question.required}
             value={typeof value === "string" || typeof value === "number" ? value : ""}
-            onChange={(e) => updateAnswer(question.id, e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "-") e.preventDefault();
+            }}
+            onChange={(e) =>
+              updateAnswer(question.id, sanitizeNonNegativeNumberInput(e.target.value))
+            }
             disabled={loading || submitted}
             className="min-h-[44px]"
           />

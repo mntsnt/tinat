@@ -12,6 +12,7 @@ import {
 import { Button, ButtonLink } from "../../components/ui/Button";
 import { StudyBanner } from "../../components/studies/StudyBanner";
 import { bannerAspectCss } from "@/lib/studyBanners";
+import { parseNonNegativeNumber, sanitizeNonNegativeNumberInput } from "@/lib/nonNegativeNumber";
 import { cacheOfflineForm, getCachedOfflineForm, queueOfflineSubmission, updateOfflineSubmission, getOfflineSubmissions, deleteOfflineSubmission, type OfflineSubmissionStatus } from "@/lib/offlineQueue";
 
 type QuestionOption = {
@@ -177,21 +178,25 @@ export default function PublicFormFillingPage({
 
     setError(null);
 
-    // Validate required questions
+    // Validate required and numeric questions
     for (const q of form.questions) {
-      if (q.required) {
-        const val = answers[q.id];
-        const isEmpty =
-          val === undefined ||
-          val === null ||
-          (typeof val === "string" && val.trim() === "") ||
-          (Array.isArray(val) && val.length === 0);
+      const val = answers[q.id];
+      const isEmpty =
+        val === undefined ||
+        val === null ||
+        (typeof val === "string" && val.trim() === "") ||
+        (Array.isArray(val) && val.length === 0);
 
-        if (isEmpty) {
-          setError(`Please answer required question: "${q.text}"`);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          return;
-        }
+      if (q.required && isEmpty) {
+        setError(`Please answer required question: "${q.text}"`);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (!isEmpty && q.type === "NUMBER" && parseNonNegativeNumber(val) === null) {
+        setError(`Please enter a non-negative number (0 or greater) for: "${q.text}"`);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
       }
     }
 
@@ -441,9 +446,17 @@ export default function PublicFormFillingPage({
                 {q.type === "NUMBER" && (
                   <input
                     type="number"
+                    min={0}
+                    step="any"
+                    inputMode="decimal"
                     value={currentAnswer ?? ""}
-                    onChange={(e) => handleAnswerChange(q.id, e.target.value)}
-                    placeholder="Enter a number"
+                    onKeyDown={(e) => {
+                      if (e.key === "-") e.preventDefault();
+                    }}
+                    onChange={(e) =>
+                      handleAnswerChange(q.id, sanitizeNonNegativeNumberInput(e.target.value))
+                    }
+                    placeholder="Enter a number (0 or greater)"
                     className="w-full max-w-xs text-sm bg-transparent border-b border-border focus:border-emerald-500 focus:outline-none py-2 transition-colors"
                   />
                 )}

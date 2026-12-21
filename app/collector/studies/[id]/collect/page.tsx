@@ -28,6 +28,7 @@ import {
   hasRequiredAnswer,
   hasAnswer,
 } from "@/lib/collectorAnswers";
+import { parseNonNegativeNumber, sanitizeNonNegativeNumberInput } from "@/lib/nonNegativeNumber";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import {
   isQuestionSkipped,
@@ -368,8 +369,23 @@ export default function FieldCollectionPage() {
   }, [params.id]);
 
   const handleSubmit = async () => {
-    setIsSubmitting(true);
     setErrorMessage(null);
+    const currentQuestions: any[] = study?.questions || [];
+    for (const item of currentQuestions) {
+      if (item.type !== "NUMBER" || item.order === 11 || String(item.text || "").toLowerCase().includes("family size")) {
+        continue;
+      }
+      const skipCheck = isQuestionSkipped(item.order + 1, currentQuestions, answers, DEFAULT_STUDY_SKIP_RULES);
+      if (skipCheck.skipped) continue;
+      const rawVal = answers[item.id];
+      if (!hasAnswer(rawVal)) continue;
+      if (parseNonNegativeNumber(rawVal) === null) {
+        setErrorMessage(`"${item.text}" must be 0 or greater.`);
+        return;
+      }
+    }
+
+    setIsSubmitting(true);
     try {
       const formattedAnswers = formatCollectorAnswers(answers);
       const submissionKey = (typeof crypto !== "undefined" && "randomUUID" in crypto)
@@ -1430,7 +1446,8 @@ export default function FieldCollectionPage() {
                         onClick={() => {
                           const cur = Number(answers[q.id]) || 0;
                           if (cur > 0) {
-                            setAnswers((prev) => ({ ...prev, [q.id]: cur - 1 }));
+                            const next = Math.max(0, Number((cur - 1).toFixed(4)));
+                            setAnswers((prev) => ({ ...prev, [q.id]: next }));
                           }
                         }}
                         className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-border bg-card text-foreground hover:bg-muted active:scale-95 transition"
@@ -1440,14 +1457,20 @@ export default function FieldCollectionPage() {
 
                       <input
                         type="number"
-                        inputMode="numeric"
+                        min={0}
+                        step="any"
+                        inputMode="decimal"
                         value={answers[q.id] ?? ""}
-                        onChange={(e) =>
+                        onKeyDown={(e) => {
+                          if (e.key === "-") e.preventDefault();
+                        }}
+                        onChange={(e) => {
+                          const sanitized = sanitizeNonNegativeNumberInput(e.target.value);
                           setAnswers((prev) => ({
                             ...prev,
-                            [q.id]: e.target.value === "" ? "" : Number(e.target.value),
-                          }))
-                        }
+                            [q.id]: sanitized === "" ? "" : Number(sanitized),
+                          }));
+                        }}
                         className="flex-1 p-4 text-center text-2xl sm:text-3xl font-mono font-bold rounded-md border-2 border-border focus:border-emerald-600 focus:outline-none bg-background text-foreground"
                         placeholder="0"
                       />

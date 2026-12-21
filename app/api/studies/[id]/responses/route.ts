@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/authGuard";
 import { executeBalancedReward } from "@/lib/ledger";
 import { getOrCreateParticipantLink } from "@/lib/identity/linkService";
 import { notifyResearcherStudyProgress } from "@/lib/platformEmailNotifications";
+import { parseNonNegativeNumber } from "@/lib/nonNegativeNumber";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -34,6 +35,30 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
       if (!assignment) {
         return NextResponse.json({ error: "Not assigned to this study as a data collector." }, { status: 403 });
+      }
+
+      const studyQuestionMeta = await prisma.question.findMany({
+        where: { studyId: id },
+        select: { id: true, type: true, text: true },
+      });
+      const questionById = new Map(studyQuestionMeta.map((q) => [q.id, q]));
+
+      for (const ans of answers) {
+        if (!ans || typeof ans !== "object" || typeof (ans as { questionId?: unknown }).questionId !== "string") {
+          continue;
+        }
+        const entry = ans as { questionId: string; textValue?: string | null; numberValue?: number | null };
+        const qMeta = questionById.get(entry.questionId);
+        if (!qMeta || qMeta.type !== "NUMBER") continue;
+        if (entry.textValue === "PREFER_NOT_TO_ANSWER") continue;
+        const rawCandidate = entry.numberValue ?? entry.textValue;
+        if (rawCandidate === undefined || rawCandidate === null || rawCandidate === "") continue;
+        if (parseNonNegativeNumber(rawCandidate) === null) {
+          return NextResponse.json(
+            { error: `"${qMeta.text}" must be 0 or greater.` },
+            { status: 400 }
+          );
+        }
       }
 
       // Coded participant placeholder per Ethiopian Data Protection Proclamation principles

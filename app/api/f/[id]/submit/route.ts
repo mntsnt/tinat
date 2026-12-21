@@ -4,6 +4,58 @@ import { checkRateLimit } from "@/lib/rateLimit";
 import { prisma } from "@/lib/prisma";
 import { getOrCreateParticipantLink, getRespondentCode } from "@/lib/identity/linkService";
 import { isTinatFormRecord } from "@/lib/forms/classification";
+import { parseNonNegativeNumber } from "@/lib/nonNegativeNumber";
+
+function buildFormAnswerRows(
+  questions: Array<{ id: string; type: string }>,
+  answers: Record<string, unknown>,
+  responseId: string
+) {
+  const rows: Array<{
+    responseId: string;
+    questionId: string;
+    textValue: string | null;
+    numberValue: number | null;
+  }> = [];
+
+  for (const q of questions) {
+    const rawVal = answers[q.id];
+    if (rawVal === undefined || rawVal === null || rawVal === "") continue;
+
+    let textValue: string | null = null;
+    let numberValue: number | null = null;
+
+    if (q.type === "NUMBER") {
+      const parsed = parseNonNegativeNumber(rawVal);
+      if (parsed !== null) {
+        numberValue = parsed;
+        textValue = String(parsed);
+      }
+    } else if (Array.isArray(rawVal)) {
+      textValue = rawVal.join(", ");
+    } else if (typeof rawVal === "number") {
+      numberValue = rawVal;
+      textValue = String(rawVal);
+    } else if (typeof rawVal === "boolean") {
+      textValue = rawVal ? "Yes" : "No";
+    } else {
+      textValue = String(rawVal).trim();
+      const parsedNum = Number(textValue);
+      if (!isNaN(parsedNum) && q.type === "LINEAR_SCALE") {
+        numberValue = parsedNum;
+      }
+    }
+
+    rows.push({
+      responseId,
+      questionId: q.id,
+      textValue,
+      numberValue,
+    });
+  }
+
+  return rows;
+}
 
 export async function POST(
   req: Request,
@@ -61,22 +113,27 @@ export async function POST(
       }
     }
 
-    // Validate required questions
+    // Validate required and numeric questions
     for (const q of form.questions) {
-      if (q.required) {
-        const val = answers[q.id];
-        const isEmpty =
-          val === undefined ||
-          val === null ||
-          (typeof val === "string" && val.trim() === "") ||
-          (Array.isArray(val) && val.length === 0);
+      const val = answers[q.id];
+      const isEmpty =
+        val === undefined ||
+        val === null ||
+        (typeof val === "string" && val.trim() === "") ||
+        (Array.isArray(val) && val.length === 0);
 
-        if (isEmpty) {
-          return NextResponse.json(
-            { error: `Question "${q.text}" is required.` },
-            { status: 400 }
-          );
-        }
+      if (q.required && isEmpty) {
+        return NextResponse.json(
+          { error: `Question "${q.text}" is required.` },
+          { status: 400 }
+        );
+      }
+
+      if (!isEmpty && q.type === "NUMBER" && parseNonNegativeNumber(val) === null) {
+        return NextResponse.json(
+          { error: `Question "${q.text}" must be 0 or greater.` },
+          { status: 400 }
+        );
       }
     }
 
@@ -102,36 +159,9 @@ export async function POST(
               where: { responseId: existing.id },
             });
 
-            for (const q of form.questions) {
-              const rawVal = answers[q.id];
-              if (rawVal === undefined || rawVal === null || rawVal === "") continue;
-
-              let textValue: string | null = null;
-              let numberValue: number | null = null;
-
-              if (Array.isArray(rawVal)) {
-                textValue = rawVal.join(", ");
-              } else if (typeof rawVal === "number") {
-                numberValue = rawVal;
-                textValue = String(rawVal);
-              } else if (typeof rawVal === "boolean") {
-                textValue = rawVal ? "Yes" : "No";
-              } else {
-                textValue = String(rawVal).trim();
-                const parsedNum = Number(textValue);
-                if (!isNaN(parsedNum) && (q.type === "NUMBER" || q.type === "LINEAR_SCALE")) {
-                  numberValue = parsedNum;
-                }
-              }
-
-              await tx.answer.create({
-                data: {
-                  responseId: existing.id,
-                  questionId: q.id,
-                  textValue,
-                  numberValue,
-                },
-              });
+            const rows = buildFormAnswerRows(form.questions, answers, existing.id);
+            if (rows.length > 0) {
+              await tx.answer.createMany({ data: rows });
             }
 
             await tx.response.update({
@@ -181,36 +211,9 @@ export async function POST(
         },
       });
 
-      for (const q of form.questions) {
-        const rawVal = answers[q.id];
-        if (rawVal === undefined || rawVal === null || rawVal === "") continue;
-
-        let textValue: string | null = null;
-        let numberValue: number | null = null;
-
-        if (Array.isArray(rawVal)) {
-          textValue = rawVal.join(", ");
-        } else if (typeof rawVal === "number") {
-          numberValue = rawVal;
-          textValue = String(rawVal);
-        } else if (typeof rawVal === "boolean") {
-          textValue = rawVal ? "Yes" : "No";
-        } else {
-          textValue = String(rawVal).trim();
-          const parsedNum = Number(textValue);
-          if (!isNaN(parsedNum) && (q.type === "NUMBER" || q.type === "LINEAR_SCALE")) {
-            numberValue = parsedNum;
-          }
-        }
-
-        await tx.answer.create({
-          data: {
-            responseId: resp.id,
-            questionId: q.id,
-            textValue,
-            numberValue,
-          },
-        });
+      const rows = buildFormAnswerRows(form.questions, answers, resp.id);
+      if (rows.length > 0) {
+        await tx.answer.createMany({ data: rows });
       }
 
       return resp;

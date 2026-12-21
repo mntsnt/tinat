@@ -9,6 +9,7 @@ import { notifyResearcherStudyProgress } from "@/lib/platformEmailNotifications"
 import { getOrCreateParticipantLink, hasUserParticipated } from "@/lib/identity/linkService";
 import { checkPlatformConsent } from "@/lib/legal/consentService";
 import { isTinatFormRecord } from "@/lib/forms/classification";
+import { parseNonNegativeNumber } from "@/lib/nonNegativeNumber";
 
 export async function POST(
   request: Request,
@@ -209,10 +210,14 @@ export async function POST(
         continue;
       }
 
-      // NUMBER
+      // NUMBER (non-negative finite values only)
       if (question.type === "NUMBER") {
-        const number = Number(answer);
-        if (!Number.isFinite(number)) return NextResponse.json({ error: `"${question.text}" must be a valid number.` }, { status: 400 });
+        if (parseNonNegativeNumber(answer) === null) {
+          return NextResponse.json(
+            { error: `"${question.text}" must be 0 or greater.` },
+            { status: 400 }
+          );
+        }
       }
 
       // YES / NO
@@ -413,11 +418,12 @@ export async function POST(
           }
 
           if (question.type === "NUMBER") {
+            const parsedNumber = parseNonNegativeNumber(answer);
             await tx.answer.create({
               data: {
                 responseId: response.id,
                 questionId: question.id,
-                numberValue: Number(answer),
+                numberValue: parsedNumber ?? 0,
               },
             });
           } else {

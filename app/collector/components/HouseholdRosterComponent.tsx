@@ -221,7 +221,14 @@ export function HouseholdRosterComponent({
                   min={0}
                   max={120}
                   value={member.age}
-                  onChange={(e) => updateMember(index, "age", Number(e.target.value) || 0)}
+                  onKeyDown={(e) => {
+                    if (e.key === "-") e.preventDefault();
+                  }}
+                  onChange={(e) => {
+                    const parsed = Number(e.target.value);
+                    const safeAge = Number.isFinite(parsed) ? Math.max(0, Math.min(120, parsed)) : 0;
+                    updateMember(index, "age", safeAge);
+                  }}
                   className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs font-bold text-foreground focus:outline-none focus:border-emerald-600 text-center font-mono"
                   placeholder="Age"
                 />
