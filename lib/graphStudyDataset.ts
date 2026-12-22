@@ -13,6 +13,10 @@ export type GraphTemplateKind =
   | "grouped_bar"
   | "hist"
   | "box"
+  | "violin"
+  | "ci_errorbar"
+  | "forest"
+  | "bland_altman"
   | "scatter"
   | "pie"
   | "heatmap"
@@ -40,6 +44,18 @@ export const GRAPH_TYPE_OPTIONS: GraphTypeOption[] = [
   { id: "scatter", label: "Scatter", description: "Explore correlation between two metrics" },
   { id: "pie", label: "Donut", description: "Show percentage share across categories" },
   { id: "heatmap", label: "Heatmap", description: "Correlations or 2-way category matrix" },
+];
+
+export const MEDICAL_FIGURE_OPTIONS: GraphTypeOption[] = [
+  { id: "ci_errorbar", label: "Mean ± 95% CI", description: "Subgroup means with 95% confidence intervals" },
+  { id: "violin", label: "Violin Plot", description: "Density distribution with median and IQR" },
+  { id: "forest", label: "Forest Plot", description: "Effect sizes or subgroup estimates with 95% CI" },
+  { id: "bland_altman", label: "Bland–Altman", description: "Method agreement: difference vs mean (±1.96 SD)" },
+];
+
+export const ALL_GRAPH_TYPE_OPTIONS: GraphTypeOption[] = [
+  ...GRAPH_TYPE_OPTIONS,
+  ...MEDICAL_FIGURE_OPTIONS,
 ];
 
 const METADATA_COLUMNS = new Set(["Respondent Code", "Submitted At"]);
@@ -365,10 +381,18 @@ export function inferDefaultMapping(
         groupCol: cat1,
       };
     case "box":
+    case "violin":
+    case "ci_errorbar":
+    case "forest":
       return {
         xCol: cat1,
         yCol: measureNum,
         groupCol: cat1,
+      };
+    case "bland_altman":
+      return {
+        xCol: otherNum || preview.numericColumns[0],
+        yCol: measureNum || preview.numericColumns[1] || preview.numericColumns[0],
       };
     case "grouped_bar":
       return {
@@ -538,6 +562,103 @@ ax.scatter(df[x_col], df[y_col], color="#059669", alpha=0.85, s=55, edgecolors="
 ax.set(title=TITLE, xlabel=x_col, ylabel=y_col)
 `
     );
+  }
+
+  if (resolvedKind === "ci_errorbar" || resolvedKind === "forest") {
+    const valCol = isNumeric(yCol) ? yCol : pickMeasurementNumeric(preview);
+    const byCol = groupCol && !isNumeric(groupCol) ? groupCol : xCol && !isNumeric(xCol) ? xCol : fallbackCat;
+    if (valCol && byCol) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+import numpy as np
+
+cat_col = ${JSON.stringify(byCol)}
+val_col = ${JSON.stringify(valCol)}
+df = data[[cat_col, val_col]].copy()
+df[val_col] = pd.to_numeric(df[val_col], errors="coerce")
+df = df.dropna()
+stats = df.groupby(cat_col)[val_col].agg(["count", "mean", "std"]).dropna()
+stats["ci95"] = 1.96 * stats["std"] / np.sqrt(stats["count"].clip(lower=1))
+
+fig, ax = plt.subplots(figsize=(7.4, 4.2))
+${
+  resolvedKind === "forest"
+    ? `y_pos = range(len(stats))
+ax.errorbar(stats["mean"], y_pos, xerr=stats["ci95"], fmt="s", color="#059669", ecolor="#0f172a", capsize=4)
+ax.axvline(df[val_col].mean(), color="#64748b", linestyle="--", linewidth=1, label="Overall mean")
+ax.set_yticks(list(y_pos))
+ax.set_yticklabels(stats.index)
+ax.invert_yaxis()
+ax.legend(frameon=False)
+ax.set(title=TITLE, xlabel=f"{val_col} (Mean +/- 95% CI)", ylabel=cat_col)`
+    : `x_pos = range(len(stats))
+ax.errorbar(x_pos, stats["mean"], yerr=stats["ci95"], fmt="o", color="#059669", ecolor="#0f172a", capsize=5, markersize=7)
+ax.set_xticks(list(x_pos))
+ax.set_xticklabels(stats.index, rotation=15 if len(stats) > 4 else 0)
+ax.set(title=TITLE, xlabel=cat_col, ylabel=f"{val_col} (Mean +/- 95% CI)")`
+}
+`
+      );
+    }
+    return buildBarFallback(fallbackCat, studyTitle);
+  }
+
+  if (resolvedKind === "violin") {
+    const valCol = isNumeric(yCol) ? yCol : pickMeasurementNumeric(preview);
+    const byCol = groupCol && !isNumeric(groupCol) ? groupCol : xCol && !isNumeric(xCol) ? xCol : preview.categoricalColumns[0];
+    if (valCol && byCol) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+cat_col = ${JSON.stringify(byCol)}
+val_col = ${JSON.stringify(valCol)}
+df = data[[cat_col, val_col]].copy()
+df[val_col] = pd.to_numeric(df[val_col], errors="coerce")
+df = df.dropna()
+groups = df[cat_col].astype(str).value_counts().head(8).index.tolist()
+series = [df.loc[df[cat_col].astype(str) == g, val_col].values for g in groups]
+
+fig, ax = plt.subplots(figsize=(7.4, 4.3))
+parts = ax.violinplot([s for s in series if len(s) > 0], showmedians=True)
+for idx, body in enumerate(parts["bodies"]):
+    body.set_facecolor(COLORS[idx % len(COLORS)])
+    body.set_alpha(0.75)
+ax.set_xticks(range(1, len(groups) + 1))
+ax.set_xticklabels(groups, rotation=15 if len(groups) > 4 else 0)
+ax.set(title=TITLE, xlabel=cat_col, ylabel=val_col)
+`
+      );
+    }
+    return buildBarFallback(fallbackCat, studyTitle);
+  }
+
+  if (resolvedKind === "bland_altman") {
+    const colA = isNumeric(xCol) ? xCol : preview.numericColumns[0];
+    const colB = isNumeric(yCol) ? yCol : preview.numericColumns.find((c) => c !== colA) || preview.numericColumns[1];
+    if (colA && colB && colA !== colB) {
+      return wrapPlotScript(
+        studyTitle,
+        `
+col_a = ${JSON.stringify(colA)}
+col_b = ${JSON.stringify(colB)}
+df = data[[col_a, col_b]].apply(pd.to_numeric, errors="coerce").dropna()
+means = (df[col_a] + df[col_b]) / 2.0
+diffs = df[col_a] - df[col_b]
+bias = diffs.mean()
+sd_diff = diffs.std()
+
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+ax.scatter(means, diffs, color="#059669", alpha=0.85, s=45)
+ax.axhline(bias, color="#0f172a", linestyle="-", linewidth=1.3, label=f"Bias: {bias:.2f}")
+ax.axhline(bias + 1.96 * sd_diff, color="#d97706", linestyle="--", linewidth=1.1, label="+1.96 SD")
+ax.axhline(bias - 1.96 * sd_diff, color="#d97706", linestyle="--", linewidth=1.1, label="-1.96 SD")
+ax.legend(frameon=False)
+ax.set(title=TITLE, xlabel=f"Mean of {col_a} & {col_b}", ylabel=f"{col_a} - {col_b}")
+`
+      );
+    }
+    return buildBarFallback(fallbackCat, studyTitle);
   }
 
   if (resolvedKind === "box") {

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  Activity,
   AlertCircle,
   AreaChart,
   BarChart2,
@@ -10,17 +11,20 @@ import {
   Check,
   Code2,
   Download,
+  GitCommitHorizontal,
   Grid3x3,
   Image as ImageIcon,
   Loader2,
   PieChart,
   Play,
   RotateCcw,
+  Ruler,
   ScatterChart,
   Search,
   Table2,
   TrendingUp,
   Upload,
+  Zap,
 } from "lucide-react";
 import {
   disposeGraphSandbox,
@@ -29,10 +33,10 @@ import {
   type GraphSandboxStatus,
 } from "@/lib/graphSandbox";
 import {
+  ALL_GRAPH_TYPE_OPTIONS,
   appendOperationalizedCsvColumns,
   buildFilteredCsv,
   buildTemplateScriptForStudy,
-  GRAPH_TYPE_OPTIONS,
   inferDefaultMapping,
   parseCsvPreview,
   parseCsvTable,
@@ -41,6 +45,12 @@ import {
   type GraphColumnMapping,
   type GraphTemplateKind,
 } from "@/lib/graphStudyDataset";
+import {
+  D3_PALETTES,
+  prepareD3FigureData,
+  type D3PaletteId,
+} from "@/lib/d3FigureData";
+import { D3FigureCanvas, downloadD3SvgElement } from "./D3FigureCanvas";
 import { loadStudyOperationalization } from "@/lib/operationalization";
 import { parseRowRangeIndices } from "@/lib/rowSelection";
 import { Button } from "../components/ui/Button";
@@ -75,6 +85,10 @@ const CHART_ICONS: Record<ChartKind, typeof BarChart2> = {
   area: AreaChart,
   hist: BarChart2,
   box: BoxSelect,
+  violin: Activity,
+  ci_errorbar: Ruler,
+  forest: GitCommitHorizontal,
+  bland_altman: ScatterChart,
   scatter: ScatterChart,
   pie: PieChart,
   heatmap: Grid3x3,
@@ -130,7 +144,14 @@ export function GraphBuilder({
   const [loadingStudyCsv, setLoadingStudyCsv] = useState(false);
   const [studyLoadError, setStudyLoadError] = useState("");
   const [copiedColumn, setCopiedColumn] = useState("");
-  const [editorTab, setEditorTab] = useState<"script" | "data">("script");
+  const [editorTab, setEditorTab] = useState<"script" | "data">("data");
+  const [engineMode, setEngineMode] = useState<"d3" | "python">("d3");
+  const [d3Palette, setD3Palette] = useState<D3PaletteId>("emerald");
+  const [customTitle, setCustomTitle] = useState("");
+  const [customXLabel, setCustomXLabel] = useState("");
+  const [customYLabel, setCustomYLabel] = useState("");
+  const [d3Downloading, setD3Downloading] = useState(false);
+  const d3SvgRef = useRef<SVGSVGElement | null>(null);
   const [editingRawCsv, setEditingRawCsv] = useState(false);
   const initialLoadedRef = useRef(false);
 
@@ -144,6 +165,11 @@ export function GraphBuilder({
   const activeDatasetTitle = useMemo(
     () => studies.find((s) => s.id === selectedStudyId)?.title || fileName || "Outcome over time",
     [studies, selectedStudyId, fileName]
+  );
+
+  const d3Figure = useMemo(
+    () => prepareD3FigureData(activeChart, activeDatasetTitle, filteredCsvText, mapping),
+    [activeChart, activeDatasetTitle, filteredCsvText, mapping]
   );
 
   const matchingRows = useMemo(() => {
@@ -341,7 +367,21 @@ export function GraphBuilder({
       setRunState("error");
       return;
     }
+    setEngineMode("python");
     void executeCode(code, filteredCsvText, format);
+  }
+
+  async function handleD3Download(downloadFormat: "svg" | "png") {
+    if (d3Downloading) return;
+    setD3Downloading(true);
+    setError("");
+    try {
+      await downloadD3SvgElement(d3SvgRef.current, `tinat-${activeChart}`, downloadFormat);
+    } catch (downloadErr) {
+      setError(errorMessage(downloadErr));
+    } finally {
+      setD3Downloading(false);
+    }
   }
 
   function handleCancel() {
@@ -393,7 +433,7 @@ export function GraphBuilder({
     );
     setCode(nextCode);
     setScriptCustomized(false);
-    if (autoRunIfExecuted && hasExecutedOnce && nextCsv.trim()) {
+    if (engineMode === "python" && autoRunIfExecuted && hasExecutedOnce && nextCsv.trim()) {
       void executeCode(nextCode, nextCsv, format);
     }
   }
@@ -506,22 +546,60 @@ export function GraphBuilder({
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-2">
             <h1 className="text-xl font-bold tracking-tight text-foreground">
-              Python Graph Builder
+              Research Graph Builder
             </h1>
             <span className="rounded-sm border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-              pandas · matplotlib
+              {engineMode === "d3" ? "D3.js Instant SVG" : "Python · matplotlib"}
             </span>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            Choose a graph type, pick any rows and columns to plot, or edit Python directly. Press{" "}
+            Instant interactive figures powered by D3.js, or switch to Python ({" "}
             <kbd className="rounded-xs border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">
               Ctrl+Enter
-            </kbd>{" "}
-            to run.
+            </kbd>
+            ) for custom matplotlib scripts.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="inline-flex h-9 items-center rounded-sm border border-border bg-muted/40 p-0.5"
+            role="group"
+            aria-label="Graph rendering engine"
+          >
+            <button
+              type="button"
+              aria-pressed={engineMode === "d3"}
+              onClick={() => {
+                setEngineMode("d3");
+                setError("");
+              }}
+              className={`inline-flex h-full items-center gap-1 rounded-xs px-2.5 text-[11px] font-medium transition-colors ${
+                engineMode === "d3"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Zap className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+              Instant D3
+            </button>
+            <button
+              type="button"
+              aria-pressed={engineMode === "python"}
+              onClick={() => {
+                setEngineMode("python");
+                setEditorTab("script");
+              }}
+              className={`inline-flex h-full items-center gap-1 rounded-xs px-2.5 text-[11px] font-medium transition-colors ${
+                engineMode === "python"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Code2 className="h-3 w-3" />
+              Python Code
+            </button>
+          </div>
           <select
             id="graph-study-select"
             aria-label="Load data from your study"
@@ -549,27 +627,29 @@ export function GraphBuilder({
             />
           </label>
 
-          <div
-            className="inline-flex h-9 items-center rounded-sm border border-border bg-muted/40 p-0.5"
-            role="group"
-            aria-label="Chart output format"
-          >
-            {(["png", "svg"] as const).map((outputFormat) => (
-              <button
-                key={outputFormat}
-                type="button"
-                aria-pressed={format === outputFormat}
-                onClick={() => setFormat(outputFormat)}
-                className={`h-full rounded-xs px-2.5 text-[11px] font-medium uppercase transition-colors ${
-                  format === outputFormat
-                    ? "bg-background text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {outputFormat}
-              </button>
-            ))}
-          </div>
+          {engineMode === "python" && (
+            <div
+              className="inline-flex h-9 items-center rounded-sm border border-border bg-muted/40 p-0.5"
+              role="group"
+              aria-label="Chart output format"
+            >
+              {(["png", "svg"] as const).map((outputFormat) => (
+                <button
+                  key={outputFormat}
+                  type="button"
+                  aria-pressed={format === outputFormat}
+                  onClick={() => setFormat(outputFormat)}
+                  className={`h-full rounded-xs px-2.5 text-[11px] font-medium uppercase transition-colors ${
+                    format === outputFormat
+                      ? "bg-background text-foreground shadow-2xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {outputFormat}
+                </button>
+              ))}
+            </div>
+          )}
 
           <Button
             type="button"
@@ -583,29 +663,30 @@ export function GraphBuilder({
             <span className="hidden sm:inline">.py</span>
           </Button>
 
-          {isRunning ? (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleCancel}
-              className="h-9 gap-1.5 text-xs"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Cancel
-            </Button>
-          ) : (
-            <Button
-              type="button"
-              size="sm"
-              onClick={handleRun}
-              disabled={loadingStudyCsv}
-              className="h-9 gap-1.5 bg-emerald-700 px-4 text-xs text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700"
-            >
-              <Play className="h-3.5 w-3.5 fill-current" />
-              Run
-            </Button>
-          )}
+          {engineMode === "python" &&
+            (isRunning ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleCancel}
+                className="h-9 gap-1.5 text-xs"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Cancel
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                size="sm"
+                onClick={handleRun}
+                disabled={loadingStudyCsv}
+                className="h-9 gap-1.5 bg-emerald-700 px-4 text-xs text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" />
+                Run Python
+              </Button>
+            ))}
         </div>
       </header>
 
@@ -615,7 +696,7 @@ export function GraphBuilder({
         className="rounded-md border border-border bg-card p-3 space-y-2.5"
       >
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Chart type">
-          {GRAPH_TYPE_OPTIONS.map((option) => {
+          {ALL_GRAPH_TYPE_OPTIONS.map((option) => {
             const Icon = CHART_ICONS[option.id];
             const isActive = activeChart === option.id;
             return (
@@ -1047,10 +1128,10 @@ export function GraphBuilder({
           )}
         </section>
 
-        {/* Right: Minimal Chart Preview & Diagnostics */}
+        {/* Right: Interactive D3 or Python Chart Preview & Diagnostics */}
         <section className="xl:col-span-6 space-y-4">
           <div className="overflow-hidden rounded-md border border-border bg-card">
-            <div className="flex items-center justify-between border-b border-border px-3.5 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
               <div className="flex items-center gap-2">
                 <ImageIcon className="h-3.5 w-3.5 text-muted-foreground" />
                 <span className="text-xs font-medium text-foreground">
@@ -1060,20 +1141,94 @@ export function GraphBuilder({
                   ({selectedRowIndices.length}r × {selectedColumns.length}c)
                 </span>
               </div>
-              {image && (
-                <a
-                  href={image}
-                  download={`tinat-${activeChart}.${format}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  Download {format.toUpperCase()}
-                </a>
+              {engineMode === "d3" ? (
+                d3Figure.kind !== "empty" && (
+                  <div className="flex items-center gap-2">
+                    <select
+                      aria-label="Color palette"
+                      value={d3Palette}
+                      onChange={(e) => setD3Palette(e.target.value as D3PaletteId)}
+                      className="h-7 rounded-sm border border-border bg-background px-2 text-[11px] text-foreground outline-none"
+                    >
+                      {(Object.keys(D3_PALETTES) as D3PaletteId[]).map((pid) => (
+                        <option key={pid} value={pid}>
+                          {D3_PALETTES[pid].label}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      disabled={d3Downloading}
+                      onClick={() => void handleD3Download("svg")}
+                      className="inline-flex items-center gap-1 rounded-sm border border-border bg-background px-2 py-1 text-[11px] font-medium text-foreground hover:bg-muted"
+                    >
+                      <Download className="h-3 w-3" />
+                      SVG
+                    </button>
+                    <button
+                      type="button"
+                      disabled={d3Downloading}
+                      onClick={() => void handleD3Download("png")}
+                      className="inline-flex items-center gap-1 rounded-sm border border-emerald-600/40 bg-emerald-600/10 px-2 py-1 text-[11px] font-medium text-emerald-700 hover:bg-emerald-600/20 dark:text-emerald-300"
+                    >
+                      <Download className="h-3 w-3" />
+                      PNG
+                    </button>
+                  </div>
+                )
+              ) : (
+                image && (
+                  <a
+                    href={image}
+                    download={`tinat-${activeChart}.${format}`}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Download {format.toUpperCase()}
+                  </a>
+                )
               )}
             </div>
 
-            <div className="p-3.5">
-              {isRunning ? (
+            <div className="p-3.5 space-y-3">
+              {engineMode === "d3" ? (
+                <>
+                  <D3FigureCanvas
+                    figure={d3Figure}
+                    paletteId={d3Palette}
+                    customTitle={customTitle}
+                    customXLabel={customXLabel}
+                    customYLabel={customYLabel}
+                    svgRef={d3SvgRef}
+                  />
+                  <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-3">
+                    <input
+                      type="text"
+                      value={customTitle}
+                      onChange={(e) => setCustomTitle(e.target.value)}
+                      placeholder="Custom figure title…"
+                      aria-label="Custom figure title"
+                      className="h-8 rounded-sm border border-border bg-background px-2.5 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    />
+                    <input
+                      type="text"
+                      value={customXLabel}
+                      onChange={(e) => setCustomXLabel(e.target.value)}
+                      placeholder="Custom X-axis label…"
+                      aria-label="Custom X-axis label"
+                      className="h-8 rounded-sm border border-border bg-background px-2.5 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    />
+                    <input
+                      type="text"
+                      value={customYLabel}
+                      onChange={(e) => setCustomYLabel(e.target.value)}
+                      placeholder="Custom Y-axis label…"
+                      aria-label="Custom Y-axis label"
+                      className="h-8 rounded-sm border border-border bg-background px-2.5 text-xs text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    />
+                  </div>
+                </>
+              ) : isRunning ? (
                 <div className="flex min-h-[380px] flex-col items-center justify-center gap-2.5 rounded-sm border border-dashed border-border bg-muted/20 text-center">
                   <Loader2 className="h-5 w-5 animate-spin text-emerald-600" />
                   <p className="text-xs font-medium text-foreground">
@@ -1100,15 +1255,15 @@ export function GraphBuilder({
                   <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
                   <p className="text-sm font-medium text-foreground">No chart data was produced</p>
                   <p className="max-w-xs text-xs text-muted-foreground">
-                    Plot data on a matplotlib figure in your script, then click Run.
+                    Plot data on a matplotlib figure in your script, then click Run Python.
                   </p>
                 </div>
               ) : (
                 <div className="flex min-h-[380px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-border bg-muted/15 px-5 text-center">
                   <ImageIcon className="h-5 w-5 text-muted-foreground/70" />
-                  <p className="text-xs font-medium text-foreground">Ready to plot</p>
+                  <p className="text-xs font-medium text-foreground">Ready to run Python script</p>
                   <p className="max-w-xs text-[11px] text-muted-foreground">
-                    Choose rows, columns, and chart type, then click Run to render your figure.
+                    Edit the matplotlib script on the left and click Run Python to render.
                   </p>
                 </div>
               )}
