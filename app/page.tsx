@@ -48,7 +48,7 @@ type FeaturedStudy = Prisma.StudyGetPayload<{
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Tinat — Research Collaboration & Data Collection",
+    absolute: "Tinat — Health Research & Data Collection in Ethiopia",
   },
   alternates: {
     canonical: "/",
@@ -113,19 +113,19 @@ export default async function Home() {
             <FadeIn direction="up" delay={0.05} distance={24} className="relative z-10 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-sm border border-border bg-card/80 px-3 py-1 text-xs font-semibold text-muted-foreground shadow-xs">
                 <Stethoscope className="h-3.5 w-3.5" />
-                Tinat Research Ecosystem
+                Tinat | Health Research &amp; Data Collection
               </div>
 
               <h1 className="max-w-xl text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl text-foreground">
-                Plan research.
+                Publish health studies.
                 <br />
                 <span className="text-foreground">
-                  Move it forward together.
+                  Collect reliable data.
                 </span>
               </h1>
 
               <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Create studies, coordinate teams and field collection, discover literature, and turn responses into usable research outputs.
+                Run health surveys with verified participants across Ethiopia. Collect data online or in the field.
               </p>
 
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
@@ -151,10 +151,10 @@ export default async function Home() {
               {/* Feature Chips */}
               <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2">
                 {[
-                  "Studies & field collection",
-                  "Collaborative projects",
-                  "Literature & Tinat Academy",
-                  "Analysis & data exports",
+                  "Ground Field Enumerators (ETB)",
+                  "Collaborative Workspaces & Kanban",
+                  "Independent Tinat Forms",
+                  "Coded & Confidential Data",
                 ].map((feature) => (
                   <span key={feature} className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
                     <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />
