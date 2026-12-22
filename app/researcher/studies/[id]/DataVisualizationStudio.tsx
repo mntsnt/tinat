@@ -1197,7 +1197,7 @@ export function DataVisualizationStudio({
               className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card hover:bg-muted px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors"
             >
               <BarChart3 className="h-3.5 w-3.5 text-emerald-600" />
-              Python Graph Builder
+              Graph Builder
             </Link>
 
             {activeTab === "charts" && (

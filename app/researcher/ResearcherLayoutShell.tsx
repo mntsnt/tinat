@@ -32,6 +32,7 @@ export function ResearcherLayoutShell({
     pathname !== "/researcher/studies/new";
 
   const isSettings = pathname === "/researcher/settings";
+  const isGraphBuilder = pathname === "/research-tools/graph-builder";
 
   if (isStudyDetailPage) {
     return (
@@ -52,9 +53,21 @@ export function ResearcherLayoutShell({
         avatarUrl={avatarUrl}
         roleColor="researcher"
       />
-      <main className={`min-h-0 min-w-0 flex-1 bg-muted/10 ${isSettings ? "overflow-hidden" : "overflow-y-auto [scrollbar-gutter:stable]"} flex flex-col`}>
+      <main
+        className={`min-h-0 min-w-0 flex-1 bg-muted/10 ${
+          isSettings
+            ? "overflow-hidden"
+            : isGraphBuilder
+              ? "overflow-y-auto lg:overflow-hidden"
+              : "overflow-y-auto [scrollbar-gutter:stable]"
+        } flex flex-col`}
+      >
         <DashboardTopNav />
-        <div className={`mx-auto w-full max-w-[1600px] flex-1 min-w-0 flex flex-col ${isSettings ? "min-h-0 overflow-hidden" : ""}`}>
+        <div
+          className={`mx-auto w-full flex-1 min-w-0 flex flex-col ${
+            isGraphBuilder ? "max-w-none lg:min-h-0 lg:overflow-hidden" : "max-w-[1600px]"
+          } ${isSettings ? "min-h-0 overflow-hidden" : ""}`}
+        >
           {children}
         </div>
       </main>

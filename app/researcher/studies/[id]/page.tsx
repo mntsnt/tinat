@@ -342,7 +342,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
               href={`/research-tools/graph-builder?studyId=${study.id}`}
               className={getButtonClasses("outline", "sm")}
             >
-              Visualize in Python
+              Open in Graph Builder
             </Link>
             <StudyCustomExportModal
               studyId={study.id}

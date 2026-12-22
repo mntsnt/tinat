@@ -1190,7 +1190,7 @@ export function D3FigureCanvas({
 
   if (figure.kind === "empty") {
     return (
-      <div className="flex min-h-[380px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-amber-500/40 bg-amber-500/5 px-5 text-center">
+      <div className="flex flex-1 min-h-[280px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-amber-500/40 bg-amber-500/5 px-5 text-center">
         <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
         <p className="text-sm font-medium text-foreground">Unable to render this figure</p>
         <p className="max-w-xs text-xs text-muted-foreground">{figure.reason}</p>
@@ -1201,13 +1201,14 @@ export function D3FigureCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative overflow-hidden rounded-sm border border-border/60 bg-white p-2 sm:p-3"
+      className="relative flex flex-1 min-h-0 items-center justify-center overflow-hidden rounded-sm border border-border/60 bg-white p-2 sm:p-3"
     >
       <svg
         ref={svgRef}
         role="img"
         aria-label={`Interactive ${figure.kind} chart`}
-        className="mx-auto block h-auto w-full select-none"
+        preserveAspectRatio="xMidYMid meet"
+        className="mx-auto block h-full max-h-full w-full max-w-full select-none"
       />
       {tooltip && (
         <div

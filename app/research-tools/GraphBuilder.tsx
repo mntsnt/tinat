@@ -537,27 +537,24 @@ export function GraphBuilder({
   );
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-4 px-4 py-5 md:px-6 md:py-6">
-      {/* Consistent Research Tools Header */}
-      <header className="flex flex-col gap-3 border-b border-border pb-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            Research analysis
-          </p>
-          <div className="mt-1 flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-foreground">
-              Research Graph Builder
+    <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-3 px-4 py-3 md:px-5 md:py-4 lg:h-full lg:min-h-0 lg:overflow-hidden">
+      {/* Compact Window-Fixed Workbench Header */}
+      <header className="shrink-0 flex flex-col gap-2.5 border-b border-border pb-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
+              Graph Builder
             </h1>
             <span className="rounded-sm border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
               {engineMode === "d3" ? "D3.js Instant SVG" : "Python · matplotlib"}
             </span>
           </div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Instant interactive figures powered by D3.js, or switch to Python ({" "}
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Instant interactive D3 figures from your dataset, or switch to Python ({" "}
             <kbd className="rounded-xs border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">
               Ctrl+Enter
             </kbd>
-            ) for custom matplotlib scripts.
+            ) for custom scripts.
           </p>
         </div>
 
@@ -693,9 +690,9 @@ export function GraphBuilder({
       {/* Chart Type + Column & Row Selection Toolbar */}
       <section
         aria-label="Graph type and data selection"
-        className="rounded-md border border-border bg-card p-3 space-y-2.5"
+        className="shrink-0 rounded-md border border-border bg-card p-2.5 space-y-2"
       >
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Chart type">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar" role="group" aria-label="Chart type">
           {ALL_GRAPH_TYPE_OPTIONS.map((option) => {
             const Icon = CHART_ICONS[option.id];
             const isActive = activeChart === option.id;
@@ -706,7 +703,7 @@ export function GraphBuilder({
                 aria-pressed={isActive}
                 title={option.description}
                 onClick={() => selectChartType(option.id)}
-                className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                   isActive
                     ? "border-emerald-600/50 bg-emerald-600/10 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300"
                     : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -720,7 +717,7 @@ export function GraphBuilder({
         </div>
 
         {/* Axis Mapping + Active Subset Indicators */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2 text-xs">
           <div className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-1.5">
               <span className="text-[11px] font-medium text-muted-foreground">X / Category</span>
@@ -792,7 +789,7 @@ export function GraphBuilder({
 
         {/* Column Selection Strip */}
         {fullTable.headers.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-border/70 pt-2.5">
+          <div className="flex max-h-14 flex-wrap items-center gap-1.5 overflow-y-auto border-t border-border/70 pt-2">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
               Columns ({selectedColumns.length}/{fullTable.headers.length}):
             </span>
@@ -834,7 +831,7 @@ export function GraphBuilder({
       </section>
 
       {(loadingStudyCsv || studyLoadError) && (
-        <div className="flex items-center gap-2 text-xs">
+        <div className="shrink-0 flex items-center gap-2 text-xs">
           {loadingStudyCsv && (
             <span className="inline-flex items-center gap-1.5 text-muted-foreground">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -849,11 +846,11 @@ export function GraphBuilder({
         </div>
       )}
 
-      {/* Split Minimal Workbench */}
-      <div className="grid items-start gap-4 xl:grid-cols-12">
-        {/* Left: Unified Script / Data Card */}
-        <section className="xl:col-span-6 overflow-hidden rounded-md border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
+      {/* Split Fixed-Viewport Workbench */}
+      <div className="grid flex-1 gap-3 lg:min-h-0 lg:grid-cols-12 lg:overflow-hidden">
+        {/* Left: Unified Data / Script Card */}
+        <section className="flex flex-col overflow-hidden rounded-md border border-border bg-card lg:col-span-6 lg:h-full lg:min-h-0">
+          <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
             <div className="flex items-center gap-1">
               <button
                 type="button"
@@ -901,9 +898,9 @@ export function GraphBuilder({
           </div>
 
           {editorTab === "script" ? (
-            <div>
+            <div className="flex flex-1 min-h-0 flex-col">
               {selectedColumns.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5 border-b border-border/70 bg-muted/20 px-3.5 py-2">
+                <div className="shrink-0 flex flex-wrap items-center gap-1.5 border-b border-border/70 bg-muted/20 px-3.5 py-2">
                   <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
                     Copy ref:
                   </span>
@@ -938,12 +935,12 @@ export function GraphBuilder({
                   }
                 }}
                 spellCheck={false}
-                rows={18}
-                className="block w-full resize-y bg-transparent px-4 py-3.5 font-mono text-xs leading-5 text-foreground outline-none"
+                rows={16}
+                className="block flex-1 min-h-[280px] lg:min-h-0 w-full resize-none overflow-auto bg-transparent px-4 py-3 font-mono text-xs leading-5 text-foreground outline-none"
               />
             </div>
           ) : editingRawCsv ? (
-            <div className="p-3">
+            <div className="flex flex-1 min-h-0 flex-col p-3">
               <label htmlFor="graph-csv-data" className="sr-only">
                 Editable CSV data
               </label>
@@ -960,14 +957,14 @@ export function GraphBuilder({
                   setSelectedStudyId("");
                 }}
                 spellCheck={false}
-                rows={18}
-                className="w-full resize-y rounded-sm border border-border bg-background px-3 py-2.5 font-mono text-xs leading-5 text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                rows={16}
+                className="flex-1 min-h-[280px] lg:min-h-0 w-full resize-none overflow-auto rounded-sm border border-border bg-background px-3 py-2.5 font-mono text-xs leading-5 text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
               />
             </div>
           ) : (
-            <div>
+            <div className="flex flex-1 min-h-0 flex-col">
               {/* Row Filter & Range Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/20 px-3 py-2 text-xs">
+              <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/20 px-3 py-2 text-xs">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <div className="relative">
                     <Search className="pointer-events-none absolute left-2 top-2 h-3.5 w-3.5 text-muted-foreground" />
@@ -1024,7 +1021,7 @@ export function GraphBuilder({
                 </div>
               </div>
 
-              <div className="max-h-[390px] overflow-auto">
+              <div className="flex-1 min-h-0 max-h-[380px] lg:max-h-none overflow-auto">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead className="sticky top-0 border-b border-border bg-muted/70 backdrop-blur-xs">
                     <tr>
@@ -1129,9 +1126,9 @@ export function GraphBuilder({
         </section>
 
         {/* Right: Interactive D3 or Python Chart Preview & Diagnostics */}
-        <section className="xl:col-span-6 space-y-4">
-          <div className="overflow-hidden rounded-md border border-border bg-card">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
+        <section className="flex flex-col gap-3 lg:col-span-6 lg:h-full lg:min-h-0 lg:overflow-hidden">
+          <div className="flex flex-1 min-h-0 flex-col overflow-hidden rounded-md border border-border bg-card">
+            <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
               <div className="flex items-center gap-2">
                 <ImageIcon className="h-3.5 w-3.5 text-muted-foreground" />
                 <span className="text-xs font-medium text-foreground">
@@ -1190,7 +1187,7 @@ export function GraphBuilder({
               )}
             </div>
 
-            <div className="p-3.5 space-y-3">
+            <div className="flex flex-1 min-h-0 flex-col gap-2.5 overflow-hidden p-3">
               {engineMode === "d3" ? (
                 <>
                   <D3FigureCanvas
@@ -1201,7 +1198,7 @@ export function GraphBuilder({
                     customYLabel={customYLabel}
                     svgRef={d3SvgRef}
                   />
-                  <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-3">
+                  <div className="shrink-0 grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <input
                       type="text"
                       value={customTitle}
@@ -1229,7 +1226,7 @@ export function GraphBuilder({
                   </div>
                 </>
               ) : isRunning ? (
-                <div className="flex min-h-[380px] flex-col items-center justify-center gap-2.5 rounded-sm border border-dashed border-border bg-muted/20 text-center">
+                <div className="flex flex-1 min-h-[280px] flex-col items-center justify-center gap-2.5 rounded-sm border border-dashed border-border bg-muted/20 text-center">
                   <Loader2 className="h-5 w-5 animate-spin text-emerald-600" />
                   <p className="text-xs font-medium text-foreground">
                     {runState === "loading"
@@ -1243,15 +1240,15 @@ export function GraphBuilder({
                   )}
                 </div>
               ) : image ? (
-                <div className="overflow-auto rounded-sm border border-border/60 bg-white p-3">
+                <div className="flex flex-1 min-h-0 items-center justify-center overflow-auto rounded-sm border border-border/60 bg-white p-3">
                   <img
                     src={image}
                     alt={`Generated ${activeChart} chart from the Python script`}
-                    className="mx-auto h-auto max-w-full"
+                    className="mx-auto max-h-full w-auto max-w-full object-contain"
                   />
                 </div>
               ) : emptyPlot ? (
-                <div className="flex min-h-[380px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-amber-500/40 bg-amber-500/5 px-5 text-center">
+                <div className="flex flex-1 min-h-[280px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-amber-500/40 bg-amber-500/5 px-5 text-center">
                   <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
                   <p className="text-sm font-medium text-foreground">No chart data was produced</p>
                   <p className="max-w-xs text-xs text-muted-foreground">
@@ -1259,7 +1256,7 @@ export function GraphBuilder({
                   </p>
                 </div>
               ) : (
-                <div className="flex min-h-[380px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-border bg-muted/15 px-5 text-center">
+                <div className="flex flex-1 min-h-[280px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-border bg-muted/15 px-5 text-center">
                   <ImageIcon className="h-5 w-5 text-muted-foreground/70" />
                   <p className="text-xs font-medium text-foreground">Ready to run Python script</p>
                   <p className="max-w-xs text-[11px] text-muted-foreground">
@@ -1271,23 +1268,23 @@ export function GraphBuilder({
           </div>
 
           {error && (
-            <div className="overflow-hidden rounded-md border border-destructive/40 bg-card">
+            <div className="shrink-0 overflow-hidden rounded-md border border-destructive/40 bg-card">
               <div className="flex items-center gap-2 border-b border-destructive/20 bg-destructive/5 px-3.5 py-2 text-xs font-medium text-destructive">
                 <AlertCircle className="h-3.5 w-3.5" />
                 Python traceback / execution error
               </div>
-              <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words p-3.5 font-mono text-xs leading-5 text-foreground">
+              <pre className="max-h-36 overflow-auto whitespace-pre-wrap break-words p-3.5 font-mono text-xs leading-5 text-foreground">
                 {error}
               </pre>
             </div>
           )}
 
           {(stdout || stderr) && (
-            <div className="overflow-hidden rounded-md border border-border bg-card">
+            <div className="shrink-0 overflow-hidden rounded-md border border-border bg-card">
               <div className="border-b border-border px-3.5 py-2 text-xs font-medium text-foreground">
                 Console output
               </div>
-              <div className="space-y-2 p-3.5">
+              <div className="max-h-36 overflow-auto space-y-2 p-3.5">
                 {stdout && (
                   <pre className="max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-sm bg-muted/40 p-2.5 font-mono text-xs leading-5">
                     {stdout}
