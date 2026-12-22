@@ -7,7 +7,7 @@ import { Button } from "../ui/Button";
 
 const DEMO_VIDEO_ID = "T3CD-YTRSPo";
 const DEMO_WATCH_URL = `https://youtu.be/${DEMO_VIDEO_ID}`;
-const DEMO_EMBED_URL = `https://www.youtube.com/embed/${DEMO_VIDEO_ID}?autoplay=1&rel=0`;
+const DEMO_EMBED_URL = `https://www.youtube.com/embed/${DEMO_VIDEO_ID}?autoplay=1&controls=0&disablekb=1&fs=0&rel=0`;
 
 /**
  * Minimal Hero button that opens a clean YouTube demo deck modal.
@@ -59,7 +59,7 @@ export function ViewDemoButton() {
           >
             <div
               onClick={(event) => event.stopPropagation()}
-              className="w-full max-w-6xl overflow-hidden rounded-md border border-border bg-card shadow-2xl"
+              className="w-full max-w-4xl overflow-hidden rounded-md border border-border bg-card shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
                 <h2
