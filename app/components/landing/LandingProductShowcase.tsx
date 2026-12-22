@@ -373,7 +373,7 @@ function FeaturePanel({ feature }: { feature: FeatureId }) {
 }
 
 export function LandingProductShowcase() {
-  const [activeFeature, setActiveFeature] = useState<FeatureId>("studies");
+  const [activeFeature, setActiveFeature] = useState<FeatureId>("analysis");
   const currentFeature = FEATURES.find((feature) => feature.id === activeFeature) ?? FEATURES[0];
   const CurrentIcon = currentFeature.icon;
 
@@ -396,42 +396,37 @@ export function LandingProductShowcase() {
           </p>
         </div>
 
-        <div className="flex justify-start overflow-x-auto pb-1 sm:justify-center">
-          <div role="group" aria-label="Preview Tinat features" className="flex min-w-max gap-1.5 rounded-lg border border-border bg-muted/50 p-1">
-            {FEATURES.map((feature) => {
-              const Icon = feature.icon;
-              const selected = feature.id === activeFeature;
-              return (
-                <button
-                  key={feature.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setActiveFeature(feature.id)}
-                  className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium transition-colors sm:px-3.5 ${
-                    selected
-                      ? "bg-background text-foreground shadow-sm"
-                      : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  {feature.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         <div
           draggable={false}
           onDragStart={(event) => event.preventDefault()}
           className="select-none overflow-hidden rounded-xl border border-border bg-background shadow-2xl shadow-black/10"
         >
-          <div className="flex h-12 items-center justify-between gap-3 border-b border-border bg-card/60 px-3 sm:px-5">
+          <div className="flex h-14 items-center gap-3 border-b border-border bg-card/60 px-3 sm:px-5">
             <div className="flex min-w-0 items-center gap-2.5">
               <TinatLogo size={20} variant="color" />
-              <span className="truncate text-xs font-semibold text-foreground">Research workspace</span>
+              <span className="hidden truncate text-xs font-semibold text-foreground xl:block">Research workspace</span>
             </div>
-            <span className="shrink-0 rounded-md border border-border bg-background px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-[10px]">
+            <nav aria-label="Platform preview navigation" className="flex flex-1 items-center justify-center gap-0 overflow-x-auto">
+              {FEATURES.map((feature) => {
+                const Icon = feature.icon;
+                const selected = feature.id === activeFeature;
+                return (
+                  <button
+                    key={feature.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setActiveFeature(feature.id)}
+                    className={`inline-flex shrink-0 items-center gap-1.5 px-2.5 py-2 text-[10px] font-medium transition-colors sm:px-3 sm:text-xs ${
+                      selected ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {feature.label}
+                  </button>
+                );
+              })}
+            </nav>
+            <span className="hidden shrink-0 rounded-md border border-border bg-background px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wide text-muted-foreground sm:block sm:text-[10px]">
               Sample workspace
             </span>
           </div>
