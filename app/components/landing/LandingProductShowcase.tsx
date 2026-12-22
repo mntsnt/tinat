@@ -39,7 +39,7 @@ const FEATURES: Array<{
     id: "analysis",
     label: "Analysis",
     title: "Study analysis",
-    description: "Explore response trends and participant reach.",
+    description: "Clean response cohorts and explore descriptive summaries, tests, regression, charts, and exports.",
     icon: ChartNoAxesCombined,
   },
   {
@@ -79,9 +79,9 @@ const METRICS: Record<FeatureId, Array<{ label: string; value: string; detail: s
     { label: "Research projects", value: "2", detail: "1 needs attention" },
   ],
   analysis: [
-    { label: "Responses", value: "186", detail: "Community health survey" },
-    { label: "Completion rate", value: "84%", detail: "Up 6% this month" },
-    { label: "Regions reached", value: "8", detail: "Across 3 regions" },
+    { label: "Analysis cohort", value: "186", detail: "Complete-case responses" },
+    { label: "Table 1 variables", value: "12", detail: "Descriptive summaries" },
+    { label: "Supported outputs", value: "6+", detail: "Charts, tests & exports" },
   ],
   projects: [
     { label: "Team members", value: "6", detail: "Across 2 institutions" },

@@ -17,6 +17,11 @@ import {
   MapPin,
   CheckCircle2,
   Users,
+  BookOpen,
+  FolderKanban,
+  ClipboardList,
+  MessageCircleQuestion,
+  Wrench,
 } from "lucide-react";
 import type { Prisma } from "@/generated/prisma/client";
 import { getSession } from "@/lib/auth";
@@ -43,7 +48,7 @@ type FeaturedStudy = Prisma.StudyGetPayload<{
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Tinat — Health Research & Data Collection in Ethiopia",
+    absolute: "Tinat — Research Collaboration & Data Collection",
   },
   alternates: {
     canonical: "/",
@@ -108,19 +113,19 @@ export default async function Home() {
             <FadeIn direction="up" delay={0.05} distance={24} className="relative z-10 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-sm border border-border bg-card/80 px-3 py-1 text-xs font-semibold text-muted-foreground shadow-xs">
                 <Stethoscope className="h-3.5 w-3.5" />
-                Tinat | Health Research &amp; Data Collection
+                Tinat Research Ecosystem
               </div>
 
               <h1 className="max-w-xl text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl text-foreground">
-                Publish health studies.
+                Plan research.
                 <br />
                 <span className="text-foreground">
-                  Collect reliable data.
+                  Move it forward together.
                 </span>
               </h1>
 
               <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Run health surveys with verified participants across Ethiopia. Collect data online or in the field.
+                Create studies, coordinate teams and field collection, discover literature, and turn responses into usable research outputs.
               </p>
 
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
@@ -146,10 +151,10 @@ export default async function Home() {
               {/* Feature Chips */}
               <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2">
                 {[
-                  "Ground Field Enumerators (ETB)",
-                  "Collaborative Workspaces & Kanban",
-                  "Independent Tinat Forms",
-                  "Coded & Confidential Data",
+                  "Studies & field collection",
+                  "Collaborative projects",
+                  "Literature & Tinat Academy",
+                  "Analysis & data exports",
                 ].map((feature) => (
                   <span key={feature} className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
                     <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />
@@ -272,34 +277,165 @@ export default async function Home() {
             id="about-tinat"
             className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
           >
-            What Tinat does
+            One ecosystem for the research lifecycle
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Tinat is an online health research and data collection platform for
-            Ethiopia. Researchers and organizations use Tinat to create health
-            studies, recruit participants, collect survey responses online or
-            through field enumerators, and organize and export coded research
-            data. Participants use Tinat to find available studies and submit
-            responses.
+            Tinat brings study management, participant engagement, field operations,
+            collaborative projects, literature discovery, learning resources,
+            analysis, and research outputs into one platform. Researchers and
+            institutions can organize work from study setup through collection
+            and export, while participants and field teams have dedicated tools
+            for engaging with research.
           </p>
           <div className="mt-6">
             <h3 className="text-base font-semibold text-foreground">
-              AI use and safety
+              AI-assisted research
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              When enabled, Tinat uses Google Gemini for text-based health
-              research assistance, such as summarizing findings and analyzing
-              survey data. Tinat does not provide AI image-generation features
-              and does not use Google APIs to create or distribute AI-generated
-              intimate imagery, including non-consensual intimate imagery
-              (NCII). Tinat’s AI features must not be used to create or
-              facilitate NCII.
+              Tinat provides AI-assisted study and analysis workflows with Google
+              Gemini or Groq where configured. Researchers should review AI output,
+              follow study consent and ethics requirements, and avoid including
+              participant identifiers in AI prompts.
             </p>
           </div>
         </div>
       </section>
 
       <LandingProductShowcase />
+
+      <section className="border-b border-border bg-background py-14 lg:py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              More than study collection
+            </span>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              Explore the wider Tinat ecosystem
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Purpose-built tools support work before, during, and after data collection.
+            </p>
+          </div>
+
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                icon: FolderKanban,
+                title: "Collaborative Projects",
+                description: "Coordinate project work, tasks, milestones, literature, and team members.",
+                href: "/projects",
+              },
+              {
+                icon: BookOpen,
+                title: "Literature Discovery",
+                description: "Search research sources and save references for projects and studies.",
+                href: "/researcher/literature",
+              },
+              {
+                icon: GraduationCap,
+                title: "Tinat Academy",
+                description: "Learn research methods through open, practice-first modules and tools.",
+                href: "/academy",
+              },
+              {
+                icon: Wrench,
+                title: "Research Tools",
+                description: "Use statistical, sample-size, graph-building, and visualization tools.",
+                href: "/research-tools",
+              },
+              {
+                icon: ClipboardList,
+                title: "Tinat Forms",
+                description: "Create private link-based forms for collection outside the public study directory.",
+                href: "/forms",
+              },
+              {
+                icon: MessageCircleQuestion,
+                title: "Tinat Ask",
+                description: "Share a public or confidential research Q&A profile and respond to questions.",
+                href: "/ask",
+              },
+            ].map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="group rounded-md border border-border bg-card p-5 shadow-xs transition-colors hover:bg-muted/40"
+              >
+                <item.icon className="h-5 w-5 text-muted-foreground" />
+                <h3 className="mt-4 text-base font-bold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-foreground">
+                  Explore <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border bg-muted/20 py-14 lg:py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Data analysis
+            </span>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              From responses to research findings
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Explore, clean, analyze, visualize, and export study data within the Tinat workflow.
+            </p>
+          </div>
+
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                icon: ClipboardList,
+                title: "Clean the analysis cohort",
+                description: "Review missing responses and temporary exclusions without deleting the underlying submissions.",
+              },
+              {
+                icon: Activity,
+                title: "Table 1 & descriptive summaries",
+                description: "Generate manuscript-style cohort summaries and stratify variables for reporting.",
+              },
+              {
+                icon: Dna,
+                title: "Cross-tabs & group tests",
+                description: "Explore cross-tabulations, chi-square and Fisher tests, odds ratios, and group comparisons.",
+              },
+              {
+                icon: Brain,
+                title: "Regression modeling",
+                description: "Build supported logistic regression workflows and review crude and adjusted odds ratios.",
+              },
+              {
+                icon: Wrench,
+                title: "Charts & graph tools",
+                description: "Create publication-oriented visuals and use dedicated graph-building and statistical tools.",
+              },
+              {
+                icon: CheckCircle2,
+                title: "Research-ready exports",
+                description: "Export supported datasets for CSV, Excel, SPSS, R, Stata, and other research workflows.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-md border border-border bg-card p-5 shadow-xs"
+              >
+                <item.icon className="h-5 w-5 text-muted-foreground" />
+                <h3 className="mt-4 text-base font-bold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mx-auto mt-5 max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
+            Analysis options depend on the study design and available responses. Researchers remain responsible for model appropriateness, interpretation, consent, and de-identification.
+          </p>
+        </div>
+      </section>
 
       {/* Platform Activity Stats (shown once responses begin) */}
       {stats && stats.totalResponses > 0 && (
@@ -345,7 +481,7 @@ export default async function Home() {
               How it works
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base">
-              Publish a study, gather responses, and download your data in three steps.
+              Plan a study, gather responses, and move results into analysis in three steps.
             </p>
           </FadeIn>
 
@@ -357,9 +493,9 @@ export default async function Home() {
                   <div className="w-10 h-10 rounded-sm bg-muted text-muted-foreground flex items-center justify-center font-bold text-sm mb-4">
                     1
                   </div>
-                  <h3 className="text-base font-bold text-foreground mb-2">Build your questionnaire</h3>
+                  <h3 className="text-base font-bold text-foreground mb-2">Set up your study</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Add multiple choice, rating scales, or short answers. Write questions in English, Amharic, Afaan Oromo, Tigrinya, or Somali.
+                    Create questionnaires and protocols, add collaborators, and configure consent and collection workflows.
                   </p>
                 </div>
               </HoverScale>
@@ -387,9 +523,9 @@ export default async function Home() {
                   <div className="w-10 h-10 rounded-sm bg-muted text-muted-foreground flex items-center justify-center font-bold text-sm mb-4">
                     3
                   </div>
-                  <h3 className="text-base font-bold text-foreground mb-2">Analyze &amp; export clean data</h3>
+                  <h3 className="text-base font-bold text-foreground mb-2">Analyze &amp; export results</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Run Table 1, χ², t-tests, ANOVA, and logistic regression directly on Tinat, or export coded datasets for SPSS, R, Stata, Excel, and CSV.
+                    Use study analysis and research tools, visualize findings, and export datasets for supported research formats.
                   </p>
                 </div>
               </HoverScale>
@@ -409,7 +545,7 @@ export default async function Home() {
               Two ways to collect data
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base">
-              Choose digital surveys for online participants or field collection for community interviews.
+              Choose digital surveys for online participants or field collection for in-person interviews.
             </p>
           </FadeIn>
 
@@ -445,7 +581,7 @@ export default async function Home() {
                         Online Participants
                       </span>
                     </div>
-                    <h3 className="text-xl font-bold text-foreground mb-2">Digital Surveys</h3>
+                    <h3 className="text-xl font-bold text-foreground mb-2">Digital Studies</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                       Best for surveys, academic theses, and clinical questionnaires answered on phones or computers.
                     </p>
@@ -549,7 +685,7 @@ export default async function Home() {
               Health &amp; medical fields
             </h2>
             <p className="text-muted-foreground text-sm">
-              Studies organized by standard health categories.
+              Health and research fields supported by the Tinat study directory.
             </p>
           </FadeIn>
 
@@ -668,10 +804,10 @@ export default async function Home() {
                     Ethiopian Medical &amp; Public Health Community
                   </span>
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
-                    Ready to publish your study?
+                    Ready to move your research forward?
                   </h2>
                   <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-xl">
-                    Create questionnaires with skip logic and rosters, gather responses from verified participants across Ethiopia, or deploy field enumerators with direct Birr (ETB) compensation.
+                    Set up a study or project, engage participants or field teams, discover literature, and organize your next research step.
                   </p>
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                     <ButtonLink

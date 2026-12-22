@@ -12,15 +12,15 @@ interface FaqItem {
 const FAQ_ITEMS: FaqItem[] = [
   {
     id: "who-can-publish",
-    question: "Who can publish studies on Tinat?",
+    question: "Who can use Tinat?",
     answer:
-      "Health researchers, university lecturers, medical doctors, and students can all publish studies. Creating an account and launching a questionnaire is free.",
+      "Researchers, students, institutions, participants, and field teams can use Tinat tools suited to their role. Available features may depend on account permissions and the current study or project.",
   },
   {
     id: "publishing-cost",
-    question: "How much does it cost to publish a study?",
+    question: "How much does it cost to publish an online study?",
     answer:
-      "Publishing online studies is completely free. There are no fees or deposit requirements. Participants receive platform credits for their time, covered by Tinat.",
+      "The platform describes online study publishing as free, with no credit deposits or platform fees. Study participation rewards and field compensation are separate flows and should be reviewed in the study setup.",
   },
   {
     id: "field-collection",
@@ -30,15 +30,21 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "download-data",
-    question: "In what format can I download my data?",
+    question: "What research outputs can I use?",
     answer:
-      "You can run Table 1, hypothesis tests, and Odds Ratios directly on Tinat, or export de-identified coded datasets anytime in CSV, Excel (.xlsx), SPSS (.sav), R (.zip), and Stata (.zip) formats.",
+      "Tinat includes analysis and visualization workflows and can export datasets in supported formats such as CSV, Excel, SPSS, R, and Stata, subject to study settings and applicable de-identification rules.",
   },
   {
     id: "privacy-protection",
     question: "How is participant privacy protected?",
     answer:
       "Responses are coded and linked only to a random respondent code. Researchers receive de-identified datasets and do not receive participant names or phone numbers.",
+  },
+  {
+    id: "ecosystem-tools",
+    question: "Is Tinat only for public studies?",
+    answer:
+      "No. Tinat also includes collaborative projects, literature discovery and saved references, research tools, Tinat Academy, private link-based Tinat Forms, and Tinat Ask.",
   },
 ];
 
@@ -74,7 +80,7 @@ export function LandingFaq() {
             Frequently Asked Questions
           </h2>
           <p className="text-muted-foreground text-sm">
-            Quick answers about publishing studies, collecting data, and privacy.
+            Quick answers about using the Tinat research ecosystem.
           </p>
         </div>
 
