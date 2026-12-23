@@ -14,6 +14,8 @@ import { checkIsUserCollector } from "@/lib/collector/status";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { getCompletedStudyLinksForUser } from "@/lib/identity/linkService";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
+import { PageShell } from "@/app/components/ui/PageShell";
+import { EmptyState } from "@/app/components/ui/EmptyState";
 
 export default async function ParticipantDashboard() {
   const session = await getSession();
@@ -73,7 +75,7 @@ export default async function ParticipantDashboard() {
   const isCollector = await checkIsUserCollector(user.id);
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6">
+    <PageShell>
       {/* Page Header */}
       <div className="mb-8">
         <DashboardGreeting
@@ -174,14 +176,16 @@ export default async function ParticipantDashboard() {
             ))}
           </div>
         ) : (
-          <Card>
-            <CardContent className="flex items-center justify-between gap-4 p-4">
-              <p className="text-sm text-muted-foreground">No studies are open right now.</p>
+          <EmptyState
+            icon={BookOpen}
+            title="No studies are open right now"
+            description="Check back later or browse all available research opportunities."
+            action={
               <ButtonLink href="/participant/studies" variant="outline" size="sm">
                 Browse studies
               </ButtonLink>
-            </CardContent>
-          </Card>
+            }
+          />
         )}
       </section>
 
@@ -197,13 +201,12 @@ export default async function ParticipantDashboard() {
           </CardHeader>
           <CardContent>
             {completedLinks.length === 0 ? (
-              <div className="text-center py-10">
-                <CheckCircle className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
-                <p className="text-sm font-medium text-foreground">No submissions yet</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Completed studies will appear here.
-                </p>
-              </div>
+              <EmptyState
+                icon={CheckCircle}
+                title="No submissions yet"
+                description="Completed studies will appear here."
+                className="min-h-48 border-0"
+              />
             ) : (
               <div className="space-y-3">
                 {completedLinks.slice(0, 5).map((response) => (
@@ -240,13 +243,12 @@ export default async function ParticipantDashboard() {
           </CardHeader>
           <CardContent>
             {user.bookmarks.length === 0 ? (
-              <div className="text-center py-10">
-                <BookOpen className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
-                <p className="text-sm font-medium text-foreground">No saved studies</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Studies you bookmark will appear here.
-                </p>
-              </div>
+              <EmptyState
+                icon={BookOpen}
+                title="No saved studies"
+                description="Studies you bookmark will appear here."
+                className="min-h-48 border-0"
+              />
             ) : (
               <div className="space-y-3">
                 {user.bookmarks.map((bookmark) => (
@@ -273,6 +275,6 @@ export default async function ParticipantDashboard() {
         </Card>
       </div>
 
-    </div>
+    </PageShell>
   );
 }

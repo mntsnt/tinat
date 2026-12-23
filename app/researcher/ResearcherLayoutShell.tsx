@@ -54,6 +54,7 @@ export function ResearcherLayoutShell({
         roleColor="researcher"
       />
       <main
+        id="main-content"
         className={`min-h-0 min-w-0 flex-1 bg-muted/10 ${
           isSettings
             ? "overflow-hidden"

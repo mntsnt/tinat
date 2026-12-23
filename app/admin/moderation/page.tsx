@@ -3,6 +3,8 @@ import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AlertTriangle, CheckCircle2, Clock } from "lucide-react";
 import { AdminModerationList } from "./AdminModerationList";
+import { PageHeader } from "@/app/components/ui/PageHeader";
+import { PageShell } from "@/app/components/ui/PageShell";
 
 export default async function AdminModerationPage() {
   const session = await getSession();
@@ -33,13 +35,12 @@ export default async function AdminModerationPage() {
   const resolvedCount = reports.filter((r) => r.status === "RESOLVED").length;
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-5">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-foreground">Moderation</h1>
-        <p className="text-xs text-muted-foreground mt-0.5">
-          Participant and community reports under the 7-day governance SLA.
-        </p>
-      </div>
+    <PageShell className="space-y-5">
+      <PageHeader
+        eyebrow="Administration"
+        title="Moderation"
+        description="Participant and community reports under the 7-day governance SLA."
+      />
 
       {/* SLA Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -73,6 +74,6 @@ export default async function AdminModerationPage() {
 
       {/* Moderation List Client Component */}
       <AdminModerationList initialReports={reports as any} />
-    </div>
+    </PageShell>
   );
 }

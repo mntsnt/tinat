@@ -28,7 +28,7 @@ export function CollectorLayoutShell({ children, links, user }: CollectorLayoutS
         avatarUrl={user.avatarUrl}
         roleColor="participant"
       />
-      <main className="min-h-0 min-w-0 flex-1 bg-muted/10 flex flex-col overflow-y-auto [scrollbar-gutter:stable]">
+      <main id="main-content" className="min-h-0 min-w-0 flex-1 bg-muted/10 flex flex-col overflow-y-auto [scrollbar-gutter:stable]">
         <DashboardTopNav />
         <div className="mx-auto w-full max-w-[1600px] min-h-0 flex-1 min-w-0 flex flex-col">
           {children}

@@ -10,6 +10,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { Button, ButtonLink } from "../../components/ui/Button";
+import { PageShell } from "@/app/components/ui/PageShell";
 
 type Incident = {
   id: string;
@@ -135,7 +136,7 @@ export default function AdminIncidentsPage() {
   };
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-5">
+    <PageShell className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
         <div>
           <ButtonLink href="/admin" variant="ghost" size="sm" className="gap-2 text-xs mb-2">
@@ -351,6 +352,6 @@ export default function AdminIncidentsPage() {
           </div>
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }

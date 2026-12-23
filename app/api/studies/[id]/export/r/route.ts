@@ -50,6 +50,7 @@ async function handleRExport(
     : rawDataset;
   const artifacts = await buildRExportArtifacts(dataset);
 
+  const exportedAt = new Date().toISOString();
   await logActivity({
     userId: auth.user.id,
     action: "STUDY_DATA_EXPORTED",
@@ -61,7 +62,7 @@ async function handleRExport(
       columnCount: dataset.columns.length,
       format: "R",
       ip: getClientIp(request),
-      timestamp: new Date().toISOString(),
+      timestamp: exportedAt,
     },
   });
 
@@ -81,6 +82,10 @@ async function handleRExport(
       "Content-Disposition": `attachment; filename="${studyExportSlug(dataset.title)}-r.zip"`,
       "Content-Type": "application/zip",
       "X-Content-Type-Options": "nosniff",
+      "X-Tinat-Export-Format": "R",
+      "X-Tinat-Exported-At": exportedAt,
+      "X-Tinat-Study-Id": id,
+      "X-Tinat-Export-Rows": String(dataset.responseCount),
     },
   });
 }

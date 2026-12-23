@@ -63,6 +63,7 @@ export const ModelName = {
   StudyLike: 'StudyLike',
   StudyComment: 'StudyComment',
   Notification: 'Notification',
+  NotificationPreferences: 'NotificationPreferences',
   ActivityLog: 'ActivityLog',
   IncidentLog: 'IncidentLog',
   AdminChatMessage: 'AdminChatMessage',
@@ -347,6 +348,22 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const NotificationPreferencesScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  inAppEnabled: 'inAppEnabled',
+  emailEnabled: 'emailEnabled',
+  studyUpdates: 'studyUpdates',
+  assignments: 'assignments',
+  payouts: 'payouts',
+  securityAlerts: 'securityAlerts',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationPreferencesScalarFieldEnum = (typeof NotificationPreferencesScalarFieldEnum)[keyof typeof NotificationPreferencesScalarFieldEnum]
 
 
 export const ActivityLogScalarFieldEnum = {

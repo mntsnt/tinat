@@ -4,6 +4,9 @@ import { useState, useEffect, useCallback } from "react";
 import { ShieldCheck, ShieldAlert, CheckCircle, XCircle } from "lucide-react";
 import { useConfirm } from "@/app/components/ui/ConfirmDialog";
 import { Button } from "@/app/components/ui/Button";
+import { PageHeader } from "@/app/components/ui/PageHeader";
+import { PageShell } from "@/app/components/ui/PageShell";
+import { EmptyState } from "@/app/components/ui/EmptyState";
 
 type VerificationStatus = "UNVERIFIED" | "PENDING" | "VERIFIED" | "REJECTED" | "SUSPENDED";
 
@@ -70,16 +73,17 @@ export default function AdminVerificationsPage() {
   const tabs = ["PENDING", "VERIFIED", "REJECTED", "SUSPENDED"] as const;
 
   return (
-    <div className="w-full space-y-5 px-4 py-5 md:px-6 md:py-6">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-primary" />
-          Verifications
-        </h1>
-        <p className="text-xs text-muted-foreground mt-0.5">
-          Review identity verification requests for researchers and collectors.
-        </p>
-      </div>
+    <PageShell className="space-y-5">
+      <PageHeader
+        eyebrow="Administration"
+        title={
+          <span className="flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-primary" />
+            Verifications
+          </span>
+        }
+        description="Review identity verification requests for researchers and collectors."
+      />
 
       <div className="flex border-b border-border gap-6">
         {tabs.map((tab) => (
@@ -105,9 +109,11 @@ export default function AdminVerificationsPage() {
           </button>
         </div>
       ) : verifications.length === 0 ? (
-        <div className="py-12 text-center text-muted-foreground bg-muted/50 rounded-md border border-dashed border-border">
-          No {activeTab.toLowerCase()} requests found.
-        </div>
+        <EmptyState
+          icon={ShieldCheck}
+          title={`No ${activeTab.toLowerCase()} requests`}
+          description="There are no verification requests in this status."
+        />
       ) : (
         <div className="space-y-4">
           {verifications.map((v) => (
@@ -244,6 +250,6 @@ export default function AdminVerificationsPage() {
           </div>
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }

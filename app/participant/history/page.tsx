@@ -6,6 +6,10 @@ import { Badge } from "../../components/ui/Badge";
 import { RatingForm } from "./RatingForm";
 import { ButtonLink } from "../../components/ui/Button";
 import { getCompletedStudyLinksForUser } from "@/lib/identity/linkService";
+import { PageHeader } from "@/app/components/ui/PageHeader";
+import { PageShell } from "@/app/components/ui/PageShell";
+import { EmptyState } from "@/app/components/ui/EmptyState";
+import { History } from "lucide-react";
 
 export default async function HistoryPage() {
   const session = await getSession();
@@ -22,25 +26,25 @@ export default async function HistoryPage() {
   const totalEarned = completedLinks.reduce((sum, link) => sum + link.study.rewardCredits, 0);
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6">
-      <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Research History</h1>
-          <p className="text-muted-foreground mt-1">Review the studies you've participated in and the credits you've earned.</p>
-        </div>
-        <div className="bg-primary/10 text-primary px-4 py-2 rounded-lg font-medium">
-          Total Earned: {totalEarned} TC
-        </div>
-      </div>
+    <PageShell>
+      <PageHeader
+        eyebrow="Participant activity"
+        title="Research History"
+        description="Review the studies you've participated in and the credits you've earned."
+        actions={
+          <div className="rounded-md border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
+            Total Earned: {totalEarned} TC
+          </div>
+        }
+      />
 
       {completedLinks.length === 0 ? (
-        <Card className="bg-muted/50 border-dashed text-center py-16">
-          <CardContent>
-            <h3 className="mb-2 text-xl font-semibold text-foreground">No history yet</h3>
-            <p className="text-muted-foreground mb-4 max-w-sm mx-auto">You haven't participated in any studies yet. Discover new studies to start earning Tinat Credits.</p>
-            <ButtonLink href="/participant/studies">Browse Studies</ButtonLink>
-          </CardContent>
-        </Card>
+        <EmptyState
+          icon={History}
+          title="No history yet"
+          description="You haven't participated in any studies yet. Discover new studies to start earning Tinat Credits."
+          action={<ButtonLink href="/participant/studies">Browse Studies</ButtonLink>}
+        />
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {completedLinks.map((link) => {
@@ -71,6 +75,6 @@ export default async function HistoryPage() {
           })}
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }

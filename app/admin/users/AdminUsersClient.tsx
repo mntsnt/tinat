@@ -508,7 +508,7 @@ export function AdminUsersClient({
                             <div className="flex justify-between w-32">
                               <span className="text-muted-foreground">Balance:</span>
                               <span className="font-semibold text-foreground font-mono">
-                                {user.wallet?.balance ?? 0} Birr
+                                {user.wallet?.balance ?? 0} TC
                               </span>
                             </div>
                             <div className="flex justify-between w-32">

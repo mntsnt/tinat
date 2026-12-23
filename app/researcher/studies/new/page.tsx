@@ -747,9 +747,13 @@ function CreateStudyForm() {
                   type="number"
                   min="1"
                   max="120"
+                  step="1"
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors"
                   value={estimatedMinutes}
-                  onChange={(e) => setEstimatedMinutes(Math.max(1, Number(e.target.value)))}
+                  onChange={(e) => {
+                    const value = Number(e.target.value);
+                    setEstimatedMinutes(Number.isFinite(value) ? Math.min(120, Math.max(1, value)) : 1);
+                  }}
                 />
               </div>
             </div>

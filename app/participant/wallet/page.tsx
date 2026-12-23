@@ -17,6 +17,7 @@ import {
   TrendingUp,
   Banknote,
 } from "lucide-react";
+import { PageShell } from "@/app/components/ui/PageShell";
 
 export default async function ParticipantWalletPage() {
   const session = await getSession();
@@ -112,7 +113,7 @@ export default async function ParticipantWalletPage() {
   const cardMemberId = user.id.slice(-4).toUpperCase();
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-6 max-w-6xl mx-auto">
+    <PageShell className="space-y-6">
       {/* Minimal Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -216,7 +217,7 @@ export default async function ParticipantWalletPage() {
                       Field Enumerator Accruals
                     </p>
                     <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase bg-emerald-500/10 px-1.5 py-0.5 rounded">
-                      ETB Birr
+                      Ethiopian Birr (ETB)
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground">
@@ -333,6 +334,6 @@ export default async function ParticipantWalletPage() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </PageShell>
   );
 }

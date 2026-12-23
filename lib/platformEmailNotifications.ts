@@ -6,6 +6,8 @@ import {
 import { ADMIN_DATA_DELETION_EMAIL } from "@/lib/adminDeletionAccess";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { SITE_URL } from "@/lib/siteUrl";
+import { shouldSendEmailNotification } from "@/lib/notificationPreferences";
+import type { NotificationCategory } from "@/lib/notificationPreferences";
 
 const STUDY_PROGRESS_MILESTONES = [25, 50, 75, 100] as const;
 const EMAIL_CLAIM_TIMEOUT_MS = 5 * 60 * 1000;
@@ -31,8 +33,16 @@ export function getReachedStudyProgressMilestones(
 
 export async function notifyPlatformAdminByEmail(
   notification: Omit<SendPlatformNotificationEmailParams, "to">,
+  category: NotificationCategory = "securityAlerts",
 ): Promise<void> {
   try {
+    const admin = await prisma.user.findUnique({
+      where: { email: ADMIN_DATA_DELETION_EMAIL },
+      select: { id: true },
+    });
+    if (admin && !(await shouldSendEmailNotification(admin.id, category))) {
+      return;
+    }
     const result = await sendPlatformNotificationEmail({
       ...notification,
       to: ADMIN_DATA_DELETION_EMAIL,
@@ -151,6 +161,7 @@ export async function notifyResearcherStudyProgress(studyId: string): Promise<vo
       );
       const queued: Array<{
         activityId: string;
+        researcherId: string;
         milestone: number;
         responseCount: number;
         participantTarget: number;
@@ -205,6 +216,7 @@ export async function notifyResearcherStudyProgress(studyId: string): Promise<vo
 
         queued.push({
           activityId: activity.id,
+          researcherId: study.researcher.id,
           milestone,
           responseCount: study._count.responses,
           participantTarget: study.participantTarget,
@@ -219,6 +231,9 @@ export async function notifyResearcherStudyProgress(studyId: string): Promise<vo
 
     for (const notification of notifications) {
       try {
+        if (!(await shouldSendEmailNotification(notification.researcherId, "studyUpdates"))) {
+          continue;
+        }
         const result = await sendPlatformNotificationEmail({
           to: notification.researcherEmail,
           name: notification.researcherName,

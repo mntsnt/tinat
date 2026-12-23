@@ -66,7 +66,7 @@ export function ClientShell({ navbar, footer, children }: ClientShellProps) {
   return (
     <ToastProvider>
       {navbar}
-      <main className="flex-1 flex flex-col">{children}</main>
+      <main id="main-content" className="flex-1 flex flex-col">{children}</main>
       {shouldShowFooter && footer}
     </ToastProvider>
   );

@@ -446,6 +446,7 @@ export type UserWhereInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationListRelationFilter
   sentCollectorInvitations?: Prisma.CollectorInvitationListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  notificationPreferences?: Prisma.XOR<Prisma.NotificationPreferencesNullableScalarRelationFilter, Prisma.NotificationPreferencesWhereInput> | null
   projectActivities?: Prisma.ProjectActivityListRelationFilter
   projectChatMessages?: Prisma.ProjectChatMessageListRelationFilter
   projectDecisions?: Prisma.ProjectDecisionListRelationFilter
@@ -543,6 +544,7 @@ export type UserOrderByWithRelationInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationOrderByRelationAggregateInput
   sentCollectorInvitations?: Prisma.CollectorInvitationOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  notificationPreferences?: Prisma.NotificationPreferencesOrderByWithRelationInput
   projectActivities?: Prisma.ProjectActivityOrderByRelationAggregateInput
   projectChatMessages?: Prisma.ProjectChatMessageOrderByRelationAggregateInput
   projectDecisions?: Prisma.ProjectDecisionOrderByRelationAggregateInput
@@ -643,6 +645,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   receivedCollectorInvitations?: Prisma.CollectorInvitationListRelationFilter
   sentCollectorInvitations?: Prisma.CollectorInvitationListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  notificationPreferences?: Prisma.XOR<Prisma.NotificationPreferencesNullableScalarRelationFilter, Prisma.NotificationPreferencesWhereInput> | null
   projectActivities?: Prisma.ProjectActivityListRelationFilter
   projectChatMessages?: Prisma.ProjectChatMessageListRelationFilter
   projectDecisions?: Prisma.ProjectDecisionListRelationFilter
@@ -818,6 +821,7 @@ export type UserCreateInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -915,6 +919,7 @@ export type UserUncheckedCreateInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -1012,6 +1017,7 @@ export type UserUpdateInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -1109,6 +1115,7 @@ export type UserUncheckedUpdateInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -1585,6 +1592,20 @@ export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutNotificationsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserCreateNestedOneWithoutNotificationPreferencesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationPreferencesInput, Prisma.UserUncheckedCreateWithoutNotificationPreferencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationPreferencesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutNotificationPreferencesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationPreferencesInput, Prisma.UserUncheckedCreateWithoutNotificationPreferencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationPreferencesInput
+  upsert?: Prisma.UserUpsertWithoutNotificationPreferencesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationPreferencesInput, Prisma.UserUpdateWithoutNotificationPreferencesInput>, Prisma.UserUncheckedUpdateWithoutNotificationPreferencesInput>
 }
 
 export type UserCreateNestedOneWithoutActivityLogsInput = {
@@ -2360,6 +2381,7 @@ export type UserCreateWithoutGoogleWorkspaceConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -2456,6 +2478,7 @@ export type UserUncheckedCreateWithoutGoogleWorkspaceConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -2568,6 +2591,7 @@ export type UserUpdateWithoutGoogleWorkspaceConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -2664,6 +2688,7 @@ export type UserUncheckedUpdateWithoutGoogleWorkspaceConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -2760,6 +2785,7 @@ export type UserCreateWithoutOrcidConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -2856,6 +2882,7 @@ export type UserUncheckedCreateWithoutOrcidConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -2968,6 +2995,7 @@ export type UserUpdateWithoutOrcidConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -3064,6 +3092,7 @@ export type UserUncheckedUpdateWithoutOrcidConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -3160,6 +3189,7 @@ export type UserCreateWithoutZoteroConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -3256,6 +3286,7 @@ export type UserUncheckedCreateWithoutZoteroConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -3368,6 +3399,7 @@ export type UserUpdateWithoutZoteroConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -3464,6 +3496,7 @@ export type UserUncheckedUpdateWithoutZoteroConnectionInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -3560,6 +3593,7 @@ export type UserCreateWithoutZoteroOAuthRequestInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -3656,6 +3690,7 @@ export type UserUncheckedCreateWithoutZoteroOAuthRequestInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -3768,6 +3803,7 @@ export type UserUpdateWithoutZoteroOAuthRequestInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -3864,6 +3900,7 @@ export type UserUncheckedUpdateWithoutZoteroOAuthRequestInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -3959,6 +3996,7 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -4055,6 +4093,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -4167,6 +4206,7 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -4263,6 +4303,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -4360,6 +4401,7 @@ export type UserCreateWithoutStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -4456,6 +4498,7 @@ export type UserUncheckedCreateWithoutStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -4568,6 +4611,7 @@ export type UserUpdateWithoutStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -4664,6 +4708,7 @@ export type UserUncheckedUpdateWithoutStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -4760,6 +4805,7 @@ export type UserCreateWithoutBookmarksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -4856,6 +4902,7 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -4968,6 +5015,7 @@ export type UserUpdateWithoutBookmarksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -5064,6 +5112,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -5160,6 +5209,7 @@ export type UserCreateWithoutRatingsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -5256,6 +5306,7 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -5368,6 +5419,7 @@ export type UserUpdateWithoutRatingsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -5464,6 +5516,7 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -5560,6 +5613,7 @@ export type UserCreateWithoutLikesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -5656,6 +5710,7 @@ export type UserUncheckedCreateWithoutLikesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -5768,6 +5823,7 @@ export type UserUpdateWithoutLikesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -5864,6 +5920,7 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -5960,6 +6017,7 @@ export type UserCreateWithoutCommentsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -6056,6 +6114,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -6168,6 +6227,7 @@ export type UserUpdateWithoutCommentsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -6264,6 +6324,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -6359,6 +6420,7 @@ export type UserCreateWithoutNotificationsInput = {
   collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -6455,6 +6517,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -6567,6 +6630,7 @@ export type UserUpdateWithoutNotificationsInput = {
   collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -6663,6 +6727,411 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserCreateWithoutNotificationPreferencesInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+}
+
+export type UserUncheckedCreateWithoutNotificationPreferencesInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+}
+
+export type UserCreateOrConnectWithoutNotificationPreferencesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationPreferencesInput, Prisma.UserUncheckedCreateWithoutNotificationPreferencesInput>
+}
+
+export type UserUpsertWithoutNotificationPreferencesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNotificationPreferencesInput, Prisma.UserUncheckedUpdateWithoutNotificationPreferencesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationPreferencesInput, Prisma.UserUncheckedCreateWithoutNotificationPreferencesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutNotificationPreferencesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNotificationPreferencesInput, Prisma.UserUncheckedUpdateWithoutNotificationPreferencesInput>
+}
+
+export type UserUpdateWithoutNotificationPreferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutNotificationPreferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -6759,6 +7228,7 @@ export type UserCreateWithoutActivityLogsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -6855,6 +7325,7 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -6967,6 +7438,7 @@ export type UserUpdateWithoutActivityLogsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -7063,6 +7535,7 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -7159,6 +7632,7 @@ export type UserCreateWithoutAdminChatMessagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -7255,6 +7729,7 @@ export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -7367,6 +7842,7 @@ export type UserUpdateWithoutAdminChatMessagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -7463,6 +7939,7 @@ export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -7560,6 +8037,7 @@ export type UserCreateWithoutParticipantLinksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -7656,6 +8134,7 @@ export type UserUncheckedCreateWithoutParticipantLinksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -7768,6 +8247,7 @@ export type UserUpdateWithoutParticipantLinksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -7864,6 +8344,7 @@ export type UserUncheckedUpdateWithoutParticipantLinksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -7960,6 +8441,7 @@ export type UserCreateWithoutDataSubjectRequestsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -8056,6 +8538,7 @@ export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -8168,6 +8651,7 @@ export type UserUpdateWithoutDataSubjectRequestsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -8264,6 +8748,7 @@ export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -8360,6 +8845,7 @@ export type UserCreateWithoutCollectedResponsesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -8456,6 +8942,7 @@ export type UserUncheckedCreateWithoutCollectedResponsesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -8568,6 +9055,7 @@ export type UserUpdateWithoutCollectedResponsesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -8664,6 +9152,7 @@ export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -8760,6 +9249,7 @@ export type UserCreateWithoutWalletInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -8856,6 +9346,7 @@ export type UserUncheckedCreateWithoutWalletInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -8968,6 +9459,7 @@ export type UserUpdateWithoutWalletInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -9064,6 +9556,7 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -9160,6 +9653,7 @@ export type UserCreateWithoutLedgerAccountInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -9256,6 +9750,7 @@ export type UserUncheckedCreateWithoutLedgerAccountInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -9368,6 +9863,7 @@ export type UserUpdateWithoutLedgerAccountInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -9464,6 +9960,7 @@ export type UserUncheckedUpdateWithoutLedgerAccountInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -9560,6 +10057,7 @@ export type UserCreateWithoutStudyPaymentsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -9656,6 +10154,7 @@ export type UserUncheckedCreateWithoutStudyPaymentsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -9768,6 +10267,7 @@ export type UserUpdateWithoutStudyPaymentsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -9864,6 +10364,7 @@ export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -9960,6 +10461,7 @@ export type UserCreateWithoutCollectorFundingVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -10056,6 +10558,7 @@ export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -10168,6 +10671,7 @@ export type UserUpdateWithoutCollectorFundingVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -10264,6 +10768,7 @@ export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -10360,6 +10865,7 @@ export type UserCreateWithoutCollectorPayoutsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -10456,6 +10962,7 @@ export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -10557,6 +11064,7 @@ export type UserCreateWithoutRecordedCollectorPayoutsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -10653,6 +11161,7 @@ export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -10765,6 +11274,7 @@ export type UserUpdateWithoutCollectorPayoutsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -10861,6 +11371,7 @@ export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -10968,6 +11479,7 @@ export type UserUpdateWithoutRecordedCollectorPayoutsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -11064,6 +11576,7 @@ export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -11160,6 +11673,7 @@ export type UserCreateWithoutCollectorWithdrawalRequestsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -11256,6 +11770,7 @@ export type UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -11357,6 +11872,7 @@ export type UserCreateWithoutReviewedCollectorWithdrawalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -11453,6 +11969,7 @@ export type UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -11565,6 +12082,7 @@ export type UserUpdateWithoutCollectorWithdrawalRequestsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -11661,6 +12179,7 @@ export type UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -11768,6 +12287,7 @@ export type UserUpdateWithoutReviewedCollectorWithdrawalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -11864,6 +12384,7 @@ export type UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -11960,6 +12481,7 @@ export type UserCreateWithoutWithdrawalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -12056,6 +12578,7 @@ export type UserUncheckedCreateWithoutWithdrawalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -12168,6 +12691,7 @@ export type UserUpdateWithoutWithdrawalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -12264,6 +12788,7 @@ export type UserUncheckedUpdateWithoutWithdrawalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -12359,6 +12884,7 @@ export type UserCreateWithoutAskProfileInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -12455,6 +12981,7 @@ export type UserUncheckedCreateWithoutAskProfileInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -12567,6 +13094,7 @@ export type UserUpdateWithoutAskProfileInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -12663,6 +13191,7 @@ export type UserUncheckedUpdateWithoutAskProfileInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -12760,6 +13289,7 @@ export type UserCreateWithoutLeadProjectsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -12856,6 +13386,7 @@ export type UserUncheckedCreateWithoutLeadProjectsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -12968,6 +13499,7 @@ export type UserUpdateWithoutLeadProjectsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -13064,6 +13596,7 @@ export type UserUncheckedUpdateWithoutLeadProjectsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -13160,6 +13693,7 @@ export type UserCreateWithoutProjectMembershipsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -13256,6 +13790,7 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -13368,6 +13903,7 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -13464,6 +14000,7 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -13560,6 +14097,7 @@ export type UserCreateWithoutSentProjectInvitationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -13656,6 +14194,7 @@ export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -13768,6 +14307,7 @@ export type UserUpdateWithoutSentProjectInvitationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -13864,6 +14404,7 @@ export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -13960,6 +14501,7 @@ export type UserCreateWithoutAssignedProjectTasksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -14056,6 +14598,7 @@ export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -14157,6 +14700,7 @@ export type UserCreateWithoutCreatedProjectTasksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -14253,6 +14797,7 @@ export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -14365,6 +14910,7 @@ export type UserUpdateWithoutAssignedProjectTasksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -14461,6 +15007,7 @@ export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -14568,6 +15115,7 @@ export type UserUpdateWithoutCreatedProjectTasksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -14664,6 +15212,7 @@ export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -14760,6 +15309,7 @@ export type UserCreateWithoutUploadedProjectFilesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -14856,6 +15406,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -14968,6 +15519,7 @@ export type UserUpdateWithoutUploadedProjectFilesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -15064,6 +15616,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -15160,6 +15713,7 @@ export type UserCreateWithoutUploadedProjectFileVersionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -15256,6 +15810,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -15368,6 +15923,7 @@ export type UserUpdateWithoutUploadedProjectFileVersionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -15464,6 +16020,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -15560,6 +16117,7 @@ export type UserCreateWithoutProjectNotesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -15656,6 +16214,7 @@ export type UserUncheckedCreateWithoutProjectNotesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -15768,6 +16327,7 @@ export type UserUpdateWithoutProjectNotesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -15864,6 +16424,7 @@ export type UserUncheckedUpdateWithoutProjectNotesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -15960,6 +16521,7 @@ export type UserCreateWithoutProjectLiteratureReferencesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -16056,6 +16618,7 @@ export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -16168,6 +16731,7 @@ export type UserUpdateWithoutProjectLiteratureReferencesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -16264,6 +16828,7 @@ export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -16360,6 +16925,7 @@ export type UserCreateWithoutImportedZoteroReferencesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -16456,6 +17022,7 @@ export type UserUncheckedCreateWithoutImportedZoteroReferencesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -16568,6 +17135,7 @@ export type UserUpdateWithoutImportedZoteroReferencesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -16664,6 +17232,7 @@ export type UserUncheckedUpdateWithoutImportedZoteroReferencesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -16760,6 +17329,7 @@ export type UserCreateWithoutProjectDiscussionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -16856,6 +17426,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -16968,6 +17539,7 @@ export type UserUpdateWithoutProjectDiscussionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -17064,6 +17636,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -17160,6 +17733,7 @@ export type UserCreateWithoutProjectDiscussionRepliesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -17256,6 +17830,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -17368,6 +17943,7 @@ export type UserUpdateWithoutProjectDiscussionRepliesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -17464,6 +18040,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -17560,6 +18137,7 @@ export type UserCreateWithoutProjectDiscussionReactionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -17656,6 +18234,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -17768,6 +18347,7 @@ export type UserUpdateWithoutProjectDiscussionReactionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -17864,6 +18444,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -17960,6 +18541,7 @@ export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -18056,6 +18638,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -18168,6 +18751,7 @@ export type UserUpdateWithoutProjectDiscussionReplyReactionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -18264,6 +18848,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -18360,6 +18945,7 @@ export type UserCreateWithoutProjectDecisionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
@@ -18456,6 +19042,7 @@ export type UserUncheckedCreateWithoutProjectDecisionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
@@ -18568,6 +19155,7 @@ export type UserUpdateWithoutProjectDecisionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
@@ -18664,6 +19252,7 @@ export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
@@ -18760,6 +19349,7 @@ export type UserCreateWithoutProjectActivitiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
   projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
@@ -18856,6 +19446,7 @@ export type UserUncheckedCreateWithoutProjectActivitiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
   projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
@@ -18968,6 +19559,7 @@ export type UserUpdateWithoutProjectActivitiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
   projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
@@ -19064,6 +19656,7 @@ export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
   projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
@@ -19160,6 +19753,7 @@ export type UserCreateWithoutProjectChatMessagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
   projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
@@ -19256,6 +19850,7 @@ export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
   projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
@@ -19368,6 +19963,7 @@ export type UserUpdateWithoutProjectChatMessagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
   projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
@@ -19464,6 +20060,7 @@ export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
   projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
@@ -19560,6 +20157,7 @@ export type UserCreateWithoutLinkedProjectStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -19656,6 +20254,7 @@ export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -19768,6 +20367,7 @@ export type UserUpdateWithoutLinkedProjectStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -19864,6 +20464,7 @@ export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -19960,6 +20561,7 @@ export type UserCreateWithoutProjectGoogleDriveFoldersInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -20056,6 +20658,7 @@ export type UserUncheckedCreateWithoutProjectGoogleDriveFoldersInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -20168,6 +20771,7 @@ export type UserUpdateWithoutProjectGoogleDriveFoldersInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -20264,6 +20868,7 @@ export type UserUncheckedUpdateWithoutProjectGoogleDriveFoldersInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -20359,6 +20964,7 @@ export type UserCreateWithoutAiConversationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -20455,6 +21061,7 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -20567,6 +21174,7 @@ export type UserUpdateWithoutAiConversationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -20663,6 +21271,7 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -20759,6 +21368,7 @@ export type UserCreateWithoutAiUsagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -20855,6 +21465,7 @@ export type UserUncheckedCreateWithoutAiUsagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -20967,6 +21578,7 @@ export type UserUpdateWithoutAiUsagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -21063,6 +21675,7 @@ export type UserUncheckedUpdateWithoutAiUsagesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -21160,6 +21773,7 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -21256,6 +21870,7 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -21357,6 +21972,7 @@ export type UserCreateWithoutVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -21453,6 +22069,7 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -21565,6 +22182,7 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -21661,6 +22279,7 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -21768,6 +22387,7 @@ export type UserUpdateWithoutVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -21864,6 +22484,7 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -21960,6 +22581,7 @@ export type UserCreateWithoutAssignedStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -22056,6 +22678,7 @@ export type UserUncheckedCreateWithoutAssignedStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -22168,6 +22791,7 @@ export type UserUpdateWithoutAssignedStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -22264,6 +22888,7 @@ export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -22360,6 +22985,7 @@ export type UserCreateWithoutAssignedStudyParticipationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -22456,6 +23082,7 @@ export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -22568,6 +23195,7 @@ export type UserUpdateWithoutAssignedStudyParticipationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -22664,6 +23292,7 @@ export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -22759,6 +23388,7 @@ export type UserCreateWithoutReceivedCollectorInvitationsInput = {
   collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -22855,6 +23485,7 @@ export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
   collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -22956,6 +23587,7 @@ export type UserCreateWithoutSentCollectorInvitationsInput = {
   collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -23052,6 +23684,7 @@ export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
   collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -23164,6 +23797,7 @@ export type UserUpdateWithoutReceivedCollectorInvitationsInput = {
   collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -23260,6 +23894,7 @@ export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
   collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -23367,6 +24002,7 @@ export type UserUpdateWithoutSentCollectorInvitationsInput = {
   collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -23463,6 +24099,7 @@ export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
   collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -23560,6 +24197,7 @@ export type UserCreateWithoutCollectorApplicationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -23656,6 +24294,7 @@ export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -23768,6 +24407,7 @@ export type UserUpdateWithoutCollectorApplicationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -23864,6 +24504,7 @@ export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -23959,6 +24600,7 @@ export type UserCreateWithoutCollectionSessionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -24055,6 +24697,7 @@ export type UserUncheckedCreateWithoutCollectionSessionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -24167,6 +24810,7 @@ export type UserUpdateWithoutCollectionSessionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -24263,6 +24907,7 @@ export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -24360,6 +25005,7 @@ export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -24456,6 +25102,7 @@ export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -24568,6 +25215,7 @@ export type UserUpdateWithoutVerifiedEthicsApprovalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -24664,6 +25312,7 @@ export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -24760,6 +25409,7 @@ export type UserCreateWithoutModerationReportsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -24856,6 +25506,7 @@ export type UserUncheckedCreateWithoutModerationReportsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -24968,6 +25619,7 @@ export type UserUpdateWithoutModerationReportsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -25064,6 +25716,7 @@ export type UserUncheckedUpdateWithoutModerationReportsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -25160,6 +25813,7 @@ export type UserCreateWithoutPlatformConsentRecordsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -25256,6 +25910,7 @@ export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -25368,6 +26023,7 @@ export type UserUpdateWithoutPlatformConsentRecordsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -25464,6 +26120,7 @@ export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -25560,6 +26217,7 @@ export type UserCreateWithoutAcademyProgressInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -25656,6 +26314,7 @@ export type UserUncheckedCreateWithoutAcademyProgressInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -25768,6 +26427,7 @@ export type UserUpdateWithoutAcademyProgressInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -25864,6 +26524,7 @@ export type UserUncheckedUpdateWithoutAcademyProgressInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -25960,6 +26621,7 @@ export type UserCreateWithoutAcademyQuizAttemptsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -26056,6 +26718,7 @@ export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -26168,6 +26831,7 @@ export type UserUpdateWithoutAcademyQuizAttemptsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -26264,6 +26928,7 @@ export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -26360,6 +27025,7 @@ export type UserCreateWithoutAcademyNotesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -26456,6 +27122,7 @@ export type UserUncheckedCreateWithoutAcademyNotesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -26568,6 +27235,7 @@ export type UserUpdateWithoutAcademyNotesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -26664,6 +27332,7 @@ export type UserUncheckedUpdateWithoutAcademyNotesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -26760,6 +27429,7 @@ export type UserCreateWithoutAcademyCertificatesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
@@ -26856,6 +27526,7 @@ export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
   projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
@@ -26968,6 +27639,7 @@ export type UserUpdateWithoutAcademyCertificatesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
@@ -27064,6 +27736,7 @@ export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
   receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
   projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
   projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
@@ -27668,6 +28341,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   receivedCollectorInvitations?: boolean | Prisma.User$receivedCollectorInvitationsArgs<ExtArgs>
   sentCollectorInvitations?: boolean | Prisma.User$sentCollectorInvitationsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  notificationPreferences?: boolean | Prisma.User$notificationPreferencesArgs<ExtArgs>
   projectActivities?: boolean | Prisma.User$projectActivitiesArgs<ExtArgs>
   projectChatMessages?: boolean | Prisma.User$projectChatMessagesArgs<ExtArgs>
   projectDecisions?: boolean | Prisma.User$projectDecisionsArgs<ExtArgs>
@@ -27840,6 +28514,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   receivedCollectorInvitations?: boolean | Prisma.User$receivedCollectorInvitationsArgs<ExtArgs>
   sentCollectorInvitations?: boolean | Prisma.User$sentCollectorInvitationsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  notificationPreferences?: boolean | Prisma.User$notificationPreferencesArgs<ExtArgs>
   projectActivities?: boolean | Prisma.User$projectActivitiesArgs<ExtArgs>
   projectChatMessages?: boolean | Prisma.User$projectChatMessagesArgs<ExtArgs>
   projectDecisions?: boolean | Prisma.User$projectDecisionsArgs<ExtArgs>
@@ -27910,6 +28585,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     receivedCollectorInvitations: Prisma.$CollectorInvitationPayload<ExtArgs>[]
     sentCollectorInvitations: Prisma.$CollectorInvitationPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    notificationPreferences: Prisma.$NotificationPreferencesPayload<ExtArgs> | null
     projectActivities: Prisma.$ProjectActivityPayload<ExtArgs>[]
     projectChatMessages: Prisma.$ProjectChatMessagePayload<ExtArgs>[]
     projectDecisions: Prisma.$ProjectDecisionPayload<ExtArgs>[]
@@ -28400,6 +29076,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   receivedCollectorInvitations<T extends Prisma.User$receivedCollectorInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedCollectorInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollectorInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sentCollectorInvitations<T extends Prisma.User$sentCollectorInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentCollectorInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollectorInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notificationPreferences<T extends Prisma.User$notificationPreferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationPreferencesArgs<ExtArgs>>): Prisma.Prisma__NotificationPreferencesClient<runtime.Types.Result.GetResult<Prisma.$NotificationPreferencesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   projectActivities<T extends Prisma.User$projectActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectChatMessages<T extends Prisma.User$projectChatMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectChatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectDecisions<T extends Prisma.User$projectDecisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -29133,6 +29810,25 @@ export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * User.notificationPreferences
+ */
+export type User$notificationPreferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NotificationPreferences
+   */
+  select?: Prisma.NotificationPreferencesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NotificationPreferences
+   */
+  omit?: Prisma.NotificationPreferencesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationPreferencesInclude<ExtArgs> | null
+  where?: Prisma.NotificationPreferencesWhereInput
 }
 
 /**

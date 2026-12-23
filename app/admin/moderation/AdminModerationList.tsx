@@ -8,8 +8,10 @@ import {
   ExternalLink,
   Loader2,
   Clock,
+  ClipboardCheck,
 } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
+import { EmptyState } from "@/app/components/ui/EmptyState";
 
 interface Report {
   id: string;
@@ -77,9 +79,11 @@ export function AdminModerationList({ initialReports }: { initialReports: Report
   return (
     <div className="space-y-4">
       {reports.length === 0 ? (
-        <div className="p-8 rounded-md border border-border bg-card text-center text-xs text-muted-foreground">
-          No moderation reports currently recorded.
-        </div>
+        <EmptyState
+          icon={ClipboardCheck}
+          title="No moderation reports"
+          description="There are no moderation reports currently recorded."
+        />
       ) : (
         reports.map((report) => {
           const deadlineDate = new Date(report.deadline);

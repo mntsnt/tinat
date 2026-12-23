@@ -20,12 +20,14 @@ import {
   ShieldCheck,
   Trash2,
   UserRound,
+  Bell,
 } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { FaydaVerification } from "./FaydaVerification";
 import { Button } from "./ui/Button";
 import { useConfirm } from "./ui/ConfirmDialog";
 import { IntegrationConnections } from "./IntegrationConnections";
+import { PageHeader } from "./ui/PageHeader";
 
 type UserData = {
   id: string;
@@ -57,6 +59,24 @@ export default function SettingsPage({ user }: { user: UserData }) {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(user.avatarUrl || null);
   const [avatarLoading, setAvatarLoading] = useState(false);
   const [avatarMessage, setAvatarMessage] = useState("");
+  const [notificationPreferences, setNotificationPreferences] = useState({
+    inAppEnabled: true,
+    emailEnabled: true,
+    studyUpdates: true,
+    assignments: true,
+    payouts: true,
+    securityAlerts: true,
+  });
+  const [notificationPreferencesLoading, setNotificationPreferencesLoading] = useState(false);
+
+  useEffect(() => {
+    void fetch("/api/auth/notification-preferences")
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => {
+        if (data?.preferences) setNotificationPreferences(data.preferences);
+      })
+      .catch(() => undefined);
+  }, []);
   const [avatarError, setAvatarError] = useState("");
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
@@ -271,19 +291,13 @@ export default function SettingsPage({ user }: { user: UserData }) {
 
   return (
     <div className="flex h-full min-h-0 w-full max-w-7xl flex-col overflow-hidden px-4 py-4 sm:px-6 sm:py-6 lg:px-8 mx-auto">
-      <header className="mb-4 flex shrink-0 items-start justify-between gap-4 sm:mb-6">
-        <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            Account
-          </p>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">
-            Settings
-          </h1>
-          <p className="mt-1 max-w-2xl text-xs sm:text-sm text-muted-foreground">
-            Manage your profile, account details, and appearance in one place.
-          </p>
-        </div>
-      </header>
+      <div className="shrink-0">
+        <PageHeader
+          eyebrow="Account"
+          title="Settings"
+          description="Manage your profile, account details, and appearance in one place."
+        />
+      </div>
 
       <div className="flex flex-col lg:flex-row flex-1 min-h-0 gap-6 lg:gap-8 overflow-hidden items-stretch">
         <nav
@@ -299,6 +313,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
             { id: "account", label: "Account overview", icon: CircleUserRound },
             { id: "profile", label: "Profile information", icon: UserRound },
             { id: "security", label: "Security", icon: ShieldCheck },
+            { id: "notifications", label: "Notifications", icon: Bell },
             { id: "appearance", label: "Appearance", icon: Palette },
             ...(user.role === "RESEARCHER"
               ? [{ id: "integrations", label: "Apps", icon: Link2 }]
@@ -688,6 +703,71 @@ export default function SettingsPage({ user }: { user: UserData }) {
               </div>
             </section>
           </div>
+
+          <section
+            id="notifications"
+            className="scroll-mt-6 rounded-md border border-border bg-card p-5 sm:p-6"
+          >
+            <div className="flex items-start gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">
+                <Bell className="h-4 w-4" />
+              </span>
+              <div>
+                <h2 className="text-sm font-semibold text-foreground">Notifications</h2>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  Choose which product updates and email notifications you receive.
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {([
+                ["inAppEnabled", "In-app notifications"],
+                ["emailEnabled", "Email notifications"],
+                ["studyUpdates", "Study updates"],
+                ["assignments", "Assignments and invitations"],
+                ["payouts", "Payout updates"],
+                ["securityAlerts", "Security alerts"],
+              ] as const).map(([key, label]) => (
+                <label key={key} className="flex items-center justify-between gap-4 rounded-md border border-border px-3 py-3 text-sm">
+                  <span>{label}</span>
+                  <input
+                    type="checkbox"
+                    checked={notificationPreferences[key]}
+                    onChange={(event) =>
+                      setNotificationPreferences((current) => ({ ...current, [key]: event.target.checked }))
+                    }
+                  />
+                </label>
+              ))}
+            </div>
+            <button
+              type="button"
+              disabled={notificationPreferencesLoading}
+              onClick={async () => {
+                setNotificationPreferencesLoading(true);
+                setMessage("");
+                setError("");
+                try {
+                  const response = await fetch("/api/auth/notification-preferences", {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(notificationPreferences),
+                  });
+                  const data = await response.json().catch(() => null);
+                  if (!response.ok) throw new Error(data?.error || "Failed to save notification preferences.");
+                  setMessage("Notification preferences saved.");
+                } catch (err) {
+                  setError(err instanceof Error ? err.message : "Failed to save notification preferences.");
+                } finally {
+                  setNotificationPreferencesLoading(false);
+                }
+              }}
+              className="mt-4 inline-flex h-9 items-center gap-2 rounded-sm bg-foreground px-4 text-sm font-medium text-background disabled:opacity-50"
+            >
+              <Save className="h-4 w-4" />
+              {notificationPreferencesLoading ? "Saving..." : "Save notification preferences"}
+            </button>
+          </section>
 
           {user.faydaVerified !== undefined && (
             <section

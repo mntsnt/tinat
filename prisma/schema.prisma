@@ -40,6 +40,7 @@ model User {
   receivedCollectorInvitations    CollectorInvitation[]            @relation("CollectorInvitee")
   sentCollectorInvitations        CollectorInvitation[]            @relation("CollectorInviter")
   notifications                   Notification[]
+  notificationPreferences         NotificationPreferences?
   projectActivities               ProjectActivity[]
   projectChatMessages             ProjectChatMessage[]
   projectDecisions                ProjectDecision[]                @relation("DecisionMadeBy")
@@ -291,6 +292,20 @@ model Notification {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+model NotificationPreferences {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  inAppEnabled   Boolean  @default(true)
+  emailEnabled   Boolean  @default(true)
+  studyUpdates   Boolean  @default(true)
+  assignments    Boolean  @default(true)
+  payouts        Boolean  @default(true)
+  securityAlerts Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model ActivityLog {
@@ -547,22 +562,22 @@ model LedgerEntry {
 }
 
 model StudyPayment {
-  id                    String        @id @default(cuid())
-  studyId               String
-  researcherId          String
-  amount                Float
-  currency              String        @default("ETB")
-  txRef                 String        @unique
-  chapaRef              String?
-  paymentProvider       String        @default("CHAPA")
-  paymentReference      String?       @unique
-  verifyEtRequestId     String?       @unique
-  failureReason         String?
-  status                PaymentStatus @default(PENDING)
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
-  researcher            User          @relation(fields: [researcherId], references: [id], onDelete: Cascade)
-  study                 Study         @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  id                String        @id @default(cuid())
+  studyId           String
+  researcherId      String
+  amount            Float
+  currency          String        @default("ETB")
+  txRef             String        @unique
+  chapaRef          String?
+  paymentProvider   String        @default("CHAPA")
+  paymentReference  String?       @unique
+  verifyEtRequestId String?       @unique
+  failureReason     String?
+  status            PaymentStatus @default(PENDING)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  researcher        User          @relation(fields: [researcherId], references: [id], onDelete: Cascade)
+  study             Study         @relation(fields: [studyId], references: [id], onDelete: Cascade)
 
   @@index([studyId])
   @@index([researcherId])

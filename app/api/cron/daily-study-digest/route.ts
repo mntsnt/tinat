@@ -8,6 +8,7 @@ import {
   formatDigestActivity,
 } from "@/lib/email/digestWindow";
 import { SITE_URL } from "@/lib/siteUrl";
+import { shouldSendEmailNotification } from "@/lib/notificationPreferences";
 
 const DIGEST_CLAIM_TIMEOUT_MS = 5 * 60 * 1000;
 const PARTICIPANT_BATCH_SIZE = 100;
@@ -163,6 +164,9 @@ async function sendDigestToParticipant(userId: string): Promise<"sent" | "failed
   if (!claim) return "skipped";
 
   try {
+    if (!(await shouldSendEmailNotification(userId, "studyUpdates"))) {
+      return "skipped";
+    }
     const result = await sendPlatformNotificationEmail({
       to: claim.recipientEmail,
       name: claim.recipientName,

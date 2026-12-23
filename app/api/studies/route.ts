@@ -298,6 +298,24 @@ export async function POST(request: Request) {
         ? 0
         : Number(participantTarget);
 
+    const parsedEstimatedMinutes =
+      estimatedMinutes === undefined ||
+      estimatedMinutes === null ||
+      estimatedMinutes === ""
+        ? 5
+        : Number(estimatedMinutes);
+
+    if (
+      !Number.isInteger(parsedEstimatedMinutes) ||
+      parsedEstimatedMinutes < 1 ||
+      parsedEstimatedMinutes > 120
+    ) {
+      return NextResponse.json(
+        { error: "Estimated time must be a whole number between 1 and 120 minutes" },
+        { status: 400 },
+      );
+    }
+
     if (
       !Number.isInteger(parsedParticipantTarget) ||
       parsedParticipantTarget < 0
@@ -370,7 +388,7 @@ export async function POST(request: Request) {
     // Platform automatically calculates participant TC reward based on estimated time and question depth.
     // All research studies are Data Collection studies; researchers do not deposit TC budgets.
     const questionCount = Array.isArray(questions) && questions.length > 0 ? questions.length : 1;
-    const finalRewardCredits = isDraftSave ? 0 : calculateStudyRewardCredits(estimatedMinutes, questionCount);
+    const finalRewardCredits = isDraftSave ? 0 : calculateStudyRewardCredits(parsedEstimatedMinutes, questionCount);
     const finalFundingType = "FREE";
     const finalStudyType = "SURVEY";
     const finalCreditPerResponse = 0;
@@ -570,7 +588,7 @@ export async function POST(request: Request) {
         containsSensitiveTopics: Boolean(containsSensitiveTopics),
         involvesMinors: false,
         safetyProtocolText: typeof safetyProtocolText === "string" && safetyProtocolText.trim() ? safetyProtocolText.trim() : null,
-        estimatedMinutes: Number(estimatedMinutes) > 0 ? Number(estimatedMinutes) : 5,
+        estimatedMinutes: parsedEstimatedMinutes,
         tags: [healthCategory, "Data Collection"],
         rewardCredits: finalRewardCredits,
         participantTarget: parsedParticipantTarget,

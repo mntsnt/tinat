@@ -215,7 +215,7 @@ export async function PATCH(request: Request) {
         href: `${SITE_URL}/admin/withdrawals`,
         actionLabel: "Open collector payouts",
       }],
-    });
+    }, "payouts");
 
     return NextResponse.json({ success: true, request: updated });
   } catch (error) {

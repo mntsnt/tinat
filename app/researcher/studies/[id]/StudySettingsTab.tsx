@@ -180,6 +180,15 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
     setSaveSuccess(false);
 
     try {
+      const parsedEstimatedMinutes = Number(estimatedMinutes);
+      if (!Number.isInteger(parsedEstimatedMinutes) || parsedEstimatedMinutes < 1 || parsedEstimatedMinutes > 120) {
+        throw new Error("Estimated time must be a whole number between 1 and 120 minutes.");
+      }
+      const parsedParticipantTarget = Number(participantTarget);
+      if (!Number.isInteger(parsedParticipantTarget) || parsedParticipantTarget < 0) {
+        throw new Error("Participant target must be a non-negative whole number.");
+      }
+
       const res = await fetch(`/api/studies/${study.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -189,8 +198,8 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
           objective: objective.trim() || null,
           description: description.trim() || null,
           targetPopulation: targetPopulation.trim() || null,
-          estimatedMinutes: Number(estimatedMinutes) || 5,
-          participantTarget: Number(participantTarget) || 0,
+          estimatedMinutes: parsedEstimatedMinutes,
+          participantTarget: parsedParticipantTarget,
           isPrivate,
           coverImageUrl,
           coverImageAspect,
@@ -367,8 +376,12 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
                   type="number"
                   min={1}
                   max={120}
+                  step={1}
                   value={estimatedMinutes}
-                  onChange={(e) => setEstimatedMinutes(e.target.value)}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setEstimatedMinutes(value === "" ? "" : String(Math.min(120, Math.max(1, Number(value)))));
+                  }}
                   placeholder="5"
                   className="text-sm"
                 />
@@ -384,8 +397,9 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
               <Input
                 type="number"
                 min={0}
+                step={1}
                 value={participantTarget}
-                onChange={(e) => setParticipantTarget(e.target.value)}
+                onChange={(e) => setParticipantTarget(e.target.value === "" ? "" : String(Math.max(0, Number(e.target.value))))}
                 placeholder="0"
                 className="text-sm"
               />

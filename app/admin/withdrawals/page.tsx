@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { getSession } from "../../../lib/auth";
 import { prisma } from "../../../lib/prisma";
 import { CollectorPayoutQueueClient } from "./CollectorPayoutQueueClient";
+import { PageHeader } from "@/app/components/ui/PageHeader";
+import { PageShell } from "@/app/components/ui/PageShell";
 
 export default async function AdminWithdrawalsPage() {
   const session = await getSession();
@@ -16,17 +18,14 @@ export default async function AdminWithdrawalsPage() {
   }
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-5">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-foreground">
-          Field Collector Telebirr Payouts
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Review ETB withdrawal requests from field collectors and record Telebirr disbursement references.
-        </p>
-      </div>
+    <PageShell className="space-y-5">
+      <PageHeader
+        eyebrow="Administration"
+        title="Field collector Telebirr payouts"
+        description="Review ETB withdrawal requests from field collectors and record Telebirr disbursement references."
+      />
 
       <CollectorPayoutQueueClient />
-    </div>
+    </PageShell>
   );
 }

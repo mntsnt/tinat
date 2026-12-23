@@ -11,6 +11,7 @@ import { StudyDeleteButton } from "../components/StudyDeleteButton";
 import { BookOpen, ArrowRight, FilePlus } from "lucide-react";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
+import { PageShell } from "@/app/components/ui/PageShell";
 
 export default async function ResearcherDashboard() {
   const session = await getSession();
@@ -45,7 +46,7 @@ export default async function ResearcherDashboard() {
   }
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6">
+    <PageShell>
       {/* Page Header */}
       <div className="mb-5 flex items-center justify-between gap-4 flex-wrap">
         <DashboardGreeting
@@ -196,6 +197,6 @@ export default async function ResearcherDashboard() {
           </div>
         )}
       </div>
-    </div>
+    </PageShell>
   );
 }

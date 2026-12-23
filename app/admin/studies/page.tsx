@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { getSession } from "../../../lib/auth";
 import { prisma } from "../../../lib/prisma";
 import { Card, CardContent } from "../../components/ui/Card";
+import { PageHeader } from "@/app/components/ui/PageHeader";
+import { PageShell } from "@/app/components/ui/PageShell";
 import { Badge } from "../../components/ui/Badge";
 import { ButtonLink } from "../../components/ui/Button";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
@@ -46,13 +48,12 @@ export default async function AdminStudiesPage() {
   );
 
   return (
-    <div className="w-full space-y-5 px-4 py-5 md:px-6 md:py-6">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-foreground">Studies</h1>
-        <p className="text-xs text-muted-foreground mt-0.5">
-          {studies.length} {studies.length === 1 ? "study" : "studies"} across the platform.
-        </p>
-      </div>
+    <PageShell className="space-y-5">
+      <PageHeader
+        eyebrow="Administration"
+        title="Studies"
+        description={`${studies.length} ${studies.length === 1 ? "study" : "studies"} across the platform.`}
+      />
 
       <Card>
         <CardContent className="pt-4">
@@ -137,6 +138,6 @@ export default async function AdminStudiesPage() {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageShell>
   );
 }

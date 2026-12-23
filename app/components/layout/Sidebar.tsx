@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "../../../lib/utils";
 import { TinatLogo } from "../ui/TinatLogo";
 import { DashboardNotificationBell } from "./DashboardNotificationBell";
+import { GlobalSearch } from "./GlobalSearch";
 import {
   Menu,
   X,
@@ -477,6 +478,7 @@ export function Sidebar({
           </span>
         </Link>
         <div className="flex items-center gap-1.5 shrink-0">
+          <GlobalSearch />
           <DashboardNotificationBell />
           <button
             ref={menuButtonRef}

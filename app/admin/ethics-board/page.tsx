@@ -3,6 +3,8 @@ import { Building } from "lucide-react";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AdminEthicsBoardClient } from "./AdminEthicsBoardClient";
+import { PageHeader } from "@/app/components/ui/PageHeader";
+import { PageShell } from "@/app/components/ui/PageShell";
 
 export default async function AdminEthicsBoardPage() {
   const session = await getSession();
@@ -27,28 +29,22 @@ export default async function AdminEthicsBoardPage() {
   }
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6 space-y-6">
-      <div>
-        <div className="flex items-center gap-2 mb-2">
-          <div className="p-2 rounded-sm bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-            <Building className="w-5 h-5" />
-          </div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-            Institutional Oversight
+    <PageShell className="space-y-6">
+      <PageHeader
+        eyebrow={
+          <span className="flex items-center gap-1.5">
+            <Building className="h-3.5 w-3.5" />
+            Institutional oversight
           </span>
-        </div>
-        <h1 className="text-xl font-bold tracking-tight text-foreground">
-          Ethics Advisory Board Governance
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Manage appointed external research ethics board members and publish official board resolutions.
-        </p>
-      </div>
+        }
+        title="Ethics Advisory Board Governance"
+        description="Manage appointed external research ethics board members and publish official board resolutions."
+      />
 
       <AdminEthicsBoardClient
         initialMembers={members}
         initialDecisions={decisions}
       />
-    </div>
+    </PageShell>
   );
 }

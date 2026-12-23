@@ -191,7 +191,7 @@ export function InteractiveWalletCard({
             {/* Clear, High-Contrast Available Balance */}
             <div className="text-right min-w-0">
               <p className="text-[9px] sm:text-[9.5px] uppercase tracking-wider text-emerald-400 font-bold">
-                Available Balance
+                Participation TC
               </p>
               <p className="text-xl sm:text-3xl font-black tracking-tight text-white font-mono mt-0.5 whitespace-nowrap">
                 {Math.floor(balance ?? 0).toLocaleString()}{" "}

@@ -198,7 +198,7 @@ export async function POST(request: Request) {
         href: `${SITE_URL}/admin/withdrawals`,
         actionLabel: "Review collector payouts",
       }],
-    });
+    }, "payouts");
 
     return NextResponse.json({ success: true, request: created }, { status: 201 });
   } catch (error) {

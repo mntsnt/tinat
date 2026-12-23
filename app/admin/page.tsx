@@ -19,6 +19,8 @@ import { getPlatformActivityTimeline } from "../../lib/admin/activity";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/Card";
 import { AdminCharts } from "./AdminCharts";
+import { PageHeader } from "@/app/components/ui/PageHeader";
+import { PageShell } from "@/app/components/ui/PageShell";
 
 function isAnyKeySet(...keys: string[]) {
   return keys.some((key) => Boolean(process.env[key]));
@@ -188,29 +190,28 @@ export default async function AdminDashboard() {
   }
 
   return (
-    <div className="w-full space-y-5 px-4 py-5 md:px-6 md:py-6">
-      <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Overview</h1>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            Live platform activity, moderation queues, and system status.
-          </p>
-        </div>
-        <div
+    <PageShell className="space-y-5">
+      <PageHeader
+        eyebrow="Administration"
+        title="Overview"
+        description="Live platform activity, moderation queues, and system status."
+        actions={
+          <div
           className={`flex items-center gap-2 self-start rounded-sm border px-2.5 py-1 text-xs font-medium sm:self-auto ${
             databaseHealth.status === "online"
               ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
               : "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
           }`}
-        >
-          {databaseHealth.status === "online" ? (
-            <CheckCircle2 className="h-3.5 w-3.5" />
-          ) : (
-            <AlertTriangle className="h-3.5 w-3.5" />
-          )}
-          {databaseHealth.status === "online" ? `Connected (${databaseHealth.latencyMs ?? 0} ms)` : "Database offline"}
-        </div>
-      </header>
+          >
+            {databaseHealth.status === "online" ? (
+              <CheckCircle2 className="h-3.5 w-3.5" />
+            ) : (
+              <AlertTriangle className="h-3.5 w-3.5" />
+            )}
+            {databaseHealth.status === "online" ? `Connected (${databaseHealth.latencyMs ?? 0} ms)` : "Database offline"}
+          </div>
+        }
+      />
 
       <section aria-label="Platform key metrics" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {metrics.map((metric) => (
@@ -337,6 +338,6 @@ export default async function AdminDashboard() {
           </CardContent>
         </Card>
       </section>
-    </div>
+    </PageShell>
   );
 }

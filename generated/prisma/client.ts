@@ -102,6 +102,11 @@ export type StudyComment = Prisma.StudyCommentModel
  */
 export type Notification = Prisma.NotificationModel
 /**
+ * Model NotificationPreferences
+ * 
+ */
+export type NotificationPreferences = Prisma.NotificationPreferencesModel
+/**
  * Model ActivityLog
  * 
  */

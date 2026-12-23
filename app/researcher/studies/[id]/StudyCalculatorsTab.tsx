@@ -17,17 +17,20 @@ interface Question {
   id: string;
   text: string;
   type: string;
+  options?: Array<{ id: string; text: string; value?: string; order: number }>;
 }
 
 interface Answer {
   questionId: string;
   numberValue: number | null;
   textValue: string | null;
+  selectedOptions?: string[];
 }
 
 interface Response {
   id: string;
   answers: Answer[];
+  collectionMethod?: string;
 }
 
 interface StudyCalculatorsTabProps {
@@ -69,7 +72,8 @@ export function StudyCalculatorsTab({
         adjustedN = Math.ceil(baseN / (1 + (baseN - 1) / popN));
       }
 
-      const finalWithAttrition = Math.ceil(adjustedN / (1 - nonResponseRate / 100));
+      const safeNonResponseRate = Math.min(30, Math.max(0, nonResponseRate));
+      const finalWithAttrition = Math.ceil(adjustedN / (1 - safeNonResponseRate / 100));
 
       return {
         baseN,
@@ -84,19 +88,44 @@ export function StudyCalculatorsTab({
   }, [p, margin, confidence, populationSize, nonResponseRate]);
 
   // Statistical Calculator State
-  const numericQuestions = useMemo(() => {
-    return questions.filter(
-      (q) => q.type === "NUMBER" || q.type === "LINEAR_SCALE"
-    );
-  }, [questions]);
+  const categoricalTypes = new Set([
+    "SINGLE_CHOICE",
+    "MULTIPLE_CHOICE",
+    "YES_NO",
+    "DROPDOWN",
+  ]);
+  const numericQuestions = useMemo(
+    () => questions.filter((q) => q.type === "NUMBER" || q.type === "LINEAR_SCALE"),
+    [questions]
+  );
+  const categoricalQuestions = useMemo(
+    () => questions.filter((q) => categoricalTypes.has(q.type)),
+    [questions]
+  );
+  const selectableQuestions = useMemo(
+    () => [...numericQuestions, ...categoricalQuestions],
+    [numericQuestions, categoricalQuestions]
+  );
+  const [responseScope, setResponseScope] = useState<"ALL" | "SELF" | "FIELD_COLLECTED">("ALL");
 
   const [selectedQuestionId, setSelectedQuestionId] = useState<string>(
-    numericQuestions[0]?.id || "manual"
+    selectableQuestions[0]?.id || "manual"
   );
   const [manualInput, setManualInput] = useState<string>("");
 
-  // Extract numbers for analysis
-  const dataset = useMemo(() => {
+  const scopedResponses = useMemo(
+    () =>
+      responseScope === "ALL"
+        ? responses
+        : responses.filter((response) => response.collectionMethod === responseScope),
+    [responseScope, responses]
+  );
+
+  const selectedQuestion = selectableQuestions.find((q) => q.id === selectedQuestionId);
+  const isCategoricalSelection =
+    selectedQuestionId !== "manual" && Boolean(selectedQuestion && categoricalTypes.has(selectedQuestion.type));
+
+  const numericDataset = useMemo(() => {
     if (selectedQuestionId === "manual") {
       return manualInput
         .split(",")
@@ -105,7 +134,7 @@ export function StudyCalculatorsTab({
     }
 
     const extracted: number[] = [];
-    responses.forEach((resp) => {
+    scopedResponses.forEach((resp) => {
       const ans = resp.answers.find((a) => a.questionId === selectedQuestionId);
       if (ans) {
         if (typeof ans.numberValue === "number" && Number.isFinite(ans.numberValue)) {
@@ -116,19 +145,50 @@ export function StudyCalculatorsTab({
       }
     });
     return extracted;
-  }, [selectedQuestionId, manualInput, responses]);
+  }, [selectedQuestionId, manualInput, scopedResponses]);
+
+  const categoricalDataset = useMemo(() => {
+    if (!isCategoricalSelection || !selectedQuestion) return [];
+    const extracted: string[] = [];
+    scopedResponses.forEach((response) => {
+      const answer = response.answers.find((a) => a.questionId === selectedQuestionId);
+      if (!answer) return;
+      if (Array.isArray(answer.selectedOptions) && answer.selectedOptions.length > 0) {
+        extracted.push(...answer.selectedOptions.map((value) => String(value)));
+        return;
+      }
+      if (answer.textValue) {
+        try {
+          const parsed = JSON.parse(answer.textValue);
+          if (Array.isArray(parsed)) extracted.push(...parsed.map((value) => String(value)));
+          else extracted.push(String(parsed));
+        } catch {
+          extracted.push(answer.textValue);
+        }
+      }
+    });
+    return extracted;
+  }, [isCategoricalSelection, selectedQuestion, scopedResponses, selectedQuestionId]);
+
+  const categoricalCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    categoricalDataset.forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
+    return Array.from(counts.entries())
+      .map(([value, count]) => ({ value, count }))
+      .sort((a, b) => b.count - a.count);
+  }, [categoricalDataset]);
 
   // Compute summary statistics
   const statsResults = useMemo(() => {
-    if (!dataset.length) return null;
+    if (!numericDataset.length) return null;
     try {
-      const meanRes = mean(dataset);
-      const medianRes = median(dataset);
-      const varRes = varianceAndSD(dataset);
-      const rangeRes = rangeAndIQR(dataset);
+      const meanRes = mean(numericDataset);
+      const medianRes = median(numericDataset);
+      const varRes = varianceAndSD(numericDataset);
+      const rangeRes = rangeAndIQR(numericDataset);
 
       return {
-        n: dataset.length,
+        n: numericDataset.length,
         mean: meanRes.value,
         median: medianRes.value,
         variance: varRes.variance.value,
@@ -139,7 +199,7 @@ export function StudyCalculatorsTab({
     } catch {
       return null;
     }
-  }, [dataset]);
+  }, [numericDataset]);
 
   // Handle saving calculated sample size as study target
   const handleApplyToStudy = async () => {
@@ -311,7 +371,10 @@ export function StudyCalculatorsTab({
                     min="0"
                     max="30"
                     value={nonResponseRate}
-                    onChange={(e) => setNonResponseRate(Math.max(0, Number(e.target.value)))}
+                    onChange={(e) => {
+                      const value = Number(e.target.value);
+                      setNonResponseRate(Number.isFinite(value) ? Math.min(30, Math.max(0, value)) : 0);
+                    }}
                     className="w-full rounded-lg border border-input bg-background p-2 text-xs"
                   />
                 </div>
@@ -411,14 +474,23 @@ export function StudyCalculatorsTab({
                   </CardDescription>
                 </div>
 
-                {/* Question selector */}
-                <div className="w-full sm:w-auto">
+                {/* Study data selectors */}
+                <div className="flex w-full flex-col gap-2 sm:w-auto sm:items-end">
+                  <select
+                    value={responseScope}
+                    onChange={(e) => setResponseScope(e.target.value as "ALL" | "SELF" | "FIELD_COLLECTED")}
+                    className="w-full rounded-lg border border-input bg-background p-2 text-xs font-medium sm:w-72"
+                  >
+                    <option value="ALL">All study responses</option>
+                    <option value="SELF">Participant responses (online/self)</option>
+                    <option value="FIELD_COLLECTED">Field-collected responses</option>
+                  </select>
                   <select
                     value={selectedQuestionId}
                     onChange={(e) => setSelectedQuestionId(e.target.value)}
                     className="w-full sm:w-72 rounded-lg border border-input bg-background p-2 text-xs font-medium"
                   >
-                    {numericQuestions.map((q) => (
+                    {selectableQuestions.map((q) => (
                       <option key={q.id} value={q.id}>
                         {q.text.length > 40 ? q.text.substring(0, 40) + "..." : q.text}
                       </option>
@@ -445,7 +517,32 @@ export function StudyCalculatorsTab({
                 </div>
               )}
 
-              {statsResults ? (
+              {isCategoricalSelection ? (
+                categoricalCounts.length > 0 ? (
+                  <div className="rounded-md border border-border">
+                    <div className="border-b border-border px-4 py-3">
+                      <p className="text-sm font-bold text-foreground">Frequency distribution</p>
+                      <p className="text-[11px] text-muted-foreground">
+                        {categoricalDataset.length} selected values from {scopedResponses.length} scoped responses
+                      </p>
+                    </div>
+                    <div className="divide-y divide-border">
+                      {categoricalCounts.map(({ value, count }) => (
+                        <div key={value} className="flex items-center justify-between gap-4 px-4 py-2.5 text-xs">
+                          <span className="min-w-0 break-words text-foreground">{value}</span>
+                          <span className="shrink-0 font-mono font-semibold">
+                            {count} ({((count / categoricalDataset.length) * 100).toFixed(1)}%)
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-8 text-center text-xs text-muted-foreground rounded-md border border-dashed">
+                    No categorical response values found for this selection and response scope.
+                  </div>
+                )
+              ) : statsResults ? (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {/* Mean */}
                   <div className="rounded-md border border-border bg-card p-4">

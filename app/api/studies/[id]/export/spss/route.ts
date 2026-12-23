@@ -64,6 +64,7 @@ export async function POST(
     const dataset = filterStudyDatasetColumns(rawDataset, exportRequest);
 
     const savFile = await buildSpssExport(dataset);
+    const exportedAt = new Date().toISOString();
     await logActivity({
       userId: auth.user.id,
       action: "STUDY_DATA_EXPORTED",
@@ -75,7 +76,7 @@ export async function POST(
         format: "SPSS",
         operationalizedVariableCount: exportRequest.operationalizedScores.length,
         ip: getClientIp(request),
-        timestamp: new Date().toISOString(),
+        timestamp: exportedAt,
       },
     });
 
@@ -85,6 +86,10 @@ export async function POST(
         "Content-Disposition": `attachment; filename="${studyExportSlug(dataset.title)}-cleaned.sav"`,
         "Content-Type": "application/x-spss-sav",
         "X-Content-Type-Options": "nosniff",
+        "X-Tinat-Export-Format": "SPSS",
+        "X-Tinat-Exported-At": exportedAt,
+        "X-Tinat-Study-Id": id,
+        "X-Tinat-Export-Rows": String(dataset.responseCount),
       },
     });
   } catch (error) {

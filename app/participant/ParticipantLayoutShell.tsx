@@ -33,6 +33,7 @@ export function ParticipantLayoutShell({ children, links, user }: ParticipantLay
         roleColor="participant"
       />
       <main
+        id="main-content"
         className={`min-h-0 min-w-0 flex-1 bg-muted/10 ${
           isSettings ? "overflow-hidden" : "overflow-y-auto [scrollbar-gutter:stable]"
         } flex flex-col`}

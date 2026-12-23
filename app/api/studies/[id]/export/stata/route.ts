@@ -47,6 +47,7 @@ async function handleStataExport(
     : rawDataset;
   const artifacts = await buildStataArtifacts(dataset);
 
+  const exportedAt = new Date().toISOString();
   await logActivity({
     userId: auth.user.id,
     action: "STUDY_DATA_EXPORTED",
@@ -58,7 +59,7 @@ async function handleStataExport(
       columnCount: dataset.columns.length,
       format: "STATA",
       ip: getClientIp(request),
-      timestamp: new Date().toISOString(),
+      timestamp: exportedAt,
     },
   });
 
@@ -84,6 +85,10 @@ async function handleStataExport(
       "Content-Disposition": `attachment; filename="${studyExportSlug(dataset.title)}-stata.zip"`,
       "Content-Type": "application/zip",
       "X-Content-Type-Options": "nosniff",
+      "X-Tinat-Export-Format": "STATA",
+      "X-Tinat-Exported-At": exportedAt,
+      "X-Tinat-Study-Id": id,
+      "X-Tinat-Export-Rows": String(dataset.responseCount),
     },
   });
 }

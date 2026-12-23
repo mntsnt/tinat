@@ -24,6 +24,7 @@ async function handleExcelExport(
 
   const { study, deidentified } = await loadDeidentifiedStudyExport(id, selection);
   const buffer = buildStudyExcelBuffer(study, deidentified);
+  const exportedAt = new Date().toISOString();
 
   await logActivity({
     userId: auth.user.id,
@@ -36,7 +37,7 @@ async function handleExcelExport(
       columnCount: deidentified.headers.length,
       format: "EXCEL",
       ip: getClientIp(request),
-      timestamp: new Date().toISOString(),
+      timestamp: exportedAt,
     },
   });
 
@@ -48,6 +49,10 @@ async function handleExcelExport(
       "Content-Type":
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "Content-Disposition": `attachment; filename="${filename}"`,
+      "X-Tinat-Export-Format": "EXCEL",
+      "X-Tinat-Exported-At": exportedAt,
+      "X-Tinat-Study-Id": study.id,
+      "X-Tinat-Export-Rows": String(study.responses.length),
     },
   });
 }

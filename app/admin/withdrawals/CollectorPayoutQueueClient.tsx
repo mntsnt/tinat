@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { Badge } from "@/app/components/ui/Badge";
 import { Button } from "@/app/components/ui/Button";
+import { EmptyState } from "@/app/components/ui/EmptyState";
+import { WalletCards } from "lucide-react";
 import { Card, CardContent } from "@/app/components/ui/Card";
 
 interface AdminCollectorRequest {
@@ -137,11 +139,11 @@ export function CollectorPayoutQueueClient() {
           Loading collector withdrawal requests...
         </div>
       ) : requests.length === 0 ? (
-        <Card className="border-dashed">
-          <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            No {statusFilter === "ALL" ? "" : statusFilter.toLowerCase()} collector Telebirr withdrawal requests.
-          </CardContent>
-        </Card>
+        <EmptyState
+          icon={WalletCards}
+          title="No withdrawal requests"
+          description={`No ${statusFilter === "ALL" ? "" : `${statusFilter.toLowerCase()} `}collector Telebirr withdrawal requests.`}
+        />
       ) : (
         <div className="space-y-3">
           {requests.map((item) => {

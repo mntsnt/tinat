@@ -24,6 +24,7 @@ async function handleCsvExport(
 
   const { study, deidentified } = await loadDeidentifiedStudyExport(id, selection);
   const csvContent = buildStudyCsvContent(study, deidentified);
+  const exportedAt = new Date().toISOString();
 
   await logActivity({
     userId: auth.user.id,
@@ -36,7 +37,7 @@ async function handleCsvExport(
       columnCount: deidentified.headers.length,
       format: "CSV",
       ip: getClientIp(request),
-      timestamp: new Date().toISOString(),
+      timestamp: exportedAt,
     },
   });
 
@@ -47,6 +48,10 @@ async function handleCsvExport(
       "Content-Disposition": `attachment; filename="${study.title
         .replace(/[^a-z0-9]/gi, "_")
         .toLowerCase()}_deidentified.csv"`,
+      "X-Tinat-Export-Format": "CSV",
+      "X-Tinat-Exported-At": exportedAt,
+      "X-Tinat-Study-Id": study.id,
+      "X-Tinat-Export-Rows": String(study.responses.length),
     },
   });
 }

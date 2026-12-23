@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import {
+  classifyNotificationCategory,
+  getNotificationPreferences,
+} from "@/lib/notificationPreferences";
 
 export async function GET() {
   try {
@@ -9,18 +13,24 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const [notifications, unreadCount] = await Promise.all([
+    const [notifications, preferences] = await Promise.all([
       prisma.notification.findMany({
         where: { userId: session.userId },
         orderBy: { createdAt: "desc" },
-        take: 30,
+        take: 150,
       }),
-      prisma.notification.count({
-        where: { userId: session.userId, isRead: false },
-      }),
+      getNotificationPreferences(session.userId),
     ]);
 
-    return NextResponse.json({ notifications, unreadCount });
+    const filteredNotifications = preferences.inAppEnabled
+      ? notifications.filter((notification) =>
+          preferences[classifyNotificationCategory(notification.title, notification.message)],
+        )
+      : [];
+    const visibleNotifications = filteredNotifications.slice(0, 30);
+    const unreadCount = visibleNotifications.filter((notification) => !notification.isRead).length;
+
+    return NextResponse.json({ notifications: visibleNotifications, unreadCount });
   } catch (error) {
     console.error("GET /api/notifications error:", error);
     return NextResponse.json({ error: "Failed to load notifications" }, { status: 500 });
@@ -35,9 +45,9 @@ export async function PATCH(req: Request) {
     }
 
     const body = await req.json().catch(() => ({}));
-    const { id, markAllAsRead } = body;
+    const { id, markAllRead, markAllAsRead } = body;
 
-    if (markAllAsRead) {
+    if (markAllRead === true || markAllAsRead === true) {
       await prisma.notification.updateMany({
         where: { userId: session.userId, isRead: false },
         data: { isRead: true },

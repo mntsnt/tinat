@@ -5,6 +5,8 @@ import { ClipboardList, CheckCircle, ChevronRight, Bell, ShieldCheck, Banknote, 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CollectorWithdrawalsPanel } from "@/app/collector/components/CollectorWithdrawalsPanel";
+import { PageHeader } from "@/app/components/ui/PageHeader";
+import { PageShell } from "@/app/components/ui/PageShell";
 
 export default function CollectorDashboardPage() {
   const router = useRouter();
@@ -80,16 +82,17 @@ export default function CollectorDashboardPage() {
   if (isLoading) return <div className="p-6 text-center text-muted-foreground">Loading Data Collection Dashboard...</div>;
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6">
-      <div className="mb-5">
-        <h1 className="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground">
-          <ClipboardList className="w-6 h-6 text-emerald-600" />
-          Field Data Collection
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Manage your field collection assignments and submit responses on behalf of participants.
-        </p>
-      </div>
+    <PageShell>
+      <PageHeader
+        eyebrow="Collector workspace"
+        title={
+          <span className="flex items-center gap-2">
+            <ClipboardList className="h-6 w-6 text-emerald-600" />
+            Field Data Collection
+          </span>
+        }
+        description="Manage your field collection assignments and submit responses on behalf of participants."
+      />
 
       {/* Field Collector ETB Wallet Deck */}
       <div className="mb-8 rounded-md border border-border bg-card p-5 md:p-6">
@@ -111,11 +114,11 @@ export default function CollectorDashboardPage() {
             </div>
           </div>
           <Link
-            href="/participant/wallet"
+            href="#withdrawals"
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition"
           >
             <Wallet className="w-4 h-4" />
-            <span>Open Wallet &amp; Payouts</span>
+            <span>Manage ETB Payouts</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -238,6 +241,6 @@ export default function CollectorDashboardPage() {
           )}
         </div>
       </div>
-    </div>
+    </PageShell>
   );
 }

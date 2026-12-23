@@ -12,8 +12,11 @@ import { StudyBanner } from "../../components/studies/StudyBanner";
 import { BecomeCollectorButton } from "../../components/studies/BecomeCollectorButton";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { getCompletedStudyLinksForUser } from "@/lib/identity/linkService";
+import { PageHeader } from "@/app/components/ui/PageHeader";
+import { PageShell } from "@/app/components/ui/PageShell";
 import type { Prisma } from "@/generated/prisma/client";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
+import { EmptyState } from "@/app/components/ui/EmptyState";
 
 export default async function StudyDiscoveryPage({
   searchParams,
@@ -112,26 +115,17 @@ export default async function StudyDiscoveryPage({
   );
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6">
-      {/* Header */}
-      <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-end justify-between">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <div className="p-1.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-              <Stethoscope className="w-4 h-4" />
-            </div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              Health Research Discovery
-            </span>
-          </div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">
-            Medical & Health Studies
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Contribute to academic investigations, clinical studies, and community health data collection.
-          </p>
-        </div>
-      </div>
+    <PageShell>
+      <PageHeader
+        eyebrow="Health research discovery"
+        title={
+          <span className="flex items-center gap-2">
+            <Stethoscope className="h-5 w-5 text-emerald-600" />
+            Medical &amp; Health Studies
+          </span>
+        }
+        description="Contribute to academic investigations, clinical studies, and community health data collection."
+      />
 
       {/* Study Type Tabs */}
       <div className="flex items-center gap-2 mb-6 border-b border-border pb-3 overflow-x-auto">
@@ -232,18 +226,16 @@ export default async function StudyDiscoveryPage({
 
       {/* Studies Listing */}
       {availableStudies.length === 0 ? (
-        <Card className="bg-muted/30 border-dashed border-2">
-          <CardContent className="flex flex-col items-center justify-center py-16 text-center">
-            <Stethoscope className="h-12 w-12 text-muted-foreground/40 mb-4" />
-            <h3 className="mb-2 text-xl font-semibold text-foreground">No studies found</h3>
-            <p className="text-muted-foreground max-w-sm text-sm">
-              We couldn&apos;t find any active health studies matching your search filters. Try clearing filters or exploring other health categories.
-            </p>
-            <ButtonLink href="/participant/studies" variant="outline" size="sm" className="mt-4">
+        <EmptyState
+          icon={Stethoscope}
+          title="No studies found"
+          description="We couldn't find any active health studies matching your search filters. Try clearing filters or exploring other health categories."
+          action={
+            <ButtonLink href="/participant/studies" variant="outline" size="sm">
               View All Studies
             </ButtonLink>
-          </CardContent>
-        </Card>
+          }
+        />
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {availableStudies.map((study) => {
@@ -428,6 +420,6 @@ export default async function StudyDiscoveryPage({
           {MEDICAL_DISCLAIMER}
         </div>
       </div>
-    </div>
+    </PageShell>
   );
 }

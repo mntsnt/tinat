@@ -10,6 +10,9 @@ import { StudyBanner } from "../../components/studies/StudyBanner";
 import { StudyDeleteButton } from "../../components/StudyDeleteButton";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
+import { PageHeader } from "@/app/components/ui/PageHeader";
+import { PageShell } from "@/app/components/ui/PageShell";
+import { EmptyState } from "@/app/components/ui/EmptyState";
 
 export default async function ResearcherStudiesPage() {
   const session = await getSession();
@@ -43,36 +46,31 @@ export default async function ResearcherStudiesPage() {
   }
 
   return (
-    <div className="w-full px-4 py-5 md:px-6 md:py-6">
-      <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">My studies</h1>
-          <p className="text-muted-foreground mt-1">Track response progress and open a study to manage it.</p>
-        </div>
-        {studies.length > 0 && (
+    <PageShell>
+      <PageHeader
+        eyebrow="Research workspace"
+        title="My studies"
+        description="Track response progress and open a study to manage it."
+        actions={studies.length > 0 ? (
           <ButtonLink href="/researcher/studies/new" className="gap-2">
             <FilePlus className="w-4 h-4" />
             Create study
           </ButtonLink>
-        )}
-      </div>
+        ) : undefined}
+      />
 
       {studies.length === 0 ? (
-        <Card className="border-dashed">
-          <CardContent className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="w-11 h-11 rounded-lg bg-primary/5 dark:bg-emerald-950/20 flex items-center justify-center mb-4">
-              <BookOpen className="w-7 h-7 text-primary" />
-            </div>
-            <h3 className="text-lg font-semibold text-foreground mb-1">Create your first study</h3>
-            <p className="text-sm text-muted-foreground mb-6 max-w-sm">
-              Set up a questionnaire and choose how to collect responses from one workspace.
-            </p>
+        <EmptyState
+          icon={BookOpen}
+          title="Create your first study"
+          description="Set up a questionnaire and choose how to collect responses from one workspace."
+          action={
             <ButtonLink href="/researcher/studies/new" className="gap-2">
               <FilePlus className="w-4 h-4" />
               Create study
             </ButtonLink>
-          </CardContent>
-        </Card>
+          }
+        />
       ) : (
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {studies.map((study) => (
@@ -142,6 +140,6 @@ export default async function ResearcherStudiesPage() {
           ))}
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }

@@ -158,9 +158,10 @@ export async function PATCH(
     }
     if (body.estimatedMinutes !== undefined) {
       const minutes = Number(body.estimatedMinutes);
-      if (!isNaN(minutes) && minutes > 0) {
-        updateData.estimatedMinutes = minutes;
+      if (!Number.isInteger(minutes) || minutes < 1 || minutes > 120) {
+        return jsonError("Estimated time must be a whole number between 1 and 120 minutes", 400);
       }
+      updateData.estimatedMinutes = minutes;
     }
     if (body.participantTarget !== undefined) {
       const target = Number(body.participantTarget);

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
   Check,
@@ -56,6 +56,7 @@ function getNotificationIcon(title: string) {
 
 export function DashboardNotificationBell() {
   const router = useRouter();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -230,16 +231,32 @@ export function DashboardNotificationBell() {
                   </span>
                 )}
               </div>
-              {unreadCount > 0 && (
+              <div className="flex items-center gap-3">
+                {unreadCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={markAllAsRead}
+                    disabled={loading}
+                    className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
+                  >
+                    <Check className="w-3 h-3" /> Mark all read
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={markAllAsRead}
-                  disabled={loading}
-                  className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
+                  onClick={() => {
+                    const roleRoot =
+                      pathname.startsWith("/admin") ? "/admin" :
+                      pathname.startsWith("/researcher") ? "/researcher" :
+                      pathname.startsWith("/collector") ? "/collector" : "/participant";
+                    setIsOpen(false);
+                    router.push(`${roleRoot}/notifications`);
+                  }}
+                  className="text-[11px] font-medium text-muted-foreground hover:text-foreground"
                 >
-                  <Check className="w-3 h-3" /> Mark all read
+                  View all
                 </button>
-              )}
+              </div>
             </div>
 
             {/* List */}
