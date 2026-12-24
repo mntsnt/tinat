@@ -18,6 +18,179 @@ import {
   X,
 } from "lucide-react";
 
+type PracticeDataset = {
+  title: string;
+  description: string;
+  columns: string[];
+  rows: Array<Array<string | number | null>>;
+  tasks: string[];
+  approach: string;
+};
+
+const practiceLibrary: Record<string, PracticeDataset> = {
+  question: {
+    title: "Clinic blood-pressure study",
+    description: "Synthetic records for planning a research question. No real participants.",
+    columns: ["Participant", "Exposure", "Comparator", "Systolic BP"],
+    rows: [["P01", "Smoker", "Non-smoker", 142], ["P02", "Smoker", "Non-smoker", 136], ["P03", "Non-smoker", "Smoker", 128], ["P04", "Non-smoker", "Smoker", 124]],
+    tasks: ["Identify the population, exposure, comparator and outcome.", "Write PICO in one sentence.", "Name one primary outcome and one possible secondary outcome."],
+    approach: "Population: adult clinic patients. Exposure/comparator: tobacco exposure versus no exposure. Outcome: systolic blood pressure. Primary question: is tobacco exposure associated with systolic BP? Secondary: explore age or diastolic BP only if planned.",
+  },
+  variables: {
+    title: "Variable classification",
+    description: "Practice distinguishing role and measurement level.",
+    columns: ["Record", "District code", "Education", "Visits", "Systolic BP"],
+    rows: [["R01", 1, "Secondary", 2, 118], ["R02", 2, "Primary", 4, 132], ["R03", 3, "Tertiary", 1, 126], ["R04", 1, "Secondary", null, 141]],
+    tasks: ["Classify district code, education, visits and blood pressure.", "Identify each variable's possible role.", "Explain why a numeric-looking district code may be nominal."],
+    approach: "District code: nominal identifier. Education: ordinal. Visits: discrete count numeric. Systolic BP: continuous numeric. District numbers should not be averaged unless the code itself is scientifically meaningful.",
+  },
+  "data-quality": {
+    title: "Response-quality audit",
+    description: "Find structural issues in a tiny synthetic response extract.",
+    columns: ["Response", "Age", "Required value", "Status", "Unit"],
+    rows: [["A1", 34, "Yes", "Complete", "kg"], ["A1", 34, "Yes", "Complete", "kg"], ["A2", 201, "Yes", "Complete", "kg"], ["A3", 29, null, "Incomplete", "kg"]],
+    tasks: ["Find duplicate records.", "Identify implausible or missing values.", "Draft one exclusion/audit rule for each issue."],
+    approach: "A1 appears duplicated and should be investigated—not silently deleted. Age 201 is implausible and needs validation. A3's required value is missing and should be recorded as incomplete rather than converted to zero.",
+  },
+  missing: {
+    title: "Missingness and denominators",
+    description: "Compare raw and complete-case counts.",
+    columns: ["Participant", "Exposure", "Outcome", "Age", "Complete?"],
+    rows: [["M01", "Yes", 12, 42, "Yes"], ["M02", "No", null, 51, "No"], ["M03", "Yes", 15, null, "No"], ["M04", "No", 11, 38, "Yes"], ["M05", "No", 13, null, "No"]],
+    tasks: ["Calculate raw n and complete-case n.", "State why an outcome or age missingness count matters.", "Describe one possible MAR mechanism."],
+    approach: "Raw n is 5. Complete cases with both outcome and age are M01 and M04 (n=2). Missingness may be related to age, response burden or another observed variable; investigate patterns rather than assuming MCAR.",
+  },
+  cleaning: {
+    title: "Recoding and bins",
+    description: "Practice documenting derived variables.",
+    columns: ["Participant", "Age", "Age band", "Smoking code", "Smoking label"],
+    rows: [["C01", 23, "", 1, ""], ["C02", 47, "", 0, ""], ["C03", 66, "", 1, ""], ["C04", 39, "", 2, ""]],
+    tasks: ["Propose age bands and document boundaries.", "Map code 1/0/2 to labels if a codebook is provided.", "Explain what is lost by grouping age."],
+    approach: "Example bands: 18–39, 40–59, 60+. Code labels require a codebook; do not invent 2's meaning. Age grouping discards within-band differences and boundary detail; preserve source age.",
+  },
+  describe: {
+    title: "Small numeric and categorical extract",
+    description: "Choose summaries for the sample.",
+    columns: ["Participant", "Group", "Score", "Completed"],
+    rows: [["D01", "A", 4, "Yes"], ["D02", "A", 5, "Yes"], ["D03", "A", 31, "No"], ["D04", "B", 6, "Yes"], ["D05", "B", 7, "Yes"]],
+    tasks: ["Choose a categorical summary for completion.", "Choose a summary for score and justify it.", "Suggest a denominator for each summary."],
+    approach: "Completion is 3/5 (60%) or 3 Yes, 2 No if missing status means not complete. Scores include 31; median/IQR are more robust than mean/SD for this tiny skewed extract. Report n and missing where applicable.",
+  },
+  visualization: {
+    title: "Chart-choice exercise",
+    description: "Match displays to questions.",
+    columns: ["Week", "Clinic", "Visits", "Satisfaction"],
+    rows: [["1", "North", 18, 72], ["2", "North", 22, 75], ["1", "South", 15, 68], ["2", "South", 19, 71]],
+    tasks: ["Choose a plot for visits over weeks.", "Choose a plot for satisfaction by clinic.", "Identify one scaling mistake to avoid."],
+    approach: "Use a line plot for visits over ordered weeks, with clinic as separate series. Use a dot or bar summary for clinic satisfaction; keep comparable scales and show uncertainty if available.",
+  },
+  association: {
+    title: "2 × 2 exposure outcome table",
+    description: "A synthetic contingency-table exercise.",
+    columns: ["Exposure", "Outcome yes", "Outcome no", "Total"],
+    rows: [["Exposed", 18, 12, 30], ["Not exposed", 9, 21, 30]],
+    tasks: ["Calculate row proportions.", "State the association question.", "List assumptions or small-cell concerns."],
+    approach: "Exposed outcome proportion: 18/30=60%; not exposed: 9/30=30%. This suggests association in the sample. Check independence, expected counts and study design before selecting chi-square or exact methods.",
+  },
+  regression: {
+    title: "Numeric outcome model",
+    description: "Practice interpreting model variables.",
+    columns: ["Participant", "Outcome", "Age", "Exposure", "Clinic"],
+    rows: [["R01", 118, 25, "No", "A"], ["R02", 126, 34, "Yes", "A"], ["R03", 135, 48, "Yes", "B"], ["R04", 142, 61, "No", "B"]],
+    tasks: ["Identify outcome and candidate predictors.", "Name one possible confounder.", "Write how to interpret an exposure coefficient after adjustment."],
+    approach: "Outcome is the numeric value; age, exposure and clinic are candidates. Age could confound. A linear exposure coefficient is the adjusted mean difference versus reference, conditional on included variables—not proof of causation.",
+  },
+  inference: {
+    title: "Estimate and uncertainty",
+    description: "Interpret a synthetic result.",
+    columns: ["Comparison", "Estimate", "95% CI", "P-value"],
+    rows: [["Exposed - unexposed mean", 4.2, "[-0.4, 8.8]", 0.07], ["Model A vs B", 1.3, "[0.2, 2.4]", 0.021]],
+    tasks: ["Interpret the interval containing zero.", "Explain what the p-value does—and does not—show.", "Identify the more precise estimate."],
+    approach: "The first interval includes zero and magnitude remains uncertain. It does not prove no effect. The second interval excludes zero in this synthetic scale and is more compatible with a non-zero effect, but context and assumptions matter.",
+  },
+  studio: {
+    title: "Analysis Studio filter audit",
+    description: "Practice documenting an included cohort.",
+    columns: ["Record", "Age", "Required complete", "Clinic", "Include?"],
+    rows: [["S01", 22, "Yes", "A", "Yes"], ["S02", 17, "Yes", "A", "No"], ["S03", 45, "No", "B", "No"], ["S04", 38, "Yes", "B", "Yes"]],
+    tasks: ["Apply: age ≥18 and required complete.", "Report raw and filtered counts.", "List what should be logged before export."],
+    approach: "Raw n=4; filter yields S01 and S04 (n=2). Log the filter expression, raw/filtered counts, exclusion reasons and variable settings. Check whether clinic strata are too small.",
+  },
+  report: {
+    title: "Responsible result statement",
+    description: "Rewrite claims using the synthetic evidence.",
+    columns: ["Finding", "Estimate", "Interval", "Design"],
+    rows: [["Exposure association", "Adjusted OR 1.8", "[1.1, 2.9]", "Cross-sectional"], ["Age association", "1.2/10 years", "[0.9, 1.5]", "Cross-sectional"]],
+    tasks: ["Draft one cautious association statement.", "Separate description, inference and interpretation.", "Name at least two limitations or alternative explanations."],
+    approach: "Example: 'In this cross-sectional sample, exposure was associated with higher adjusted odds after the specified adjustment; findings require replication and cannot establish causation.' Consider confounding, selection and measurement.",
+  },
+};
+
+function PracticeLab({ lessonId }: { lessonId: string }) {
+  const [showApproach, setShowApproach] = useState(false);
+  const practice = practiceLibrary[lessonId];
+  if (!practice) return null;
+
+  return (
+    <section className="border-t border-border py-8">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Practice lab</p>
+          <h2 className="mt-2 text-lg font-bold text-foreground">{practice.title}</h2>
+          <p className="mt-1 text-xs text-muted-foreground">{practice.description}</p>
+        </div>
+        <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[10px] text-muted-foreground">Synthetic</span>
+      </div>
+
+      <div className="mt-5 overflow-x-auto rounded-xl border border-border">
+        <table className="w-full min-w-[560px] border-collapse text-left text-xs">
+          <thead>
+            <tr className="bg-muted/60">
+              {practice.columns.map((column) => (
+                <th key={column} className="border-b border-border px-3 py-2.5 font-bold text-foreground">{column}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {practice.rows.map((row, rowIndex) => (
+              <tr key={rowIndex} className="border-b border-border last:border-b-0">
+                {row.map((value, columnIndex) => (
+                  <td key={columnIndex} className="px-3 py-2.5 text-muted-foreground">{value === null ? "Missing" : value}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(220px,.8fr)]">
+        <div>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">Try it</h3>
+          <ol className="mt-3 space-y-2">
+            {practice.tasks.map((task, index) => (
+              <li key={task} className="flex gap-2 text-sm leading-6 text-muted-foreground">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-muted text-[10px] font-bold text-foreground">{index + 1}</span>
+                {task}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="rounded-xl border border-border bg-muted/20 p-4">
+          <p className="text-xs leading-5 text-muted-foreground">Use the table as a teaching dataset. Your result will not be submitted or saved.</p>
+          <button type="button" onClick={() => setShowApproach((value) => !value)} aria-expanded={showApproach} className="mt-3 rounded-lg border border-border bg-card px-3 py-2 text-xs font-bold text-foreground">
+            {showApproach ? "Hide worked approach" : "Reveal worked approach"}
+          </button>
+        </div>
+      </div>
+      {showApproach && (
+        <div className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] p-4 text-sm leading-6 text-foreground/85">
+          <span className="font-bold text-emerald-700 dark:text-emerald-400">Worked approach: </span>{practice.approach}
+        </div>
+      )}
+    </section>
+  );
+}
+
 type LessonSection = {
   heading: string;
   text: string;
@@ -436,6 +609,8 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
                 ))}
               </dl>
             </section>
+
+            <PracticeLab key={lesson.id} lessonId={lesson.id} />
 
             <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
               <div className="flex items-center gap-2">
