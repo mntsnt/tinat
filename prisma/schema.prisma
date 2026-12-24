@@ -191,6 +191,8 @@ model Study {
   ethicsExemptionReason         String?
   ethicsExemptedByAdminId       String?
   ethicsExemptedAt              DateTime?
+  formSchema                    Json?
+  formRevision                  Int                            @default(1)
   populationDescription         String?
   recruitmentMethod             String?
   containsSensitiveTopics       Boolean                        @default(false)
@@ -361,6 +363,12 @@ model Question {
   studyId                  String
   text                     String
   type                     QuestionType
+  relevant                 String?
+  constraint               Json?
+  constraintMessage        Json?
+  parentQuestionId         String?
+  parentQuestion           Question?             @relation("QuestionRepeatChildren", fields: [parentQuestionId], references: [id], onDelete: Cascade)
+  childQuestions           Question[]            @relation("QuestionRepeatChildren")
   imageUrl                 String?               @db.Text
   imageAspect              String                @default("4:3")
   required                 Boolean               @default(true)
@@ -452,26 +460,35 @@ model DataSubjectRequest {
 }
 
 model Response {
-  id                  String             @id @default(cuid())
+  id                  String                 @id @default(cuid())
   studyId             String
-  respondentCode      String             @unique
-  submissionKey       String?            @unique
-  submittedAt         DateTime           @default(now())
-  collectionMethod    CollectionMethod   @default(SELF)
+  respondentCode      String                 @unique
+  submissionKey       String?                @unique
+  submissionUuid      String?                @unique
+  reviewStatus        SubmissionReviewStatus @default(PENDING)
+  reviewNotes         String?                @db.Text
+  startedAt           DateTime?
+  completedAt         DateTime?
+  durationSeconds     Int?
+  deviceMetadata      Json?
+  submittedAt         DateTime               @default(now())
+  collectionMethod    CollectionMethod       @default(SELF)
   collectorId         String?
   collectionSessionId String?
   ipHash              String?
   deviceFingerprint   String?
-  language            String             @default("en")
+  language            String                 @default("en")
   answers             Answer[]
-  session             CollectionSession? @relation("SessionResponses", fields: [collectionSessionId], references: [id])
-  collector           User?              @relation("CollectedResponses", fields: [collectorId], references: [id])
-  study               Study              @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  session             CollectionSession?     @relation("SessionResponses", fields: [collectionSessionId], references: [id])
+  collector           User?                  @relation("CollectedResponses", fields: [collectorId], references: [id])
+  study               Study                  @relation(fields: [studyId], references: [id], onDelete: Cascade)
 
   @@unique([studyId, respondentCode])
   @@index([studyId])
   @@index([collectorId])
   @@index([collectionSessionId])
+  @@index([studyId, reviewStatus])
+  @@index([reviewStatus, submittedAt])
 }
 
 model Answer {
@@ -1296,6 +1313,16 @@ enum UserRole {
   RESEARCHER
   ADMIN
   DATA_COLLECTOR
+  ENUMERATOR
+  FIELD_SUPERVISOR
+  ANALYST
+}
+
+enum SubmissionReviewStatus {
+  PENDING
+  APPROVED
+  FLAGGED
+  REJECTED
 }
 
 enum StudyStatus {
@@ -1340,6 +1367,11 @@ enum QuestionType {
   MULTIPLE_CHOICE_GRID
   CHECKBOX_GRID
   TIME
+  GEOPOINT
+  CASCADING_SELECT
+  REPEAT_GROUP
+  BEGIN_GROUP
+  NOTE
 }
 
 enum StudyFundingType {
@@ -1424,6 +1456,9 @@ enum ProjectRole {
   DATA_ANALYST
   RESEARCH_ASSISTANT
   ADVISOR_VIEWER
+  ENUMERATOR
+  FIELD_SUPERVISOR
+  ANALYST
 }
 
 enum ProjectTaskStatus {

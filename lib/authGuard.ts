@@ -180,6 +180,9 @@ const PROJECT_ROLE_RANKS: Record<ProjectRole, number> = {
   DATA_ANALYST: 2,
   RESEARCH_ASSISTANT: 1,
   ADVISOR_VIEWER: 0,
+  ENUMERATOR: 1,
+  FIELD_SUPERVISOR: 3,
+  ANALYST: 2,
 };
 
 export interface ProjectAuthExtra {

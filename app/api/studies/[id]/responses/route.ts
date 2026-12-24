@@ -13,12 +13,20 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     if (!auth.ok) return auth.response;
     const user = auth.user;
 
-    const { collectionMethod, answers, collectionSessionId, language, submissionKey, formRevision } = await req.json();
+    const { collectionMethod, answers, collectionSessionId, language, submissionKey, submissionUuid, formRevision, startedAt, completedAt, durationSeconds, deviceMetadata } = await req.json();
     const responseLanguage = typeof language === "string" ? language.slice(0, 10) : "en";
 
     if (collectionMethod === "FIELD_COLLECTED") {
       if (!Array.isArray(answers)) {
         return NextResponse.json({ error: "Invalid answers payload." }, { status: 400 });
+      }
+      if (typeof submissionUuid === "string" && submissionUuid.trim()) {
+        const existingUuid = await prisma.response.findUnique({
+          where: { submissionUuid: submissionUuid.trim() },
+        });
+        if (existingUuid) {
+          return NextResponse.json({ success: true, response: existingUuid, duplicate: true });
+        }
       }
       if (typeof submissionKey === "string" && submissionKey.trim()) {
         const existing = await prisma.response.findUnique({
@@ -156,6 +164,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
               language: responseLanguage,
               collectionMethod: "FIELD_COLLECTED",
               submissionKey: typeof submissionKey === "string" && submissionKey.trim() ? submissionKey.trim() : undefined,
+              submissionUuid: typeof submissionUuid === "string" && submissionUuid.trim() ? submissionUuid.trim() : undefined,
+              startedAt: typeof startedAt === "string" && !Number.isNaN(new Date(startedAt).getTime()) ? new Date(startedAt) : undefined,
+              completedAt: typeof completedAt === "string" && !Number.isNaN(new Date(completedAt).getTime()) ? new Date(completedAt) : undefined,
+              durationSeconds: typeof durationSeconds === "number" && durationSeconds >= 0 ? Math.floor(durationSeconds) : undefined,
+              deviceMetadata: deviceMetadata && typeof deviceMetadata === "object" ? deviceMetadata : undefined,
               collectorId: user.id,
               collectionSessionId: collectionSessionId || undefined,
               answers: {

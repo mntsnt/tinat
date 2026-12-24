@@ -78,11 +78,20 @@ export async function POST(request: Request, { params }: RouteContext) {
         if (!verifiedFunding) throw new Error("COLLECTOR_FUNDING_NOT_VERIFIED");
       }
 
+      const approvedResponseCount = await tx.response.count({
+        where: { studyId, collectorId: collectorUserId, reviewStatus: "APPROVED" },
+      });
+      const collectorResponseCount = await tx.response.count({
+        where: { studyId, collectorId: collectorUserId },
+      });
+      if (approvedResponseCount === 0) throw new Error("NO_APPROVED_SUBMISSIONS");
+      if (study.collectorPayType === "FIXED" && approvedResponseCount !== collectorResponseCount) {
+        throw new Error("FIXED_PAYOUT_HAS_UNAPPROVED_SUBMISSIONS");
+      }
       const amountDueCents = study.collectorPayType === "FIXED"
         ? study.collectorPayRateCents
         : study.collectorPayType === "PER_RESPONSE"
-          ? (await tx.response.count({ where: { studyId, collectorId: collectorUserId } })) *
-            study.collectorPayRateCents
+          ? approvedResponseCount * study.collectorPayRateCents
           : 0;
       const payouts = await tx.collectorPayout.aggregate({
         where: { studyId, collectorUserId },
@@ -128,6 +137,12 @@ export async function POST(request: Request, { params }: RouteContext) {
     }
     if (error instanceof Error && error.message === "PAYOUT_EXCEEDS_AMOUNT_DUE") {
       return NextResponse.json({ error: "Payout exceeds the amount currently due to this collector." }, { status: 400 });
+    }
+    if (error instanceof Error && error.message === "NO_APPROVED_SUBMISSIONS") {
+      return NextResponse.json({ error: "At least one submission must be approved before payout can be recorded." }, { status: 400 });
+    }
+    if (error instanceof Error && error.message === "FIXED_PAYOUT_HAS_UNAPPROVED_SUBMISSIONS") {
+      return NextResponse.json({ error: "All collector submissions must be approved before fixed payout." }, { status: 400 });
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
       return NextResponse.json({ error: "This external payment reference has already been recorded." }, { status: 409 });
