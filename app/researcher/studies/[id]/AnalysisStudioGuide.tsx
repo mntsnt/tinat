@@ -534,7 +534,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
 
   return (
     <main className="h-full min-h-0 bg-muted/10">
-      <div className="grid h-full min-h-0 lg:grid-cols-[280px_minmax(0,1fr)]">
+      <div className="grid h-full min-h-0 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)]">
         <aside className="hidden h-full min-h-0 border-r border-border bg-card lg:block">
           {lessonPicker}
         </aside>
@@ -559,7 +559,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
             <Link href={`/researcher/studies/${studyId}?view=visualizations`} className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Studio</Link>
           </div>
 
-          <article className="mx-auto max-w-[980px] px-5 py-8 sm:px-8 sm:py-10">
+          <article className="mx-auto max-w-[1100px] px-5 py-8 sm:px-8 sm:py-10 xl:px-12">
             <header className="border-b border-border pb-7">
               <div className="flex items-center justify-between gap-4">
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">{lesson.module} · {lesson.eyebrow}</p>

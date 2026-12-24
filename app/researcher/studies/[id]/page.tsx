@@ -174,6 +174,11 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
               />
             </div>
           </main>
+        ) : activeView === "analysis-guide" ? (
+          /* ── Fixed-Viewport Analysis Studio Guide ── */
+          <main className="flex-1 min-h-0 overflow-hidden bg-muted/10">
+            <AnalysisStudioGuide studyId={study.id} />
+          </main>
         ) : (
           /* ── Scrollable Main Content for Standard Views ── */
           <main className="flex-1 min-h-0 overflow-y-auto [scrollbar-gutter:stable] bg-muted/10 px-4 sm:px-6 lg:px-8 xl:px-10 py-6 pb-20">
@@ -481,11 +486,6 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
             </Card>
           )}
         </div>
-      )}
-
-      {/* ── View: Analysis Studio Learning Guide ── */}
-      {activeView === "analysis-guide" && (
-        <AnalysisStudioGuide studyId={study.id} />
       )}
 
       {/* ── View: Integrated Study Calculators ── */}
