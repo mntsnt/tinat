@@ -213,7 +213,7 @@ export default async function Home() {
                         </p>
                         <StudyDescription
                           content={featuredStudy.objective || featuredStudy.description || "Healthcare research study collecting participant responses on Tinat."}
-                          className="mt-2 max-h-10 overflow-hidden text-xs text-muted-foreground"
+                          className="mt-2 line-clamp-2 text-xs text-muted-foreground"
                         />
                       </div>
 

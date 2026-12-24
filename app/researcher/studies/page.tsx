@@ -106,7 +106,7 @@ export default async function ResearcherStudiesPage() {
               <CardContent className="flex-1 pb-3">
                 <StudyDescription
                   content={study.description || "No description provided."}
-                  className="mb-4 max-h-10 overflow-hidden text-xs text-muted-foreground"
+                  className="mb-4 line-clamp-2 text-xs text-muted-foreground"
                 />
                 <div className="flex items-center justify-between gap-3 text-xs">
                   <span className="text-muted-foreground">{study._count.questions} questions</span>

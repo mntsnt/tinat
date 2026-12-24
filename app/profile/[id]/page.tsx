@@ -266,7 +266,7 @@ export default async function ProfilePage({
                       <h3 className="font-semibold leading-snug text-foreground">{study.title}</h3>
                       <StudyDescription
                         content={study.objective || study.description || "A health research study on Tinat."}
-                        className="max-h-14 overflow-hidden text-sm text-muted-foreground"
+                        className="line-clamp-3 text-sm text-muted-foreground"
                       />
                       <div className="flex items-center justify-between border-t border-border pt-3 text-xs text-muted-foreground">
                         <span className="inline-flex items-center gap-1.5">

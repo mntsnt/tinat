@@ -2709,7 +2709,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
                     <StudyDescription
                       content={ls.study.description || "Tinat participant data collection study"}
-                      className="mb-4 max-h-10 overflow-hidden text-sm text-muted-foreground"
+                      className="mb-4 line-clamp-2 text-sm text-muted-foreground"
                     />
 
                     <div className="grid grid-cols-2 gap-3 p-3 rounded-md bg-muted/40 text-center mb-3">

@@ -328,13 +328,13 @@ export default async function StudyDiscoveryPage({
                     <div className="rounded-md bg-muted/40 p-2.5">
                       <StudyDescription
                         content={`"${study.objective}"`}
-                        className="max-h-14 overflow-hidden text-xs italic text-foreground/80"
+                        className="line-clamp-3 text-xs italic text-foreground/80"
                       />
                     </div>
                   ) : (
                     <StudyDescription
                       content={study.description || "No description provided."}
-                      className="max-h-14 overflow-hidden text-xs text-muted-foreground"
+                      className="line-clamp-3 text-xs text-muted-foreground"
                     />
                   )}
 

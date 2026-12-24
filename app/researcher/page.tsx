@@ -125,7 +125,7 @@ export default async function ResearcherDashboard() {
                 <CardContent className="flex-1 space-y-3 pb-3">
                   <StudyDescription
                     content={study.description || "No description added."}
-                    className="max-h-10 overflow-hidden text-xs text-muted-foreground"
+                    className="line-clamp-2 text-xs text-muted-foreground"
                   />
                   <div className="flex items-center justify-between gap-3 text-xs">
                     <span className="text-muted-foreground">Responses</span>

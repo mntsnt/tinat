@@ -164,7 +164,7 @@ export default async function ParticipantDashboard() {
                 <CardContent className="pb-3">
                   <StudyDescription
                     content={study.description || "No description provided."}
-                    className="max-h-10 overflow-hidden text-xs text-muted-foreground"
+                    className="line-clamp-2 text-xs text-muted-foreground"
                   />
                 </CardContent>
                 <CardFooter className="pt-0">
