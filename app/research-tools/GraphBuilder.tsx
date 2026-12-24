@@ -153,6 +153,7 @@ export function GraphBuilder({
   const [d3Downloading, setD3Downloading] = useState(false);
   const d3SvgRef = useRef<SVGSVGElement | null>(null);
   const [editingRawCsv, setEditingRawCsv] = useState(false);
+  const [columnsExpanded, setColumnsExpanded] = useState(false);
   const initialLoadedRef = useRef(false);
 
   const fullTable = useMemo(() => parseCsvTable(csvText), [csvText]);
@@ -537,7 +538,7 @@ export function GraphBuilder({
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-[1800px] flex-1 flex-col gap-3 px-4 py-3 md:px-5 md:py-4 lg:h-full lg:min-h-0 lg:overflow-hidden">
+    <div className="mx-auto flex w-full max-w-[1800px] flex-1 flex-col gap-2.5 px-4 py-2 md:px-5 lg:h-full lg:min-h-0 lg:overflow-hidden">
       {/* Compact Window-Fixed Workbench Header */}
       <header className="shrink-0 flex flex-col gap-2.5 border-b border-border pb-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
@@ -789,44 +790,58 @@ export function GraphBuilder({
 
         {/* Column Selection Strip */}
         {fullTable.headers.length > 0 && (
-          <div className="flex max-h-14 flex-wrap items-center gap-1.5 overflow-y-auto border-t border-border/70 pt-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
-              Columns ({selectedColumns.length}/{fullTable.headers.length}):
-            </span>
-            {fullTable.headers.map((header) => {
-              const included = selectedColumnSet.has(header);
-              return (
+          <>
+            <div className="flex items-center justify-between border-t border-border/70 pt-2">
+              <button
+                type="button"
+                aria-expanded={columnsExpanded}
+                onClick={() => setColumnsExpanded((expanded) => !expanded)}
+                className="text-[11px] font-medium text-muted-foreground hover:text-foreground"
+              >
+                {columnsExpanded ? "Hide columns" : `Show columns (${selectedColumns.length}/${fullTable.headers.length})`}
+              </button>
+            </div>
+            {columnsExpanded && (
+              <div className="flex max-h-20 flex-wrap items-center gap-1.5 overflow-y-auto border-t border-border/70 pt-2">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+                  Columns ({selectedColumns.length}/{fullTable.headers.length}):
+                </span>
+                {fullTable.headers.map((header) => {
+                  const included = selectedColumnSet.has(header);
+                  return (
+                    <button
+                      key={header}
+                      type="button"
+                      aria-pressed={included}
+                      onClick={() => togglePlotColumn(header)}
+                      className={`inline-flex items-center gap-1 rounded-xs border px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                        included
+                          ? "border-emerald-600/40 bg-emerald-600/10 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300"
+                          : "border-border bg-background text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {included && <Check className="h-3 w-3 shrink-0" />}
+                      <span>{header}</span>
+                    </button>
+                  );
+                })}
                 <button
-                  key={header}
                   type="button"
-                  aria-pressed={included}
-                  onClick={() => togglePlotColumn(header)}
-                  className={`inline-flex items-center gap-1 rounded-xs border px-2 py-0.5 font-mono text-[11px] transition-colors ${
-                    included
-                      ? "border-emerald-600/40 bg-emerald-600/10 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300"
-                      : "border-border bg-background text-muted-foreground hover:text-foreground"
-                  }`}
+                  onClick={selectAllPlotColumns}
+                  className="ml-1 text-[11px] font-medium text-emerald-700 hover:underline dark:text-emerald-400"
                 >
-                  {included && <Check className="h-3 w-3 shrink-0" />}
-                  <span>{header}</span>
+                  All
                 </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={selectAllPlotColumns}
-              className="ml-1 text-[11px] font-medium text-emerald-700 hover:underline dark:text-emerald-400"
-            >
-              All
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedColumns([])}
-              className="text-[11px] text-muted-foreground hover:text-foreground hover:underline"
-            >
-              Clear
-            </button>
-          </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedColumns([])}
+                  className="text-[11px] text-muted-foreground hover:text-foreground hover:underline"
+                >
+                  Clear
+                </button>
+              </div>
+            )}
+          </>
         )}
       </section>
 
