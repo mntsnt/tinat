@@ -537,7 +537,7 @@ export function GraphBuilder({
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-3 px-4 py-3 md:px-5 md:py-4 lg:h-full lg:min-h-0 lg:overflow-hidden">
+    <div className="mx-auto flex w-full max-w-[1800px] flex-1 flex-col gap-3 px-4 py-3 md:px-5 md:py-4 lg:h-full lg:min-h-0 lg:overflow-hidden">
       {/* Compact Window-Fixed Workbench Header */}
       <header className="shrink-0 flex flex-col gap-2.5 border-b border-border pb-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
@@ -849,7 +849,7 @@ export function GraphBuilder({
       {/* Split Fixed-Viewport Workbench */}
       <div className="grid flex-1 gap-3 lg:min-h-0 lg:grid-cols-12 lg:overflow-hidden">
         {/* Left: Unified Data / Script Card */}
-        <section className="flex flex-col overflow-hidden rounded-md border border-border bg-card lg:col-span-6 lg:h-full lg:min-h-0">
+        <section className="flex flex-col overflow-hidden rounded-md border border-border bg-card lg:col-span-5 lg:h-full lg:min-h-0">
           <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
             <div className="flex items-center gap-1">
               <button
@@ -1126,7 +1126,7 @@ export function GraphBuilder({
         </section>
 
         {/* Right: Interactive D3 or Python Chart Preview & Diagnostics */}
-        <section className="flex flex-col gap-3 lg:col-span-6 lg:h-full lg:min-h-0 lg:overflow-hidden">
+        <section className="flex flex-col gap-3 lg:col-span-7 lg:h-full lg:min-h-0 lg:overflow-hidden">
           <div className="flex flex-1 min-h-0 flex-col overflow-hidden rounded-md border border-border bg-card">
             <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
               <div className="flex items-center gap-2">
