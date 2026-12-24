@@ -32,7 +32,8 @@ function formatNum(n: number): string {
 export async function downloadD3SvgElement(
   svgEl: SVGSVGElement | null,
   fileNameBase: string,
-  format: "svg" | "png"
+  format: "svg" | "png",
+  exportScale = 3
 ): Promise<void> {
   if (!svgEl) return;
   const clone = svgEl.cloneNode(true) as SVGSVGElement;
@@ -58,7 +59,7 @@ export async function downloadD3SvgElement(
 
   const width = Number(svgEl.getAttribute("data-export-width")) || 760;
   const height = Number(svgEl.getAttribute("data-export-height")) || 440;
-  const scale = 3; // ~288 DPI publication crispness
+  const scale = Math.max(1, Math.min(3, exportScale));
 
   const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
   const svgUrl = URL.createObjectURL(svgBlob);
@@ -110,6 +111,7 @@ export function D3FigureCanvas({
   customXLabel,
   customYLabel,
   svgRef,
+  onFix,
 }: {
   figure: D3PreparedFigure;
   paletteId: D3PaletteId;
@@ -117,6 +119,7 @@ export function D3FigureCanvas({
   customXLabel?: string;
   customYLabel?: string;
   svgRef: React.RefObject<SVGSVGElement | null>;
+  onFix?: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
@@ -1194,6 +1197,15 @@ export function D3FigureCanvas({
         <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
         <p className="text-sm font-medium text-foreground">Unable to render this figure</p>
         <p className="max-w-xs text-xs text-muted-foreground">{figure.reason}</p>
+        {onFix && (
+          <button
+            type="button"
+            onClick={onFix}
+            className="mt-1 rounded-sm border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
+          >
+            Review chart controls
+          </button>
+        )}
       </div>
     );
   }

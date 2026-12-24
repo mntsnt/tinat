@@ -15,6 +15,8 @@ import {
   Grid3x3,
   Image as ImageIcon,
   Loader2,
+  Maximize2,
+  Minimize2,
   PieChart,
   Play,
   RotateCcw,
@@ -154,7 +156,34 @@ export function GraphBuilder({
   const d3SvgRef = useRef<SVGSVGElement | null>(null);
   const [editingRawCsv, setEditingRawCsv] = useState(false);
   const [columnsExpanded, setColumnsExpanded] = useState(false);
+  const [controlsExpanded, setControlsExpanded] = useState(true);
+  const [previewExpanded, setPreviewExpanded] = useState(false);
+  const [pngScale, setPngScale] = useState<1 | 2 | 3>(3);
   const initialLoadedRef = useRef(false);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("tinat_graph_builder_state") || "null");
+      if (!saved || typeof saved !== "object") return;
+      if (typeof saved.activeChart === "string") setActiveChart(saved.activeChart as ChartKind);
+      if (saved.mapping && typeof saved.mapping === "object") setMapping(saved.mapping as GraphColumnMapping);
+      if (typeof saved.customTitle === "string") setCustomTitle(saved.customTitle);
+      if (typeof saved.customXLabel === "string") setCustomXLabel(saved.customXLabel);
+      if (typeof saved.customYLabel === "string") setCustomYLabel(saved.customYLabel);
+      if (typeof saved.d3Palette === "string") setD3Palette(saved.d3Palette as D3PaletteId);
+      if (Array.isArray(saved.selectedColumns)) setSelectedColumns(saved.selectedColumns.filter((item: unknown) => typeof item === "string"));
+      if (Array.isArray(saved.selectedRowIndices)) setSelectedRowIndices(saved.selectedRowIndices.filter((item: unknown) => typeof item === "number"));
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        "tinat_graph_builder_state",
+        JSON.stringify({ activeChart, mapping, customTitle, customXLabel, customYLabel, d3Palette, selectedColumns, selectedRowIndices })
+      );
+    } catch {}
+  }, [activeChart, mapping, customTitle, customXLabel, customYLabel, d3Palette, selectedColumns, selectedRowIndices]);
 
   const fullTable = useMemo(() => parseCsvTable(csvText), [csvText]);
   const filteredCsvText = useMemo(
@@ -377,7 +406,7 @@ export function GraphBuilder({
     setD3Downloading(true);
     setError("");
     try {
-      await downloadD3SvgElement(d3SvgRef.current, `tinat-${activeChart}`, downloadFormat);
+      await downloadD3SvgElement(d3SvgRef.current, `tinat-${activeChart}`, downloadFormat, pngScale);
     } catch (downloadErr) {
       setError(errorMessage(downloadErr));
     } finally {
@@ -693,6 +722,19 @@ export function GraphBuilder({
         aria-label="Graph type and data selection"
         className="shrink-0 rounded-md border border-border bg-card p-2.5 space-y-2"
       >
+        <div className="flex items-center justify-between">
+          <span className="text-[11px] font-semibold text-foreground">Chart controls</span>
+          <button
+            type="button"
+            aria-expanded={controlsExpanded}
+            onClick={() => setControlsExpanded((expanded) => !expanded)}
+            className="text-[11px] font-medium text-muted-foreground hover:text-foreground"
+          >
+            {controlsExpanded ? "Collapse" : "Expand"}
+          </button>
+        </div>
+        {controlsExpanded && (
+          <>
         <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar" role="group" aria-label="Chart type">
           {ALL_GRAPH_TYPE_OPTIONS.map((option) => {
             const Icon = CHART_ICONS[option.id];
@@ -841,6 +883,8 @@ export function GraphBuilder({
                 </button>
               </div>
             )}
+          </>
+        )}
           </>
         )}
       </section>
@@ -1141,7 +1185,13 @@ export function GraphBuilder({
         </section>
 
         {/* Right: Interactive D3 or Python Chart Preview & Diagnostics */}
-        <section className="flex flex-col gap-3 lg:col-span-7 lg:h-full lg:min-h-0 lg:overflow-hidden">
+        <section
+          className={
+            previewExpanded
+              ? "fixed inset-0 z-[80] flex h-[100dvh] w-screen flex-col gap-3 overflow-hidden bg-background p-3"
+              : "flex flex-col gap-3 lg:col-span-7 lg:h-full lg:min-h-0 lg:overflow-hidden"
+          }
+        >
           <div className="flex flex-1 min-h-0 flex-col overflow-hidden rounded-md border border-border bg-card">
             <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
               <div className="flex items-center gap-2">
@@ -1153,9 +1203,27 @@ export function GraphBuilder({
                   ({selectedRowIndices.length}r × {selectedColumns.length}c)
                 </span>
               </div>
+              <button
+                type="button"
+                onClick={() => setPreviewExpanded((expanded) => !expanded)}
+                className="inline-flex h-7 items-center gap-1 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-foreground hover:bg-muted"
+              >
+                {previewExpanded ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
+                {previewExpanded ? "Restore" : "Maximize"}
+              </button>
               {engineMode === "d3" ? (
                 d3Figure.kind !== "empty" && (
                   <div className="flex items-center gap-2">
+                    <select
+                      aria-label="PNG export scale"
+                      value={pngScale}
+                      onChange={(event) => setPngScale(Number(event.target.value) as 1 | 2 | 3)}
+                      className="h-7 rounded-sm border border-border bg-background px-2 text-[11px] text-foreground"
+                    >
+                      <option value={1}>PNG 1×</option>
+                      <option value={2}>PNG 2×</option>
+                      <option value={3}>PNG 3×</option>
+                    </select>
                     <select
                       aria-label="Color palette"
                       value={d3Palette}
@@ -1202,6 +1270,14 @@ export function GraphBuilder({
               )}
             </div>
 
+            <div className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border/60 px-3.5 py-1.5 text-[10px] text-muted-foreground">
+              <span>Dataset: <strong className="font-medium text-foreground">{activeDatasetTitle}</strong></span>
+              <span>Chart: <strong className="font-medium text-foreground">{activeChart}</strong></span>
+              <span>Cohort: <strong className="font-medium text-foreground">{selectedRowIndices.length} rows</strong></span>
+              {mapping.xCol && <span>X: <strong className="font-medium text-foreground">{mapping.xCol}</strong></span>}
+              {mapping.yCol && <span>Y: <strong className="font-medium text-foreground">{mapping.yCol}</strong></span>}
+            </div>
+
             <div className="flex flex-1 min-h-0 flex-col gap-2.5 overflow-hidden p-3">
               {engineMode === "d3" ? (
                 <>
@@ -1212,6 +1288,7 @@ export function GraphBuilder({
                     customXLabel={customXLabel}
                     customYLabel={customYLabel}
                     svgRef={d3SvgRef}
+                    onFix={() => setControlsExpanded(true)}
                   />
                   <div className="shrink-0 grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <input
