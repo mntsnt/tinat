@@ -421,8 +421,8 @@ export function mannWhitneyUTest(
   const uMin = Math.min(u1, u2);
   const nTotal = s1.n + s2.n;
   const mu = (s1.n * s2.n) / 2;
-  const tieCorr = nTotal > 1 ? tieSum / (nTotal * (nTotal - 1)) : 0;
-  const sigma = Math.sqrt(((s1.n * s2.n) / 12) * (nTotal + 1 - tieCorr));
+  const tieCorrection = nTotal > 1 ? tieSum / (nTotal ** 3 - nTotal) : 0;
+  const sigma = Math.sqrt(((s1.n * s2.n) / 12) * ((nTotal + 1) - tieCorrection));
   const z = sigma > 0 ? (u1 - mu) / sigma : 0;
   const pValue = sigma > 0 ? Math.min(1, 2 * (1 - normalCdf(Math.abs(z)))) : 1;
   const rankBiserial = 1 - (2 * uMin) / (s1.n * s2.n);
@@ -482,8 +482,10 @@ export function oneWayAnova(
 
   const msBetween = ssBetween / df1;
   const msWithin = ssWithin / df2;
-  const f = msWithin > 0 ? msBetween / msWithin : 0;
-  const pValue = msWithin > 0 ? fPValue(f, df1, df2) : 1;
+  const f = msWithin > 0 ? msBetween / msWithin : (ssBetween > 0 ? Number.POSITIVE_INFINITY : 0);
+  const pValue = msWithin > 0
+    ? fPValue(f, df1, df2)
+    : ssBetween > 0 ? 0 : 1;
   const ssTotal = ssBetween + ssWithin;
   const etaSq = ssTotal > 0 ? ssBetween / ssTotal : 0;
 

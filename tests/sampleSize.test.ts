@@ -26,3 +26,10 @@ test("two proportion and two mean formulas return positive planning totals", () 
   assert.ok(twoProportions(0.5, 0.65, 0.8, 0.95).value! > 0);
   assert.ok(twoMeans(5, 10, 0.8, 0.95).value! > 0);
 });
+
+test("two-mean planning uses power rather than confidence quantiles", () => {
+  const power80 = twoMeans(5, 10, 0.8, 0.95);
+  const power90 = twoMeans(5, 10, 0.9, 0.95);
+  assert.equal(power80.base, 126);
+  assert.equal(power90.base, 169);
+});
