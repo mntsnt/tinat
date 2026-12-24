@@ -26,6 +26,7 @@ import {
   MoreHorizontal,
   PanelLeftClose,
   PanelLeftOpen,
+  BookOpen,
 } from "lucide-react";
 
 interface StudyDetailSidebarProps {
@@ -42,7 +43,7 @@ interface StudyDetailSidebarProps {
   avatarUrl?: string | null;
 }
 
-const PRIMARY_STUDY_VIEW_IDS = new Set(["overview", "visualizations", "responses", "analysis", "calculators"]);
+const PRIMARY_STUDY_VIEW_IDS = new Set(["overview", "visualizations", "analysis-guide", "responses", "analysis", "calculators"]);
 
 export function StudyDetailSidebar({
   studyId,
@@ -164,6 +165,12 @@ export function StudyDetailSidebar({
       id: "visualizations",
       label: "Analysis Studio",
       icon: BarChart3,
+      badge: null,
+    },
+    {
+      id: "analysis-guide",
+      label: "Analysis Studio Guide",
+      icon: BookOpen,
       badge: null,
     },
     {

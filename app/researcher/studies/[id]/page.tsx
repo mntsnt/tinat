@@ -20,6 +20,7 @@ import { Star, Paperclip, BarChart3 } from "lucide-react";
 import { ThemeToggle } from "../../../components/ThemeToggle";
 import { DashboardNotificationBell } from "../../../components/layout/DashboardNotificationBell";
 import { StudyDetailSidebar } from "./StudyDetailSidebar";
+import { AnalysisStudioGuide } from "./AnalysisStudioGuide";
 import { isTinatFormRecord } from "@/lib/forms/classification";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { normalizeBannerAspect } from "@/lib/studyBanners";
@@ -33,6 +34,7 @@ const studyViews = [
   { id: "overview", label: "Overview" },
   { id: "analysis", label: "AI analysis" },
   { id: "visualizations", label: "Data visualizations" },
+  { id: "analysis-guide", label: "Analysis Studio Guide" },
   { id: "calculators", label: "Research Calculators" },
   { id: "responses", label: "Responses" },
   { id: "collectors", label: "Data Collectors" },
@@ -479,6 +481,11 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
             </Card>
           )}
         </div>
+      )}
+
+      {/* ── View: Analysis Studio Learning Guide ── */}
+      {activeView === "analysis-guide" && (
+        <AnalysisStudioGuide studyId={study.id} />
       )}
 
       {/* ── View: Integrated Study Calculators ── */}

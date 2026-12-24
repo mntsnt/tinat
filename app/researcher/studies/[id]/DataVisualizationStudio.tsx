@@ -14,6 +14,7 @@ import {
   Plus,
   ShieldCheck,
   Tags,
+  BookOpen,
 } from "lucide-react";
 import { useToast } from "@/app/components/ui/Toast";
 import { Badge } from "../../../components/ui/Badge";
@@ -1084,6 +1085,13 @@ export function DataVisualizationStudio({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
+            <Link
+              href={`/researcher/studies/${studyId}?view=analysis-guide`}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              Studio guide
+            </Link>
             <button
               type="button"
               onClick={() => setShowFilterBuilder((v) => !v)}
