@@ -1,351 +1,513 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
   BarChart3,
   BookOpen,
+  Check,
   CheckCircle2,
   ChevronRight,
   ExternalLink,
   GraduationCap,
+  Menu,
   Search,
   Sparkles,
+  X,
 } from "lucide-react";
 
-const lessons = [
+type LessonSection = {
+  heading: string;
+  text: string;
+  bullets?: string[];
+  callout?: string;
+};
+
+type Lesson = {
+  id: string;
+  module: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  minutes: number;
+  sections: LessonSection[];
+  terms: Array<[string, string]>;
+  check: {
+    prompt: string;
+    options: string[];
+    answer: number;
+    explanation: string;
+  };
+};
+
+const lessons: Lesson[] = [
   {
-    id: "start",
+    id: "question",
+    module: "01 · Foundations",
     eyebrow: "Lesson 1",
-    title: "Start with the research question",
-    summary: "Choose the analysis that matches what you want to learn.",
-    body: [
-      "Before selecting a test, write the question in plain language: what relationship or difference are you investigating, and for whom?",
-      "Identify the outcome (dependent variable) and explanatory variable(s) (independent variables). This separation prevents a technically valid result from answering the wrong question.",
-      "Decide whether the goal is estimation (how large is the effect?), hypothesis testing (is there evidence against a null), prediction, or description.",
+    title: "From research question to analysis",
+    summary: "Translate a broad aim into a testable, measurable question.",
+    minutes: 8,
+    sections: [
+      { heading: "Start with the decision", text: "A useful analysis begins with what a reader must know or decide. Write the question, population, exposure or predictor, outcome, and timeframe before choosing software or a test.", bullets: ["What exactly is being compared or estimated?", "In whom are you measuring the result?", "Which result would change a decision?"] },
+      { heading: "Define PICO where appropriate", text: "PICO—population, intervention/exposure, comparator, and outcome—helps make clinical and public-health questions explicit. Non-clinical studies can use an adapted participant/exposure/comparator/outcome structure.", callout: "Example: Among adult clinic patients (P), is tobacco exposure (I/E) associated with elevated blood pressure (O) compared with no tobacco exposure (C)?", bullets: ["Population: who can the finding describe?", "Exposure: the factor whose association or effect is of interest.", "Comparator: the alternative condition or reference category.", "Outcome: the variable used to answer the question."] },
+      { heading: "Primary and exploratory aims", text: "Name one primary outcome and the most important comparison before inspecting results. Exploratory analyses are valuable, but should be identified and interpreted more cautiously.", bullets: ["Primary aim: supports the main claim.", "Secondary aims: additional prespecified questions.", "Exploratory aim: generated for discovery and hypothesis formulation."] },
     ],
-    terms: [
-      ["Outcome", "The result or response being studied."],
-      ["Exposure/predictor", "The variable that may be associated with or used to explain the outcome."],
-      ["Hypothesis", "A precise, testable statement about a population."],
-    ],
+    terms: [["Research question", "The specific knowledge gap the study addresses."], ["Outcome", "The result or response being studied."], ["Exposure/predictor", "A factor examined for association or effect."], ["Comparator", "The reference condition used for comparison."], ["Primary outcome", "The main result used to address the primary aim."]],
+    check: { prompt: "Why should the primary outcome be identified before analysis?", options: ["It makes the dataset smaller.", "It reduces motivated selection among many possible claims.", "It automatically proves causation.", "It removes missing data."], answer: 1, explanation: "Pre-specifying the primary outcome helps keep the main claim focused and limits hindsight-driven reporting." },
   },
   {
     id: "variables",
+    module: "01 · Foundations",
     eyebrow: "Lesson 2",
-    title: "Understand variables and measurement",
-    summary: "Know what kind of data each variable contains.",
-    body: [
-      "Nominal variables are categories with no meaningful order. Ordinal variables have an order but unequal or unknown intervals. Interval/ratio variables are numeric; ratio variables have a true zero.",
-      "Check whether a response is genuinely numeric or merely coded as numbers. For example, a district code of 1, 2, or 3 should usually be treated as nominal.",
-      "Match the summary and graph to the measurement level: counts and proportions for categorical data; median/IQR or mean/SD for numeric data depending on distribution.",
+    title: "Variables, scales and roles",
+    summary: "Classify variables correctly before summarizing or testing.",
+    minutes: 10,
+    sections: [
+      { heading: "Separate role from measurement level", text: "A variable can be an outcome, predictor, covariate, or identifier, and it also has a measurement level. Both classifications influence the appropriate analysis.", bullets: ["Role describes where the variable enters the question.", "Type describes how values are measured or coded.", "An identifier should not normally enter a statistical model as a numeric quantity."] },
+      { heading: "Measurement levels", text: "Nominal categories have no meaningful order; ordinal categories have an order; numeric variables express distances. Distinguish interval and ratio scales when interpreting concepts such as true zero.", bullets: ["Nominal: sex, district, blood type.", "Ordinal: pain score bands, education category.", "Discrete numeric: count of visits.", "Continuous numeric: height, blood pressure, age."] },
+      { heading: "Coding is not meaning", text: "A number is not automatically numeric. District codes, Likert response IDs, and Boolean 0/1 indicators may require categorical treatment even when stored as numbers.", callout: "Always inspect a codebook and raw values. A 0/1 variable can be perfectly valid numerically, but its interpretation should be explicit." },
     ],
-    terms: [
-      ["Nominal", "Unordered categories, such as blood type or district."],
-      ["Ordinal", "Ordered categories, such as low/medium/high."],
-      ["Continuous", "A numeric measure that can take many values within a range."],
-      ["Missing", "An absent observation; distinguish not answered from non-applicable."],
+    terms: [["Nominal", "Unordered categories."], ["Ordinal", "Categories with meaningful order."], ["Continuous", "Numeric measure with many possible values."], ["Covariate", "An additional variable used for adjustment or context."], ["Codebook", "Documentation mapping fields and values to their meaning."]],
+    check: { prompt: "A district identifier is stored as 1, 2, 3. What is usually the safest initial treatment?", options: ["A continuous numeric variable", "A time variable", "A nominal categorical identifier", "An outcome automatically"], answer: 2, explanation: "The numbers label districts; their arithmetic distance generally has no substantive meaning." },
+  },
+  {
+    id: "data-quality",
+    module: "02 · Preparing evidence",
+    eyebrow: "Lesson 3",
+    title: "Data quality and response audit",
+    summary: "Find preventable errors before they become persuasive findings.",
+    minutes: 12,
+    sections: [
+      { heading: "Audit structure before analysis", text: "Check one row per unit, expected variables, unexpected values, duplicate identifiers, units, date formats, and response completeness. An analysis cannot repair a systematically inconsistent data source.", bullets: ["Confirm record and variable counts.", "Check duplicate or impossible identifiers.", "Inspect ranges and units.", "Compare free text with coded values."] },
+      { heading: "Required, skip, and missing", text: "Missingness is not always an error. Required-question omissions, deliberate skips, and not-applicable responses have different meanings and should not be combined blindly.", callout: "A skip rule may be a valid non-response for the branch, but it can become misleading if analyzed as a negative or zero." },
+      { heading: "Create an exclusion log", text: "Every excluded record or variable should have a count, reason, and reproducible rule. Preserve the original dataset and work in a separate cleaned copy.", bullets: ["Raw to clean record flow.", "Rule and reason for each exclusion.", "Before/after counts.", "Date and analyst if relevant."] },
     ],
+    terms: [["Data audit", "Systematic review of structure and quality."], ["Duplicate", "More than one record representing the same analysis unit."], ["Missing", "A value not available or applicable to the record."], ["Exclusion", "Removal from an analysis according to a documented rule."], ["Skip logic", "Rules that make questions applicable only under specified conditions."]],
+    check: { prompt: "When is a missing response best left as missing rather than converted to zero?", options: ["When zero means 'not present' and is substantively equivalent", "Whenever the software cannot calculate", "When missing could mean not asked or unknown", "Only for text variables"], answer: 2, explanation: "Converting unknown or not-applicable responses to zero invents a category and can distort interpretation." },
+  },
+  {
+    id: "missing",
+    module: "02 · Preparing evidence",
+    eyebrow: "Lesson 4",
+    title: "Missing data and exclusions",
+    summary: "Understand denominators and missingness mechanisms.",
+    minutes: 11,
+    sections: [
+      { heading: "Report why data are absent", text: "State counts and percentages for missing values. Ask whether missingness is associated with respondents, questions, collection mode, or other variables.", bullets: ["MCAR: unrelated to observed or unobserved information.", "MAR: related to observed variables.", "MNAR: related to the missing value itself or unobserved factors."] },
+      { heading: "Complete-case analysis", text: "Removing records with missing variables can reduce sample size and introduce bias if missingness is not random. Report both the raw and analysis denominators.", callout: "A small complete-case sample can have high precision in one sense and limited generalizability in another." },
+      { heading: "Do not overclaim", text: "Imputation may be useful under assumptions, but it is not automatic rescue. Sensitivity analysis compares conclusions under plausible alternative approaches.", bullets: ["Preserve uncertainty.", "Consider multiple imputation when appropriate.", "Check whether imputations are plausible.", "Report excluded cases."] },
+    ],
+    terms: [["MCAR", "Missing completely at random."], ["MAR", "Missingness explained by observed variables."], ["MNAR", "Missingness related to unobserved or missing values."], ["Denominator", "The available count used for a summary or analysis."], ["Sensitivity analysis", "Re-analysis under alternative reasonable assumptions."]],
+    check: { prompt: "Which statement is safest?", options: ["Complete-case analysis is always unbiased.", "Missingness should never be described.", "If missingness is non-random, exclusions may bias findings.", "Imputation proves data are complete."], answer: 2, explanation: "Non-random missingness can make the analyzed sample differ systematically from the target population." },
   },
   {
     id: "cleaning",
-    eyebrow: "Lesson 3",
-    title: "Clean data and assess quality",
-    summary: "Protect the analysis from preventable errors.",
-    body: [
-      "Begin with a response-quality audit: duplicates, required fields, out-of-range values, implausible combinations, and inconsistent units.",
-      "Document every exclusion and transformation. Never delete observations without a predefined, reproducible reason.",
-      "If missingness is substantial, report how much is missing and consider whether it differs by respondent or variable. Do not silently treat missing as zero.",
+    module: "02 · Preparing evidence",
+    eyebrow: "Lesson 5",
+    title: "Cleaning, recoding and operationalization",
+    summary: "Make transformations explicit and reproducible.",
+    minutes: 13,
+    sections: [
+      { heading: "Operationalization", text: "Operationalization states how an abstract concept becomes variables, cut points, and rules. It should be consistent with the question and defensible for the population.", bullets: ["Concept: what is intended.", "Construct: the measured dimension.", "Variable: the field or derived measure.", "Rule: the scoring or coding procedure."] },
+      { heading: "Recoding", text: "Recoding changes representation without changing the underlying response. Keep the original field and create a documented derived variable.", callout: "Avoid collapsing categories unless there is a sound substantive reason; information and sample size can be lost." },
+      { heading: "Numeric bins", text: "Grouping continuous variables can simplify reporting but may discard information and create arbitrary thresholds. Report cut points and test sensitivity where appropriate.", bullets: ["Prespecify cut points if possible.", "Check edge and boundary behavior.", "Keep the continuous version when scientifically useful.", "Avoid selecting bins only to improve significance."] },
     ],
-    terms: [
-      ["Data cleaning", "Reviewing and correcting data-quality issues while preserving a trace."],
-      ["Recoding", "Mapping values to a new category or numeric representation."],
-      ["Missing not at random", "A missingness mechanism related to unobserved or observed values themselves."],
-    ],
+    terms: [["Operationalization", "How a concept is measured or coded."], ["Recoding", "Mapping values to a new category or representation."], ["Derived variable", "A variable created from one or more source variables."], ["Cut point", "A threshold used to create groups."], ["Data lineage", "Traceability from source data through transformations."]],
+    check: { prompt: "What is the safest approach before creating bins from a continuous variable?", options: ["Choose bins after seeing the preferred p-value", "Prespecify or justify cut points and retain source data", "Delete the continuous value", "Use different bins for every output"], answer: 1, explanation: "Transparent, justified cut points and preserved source values support reproducibility." },
   },
   {
     id: "describe",
-    eyebrow: "Lesson 4",
-    title: "Describe before testing",
-    summary: "Use tables and plots to understand the sample.",
-    body: [
-      "Table 1-style summaries show participant characteristics and, when appropriate, comparisons by group. Report denominators so readers know missing or unavailable values.",
-      "Choose plots that reveal the distribution rather than merely decorate it: bars for categories, histograms or dot plots for distributions, and box plots for compact group comparison.",
-      "Inspect skew, extreme values, ties, and sparse categories before choosing a test.",
+    module: "03 · Exploration",
+    eyebrow: "Lesson 6",
+    title: "Descriptive tables and distributions",
+    summary: "Understand the sample before testing hypotheses.",
+    minutes: 12,
+    sections: [
+      { heading: "Table 1 thinking", text: "Descriptive tables summarize who was included and how variables are distributed. Include denominators and missing counts so the reader can assess the sample.", bullets: ["Categorical: n and %.", "Symmetric numeric: mean and SD.", "Skewed numeric: median and IQR.", "Range and missing: include where useful."] },
+      { heading: "Inspect distributions", text: "Choose displays that reveal shape and sample size. Histograms show numeric shape, dot or violin displays reveal distribution detail, and bar plots show categorical counts.", callout: "A mean can hide a bimodal distribution or extreme tail. Always pair summaries with appropriate visual inspection." },
+      { heading: "Table and figure hygiene", text: "Use understandable labels, units, denominators, and consistent rounding. A reader should not need the software screen to interpret an output.", bullets: ["Name the group and analysis population.", "State n for every row or panel.", "Label axes and units.", "Explain abbreviations."] },
     ],
-    terms: [
-      ["Mean", "Arithmetic average; sensitive to extreme values."],
-      ["Median", "Middle ordered value; more robust to extremes."],
-      ["Standard deviation", "Typical spread around the mean."],
-      ["Interquartile range", "Spread of the middle 50%: 75th minus 25th percentile."],
-      ["Confidence interval", "A range of plausible population values under the method’s assumptions."],
+    terms: [["Mean", "Arithmetic average."], ["Median", "Middle ordered value."], ["Standard deviation", "Typical spread around the mean."], ["IQR", "Range spanning the middle 50%."], ["Skew", "Asymmetry in a distribution."]],
+    check: { prompt: "A strongly skewed numeric variable is best summarized primarily by:", options: ["Mean and standard deviation only", "Median and IQR", "Frequency of every decimal", "No summary"], answer: 1, explanation: "Median and IQR are generally more robust summaries for strongly skewed distributions." },
+  },
+  {
+    id: "visualization",
+    module: "03 · Exploration",
+    eyebrow: "Lesson 7",
+    title: "Choosing honest visualizations",
+    summary: "Match chart type to question and data.",
+    minutes: 9,
+    sections: [
+      { heading: "Encoding should match meaning", text: "Position and length are usually more accurately interpreted than area or 3D effects. Avoid pie charts for complex comparisons and axes that exaggerate small differences.", bullets: ["Bars: category counts or summaries.", "Histograms: numeric distribution.", "Box or violin: group distribution summaries.", "Scatter: two numeric variables.", "Line: ordered or longitudinal change."] },
+      { heading: "Show uncertainty", text: "When an estimate is central, add confidence intervals or equivalent uncertainty displays when available. Do not imply exactness with over-smooth trend lines.", callout: "A chart title should usually state the question or conclusion, not merely list variables." },
+      { heading: "Avoid deceptive defaults", text: "Check zero baselines, dual axes, truncation, and implicit grouping. A valid chart can still mislead through scaling or omission.", bullets: ["Declare denominators.", "Avoid 3D.", "Keep scales consistent across comparisons.", "Annotate transformations and exclusions."] },
     ],
+    terms: [["Encoding", "How data values become visual marks."], ["Baseline", "The reference scale from which a bar or line starts."], ["Axis truncation", "A non-zero or cropped axis that can exaggerate differences."], ["Overplotting", "Too many marks obscuring data density."], ["Confidence interval", "A range of plausible values under stated assumptions."]],
+    check: { prompt: "For two numeric variables, the clearest default is usually:", options: ["A 3D pie chart", "A scatter plot", "A stacked bar", "A district map"], answer: 1, explanation: "A scatter plot directly encodes paired numeric values and reveals pattern and outliers." },
   },
   {
     id: "association",
-    eyebrow: "Lesson 5",
-    title: "Compare groups and associations",
-    summary: "Select tests from variables and assumptions.",
-    body: [
-      "For a categorical outcome and categorical predictor, contingency-table methods such as chi-square or Fisher’s exact test may be appropriate. Fisher’s exact test is especially useful for small 2×2 tables.",
-      "For numeric outcomes across groups, compare means with suitable parametric or rank-based approaches, while checking independence and distribution assumptions.",
-      "For a numeric outcome predicted by one or more variables, regression can estimate adjusted associations. Effect size and uncertainty matter alongside a p-value.",
+    module: "04 · Methods",
+    eyebrow: "Lesson 8",
+    title: "Comparisons and associations",
+    summary: "Select a method from variable roles and measurement.",
+    minutes: 15,
+    sections: [
+      { heading: "Build a method map", text: "Begin with outcome type and predictor type. Independent observations, paired observations, and clustered observations require different approaches.", bullets: ["Categorical × categorical: contingency-table methods.", "Numeric × categorical groups: mean or rank-based comparisons.", "Numeric × numeric: correlation or regression.", "Repeated or clustered units: paired or hierarchical methods."] },
+      { heading: "Categorical outcomes", text: "Chi-square may be suitable for sufficiently expected counts in a contingency table. Fisher’s exact test is useful for small 2×2 designs, subject to study design and hypotheses.", callout: "Software availability does not mean the model fits: check independence and cell counts." },
+      { heading: "Numeric outcomes", text: "Student’s t-test or ANOVA may suit independent approximately normal groups with appropriate variance assumptions. Rank-based alternatives and robust methods can be considered when assumptions are doubtful.", bullets: ["Check group independence.", "Inspect outliers and distribution.", "Consider sample size and heterogeneity.", "Report effect size and interval."] },
     ],
-    terms: [
-      ["Chi-square test", "A test of association or goodness-of-fit using categorical frequencies."],
-      ["Fisher’s exact test", "An exact test for small 2×2 contingency tables."],
-      ["Regression", "A model estimating how outcome values relate to predictors."],
-      ["Odds ratio", "The ratio of odds; commonly reported for logistic and 2×2 analyses."],
-      ["Effect size", "A quantitative measure of magnitude, not merely statistical significance."],
-    ],
+    terms: [["Chi-square", "A test using categorical frequencies."], ["Fisher’s exact", "An exact test commonly used for small 2×2 tables."], ["T-test", "Compares means under specified assumptions."], ["ANOVA", "Compares means across two or more groups."], ["Correlation", "A measure of linear association in its standard form."]],
+    check: { prompt: "What should be considered before choosing a group comparison?", options: ["Outcome type and independence only", "The desired p-value", "Outcome type, groups, independence, and assumptions", "Chart color"], answer: 2, explanation: "Method selection depends on the data structure and assumptions, not a target result." },
   },
   {
-    id: "inferential",
-    eyebrow: "Lesson 6",
-    title: "Interpret inference responsibly",
-    summary: "Separate evidence from proof.",
-    body: [
-      "A p-value is the probability of results at least as extreme as observed, assuming the null and model assumptions; it is not the probability that the null is true.",
-      "Report estimate, uncertainty, effect size, sample size, and assumptions. “Not significant” does not prove no effect.",
-      "Multiple comparisons increase false-positive risk. Pre-specify primary outcomes and avoid treating every exploratory result as confirmatory.",
+    id: "regression",
+    module: "04 · Methods",
+    eyebrow: "Lesson 9",
+    title: "Regression and adjusted effects",
+    summary: "Estimate relationships while stating model assumptions.",
+    minutes: 16,
+    sections: [
+      { heading: "Regression is a family", text: "Linear regression targets numeric outcomes, logistic regression binary outcomes, and other families address counts, ordered outcomes, time-to-event outcomes, and clustered data.", bullets: ["Specify outcome and scale.", "Select scientifically justified predictors.", "Define the reference category.", "Plan adjustment rather than data-dredging."] },
+      { heading: "Interpret coefficients", text: "A coefficient’s meaning depends on model and scale. Report units and reference groups. Logistic coefficients may be presented as odds ratios, and time-to-event models have their own scales.", callout: "Adjusted association is not necessarily causal: confounding, measurement, selection, and model misspecification remain." },
+      { heading: "Diagnostics", text: "Check residual patterns, influential observations, multicollinearity, separation, and model specification. A dashboard can hide influential points or violations.", bullets: ["Linear: residual and leverage checks.", "Logistic: calibration and separation checks.", "All: missingness and influential records.", "Clustered data: account for dependence."] },
     ],
-    terms: [
-      ["Null hypothesis", "Usually a statement of no difference or no association."],
-      ["Alpha", "The pre-set threshold used to define statistical evidence; often 0.05."],
-      ["Type I error", "Rejecting a true null hypothesis (false positive)."],
-      ["Type II error", "Failing to reject a false null (false negative)."],
-      ["Power", "The probability of detecting an effect of a specified size, given the design and sample size."],
-    ],
+    terms: [["Linear regression", "Models a numeric outcome."], ["Logistic regression", "Models a binary outcome via odds."], ["Adjusted effect", "Association conditional on specified covariates."], ["Confounding", "Distortion by a factor associated with exposure and outcome."], ["Multicollinearity", "Strong linear dependence among predictors."]],
+    check: { prompt: "An adjusted odds ratio is best interpreted as:", options: ["Proof of causation", "An association conditional on specified model variables", "A probability", "A guaranteed individual risk"], answer: 1, explanation: "An adjusted odds ratio expresses model-based association, not proof of individual causation or risk." },
   },
   {
-    id: "workflow",
-    eyebrow: "Lesson 7",
-    title: "Use Analysis Studio safely",
-    summary: "Follow a repeatable analysis workflow.",
-    body: [
-      "1. Confirm the response count and exclusions. 2. Define variables and operationalizations. 3. Create descriptive summaries. 4. Inspect assumptions and data patterns. 5. Run the planned inferential analysis.",
-      "Use filters deliberately and keep the filtered versus raw sample counts visible. Do not change filters repeatedly until a desired p-value appears.",
-      "Export figures and tables only after labels, units, denominators, and footnotes are clear. Preserve a copy of the analysis settings for reproducibility.",
+    id: "inference",
+    module: "05 · Interpretation",
+    eyebrow: "Lesson 10",
+    title: "P-values, intervals and uncertainty",
+    summary: "Separate evidence, magnitude, and certainty.",
+    minutes: 14,
+    sections: [
+      { heading: "What a p-value is", text: "A p-value is the probability of results at least as extreme as observed, under the null and model assumptions. It is not the probability that the null is true and not a measure of effect importance.", callout: "A p-value close to 0.05 is not a cliff. Interpret magnitude and interval alongside it." },
+      { heading: "Confidence intervals", text: "A confidence interval gives a range of effect values compatible with the data under the method’s assumptions. It conveys uncertainty and is often more informative than significance alone.", bullets: ["Report estimate and interval.", "Check whether clinically meaningful values are included.", "Avoid claiming non-significant means no effect.", "State the confidence level."] },
+      { heading: "Errors and power", text: "Type I error is a false positive; Type II is a false negative. Power depends on effect size, variability, sample size, design, and alpha.", bullets: ["Alpha: evidence threshold.", "Power: detection probability for a specified effect.", "Post-hoc power based on observed effect is generally uninformative.", "Plan sample size before data collection where feasible."] },
     ],
-    terms: [
-      ["Operationalization", "How an abstract concept is measured or coded in variables."],
-      ["Filter", "A rule that includes or excludes records from an analysis."],
-      ["Reproducibility", "The ability to obtain the same result using the same data and procedures."],
-      ["Sensitivity analysis", "Repeating analysis under reasonable alternative assumptions."],
+    terms: [["P-value", "Compatibility of data with a null/model under specified assumptions."], ["Alpha", "Pre-set threshold for rejecting a null."], ["Confidence interval", "Interval of values compatible with data under assumptions."], ["Type I error", "Rejecting a true null."], ["Power", "Probability of detecting a specified effect in a design."]],
+    check: { prompt: "Which interpretation is incorrect?", options: ["The p-value assumes the null and model.", "A non-significant result does not prove no effect.", "A p-value is the probability the null is true.", "Magnitude should accompany significance."], answer: 2, explanation: "A p-value is not the probability that the null hypothesis is true." },
+  },
+  {
+    id: "studio",
+    module: "06 · Tinat workflow",
+    eyebrow: "Lesson 11",
+    title: "Using Analysis Studio safely",
+    summary: "Follow a repeatable workflow and preserve the full context.",
+    minutes: 15,
+    sections: [
+      { heading: "Before opening a module", text: "Confirm the response count, response-quality flags, study question, variable roles, and expected measurement levels. The studio should support a plan—not replace it.", bullets: ["Raw and included counts.", "Cleaning and filter rules.", "Primary outcome and predictors.", "Expected output and caveats."] },
+      { heading: "The Studio sequence", text: "Review records and quality → operationalize variables → describe distributions → inspect assumptions → run planned comparisons → export and document.", callout: "Keep raw versus filtered counts visible. Do not tune filters or variables repeatedly to obtain a preferred p-value." },
+      { heading: "Filters and cohorts", text: "Filters alter the analysis population and denominator. Document inclusion rules and verify that all downstream tables and figures use the same cohort.", bullets: ["Record filter logic.", "Check empty or tiny strata.", "Avoid contradictory rules.", "Review denominators after each filter.", "Run sensitivity checks for consequential rules."] },
+      { heading: "Export and reproduce", text: "Preserve labels, units, denominators, model settings, excluded records, and software/version context. Export is not the same as an audit trail.", bullets: ["Save a table and figure copy.", "Record requested settings.", "Keep source and derived variables.", "Write a short methods note."] },
     ],
+    terms: [["Analysis population", "Records meeting data and filter rules."], ["Filter", "A rule that includes or excludes records."], ["Cohort", "A defined group used for analysis."], ["Operationalization", "How concepts become variables and rules."], ["Reproducibility", "Ability to obtain a result using same data and procedures."]],
+    check: { prompt: "Why should you keep raw and filtered counts visible?", options: ["Only for visual style", "To understand attrition and denominator changes", "To hide missing data", "To guarantee significance"], answer: 1, explanation: "Counts reveal how filtering changes who is included and whether conclusions may be fragile." },
   },
   {
     id: "report",
-    eyebrow: "Lesson 8",
-    title: "Report and communicate",
-    summary: "Make the analysis understandable and auditable.",
-    body: [
-      "Write the data source and dates, included/excluded records, variable definitions, descriptive statistics, statistical methods, assumptions, effect estimates, confidence intervals, p-values, and limitations.",
-      "Use precise labels and accessible charts. A reader should not need the software screen to understand the table or figure.",
-      "Avoid causal language unless the design supports it. Association and prediction are not automatically causation.",
+    module: "07 · Communication",
+    eyebrow: "Lesson 12",
+    title: "Reporting and responsible claims",
+    summary: "Make the analysis understandable, auditable and appropriately cautious.",
+    minutes: 12,
+    sections: [
+      { heading: "Methods should be readable", text: "Describe data source, dates, population, inclusions/exclusions, variable definitions, summaries, methods, assumptions, adjustments, and software as needed.", bullets: ["Where did records come from?", "Who was included?", "How were variables defined?", "What assumptions and limitations apply?"] },
+      { heading: "Results should separate levels", text: "Separate descriptive findings, estimates, inferential findings, and interpretation. Report estimates and uncertainty rather than only significance labels.", callout: "Avoid language such as 'proves', 'causes', or 'no effect' unless the design and evidence genuinely support it." },
+      { heading: "Causation and generalization", text: "Causal claims require appropriate design and assumptions. Generalizability depends on sampling and population differences, not simply sample size.", bullets: ["Association ≠ causation.", "Prediction ≠ mechanism.", "Representative is not universal.", "State limitations explicitly."] },
+      { heading: "Reproducible supplement", text: "Keep a methods appendix or output note containing analysis population, exclusions, coding, models, sensitivity analyses, and discrepancy resolutions.", bullets: ["Primary analysis.", "Key alternative analyses.", "Missing-data approach.", "Exploratory findings clearly labeled."] },
     ],
-    terms: [
-      ["Confounding", "A third variable associated with both exposure and outcome that can distort an association."],
-      ["Causation", "A design-supported claim that a change in one factor produces a change in another."],
-      ["Limitations", "Constraints that could affect interpretation or generalizability."],
-      ["Generalizability", "Extent to which findings may apply beyond the analyzed sample."],
-    ],
+    terms: [["Confounding", "Distortion by a factor related to exposure and outcome."], ["Causation", "A design-supported claim of change produced by a factor."], ["Generalizability", "Extent findings may apply beyond the analyzed sample."], ["Limitations", "Constraints affecting interpretation."], ["Exploratory", "Discovery-oriented analysis not primary prespecified evidence."]],
+    check: { prompt: "Which claim is least cautious for an observational association?", options: ["Exposure was associated with outcome after adjustment.", "The exposure may contribute alongside unmeasured factors.", "The exposure caused the outcome.", "The finding should be replicated."], answer: 2, explanation: "A causal claim requires design and assumptions beyond an observational adjusted association." },
   },
 ];
 
 const resources = [
-  {
-    title: "OpenStax: Introductory Statistics 2e",
-    description: "Free textbook covering data, probability, distributions, inference, and regression.",
-    href: "https://openstax.org/details/books/introductory-statistics-2e",
-  },
-  {
-    title: "Seeing Theory",
-    description: "Brown University’s visual, interactive introduction to probability and statistics.",
-    href: "https://seeing-theory.brown.edu",
-  },
-  {
-    title: "Penn State STAT 200",
-    description: "Free online course lessons on statistical reasoning and analysis.",
-    href: "https://online.stat.psu.edu/stat200/",
-  },
-  {
-    title: "UCLA OARC: Choosing a Statistical Test",
-    description: "Practical guidance for selecting analyses by variable and research question.",
-    href: "https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/",
-  },
-  {
-    title: "Khan Academy: Statistics and Probability",
-    description: "Free lessons and practice for foundational concepts.",
-    href: "https://www.khanacademy.org/math/statistics-probability",
-  },
-  {
-    title: "JASP",
-    description: "Free, open-source statistical software for visualization and inference.",
-    href: "https://jasp-stats.org/",
-  },
+  { title: "OpenStax: Introductory Statistics 2e", description: "Free textbook covering data, probability, distributions, inference, and regression.", href: "https://openstax.org/details/books/introductory-statistics-2e", tag: "Textbook" },
+  { title: "Seeing Theory", description: "Brown University’s visual, interactive introduction to probability and statistics.", href: "https://seeing-theory.brown.edu", tag: "Interactive" },
+  { title: "Penn State STAT 200", description: "Free online course lessons on statistical reasoning and analysis.", href: "https://online.stat.psu.edu/stat200/", tag: "Course" },
+  { title: "UCLA OARC: Choosing a Statistical Test", description: "Practical guidance for selecting analyses by variables and research question.", href: "https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/", tag: "Method guide" },
+  { title: "Khan Academy: Statistics and Probability", description: "Free lessons and practice for foundational concepts.", href: "https://www.khanacademy.org/math/statistics-probability", tag: "Lessons" },
+  { title: "JASP", description: "Free, open-source statistical software for visualization and inference.", href: "https://jasp-stats.org/", tag: "Software" },
 ];
+
+const modules = [...new Set(lessons.map((lesson) => lesson.module))];
 
 export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
   const [query, setQuery] = useState("");
-  const [activeLesson, setActiveLesson] = useState(lessons[0].id);
+  const [activeId, setActiveId] = useState(lessons[0].id);
+  const [completed, setCompleted] = useState<string[]>([]);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
+  const [mobilePickerOpen, setMobilePickerOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("tinat_analysis_guide_progress") || "[]");
+      if (Array.isArray(saved)) setCompleted(saved.filter((id) => typeof id === "string"));
+    } catch {}
+  }, []);
 
   const visibleLessons = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return lessons;
     return lessons.filter((lesson) =>
-      [lesson.title, lesson.summary, lesson.body.join(" "), lesson.terms.flat().join(" ")]
+      [lesson.title, lesson.summary, lesson.module, lesson.sections.map((section) => `${section.heading} ${section.text}`).join(" "), lesson.terms.flat().join(" ")]
         .join(" ")
         .toLowerCase()
         .includes(needle)
     );
   }, [query]);
 
-  const lesson = lessons.find((item) => item.id === activeLesson) ?? lessons[0];
+  const lesson = lessons.find((item) => item.id === activeId) ?? lessons[0];
+  const lessonIndex = lessons.findIndex((item) => item.id === lesson.id);
+  const progress = Math.round((completed.length / lessons.length) * 100);
 
-  return (
-    <main className="h-full overflow-y-auto bg-muted/10">
-      <div className="mx-auto max-w-[1500px] p-4 sm:p-6 lg:p-8">
-        <div className="overflow-hidden rounded-2xl border border-emerald-500/20 bg-card shadow-sm">
-          <div className="relative overflow-hidden border-b border-border bg-[radial-gradient(circle_at_top_right,_rgba(16,185,129,.18),_transparent_45%),linear-gradient(135deg,_rgba(6,78,59,.08),_transparent)] px-5 py-7 sm:px-8">
-            <div className="max-w-3xl">
-              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
-                <GraduationCap className="h-4 w-4" />
-                Analysis Studio Guide
-              </div>
-              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                Learn statistics by doing rigorous analysis
-              </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-                A practical, terminology-first guide for choosing methods, understanding outputs,
-                reporting responsibly, and using Tinat Analysis Studio.
-              </p>
-            </div>
+  function selectLesson(id: string) {
+    setActiveId(id);
+    setSelectedAnswer(null);
+    setChecked(false);
+    setMobilePickerOpen(false);
+  }
+
+  function saveCompleted(id: string) {
+    const next = completed.includes(id) ? completed : [...completed, id];
+    setCompleted(next);
+    try {
+      localStorage.setItem("tinat_analysis_guide_progress", JSON.stringify(next));
+    } catch {}
+  }
+
+  function moveLesson(direction: -1 | 1) {
+    const next = lessons[lessonIndex + direction];
+    if (next) selectLesson(next.id);
+  }
+
+  const lessonPicker = (
+    <div className="flex h-full flex-col">
+      <div className="border-b border-border p-4">
+        <div className="flex items-center gap-2">
+          <GraduationCap className="h-5 w-5 text-emerald-600" />
+          <div>
+            <p className="text-sm font-bold text-foreground">Analysis Academy</p>
+            <p className="text-[11px] text-muted-foreground">{completed.length} of {lessons.length} lessons complete</p>
           </div>
-
-          <div className="grid lg:grid-cols-[260px_minmax(0,1fr)]">
-            <aside className="border-b border-border bg-muted/20 p-3 lg:border-b-0 lg:border-r">
-              <label className="relative block">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search guide"
-                  className="h-10 w-full rounded-lg border border-border bg-card pl-9 pr-3 text-sm outline-none focus:border-emerald-500"
-                />
-              </label>
-              <div className="mt-3 space-y-1">
-                {visibleLessons.map((item) => (
+        </div>
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
+          <div className="h-full rounded-full bg-emerald-600 transition-all" style={{ width: `${progress}%` }} />
+        </div>
+        <label className="relative mt-3 block">
+          <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search lessons"
+            className="h-9 w-full rounded-lg border border-border bg-card pl-8 pr-3 text-xs outline-none focus:border-emerald-500"
+          />
+        </label>
+      </div>
+      <nav className="min-h-0 flex-1 overflow-y-auto p-2">
+        {modules.map((module) => {
+          const moduleLessons = visibleLessons.filter((item) => item.module === module);
+          if (!moduleLessons.length) return null;
+          return (
+            <div key={module} className="mb-3">
+              <p className="px-2 pb-1 pt-2 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{module}</p>
+              {moduleLessons.map((item) => {
+                const index = lessons.findIndex((entry) => entry.id === item.id);
+                const active = item.id === activeId;
+                const done = completed.includes(item.id);
+                return (
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setActiveLesson(item.id)}
-                    className={`w-full rounded-lg px-3 py-2.5 text-left transition ${
-                      activeLesson === item.id
-                        ? "bg-emerald-600 text-white shadow-sm"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    onClick={() => selectLesson(item.id)}
+                    className={`mb-1 flex w-full items-start gap-2 rounded-lg border px-2.5 py-2 text-left transition ${
+                      active
+                        ? "border-emerald-500/30 bg-emerald-500/10"
+                        : "border-transparent hover:bg-muted"
                     }`}
                   >
-                    <span className="block text-[10px] font-bold uppercase tracking-wider opacity-75">
-                      {item.eyebrow}
+                    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[9px] font-bold ${
+                      done ? "bg-emerald-600 text-white" : active ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300" : "bg-muted text-muted-foreground"
+                    }`}>
+                      {done ? <Check className="h-3 w-3" /> : index + 1}
                     </span>
-                    <span className="mt-0.5 block text-xs font-semibold">{item.title}</span>
+                    <span className="min-w-0">
+                      <span className={`block truncate text-[11px] font-semibold ${active ? "text-emerald-800 dark:text-emerald-300" : "text-foreground"}`}>{item.title}</span>
+                      <span className="mt-0.5 block text-[9px] text-muted-foreground">{item.minutes} min</span>
+                    </span>
                   </button>
-                ))}
-                {visibleLessons.length === 0 && (
-                  <p className="px-2 py-4 text-xs text-muted-foreground">No lessons match this search.</p>
-                )}
-              </div>
+                );
+              })}
+            </div>
+          );
+        })}
+        {visibleLessons.length === 0 && <p className="px-3 py-6 text-xs text-muted-foreground">No lessons match “{query}”.</p>}
+      </nav>
+      <div className="border-t border-border p-3">
+        <Link href={`/researcher/studies/${studyId}?view=visualizations`} className="flex min-h-9 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 text-xs font-bold text-white hover:bg-emerald-700">
+          <BarChart3 className="h-4 w-4" />
+          Open Analysis Studio
+        </Link>
+      </div>
+    </div>
+  );
+
+  return (
+    <main className="h-full min-h-0 bg-muted/10">
+      <div className="grid h-full min-h-0 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <aside className="hidden h-full min-h-0 border-r border-border bg-card lg:block">
+          {lessonPicker}
+        </aside>
+
+        {mobilePickerOpen && (
+          <div className="fixed inset-0 z-[70] lg:hidden">
+            <button aria-label="Close lesson picker" className="absolute inset-0 bg-black/40" onClick={() => setMobilePickerOpen(false)} />
+            <aside className="absolute bottom-0 left-0 top-14 w-[min(88vw,320px)] border-r border-border bg-card shadow-2xl">
+              <button className="absolute right-2 top-2 z-10 rounded-md p-2 text-muted-foreground" onClick={() => setMobilePickerOpen(false)} aria-label="Close">
+                <X className="h-4 w-4" />
+              </button>
+              {lessonPicker}
             </aside>
+          </div>
+        )}
 
-            <article className="min-w-0 p-5 sm:p-8">
-              <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
-                    {lesson.eyebrow}
-                  </p>
-                  <h2 className="mt-2 text-xl font-bold text-foreground sm:text-2xl">{lesson.title}</h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{lesson.summary}</p>
-                </div>
-                <Link
-                  href={`/researcher/studies/${studyId}?view=visualizations`}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"
-                >
-                  <BarChart3 className="h-4 w-4" />
-                  Open Analysis Studio
-                </Link>
-              </div>
-
-              <div className="mt-6 space-y-4">
-                {lesson.body.map((paragraph) => (
-                  <p key={paragraph} className="text-sm leading-7 text-foreground/85">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-
-              <section className="mt-8">
-                <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
-                  <BookOpen className="h-4 w-4 text-emerald-600" />
-                  Terms in this lesson
-                </h3>
-                <dl className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {lesson.terms.map(([term, definition]) => (
-                    <div key={term} className="rounded-xl border border-border bg-muted/20 p-4">
-                      <dt className="text-sm font-bold text-foreground">{term}</dt>
-                      <dd className="mt-1 text-xs leading-5 text-muted-foreground">{definition}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-
-              <section className="mt-8 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] p-5">
-                <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                  Studio check
-                </h3>
-                <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                  Before moving to inferential output, verify that the sample count, exclusions,
-                  variable roles, coding, and missing-data rules match this lesson’s decisions.
-                </p>
-              </section>
-            </article>
+        <div className="min-h-0 overflow-y-auto">
+          <div className="sticky top-0 z-20 flex h-12 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur lg:hidden">
+            <button onClick={() => setMobilePickerOpen(true)} className="flex items-center gap-2 text-xs font-bold text-foreground">
+              <Menu className="h-4 w-4" /> Lessons
+            </button>
+            <Link href={`/researcher/studies/${studyId}?view=visualizations`} className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Studio</Link>
           </div>
 
-          <section className="border-t border-border p-5 sm:p-8">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-emerald-600" />
-              <h2 className="text-lg font-bold text-foreground">Curated free learning resources</h2>
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Open educational resources for deeper study. Availability and course structure can change.
-            </p>
-            <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {resources.map((resource) => (
-                <a
-                  key={resource.title}
-                  href={resource.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group rounded-xl border border-border bg-card p-4 transition hover:border-emerald-500/50 hover:shadow-sm"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-sm font-bold text-foreground">{resource.title}</h3>
-                    <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-emerald-600" />
+          <article className="mx-auto max-w-[980px] px-5 py-8 sm:px-8 sm:py-10">
+            <header className="border-b border-border pb-7">
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">{lesson.module} · {lesson.eyebrow}</p>
+                <span className="rounded-full border border-border px-2.5 py-1 text-[10px] text-muted-foreground">{lesson.minutes} min</span>
+              </div>
+              <h1 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{lesson.title}</h1>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{lesson.summary}</p>
+            </header>
+
+            <div className="divide-y divide-border">
+              {lesson.sections.map((section, index) => (
+                <section key={section.heading} className="py-7">
+                  <div className="flex gap-3">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">{index + 1}</span>
+                    <div className="min-w-0">
+                      <h2 className="text-base font-bold text-foreground">{section.heading}</h2>
+                      <p className="mt-2 text-sm leading-7 text-foreground/85">{section.text}</p>
+                      {section.bullets && (
+                        <ul className="mt-3 space-y-2">
+                          {section.bullets.map((bullet) => (
+                            <li key={bullet} className="flex gap-2 text-sm leading-6 text-muted-foreground">
+                              <ChevronRight className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                              {bullet}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {section.callout && (
+                        <div className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] px-4 py-3 text-sm leading-6 text-foreground/85">
+                          <span className="mr-2 font-bold text-emerald-700 dark:text-emerald-400">Key:</span>{section.callout}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <p className="mt-2 text-xs leading-5 text-muted-foreground">{resource.description}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                    Open resource <ChevronRight className="h-3.5 w-3.5" />
-                  </span>
-                </a>
+                </section>
               ))}
             </div>
-            <p className="mt-5 flex items-center gap-2 text-[11px] text-muted-foreground">
-              <ArrowUpRight className="h-3.5 w-3.5" />
-              External resources are independently maintained; always verify edition and methodology.
-            </p>
-          </section>
+
+            <section className="border-t border-border py-8">
+              <h2 className="flex items-center gap-2 text-base font-bold text-foreground"><BookOpen className="h-4 w-4 text-emerald-600" /> Terms in this lesson</h2>
+              <dl className="mt-4 grid gap-2 sm:grid-cols-2">
+                {lesson.terms.map(([term, definition]) => (
+                  <div key={term} className="rounded-xl border border-border p-4">
+                    <dt className="text-sm font-bold text-foreground">{term}</dt>
+                    <dd className="mt-1 text-xs leading-5 text-muted-foreground">{definition}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-emerald-600" />
+                <h2 className="text-sm font-bold text-foreground">Quick check</h2>
+              </div>
+              <p className="mt-3 text-sm font-medium text-foreground">{lesson.check.prompt}</p>
+              <div className="mt-4 grid gap-2">
+                {lesson.check.options.map((option, index) => {
+                  const correct = checked && index === lesson.check.answer;
+                  const incorrect = checked && selectedAnswer === index && index !== lesson.check.answer;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setSelectedAnswer(index)}
+                      className={`rounded-lg border px-3 py-2.5 text-left text-xs leading-5 transition ${
+                        correct ? "border-emerald-500 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+                          : incorrect ? "border-red-500/60 bg-red-500/[0.08] text-red-700 dark:text-red-300"
+                          : selectedAnswer === index ? "border-emerald-500/50 bg-muted"
+                          : "border-border hover:bg-muted"
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  );
+                })}
+              </div>
+              {checked && (
+                <p className={`mt-3 text-xs leading-5 ${selectedAnswer === lesson.check.answer ? "text-emerald-700 dark:text-emerald-400" : "text-red-700 dark:text-red-400"}`}>
+                  {selectedAnswer === lesson.check.answer ? "Correct. " : "Not quite. "} {lesson.check.explanation}
+                </p>
+              )}
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button type="button" disabled={selectedAnswer === null} onClick={() => setChecked(true)} className="rounded-lg border border-border px-3 py-2 text-xs font-bold text-foreground disabled:opacity-40">Check answer</button>
+                {checked && selectedAnswer === lesson.check.answer && (
+                  <button type="button" onClick={() => saveCompleted(lesson.id)} className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white">
+                    <CheckCircle2 className="h-3.5 w-3.5" /> Mark complete
+                  </button>
+                )}
+              </div>
+            </section>
+
+            <div className="flex items-center justify-between gap-3 py-8">
+              <button type="button" disabled={lessonIndex === 0} onClick={() => moveLesson(-1)} className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs font-bold text-foreground disabled:opacity-30">
+                <ArrowLeft className="h-3.5 w-3.5" /> Previous
+              </button>
+              <button type="button" disabled={lessonIndex === lessons.length - 1} onClick={() => moveLesson(1)} className="inline-flex items-center gap-2 rounded-lg bg-foreground px-3 py-2 text-xs font-bold text-background disabled:opacity-30">
+                Next lesson <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <section className="border-t border-border pb-12 pt-8">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Further learning</p>
+              <h2 className="mt-2 text-xl font-bold text-foreground">Curated free resources</h2>
+              <p className="mt-2 text-xs text-muted-foreground">Independent resources for deeper study. Availability and course structure may change.</p>
+              <div className="mt-5 grid gap-3 md:grid-cols-2">
+                {resources.map((resource) => (
+                  <a key={resource.title} href={resource.href} target="_blank" rel="noreferrer" className="group rounded-xl border border-border p-4 transition hover:border-emerald-500/50 hover:bg-muted/30">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{resource.tag}</span>
+                        <h3 className="mt-1 text-sm font-bold text-foreground">{resource.title}</h3>
+                      </div>
+                      <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-emerald-600" />
+                    </div>
+                    <p className="mt-2 text-xs leading-5 text-muted-foreground">{resource.description}</p>
+                  </a>
+                ))}
+              </div>
+            </section>
+          </article>
         </div>
       </div>
     </main>
