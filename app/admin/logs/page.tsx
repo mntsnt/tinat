@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { getSession } from "../../../lib/auth";
 import { prisma } from "../../../lib/prisma";
-import { Card, CardContent } from "../../components/ui/Card";
 import { PageHeader } from "@/app/components/ui/PageHeader";
 import { PageShell } from "@/app/components/ui/PageShell";
 import { EmptyState } from "@/app/components/ui/EmptyState";

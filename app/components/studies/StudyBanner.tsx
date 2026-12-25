@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import { getStudyBanner } from "../../../lib/studyBanners";
 
 export function StudyBanner({

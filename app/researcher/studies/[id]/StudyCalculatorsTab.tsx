@@ -20,6 +20,13 @@ interface Question {
   options?: Array<{ id: string; text: string; value?: string; order: number }>;
 }
 
+const categoricalTypes = new Set([
+  "SINGLE_CHOICE",
+  "MULTIPLE_CHOICE",
+  "YES_NO",
+  "DROPDOWN",
+]);
+
 interface Answer {
   questionId: string;
   numberValue: number | null;
@@ -88,12 +95,6 @@ export function StudyCalculatorsTab({
   }, [p, margin, confidence, populationSize, nonResponseRate]);
 
   // Statistical Calculator State
-  const categoricalTypes = new Set([
-    "SINGLE_CHOICE",
-    "MULTIPLE_CHOICE",
-    "YES_NO",
-    "DROPDOWN",
-  ]);
   const numericQuestions = useMemo(
     () => questions.filter((q) => q.type === "NUMBER" || q.type === "LINEAR_SCALE"),
     [questions]
