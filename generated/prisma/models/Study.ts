@@ -6,7 +6,7 @@
 /*
  * This file exports the `Study` model and its related types.
  *
- * ðŸŸ¢ You can import this file directly.
+ * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
 import type * as $Enums from "../enums"
@@ -373,7 +373,7 @@ export type StudyAggregateArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    *
-   * Take `Â±n` Studies from the position of the cursor.
+   * Take `±n` Studies from the position of the cursor.
    */
   take?: number
   /**
@@ -9161,7 +9161,7 @@ export type StudyFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    *
-   * Take `Â±n` Studies from the position of the cursor.
+   * Take `±n` Studies from the position of the cursor.
    */
   take?: number
   /**
@@ -9213,7 +9213,7 @@ export type StudyFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    *
-   * Take `Â±n` Studies from the position of the cursor.
+   * Take `±n` Studies from the position of the cursor.
    */
   take?: number
   /**
@@ -9265,7 +9265,7 @@ export type StudyFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    *
-   * Take `Â±n` Studies from the position of the cursor.
+   * Take `±n` Studies from the position of the cursor.
    */
   take?: number
   /**

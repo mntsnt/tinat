@@ -22,6 +22,7 @@ import {
   Wrench,
   Calculator,
   ChartSpline,
+  Pill,
 } from "lucide-react";
 
 export type SidebarLink = {
@@ -270,6 +271,7 @@ export function Sidebar({
       { title: "Sample Size Calculator", href: "/research-tools/sample-size-calculator", icon: <Calculator /> },
       { title: "Statistical Calculator", href: "/research-tools/statistical-calculator", icon: <ChartSpline /> },
       { title: "Graph Builder", href: "/research-tools/graph-builder", icon: <ChartSpline /> },
+      { title: "Drug Reference", href: "/research-tools/drug-reference", icon: <Pill /> },
     ];
     const primaryLinks = links.filter((link) => !isResearcherToolLink(link));
     const toolsNavigationId = mobile

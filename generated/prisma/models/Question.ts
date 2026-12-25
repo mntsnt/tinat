@@ -6,7 +6,7 @@
 /*
  * This file exports the `Question` model and its related types.
  *
- * ðŸŸ¢ You can import this file directly.
+ * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
 import type * as $Enums from "../enums"
@@ -197,7 +197,7 @@ export type QuestionAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    *
-   * Take `Â±n` Questions from the position of the cursor.
+   * Take `±n` Questions from the position of the cursor.
    */
   take?: number
   /**
@@ -2595,7 +2595,7 @@ export type QuestionFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    *
-   * Take `Â±n` Questions from the position of the cursor.
+   * Take `±n` Questions from the position of the cursor.
    */
   take?: number
   /**
@@ -2647,7 +2647,7 @@ export type QuestionFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extension
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    *
-   * Take `Â±n` Questions from the position of the cursor.
+   * Take `±n` Questions from the position of the cursor.
    */
   take?: number
   /**
@@ -2699,7 +2699,7 @@ export type QuestionFindManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    *
-   * Take `Â±n` Questions from the position of the cursor.
+   * Take `±n` Questions from the position of the cursor.
    */
   take?: number
   /**

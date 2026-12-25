@@ -819,6 +819,25 @@ model ProjectMember {
   @@index([userId])
 }
 
+model DrugReference {
+  id                String   @id @default(cuid())
+  rxcui             String   @unique
+  normalizedName    String
+  searchAliases     String[]
+  brandNames        String[]
+  genericNames      String[]
+  route             String[]
+  indications       String?  @db.Text
+  dosage            String?  @db.Text
+  warnings          String?  @db.Text
+  contraindications String?  @db.Text
+  adverseReactions  String?  @db.Text
+  drugInteractions  String?  @db.Text
+  updatedAt         DateTime @updatedAt
+
+  @@index([normalizedName])
+}
+
 model ProjectInvitation {
   id           String           @id @default(cuid())
   projectId    String

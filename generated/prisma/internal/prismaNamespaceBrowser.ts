@@ -6,7 +6,7 @@
 /*
  * WARNING: This is an internal file that is subject to change!
  *
- * ðŸ›‘ Under no circumstances should you import this file directly! ðŸ›‘
+ * 🛑 Under no circumstances should you import this file directly! 🛑
  *
  * All exports from this file are wrapped under a `Prisma` namespace object in the browser.ts file.
  * While this enables partial backward compatibility, it is not part of the stable public API.
@@ -91,6 +91,7 @@ export const ModelName = {
   AskQuestion: 'AskQuestion',
   ResearchProject: 'ResearchProject',
   ProjectMember: 'ProjectMember',
+  DrugReference: 'DrugReference',
   ProjectInvitation: 'ProjectInvitation',
   ProjectMilestone: 'ProjectMilestone',
   ProjectTask: 'ProjectTask',
@@ -781,6 +782,26 @@ export const ProjectMemberScalarFieldEnum = {
 } as const
 
 export type ProjectMemberScalarFieldEnum = (typeof ProjectMemberScalarFieldEnum)[keyof typeof ProjectMemberScalarFieldEnum]
+
+
+export const DrugReferenceScalarFieldEnum = {
+  id: 'id',
+  rxcui: 'rxcui',
+  normalizedName: 'normalizedName',
+  searchAliases: 'searchAliases',
+  brandNames: 'brandNames',
+  genericNames: 'genericNames',
+  route: 'route',
+  indications: 'indications',
+  dosage: 'dosage',
+  warnings: 'warnings',
+  contraindications: 'contraindications',
+  adverseReactions: 'adverseReactions',
+  drugInteractions: 'drugInteractions',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DrugReferenceScalarFieldEnum = (typeof DrugReferenceScalarFieldEnum)[keyof typeof DrugReferenceScalarFieldEnum]
 
 
 export const ProjectInvitationScalarFieldEnum = {

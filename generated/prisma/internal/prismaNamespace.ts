@@ -6,7 +6,7 @@
 /*
  * WARNING: This is an internal file that is subject to change!
  *
- * ðŸ›‘ Under no circumstances should you import this file directly! ðŸ›‘
+ * 🛑 Under no circumstances should you import this file directly! 🛑
  *
  * All exports from this file are wrapped under a `Prisma` namespace object in the client.ts file.
  * While this enables partial backward compatibility, it is not part of the stable public API.
@@ -437,6 +437,7 @@ export const ModelName = {
   AskQuestion: 'AskQuestion',
   ResearchProject: 'ResearchProject',
   ProjectMember: 'ProjectMember',
+  DrugReference: 'DrugReference',
   ProjectInvitation: 'ProjectInvitation',
   ProjectMilestone: 'ProjectMilestone',
   ProjectTask: 'ProjectTask',
@@ -493,7 +494,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "googleWorkspaceConnection" | "orcidConnection" | "zoteroConnection" | "zoteroOAuthRequest" | "passwordResetToken" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "notificationPreferences" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "paymentReferenceClaim" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectZoteroReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectGoogleDriveFolder" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
+    modelProps: "user" | "googleWorkspaceConnection" | "orcidConnection" | "zoteroConnection" | "zoteroOAuthRequest" | "passwordResetToken" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "notificationPreferences" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "paymentReferenceClaim" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "drugReference" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectZoteroReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectGoogleDriveFolder" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3454,6 +3455,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ProjectMemberCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ProjectMemberCountAggregateOutputType> | number
+        }
+      }
+    }
+    DrugReference: {
+      payload: Prisma.$DrugReferencePayload<ExtArgs>
+      fields: Prisma.DrugReferenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DrugReferenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DrugReferenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload>
+        }
+        findFirst: {
+          args: Prisma.DrugReferenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DrugReferenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload>
+        }
+        findMany: {
+          args: Prisma.DrugReferenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload>[]
+        }
+        create: {
+          args: Prisma.DrugReferenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload>
+        }
+        createMany: {
+          args: Prisma.DrugReferenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DrugReferenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload>[]
+        }
+        delete: {
+          args: Prisma.DrugReferenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload>
+        }
+        update: {
+          args: Prisma.DrugReferenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload>
+        }
+        deleteMany: {
+          args: Prisma.DrugReferenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DrugReferenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DrugReferenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload>[]
+        }
+        upsert: {
+          args: Prisma.DrugReferenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrugReferencePayload>
+        }
+        aggregate: {
+          args: Prisma.DrugReferenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDrugReference>
+        }
+        groupBy: {
+          args: Prisma.DrugReferenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DrugReferenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DrugReferenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DrugReferenceCountAggregateOutputType> | number
         }
       }
     }
@@ -7163,6 +7238,26 @@ export const ProjectMemberScalarFieldEnum = {
 export type ProjectMemberScalarFieldEnum = (typeof ProjectMemberScalarFieldEnum)[keyof typeof ProjectMemberScalarFieldEnum]
 
 
+export const DrugReferenceScalarFieldEnum = {
+  id: 'id',
+  rxcui: 'rxcui',
+  normalizedName: 'normalizedName',
+  searchAliases: 'searchAliases',
+  brandNames: 'brandNames',
+  genericNames: 'genericNames',
+  route: 'route',
+  indications: 'indications',
+  dosage: 'dosage',
+  warnings: 'warnings',
+  contraindications: 'contraindications',
+  adverseReactions: 'adverseReactions',
+  drugInteractions: 'drugInteractions',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DrugReferenceScalarFieldEnum = (typeof DrugReferenceScalarFieldEnum)[keyof typeof DrugReferenceScalarFieldEnum]
+
+
 export const ProjectInvitationScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
@@ -8608,6 +8703,7 @@ export type GlobalOmitConfig = {
   askQuestion?: Prisma.AskQuestionOmit
   researchProject?: Prisma.ResearchProjectOmit
   projectMember?: Prisma.ProjectMemberOmit
+  drugReference?: Prisma.DrugReferenceOmit
   projectInvitation?: Prisma.ProjectInvitationOmit
   projectMilestone?: Prisma.ProjectMilestoneOmit
   projectTask?: Prisma.ProjectTaskOmit
