@@ -1300,13 +1300,13 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
         {/* DEDICATED LEFT NAVIGATION SIDEBAR */}
         <aside
-          className={`fixed lg:static inset-y-0 left-0 z-40 w-60 sm:w-64 shrink-0 flex flex-col border-r border-border bg-card transition-transform duration-200 lg:translate-x-0 ${
+          className={`fixed lg:static inset-y-0 left-0 z-40 w-60 sm:w-64 shrink-0 flex flex-col border-r border-border bg-card transition-transform duration-200 lg:translate-x-0 lg:my-3 lg:ml-3 lg:h-[calc(100%-1.5rem)] lg:rounded-2xl lg:border lg:shadow-xs ${
             sidebarOpen ? "translate-x-0" : "-translate-x-full"
           }`}
           aria-label="Project workspace sidebar"
         >
           {/* Sidebar Top: Workspace Views Label */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-border/60">
+          <div className="mx-3 flex items-center justify-between px-1 py-3.5 border-b border-border/60">
             <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
               Workspace Views
             </span>
@@ -1321,7 +1321,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
           </div>
 
           {/* Navigation view items (Overview, Tasks, Team, Files, Studies, Records, Chat, AI) */}
-          <nav className="flex-1 overflow-y-auto p-3 space-y-1">
+          <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
             {[
               { id: "overview", label: "Overview", icon: Layers, count: null },
               { id: "tasks", label: "Tasks", icon: CheckCircle2, count: project.tasks?.length ?? 0 },
@@ -1343,7 +1343,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                     setActiveTab(tab.id as any);
                     setSidebarOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-xs font-medium transition-colors ${
+                  className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors ${
                     isActive
                       ? "bg-primary/10 text-primary font-semibold"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"

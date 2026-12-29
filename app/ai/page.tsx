@@ -586,10 +586,14 @@ export default function AIChatPage() {
       <aside
         className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-border bg-card/95 backdrop-blur-md transition-all duration-200 md:static md:translate-x-0 ${
           isSidebarOpen ? "translate-x-0 w-[280px]" : "-translate-x-full md:translate-x-0"
-        } ${isDesktopSidebarCollapsed ? "md:w-0 md:border-r-0 md:overflow-hidden" : "md:w-[280px] md:shrink-0"}`}
+        } ${
+          isDesktopSidebarCollapsed
+            ? "md:w-0 md:border-0 md:my-0 md:ml-0 md:overflow-hidden"
+            : "md:w-[280px] md:shrink-0 md:my-3 md:ml-3 md:h-[calc(100%-1.5rem)] md:rounded-2xl md:border md:shadow-xs"
+        }`}
       >
         {/* Sidebar Header */}
-        <div className="flex h-14 items-center justify-between border-b border-border/80 px-3.5">
+        <div className="mx-3 flex h-14 items-center justify-between border-b border-border/80 px-1">
           <Link
             href="/researcher"
             className="flex items-center gap-2 group transition-opacity hover:opacity-85"

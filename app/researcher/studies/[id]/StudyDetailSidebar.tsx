@@ -227,10 +227,10 @@ export function StudyDetailSidebar({
           }}
           title={collapsed ? item.label : undefined}
           className={cn(
-            "group relative flex min-h-9 items-center rounded-lg px-2.5 py-2 text-xs font-medium transition-all",
-            collapsed ? "justify-center" : "justify-between gap-2.5",
+            "group relative flex min-h-9 items-center rounded-xl px-3 py-2 text-xs font-medium transition-all",
+            collapsed ? "justify-center px-2" : "justify-between gap-2.5",
             isActive
-              ? "border-l-2 border-emerald-600 bg-emerald-500/10 text-emerald-900 font-semibold dark:border-emerald-400 dark:text-emerald-300"
+              ? "bg-emerald-500/10 text-emerald-900 font-semibold dark:text-emerald-300"
               : "text-muted-foreground hover:bg-muted hover:text-foreground"
           )}
         >
@@ -269,9 +269,9 @@ export function StudyDetailSidebar({
     }
 
     return (
-      <nav className="flex-1 space-y-1 overflow-y-auto px-2.5 py-2">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3">
         {!collapsed && (
-          <p className="px-2 pb-1.5 pt-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80">
+          <p className="px-2 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80">
             Study Sections
           </p>
         )}
@@ -284,10 +284,10 @@ export function StudyDetailSidebar({
           title={collapsed ? "More study sections" : undefined}
           onClick={() => setMoreSectionsOpen((open) => !open)}
           className={cn(
-            "group flex min-h-9 w-full items-center rounded-lg px-2.5 py-2 text-xs font-medium transition-all",
-            collapsed ? "justify-center" : "justify-between gap-2.5",
+            "group flex min-h-9 w-full items-center rounded-xl px-3 py-2 text-xs font-medium transition-all",
+            collapsed ? "justify-center px-2" : "justify-between gap-2.5",
             hasMoreActive
-              ? "border-l-2 border-emerald-600 bg-emerald-500/10 font-semibold text-emerald-900 dark:border-emerald-400 dark:text-emerald-300"
+              ? "bg-emerald-500/10 font-semibold text-emerald-900 dark:text-emerald-300"
               : "text-muted-foreground hover:bg-muted hover:text-foreground"
           )}
         >
@@ -315,7 +315,7 @@ export function StudyDetailSidebar({
     const collapsed = !mobile && isCollapsed;
 
     return (
-      <div ref={accountContainerRef} className="relative z-50 border-t border-border p-2.5 bg-card/40 shrink-0">
+      <div ref={accountContainerRef} className={cn("relative z-50 shrink-0 rounded-xl border border-border/70 bg-card/40", collapsed ? "mx-1.5 mb-2.5 p-1.5" : "mx-3 mb-3 p-2")}>
         {accountMenuOpen && (
           <div
             role="menu"
@@ -416,15 +416,15 @@ export function StudyDetailSidebar({
       {/* ── DESKTOP STUDY SIDEBAR ── */}
       <aside
         className={cn(
-          "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-card/70 md:flex z-30 select-none transition-[width] duration-200 ease-in-out",
+          "sticky top-3 hidden shrink-0 flex-col md:flex md:my-3 md:ml-3 md:h-[calc(100%-1.5rem)] rounded-2xl border border-border bg-card/70 shadow-xs z-30 select-none transition-[width] duration-200 ease-in-out",
           isCollapsed ? "w-16" : "w-60 xl:w-64"
         )}
       >
         {/* Top Header: Tinat Brand Logo */}
         <div
           className={cn(
-            "border-b border-border py-3 flex items-center shrink-0",
-            isCollapsed ? "px-0 justify-center h-14" : "px-3.5 h-14 justify-between"
+            "mx-3 border-b border-border/60 py-3.5 flex items-center shrink-0",
+            isCollapsed ? "px-0 justify-center h-14" : "px-1 h-14 justify-between"
           )}
         >
           <Link
@@ -444,12 +444,12 @@ export function StudyDetailSidebar({
         </div>
 
         {/* Back Link to All Studies */}
-        <div className={cn("border-b border-border/60 p-2", isCollapsed && "flex justify-center")}>
+        <div className={cn("mx-3 border-b border-border/60 py-2", isCollapsed && "mx-1.5 flex justify-center")}>
           <Link
             href="/researcher/studies"
             title={isCollapsed ? "Back to Studies" : undefined}
             className={cn(
-              "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors",
+              "flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors",
               isCollapsed && "justify-center px-2"
             )}
           >
@@ -460,7 +460,7 @@ export function StudyDetailSidebar({
 
         {/* Study Context Card (Truncated title + status badge) */}
         {!isCollapsed && (
-          <div className="border-b border-border/60 p-3 bg-muted/20">
+          <div className="mx-3 mt-2.5 rounded-xl border border-border/60 p-3 bg-muted/20">
             <div className="flex items-center justify-between gap-1 mb-1">
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">
                 {category || "Health Study"}

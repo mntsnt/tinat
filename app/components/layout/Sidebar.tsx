@@ -104,17 +104,17 @@ export function Sidebar({
     participant: {
       badge: "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300",
       avatar: "bg-emerald-700 text-white dark:bg-emerald-600",
-      active: "border-l-2 border-emerald-700 bg-emerald-50 text-emerald-900 dark:border-emerald-400 dark:bg-emerald-950/50 dark:text-emerald-200",
+      active: "bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200 font-semibold",
     },
     researcher: {
       badge: "bg-cyan-50 text-cyan-900 dark:bg-cyan-950/50 dark:text-cyan-300",
       avatar: "bg-cyan-800 text-white dark:bg-cyan-700",
-      active: "border-l-2 border-cyan-800 bg-cyan-50 text-cyan-950 dark:border-cyan-400 dark:bg-cyan-950/50 dark:text-cyan-200",
+      active: "bg-cyan-50 text-cyan-950 dark:bg-cyan-950/50 dark:text-cyan-200 font-semibold",
     },
     admin: {
       badge: "bg-rose-50 text-rose-900 dark:bg-rose-950/50 dark:text-rose-300",
       avatar: "bg-rose-700 text-white dark:bg-rose-600",
-      active: "border-l-2 border-rose-700 bg-rose-50 text-rose-950 dark:border-rose-400 dark:bg-rose-950/50 dark:text-rose-200",
+      active: "bg-rose-50 text-rose-950 dark:bg-rose-950/50 dark:text-rose-200 font-semibold",
     },
   };
   const colors = roleColors[roleColor];
@@ -235,12 +235,12 @@ export function Sidebar({
           if (mobile) closeMobileMenu();
         }}
         className={cn(
-          "group flex items-center rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors border-l-2",
+          "group flex items-center rounded-xl px-3 py-2 text-[13px] font-medium transition-colors",
           mobile ? "min-h-11" : "min-h-9",
-          collapsed ? "justify-center gap-0" : "gap-2.5",
+          collapsed ? "justify-center gap-0 px-2" : "gap-2.5",
           isActive
             ? colors.active
-            : "border-transparent text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+            : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
         )}
       >
         <span
@@ -277,13 +277,13 @@ export function Sidebar({
       : "researcher-tools-navigation";
 
     return (
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-3">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3">
         {(roleColor === "researcher" ? primaryLinks : links).map((link) =>
           renderNavLink(link, mobile)
         )}
         {roleColor === "researcher" && researcherTools.length > 0 && (
           <>
-            <div className="mx-2 my-2 border-t border-border" />
+            <div className="mx-1.5 my-2.5 border-t border-border/70" />
             <button
               type="button"
               aria-expanded={researchToolsOpen}
@@ -292,8 +292,8 @@ export function Sidebar({
               title={collapsed ? "Research tools" : undefined}
               onClick={() => setResearchToolsOpen((open) => !open)}
               className={cn(
-                "flex min-h-9 w-full items-center rounded-md px-2.5 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground",
-                collapsed ? "justify-center" : "gap-2.5"
+                "flex min-h-9 w-full items-center rounded-xl px-3 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground",
+                collapsed ? "justify-center px-2" : "gap-2.5"
               )}
             >
               <Wrench className="h-4 w-4 shrink-0" />
@@ -304,7 +304,7 @@ export function Sidebar({
                 />
               )}
             </button>
-            <div id={toolsNavigationId} hidden={!researchToolsOpen} className="space-y-0.5">
+            <div id={toolsNavigationId} hidden={!researchToolsOpen} className="space-y-1">
               {researcherTools.map((link) => renderNavLink(link, mobile))}
             </div>
           </>
@@ -317,7 +317,7 @@ export function Sidebar({
     const collapsed = !mobile && isCollapsed;
     
     return (
-    <div className="relative z-50 border-t border-border p-2.5 shrink-0">
+    <div className={cn("relative z-50 shrink-0", collapsed ? "mx-1.5 mb-2.5 rounded-xl border border-border/70 p-1.5" : "mx-3 mb-3 rounded-xl border border-border/70 p-2")}>
       {accountMenuOpen && (
         <div
           role="menu"
@@ -431,7 +431,7 @@ export function Sidebar({
     const collapsed = !mobile && isCollapsed;
     
     return (
-    <div className={cn("border-b border-border py-3 flex items-center shrink-0", collapsed ? "px-0 justify-center h-16" : "px-3.5 h-16")}>
+    <div className={cn("mx-3 border-b border-border/60 py-3.5 flex items-center shrink-0", collapsed ? "px-0 justify-center h-16" : "px-1 h-16")}>
       <Link href={dashboardHref} className={cn("flex items-center transition-opacity hover:opacity-80", collapsed ? "justify-center" : "gap-2.5")}>
         <TinatLogo size={22} variant="color" />
         {!collapsed && (
@@ -459,7 +459,7 @@ export function Sidebar({
         suppressHydrationWarning
         onTransitionEnd={() => setIsAnimating(false)}
         className={cn(
-          "sticky top-0 z-30 hidden h-full shrink-0 flex-col border-r border-border bg-card/70 md:flex",
+          "sticky top-3 z-30 hidden shrink-0 flex-col md:flex md:my-3 md:ml-3 md:h-[calc(100%-1.5rem)] rounded-2xl border border-border bg-card/70 shadow-xs",
           isAnimating && "transition-[width] duration-200 ease-out",
           isCollapsed ? "w-16" : "w-56"
         )}

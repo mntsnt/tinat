@@ -95,9 +95,9 @@ export function AcademySidebar({ module, activeLessonSlug }: AcademySidebarProps
                 href={`/academy/${module.slug}/${lesson.slug}`}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "group flex items-start gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors",
+                  "group flex items-start gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors",
                   isActive
-                    ? "border-l-2 border-foreground bg-muted font-medium text-foreground"
+                    ? "bg-muted font-medium text-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -195,7 +195,7 @@ export function AcademySidebar({ module, activeLessonSlug }: AcademySidebarProps
       </aside>
 
       {/* Desktop Persistent Sidebar */}
-      <aside className="sticky top-0 hidden h-[calc(100dvh-7rem)] w-72 shrink-0 border-r border-border bg-background @4xl:block">
+      <aside className="sticky top-3 hidden h-[calc(100dvh-8.5rem)] w-72 shrink-0 rounded-2xl border border-border bg-background shadow-xs @4xl:my-3 @4xl:ml-3 @4xl:block">
         {sidebarContent}
       </aside>
     </>
