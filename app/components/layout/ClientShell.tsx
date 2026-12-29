@@ -19,6 +19,7 @@ const DASHBOARD_PREFIXES = [
   "/ai",
   "/forms",
   "/f",
+  "/tg",
   "/status",
   "/profile",
   "/register",

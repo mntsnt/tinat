@@ -29,7 +29,8 @@ type TelegramUpdate = {
 function buildHelpText(role?: string | null): string {
   const base = [
     "<b>Tinat Bot Commands</b>",
-    "/studies — Check open studies",
+    "/open — Open Tinat inside Telegram",
+    "/studies — Browse open studies in Telegram",
     "/status — View your quick summary",
     "/wallet — View your Tinat Credits balance",
     "/unlink — Disconnect this Telegram chat",
@@ -38,6 +39,7 @@ function buildHelpText(role?: string | null): string {
   if (role === "RESEARCHER") {
     return [
       "<b>Tinat Bot Commands (Researcher)</b>",
+      "/open — Open Tinat inside Telegram",
       "/status — Active studies, responses &amp; 7-day pace",
       "/studies — Open your studies workspace",
       "/wallet — View your Tinat Credits balance",
@@ -143,7 +145,7 @@ export async function POST(request: Request) {
       await sendTelegramMessage(
         chatId,
         `Connected to <b>${escapeTelegramHtml(linkToken.user.name)}</b>.\nYou will now receive instant alerts from Tinat.\n\n${buildHelpText(linkToken.user.role)}`,
-        { button: { text: "Open Dashboard", url: `${baseUrl}/dashboard` } }
+        { button: { text: "Open Tinat App", webAppUrl: `${baseUrl}/tg?next=/dashboard` } }
       );
       return NextResponse.json({ ok: true });
     }
@@ -188,14 +190,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
+    if (command === "/open") {
+      const target =
+        user.role === "RESEARCHER" ? "/researcher" : user.role === "PARTICIPANT" ? "/participant/studies" : "/dashboard";
+      await sendTelegramMessage(chatId, "Tap below to open <b>Tinat</b> right inside Telegram.", {
+        button: { text: "Open Tinat App", webAppUrl: `${baseUrl}/tg?next=${encodeURIComponent(target)}` },
+      });
+      return NextResponse.json({ ok: true });
+    }
+
     if (command === "/wallet") {
       const balance = user.wallet?.balance ?? 0;
-      const walletUrl =
-        user.role === "RESEARCHER" ? `${baseUrl}/researcher/studies` : `${baseUrl}/participant/wallet`;
+      const target = user.role === "RESEARCHER" ? "/researcher/studies" : "/participant/wallet";
       await sendTelegramMessage(
         chatId,
         `<b>Tinat Credits Balance</b>\n${balance.toLocaleString()} TC`,
-        { button: { text: "Open Wallet", url: walletUrl } }
+        { button: { text: "Open Wallet", webAppUrl: `${baseUrl}/tg?next=${encodeURIComponent(target)}` } }
       );
       return NextResponse.json({ ok: true });
     }
@@ -208,7 +218,7 @@ export async function POST(request: Request) {
         await sendTelegramMessage(
           chatId,
           `You have <b>${count}</b> ${count === 1 ? "study" : "studies"} in your workspace.`,
-          { button: { text: "Manage Studies", url: `${baseUrl}/researcher/studies` } }
+          { button: { text: "Manage Studies", webAppUrl: `${baseUrl}/tg?next=${encodeURIComponent("/researcher/studies")}` } }
         );
       } else {
         const openCount = await prisma.study.count({
@@ -221,7 +231,7 @@ export async function POST(request: Request) {
         await sendTelegramMessage(
           chatId,
           `There are <b>${openCount}</b> open public ${openCount === 1 ? "study" : "studies"} on Tinat right now.`,
-          { button: { text: "Browse Studies", url: `${baseUrl}/participant/studies` } }
+          { button: { text: "Browse Studies", webAppUrl: `${baseUrl}/tg?next=${encodeURIComponent("/participant/studies")}` } }
         );
       }
       return NextResponse.json({ ok: true });
@@ -258,7 +268,7 @@ export async function POST(request: Request) {
           `Pending collector apps: <b>${pendingApps}</b>`,
         ];
         await sendTelegramMessage(chatId, lines.join("\n"), {
-          button: { text: "Open Researcher Dashboard", url: `${baseUrl}/researcher` },
+          button: { text: "Open Researcher Dashboard", webAppUrl: `${baseUrl}/tg?next=${encodeURIComponent("/researcher")}` },
         });
       } else {
         const [completedLinks, openCount] = await Promise.all([
@@ -275,7 +285,7 @@ export async function POST(request: Request) {
           `Credits balance: <b>${balance.toLocaleString()} TC</b>`,
         ];
         await sendTelegramMessage(chatId, lines.join("\n"), {
-          button: { text: "Open Participant Dashboard", url: `${baseUrl}/participant` },
+          button: { text: "Open Participant Dashboard", webAppUrl: `${baseUrl}/tg?next=${encodeURIComponent("/participant")}` },
         });
       }
       return NextResponse.json({ ok: true });

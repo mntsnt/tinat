@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
+import crypto from "crypto";
 import test from "node:test";
 import {
   escapeTelegramHtml,
   verifyTelegramWebhookSecret,
 } from "../lib/telegram";
+import {
+  sanitizeMiniAppNextPath,
+  verifyTelegramWebAppInitData,
+} from "../lib/telegramWebApp";
 
 test("escapeTelegramHtml escapes HTML special characters safely", () => {
   assert.equal(
@@ -30,4 +35,45 @@ test("verifyTelegramWebhookSecret enforces exact secret header match and rejects
       process.env.TELEGRAM_WEBHOOK_SECRET = previous;
     }
   }
+});
+
+function signTestInitData(fields: Record<string, string>, botToken: string): string {
+  const sorted = Object.keys(fields)
+    .sort()
+    .map((key) => `${key}=${fields[key]}`)
+    .join("\n");
+  const secretKey = crypto.createHmac("sha256", "WebAppData").update(botToken).digest();
+  const hash = crypto.createHmac("sha256", secretKey).update(sorted).digest("hex");
+  const params = new URLSearchParams({ ...fields, hash });
+  return params.toString();
+}
+
+test("verifyTelegramWebAppInitData accepts valid HMAC and rejects tampering, wrong token, or stale auth_date", () => {
+  const token = "123456:TEST_BOT_TOKEN";
+  const now = 1_700_000_000;
+  const userJson = JSON.stringify({ id: 987654321, username: "abebe", first_name: "Abebe" });
+  const valid = signTestInitData({ auth_date: String(now - 60), user: userJson }, token);
+
+  const parsed = verifyTelegramWebAppInitData(valid, token, now);
+  assert.ok(parsed);
+  assert.equal(parsed.telegramUserId, "987654321");
+  assert.equal(parsed.username, "abebe");
+  assert.equal(parsed.firstName, "Abebe");
+
+  // Wrong token
+  assert.equal(verifyTelegramWebAppInitData(valid, "999999:OTHER_TOKEN", now), null);
+  // Tampered payload
+  assert.equal(verifyTelegramWebAppInitData(valid.replace("abebe", "hacker"), token, now), null);
+  // Expired auth_date (> 24h)
+  const stale = signTestInitData({ auth_date: String(now - 90_000), user: userJson }, token);
+  assert.equal(verifyTelegramWebAppInitData(stale, token, now), null);
+});
+
+test("sanitizeMiniAppNextPath allows only safe internal paths", () => {
+  assert.equal(sanitizeMiniAppNextPath("/participant/studies/abc", "PARTICIPANT"), "/participant/studies/abc");
+  assert.equal(sanitizeMiniAppNextPath("/researcher", "RESEARCHER"), "/researcher");
+  assert.equal(sanitizeMiniAppNextPath("https://evil.example", "PARTICIPANT"), "/participant/studies");
+  assert.equal(sanitizeMiniAppNextPath("//evil.example", "RESEARCHER"), "/researcher");
+  assert.equal(sanitizeMiniAppNextPath("/\\evil", "PARTICIPANT"), "/participant/studies");
+  assert.equal(sanitizeMiniAppNextPath(null, "RESEARCHER"), "/researcher");
 });

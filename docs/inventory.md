@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-29T18:45:10.152Z<br />
+**Generated At:** 2026-12-29T19:00:53.681Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -156,7 +156,7 @@
 
 ---
 
-## 3. Web Application Page Routes (73 Pages)
+## 3. Web Application Page Routes (74 Pages)
 
 | Page Route | Relative Path |
 | :--- | :--- |
@@ -232,11 +232,12 @@
 | `/reset-password` | `app/reset-password/page.tsx` |
 | `/status` | `app/status/page.tsx` |
 | `/terms` | `app/terms/page.tsx` |
+| `/tg` | `app/tg/page.tsx` |
 | `/verify-email` | `app/verify-email/page.tsx` |
 
 ---
 
-## 4. API Route Handlers (169 Handlers)
+## 4. API Route Handlers (170 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -400,6 +401,7 @@
 | `/api/submissions/[id]/review` | `PATCH` | `AUTHENTICATED_USER` | `app/api/submissions/[id]/review/route.ts` |
 | `/api/submissions/batch` | `POST` | `AUTHENTICATED_USER` | `app/api/submissions/batch/route.ts` |
 | `/api/telegram/link` | `GET` `POST` `DELETE` | `AUTHENTICATED_USER` | `app/api/telegram/link/route.ts` |
+| `/api/telegram/webapp-auth` | `POST` | `PUBLIC / UNGUARDED` | `app/api/telegram/webapp-auth/route.ts` |
 | `/api/telegram/webhook` | `POST` | `PUBLIC / UNGUARDED` | `app/api/telegram/webhook/route.ts` |
 | `/api/user/dsr/consent` | `POST` | `AUTHENTICATED_USER` | `app/api/user/dsr/consent/route.ts` |
 | `/api/user/dsr/delete` | `POST` | `AUTHENTICATED_USER` | `app/api/user/dsr/delete/route.ts` |

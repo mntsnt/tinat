@@ -4,7 +4,8 @@ import { SITE_URL } from "./siteUrl";
 
 export interface TelegramInlineButton {
   text: string;
-  url: string;
+  url?: string;
+  webAppUrl?: string;
 }
 
 export function isTelegramConfigured(): boolean {
@@ -63,9 +64,16 @@ export async function sendTelegramMessage(
     };
 
     if (options?.button) {
-      payload.reply_markup = {
-        inline_keyboard: [[{ text: options.button.text, url: options.button.url }]],
-      };
+      const btn = options.button;
+      const inlineBtn =
+        btn.webAppUrl && btn.webAppUrl.startsWith("https://")
+          ? { text: btn.text, web_app: { url: btn.webAppUrl } }
+          : { text: btn.text, url: btn.url || btn.webAppUrl };
+      if (inlineBtn.url || "web_app" in inlineBtn) {
+        payload.reply_markup = {
+          inline_keyboard: [[inlineBtn]],
+        };
+      }
     }
 
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
