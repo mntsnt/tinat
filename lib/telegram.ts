@@ -16,6 +16,11 @@ export function getTelegramBotUsername(): string {
   return (process.env.TELEGRAM_BOT_USERNAME || "").trim().replace(/^@/, "");
 }
 
+export function getTelegramChannelId(): string {
+  const configured = (process.env.TELEGRAM_CHANNEL_ID || "").trim();
+  return configured || "@tinat_et";
+}
+
 export function getAppBaseUrl(): string {
   const configured = (process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL || SITE_URL).trim();
   return configured.replace(/\/+$/, "");
@@ -92,6 +97,70 @@ export async function sendTelegramMessage(
   } catch (error) {
     console.error("[Telegram] sendMessage error:", error);
     return false;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+export async function sendTelegramPhoto(
+  chatId: string | number,
+  photo: Blob,
+  filename: string,
+  captionHtml: string,
+  button?: TelegramInlineButton
+): Promise<{ ok: boolean; error?: string; messageId?: number }> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!token) {
+    return { ok: false, error: "Telegram bot token is not configured on the server." };
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const form = new FormData();
+    form.append("chat_id", String(chatId));
+    form.append("photo", photo, filename);
+    if (captionHtml.trim()) {
+      form.append("caption", captionHtml.slice(0, 1024));
+      form.append("parse_mode", "HTML");
+    }
+    if (button) {
+      const inlineBtn =
+        button.webAppUrl && button.webAppUrl.startsWith("https://")
+          ? { text: button.text, web_app: { url: button.webAppUrl } }
+          : { text: button.text, url: button.url || button.webAppUrl };
+      if (inlineBtn.url || "web_app" in inlineBtn) {
+        form.append(
+          "reply_markup",
+          JSON.stringify({ inline_keyboard: [[inlineBtn]] })
+        );
+      }
+    }
+
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
+      method: "POST",
+      body: form,
+      signal: controller.signal,
+    });
+
+    const payload = (await res.json().catch(() => null)) as
+      | { ok?: boolean; description?: string; result?: { message_id?: number } }
+      | null;
+
+    if (!res.ok || !payload?.ok) {
+      const description = payload?.description || `Telegram API error (${res.status})`;
+      console.error(`[Telegram] sendPhoto failed (${res.status}):`, description);
+      return { ok: false, error: description };
+    }
+
+    return { ok: true, messageId: payload.result?.message_id };
+  } catch (error) {
+    console.error("[Telegram] sendPhoto error:", error);
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Failed to reach Telegram API.",
+    };
   } finally {
     clearTimeout(timeout);
   }

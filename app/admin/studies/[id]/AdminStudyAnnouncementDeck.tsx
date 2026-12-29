@@ -7,8 +7,10 @@ import {
   Copy,
   Download,
   LayoutTemplate,
+  Loader2,
   RectangleHorizontal,
   RectangleVertical,
+  Send,
   Share2,
   Smartphone,
   Sparkles,
@@ -285,6 +287,38 @@ export function AdminStudyAnnouncementDeck({
   const [downloading, setDownloading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [fontsReady, setFontsReady] = useState(false);
+  const [channelName, setChannelName] = useState("@tinat_et");
+  const [telegramConfigured, setTelegramConfigured] = useState(false);
+  const [postingTelegram, setPostingTelegram] = useState(false);
+  const [postedTelegram, setPostedTelegram] = useState(false);
+  const [telegramError, setTelegramError] = useState("");
+  const [caption, setCaption] = useState(() => {
+    const reward = rewardCredits > 0 ? `${rewardCredits} TC reward` : "Open participation";
+    const target = participantTarget > 0 ? ` · Target: ${participantTarget}` : "";
+    const duration = estimatedMinutes ? ` · ~${estimatedMinutes} min` : "";
+    return [
+      title,
+      category || "Health Research",
+      `Led by ${researcherName}${institution ? ` · ${institution}` : ""}`,
+      `${reward}${target}${duration}`,
+    ].join("\n");
+  });
+
+  useEffect(() => {
+    if (!open) return;
+    let active = true;
+    fetch(`/api/admin/studies/${studyId}/telegram-announce`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { configured?: boolean; channel?: string } | null) => {
+        if (!active || !data) return;
+        setTelegramConfigured(Boolean(data.configured));
+        if (data.channel) setChannelName(data.channel);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [open, studyId]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -736,6 +770,40 @@ export function AdminStudyAnnouncementDeck({
     await downloadDeck();
   }
 
+  async function postToTelegramChannel() {
+    setPostingTelegram(true);
+    setTelegramError("");
+    setPostedTelegram(false);
+    try {
+      const blob = await canvasBlob();
+      if (!blob) {
+        throw new Error("Could not render announcement image.");
+      }
+      const form = new FormData();
+      form.append("image", blob, `tinat-study-${studyId}-${format}-${theme}.png`);
+      form.append("caption", caption.trim());
+
+      const res = await fetch(`/api/admin/studies/${studyId}/telegram-announce`, {
+        method: "POST",
+        body: form,
+      });
+      const data = (await res.json().catch(() => null)) as
+        | { ok?: boolean; channel?: string; error?: string }
+        | null;
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || `Failed to post to ${channelName}.`);
+      }
+      setPostedTelegram(true);
+      window.setTimeout(() => setPostedTelegram(false), 4000);
+    } catch (err) {
+      setTelegramError(
+        err instanceof Error ? err.message : `Failed to post to ${channelName}.`
+      );
+    } finally {
+      setPostingTelegram(false);
+    }
+  }
+
   return (
     <>
       <Button
@@ -924,6 +992,53 @@ export function AdminStudyAnnouncementDeck({
                         <span>Share</span>
                       </button>
                     </div>
+
+                    {telegramConfigured && (
+                      <div className="space-y-2 rounded-xl border border-border/70 bg-muted/20 p-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                            Telegram ({channelName})
+                          </span>
+                          <span className="text-[11px] text-muted-foreground">
+                            {caption.length}/1000
+                          </span>
+                        </div>
+                        <textarea
+                          value={caption}
+                          onChange={(e) => setCaption(e.target.value)}
+                          maxLength={1000}
+                          rows={3}
+                          aria-label="Telegram post caption"
+                          className="w-full resize-none rounded-lg border border-input bg-background px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        />
+                        <button
+                          type="button"
+                          onClick={postToTelegramChannel}
+                          disabled={postingTelegram}
+                          className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
+                        >
+                          {postingTelegram ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : postedTelegram ? (
+                            <Check className="h-3.5 w-3.5" />
+                          ) : (
+                            <Send className="h-3.5 w-3.5" />
+                          )}
+                          <span>
+                            {postingTelegram
+                              ? `Posting to ${channelName}…`
+                              : postedTelegram
+                                ? `Posted to ${channelName}`
+                                : `Post to ${channelName}`}
+                          </span>
+                        </button>
+                        {telegramError && (
+                          <p className="rounded-md border border-destructive/30 bg-destructive/10 px-2.5 py-1.5 text-[11px] text-destructive">
+                            {telegramError}
+                          </p>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
 

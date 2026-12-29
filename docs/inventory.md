@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-29T19:00:53.681Z<br />
+**Generated At:** 2026-12-29T19:12:46.749Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -237,7 +237,7 @@
 
 ---
 
-## 4. API Route Handlers (170 Handlers)
+## 4. API Route Handlers (171 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -263,6 +263,7 @@
 | `/api/admin/studies/[id]` | `GET` | `[ADMIN]` | `app/api/admin/studies/[id]/route.ts` |
 | `/api/admin/studies/[id]/ethics` | `GET` `PATCH` | `[ADMIN]` | `app/api/admin/studies/[id]/ethics/route.ts` |
 | `/api/admin/studies/[id]/status` | `PATCH` | `[ADMIN]` | `app/api/admin/studies/[id]/status/route.ts` |
+| `/api/admin/studies/[id]/telegram-announce` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/admin/studies/[id]/telegram-announce/route.ts` |
 | `/api/admin/users` | `GET` | `[ADMIN]` | `app/api/admin/users/route.ts` |
 | `/api/admin/users/[id]` | `GET` `PATCH` `DELETE` | `[ADMIN]; DELETE: designated admin` | `app/api/admin/users/[id]/route.ts` |
 | `/api/admin/verifications` | `GET` | `[ADMIN]` | `app/api/admin/verifications/route.ts` |
