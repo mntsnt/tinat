@@ -183,24 +183,27 @@ export default async function ParticipantDashboard() {
                     className="line-clamp-2 text-xs text-muted-foreground"
                   />
                 </CardContent>
-                <CardFooter className="flex-col gap-2.5 pt-0">
+                <CardFooter className="flex-col gap-3 pt-0">
                   <ButtonLink href={`/participant/studies/${study.id}`} variant="outline" size="sm" className="w-full">
                     View study
                   </ButtonLink>
-                  <BecomeCollectorButton
-                    studyId={study.id}
-                    studyTitle={study.title}
-                    researcherName={study.researcher?.name || "Researcher"}
-                    category={study.category || undefined}
-                    initialStatus={userCollectorApplications.get(study.id) || null}
-                    isAssigned={assignedStudyIds.has(study.id)}
-                  />
                   <StudyCardActions
                     studyId={study.id}
                     studyTitle={study.title}
                     initialLiked={study.likes.length > 0}
                     initialLikeCount={study._count.likes}
                     initialCommentCount={study._count.comments}
+                    collectorAction={
+                      <BecomeCollectorButton
+                        studyId={study.id}
+                        studyTitle={study.title}
+                        researcherName={study.researcher?.name || "Researcher"}
+                        category={study.category || undefined}
+                        initialStatus={userCollectorApplications.get(study.id) || null}
+                        isAssigned={assignedStudyIds.has(study.id)}
+                        iconOnly
+                      />
+                    }
                   />
                 </CardFooter>
               </Card>

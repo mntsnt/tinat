@@ -21,6 +21,7 @@ interface BecomeCollectorButtonProps {
   category?: string;
   initialStatus?: "PENDING" | "APPROVED" | "DECLINED" | null;
   isAssigned?: boolean;
+  iconOnly?: boolean;
   className?: string;
 }
 
@@ -31,6 +32,7 @@ export function BecomeCollectorButton({
   category,
   initialStatus = null,
   isAssigned = false,
+  iconOnly = false,
   className,
 }: BecomeCollectorButtonProps) {
   const [status, setStatus] = useState<"PENDING" | "APPROVED" | "DECLINED" | null>(initialStatus);
@@ -89,6 +91,23 @@ export function BecomeCollectorButton({
   };
 
   if (assigned) {
+    if (iconOnly) {
+      return (
+        <ButtonLink
+          href="/collector/dashboard"
+          variant="ghost"
+          size="sm"
+          title="Active Collector — open field workspace"
+          aria-label="Active Collector — open field workspace"
+          className={
+            className ||
+            "inline-flex h-auto items-center justify-center rounded-md px-2 py-1 text-emerald-600 transition-colors hover:bg-muted dark:text-emerald-400"
+          }
+        >
+          <CheckCircle2 className="h-3.5 w-3.5" />
+        </ButtonLink>
+      );
+    }
     return (
       <ButtonLink
         href="/collector/dashboard"
@@ -106,6 +125,22 @@ export function BecomeCollectorButton({
   }
 
   if (status === "PENDING") {
+    if (iconOnly) {
+      return (
+        <button
+          type="button"
+          disabled
+          title="Collector application pending"
+          aria-label="Collector application pending"
+          className={
+            className ||
+            "inline-flex cursor-default items-center justify-center rounded-md px-2 py-1 text-amber-600 opacity-90 dark:text-amber-400"
+          }
+        >
+          <Clock className="h-3.5 w-3.5" />
+        </button>
+      );
+    }
     return (
       <Button
         variant="outline"
@@ -124,19 +159,34 @@ export function BecomeCollectorButton({
 
   return (
     <>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={() => setModalOpen(true)}
-        className={
-          className ||
-          "w-full text-xs gap-1.5 h-8 border-border hover:border-emerald-500/50 hover:bg-emerald-50/50 hover:text-emerald-700 dark:hover:bg-emerald-950/20 dark:hover:text-emerald-300 transition-colors"
-        }
-      >
-        <ClipboardList className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-        Become a Collector
-      </Button>
+      {iconOnly ? (
+        <button
+          type="button"
+          onClick={() => setModalOpen(true)}
+          title="Become a Collector"
+          aria-label="Become a Collector"
+          className={
+            className ||
+            "inline-flex items-center justify-center rounded-md px-2 py-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          }
+        >
+          <ClipboardList className="h-3.5 w-3.5" />
+        </button>
+      ) : (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => setModalOpen(true)}
+          className={
+            className ||
+            "w-full text-xs gap-1.5 h-8 border-border hover:border-emerald-500/50 hover:bg-emerald-50/50 hover:text-emerald-700 dark:hover:bg-emerald-950/20 dark:hover:text-emerald-300 transition-colors"
+          }
+        >
+          <ClipboardList className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          Become a Collector
+        </Button>
+      )}
 
       {modalOpen &&
         typeof document !== "undefined" &&

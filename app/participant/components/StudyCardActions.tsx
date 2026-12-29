@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
   Check,
@@ -35,6 +35,7 @@ interface StudyCardActionsProps {
   initialLiked: boolean;
   initialLikeCount: number;
   initialCommentCount: number;
+  collectorAction?: ReactNode;
 }
 
 function formatRelativeDate(iso: string): string {
@@ -68,6 +69,7 @@ export function StudyCardActions({
   initialLiked,
   initialLikeCount,
   initialCommentCount,
+  collectorAction,
 }: StudyCardActionsProps) {
   const { success: toastSuccess, error: toastError } = useToast();
 
@@ -248,6 +250,8 @@ export function StudyCardActions({
           <MessageSquare className="h-3.5 w-3.5" />
           <span className="tabular-nums">{commentCount}</span>
         </button>
+
+        {collectorAction}
 
         <button
           type="button"
