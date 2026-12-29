@@ -92,6 +92,8 @@ export default async function AdminStudyDetailPage({ params }: Props) {
                 institution={study.researcher.institution}
                 rewardCredits={study.rewardCredits}
                 participantTarget={study.participantTarget}
+                questionCount={study.questions.length}
+                estimatedMinutes={study.estimatedMinutes}
                 status={study.status}
                 createdAt={study.createdAt}
               />
