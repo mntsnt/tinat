@@ -18,6 +18,7 @@ import { PageShell } from "@/app/components/ui/PageShell";
 import type { Prisma } from "@/generated/prisma/client";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { EmptyState } from "@/app/components/ui/EmptyState";
+import { StudyCardActions } from "../components/StudyCardActions";
 
 export default async function StudyDiscoveryPage({
   searchParams,
@@ -88,7 +89,8 @@ export default async function StudyDiscoveryPage({
     where: whereClause,
     include: {
       researcher: { select: { id: true, name: true, isVerified: true, institution: true } },
-      _count: { select: { questions: true, responses: true } },
+      likes: { where: { userId: user.id }, select: { id: true } },
+      _count: { select: { questions: true, responses: true, likes: true, comments: true } },
     },
     orderBy: { createdAt: "desc" },
   });
@@ -406,6 +408,14 @@ export default async function StudyDiscoveryPage({
                       isAssigned={assignedStudyIds.has(study.id)}
                     />
                   </div>
+
+                  <StudyCardActions
+                    studyId={study.id}
+                    studyTitle={study.title}
+                    initialLiked={study.likes.length > 0}
+                    initialLikeCount={study._count.likes}
+                    initialCommentCount={study._count.comments}
+                  />
                 </CardFooter>
               </Card>
             );

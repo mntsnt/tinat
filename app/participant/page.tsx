@@ -16,6 +16,7 @@ import { getCompletedStudyLinksForUser } from "@/lib/identity/linkService";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { PageShell } from "@/app/components/ui/PageShell";
 import { EmptyState } from "@/app/components/ui/EmptyState";
+import { StudyCardActions } from "./components/StudyCardActions";
 
 export default async function ParticipantDashboard() {
   const session = await getSession();
@@ -58,7 +59,8 @@ export default async function ParticipantDashboard() {
       ],
     },
     include: {
-      _count: { select: { questions: true, responses: true } },
+      likes: { where: { userId: user.id }, select: { id: true } },
+      _count: { select: { questions: true, responses: true, likes: true, comments: true } },
     },
     orderBy: { createdAt: "desc" },
   });
@@ -167,10 +169,17 @@ export default async function ParticipantDashboard() {
                     className="line-clamp-2 text-xs text-muted-foreground"
                   />
                 </CardContent>
-                <CardFooter className="pt-0">
+                <CardFooter className="flex-col gap-3 pt-0">
                   <ButtonLink href={`/participant/studies/${study.id}`} variant="outline" size="sm" className="w-full">
                     View study
                   </ButtonLink>
+                  <StudyCardActions
+                    studyId={study.id}
+                    studyTitle={study.title}
+                    initialLiked={study.likes.length > 0}
+                    initialLikeCount={study._count.likes}
+                    initialCommentCount={study._count.comments}
+                  />
                 </CardFooter>
               </Card>
             ))}

@@ -3,6 +3,56 @@ import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await params;
+    const auth = await requireUser(request);
+    if (!auth.ok) return auth.response;
+    const user = auth.user;
+
+    const study = await prisma.study.findFirst({
+      where: { id, ...NON_FORM_STUDY_WHERE },
+      select: {
+        id: true,
+        status: true,
+        isPrivate: true,
+        researcherId: true,
+        assignedParticipants: { where: { userId: user.id }, select: { id: true } },
+        dataCollectors: { where: { userId: user.id }, select: { id: true } },
+      },
+    });
+
+    if (!study) {
+      return NextResponse.json({ error: "Study not found." }, { status: 404 });
+    }
+
+    const isPrivileged = study.researcherId === user.id || user.role === "ADMIN";
+    const isAssigned = study.assignedParticipants.length > 0 || study.dataCollectors.length > 0;
+    if ((study.status !== "ACTIVE" && !isPrivileged) || (study.isPrivate && !isPrivileged && !isAssigned)) {
+      return NextResponse.json({ error: "Comments are not available for this study." }, { status: 403 });
+    }
+
+    const comments = await prisma.studyComment.findMany({
+      where: { studyId: id, parentId: null },
+      include: {
+        user: { select: { name: true, avatarUrl: true, role: true } },
+        replies: {
+          include: {
+            user: { select: { name: true, avatarUrl: true, role: true } },
+          },
+          orderBy: { createdAt: "asc" },
+        },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+
+    return NextResponse.json({ comments });
+  } catch (error) {
+    console.error("Fetch comments error:", error);
+    return NextResponse.json({ error: "Failed to load comments" }, { status: 500 });
+  }
+}
+
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;

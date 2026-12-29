@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-29T09:54:41.094Z<br />
+**Generated At:** 2026-12-29T12:57:18.037Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -377,7 +377,7 @@
 | `/api/studies/[id]/collector-funding` | `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/collector-funding/route.ts` |
 | `/api/studies/[id]/collector-payouts` | `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/collector-payouts/route.ts` |
 | `/api/studies/[id]/collectors` | `GET` `POST` `DELETE` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/collectors/route.ts` |
-| `/api/studies/[id]/comment` | `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/comment/route.ts` |
+| `/api/studies/[id]/comment` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/comment/route.ts` |
 | `/api/studies/[id]/consent` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/consent/route.ts` |
 | `/api/studies/[id]/ethics` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/ethics/route.ts` |
 | `/api/studies/[id]/ethics/document` | `GET` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/ethics/document/route.ts` |
