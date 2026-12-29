@@ -554,10 +554,10 @@ export default async function Home() {
                   <div>
                     <div className="relative h-48 w-full rounded-md overflow-hidden mb-6 border border-border/80 group">
                       <Image
-                        src="/field-collector.png"
+                        src="/field-collector.jpg"
                         alt="Field enumerator conducting health survey in community"
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover object-[center_22%] transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
