@@ -302,7 +302,7 @@ const lessons: Lesson[] = [
     summary: "Find preventable errors before they become persuasive findings.",
     minutes: 12,
     sections: [
-      { heading: "Audit structure before analysis", text: "Check one row per unit, expected variables, unexpected values, duplicate identifiers, units, date formats, and response completeness. An analysis cannot repair a systematically inconsistent data source.", bullets: ["Confirm record and variable counts.", "Check duplicate or impossible identifiers.", "Inspect ranges and units.", "Compare free text with coded values."] },
+      { heading: "Audit structure before analysis", text: "Check one row per unit, expected variables, unexpected values, duplicate identifiers, units, date formats, and response completeness. An analysis cannot repair a systematically inconsistent data source.", bullets: ["Confirm record and variable counts.", "Check duplicate or invalid identifiers.", "Inspect ranges and units.", "Compare free text with coded values."] },
       { heading: "Required, skip, and missing", text: "Missingness is not always an error. Required-question omissions, deliberate skips, and not-applicable responses have different meanings and should not be combined blindly.", callout: "A skip rule may be a valid non-response for the branch, but it can become misleading if analyzed as a negative or zero." },
       { heading: "Create an exclusion log", text: "Every excluded record or variable should have a count, reason, and reproducible rule. Preserve the original dataset and work in a separate cleaned copy.", bullets: ["Raw to clean record flow.", "Rule and reason for each exclusion.", "Before/after counts.", "Date and analyst if relevant."] },
     ],
@@ -457,7 +457,7 @@ const lessons: Lesson[] = [
       { heading: "Prospective vs post-hoc", text: "Prospective planning should happen before data collection. Post-hoc power calculated from observed effect/p-value is generally not a useful interpretation of adequacy or evidence.", bullets: ["Plan target power before the study.", "Report assumptions and attrition.", "Do not treat observed p as a power estimate.", "Use CI and effect uncertainty."] },
     ],
     terms: [["Statistical power", "Probability of detecting a specified effect under assumptions."], ["Alpha", "Type I error threshold."], ["Effect size", "Magnitude standardized or on a meaningful scale."], ["Required N", "Estimated sample needed for target power under assumptions."], ["Post-hoc power", "Power calculated after observing a result; generally difficult to interpret."]],
-    check: { prompt: "Which statement is safest?", options: ["Required N is guaranteed", "Post-hoc power proves the study was adequate", "Required N depends on assumed effect, alpha and target power", "Power is independent of sample size"], answer: 2, explanation: "Planning power is conditional on the effect, alpha, variability/design and target power assumptions." },
+    check: { prompt: "Which statement is safest?", options: ["Required N is always exact", "Post-hoc power proves the study was adequate", "Required N depends on assumed effect, alpha and target power", "Power is independent of sample size"], answer: 2, explanation: "Planning power is conditional on the effect, alpha, variability/design and target power assumptions." },
   },
   {
     id: "association",
@@ -487,7 +487,7 @@ const lessons: Lesson[] = [
       { heading: "Diagnostics", text: "Check residual patterns, influential observations, multicollinearity, separation, and model specification. A dashboard can hide influential points or violations.", bullets: ["Linear: residual and leverage checks.", "Logistic: calibration and separation checks.", "All: missingness and influential records.", "Clustered data: account for dependence."] },
     ],
     terms: [["Linear regression", "Models a numeric outcome."], ["Logistic regression", "Models a binary outcome via odds."], ["Adjusted effect", "Association conditional on specified covariates."], ["Confounding", "Distortion by a factor associated with exposure and outcome."], ["Multicollinearity", "Strong linear dependence among predictors."]],
-    check: { prompt: "An adjusted odds ratio is best interpreted as:", options: ["Proof of causation", "An association conditional on specified model variables", "A probability", "A guaranteed individual risk"], answer: 1, explanation: "An adjusted odds ratio expresses model-based association, not proof of individual causation or risk." },
+    check: { prompt: "An adjusted odds ratio is best interpreted as:", options: ["Proof of causation", "An association conditional on specified model variables", "A probability", "A certain individual risk"], answer: 1, explanation: "An adjusted odds ratio expresses model-based association, not proof of individual causation or risk." },
   },
   {
     id: "inference",

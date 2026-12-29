@@ -100,3 +100,14 @@ test("fitBinaryLogisticRegression converges and estimates positive Odds Ratio", 
   assert.ok(Math.abs(model.terms[0].oddsRatio - 16) < 0.1);
   assert.ok(model.terms[0].pValue < 0.001);
 });
+
+test("mannWhitneyUTest applies exact N(N-1) tie correction matching scipy", () => {
+  // Verified against scipy.stats.mannwhitneyu(..., method='asymptotic', use_continuity=False)
+  const a = { name: "A", values: [1, 2, 2, 2, 3, 4, 4, 5] };
+  const b = { name: "B", values: [2, 3, 3, 4, 5, 5, 6, 7] };
+
+  const res = mannWhitneyUTest(a, b);
+  assert.ok(res);
+  assert.equal(res.statistic, 15.5);
+  assert.ok(Math.abs(res.pValue - 0.07814079427582743) < 1e-4, `Expected ~0.07814, got ${res.pValue}`);
+});

@@ -421,7 +421,7 @@ export function mannWhitneyUTest(
   const uMin = Math.min(u1, u2);
   const nTotal = s1.n + s2.n;
   const mu = (s1.n * s2.n) / 2;
-  const tieCorrection = nTotal > 1 ? tieSum / (nTotal ** 3 - nTotal) : 0;
+  const tieCorrection = nTotal > 1 ? tieSum / (nTotal * (nTotal - 1)) : 0;
   const sigma = Math.sqrt(((s1.n * s2.n) / 12) * ((nTotal + 1) - tieCorrection));
   const z = sigma > 0 ? (u1 - mu) / sigma : 0;
   const pValue = sigma > 0 ? Math.min(1, 2 * (1 - normalCdf(Math.abs(z)))) : 1;

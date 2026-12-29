@@ -228,7 +228,7 @@ export function AskPublicClient({
                   <div className="flex items-center justify-between border-t border-border/40 px-3.5 py-2 text-[11px] text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
                       <Lock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-                      <span>Anonymous · No account needed</span>
+                      <span>No account needed</span>
                     </span>
                     <div className="flex items-center gap-2.5">
                       <span className="hidden sm:inline font-mono text-[10px] opacity-70">

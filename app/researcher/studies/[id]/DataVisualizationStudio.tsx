@@ -516,20 +516,22 @@ export function DataVisualizationStudio({
         counts["No"] = 0;
       }
 
+      let validAnswered = 0;
       rawAnswers.forEach((ans) => {
         const key = normalizeOptionText(q, ans?.textValue);
         if (!key) return;
         counts[key] = (counts[key] || 0) + 1;
+        validAnswered++;
       });
 
       const items = Object.entries(counts).map(([label, count], idx) => ({
         label,
         count,
-        percent: totalN > 0 ? Math.round((count / totalN) * 100) : 0,
+        percent: validAnswered > 0 ? Math.round((count / validAnswered) * 100) : 0,
         color: PALETTE[idx % PALETTE.length],
       }));
 
-      return { type: "categorical", items, totalAnswers: rawAnswers.length };
+      return { type: "categorical", items, totalAnswers: validAnswered };
     }
 
     if (q.type === "MULTIPLE_CHOICE") {
@@ -562,7 +564,7 @@ export function DataVisualizationStudio({
       const items = Object.entries(counts).map(([label, count], idx) => ({
         label,
         count,
-        percent: totalN > 0 ? Math.round((count / totalN) * 100) : 0,
+        percent: rawAnswers.length > 0 ? Math.round((count / rawAnswers.length) * 100) : 0,
         color: PALETTE[idx % PALETTE.length],
       }));
 
@@ -592,7 +594,7 @@ export function DataVisualizationStudio({
       const items = Object.entries(counts).map(([scoreStr, count], idx) => ({
         score: parseInt(scoreStr, 10),
         count,
-        percent: totalN > 0 ? Math.round((count / totalN) * 100) : 0,
+        percent: numbers.length > 0 ? Math.round((count / numbers.length) * 100) : 0,
         color: PALETTE[idx % PALETTE.length],
       }));
 
@@ -677,23 +679,44 @@ export function DataVisualizationStudio({
       };
     }
 
-    const rowTotals: Record<string, number> = {};
-    const colTotals: Record<string, number> = {};
-    rowValues.forEach((r) => (rowTotals[r] = 0));
-    colValues.forEach((c) => (colTotals[c] = 0));
+    const rawRowTotals: Record<string, number> = {};
+    const rawColTotals: Record<string, number> = {};
+    rowValues.forEach((r) => (rawRowTotals[r] = 0));
+    colValues.forEach((c) => (rawColTotals[c] = 0));
 
     rowValues.forEach((r) => {
       colValues.forEach((c) => {
         const val = matrix[r][c];
-        rowTotals[r] += val;
-        colTotals[c] += val;
+        rawRowTotals[r] += val;
+        rawColTotals[c] += val;
       });
     });
 
+    // Exclude empty rows/columns so df, Cramér's V, and p-values are not inflated
+    const activeRowValues = rowValues.filter((r) => rawRowTotals[r] > 0);
+    const activeColValues = colValues.filter((c) => rawColTotals[c] > 0);
+
+    if (activeRowValues.length < 2 || activeColValues.length < 2) {
+      return {
+        insufficient: true,
+        rowLabel: `${rowVar.code}: ${rowVar.label}`,
+        colLabel: `${colVar.code}: ${colVar.label}`,
+        matrix,
+        rowValues: activeRowValues,
+        colValues: activeColValues,
+        validCount,
+      };
+    }
+
+    const rowTotals: Record<string, number> = {};
+    const colTotals: Record<string, number> = {};
+    activeRowValues.forEach((r) => (rowTotals[r] = rawRowTotals[r]));
+    activeColValues.forEach((c) => (colTotals[c] = rawColTotals[c]));
+
     let chiSquare = 0;
     let hasLowExpected = false;
-    rowValues.forEach((r) => {
-      colValues.forEach((c) => {
+    activeRowValues.forEach((r) => {
+      activeColValues.forEach((c) => {
         const expected = (rowTotals[r] * colTotals[c]) / validCount;
         if (expected < 5) hasLowExpected = true;
         if (expected > 0) {
@@ -703,20 +726,20 @@ export function DataVisualizationStudio({
       });
     });
 
-    const df = Math.max(1, (rowValues.length - 1) * (colValues.length - 1));
+    const df = Math.max(1, (activeRowValues.length - 1) * (activeColValues.length - 1));
     const pValue = chiSquarePValue(chiSquare, df);
-    const minDim = Math.max(1, Math.min(rowValues.length - 1, colValues.length - 1));
+    const minDim = Math.max(1, Math.min(activeRowValues.length - 1, activeColValues.length - 1));
     const cramersV = Math.sqrt(chiSquare / (validCount * minDim));
 
     let oddsRatio: { value: number; ciLower: number; ciUpper: number } | null = null;
     let relativeRisk: number | null = null;
     let fisherPValue: number | null = null;
 
-    if (rowValues.length === 2 && colValues.length === 2) {
-      const a = matrix[rowValues[0]][colValues[0]];
-      const b = matrix[rowValues[0]][colValues[1]];
-      const c = matrix[rowValues[1]][colValues[0]];
-      const d = matrix[rowValues[1]][colValues[1]];
+    if (activeRowValues.length === 2 && activeColValues.length === 2) {
+      const a = matrix[activeRowValues[0]][activeColValues[0]];
+      const b = matrix[activeRowValues[0]][activeColValues[1]];
+      const c = matrix[activeRowValues[1]][activeColValues[0]];
+      const d = matrix[activeRowValues[1]][activeColValues[1]];
       fisherPValue = parseFloat(fisherExact2x2(a, b, c, d).toFixed(4));
       if (a > 0 && b > 0 && c > 0 && d > 0) {
         const or = (a * d) / (b * c);
@@ -733,17 +756,18 @@ export function DataVisualizationStudio({
       }
     }
 
-    const effectiveP = rowValues.length === 2 && colValues.length === 2 && hasLowExpected && fisherPValue !== null
-      ? fisherPValue
-      : pValue;
+    const effectiveP =
+      activeRowValues.length === 2 && activeColValues.length === 2 && hasLowExpected && fisherPValue !== null
+        ? fisherPValue
+        : pValue;
 
     return {
       insufficient: false,
       rowLabel: `${rowVar.code}: ${rowVar.label}`,
       colLabel: `${colVar.code}: ${colVar.label}`,
       matrix,
-      rowValues,
-      colValues,
+      rowValues: activeRowValues,
+      colValues: activeColValues,
       rowTotals,
       colTotals,
       validCount,
@@ -769,14 +793,14 @@ export function DataVisualizationStudio({
       points.push({ n, power: Math.max(0, Math.min(1, power)) });
     }
 
-    const currentZBeta = effectSize * Math.sqrt(rawN / 4) - zAlpha;
+    const currentZBeta = effectSize * Math.sqrt(totalN / 4) - zAlpha;
     const currentPower = Math.max(0, Math.min(1, normalCdf(currentZBeta)));
     const zTargetBeta =
       targetPower === 0.95 ? 1.645 : targetPower === 0.9 ? 1.282 : targetPower === 0.8 ? 0.842 : 0.524;
     const requiredN = Math.ceil(4 * Math.pow((zAlpha + zTargetBeta) / effectSize, 2));
 
     return { points, currentPower, requiredN };
-  }, [effectSize, alphaLevel, targetPower, rawN]);
+  }, [effectSize, alphaLevel, targetPower, totalN]);
 
   const handleExportSvg = () => {
     const printWindow = window.open("", "_blank");
@@ -1812,7 +1836,11 @@ export function DataVisualizationStudio({
                       const sorted = [...vals].sort((a, b) => a - b);
                       const sum = vals.reduce((acc, n) => acc + n, 0);
                       const meanVal = (sum / vals.length).toFixed(2);
-                      const medianVal = sorted[Math.floor(sorted.length / 2)];
+                      const mid = Math.floor(sorted.length / 2);
+                      const medianVal =
+                        sorted.length % 2 === 0
+                          ? (sorted[mid - 1] + sorted[mid]) / 2
+                          : sorted[mid];
                       return (
                         <Card key={v.id} className="border-border/80 bg-card shadow-none">
                           <CardHeader className="pb-2.5">
@@ -2096,14 +2124,14 @@ export function DataVisualizationStudio({
                   <Badge className="bg-primary/10 text-primary dark:text-blue-400 border-primary/30 text-xs">
                     Study Power Simulator
                   </Badge>
-                  <span className="text-xs text-muted-foreground">Post-Hoc &amp; Prospective Power Modeling</span>
+                  <span className="text-xs text-muted-foreground">Prospective Planning (2-group equal-allocation z-approx, Total N)</span>
                 </div>
                 <CardTitle className="text-lg font-bold text-foreground">
                   Statistical Power &amp; Sample Size Curve
                 </CardTitle>
               </div>
               <Badge variant="outline" className="text-xs">
-                Current Recruitment: {rawN} / {participantTarget} participants
+                Active Cohort: {totalN} / {participantTarget} participants
               </Badge>
             </div>
           </CardHeader>
@@ -2192,7 +2220,7 @@ export function DataVisualizationStudio({
                 >
                   {Math.round(powerCurveData.currentPower * 100)}%
                 </div>
-                <span className="text-[10px] text-muted-foreground">with N = {rawN} participants</span>
+                <span className="text-[10px] text-muted-foreground">with active cohort N = {totalN}</span>
               </div>
 
               <div className="p-3 rounded-md border border-border bg-card text-center">
@@ -2204,18 +2232,18 @@ export function DataVisualizationStudio({
               <div className="p-3 rounded-md border border-border bg-card text-center">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground">Study Power Status</span>
                 <div className="text-sm font-bold mt-2">
-                  {rawN >= powerCurveData.requiredN ? (
+                  {totalN >= powerCurveData.requiredN ? (
                     <span className="text-emerald-500 flex items-center justify-center gap-1">
                       <CheckCircle2 className="w-4 h-4" /> Adequately Powered
                     </span>
                   ) : (
                     <span className="text-amber-500 flex items-center justify-center gap-1">
-                      <AlertCircle className="w-4 h-4" /> Need +{powerCurveData.requiredN - rawN} more
+                      <AlertCircle className="w-4 h-4" /> Need +{powerCurveData.requiredN - totalN} more
                     </span>
                   )}
                 </div>
                 <span className="text-[10px] text-muted-foreground">
-                  {rawN >= powerCurveData.requiredN
+                  {totalN >= powerCurveData.requiredN
                     ? "Sufficient to detect target effect"
                     : "Risk of Type II false-negative error"}
                 </span>
@@ -2265,14 +2293,14 @@ export function DataVisualizationStudio({
                   />
 
                   {(() => {
-                    const currentX = 40 + (Math.min(250, Math.max(10, rawN) - 10) / 240) * 440;
+                    const currentX = 40 + (Math.min(250, Math.max(10, totalN)) - 10) / 240 * 440;
                     const currentY = 180 - powerCurveData.currentPower * 160;
                     return (
                       <g>
                         <line x1={currentX} y1="20" x2={currentX} y2="180" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="3 3" />
                         <circle cx={currentX} cy={currentY} r="5" fill="#ef4444" />
                         <text x={currentX} y={Math.max(15, currentY - 10)} fontSize="10" fontWeight="bold" fill="#ef4444" textAnchor="middle">
-                          Current N={rawN} ({Math.round(powerCurveData.currentPower * 100)}%)
+                          Cohort N={totalN} ({Math.round(powerCurveData.currentPower * 100)}%)
                         </text>
                       </g>
                     );
