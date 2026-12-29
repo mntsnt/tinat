@@ -21,6 +21,7 @@ import { Button, ButtonLink } from "../../../components/ui/Button";
 import { QrCodeModal } from "../../../components/ui/QrCodeModal";
 import { Badge } from "../../../components/ui/Badge";
 import { Card, CardContent } from "../../../components/ui/Card";
+import { FormCustomExportModal } from "./FormCustomExportModal";
 
 type Question = {
   id: string;
@@ -70,6 +71,7 @@ export default function FormResponsesPage({
   const [copiedLink, setCopiedLink] = useState(false);
   const [toggling, setToggling] = useState(false);
   const [search, setSearch] = useState("");
+  const [selectedTableIds, setSelectedTableIds] = useState<Set<string>>(() => new Set());
   const [qrOpen, setQrOpen] = useState(false);
 
   const fetchData = useCallback(async () => {
@@ -238,6 +240,21 @@ export default function FormResponsesPage({
             <QrCode className="h-3.5 w-3.5 text-emerald-600" />
             QR Code
           </Button>
+
+          {/* Filter & Custom Export (Rows & Columns) */}
+          <FormCustomExportModal
+            formId={formId}
+            formTitle={form.title}
+            questions={questions}
+            responses={responses}
+            initialSelectedResponseIds={
+              selectedTableIds.size > 0
+                ? Array.from(selectedTableIds)
+                : search.trim()
+                  ? filteredResponses.map((r) => r.id)
+                  : undefined
+            }
+          />
 
           {/* Export to Excel */}
           <a href={`/api/forms/${formId}/export?format=xlsx`} download>
@@ -488,14 +505,43 @@ export default function FormResponsesPage({
       ) : (
         /* Table View: Individual Submissions */
         <div className="space-y-4">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder="Search responses..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 border rounded-lg bg-background text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                placeholder="Search responses..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full pl-9 pr-4 py-2 border rounded-lg bg-background text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+              />
+            </div>
+            {selectedTableIds.size > 0 && (
+              <button
+                type="button"
+                onClick={() => setSelectedTableIds(new Set())}
+                className="text-xs text-muted-foreground hover:text-foreground underline px-2"
+              >
+                Clear ({selectedTableIds.size})
+              </button>
+            )}
+            <FormCustomExportModal
+              formId={formId}
+              formTitle={form.title}
+              questions={questions}
+              responses={responses}
+              initialSelectedResponseIds={
+                selectedTableIds.size > 0
+                  ? Array.from(selectedTableIds)
+                  : filteredResponses.map((r) => r.id)
+              }
+              buttonLabel={
+                selectedTableIds.size > 0
+                  ? `Export Selected (${selectedTableIds.size})`
+                  : search.trim()
+                    ? `Export Filtered (${filteredResponses.length})`
+                    : "Choose Rows & Columns"
+              }
             />
           </div>
 
@@ -504,6 +550,24 @@ export default function FormResponsesPage({
               <table className="w-full text-left text-xs">
                 <thead className="bg-muted/50 border-b font-medium text-muted-foreground">
                   <tr>
+                    <th className="p-3 w-10 text-center">
+                      <input
+                        type="checkbox"
+                        aria-label="Select all shown responses"
+                        checked={
+                          filteredResponses.length > 0 &&
+                          filteredResponses.every((r) => selectedTableIds.has(r.id))
+                        }
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedTableIds(new Set(filteredResponses.map((r) => r.id)));
+                          } else {
+                            setSelectedTableIds(new Set());
+                          }
+                        }}
+                        className="h-3.5 w-3.5 rounded border-input text-emerald-600"
+                      />
+                    </th>
                     <th className="p-3 w-12 text-center">#</th>
                     <th className="p-3 whitespace-nowrap">Submitted</th>
                     <th className="p-3 whitespace-nowrap">Respondent</th>
@@ -534,6 +598,22 @@ export default function FormResponsesPage({
 
                     return (
                       <tr key={resp.id || rIdx} className="hover:bg-muted/20 transition-colors">
+                        <td className="p-3 text-center">
+                          <input
+                            type="checkbox"
+                            aria-label={`Select submission ${rIdx + 1}`}
+                            checked={selectedTableIds.has(resp.id)}
+                            onChange={(e) => {
+                              setSelectedTableIds((prev) => {
+                                const next = new Set(prev);
+                                if (e.target.checked) next.add(resp.id);
+                                else next.delete(resp.id);
+                                return next;
+                              });
+                            }}
+                            className="h-3.5 w-3.5 rounded border-input text-emerald-600"
+                          />
+                        </td>
                         <td className="p-3 text-center text-muted-foreground">{rIdx + 1}</td>
                         <td className="p-3 whitespace-nowrap text-muted-foreground">
                           {resp.submittedAt

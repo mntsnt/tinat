@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-29T04:56:32.899Z<br />
+**Generated At:** 2026-12-29T06:15:33.560Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -313,7 +313,7 @@
 | `/api/f/[id]/submit` | `POST` | `SESSION_CHECKED` | `app/api/f/[id]/submit/route.ts` |
 | `/api/forms` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/forms/route.ts` |
 | `/api/forms/[id]` | `GET` `PATCH` `DELETE` | `AUTHENTICATED_USER` | `app/api/forms/[id]/route.ts` |
-| `/api/forms/[id]/export` | `GET` | `SESSION_CHECKED` | `app/api/forms/[id]/export/route.ts` |
+| `/api/forms/[id]/export` | `GET` `POST` | `SESSION_CHECKED` | `app/api/forms/[id]/export/route.ts` |
 | `/api/forms/[id]/export-xlsform` | `GET` | `AUTHENTICATED_USER` | `app/api/forms/[id]/export-xlsform/route.ts` |
 | `/api/forms/[id]/responses` | `GET` | `SESSION_CHECKED` | `app/api/forms/[id]/responses/route.ts` |
 | `/api/forms/import-xlsform` | `POST` | `AUTHENTICATED_USER` | `app/api/forms/import-xlsform/route.ts` |
