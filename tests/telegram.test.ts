@@ -9,6 +9,11 @@ import {
   sanitizeMiniAppNextPath,
   verifyTelegramWebAppInitData,
 } from "../lib/telegramWebApp";
+import {
+  buildHomeMenuView,
+  buildMenuKeyboard,
+  buildWalletView,
+} from "../lib/telegramBotViews";
 
 test("escapeTelegramHtml escapes HTML special characters safely", () => {
   assert.equal(
@@ -76,4 +81,45 @@ test("sanitizeMiniAppNextPath allows only safe internal paths", () => {
   assert.equal(sanitizeMiniAppNextPath("//evil.example", "RESEARCHER"), "/researcher");
   assert.equal(sanitizeMiniAppNextPath("/\\evil", "PARTICIPANT"), "/participant/studies");
   assert.equal(sanitizeMiniAppNextPath(null, "RESEARCHER"), "/researcher");
+});
+
+test("buildMenuKeyboard and buildHomeMenuView return role-aware interactive buttons", () => {
+  const rMenu = buildMenuKeyboard("RESEARCHER", "https://tinat.et").flat();
+  assert.ok(rMenu.some((b) => b.callbackData === "my_studies"));
+  assert.ok(rMenu.some((b) => b.callbackData === "collector_apps"));
+  assert.ok(rMenu.some((b) => b.callbackData === "my_forms"));
+  assert.ok(rMenu.some((b) => b.webAppUrl?.includes("/tg?next=")));
+
+  const pMenu = buildMenuKeyboard("PARTICIPANT", "https://tinat.et").flat();
+  assert.ok(pMenu.some((b) => b.callbackData === "browse_studies"));
+  assert.ok(pMenu.some((b) => b.callbackData === "saved_studies"));
+  assert.ok(pMenu.some((b) => b.callbackData === "collector_mode"));
+
+  const aMenu = buildMenuKeyboard("ADMIN", "https://tinat.et").flat();
+  assert.ok(aMenu.some((b) => b.callbackData === "admin_overview"));
+  assert.ok(aMenu.some((b) => b.callbackData === "admin_ethics"));
+
+  const home = buildHomeMenuView(
+    {
+      id: "u1",
+      name: "Abebe Kebede",
+      role: "RESEARCHER",
+      wallet: { balance: 150, pendingBalance: 0, totalEarned: 300, totalWithdrawn: 0 },
+    },
+    "https://tinat.et"
+  );
+  assert.match(home.text, /Hello, <b>Abebe<\/b>/);
+  assert.match(home.text, /<code>/);
+
+  const wallet = buildWalletView(
+    {
+      id: "u1",
+      name: "Abebe Kebede",
+      role: "PARTICIPANT",
+      wallet: { balance: 45, pendingBalance: 10, totalEarned: 80, totalWithdrawn: 25 },
+    },
+    "https://tinat.et"
+  );
+  assert.match(wallet.text, /45 TC/);
+  assert.match(wallet.text, /Pending: <b>10 TC<\/b>/);
 });

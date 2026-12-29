@@ -6,6 +6,35 @@ export interface TelegramInlineButton {
   text: string;
   url?: string;
   webAppUrl?: string;
+  callbackData?: string;
+}
+
+export type TelegramInlineKeyboard = TelegramInlineButton[][];
+
+function toTelegramReplyMarkup(
+  keyboard?: TelegramInlineKeyboard
+): { inline_keyboard: Array<Array<Record<string, unknown>>> } | undefined {
+  if (!keyboard || keyboard.length === 0) return undefined;
+  const rows = keyboard
+    .map((row) =>
+      row
+        .map((btn): Record<string, unknown> | null => {
+          if (btn.callbackData) {
+            return { text: btn.text, callback_data: btn.callbackData.slice(0, 64) };
+          }
+          if (btn.webAppUrl && btn.webAppUrl.startsWith("https://")) {
+            return { text: btn.text, web_app: { url: btn.webAppUrl } };
+          }
+          if (btn.url || btn.webAppUrl) {
+            return { text: btn.text, url: btn.url || btn.webAppUrl };
+          }
+          return null;
+        })
+        .filter((item): item is Record<string, unknown> => item !== null)
+    )
+    .filter((row) => row.length > 0);
+  if (rows.length === 0) return undefined;
+  return { inline_keyboard: rows };
 }
 
 export function isTelegramConfigured(): boolean {
@@ -51,6 +80,7 @@ export async function sendTelegramMessage(
   htmlText: string,
   options?: {
     button?: TelegramInlineButton;
+    keyboard?: TelegramInlineKeyboard;
     disableWebPagePreview?: boolean;
   }
 ): Promise<boolean> {
@@ -68,17 +98,11 @@ export async function sendTelegramMessage(
       disable_web_page_preview: options?.disableWebPagePreview ?? true,
     };
 
-    if (options?.button) {
-      const btn = options.button;
-      const inlineBtn =
-        btn.webAppUrl && btn.webAppUrl.startsWith("https://")
-          ? { text: btn.text, web_app: { url: btn.webAppUrl } }
-          : { text: btn.text, url: btn.url || btn.webAppUrl };
-      if (inlineBtn.url || "web_app" in inlineBtn) {
-        payload.reply_markup = {
-          inline_keyboard: [[inlineBtn]],
-        };
-      }
+    const replyMarkup = toTelegramReplyMarkup(
+      options?.keyboard ?? (options?.button ? [[options.button]] : undefined)
+    );
+    if (replyMarkup) {
+      payload.reply_markup = replyMarkup;
     }
 
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -96,6 +120,124 @@ export async function sendTelegramMessage(
     return true;
   } catch (error) {
     console.error("[Telegram] sendMessage error:", error);
+    return false;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+export async function editTelegramMessage(
+  chatId: string | number,
+  messageId: number,
+  htmlText: string,
+  options?: {
+    keyboard?: TelegramInlineKeyboard;
+    disableWebPagePreview?: boolean;
+  }
+): Promise<boolean> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!token) return false;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+
+  try {
+    const payload: Record<string, unknown> = {
+      chat_id: String(chatId),
+      message_id: messageId,
+      text: htmlText,
+      parse_mode: "HTML",
+      disable_web_page_preview: options?.disableWebPagePreview ?? true,
+    };
+    const replyMarkup = toTelegramReplyMarkup(options?.keyboard);
+    if (replyMarkup) {
+      payload.reply_markup = replyMarkup;
+    }
+
+    const res = await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      // "message is not modified" happens when tapping the same tab button twice
+      if (body.includes("message is not modified")) return true;
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+export async function answerTelegramCallbackQuery(
+  callbackQueryId: string,
+  text?: string
+): Promise<void> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!token) return;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        callback_query_id: callbackQueryId,
+        ...(text ? { text: text.slice(0, 200) } : {}),
+      }),
+      signal: controller.signal,
+    });
+  } catch {
+    // Non-fatal
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+export async function sendTelegramPhotoUrl(
+  chatId: string | number,
+  photoUrl: string,
+  captionHtml: string,
+  options?: {
+    keyboard?: TelegramInlineKeyboard;
+  }
+): Promise<boolean> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!token) return false;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const payload: Record<string, unknown> = {
+      chat_id: String(chatId),
+      photo: photoUrl,
+      caption: captionHtml.slice(0, 1024),
+      parse_mode: "HTML",
+    };
+    const replyMarkup = toTelegramReplyMarkup(options?.keyboard);
+    if (replyMarkup) {
+      payload.reply_markup = replyMarkup;
+    }
+
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      console.error(`[Telegram] sendPhotoUrl failed (${res.status}):`, body.slice(0, 250));
+      return false;
+    }
+    return true;
+  } catch {
     return false;
   } finally {
     clearTimeout(timeout);
