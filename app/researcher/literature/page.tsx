@@ -38,6 +38,7 @@ import {
   type LiteratureSource,
   type ScholarXivPaper,
   SCHOLARXIV_CATEGORIES,
+  SCHOLARXIV_EXPLORE_URL,
   getLiteratureIdentifier,
   generateBibtex,
   generateApaCitation,
@@ -325,18 +326,35 @@ export default function ResearcherLiteraturePage() {
     }
   }, []);
 
-  // Load initial saved literature or default search
+  // Load initial saved literature or default search (respecting ?q= and ?source= query params)
   useEffect(() => {
     loadSavedReferences();
-    // Run an initial aggregated search for health/survey research
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("q")?.trim() || "health survey data";
+    const paramSource = params.get("source")?.trim().toLowerCase();
+    const initialSource: LiteratureSearchSource =
+      paramSource === "pubmed" ||
+      paramSource === "scholarxiv" ||
+      paramSource === "clinicaltrials" ||
+      paramSource === "all"
+        ? paramSource
+        : "all";
+
+    if (params.get("q")?.trim()) {
+      setQuery(initialQuery);
+    }
+    if (initialSource !== "all") {
+      setSource(initialSource);
+    }
+
     void runSearchQuery({
       pageToFetch: 0,
-      q: "health survey data",
+      q: initialQuery,
       cat: "",
       cond: "",
       statusFilter: "",
       locn: "",
-      activeSource: "all",
+      activeSource: initialSource,
       activeSortBy: "relevance",
       activeSortOrder: "descending",
     });
@@ -689,6 +707,17 @@ export default function ResearcherLiteraturePage() {
                     </button>
                   );
                 })}
+                {(source === "scholarxiv" || source === "all") && (
+                  <a
+                    href={SCHOLARXIV_EXPLORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground transition hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300 sm:ml-auto"
+                  >
+                    <span>Explore more on ScholarXiv</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
 
               <div className="flex flex-col gap-2 sm:flex-row">

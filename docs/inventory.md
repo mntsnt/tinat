@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-29T06:49:47.726Z<br />
+**Generated At:** 2026-12-29T09:54:41.094Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -234,7 +234,7 @@
 
 ---
 
-## 4. API Route Handlers (166 Handlers)
+## 4. API Route Handlers (167 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -329,6 +329,7 @@
 | `/api/integrations/zotero/items` | `GET` | `RESEARCHER` | `app/api/integrations/zotero/items/route.ts` |
 | `/api/integrations/zotero/status` | `GET` `DELETE` | `RESEARCHER` | `app/api/integrations/zotero/status/route.ts` |
 | `/api/literature` | `GET` `POST` | `SESSION_CHECKED` | `app/api/literature/route.ts` |
+| `/api/literature/daily` | `GET` | `SESSION_CHECKED` | `app/api/literature/daily/route.ts` |
 | `/api/literature/insights` | `POST` | `SESSION_CHECKED` | `app/api/literature/insights/route.ts` |
 | `/api/literature/projects` | `GET` | `SESSION_CHECKED` | `app/api/literature/projects/route.ts` |
 | `/api/notifications` | `GET` `PATCH` | `SESSION_CHECKED` | `app/api/notifications/route.ts` |

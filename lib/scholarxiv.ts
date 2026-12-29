@@ -1,6 +1,8 @@
 export type LiteratureSource = "scholarxiv" | "pubmed" | "clinicaltrials";
 export type LiteratureSearchSource = LiteratureSource | "all";
 
+export const SCHOLARXIV_EXPLORE_URL = "https://www.scholarxiv.com/r/mintesnot-leliso";
+
 export interface ClinicalTrialMetadata {
   status: string | null;
   phase: string[];

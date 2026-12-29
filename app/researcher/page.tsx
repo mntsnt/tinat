@@ -12,6 +12,7 @@ import { BookOpen, ArrowRight, FilePlus } from "lucide-react";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { PageShell } from "@/app/components/ui/PageShell";
+import { DailyStudyCard } from "./components/DailyStudyCard";
 
 export default async function ResearcherDashboard() {
   const session = await getSession();
@@ -197,6 +198,9 @@ export default async function ResearcherDashboard() {
           </div>
         )}
       </div>
+
+      {/* Daily study discovery */}
+      <DailyStudyCard />
     </PageShell>
   );
 }
