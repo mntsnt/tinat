@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-29T18:28:26.719Z<br />
+**Generated At:** 2026-12-29T18:45:10.152Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -21,7 +21,7 @@
 
 ## 2. Database Schema Summary
 
-- **Total Models:** 82
+- **Total Models:** 83
 - **Total Enums:** 37
 
 ### 2.1 Enums (37 Enums)
@@ -66,7 +66,7 @@
 | `VerificationType` | 2 | `RESEARCHER`, `DATA_COLLECTOR` |
 | `WithdrawalStatus` | 5 | `PENDING`, `PROCESSING`, `APPROVED`, `REJECTED`, `COMPLETED` |
 
-### 2.2 Models (82 Models)
+### 2.2 Models (83 Models)
 
 | Model Name | Field Count | Primary Key / Index Summary |
 | :--- | :--- | :--- |
@@ -143,9 +143,10 @@
 | `StudyPayment` | 16 | `id: String` |
 | `StudyRating` | 8 | `id: String` |
 | `StudyTranslation` | 10 | `id: String` |
+| `TelegramConnection` | 6 | `id: String` |
 | `TelegramLinkToken` | 7 | `id: String` |
 | `TinatCreditTransaction` | 9 | `id: String` |
-| `User` | 99 | `id: String` |
+| `User` | 97 | `id: String` |
 | `Verification` | 13 | `id: String` |
 | `VerifyEtWebhookEvent` | 4 | `id: String` |
 | `Wallet` | 10 | `id: String` |

@@ -81,14 +81,14 @@ export async function POST(request: Request) {
     if (command === "/start") {
       const token = args[0]?.trim();
       if (!token) {
-        const alreadyLinked = await prisma.user.findUnique({
-          where: { telegramChatId: chatId },
-          select: { name: true, role: true },
+        const alreadyLinked = await prisma.telegramConnection.findUnique({
+          where: { chatId },
+          include: { user: { select: { name: true, role: true } } },
         });
-        if (alreadyLinked) {
+        if (alreadyLinked?.user) {
           await sendTelegramMessage(
             chatId,
-            `Welcome back, <b>${escapeTelegramHtml(alreadyLinked.name)}</b>.\n\n${buildHelpText(alreadyLinked.role)}`
+            `Welcome back, <b>${escapeTelegramHtml(alreadyLinked.user.name)}</b>.\n\n${buildHelpText(alreadyLinked.user.role)}`
           );
         } else {
           await sendTelegramMessage(
@@ -115,23 +115,23 @@ export async function POST(request: Request) {
 
       await prisma.$transaction([
         // Ensure chatId is never linked to two Tinat accounts
-        prisma.user.updateMany({
+        prisma.telegramConnection.deleteMany({
           where: {
-            telegramChatId: chatId,
-            id: { not: linkToken.userId },
-          },
-          data: {
-            telegramChatId: null,
-            telegramUsername: null,
-            telegramLinkedAt: null,
+            chatId,
+            userId: { not: linkToken.userId },
           },
         }),
-        prisma.user.update({
-          where: { id: linkToken.userId },
-          data: {
-            telegramChatId: chatId,
-            telegramUsername,
-            telegramLinkedAt: new Date(),
+        prisma.telegramConnection.upsert({
+          where: { userId: linkToken.userId },
+          create: {
+            userId: linkToken.userId,
+            chatId,
+            username: telegramUsername,
+          },
+          update: {
+            chatId,
+            username: telegramUsername,
+            linkedAt: new Date(),
           },
         }),
         prisma.telegramLinkToken.update({
@@ -148,15 +148,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { telegramChatId: chatId },
-      select: {
-        id: true,
-        name: true,
-        role: true,
-        wallet: { select: { balance: true } },
+    const connection = await prisma.telegramConnection.findUnique({
+      where: { chatId },
+      include: {
+        user: {
+          select: {
+            id: true,
+            name: true,
+            role: true,
+            wallet: { select: { balance: true } },
+          },
+        },
       },
     });
+    const user = connection?.user ?? null;
 
     if (!user) {
       await sendTelegramMessage(
@@ -173,13 +178,8 @@ export async function POST(request: Request) {
     }
 
     if (command === "/unlink") {
-      await prisma.user.update({
-        where: { id: user.id },
-        data: {
-          telegramChatId: null,
-          telegramUsername: null,
-          telegramLinkedAt: null,
-        },
+      await prisma.telegramConnection.deleteMany({
+        where: { userId: user.id },
       });
       await sendTelegramMessage(
         chatId,

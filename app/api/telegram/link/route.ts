@@ -10,22 +10,33 @@ export async function GET(request: Request) {
   const auth = await requireUser(request);
   if (!auth.ok) return auth.response;
 
-  const user = await prisma.user.findUnique({
-    where: { id: auth.user.id },
-    select: {
-      telegramChatId: true,
-      telegramUsername: true,
-      telegramLinkedAt: true,
-    },
-  });
+  try {
+    const connection = await prisma.telegramConnection.findUnique({
+      where: { userId: auth.user.id },
+      select: {
+        chatId: true,
+        username: true,
+        linkedAt: true,
+      },
+    });
 
-  return NextResponse.json({
-    configured: isTelegramConfigured() && Boolean(getTelegramBotUsername()),
-    botUsername: getTelegramBotUsername() || null,
-    linked: Boolean(user?.telegramChatId),
-    telegramUsername: user?.telegramUsername ?? null,
-    linkedAt: user?.telegramLinkedAt?.toISOString() ?? null,
-  });
+    return NextResponse.json({
+      configured: isTelegramConfigured() && Boolean(getTelegramBotUsername()),
+      botUsername: getTelegramBotUsername() || null,
+      linked: Boolean(connection?.chatId),
+      telegramUsername: connection?.username ?? null,
+      linkedAt: connection?.linkedAt?.toISOString() ?? null,
+    });
+  } catch (error) {
+    console.error("[Telegram] GET /api/telegram/link error:", error);
+    return NextResponse.json({
+      configured: false,
+      botUsername: null,
+      linked: false,
+      telegramUsername: null,
+      linkedAt: null,
+    });
+  }
 }
 
 export async function POST(request: Request) {
@@ -70,13 +81,8 @@ export async function DELETE(request: Request) {
   if (!auth.ok) return auth.response;
 
   await prisma.$transaction([
-    prisma.user.update({
-      where: { id: auth.user.id },
-      data: {
-        telegramChatId: null,
-        telegramUsername: null,
-        telegramLinkedAt: null,
-      },
+    prisma.telegramConnection.deleteMany({
+      where: { userId: auth.user.id },
     }),
     prisma.telegramLinkToken.deleteMany({
       where: { userId: auth.user.id },

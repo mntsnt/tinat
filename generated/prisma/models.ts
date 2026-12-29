@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/TelegramConnection'
 export type * from './models/TelegramLinkToken'
 export type * from './models/GoogleWorkspaceConnection'
 export type * from './models/OrcidConnection'

@@ -97,12 +97,12 @@ export async function notifyUserByTelegram(
   if (!isTelegramConfigured()) return false;
 
   try {
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-      select: { telegramChatId: true },
+    const connection = await prisma.telegramConnection.findUnique({
+      where: { userId },
+      select: { chatId: true },
     });
-    if (!user?.telegramChatId) return false;
-    return await sendTelegramMessage(user.telegramChatId, htmlText, { button });
+    if (!connection?.chatId) return false;
+    return await sendTelegramMessage(connection.chatId, htmlText, { button });
   } catch (error) {
     console.error("[Telegram] notifyUserByTelegram error:", error);
     return false;

@@ -69,9 +69,6 @@ export type UserMinAggregateOutputType = {
   dpaAcceptedAt: Date | null
   privacyNoticeVersion: string | null
   privacyAcceptedAt: Date | null
-  telegramChatId: string | null
-  telegramUsername: string | null
-  telegramLinkedAt: Date | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -107,9 +104,6 @@ export type UserMaxAggregateOutputType = {
   dpaAcceptedAt: Date | null
   privacyNoticeVersion: string | null
   privacyAcceptedAt: Date | null
-  telegramChatId: string | null
-  telegramUsername: string | null
-  telegramLinkedAt: Date | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -145,9 +139,6 @@ export type UserCountAggregateOutputType = {
   dpaAcceptedAt: number
   privacyNoticeVersion: number
   privacyAcceptedAt: number
-  telegramChatId: number
-  telegramUsername: number
-  telegramLinkedAt: number
   _all: number
 }
 
@@ -195,9 +186,6 @@ export type UserMinAggregateInputType = {
   dpaAcceptedAt?: true
   privacyNoticeVersion?: true
   privacyAcceptedAt?: true
-  telegramChatId?: true
-  telegramUsername?: true
-  telegramLinkedAt?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -233,9 +221,6 @@ export type UserMaxAggregateInputType = {
   dpaAcceptedAt?: true
   privacyNoticeVersion?: true
   privacyAcceptedAt?: true
-  telegramChatId?: true
-  telegramUsername?: true
-  telegramLinkedAt?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -271,9 +256,6 @@ export type UserCountAggregateInputType = {
   dpaAcceptedAt?: true
   privacyNoticeVersion?: true
   privacyAcceptedAt?: true
-  telegramChatId?: true
-  telegramUsername?: true
-  telegramLinkedAt?: true
   _all?: true
 }
 
@@ -396,9 +378,6 @@ export type UserGroupByOutputType = {
   dpaAcceptedAt: Date | null
   privacyNoticeVersion: string
   privacyAcceptedAt: Date | null
-  telegramChatId: string | null
-  telegramUsername: string | null
-  telegramLinkedAt: Date | null
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -457,9 +436,6 @@ export type UserWhereInput = {
   dpaAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   privacyNoticeVersion?: Prisma.StringFilter<"User"> | string
   privacyAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
-  telegramChatId?: Prisma.StringNullableFilter<"User"> | string | null
-  telegramUsername?: Prisma.StringNullableFilter<"User"> | string | null
-  telegramLinkedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   passwordResetToken?: Prisma.XOR<Prisma.PasswordResetTokenNullableScalarRelationFilter, Prisma.PasswordResetTokenWhereInput> | null
   aiConversations?: Prisma.AIConversationListRelationFilter
   aiUsages?: Prisma.AIUsageListRelationFilter
@@ -523,6 +499,7 @@ export type UserWhereInput = {
   zoteroConnection?: Prisma.XOR<Prisma.ZoteroConnectionNullableScalarRelationFilter, Prisma.ZoteroConnectionWhereInput> | null
   zoteroOAuthRequest?: Prisma.XOR<Prisma.ZoteroOAuthRequestNullableScalarRelationFilter, Prisma.ZoteroOAuthRequestWhereInput> | null
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceListRelationFilter
+  telegramConnection?: Prisma.XOR<Prisma.TelegramConnectionNullableScalarRelationFilter, Prisma.TelegramConnectionWhereInput> | null
   telegramLinkTokens?: Prisma.TelegramLinkTokenListRelationFilter
 }
 
@@ -559,9 +536,6 @@ export type UserOrderByWithRelationInput = {
   dpaAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   privacyNoticeVersion?: Prisma.SortOrder
   privacyAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  telegramChatId?: Prisma.SortOrderInput | Prisma.SortOrder
-  telegramUsername?: Prisma.SortOrderInput | Prisma.SortOrder
-  telegramLinkedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordResetToken?: Prisma.PasswordResetTokenOrderByWithRelationInput
   aiConversations?: Prisma.AIConversationOrderByRelationAggregateInput
   aiUsages?: Prisma.AIUsageOrderByRelationAggregateInput
@@ -625,6 +599,7 @@ export type UserOrderByWithRelationInput = {
   zoteroConnection?: Prisma.ZoteroConnectionOrderByWithRelationInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestOrderByWithRelationInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceOrderByRelationAggregateInput
+  telegramConnection?: Prisma.TelegramConnectionOrderByWithRelationInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenOrderByRelationAggregateInput
 }
 
@@ -633,7 +608,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   username?: string
   email?: string
   faydaFanHash?: string
-  telegramChatId?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -665,8 +639,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   dpaAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   privacyNoticeVersion?: Prisma.StringFilter<"User"> | string
   privacyAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
-  telegramUsername?: Prisma.StringNullableFilter<"User"> | string | null
-  telegramLinkedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   passwordResetToken?: Prisma.XOR<Prisma.PasswordResetTokenNullableScalarRelationFilter, Prisma.PasswordResetTokenWhereInput> | null
   aiConversations?: Prisma.AIConversationListRelationFilter
   aiUsages?: Prisma.AIUsageListRelationFilter
@@ -730,8 +702,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   zoteroConnection?: Prisma.XOR<Prisma.ZoteroConnectionNullableScalarRelationFilter, Prisma.ZoteroConnectionWhereInput> | null
   zoteroOAuthRequest?: Prisma.XOR<Prisma.ZoteroOAuthRequestNullableScalarRelationFilter, Prisma.ZoteroOAuthRequestWhereInput> | null
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceListRelationFilter
+  telegramConnection?: Prisma.XOR<Prisma.TelegramConnectionNullableScalarRelationFilter, Prisma.TelegramConnectionWhereInput> | null
   telegramLinkTokens?: Prisma.TelegramLinkTokenListRelationFilter
-}, "id" | "username" | "email" | "faydaFanHash" | "telegramChatId">
+}, "id" | "username" | "email" | "faydaFanHash">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -766,9 +739,6 @@ export type UserOrderByWithAggregationInput = {
   dpaAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   privacyNoticeVersion?: Prisma.SortOrder
   privacyAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  telegramChatId?: Prisma.SortOrderInput | Prisma.SortOrder
-  telegramUsername?: Prisma.SortOrderInput | Prisma.SortOrder
-  telegramLinkedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -812,9 +782,6 @@ export type UserScalarWhereWithAggregatesInput = {
   dpaAcceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   privacyNoticeVersion?: Prisma.StringWithAggregatesFilter<"User"> | string
   privacyAcceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
-  telegramChatId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  telegramUsername?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  telegramLinkedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
 }
 
 export type UserCreateInput = {
@@ -850,9 +817,6 @@ export type UserCreateInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -916,6 +880,7 @@ export type UserCreateInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -952,9 +917,6 @@ export type UserUncheckedCreateInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -1018,6 +980,7 @@ export type UserUncheckedCreateInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1054,9 +1017,6 @@ export type UserUpdateInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -1120,6 +1080,7 @@ export type UserUpdateInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -1156,9 +1117,6 @@ export type UserUncheckedUpdateInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -1222,6 +1180,7 @@ export type UserUncheckedUpdateInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1258,9 +1217,6 @@ export type UserCreateManyInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -1296,9 +1252,6 @@ export type UserUpdateManyMutationInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -1334,9 +1287,6 @@ export type UserUncheckedUpdateManyInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -1372,9 +1322,6 @@ export type UserCountOrderByAggregateInput = {
   dpaAcceptedAt?: Prisma.SortOrder
   privacyNoticeVersion?: Prisma.SortOrder
   privacyAcceptedAt?: Prisma.SortOrder
-  telegramChatId?: Prisma.SortOrder
-  telegramUsername?: Prisma.SortOrder
-  telegramLinkedAt?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
@@ -1415,9 +1362,6 @@ export type UserMaxOrderByAggregateInput = {
   dpaAcceptedAt?: Prisma.SortOrder
   privacyNoticeVersion?: Prisma.SortOrder
   privacyAcceptedAt?: Prisma.SortOrder
-  telegramChatId?: Prisma.SortOrder
-  telegramUsername?: Prisma.SortOrder
-  telegramLinkedAt?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -1453,9 +1397,6 @@ export type UserMinOrderByAggregateInput = {
   dpaAcceptedAt?: Prisma.SortOrder
   privacyNoticeVersion?: Prisma.SortOrder
   privacyAcceptedAt?: Prisma.SortOrder
-  telegramChatId?: Prisma.SortOrder
-  telegramUsername?: Prisma.SortOrder
-  telegramLinkedAt?: Prisma.SortOrder
 }
 
 export type UserSumOrderByAggregateInput = {
@@ -1511,6 +1452,20 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
+}
+
+export type UserCreateNestedOneWithoutTelegramConnectionInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTelegramConnectionInput, Prisma.UserUncheckedCreateWithoutTelegramConnectionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTelegramConnectionInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTelegramConnectionNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTelegramConnectionInput, Prisma.UserUncheckedCreateWithoutTelegramConnectionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTelegramConnectionInput
+  upsert?: Prisma.UserUpsertWithoutTelegramConnectionInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTelegramConnectionInput, Prisma.UserUpdateWithoutTelegramConnectionInput>, Prisma.UserUncheckedUpdateWithoutTelegramConnectionInput>
 }
 
 export type UserCreateNestedOneWithoutTelegramLinkTokensInput = {
@@ -2425,7 +2380,7 @@ export type UserUpdateOneRequiredWithoutAcademyCertificatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAcademyCertificatesInput, Prisma.UserUpdateWithoutAcademyCertificatesInput>, Prisma.UserUncheckedUpdateWithoutAcademyCertificatesInput>
 }
 
-export type UserCreateWithoutTelegramLinkTokensInput = {
+export type UserCreateWithoutTelegramConnectionInput = {
   id?: string
   name: string
   username?: string | null
@@ -2458,9 +2413,6 @@ export type UserCreateWithoutTelegramLinkTokensInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -2524,9 +2476,10 @@ export type UserCreateWithoutTelegramLinkTokensInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
-export type UserUncheckedCreateWithoutTelegramLinkTokensInput = {
+export type UserUncheckedCreateWithoutTelegramConnectionInput = {
   id?: string
   name: string
   username?: string | null
@@ -2559,9 +2512,6 @@ export type UserUncheckedCreateWithoutTelegramLinkTokensInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -2625,25 +2575,26 @@ export type UserUncheckedCreateWithoutTelegramLinkTokensInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
-export type UserCreateOrConnectWithoutTelegramLinkTokensInput = {
+export type UserCreateOrConnectWithoutTelegramConnectionInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutTelegramLinkTokensInput, Prisma.UserUncheckedCreateWithoutTelegramLinkTokensInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTelegramConnectionInput, Prisma.UserUncheckedCreateWithoutTelegramConnectionInput>
 }
 
-export type UserUpsertWithoutTelegramLinkTokensInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutTelegramLinkTokensInput, Prisma.UserUncheckedUpdateWithoutTelegramLinkTokensInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutTelegramLinkTokensInput, Prisma.UserUncheckedCreateWithoutTelegramLinkTokensInput>
+export type UserUpsertWithoutTelegramConnectionInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTelegramConnectionInput, Prisma.UserUncheckedUpdateWithoutTelegramConnectionInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTelegramConnectionInput, Prisma.UserUncheckedCreateWithoutTelegramConnectionInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutTelegramLinkTokensInput = {
+export type UserUpdateToOneWithWhereWithoutTelegramConnectionInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutTelegramLinkTokensInput, Prisma.UserUncheckedUpdateWithoutTelegramLinkTokensInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTelegramConnectionInput, Prisma.UserUncheckedUpdateWithoutTelegramConnectionInput>
 }
 
-export type UserUpdateWithoutTelegramLinkTokensInput = {
+export type UserUpdateWithoutTelegramConnectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2676,9 +2627,6 @@ export type UserUpdateWithoutTelegramLinkTokensInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -2742,9 +2690,10 @@ export type UserUpdateWithoutTelegramLinkTokensInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
-export type UserUncheckedUpdateWithoutTelegramLinkTokensInput = {
+export type UserUncheckedUpdateWithoutTelegramConnectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2777,9 +2726,6 @@ export type UserUncheckedUpdateWithoutTelegramLinkTokensInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -2843,6 +2789,419 @@ export type UserUncheckedUpdateWithoutTelegramLinkTokensInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTelegramLinkTokensInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTelegramLinkTokensInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTelegramLinkTokensInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTelegramLinkTokensInput, Prisma.UserUncheckedCreateWithoutTelegramLinkTokensInput>
+}
+
+export type UserUpsertWithoutTelegramLinkTokensInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTelegramLinkTokensInput, Prisma.UserUncheckedUpdateWithoutTelegramLinkTokensInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTelegramLinkTokensInput, Prisma.UserUncheckedCreateWithoutTelegramLinkTokensInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTelegramLinkTokensInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTelegramLinkTokensInput, Prisma.UserUncheckedUpdateWithoutTelegramLinkTokensInput>
+}
+
+export type UserUpdateWithoutTelegramLinkTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTelegramLinkTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGoogleWorkspaceConnectionInput = {
@@ -2878,9 +3237,6 @@ export type UserCreateWithoutGoogleWorkspaceConnectionInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -2943,6 +3299,7 @@ export type UserCreateWithoutGoogleWorkspaceConnectionInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -2979,9 +3336,6 @@ export type UserUncheckedCreateWithoutGoogleWorkspaceConnectionInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -3044,6 +3398,7 @@ export type UserUncheckedCreateWithoutGoogleWorkspaceConnectionInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -3096,9 +3451,6 @@ export type UserUpdateWithoutGoogleWorkspaceConnectionInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -3161,6 +3513,7 @@ export type UserUpdateWithoutGoogleWorkspaceConnectionInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -3197,9 +3550,6 @@ export type UserUncheckedUpdateWithoutGoogleWorkspaceConnectionInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -3262,6 +3612,7 @@ export type UserUncheckedUpdateWithoutGoogleWorkspaceConnectionInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -3298,9 +3649,6 @@ export type UserCreateWithoutOrcidConnectionInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -3363,6 +3711,7 @@ export type UserCreateWithoutOrcidConnectionInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -3399,9 +3748,6 @@ export type UserUncheckedCreateWithoutOrcidConnectionInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -3464,6 +3810,7 @@ export type UserUncheckedCreateWithoutOrcidConnectionInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -3516,9 +3863,6 @@ export type UserUpdateWithoutOrcidConnectionInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -3581,6 +3925,7 @@ export type UserUpdateWithoutOrcidConnectionInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -3617,9 +3962,6 @@ export type UserUncheckedUpdateWithoutOrcidConnectionInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -3682,6 +4024,7 @@ export type UserUncheckedUpdateWithoutOrcidConnectionInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -3718,9 +4061,6 @@ export type UserCreateWithoutZoteroConnectionInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -3783,6 +4123,7 @@ export type UserCreateWithoutZoteroConnectionInput = {
   orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -3819,9 +4160,6 @@ export type UserUncheckedCreateWithoutZoteroConnectionInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -3884,6 +4222,7 @@ export type UserUncheckedCreateWithoutZoteroConnectionInput = {
   orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -3936,9 +4275,6 @@ export type UserUpdateWithoutZoteroConnectionInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -4001,6 +4337,7 @@ export type UserUpdateWithoutZoteroConnectionInput = {
   orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -4037,9 +4374,6 @@ export type UserUncheckedUpdateWithoutZoteroConnectionInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -4102,6 +4436,7 @@ export type UserUncheckedUpdateWithoutZoteroConnectionInput = {
   orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -4138,9 +4473,6 @@ export type UserCreateWithoutZoteroOAuthRequestInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -4203,6 +4535,7 @@ export type UserCreateWithoutZoteroOAuthRequestInput = {
   orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -4239,9 +4572,6 @@ export type UserUncheckedCreateWithoutZoteroOAuthRequestInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -4304,6 +4634,7 @@ export type UserUncheckedCreateWithoutZoteroOAuthRequestInput = {
   orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -4356,9 +4687,6 @@ export type UserUpdateWithoutZoteroOAuthRequestInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -4421,6 +4749,7 @@ export type UserUpdateWithoutZoteroOAuthRequestInput = {
   orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -4457,9 +4786,6 @@ export type UserUncheckedUpdateWithoutZoteroOAuthRequestInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -4522,6 +4848,7 @@ export type UserUncheckedUpdateWithoutZoteroOAuthRequestInput = {
   orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -4558,9 +4885,6 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -4623,6 +4947,7 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -4659,9 +4984,6 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -4724,6 +5046,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -4776,9 +5099,6 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -4841,6 +5161,7 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -4877,9 +5198,6 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -4942,6 +5260,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -4978,9 +5297,6 @@ export type UserCreateWithoutStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -5043,6 +5359,7 @@ export type UserCreateWithoutStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -5079,9 +5396,6 @@ export type UserUncheckedCreateWithoutStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -5144,6 +5458,7 @@ export type UserUncheckedCreateWithoutStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -5196,9 +5511,6 @@ export type UserUpdateWithoutStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -5261,6 +5573,7 @@ export type UserUpdateWithoutStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -5297,9 +5610,6 @@ export type UserUncheckedUpdateWithoutStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -5362,6 +5672,7 @@ export type UserUncheckedUpdateWithoutStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -5398,9 +5709,6 @@ export type UserCreateWithoutBookmarksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -5463,6 +5771,7 @@ export type UserCreateWithoutBookmarksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -5499,9 +5808,6 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -5564,6 +5870,7 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -5616,9 +5923,6 @@ export type UserUpdateWithoutBookmarksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -5681,6 +5985,7 @@ export type UserUpdateWithoutBookmarksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -5717,9 +6022,6 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -5782,6 +6084,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -5818,9 +6121,6 @@ export type UserCreateWithoutRatingsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -5883,6 +6183,7 @@ export type UserCreateWithoutRatingsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -5919,9 +6220,6 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -5984,6 +6282,7 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -6036,9 +6335,6 @@ export type UserUpdateWithoutRatingsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -6101,6 +6397,7 @@ export type UserUpdateWithoutRatingsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -6137,9 +6434,6 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -6202,6 +6496,7 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -6238,9 +6533,6 @@ export type UserCreateWithoutLikesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -6303,6 +6595,7 @@ export type UserCreateWithoutLikesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -6339,9 +6632,6 @@ export type UserUncheckedCreateWithoutLikesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -6404,6 +6694,7 @@ export type UserUncheckedCreateWithoutLikesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -6456,9 +6747,6 @@ export type UserUpdateWithoutLikesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -6521,6 +6809,7 @@ export type UserUpdateWithoutLikesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -6557,9 +6846,6 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -6622,6 +6908,7 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -6658,9 +6945,6 @@ export type UserCreateWithoutCommentsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -6723,6 +7007,7 @@ export type UserCreateWithoutCommentsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -6759,9 +7044,6 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -6824,6 +7106,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -6876,9 +7159,6 @@ export type UserUpdateWithoutCommentsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -6941,6 +7221,7 @@ export type UserUpdateWithoutCommentsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -6977,9 +7258,6 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -7042,6 +7320,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -7078,9 +7357,6 @@ export type UserCreateWithoutNotificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -7143,6 +7419,7 @@ export type UserCreateWithoutNotificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -7179,9 +7456,6 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -7244,6 +7518,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -7296,9 +7571,6 @@ export type UserUpdateWithoutNotificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -7361,6 +7633,7 @@ export type UserUpdateWithoutNotificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -7397,9 +7670,6 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -7462,6 +7732,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -7498,9 +7769,6 @@ export type UserCreateWithoutNotificationPreferencesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -7563,6 +7831,7 @@ export type UserCreateWithoutNotificationPreferencesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -7599,9 +7868,6 @@ export type UserUncheckedCreateWithoutNotificationPreferencesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -7664,6 +7930,7 @@ export type UserUncheckedCreateWithoutNotificationPreferencesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -7716,9 +7983,6 @@ export type UserUpdateWithoutNotificationPreferencesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -7781,6 +8045,7 @@ export type UserUpdateWithoutNotificationPreferencesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -7817,9 +8082,6 @@ export type UserUncheckedUpdateWithoutNotificationPreferencesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -7882,6 +8144,7 @@ export type UserUncheckedUpdateWithoutNotificationPreferencesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -7918,9 +8181,6 @@ export type UserCreateWithoutActivityLogsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -7983,6 +8243,7 @@ export type UserCreateWithoutActivityLogsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -8019,9 +8280,6 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -8084,6 +8342,7 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -8136,9 +8395,6 @@ export type UserUpdateWithoutActivityLogsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -8201,6 +8457,7 @@ export type UserUpdateWithoutActivityLogsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -8237,9 +8494,6 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -8302,6 +8556,7 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -8338,9 +8593,6 @@ export type UserCreateWithoutAdminChatMessagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -8403,6 +8655,7 @@ export type UserCreateWithoutAdminChatMessagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -8439,9 +8692,6 @@ export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -8504,6 +8754,7 @@ export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -8556,9 +8807,6 @@ export type UserUpdateWithoutAdminChatMessagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -8621,6 +8869,7 @@ export type UserUpdateWithoutAdminChatMessagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -8657,9 +8906,6 @@ export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -8722,6 +8968,7 @@ export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -8758,9 +9005,6 @@ export type UserCreateWithoutParticipantLinksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -8823,6 +9067,7 @@ export type UserCreateWithoutParticipantLinksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -8859,9 +9104,6 @@ export type UserUncheckedCreateWithoutParticipantLinksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -8924,6 +9166,7 @@ export type UserUncheckedCreateWithoutParticipantLinksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -8976,9 +9219,6 @@ export type UserUpdateWithoutParticipantLinksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -9041,6 +9281,7 @@ export type UserUpdateWithoutParticipantLinksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -9077,9 +9318,6 @@ export type UserUncheckedUpdateWithoutParticipantLinksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -9142,6 +9380,7 @@ export type UserUncheckedUpdateWithoutParticipantLinksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -9178,9 +9417,6 @@ export type UserCreateWithoutDataSubjectRequestsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -9243,6 +9479,7 @@ export type UserCreateWithoutDataSubjectRequestsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -9279,9 +9516,6 @@ export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -9344,6 +9578,7 @@ export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -9396,9 +9631,6 @@ export type UserUpdateWithoutDataSubjectRequestsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -9461,6 +9693,7 @@ export type UserUpdateWithoutDataSubjectRequestsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -9497,9 +9730,6 @@ export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -9562,6 +9792,7 @@ export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -9598,9 +9829,6 @@ export type UserCreateWithoutCollectedResponsesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -9663,6 +9891,7 @@ export type UserCreateWithoutCollectedResponsesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -9699,9 +9928,6 @@ export type UserUncheckedCreateWithoutCollectedResponsesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -9764,6 +9990,7 @@ export type UserUncheckedCreateWithoutCollectedResponsesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -9816,9 +10043,6 @@ export type UserUpdateWithoutCollectedResponsesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -9881,6 +10105,7 @@ export type UserUpdateWithoutCollectedResponsesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -9917,9 +10142,6 @@ export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -9982,6 +10204,7 @@ export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -10018,9 +10241,6 @@ export type UserCreateWithoutWalletInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -10083,6 +10303,7 @@ export type UserCreateWithoutWalletInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -10119,9 +10340,6 @@ export type UserUncheckedCreateWithoutWalletInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -10184,6 +10402,7 @@ export type UserUncheckedCreateWithoutWalletInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -10236,9 +10455,6 @@ export type UserUpdateWithoutWalletInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -10301,6 +10517,7 @@ export type UserUpdateWithoutWalletInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -10337,9 +10554,6 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -10402,6 +10616,7 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -10438,9 +10653,6 @@ export type UserCreateWithoutLedgerAccountInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -10503,6 +10715,7 @@ export type UserCreateWithoutLedgerAccountInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -10539,9 +10752,6 @@ export type UserUncheckedCreateWithoutLedgerAccountInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -10604,6 +10814,7 @@ export type UserUncheckedCreateWithoutLedgerAccountInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -10656,9 +10867,6 @@ export type UserUpdateWithoutLedgerAccountInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -10721,6 +10929,7 @@ export type UserUpdateWithoutLedgerAccountInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -10757,9 +10966,6 @@ export type UserUncheckedUpdateWithoutLedgerAccountInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -10822,6 +11028,7 @@ export type UserUncheckedUpdateWithoutLedgerAccountInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -10858,9 +11065,6 @@ export type UserCreateWithoutStudyPaymentsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -10923,6 +11127,7 @@ export type UserCreateWithoutStudyPaymentsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -10959,9 +11164,6 @@ export type UserUncheckedCreateWithoutStudyPaymentsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -11024,6 +11226,7 @@ export type UserUncheckedCreateWithoutStudyPaymentsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -11076,9 +11279,6 @@ export type UserUpdateWithoutStudyPaymentsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -11141,6 +11341,7 @@ export type UserUpdateWithoutStudyPaymentsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -11177,9 +11378,6 @@ export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -11242,6 +11440,7 @@ export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -11278,9 +11477,6 @@ export type UserCreateWithoutCollectorFundingVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -11343,6 +11539,7 @@ export type UserCreateWithoutCollectorFundingVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -11379,9 +11576,6 @@ export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -11444,6 +11638,7 @@ export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -11496,9 +11691,6 @@ export type UserUpdateWithoutCollectorFundingVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -11561,6 +11753,7 @@ export type UserUpdateWithoutCollectorFundingVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -11597,9 +11790,6 @@ export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -11662,6 +11852,7 @@ export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -11698,9 +11889,6 @@ export type UserCreateWithoutCollectorPayoutsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -11763,6 +11951,7 @@ export type UserCreateWithoutCollectorPayoutsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -11799,9 +11988,6 @@ export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -11864,6 +12050,7 @@ export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -11905,9 +12092,6 @@ export type UserCreateWithoutRecordedCollectorPayoutsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -11970,6 +12154,7 @@ export type UserCreateWithoutRecordedCollectorPayoutsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -12006,9 +12191,6 @@ export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -12071,6 +12253,7 @@ export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -12123,9 +12306,6 @@ export type UserUpdateWithoutCollectorPayoutsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -12188,6 +12368,7 @@ export type UserUpdateWithoutCollectorPayoutsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -12224,9 +12405,6 @@ export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -12289,6 +12467,7 @@ export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -12336,9 +12515,6 @@ export type UserUpdateWithoutRecordedCollectorPayoutsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -12401,6 +12577,7 @@ export type UserUpdateWithoutRecordedCollectorPayoutsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -12437,9 +12614,6 @@ export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -12502,6 +12676,7 @@ export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -12538,9 +12713,6 @@ export type UserCreateWithoutCollectorWithdrawalRequestsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -12603,6 +12775,7 @@ export type UserCreateWithoutCollectorWithdrawalRequestsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -12639,9 +12812,6 @@ export type UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -12704,6 +12874,7 @@ export type UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -12745,9 +12916,6 @@ export type UserCreateWithoutReviewedCollectorWithdrawalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -12810,6 +12978,7 @@ export type UserCreateWithoutReviewedCollectorWithdrawalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -12846,9 +13015,6 @@ export type UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -12911,6 +13077,7 @@ export type UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -12963,9 +13130,6 @@ export type UserUpdateWithoutCollectorWithdrawalRequestsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -13028,6 +13192,7 @@ export type UserUpdateWithoutCollectorWithdrawalRequestsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -13064,9 +13229,6 @@ export type UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -13129,6 +13291,7 @@ export type UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -13176,9 +13339,6 @@ export type UserUpdateWithoutReviewedCollectorWithdrawalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -13241,6 +13401,7 @@ export type UserUpdateWithoutReviewedCollectorWithdrawalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -13277,9 +13438,6 @@ export type UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -13342,6 +13500,7 @@ export type UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -13378,9 +13537,6 @@ export type UserCreateWithoutWithdrawalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -13443,6 +13599,7 @@ export type UserCreateWithoutWithdrawalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -13479,9 +13636,6 @@ export type UserUncheckedCreateWithoutWithdrawalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -13544,6 +13698,7 @@ export type UserUncheckedCreateWithoutWithdrawalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -13596,9 +13751,6 @@ export type UserUpdateWithoutWithdrawalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -13661,6 +13813,7 @@ export type UserUpdateWithoutWithdrawalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -13697,9 +13850,6 @@ export type UserUncheckedUpdateWithoutWithdrawalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -13762,6 +13912,7 @@ export type UserUncheckedUpdateWithoutWithdrawalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -13798,9 +13949,6 @@ export type UserCreateWithoutAskProfileInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -13863,6 +14011,7 @@ export type UserCreateWithoutAskProfileInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -13899,9 +14048,6 @@ export type UserUncheckedCreateWithoutAskProfileInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -13964,6 +14110,7 @@ export type UserUncheckedCreateWithoutAskProfileInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -14016,9 +14163,6 @@ export type UserUpdateWithoutAskProfileInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -14081,6 +14225,7 @@ export type UserUpdateWithoutAskProfileInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -14117,9 +14262,6 @@ export type UserUncheckedUpdateWithoutAskProfileInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -14182,6 +14324,7 @@ export type UserUncheckedUpdateWithoutAskProfileInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -14218,9 +14361,6 @@ export type UserCreateWithoutLeadProjectsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -14283,6 +14423,7 @@ export type UserCreateWithoutLeadProjectsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -14319,9 +14460,6 @@ export type UserUncheckedCreateWithoutLeadProjectsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -14384,6 +14522,7 @@ export type UserUncheckedCreateWithoutLeadProjectsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -14436,9 +14575,6 @@ export type UserUpdateWithoutLeadProjectsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -14501,6 +14637,7 @@ export type UserUpdateWithoutLeadProjectsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -14537,9 +14674,6 @@ export type UserUncheckedUpdateWithoutLeadProjectsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -14602,6 +14736,7 @@ export type UserUncheckedUpdateWithoutLeadProjectsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -14638,9 +14773,6 @@ export type UserCreateWithoutProjectMembershipsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -14703,6 +14835,7 @@ export type UserCreateWithoutProjectMembershipsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -14739,9 +14872,6 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -14804,6 +14934,7 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -14856,9 +14987,6 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -14921,6 +15049,7 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -14957,9 +15086,6 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -15022,6 +15148,7 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -15058,9 +15185,6 @@ export type UserCreateWithoutSentProjectInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -15123,6 +15247,7 @@ export type UserCreateWithoutSentProjectInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -15159,9 +15284,6 @@ export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -15224,6 +15346,7 @@ export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -15276,9 +15399,6 @@ export type UserUpdateWithoutSentProjectInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -15341,6 +15461,7 @@ export type UserUpdateWithoutSentProjectInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -15377,9 +15498,6 @@ export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -15442,6 +15560,7 @@ export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -15478,9 +15597,6 @@ export type UserCreateWithoutAssignedProjectTasksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -15543,6 +15659,7 @@ export type UserCreateWithoutAssignedProjectTasksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -15579,9 +15696,6 @@ export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -15644,6 +15758,7 @@ export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -15685,9 +15800,6 @@ export type UserCreateWithoutCreatedProjectTasksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -15750,6 +15862,7 @@ export type UserCreateWithoutCreatedProjectTasksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -15786,9 +15899,6 @@ export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -15851,6 +15961,7 @@ export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -15903,9 +16014,6 @@ export type UserUpdateWithoutAssignedProjectTasksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -15968,6 +16076,7 @@ export type UserUpdateWithoutAssignedProjectTasksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -16004,9 +16113,6 @@ export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -16069,6 +16175,7 @@ export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -16116,9 +16223,6 @@ export type UserUpdateWithoutCreatedProjectTasksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -16181,6 +16285,7 @@ export type UserUpdateWithoutCreatedProjectTasksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -16217,9 +16322,6 @@ export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -16282,6 +16384,7 @@ export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -16318,9 +16421,6 @@ export type UserCreateWithoutUploadedProjectFilesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -16383,6 +16483,7 @@ export type UserCreateWithoutUploadedProjectFilesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -16419,9 +16520,6 @@ export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -16484,6 +16582,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -16536,9 +16635,6 @@ export type UserUpdateWithoutUploadedProjectFilesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -16601,6 +16697,7 @@ export type UserUpdateWithoutUploadedProjectFilesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -16637,9 +16734,6 @@ export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -16702,6 +16796,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -16738,9 +16833,6 @@ export type UserCreateWithoutUploadedProjectFileVersionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -16803,6 +16895,7 @@ export type UserCreateWithoutUploadedProjectFileVersionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -16839,9 +16932,6 @@ export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -16904,6 +16994,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -16956,9 +17047,6 @@ export type UserUpdateWithoutUploadedProjectFileVersionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -17021,6 +17109,7 @@ export type UserUpdateWithoutUploadedProjectFileVersionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -17057,9 +17146,6 @@ export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -17122,6 +17208,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -17158,9 +17245,6 @@ export type UserCreateWithoutProjectNotesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -17223,6 +17307,7 @@ export type UserCreateWithoutProjectNotesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -17259,9 +17344,6 @@ export type UserUncheckedCreateWithoutProjectNotesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -17324,6 +17406,7 @@ export type UserUncheckedCreateWithoutProjectNotesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -17376,9 +17459,6 @@ export type UserUpdateWithoutProjectNotesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -17441,6 +17521,7 @@ export type UserUpdateWithoutProjectNotesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -17477,9 +17558,6 @@ export type UserUncheckedUpdateWithoutProjectNotesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -17542,6 +17620,7 @@ export type UserUncheckedUpdateWithoutProjectNotesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -17578,9 +17657,6 @@ export type UserCreateWithoutProjectLiteratureReferencesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -17643,6 +17719,7 @@ export type UserCreateWithoutProjectLiteratureReferencesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -17679,9 +17756,6 @@ export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -17744,6 +17818,7 @@ export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -17796,9 +17871,6 @@ export type UserUpdateWithoutProjectLiteratureReferencesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -17861,6 +17933,7 @@ export type UserUpdateWithoutProjectLiteratureReferencesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -17897,9 +17970,6 @@ export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -17962,6 +18032,7 @@ export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -17998,9 +18069,6 @@ export type UserCreateWithoutImportedZoteroReferencesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -18063,6 +18131,7 @@ export type UserCreateWithoutImportedZoteroReferencesInput = {
   orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -18099,9 +18168,6 @@ export type UserUncheckedCreateWithoutImportedZoteroReferencesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -18164,6 +18230,7 @@ export type UserUncheckedCreateWithoutImportedZoteroReferencesInput = {
   orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -18216,9 +18283,6 @@ export type UserUpdateWithoutImportedZoteroReferencesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -18281,6 +18345,7 @@ export type UserUpdateWithoutImportedZoteroReferencesInput = {
   orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -18317,9 +18382,6 @@ export type UserUncheckedUpdateWithoutImportedZoteroReferencesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -18382,6 +18444,7 @@ export type UserUncheckedUpdateWithoutImportedZoteroReferencesInput = {
   orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -18418,9 +18481,6 @@ export type UserCreateWithoutProjectDiscussionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -18483,6 +18543,7 @@ export type UserCreateWithoutProjectDiscussionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -18519,9 +18580,6 @@ export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -18584,6 +18642,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -18636,9 +18695,6 @@ export type UserUpdateWithoutProjectDiscussionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -18701,6 +18757,7 @@ export type UserUpdateWithoutProjectDiscussionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -18737,9 +18794,6 @@ export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -18802,6 +18856,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -18838,9 +18893,6 @@ export type UserCreateWithoutProjectDiscussionRepliesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -18903,6 +18955,7 @@ export type UserCreateWithoutProjectDiscussionRepliesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -18939,9 +18992,6 @@ export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -19004,6 +19054,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -19056,9 +19107,6 @@ export type UserUpdateWithoutProjectDiscussionRepliesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -19121,6 +19169,7 @@ export type UserUpdateWithoutProjectDiscussionRepliesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -19157,9 +19206,6 @@ export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -19222,6 +19268,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -19258,9 +19305,6 @@ export type UserCreateWithoutProjectDiscussionReactionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -19323,6 +19367,7 @@ export type UserCreateWithoutProjectDiscussionReactionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -19359,9 +19404,6 @@ export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -19424,6 +19466,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -19476,9 +19519,6 @@ export type UserUpdateWithoutProjectDiscussionReactionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -19541,6 +19581,7 @@ export type UserUpdateWithoutProjectDiscussionReactionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -19577,9 +19618,6 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -19642,6 +19680,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -19678,9 +19717,6 @@ export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -19743,6 +19779,7 @@ export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -19779,9 +19816,6 @@ export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -19844,6 +19878,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -19896,9 +19931,6 @@ export type UserUpdateWithoutProjectDiscussionReplyReactionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -19961,6 +19993,7 @@ export type UserUpdateWithoutProjectDiscussionReplyReactionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -19997,9 +20030,6 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -20062,6 +20092,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -20098,9 +20129,6 @@ export type UserCreateWithoutProjectDecisionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -20163,6 +20191,7 @@ export type UserCreateWithoutProjectDecisionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -20199,9 +20228,6 @@ export type UserUncheckedCreateWithoutProjectDecisionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -20264,6 +20290,7 @@ export type UserUncheckedCreateWithoutProjectDecisionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -20316,9 +20343,6 @@ export type UserUpdateWithoutProjectDecisionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -20381,6 +20405,7 @@ export type UserUpdateWithoutProjectDecisionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -20417,9 +20442,6 @@ export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -20482,6 +20504,7 @@ export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -20518,9 +20541,6 @@ export type UserCreateWithoutProjectActivitiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -20583,6 +20603,7 @@ export type UserCreateWithoutProjectActivitiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -20619,9 +20640,6 @@ export type UserUncheckedCreateWithoutProjectActivitiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -20684,6 +20702,7 @@ export type UserUncheckedCreateWithoutProjectActivitiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -20736,9 +20755,6 @@ export type UserUpdateWithoutProjectActivitiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -20801,6 +20817,7 @@ export type UserUpdateWithoutProjectActivitiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -20837,9 +20854,6 @@ export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -20902,6 +20916,7 @@ export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -20938,9 +20953,6 @@ export type UserCreateWithoutProjectChatMessagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -21003,6 +21015,7 @@ export type UserCreateWithoutProjectChatMessagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -21039,9 +21052,6 @@ export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -21104,6 +21114,7 @@ export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -21156,9 +21167,6 @@ export type UserUpdateWithoutProjectChatMessagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -21221,6 +21229,7 @@ export type UserUpdateWithoutProjectChatMessagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -21257,9 +21266,6 @@ export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -21322,6 +21328,7 @@ export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -21358,9 +21365,6 @@ export type UserCreateWithoutLinkedProjectStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -21423,6 +21427,7 @@ export type UserCreateWithoutLinkedProjectStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -21459,9 +21464,6 @@ export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -21524,6 +21526,7 @@ export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -21576,9 +21579,6 @@ export type UserUpdateWithoutLinkedProjectStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -21641,6 +21641,7 @@ export type UserUpdateWithoutLinkedProjectStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -21677,9 +21678,6 @@ export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -21742,6 +21740,7 @@ export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -21778,9 +21777,6 @@ export type UserCreateWithoutProjectGoogleDriveFoldersInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -21843,6 +21839,7 @@ export type UserCreateWithoutProjectGoogleDriveFoldersInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -21879,9 +21876,6 @@ export type UserUncheckedCreateWithoutProjectGoogleDriveFoldersInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -21944,6 +21938,7 @@ export type UserUncheckedCreateWithoutProjectGoogleDriveFoldersInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -21996,9 +21991,6 @@ export type UserUpdateWithoutProjectGoogleDriveFoldersInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -22061,6 +22053,7 @@ export type UserUpdateWithoutProjectGoogleDriveFoldersInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -22097,9 +22090,6 @@ export type UserUncheckedUpdateWithoutProjectGoogleDriveFoldersInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -22162,6 +22152,7 @@ export type UserUncheckedUpdateWithoutProjectGoogleDriveFoldersInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -22198,9 +22189,6 @@ export type UserCreateWithoutAiConversationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -22263,6 +22251,7 @@ export type UserCreateWithoutAiConversationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -22299,9 +22288,6 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -22364,6 +22350,7 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -22416,9 +22403,6 @@ export type UserUpdateWithoutAiConversationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -22481,6 +22465,7 @@ export type UserUpdateWithoutAiConversationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -22517,9 +22502,6 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -22582,6 +22564,7 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -22618,9 +22601,6 @@ export type UserCreateWithoutAiUsagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
@@ -22683,6 +22663,7 @@ export type UserCreateWithoutAiUsagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -22719,9 +22700,6 @@ export type UserUncheckedCreateWithoutAiUsagesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
@@ -22784,6 +22762,7 @@ export type UserUncheckedCreateWithoutAiUsagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -22836,9 +22815,6 @@ export type UserUpdateWithoutAiUsagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
@@ -22901,6 +22877,7 @@ export type UserUpdateWithoutAiUsagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -22937,9 +22914,6 @@ export type UserUncheckedUpdateWithoutAiUsagesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
@@ -23002,6 +22976,7 @@ export type UserUncheckedUpdateWithoutAiUsagesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -23038,9 +23013,6 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -23103,6 +23075,7 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -23139,9 +23112,6 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -23204,6 +23174,7 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -23245,9 +23216,6 @@ export type UserCreateWithoutVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -23310,6 +23278,7 @@ export type UserCreateWithoutVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -23346,9 +23315,6 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -23411,6 +23377,7 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -23463,9 +23430,6 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -23528,6 +23492,7 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -23564,9 +23529,6 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -23629,6 +23591,7 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -23676,9 +23639,6 @@ export type UserUpdateWithoutVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -23741,6 +23701,7 @@ export type UserUpdateWithoutVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -23777,9 +23738,6 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -23842,6 +23800,7 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -23878,9 +23837,6 @@ export type UserCreateWithoutAssignedStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -23943,6 +23899,7 @@ export type UserCreateWithoutAssignedStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -23979,9 +23936,6 @@ export type UserUncheckedCreateWithoutAssignedStudiesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -24044,6 +23998,7 @@ export type UserUncheckedCreateWithoutAssignedStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -24096,9 +24051,6 @@ export type UserUpdateWithoutAssignedStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -24161,6 +24113,7 @@ export type UserUpdateWithoutAssignedStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -24197,9 +24150,6 @@ export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -24262,6 +24212,7 @@ export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -24298,9 +24249,6 @@ export type UserCreateWithoutAssignedStudyParticipationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -24363,6 +24311,7 @@ export type UserCreateWithoutAssignedStudyParticipationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -24399,9 +24348,6 @@ export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -24464,6 +24410,7 @@ export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -24516,9 +24463,6 @@ export type UserUpdateWithoutAssignedStudyParticipationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -24581,6 +24525,7 @@ export type UserUpdateWithoutAssignedStudyParticipationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -24617,9 +24562,6 @@ export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -24682,6 +24624,7 @@ export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -24718,9 +24661,6 @@ export type UserCreateWithoutReceivedCollectorInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -24783,6 +24723,7 @@ export type UserCreateWithoutReceivedCollectorInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -24819,9 +24760,6 @@ export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -24884,6 +24822,7 @@ export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -24925,9 +24864,6 @@ export type UserCreateWithoutSentCollectorInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -24990,6 +24926,7 @@ export type UserCreateWithoutSentCollectorInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -25026,9 +24963,6 @@ export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -25091,6 +25025,7 @@ export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -25143,9 +25078,6 @@ export type UserUpdateWithoutReceivedCollectorInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -25208,6 +25140,7 @@ export type UserUpdateWithoutReceivedCollectorInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -25244,9 +25177,6 @@ export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -25309,6 +25239,7 @@ export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -25356,9 +25287,6 @@ export type UserUpdateWithoutSentCollectorInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -25421,6 +25349,7 @@ export type UserUpdateWithoutSentCollectorInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -25457,9 +25386,6 @@ export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -25522,6 +25448,7 @@ export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -25558,9 +25485,6 @@ export type UserCreateWithoutCollectorApplicationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -25623,6 +25547,7 @@ export type UserCreateWithoutCollectorApplicationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -25659,9 +25584,6 @@ export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -25724,6 +25646,7 @@ export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -25776,9 +25699,6 @@ export type UserUpdateWithoutCollectorApplicationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -25841,6 +25761,7 @@ export type UserUpdateWithoutCollectorApplicationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -25877,9 +25798,6 @@ export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -25942,6 +25860,7 @@ export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -25978,9 +25897,6 @@ export type UserCreateWithoutCollectionSessionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -26043,6 +25959,7 @@ export type UserCreateWithoutCollectionSessionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -26079,9 +25996,6 @@ export type UserUncheckedCreateWithoutCollectionSessionsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -26144,6 +26058,7 @@ export type UserUncheckedCreateWithoutCollectionSessionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -26196,9 +26111,6 @@ export type UserUpdateWithoutCollectionSessionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -26261,6 +26173,7 @@ export type UserUpdateWithoutCollectionSessionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -26297,9 +26210,6 @@ export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -26362,6 +26272,7 @@ export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -26398,9 +26309,6 @@ export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -26463,6 +26371,7 @@ export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -26499,9 +26408,6 @@ export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -26564,6 +26470,7 @@ export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -26616,9 +26523,6 @@ export type UserUpdateWithoutVerifiedEthicsApprovalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -26681,6 +26585,7 @@ export type UserUpdateWithoutVerifiedEthicsApprovalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -26717,9 +26622,6 @@ export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -26782,6 +26684,7 @@ export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -26818,9 +26721,6 @@ export type UserCreateWithoutModerationReportsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -26883,6 +26783,7 @@ export type UserCreateWithoutModerationReportsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -26919,9 +26820,6 @@ export type UserUncheckedCreateWithoutModerationReportsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -26984,6 +26882,7 @@ export type UserUncheckedCreateWithoutModerationReportsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -27036,9 +26935,6 @@ export type UserUpdateWithoutModerationReportsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -27101,6 +26997,7 @@ export type UserUpdateWithoutModerationReportsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -27137,9 +27034,6 @@ export type UserUncheckedUpdateWithoutModerationReportsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -27202,6 +27096,7 @@ export type UserUncheckedUpdateWithoutModerationReportsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -27238,9 +27133,6 @@ export type UserCreateWithoutPlatformConsentRecordsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -27303,6 +27195,7 @@ export type UserCreateWithoutPlatformConsentRecordsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -27339,9 +27232,6 @@ export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -27404,6 +27294,7 @@ export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -27456,9 +27347,6 @@ export type UserUpdateWithoutPlatformConsentRecordsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -27521,6 +27409,7 @@ export type UserUpdateWithoutPlatformConsentRecordsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -27557,9 +27446,6 @@ export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -27622,6 +27508,7 @@ export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -27658,9 +27545,6 @@ export type UserCreateWithoutAcademyProgressInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -27723,6 +27607,7 @@ export type UserCreateWithoutAcademyProgressInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -27759,9 +27644,6 @@ export type UserUncheckedCreateWithoutAcademyProgressInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -27824,6 +27706,7 @@ export type UserUncheckedCreateWithoutAcademyProgressInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -27876,9 +27759,6 @@ export type UserUpdateWithoutAcademyProgressInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -27941,6 +27821,7 @@ export type UserUpdateWithoutAcademyProgressInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -27977,9 +27858,6 @@ export type UserUncheckedUpdateWithoutAcademyProgressInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -28042,6 +27920,7 @@ export type UserUncheckedUpdateWithoutAcademyProgressInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -28078,9 +27957,6 @@ export type UserCreateWithoutAcademyQuizAttemptsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -28143,6 +28019,7 @@ export type UserCreateWithoutAcademyQuizAttemptsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -28179,9 +28056,6 @@ export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -28244,6 +28118,7 @@ export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -28296,9 +28171,6 @@ export type UserUpdateWithoutAcademyQuizAttemptsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -28361,6 +28233,7 @@ export type UserUpdateWithoutAcademyQuizAttemptsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -28397,9 +28270,6 @@ export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -28462,6 +28332,7 @@ export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -28498,9 +28369,6 @@ export type UserCreateWithoutAcademyNotesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -28563,6 +28431,7 @@ export type UserCreateWithoutAcademyNotesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -28599,9 +28468,6 @@ export type UserUncheckedCreateWithoutAcademyNotesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -28664,6 +28530,7 @@ export type UserUncheckedCreateWithoutAcademyNotesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -28716,9 +28583,6 @@ export type UserUpdateWithoutAcademyNotesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -28781,6 +28645,7 @@ export type UserUpdateWithoutAcademyNotesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -28817,9 +28682,6 @@ export type UserUncheckedUpdateWithoutAcademyNotesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -28882,6 +28744,7 @@ export type UserUncheckedUpdateWithoutAcademyNotesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -28918,9 +28781,6 @@ export type UserCreateWithoutAcademyCertificatesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
@@ -28983,6 +28843,7 @@ export type UserCreateWithoutAcademyCertificatesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
 }
 
@@ -29019,9 +28880,6 @@ export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
   dpaAcceptedAt?: Date | string | null
   privacyNoticeVersion?: string
   privacyAcceptedAt?: Date | string | null
-  telegramChatId?: string | null
-  telegramUsername?: string | null
-  telegramLinkedAt?: Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
   aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
@@ -29084,6 +28942,7 @@ export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -29136,9 +28995,6 @@ export type UserUpdateWithoutAcademyCertificatesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
@@ -29201,6 +29057,7 @@ export type UserUpdateWithoutAcademyCertificatesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -29237,9 +29094,6 @@ export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
   dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
   privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegramLinkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
   aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
@@ -29302,6 +29156,7 @@ export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
   zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -29855,9 +29710,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   dpaAcceptedAt?: boolean
   privacyNoticeVersion?: boolean
   privacyAcceptedAt?: boolean
-  telegramChatId?: boolean
-  telegramUsername?: boolean
-  telegramLinkedAt?: boolean
   passwordResetToken?: boolean | Prisma.User$passwordResetTokenArgs<ExtArgs>
   aiConversations?: boolean | Prisma.User$aiConversationsArgs<ExtArgs>
   aiUsages?: boolean | Prisma.User$aiUsagesArgs<ExtArgs>
@@ -29921,6 +29773,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   zoteroConnection?: boolean | Prisma.User$zoteroConnectionArgs<ExtArgs>
   zoteroOAuthRequest?: boolean | Prisma.User$zoteroOAuthRequestArgs<ExtArgs>
   importedZoteroReferences?: boolean | Prisma.User$importedZoteroReferencesArgs<ExtArgs>
+  telegramConnection?: boolean | Prisma.User$telegramConnectionArgs<ExtArgs>
   telegramLinkTokens?: boolean | Prisma.User$telegramLinkTokensArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -29958,9 +29811,6 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   dpaAcceptedAt?: boolean
   privacyNoticeVersion?: boolean
   privacyAcceptedAt?: boolean
-  telegramChatId?: boolean
-  telegramUsername?: boolean
-  telegramLinkedAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -29996,9 +29846,6 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   dpaAcceptedAt?: boolean
   privacyNoticeVersion?: boolean
   privacyAcceptedAt?: boolean
-  telegramChatId?: boolean
-  telegramUsername?: boolean
-  telegramLinkedAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -30034,12 +29881,9 @@ export type UserSelectScalar = {
   dpaAcceptedAt?: boolean
   privacyNoticeVersion?: boolean
   privacyAcceptedAt?: boolean
-  telegramChatId?: boolean
-  telegramUsername?: boolean
-  telegramLinkedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "passwordHash" | "sessionVersion" | "role" | "phone" | "telebirrNumber" | "institution" | "fieldOfStudy" | "yearOfStudy" | "createdAt" | "updatedAt" | "avatarUrl" | "bio" | "isVerified" | "faydaVerified" | "faydaFanHash" | "faydaVerifiedAt" | "verificationCode" | "verificationCodeExpiresAt" | "termsAcceptedVersion" | "termsAcceptedAt" | "charterAcceptedVersion" | "charterAcceptedAt" | "codeOfConductAcceptedVersion" | "codeOfConductAcceptedAt" | "dpaAcceptedVersion" | "dpaAcceptedAt" | "privacyNoticeVersion" | "privacyAcceptedAt" | "telegramChatId" | "telegramUsername" | "telegramLinkedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "passwordHash" | "sessionVersion" | "role" | "phone" | "telebirrNumber" | "institution" | "fieldOfStudy" | "yearOfStudy" | "createdAt" | "updatedAt" | "avatarUrl" | "bio" | "isVerified" | "faydaVerified" | "faydaFanHash" | "faydaVerifiedAt" | "verificationCode" | "verificationCodeExpiresAt" | "termsAcceptedVersion" | "termsAcceptedAt" | "charterAcceptedVersion" | "charterAcceptedAt" | "codeOfConductAcceptedVersion" | "codeOfConductAcceptedAt" | "dpaAcceptedVersion" | "dpaAcceptedAt" | "privacyNoticeVersion" | "privacyAcceptedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   passwordResetToken?: boolean | Prisma.User$passwordResetTokenArgs<ExtArgs>
   aiConversations?: boolean | Prisma.User$aiConversationsArgs<ExtArgs>
@@ -30104,6 +29948,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   zoteroConnection?: boolean | Prisma.User$zoteroConnectionArgs<ExtArgs>
   zoteroOAuthRequest?: boolean | Prisma.User$zoteroOAuthRequestArgs<ExtArgs>
   importedZoteroReferences?: boolean | Prisma.User$importedZoteroReferencesArgs<ExtArgs>
+  telegramConnection?: boolean | Prisma.User$telegramConnectionArgs<ExtArgs>
   telegramLinkTokens?: boolean | Prisma.User$telegramLinkTokensArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -30176,6 +30021,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     zoteroConnection: Prisma.$ZoteroConnectionPayload<ExtArgs> | null
     zoteroOAuthRequest: Prisma.$ZoteroOAuthRequestPayload<ExtArgs> | null
     importedZoteroReferences: Prisma.$ProjectZoteroReferencePayload<ExtArgs>[]
+    telegramConnection: Prisma.$TelegramConnectionPayload<ExtArgs> | null
     telegramLinkTokens: Prisma.$TelegramLinkTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -30211,9 +30057,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     dpaAcceptedAt: Date | null
     privacyNoticeVersion: string
     privacyAcceptedAt: Date | null
-    telegramChatId: string | null
-    telegramUsername: string | null
-    telegramLinkedAt: Date | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -30671,6 +30514,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   zoteroConnection<T extends Prisma.User$zoteroConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$zoteroConnectionArgs<ExtArgs>>): Prisma.Prisma__ZoteroConnectionClient<runtime.Types.Result.GetResult<Prisma.$ZoteroConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   zoteroOAuthRequest<T extends Prisma.User$zoteroOAuthRequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$zoteroOAuthRequestArgs<ExtArgs>>): Prisma.Prisma__ZoteroOAuthRequestClient<runtime.Types.Result.GetResult<Prisma.$ZoteroOAuthRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   importedZoteroReferences<T extends Prisma.User$importedZoteroReferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$importedZoteroReferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectZoteroReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  telegramConnection<T extends Prisma.User$telegramConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$telegramConnectionArgs<ExtArgs>>): Prisma.Prisma__TelegramConnectionClient<runtime.Types.Result.GetResult<Prisma.$TelegramConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   telegramLinkTokens<T extends Prisma.User$telegramLinkTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$telegramLinkTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TelegramLinkTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -30733,9 +30577,6 @@ export interface UserFieldRefs {
   readonly dpaAcceptedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly privacyNoticeVersion: Prisma.FieldRef<"User", 'String'>
   readonly privacyAcceptedAt: Prisma.FieldRef<"User", 'DateTime'>
-  readonly telegramChatId: Prisma.FieldRef<"User", 'String'>
-  readonly telegramUsername: Prisma.FieldRef<"User", 'String'>
-  readonly telegramLinkedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
     
 
@@ -32593,6 +32434,25 @@ export type User$importedZoteroReferencesArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.ProjectZoteroReferenceScalarFieldEnum | Prisma.ProjectZoteroReferenceScalarFieldEnum[]
+}
+
+/**
+ * User.telegramConnection
+ */
+export type User$telegramConnectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TelegramConnection
+   */
+  select?: Prisma.TelegramConnectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TelegramConnection
+   */
+  omit?: Prisma.TelegramConnectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TelegramConnectionInclude<ExtArgs> | null
+  where?: Prisma.TelegramConnectionWhereInput
 }
 
 /**

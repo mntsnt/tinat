@@ -103,10 +103,17 @@ model User {
   zoteroConnection                ZoteroConnection?
   zoteroOAuthRequest              ZoteroOAuthRequest?
   importedZoteroReferences        ProjectZoteroReference[]         @relation("ZoteroReferenceImporter")
-  telegramChatId                  String?                          @unique
-  telegramUsername                String?
-  telegramLinkedAt                DateTime?
+  telegramConnection              TelegramConnection?
   telegramLinkTokens              TelegramLinkToken[]
+}
+
+model TelegramConnection {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  chatId    String   @unique
+  username  String?
+  linkedAt  DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model TelegramLinkToken {

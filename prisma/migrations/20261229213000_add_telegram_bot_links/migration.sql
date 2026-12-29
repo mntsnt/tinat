@@ -1,14 +1,27 @@
--- Add Telegram bot linking fields to User
-ALTER TABLE "User"
-ADD COLUMN "telegramChatId" TEXT,
-ADD COLUMN "telegramUsername" TEXT,
-ADD COLUMN "telegramLinkedAt" TIMESTAMP(3);
+-- Create dedicated TelegramConnection table (matches OrcidConnection / ZoteroConnection pattern)
+CREATE TABLE IF NOT EXISTS "TelegramConnection" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "chatId" TEXT NOT NULL,
+    "username" TEXT,
+    "linkedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-CREATE UNIQUE INDEX "User_telegramChatId_key"
-ON "User"("telegramChatId");
+    CONSTRAINT "TelegramConnection_pkey" PRIMARY KEY ("id")
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS "TelegramConnection_userId_key"
+ON "TelegramConnection"("userId");
+
+CREATE UNIQUE INDEX IF NOT EXISTS "TelegramConnection_chatId_key"
+ON "TelegramConnection"("chatId");
+
+ALTER TABLE "TelegramConnection"
+ADD CONSTRAINT "TelegramConnection_userId_fkey"
+FOREIGN KEY ("userId") REFERENCES "User"("id")
+ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- Create short-lived single-use Telegram link tokens table
-CREATE TABLE "TelegramLinkToken" (
+CREATE TABLE IF NOT EXISTS "TelegramLinkToken" (
     "id" TEXT NOT NULL,
     "token" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
@@ -19,13 +32,13 @@ CREATE TABLE "TelegramLinkToken" (
     CONSTRAINT "TelegramLinkToken_pkey" PRIMARY KEY ("id")
 );
 
-CREATE UNIQUE INDEX "TelegramLinkToken_token_key"
+CREATE UNIQUE INDEX IF NOT EXISTS "TelegramLinkToken_token_key"
 ON "TelegramLinkToken"("token");
 
-CREATE INDEX "TelegramLinkToken_userId_idx"
+CREATE INDEX IF NOT EXISTS "TelegramLinkToken_userId_idx"
 ON "TelegramLinkToken"("userId");
 
-CREATE INDEX "TelegramLinkToken_expiresAt_idx"
+CREATE INDEX IF NOT EXISTS "TelegramLinkToken_expiresAt_idx"
 ON "TelegramLinkToken"("expiresAt");
 
 ALTER TABLE "TelegramLinkToken"
