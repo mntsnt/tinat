@@ -1462,8 +1462,11 @@ export default function FieldCollectionPage() {
                         inputMode="decimal"
                         value={answers[q.id] ?? ""}
                         onKeyDown={(e) => {
-                          if (e.key === "-") e.preventDefault();
+                          if (e.key === "-" || e.key === "ArrowUp" || e.key === "ArrowDown") {
+                            e.preventDefault();
+                          }
                         }}
+                        onWheel={(e) => e.currentTarget.blur()}
                         onChange={(e) => {
                           const sanitized = sanitizeNonNegativeNumberInput(e.target.value);
                           setAnswers((prev) => ({

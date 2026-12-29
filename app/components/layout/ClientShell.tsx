@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { ToastProvider } from "../ui/Toast";
 
 // Routes that use their own shell, or auth screens that should not show the dashboard navbar.
@@ -54,6 +54,43 @@ export function ClientShell({ navbar, footer, children }: ClientShellProps) {
   const pathname = usePathname();
   const isDashboard = DASHBOARD_PREFIXES.some((p) => pathname.startsWith(p));
   const shouldShowFooter = FOOTER_PATHS.has(pathname) || pathname === "/academy" || pathname.startsWith("/academy/");
+
+  // Prevent mouse-wheel / trackpad scrolling from changing focused number inputs.
+  useEffect(() => {
+    let activeNumberInput: HTMLInputElement | null = null;
+    const handleWheel = (event: WheelEvent) => {
+      if (event.currentTarget instanceof HTMLInputElement) {
+        event.currentTarget.blur();
+      }
+    };
+    const detach = () => {
+      if (activeNumberInput) {
+        activeNumberInput.removeEventListener("wheel", handleWheel);
+        activeNumberInput = null;
+      }
+    };
+    const handleFocusIn = (event: FocusEvent) => {
+      detach();
+      const target = event.target;
+      if (target instanceof HTMLInputElement && target.type === "number") {
+        activeNumberInput = target;
+        target.addEventListener("wheel", handleWheel, { passive: false });
+      }
+    };
+    const handleFocusOut = (event: FocusEvent) => {
+      if (event.target === activeNumberInput) {
+        detach();
+      }
+    };
+
+    document.addEventListener("focusin", handleFocusIn);
+    document.addEventListener("focusout", handleFocusOut);
+    return () => {
+      document.removeEventListener("focusin", handleFocusIn);
+      document.removeEventListener("focusout", handleFocusOut);
+      detach();
+    };
+  }, []);
 
   if (isDashboard) {
     return (

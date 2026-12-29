@@ -451,8 +451,11 @@ export default function PublicFormFillingPage({
                     inputMode="decimal"
                     value={currentAnswer ?? ""}
                     onKeyDown={(e) => {
-                      if (e.key === "-") e.preventDefault();
+                      if (e.key === "-" || e.key === "ArrowUp" || e.key === "ArrowDown") {
+                        e.preventDefault();
+                      }
                     }}
+                    onWheel={(e) => e.currentTarget.blur()}
                     onChange={(e) =>
                       handleAnswerChange(q.id, sanitizeNonNegativeNumberInput(e.target.value))
                     }

@@ -461,8 +461,11 @@ export default function StudyQuestionnaire({
             aria-required={question.required}
             value={typeof value === "string" || typeof value === "number" ? value : ""}
             onKeyDown={(e) => {
-              if (e.key === "-") e.preventDefault();
+              if (e.key === "-" || e.key === "ArrowUp" || e.key === "ArrowDown") {
+                e.preventDefault();
+              }
             }}
+            onWheel={(e) => e.currentTarget.blur()}
             onChange={(e) =>
               updateAnswer(question.id, sanitizeNonNegativeNumberInput(e.target.value))
             }

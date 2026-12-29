@@ -75,3 +75,27 @@ test("forms and study submission routes and UI inputs enforce non-negative NUMBE
   );
   assert.match(collectorApi, /parseNonNegativeNumber/);
 });
+
+test("number inputs prevent scroll-wheel, arrow-key, and spinner accidental changes", () => {
+  const clientShell = fs.readFileSync(
+    path.join(ROOT, "app", "components", "layout", "ClientShell.tsx"),
+    "utf8"
+  );
+  assert.match(clientShell, /target\.type === "number"/);
+  assert.match(clientShell, /addEventListener\("wheel", handleWheel, \{ passive: false \}\)/);
+
+  const globalsCss = fs.readFileSync(path.join(ROOT, "app", "globals.css"), "utf8");
+  assert.match(globalsCss, /::-webkit-inner-spin-button/);
+  assert.match(globalsCss, /-moz-appearance:\s*textfield/);
+
+  for (const rel of [
+    ["app", "f", "[id]", "page.tsx"],
+    ["app", "participant", "studies", "[id]", "StudyQuestionnaire.tsx"],
+    ["app", "collector", "studies", "[id]", "collect", "page.tsx"],
+  ]) {
+    const content = fs.readFileSync(path.join(ROOT, ...rel), "utf8");
+    assert.match(content, /onWheel=\{\(e\) => e\.currentTarget\.blur\(\)\}/);
+    assert.match(content, /ArrowUp/);
+    assert.match(content, /ArrowDown/);
+  }
+});
