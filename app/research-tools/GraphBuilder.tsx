@@ -43,6 +43,7 @@ import {
   inferDefaultMapping,
   parseCsvPreview,
   parseCsvTable,
+  reconcileMappingForTemplate,
   recommendTemplateForStudy,
   stripCodebookComments,
   type GraphColumnMapping,
@@ -470,7 +471,7 @@ export function GraphBuilder({
   }
 
   function selectChartType(kind: ChartKind) {
-    const nextMapping = inferDefaultMapping(kind, filteredPreview);
+    const nextMapping = reconcileMappingForTemplate(kind, filteredPreview, mapping);
     setActiveChart(kind);
     setMapping(nextMapping);
     syncScriptAndMaybeRun(kind, nextMapping, filteredCsvText, true);

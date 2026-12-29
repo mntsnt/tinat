@@ -9,6 +9,7 @@ import {
   inferDefaultMapping,
   parseCsvPreview,
   parseCsvTable,
+  reconcileMappingForTemplate,
   recommendTemplateForStudy,
   stripCodebookComments,
 } from "../lib/graphStudyDataset";
@@ -172,4 +173,53 @@ test("appendOperationalizedCsvColumns derives binned and composite score columns
   ]);
   assert.deepEqual(parsed.rows[0], ["R1", "2026-12-19", "8", "2", "Adequate", "6"]);
   assert.deepEqual(parsed.rows[1], ["R2", "2026-12-19", "5", "4", "Insufficient", "3.50"]);
+});
+
+test("parseCsvPreview ignores Submission Timestamp metadata and violin defaults do not duplicate xCol into groupCol", () => {
+  const csv = [
+    '"Respondent Code","Submission Timestamp","Faculty","Hours Slept","Stress Score"',
+    '"R1","2026-12-20T10:00:00Z","Medicine","7","4"',
+    '"R2","2026-12-21T11:30:00Z","Nursing","6","6"',
+  ].join("\n");
+
+  const preview = parseCsvPreview(csv);
+  assert.deepEqual(preview.categoricalColumns, ["Faculty"]);
+  assert.deepEqual(preview.numericColumns, ["Hours Slept", "Stress Score"]);
+
+  const violinMap = inferDefaultMapping("violin", preview);
+  assert.equal(violinMap.xCol, "Faculty");
+  assert.equal(violinMap.yCol, "Hours Slept");
+  assert.equal(violinMap.groupCol, undefined);
+
+  const histMap = inferDefaultMapping("hist", preview);
+  assert.equal(histMap.xCol, "Hours Slept");
+  assert.equal(histMap.yCol, undefined);
+});
+
+test("reconcileMappingForTemplate keeps compatible user selections and adapts incompatible axes", () => {
+  const csv = [
+    '"Respondent Code","Submission Timestamp","Faculty","Year","Hours Slept","Stress Score"',
+    '"R1","2026-12-20T10:00:00Z","Medicine","Y1","7","4"',
+    '"R2","2026-12-21T11:30:00Z","Nursing","Y2","6","6"',
+  ].join("\n");
+  const preview = parseCsvPreview(csv);
+
+  // User manually picks Year + Stress Score on Bar, then switches to Violin Plot -> preserved!
+  const violinFromBar = reconcileMappingForTemplate("violin", preview, {
+    xCol: "Year",
+    yCol: "Stress Score",
+    groupCol: undefined,
+  });
+  assert.equal(violinFromBar.xCol, "Year");
+  assert.equal(violinFromBar.yCol, "Stress Score");
+  assert.equal(violinFromBar.groupCol, undefined);
+
+  // Switching from Violin (categorical X) to Scatter (needs numeric X & Y) replaces X with numeric while keeping Y
+  const scatterFromViolin = reconcileMappingForTemplate("scatter", preview, {
+    xCol: "Year",
+    yCol: "Stress Score",
+    groupCol: undefined,
+  });
+  assert.equal(scatterFromViolin.xCol, "Hours Slept");
+  assert.equal(scatterFromViolin.yCol, "Stress Score");
 });

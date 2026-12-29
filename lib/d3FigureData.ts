@@ -376,7 +376,7 @@ export function prepareD3FigureData(
   const isNumeric = (col?: string) => Boolean(col && preview.numericColumns.includes(col));
   const fallbackCat =
     preview.categoricalColumns[0] ||
-    headers.find((h) => h !== "Respondent Code" && h !== "Submitted At") ||
+    headers.find((h) => h !== "Respondent Code" && h !== "Submitted At" && h !== "Submission Timestamp") ||
     headers[0];
   const measureNum = preview.numericColumns.find((c) => !/^(id|index|row|week|day|month|year|step|order|time)$/i.test(c)) || preview.numericColumns[0];
 

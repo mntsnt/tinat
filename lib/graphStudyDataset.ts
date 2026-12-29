@@ -58,7 +58,7 @@ export const ALL_GRAPH_TYPE_OPTIONS: GraphTypeOption[] = [
   ...MEDICAL_FIGURE_OPTIONS,
 ];
 
-const METADATA_COLUMNS = new Set(["Respondent Code", "Submitted At"]);
+const METADATA_COLUMNS = new Set(["Respondent Code", "Submitted At", "Submission Timestamp"]);
 const INDEX_LIKE_COLUMN_PATTERN = /^(id|index|row|week|day|month|year|step|order|time)$/i;
 const TINAT_COLORS_PY = `["#059669", "#0d9488", "#0284c7", "#d97706", "#475569", "#7c3aed", "#db2777"]`;
 
@@ -362,12 +362,19 @@ export function inferDefaultMapping(
 
   switch (resolvedKind) {
     case "line":
-    case "area":
+    case "area": {
+      const timeFallback = preview.headers.includes("Submitted At")
+        ? "Submitted At"
+        : preview.headers.includes("Submission Timestamp")
+          ? "Submission Timestamp"
+          : orderNum;
+      const xCol = orderNum && orderNum !== measureNum ? orderNum : cat1 || timeFallback;
       return {
-        xCol: orderNum && orderNum !== measureNum ? orderNum : cat1 || (preview.headers.includes("Submitted At") ? "Submitted At" : orderNum),
+        xCol,
         yCol: measureNum,
-        groupCol: cat1,
+        groupCol: cat1 && cat1 !== xCol ? cat1 : undefined,
       };
+    }
     case "scatter":
       return {
         xCol: otherNum || preview.numericColumns[0],
@@ -377,7 +384,7 @@ export function inferDefaultMapping(
     case "hist":
       return {
         xCol: measureNum,
-        yCol: measureNum,
+        yCol: undefined,
         groupCol: cat1,
       };
     case "box":
@@ -387,7 +394,7 @@ export function inferDefaultMapping(
       return {
         xCol: cat1,
         yCol: measureNum,
-        groupCol: cat1,
+        groupCol: undefined,
       };
     case "bland_altman":
       return {
@@ -398,7 +405,7 @@ export function inferDefaultMapping(
       return {
         xCol: cat1 || pickFallbackColumn(preview),
         yCol: measureNum,
-        groupCol: cat2 || (cat1 && measureNum ? cat1 : undefined),
+        groupCol: cat2,
       };
     case "pie":
       return {
@@ -417,6 +424,91 @@ export function inferDefaultMapping(
         groupCol: cat2,
       };
   }
+}
+
+/**
+ * Preserves compatible user-selected X / Y / Group columns when switching chart types,
+ * falling back to inferDefaultMapping() only for missing or incompatible axes.
+ */
+export function reconcileMappingForTemplate(
+  template: GraphTemplateKind,
+  preview: StudyCsvPreview,
+  current: GraphColumnMapping
+): GraphColumnMapping {
+  const resolvedKind = template === "auto" ? recommendTemplateForStudy(preview) : template;
+  const defaults = inferDefaultMapping(resolvedKind, preview);
+  const hasCol = (col?: string) => Boolean(col && preview.headers.includes(col));
+  const isNum = (col?: string) => Boolean(col && preview.numericColumns.includes(col));
+  const isCat = (col?: string) => Boolean(col && preview.categoricalColumns.includes(col));
+
+  const validX = hasCol(current.xCol) ? current.xCol : undefined;
+  const validY = hasCol(current.yCol) ? current.yCol : undefined;
+  const validGroup = hasCol(current.groupCol) ? current.groupCol : undefined;
+
+  let nextX: string | undefined = defaults.xCol;
+  let nextY: string | undefined = defaults.yCol;
+  let nextGroup: string | undefined = defaults.groupCol;
+
+  switch (resolvedKind) {
+    case "scatter":
+    case "bland_altman":
+      nextY = isNum(validY) ? validY : defaults.yCol;
+      nextX = isNum(validX) && validX !== nextY ? validX : defaults.xCol;
+      if (nextX === nextY) {
+        nextX = preview.numericColumns.find((col) => col !== nextY) || nextX;
+      }
+      if (nextY === nextX) {
+        nextY = preview.numericColumns.find((col) => col !== nextX) || nextY;
+      }
+      nextGroup =
+        resolvedKind === "scatter"
+          ? validGroup && validGroup !== nextX && validGroup !== nextY
+            ? validGroup
+            : undefined
+          : undefined;
+      break;
+    case "hist":
+      nextX = isNum(validX) ? validX : isNum(validY) ? validY : defaults.xCol;
+      nextY = undefined;
+      nextGroup = validGroup && validGroup !== nextX ? validGroup : undefined;
+      break;
+    case "box":
+    case "violin":
+    case "ci_errorbar":
+    case "forest":
+      nextX = isCat(validX) ? validX : defaults.xCol;
+      nextY = isNum(validY) ? validY : defaults.yCol;
+      nextGroup = validGroup && validGroup !== nextX && validGroup !== nextY ? validGroup : undefined;
+      break;
+    case "pie":
+      nextX = isCat(validX) ? validX : validX && preview.categoricalColumns.length === 0 ? validX : defaults.xCol;
+      nextY = undefined;
+      nextGroup = undefined;
+      break;
+    case "grouped_bar":
+    case "bar":
+      nextX = validX && !METADATA_COLUMNS.has(validX) ? validX : defaults.xCol;
+      nextY = isNum(validY) ? validY : defaults.yCol;
+      nextGroup = validGroup && validGroup !== nextX && validGroup !== nextY ? validGroup : defaults.groupCol;
+      break;
+    case "line":
+    case "area":
+      nextX = validX || defaults.xCol;
+      nextY = isNum(validY) ? validY : defaults.yCol;
+      nextGroup = validGroup && validGroup !== nextX && validGroup !== nextY ? validGroup : undefined;
+      break;
+    case "heatmap":
+      nextX = validX && !METADATA_COLUMNS.has(validX) ? validX : defaults.xCol;
+      nextY = validY && !METADATA_COLUMNS.has(validY) && validY !== nextX ? validY : defaults.yCol;
+      nextGroup = undefined;
+      break;
+  }
+
+  return {
+    xCol: nextX,
+    yCol: nextY,
+    groupCol: nextGroup && nextGroup !== nextX ? nextGroup : undefined,
+  };
 }
 
 function emptyDatasetScript(studyTitle: string): string {
