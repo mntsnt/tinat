@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  TelegramLinkToken: 'TelegramLinkToken',
   GoogleWorkspaceConnection: 'GoogleWorkspaceConnection',
   OrcidConnection: 'OrcidConnection',
   ZoteroConnection: 'ZoteroConnection',
@@ -182,10 +183,25 @@ export const UserScalarFieldEnum = {
   dpaAcceptedVersion: 'dpaAcceptedVersion',
   dpaAcceptedAt: 'dpaAcceptedAt',
   privacyNoticeVersion: 'privacyNoticeVersion',
-  privacyAcceptedAt: 'privacyAcceptedAt'
+  privacyAcceptedAt: 'privacyAcceptedAt',
+  telegramChatId: 'telegramChatId',
+  telegramUsername: 'telegramUsername',
+  telegramLinkedAt: 'telegramLinkedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const TelegramLinkTokenScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type TelegramLinkTokenScalarFieldEnum = (typeof TelegramLinkTokenScalarFieldEnum)[keyof typeof TelegramLinkTokenScalarFieldEnum]
 
 
 export const GoogleWorkspaceConnectionScalarFieldEnum = {

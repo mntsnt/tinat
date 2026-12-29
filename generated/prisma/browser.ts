@@ -23,6 +23,11 @@ export * from './enums';
  */
 export type User = Prisma.UserModel
 /**
+ * Model TelegramLinkToken
+ * 
+ */
+export type TelegramLinkToken = Prisma.TelegramLinkTokenModel
+/**
  * Model GoogleWorkspaceConnection
  * 
  */

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { escapeTelegramHtml, notifyUserByTelegram } from "@/lib/telegram";
 import {
   sendPlatformNotificationEmail,
   type SendPlatformNotificationEmailParams,
@@ -230,6 +231,16 @@ export async function notifyResearcherStudyProgress(studyId: string): Promise<vo
     });
 
     for (const notification of notifications) {
+      // Optional Telegram milestone ping (runs regardless of email preference)
+      void notifyUserByTelegram(
+        notification.researcherId,
+        `<b>Study Milestone: ${notification.milestone}% Reached</b>\n<i>${escapeTelegramHtml(notification.studyTitle)}</i>\n${notification.responseCount} of ${notification.participantTarget} responses collected.`,
+        {
+          text: "Open Analysis Studio",
+          url: `${SITE_URL}/researcher/studies/${studyId}?view=visualizations`,
+        }
+      );
+
       try {
         if (!(await shouldSendEmailNotification(notification.researcherId, "studyUpdates"))) {
           continue;

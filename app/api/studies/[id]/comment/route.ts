@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { escapeTelegramHtml, getAppBaseUrl, notifyUserByTelegram } from "@/lib/telegram";
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -92,14 +93,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       return NextResponse.json({ error: "Comment is too long (maximum 1000 characters)." }, { status: 400 });
     }
 
+    let parentOwnerId: string | null = null;
     if (parentId && typeof parentId === "string") {
       const parentComment = await prisma.studyComment.findUnique({
         where: { id: parentId },
-        select: { id: true, studyId: true },
+        select: { id: true, studyId: true, userId: true },
       });
       if (!parentComment || parentComment.studyId !== id) {
         return NextResponse.json({ error: "Parent comment not found in this study." }, { status: 404 });
       }
+      parentOwnerId = parentComment.userId;
     }
 
     const comment = await prisma.studyComment.create({
@@ -113,6 +116,25 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         user: { select: { name: true, avatarUrl: true, role: true } }
       }
     });
+
+    // Optional Telegram alerts (fire-and-forget, never block posting)
+    const appBaseUrl = getAppBaseUrl();
+    const snippet = text.trim().slice(0, 180);
+    if (parentOwnerId) {
+      if (parentOwnerId !== user.id) {
+        void notifyUserByTelegram(
+          parentOwnerId,
+          `<b>New Reply to Your Comment</b>\n${escapeTelegramHtml(user.name)} replied:\n&ldquo;${escapeTelegramHtml(snippet)}&rdquo;`,
+          { text: "View Study", url: `${appBaseUrl}/participant/studies/${id}` }
+        );
+      }
+    } else if (study.researcherId !== user.id) {
+      void notifyUserByTelegram(
+        study.researcherId,
+        `<b>New Study Comment</b>\n${escapeTelegramHtml(user.name)} commented:\n&ldquo;${escapeTelegramHtml(snippet)}&rdquo;`,
+        { text: "View Discussion", url: `${appBaseUrl}/researcher/studies/${id}?view=discussion` }
+      );
+    }
 
     return NextResponse.json({ comment });
   } catch (error) {

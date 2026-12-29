@@ -29,6 +29,7 @@ import { Button } from "./ui/Button";
 import { useConfirm } from "./ui/ConfirmDialog";
 import { IntegrationConnections } from "./IntegrationConnections";
 import { PageHeader } from "./ui/PageHeader";
+import { TelegramConnectionCard } from "./TelegramConnectionCard";
 
 type UserData = {
   id: string;
@@ -768,6 +769,8 @@ export default function SettingsPage({ user }: { user: UserData }) {
               <Save className="h-4 w-4" />
               {notificationPreferencesLoading ? "Saving..." : "Save notification preferences"}
             </button>
+
+            <TelegramConnectionCard />
           </section>
 
           {user.faydaVerified !== undefined && (

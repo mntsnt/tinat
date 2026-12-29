@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  TelegramLinkToken: 'TelegramLinkToken',
   GoogleWorkspaceConnection: 'GoogleWorkspaceConnection',
   OrcidConnection: 'OrcidConnection',
   ZoteroConnection: 'ZoteroConnection',
@@ -493,7 +494,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "googleWorkspaceConnection" | "orcidConnection" | "zoteroConnection" | "zoteroOAuthRequest" | "passwordResetToken" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "notificationPreferences" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "paymentReferenceClaim" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectZoteroReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectGoogleDriveFolder" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
+    modelProps: "user" | "telegramLinkToken" | "googleWorkspaceConnection" | "orcidConnection" | "zoteroConnection" | "zoteroOAuthRequest" | "passwordResetToken" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "notificationPreferences" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "paymentReferenceClaim" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectZoteroReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectGoogleDriveFolder" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -568,6 +569,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    TelegramLinkToken: {
+      payload: Prisma.$TelegramLinkTokenPayload<ExtArgs>
+      fields: Prisma.TelegramLinkTokenFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TelegramLinkTokenFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TelegramLinkTokenFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>
+        }
+        findFirst: {
+          args: Prisma.TelegramLinkTokenFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TelegramLinkTokenFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>
+        }
+        findMany: {
+          args: Prisma.TelegramLinkTokenFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>[]
+        }
+        create: {
+          args: Prisma.TelegramLinkTokenCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>
+        }
+        createMany: {
+          args: Prisma.TelegramLinkTokenCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TelegramLinkTokenCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>[]
+        }
+        delete: {
+          args: Prisma.TelegramLinkTokenDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>
+        }
+        update: {
+          args: Prisma.TelegramLinkTokenUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>
+        }
+        deleteMany: {
+          args: Prisma.TelegramLinkTokenDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TelegramLinkTokenUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TelegramLinkTokenUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>[]
+        }
+        upsert: {
+          args: Prisma.TelegramLinkTokenUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TelegramLinkTokenPayload>
+        }
+        aggregate: {
+          args: Prisma.TelegramLinkTokenAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTelegramLinkToken>
+        }
+        groupBy: {
+          args: Prisma.TelegramLinkTokenGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TelegramLinkTokenGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TelegramLinkTokenCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TelegramLinkTokenCountAggregateOutputType> | number
         }
       }
     }
@@ -6562,10 +6637,25 @@ export const UserScalarFieldEnum = {
   dpaAcceptedVersion: 'dpaAcceptedVersion',
   dpaAcceptedAt: 'dpaAcceptedAt',
   privacyNoticeVersion: 'privacyNoticeVersion',
-  privacyAcceptedAt: 'privacyAcceptedAt'
+  privacyAcceptedAt: 'privacyAcceptedAt',
+  telegramChatId: 'telegramChatId',
+  telegramUsername: 'telegramUsername',
+  telegramLinkedAt: 'telegramLinkedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const TelegramLinkTokenScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type TelegramLinkTokenScalarFieldEnum = (typeof TelegramLinkTokenScalarFieldEnum)[keyof typeof TelegramLinkTokenScalarFieldEnum]
 
 
 export const GoogleWorkspaceConnectionScalarFieldEnum = {
@@ -8569,6 +8659,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  telegramLinkToken?: Prisma.TelegramLinkTokenOmit
   googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionOmit
   orcidConnection?: Prisma.OrcidConnectionOmit
   zoteroConnection?: Prisma.ZoteroConnectionOmit

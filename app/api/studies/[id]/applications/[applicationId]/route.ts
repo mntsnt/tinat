@@ -3,6 +3,7 @@ import { requireStudyOwnerOrAdmin } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { getBaseUrl } from "@/lib/getRedirectUri";
 import { sendCollectorApplicationStatusEmail } from "@/lib/emailService";
+import { escapeTelegramHtml, notifyUserByTelegram } from "@/lib/telegram";
 import { calculateCollectorBudgetCents } from "@/lib/payments/collectorCompensation";
 
 export async function PATCH(
@@ -138,9 +139,21 @@ export async function PATCH(
     });
 
     // 4. Send email notification to applicant
+    const baseUrl = getBaseUrl(req);
+    const isApproved = status === "APPROVED";
+    void notifyUserByTelegram(
+      application.applicantId,
+      isApproved
+        ? `<b>Collector Application Approved</b>\nYour application for <i>${escapeTelegramHtml(application.study.title)}</i> was approved. You can now collect field responses.`
+        : `<b>Collector Application Update</b>\nYour application for <i>${escapeTelegramHtml(application.study.title)}</i> was not approved at this time.`,
+      {
+        text: isApproved ? "Open Field Workspace" : "Browse Studies",
+        url: isApproved ? `${baseUrl}/collector/dashboard` : `${baseUrl}/participant/studies`,
+      }
+    );
+
     let emailSent = false;
     try {
-      const baseUrl = getBaseUrl(req);
       const dashboardLink = `${baseUrl}/collector/dashboard`;
       const emailResult = await sendCollectorApplicationStatusEmail({
         to: application.applicant.email,

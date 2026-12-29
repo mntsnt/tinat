@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-29T12:57:18.037Z<br />
+**Generated At:** 2026-12-29T18:28:26.719Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -21,7 +21,7 @@
 
 ## 2. Database Schema Summary
 
-- **Total Models:** 81
+- **Total Models:** 82
 - **Total Enums:** 37
 
 ### 2.1 Enums (37 Enums)
@@ -66,7 +66,7 @@
 | `VerificationType` | 2 | `RESEARCHER`, `DATA_COLLECTOR` |
 | `WithdrawalStatus` | 5 | `PENDING`, `PROCESSING`, `APPROVED`, `REJECTED`, `COMPLETED` |
 
-### 2.2 Models (81 Models)
+### 2.2 Models (82 Models)
 
 | Model Name | Field Count | Primary Key / Index Summary |
 | :--- | :--- | :--- |
@@ -143,8 +143,9 @@
 | `StudyPayment` | 16 | `id: String` |
 | `StudyRating` | 8 | `id: String` |
 | `StudyTranslation` | 10 | `id: String` |
+| `TelegramLinkToken` | 7 | `id: String` |
 | `TinatCreditTransaction` | 9 | `id: String` |
-| `User` | 95 | `id: String` |
+| `User` | 99 | `id: String` |
 | `Verification` | 13 | `id: String` |
 | `VerifyEtWebhookEvent` | 4 | `id: String` |
 | `Wallet` | 10 | `id: String` |
@@ -234,7 +235,7 @@
 
 ---
 
-## 4. API Route Handlers (167 Handlers)
+## 4. API Route Handlers (169 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -397,6 +398,8 @@
 | `/api/studies/[id]/withdraw` | `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/withdraw/route.ts` |
 | `/api/submissions/[id]/review` | `PATCH` | `AUTHENTICATED_USER` | `app/api/submissions/[id]/review/route.ts` |
 | `/api/submissions/batch` | `POST` | `AUTHENTICATED_USER` | `app/api/submissions/batch/route.ts` |
+| `/api/telegram/link` | `GET` `POST` `DELETE` | `AUTHENTICATED_USER` | `app/api/telegram/link/route.ts` |
+| `/api/telegram/webhook` | `POST` | `PUBLIC / UNGUARDED` | `app/api/telegram/webhook/route.ts` |
 | `/api/user/dsr/consent` | `POST` | `AUTHENTICATED_USER` | `app/api/user/dsr/consent/route.ts` |
 | `/api/user/dsr/delete` | `POST` | `AUTHENTICATED_USER` | `app/api/user/dsr/delete/route.ts` |
 | `/api/user/dsr/export` | `GET` | `AUTHENTICATED_USER` | `app/api/user/dsr/export/route.ts` |

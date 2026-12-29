@@ -3,6 +3,7 @@ import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getBaseUrl } from "@/lib/getRedirectUri";
 import { sendCollectorApplicationSubmittedEmail } from "@/lib/emailService";
+import { escapeTelegramHtml, notifyUserByTelegram } from "@/lib/telegram";
 import { calculateCollectorBudgetCents } from "@/lib/payments/collectorCompensation";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
@@ -141,6 +142,16 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         linkUrl: `/researcher/studies/${study.id}?view=collectors`,
       },
     });
+
+    // Optional Telegram alert (fire-and-forget)
+    void notifyUserByTelegram(
+      study.researcherId,
+      `<b>New Collector Application</b>\n${escapeTelegramHtml(user.name)} applied to collect data for <i>${escapeTelegramHtml(study.title)}</i>.`,
+      {
+        text: "Review Application",
+        url: `${getBaseUrl(req)}/researcher/studies/${study.id}?view=collectors`,
+      }
+    );
 
     // Email notification to the researcher
     let emailSent = false;
