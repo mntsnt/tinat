@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   ClipboardList,
   Clock,
@@ -137,8 +138,10 @@ export function BecomeCollectorButton({
         Become a Collector
       </Button>
 
-      {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+      {modalOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
           <div className="relative w-full max-w-md rounded-md border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 duration-150">
             <button
               type="button"
@@ -235,8 +238,9 @@ export function BecomeCollectorButton({
               </form>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   );
 }

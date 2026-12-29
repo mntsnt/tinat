@@ -17,6 +17,7 @@ import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { PageShell } from "@/app/components/ui/PageShell";
 import { EmptyState } from "@/app/components/ui/EmptyState";
 import { StudyCardActions } from "./components/StudyCardActions";
+import { BecomeCollectorButton } from "../components/studies/BecomeCollectorButton";
 
 export default async function ParticipantDashboard() {
   const session = await getSession();
@@ -59,6 +60,7 @@ export default async function ParticipantDashboard() {
       ],
     },
     include: {
+      researcher: { select: { name: true } },
       likes: { where: { userId: user.id }, select: { id: true } },
       _count: { select: { questions: true, responses: true, likes: true, comments: true } },
     },
@@ -74,7 +76,19 @@ export default async function ParticipantDashboard() {
         s.creditBudget - s.creditsSpent >= (s.creditPerResponse || s.rewardCredits))
   );
 
-  const isCollector = await checkIsUserCollector(user.id);
+  const [isCollector, assignedCollectorRecords, userApplications] = await Promise.all([
+    checkIsUserCollector(user.id),
+    prisma.studyDataCollector.findMany({
+      where: { userId: user.id },
+      select: { studyId: true },
+    }),
+    prisma.collectorApplication.findMany({
+      where: { applicantId: user.id },
+      select: { studyId: true, status: true },
+    }),
+  ]);
+  const assignedStudyIds = new Set(assignedCollectorRecords.map((r) => r.studyId));
+  const userCollectorApplications = new Map(userApplications.map((a) => [a.studyId, a.status]));
 
   return (
     <PageShell>
@@ -169,10 +183,18 @@ export default async function ParticipantDashboard() {
                     className="line-clamp-2 text-xs text-muted-foreground"
                   />
                 </CardContent>
-                <CardFooter className="flex-col gap-3 pt-0">
+                <CardFooter className="flex-col gap-2.5 pt-0">
                   <ButtonLink href={`/participant/studies/${study.id}`} variant="outline" size="sm" className="w-full">
                     View study
                   </ButtonLink>
+                  <BecomeCollectorButton
+                    studyId={study.id}
+                    studyTitle={study.title}
+                    researcherName={study.researcher?.name || "Researcher"}
+                    category={study.category || undefined}
+                    initialStatus={userCollectorApplications.get(study.id) || null}
+                    isAssigned={assignedStudyIds.has(study.id)}
+                  />
                   <StudyCardActions
                     studyId={study.id}
                     studyTitle={study.title}
