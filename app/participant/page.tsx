@@ -18,8 +18,6 @@ import { PageShell } from "@/app/components/ui/PageShell";
 import { EmptyState } from "@/app/components/ui/EmptyState";
 import { StudyCardActions } from "./components/StudyCardActions";
 import { BecomeCollectorButton } from "../components/studies/BecomeCollectorButton";
-import { DailyResearchNoteCard } from "@/app/components/dashboard/DailyResearchNoteCard";
-import { getDailyAcademyNote } from "@/lib/dailyAcademyNote";
 import { CollectorOfflineBadge } from "./components/CollectorOfflineBadge";
 
 export default async function ParticipantDashboard() {
@@ -115,8 +113,6 @@ export default async function ParticipantDashboard() {
     assignedCollectorRecords.length === 1
       ? `/collector/studies/${assignedCollectorRecords[0].studyId}/collect`
       : "/collector/dashboard";
-
-  const dailyNote = getDailyAcademyNote();
 
   return (
     <PageShell>
@@ -310,8 +306,6 @@ export default async function ParticipantDashboard() {
           />
         )}
       </section>
-
-      {dailyNote && <DailyResearchNoteCard note={dailyNote} className="mb-8" />}
 
       {/* Main Grid */}
       <div className="grid gap-6 lg:grid-cols-2">
