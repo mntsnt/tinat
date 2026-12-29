@@ -5,7 +5,7 @@ import { StatusPageClient } from "./StatusPageClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "System Status | Tinat",
+  title: "System Status",
   description:
     "Live operational status for Tinat web portal, database, authentication, surveys, email delivery, and research tools.",
   alternates: { canonical: "/status" },

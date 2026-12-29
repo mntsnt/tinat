@@ -9,7 +9,7 @@ import { checkIsUserCollector } from "@/lib/collector/status";
 import { ParticipantLayoutShell } from "./ParticipantLayoutShell";
 
 export const metadata: Metadata = {
-  title: "Participant Dashboard | Tinat",
+  title: "Participant Dashboard",
   description: "Discover health research studies and manage your participant account.",
 };
 

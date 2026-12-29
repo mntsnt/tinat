@@ -7,7 +7,7 @@ import { getLinksForUser } from "../components/layout/navLinks";
 import { ResearcherLayoutShell } from "./ResearcherLayoutShell";
 
 export const metadata: Metadata = {
-  title: "Researcher Workspace | Tinat",
+  title: "Researcher Workspace",
   description: "Design and manage health research studies on Tinat.",
 };
 

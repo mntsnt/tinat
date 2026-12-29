@@ -277,7 +277,7 @@ export function Sidebar({
       : "researcher-tools-navigation";
 
     return (
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-2">
         {(roleColor === "researcher" ? primaryLinks : links).map((link) =>
           renderNavLink(link, mobile)
         )}
@@ -459,12 +459,15 @@ export function Sidebar({
         suppressHydrationWarning
         onTransitionEnd={() => setIsAnimating(false)}
         className={cn(
-          "sticky top-3 z-30 hidden shrink-0 flex-col md:flex md:my-3 md:ml-3 md:h-[calc(100%-1.5rem)] rounded-2xl border border-border bg-card/70 shadow-xs",
+          "relative z-30 hidden h-full shrink-0 flex-col md:flex rounded-2xl border border-border bg-card/70 shadow-xs",
           isAnimating && "transition-[width] duration-200 ease-out",
           isCollapsed ? "w-16" : "w-56"
         )}
       >
         {renderSidebarHeader()}
+        <div className={cn("shrink-0 pt-3 pb-1", isCollapsed ? "px-2" : "px-3")}>
+          <GlobalSearch variant="sidebar" collapsed={isCollapsed} />
+        </div>
         {renderNavLinks()}
         {renderUserFooter()}
       </aside>

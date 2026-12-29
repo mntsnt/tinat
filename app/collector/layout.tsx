@@ -7,7 +7,7 @@ import { getLinksForUser } from "../components/layout/navLinks";
 import { CollectorLayoutShell } from "./CollectorLayoutShell";
 
 export const metadata: Metadata = {
-  title: "Field Collection | Tinat",
+  title: "Field Collection",
   description: "Collect and submit assigned health research responses.",
 };
 

@@ -1,15 +1,13 @@
 "use client";
 
 import { DashboardNotificationBell } from "./DashboardNotificationBell";
-import { GlobalSearch } from "./GlobalSearch";
+import { ThemeToggle } from "../ThemeToggle";
 
 export function DashboardTopNav() {
   return (
-    <div className="sticky top-0 z-40 h-11 w-full shrink-0 items-center justify-end px-4 sm:px-6 pointer-events-none hidden md:flex">
-      <div className="pointer-events-auto flex items-center gap-3">
-        <GlobalSearch />
-        <DashboardNotificationBell />
-      </div>
-    </div>
+    <header className="hidden md:flex h-12 w-full shrink-0 items-center justify-end gap-1.5 border-b border-border/50 bg-transparent px-4 sm:px-5">
+      <ThemeToggle />
+      <DashboardNotificationBell />
+    </header>
   );
 }

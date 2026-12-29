@@ -11,7 +11,7 @@ import { PageShell } from "@/app/components/ui/PageShell";
 import { REGISTERED_USER_WHERE } from "@/lib/users/registeredUsers";
 
 export const metadata: Metadata = {
-  title: "User Management | Tinat Admin",
+  title: "User Management",
   description: "Search, filter, and manage registered participants, researchers, and administrators.",
 };
 

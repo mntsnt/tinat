@@ -7,7 +7,7 @@ import { getLinksForUser } from "../components/layout/navLinks";
 import { AdminLayoutShell } from "./AdminLayoutShell";
 
 export const metadata: Metadata = {
-  title: "Admin Console | Tinat",
+  title: "Admin Console",
   description: "Manage Tinat accounts, research studies, and platform governance.",
 };
 

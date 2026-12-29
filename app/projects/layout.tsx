@@ -8,7 +8,7 @@ import { ProjectsLayoutShell } from "./ProjectsLayoutShell";
 import { checkIsUserCollector } from "@/lib/collector/status";
 
 export const metadata: Metadata = {
-  title: "Projects | Tinat",
+  title: "Projects",
   description: "Collaborate on research projects and manage project materials.",
 };
 

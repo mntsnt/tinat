@@ -42,7 +42,7 @@ export function ProjectsLayoutShell({
   }
 
   return (
-    <div className="fixed inset-0 h-[100dvh] max-h-[100dvh] flex flex-col md:flex-row overflow-hidden bg-background">
+    <div className="fixed inset-0 h-[100dvh] max-h-[100dvh] flex flex-col md:flex-row overflow-hidden bg-background md:p-3 md:gap-3">
       <Sidebar
         links={links}
         roleTitle={roleTitle}
@@ -52,12 +52,14 @@ export function ProjectsLayoutShell({
         avatarUrl={user.avatarUrl}
         roleColor={roleColor}
       />
-      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable] bg-muted/10 flex flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-muted/10 md:rounded-2xl md:border md:border-border/70 md:bg-card/20">
         <DashboardTopNav />
-        <div className="mx-auto w-full max-w-[1600px] flex-1 min-w-0 flex flex-col">
-          {children}
-        </div>
-      </main>
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable] flex flex-col">
+          <div className="mx-auto w-full max-w-[1600px] flex-1 min-w-0 flex flex-col">
+            {children}
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

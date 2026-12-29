@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "../../lib/prisma";
 
 export const metadata: Metadata = {
-  title: "Research AI Tools | Tinat",
+  title: "Research AI Tools",
   description: "Use research-focused AI tools within your Tinat workspace.",
 };
 

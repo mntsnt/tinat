@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { TinatLogo } from "@/app/components/ui/TinatLogo";
 import { ThemeToggle } from "@/app/components/ThemeToggle";
 import { DashboardNotificationBell } from "@/app/components/layout/DashboardNotificationBell";
+import { GlobalSearch } from "@/app/components/layout/GlobalSearch";
 import {
   LayoutDashboard,
   Brain,
@@ -416,7 +417,7 @@ export function StudyDetailSidebar({
       {/* ── DESKTOP STUDY SIDEBAR ── */}
       <aside
         className={cn(
-          "sticky top-3 hidden shrink-0 flex-col md:flex md:my-3 md:ml-3 md:h-[calc(100%-1.5rem)] rounded-2xl border border-border bg-card/70 shadow-xs z-30 select-none transition-[width] duration-200 ease-in-out",
+          "relative hidden h-full shrink-0 flex-col md:flex rounded-2xl border border-border bg-card/70 shadow-xs z-30 select-none transition-[width] duration-200 ease-in-out",
           isCollapsed ? "w-16" : "w-60 xl:w-64"
         )}
       >
@@ -456,6 +457,11 @@ export function StudyDetailSidebar({
             <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
             {!isCollapsed && <span>Back to Studies</span>}
           </Link>
+        </div>
+
+        {/* Global Search inside Study Sidebar */}
+        <div className={cn("shrink-0 pt-2.5", isCollapsed ? "px-2" : "px-3")}>
+          <GlobalSearch variant="sidebar" collapsed={isCollapsed} />
         </div>
 
         {/* Study Context Card (Truncated title + status badge) */}

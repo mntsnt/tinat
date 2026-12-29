@@ -25,7 +25,7 @@ export function AdminLayoutShell({ children, links, user }: AdminLayoutShellProp
   const isFixedLayout = isCommunityChat || isSettings || isAiChat;
 
   return (
-    <div className="fixed inset-0 h-[100dvh] max-h-[100dvh] flex flex-col md:flex-row overflow-hidden bg-background">
+    <div className="fixed inset-0 h-[100dvh] max-h-[100dvh] flex flex-col md:flex-row overflow-hidden bg-background md:p-3 md:gap-3">
       <Sidebar
         links={links}
         roleTitle="System Admin"
@@ -35,17 +35,19 @@ export function AdminLayoutShell({ children, links, user }: AdminLayoutShellProp
         avatarUrl={user.avatarUrl}
         roleColor="admin"
       />
-      <main
-        id="main-content"
-        className={`relative z-0 min-h-0 min-w-0 flex-1 bg-muted/10 ${
-          isFixedLayout ? "overflow-hidden" : "overflow-y-auto [scrollbar-gutter:stable]"
-        } flex flex-col`}
-      >
+      <div className="relative z-0 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-muted/10 md:rounded-2xl md:border md:border-border/70 md:bg-card/20">
         <DashboardTopNav />
-        <div className={`mx-auto w-full max-w-[1600px] flex-1 min-w-0 flex flex-col ${isFixedLayout ? "min-h-0 overflow-hidden" : ""}`}>
-          {children}
-        </div>
-      </main>
+        <main
+          id="main-content"
+          className={`min-h-0 min-w-0 flex-1 ${
+            isFixedLayout ? "overflow-hidden" : "overflow-y-auto [scrollbar-gutter:stable]"
+          } flex flex-col`}
+        >
+          <div className={`mx-auto w-full max-w-[1600px] flex-1 min-w-0 flex flex-col ${isFixedLayout ? "min-h-0 overflow-hidden" : ""}`}>
+            {children}
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

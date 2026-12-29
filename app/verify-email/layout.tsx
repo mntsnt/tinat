@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Verify Email | Tinat",
+  title: "Verify Email",
   description: "Verify the email address associated with your Tinat account.",
 };
 

@@ -192,17 +192,18 @@ export function DashboardNotificationBell() {
         aria-label="Open notifications"
         aria-expanded={isOpen}
         className={cn(
-          "relative flex items-center justify-center w-9 h-9 rounded-md border backdrop-blur-sm transition-colors shadow-2xs",
+          "relative flex h-8 w-8 items-center justify-center rounded-lg transition-colors",
           isOpen
-            ? "border-primary bg-primary/10 text-primary"
-            : "border-border bg-card/90 hover:bg-muted text-muted-foreground hover:text-foreground"
+            ? "bg-muted text-foreground"
+            : "text-muted-foreground hover:bg-muted hover:text-foreground"
         )}
       >
-        <Bell className="w-4 h-4" />
+        <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white shadow-sm animate-in zoom-in-75 duration-150">
-            {unreadCount > 9 ? "9+" : unreadCount}
-          </span>
+          <span
+            aria-label={`${unreadCount} unread notifications`}
+            className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-background"
+          />
         )}
       </button>
 

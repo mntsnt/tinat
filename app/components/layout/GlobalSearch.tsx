@@ -7,7 +7,13 @@ import { Search, Users } from "lucide-react";
 type SearchStudy = { id: string; title: string; status: string; href: string };
 type SearchUser = { id: string; name: string; email: string; role: string };
 
-export function GlobalSearch() {
+export function GlobalSearch({
+  variant = "compact",
+  collapsed = false,
+}: {
+  variant?: "compact" | "sidebar";
+  collapsed?: boolean;
+}) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -64,16 +70,42 @@ export function GlobalSearch() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="flex h-8 w-8 items-center justify-center gap-2 rounded-md border border-border bg-background text-xs text-muted-foreground shadow-xs transition-colors hover:bg-muted sm:w-auto sm:px-3"
-        aria-label="Search"
-      >
-        <Search className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] sm:inline">Ctrl K</kbd>
-      </button>
+      {variant === "sidebar" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          title={collapsed ? "Search (Ctrl K)" : undefined}
+          className={
+            collapsed
+              ? "flex h-9 w-9 mx-auto items-center justify-center rounded-xl border border-border/70 bg-background/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              : "flex h-9 w-full items-center gap-2 rounded-xl border border-border/70 bg-background/70 px-3 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          }
+          aria-label="Search"
+        >
+          <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          {!collapsed && (
+            <>
+              <span className="flex-1 text-left truncate">Search…</span>
+              <kbd className="rounded-md border border-border/80 bg-muted/70 px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">
+                Ctrl K
+              </kbd>
+            </>
+          )}
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="flex h-8 w-8 items-center justify-center gap-2 rounded-lg text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:w-auto sm:border sm:border-border/70 sm:bg-background/70 sm:px-2.5"
+          aria-label="Search"
+        >
+          <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+          <span className="hidden sm:inline">Search</span>
+          <kbd className="hidden rounded border border-border/80 bg-muted/70 px-1 py-0.5 font-mono text-[10px] leading-none sm:inline">
+            Ctrl K
+          </kbd>
+        </button>
+      )}
 
       {open && (
         <div

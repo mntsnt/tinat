@@ -84,7 +84,7 @@ export default async function StudyQuestionAnalysisPage({ params }: Props) {
   }));
 
   return (
-    <div className="h-full w-full flex flex-col md:flex-row overflow-hidden bg-background">
+    <div className="h-full w-full flex flex-col md:flex-row overflow-hidden bg-background md:p-3 md:gap-3">
       <StudyDetailSidebar
         studyId={study.id}
         studyTitle={study.title}
@@ -99,15 +99,13 @@ export default async function StudyQuestionAnalysisPage({ params }: Props) {
         avatarUrl={researcher?.avatarUrl || undefined}
       />
 
-      <div className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden">
-        <header className="hidden md:flex sticky top-0 z-40 shrink-0 h-14 border-b border-border bg-card/95 backdrop-blur-md px-4 sm:px-6 items-center justify-end gap-4">
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <ThemeToggle />
-            <DashboardNotificationBell />
-          </div>
+      <div className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden bg-muted/10 md:rounded-2xl md:border md:border-border/70 md:bg-card/20">
+        <header className="hidden md:flex shrink-0 h-12 border-b border-border/50 bg-transparent px-4 sm:px-5 items-center justify-end gap-1.5">
+          <ThemeToggle />
+          <DashboardNotificationBell />
         </header>
 
-        <main className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden bg-muted/10 flex flex-col">
+        <main className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col">
           <QuestionAnalysisView
             sourceKind="study"
             parentId={study.id}

@@ -63,7 +63,7 @@ export default async function FormQuestionAnalysisPage({ params }: Props) {
   }));
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col lg:h-[calc(100dvh-2.75rem)] lg:overflow-hidden">
+    <div className="flex-1 min-h-0 flex flex-col lg:h-[calc(100dvh-4.5rem)] lg:overflow-hidden">
       <QuestionAnalysisView
         sourceKind="form"
         parentId={form.id}
