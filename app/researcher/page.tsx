@@ -8,7 +8,7 @@ import { ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { StudyDeleteButton } from "../components/StudyDeleteButton";
-import { BookOpen, ArrowRight, FilePlus } from "lucide-react";
+import { BookOpen, ArrowRight, FilePlus, Users, MessageSquare, TrendingUp } from "lucide-react";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { PageShell } from "@/app/components/ui/PageShell";
@@ -23,13 +23,80 @@ export default async function ResearcherDashboard() {
   const user = await prisma.user.findUnique({ where: { id: session.userId } });
   if (!user || user.role !== "RESEARCHER") redirect("/dashboard");
 
-  const studies = await prisma.study.findMany({
-    where: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
-    include: {
-      _count: { select: { questions: true, responses: true } },
-    },
-    orderBy: { createdAt: "desc" },
+  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+
+  const [studies, pendingCollectorApps, recentParticipantComments, recentResponses] =
+    await Promise.all([
+      prisma.study.findMany({
+        where: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
+        include: {
+          _count: { select: { questions: true, responses: true } },
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+      prisma.collectorApplication.findMany({
+        where: {
+          status: "PENDING",
+          study: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
+        },
+        select: { studyId: true },
+        orderBy: { createdAt: "desc" },
+      }),
+      prisma.studyComment.findMany({
+        where: {
+          userId: { not: user.id },
+          createdAt: { gte: sevenDaysAgo },
+          study: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
+        },
+        select: { studyId: true },
+        orderBy: { createdAt: "desc" },
+      }),
+      prisma.response.findMany({
+        where: {
+          submittedAt: { gte: sevenDaysAgo },
+          study: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
+        },
+        select: { submittedAt: true },
+      }),
+    ]);
+
+  const dateKeyFormatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Addis_Ababa",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
   });
+  const dayLabelFormatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Africa/Addis_Ababa",
+    weekday: "short",
+  });
+  const tooltipDateFormatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Africa/Addis_Ababa",
+    month: "short",
+    day: "numeric",
+  });
+
+  const bucketCounts = new Map<string, number>();
+  for (const response of recentResponses) {
+    const key = dateKeyFormatter.format(response.submittedAt);
+    bucketCounts.set(key, (bucketCounts.get(key) ?? 0) + 1);
+  }
+
+  const last7Days = Array.from({ length: 7 }, (_, idx) => {
+    const date = new Date(Date.now() - (6 - idx) * 24 * 60 * 60 * 1000);
+    const key = dateKeyFormatter.format(date);
+    return {
+      key,
+      label: dayLabelFormatter.format(date).slice(0, 1),
+      tooltipDate: tooltipDateFormatter.format(date),
+      count: bucketCounts.get(key) ?? 0,
+    };
+  });
+  const maxDailyCount = Math.max(1, ...last7Days.map((day) => day.count));
+  const sevenDayTotal = last7Days.reduce((sum, day) => sum + day.count, 0);
+  const avgPerDay = sevenDayTotal / 7;
+  const hasAttention =
+    pendingCollectorApps.length > 0 || recentParticipantComments.length > 0;
 
   const totalResponses = studies.reduce((sum, s) => sum + s._count.responses, 0);
   const activeStudies = studies.filter((s) => s.status === "ACTIVE").length;
@@ -69,16 +136,102 @@ export default async function ResearcherDashboard() {
         )}
       </div>
 
+      {/* Needs your attention */}
+      {hasAttention && (
+        <section
+          aria-label="Needs your attention"
+          className="mb-5 flex flex-wrap items-center gap-2 rounded-md border border-border bg-card px-3.5 py-2.5"
+        >
+          <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            Needs attention
+          </span>
+          {pendingCollectorApps.length > 0 && (
+            <ButtonLink
+              href={`/researcher/studies/${pendingCollectorApps[0].studyId}?view=collectors`}
+              variant="outline"
+              size="sm"
+              className="h-7 gap-1.5 border-amber-500/30 bg-amber-500/10 px-2.5 text-xs text-amber-800 hover:bg-amber-500/15 dark:text-amber-300"
+            >
+              <Users className="h-3.5 w-3.5" />
+              {pendingCollectorApps.length}{" "}
+              {pendingCollectorApps.length === 1
+                ? "collector application"
+                : "collector applications"}
+            </ButtonLink>
+          )}
+          {recentParticipantComments.length > 0 && (
+            <ButtonLink
+              href={`/researcher/studies/${recentParticipantComments[0].studyId}?view=discussion`}
+              variant="outline"
+              size="sm"
+              className="h-7 gap-1.5 px-2.5 text-xs"
+            >
+              <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              {recentParticipantComments.length}{" "}
+              {recentParticipantComments.length === 1
+                ? "new comment (7d)"
+                : "new comments (7d)"}
+            </ButtonLink>
+          )}
+        </section>
+      )}
+
       {/* Study summary */}
       {studies.length > 0 && (
-        <dl className="mb-6 grid grid-cols-3 divide-x divide-border rounded-md border border-border bg-card">
-          {stats.map((stat) => (
-            <div key={stat.label} className="px-3 py-3 text-center sm:px-4">
-              <dt className="text-xs text-muted-foreground">{stat.label}</dt>
-              <dd className="mt-1 text-lg font-semibold text-foreground">{stat.value}</dd>
+        <div className="mb-6 grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <dl className="grid grid-cols-3 divide-x divide-border rounded-md border border-border bg-card">
+            {stats.map((stat) => (
+              <div key={stat.label} className="px-3 py-3 text-center sm:px-4">
+                <dt className="text-xs text-muted-foreground">{stat.label}</dt>
+                <dd className="mt-1 text-lg font-semibold text-foreground">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div
+            aria-label="7-day response velocity"
+            className="flex items-center justify-between gap-4 rounded-md border border-border bg-card px-4 py-3"
+          >
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <TrendingUp className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>7-day pace</span>
+              </div>
+              <p className="mt-1 text-lg font-semibold text-foreground leading-none">
+                {sevenDayTotal}
+                <span className="ml-1.5 text-xs font-normal text-muted-foreground">
+                  {avgPerDay.toFixed(1)}/day
+                </span>
+              </p>
             </div>
-          ))}
-        </dl>
+            <div className="flex items-end gap-1.5 h-12 shrink-0" role="img" aria-label={`${sevenDayTotal} responses in the last 7 days`}>
+              {last7Days.map((day) => {
+                const heightPct = day.count === 0 ? 10 : Math.max(22, Math.round((day.count / maxDailyCount) * 100));
+                return (
+                  <div
+                    key={day.key}
+                    title={`${day.tooltipDate}: ${day.count} ${day.count === 1 ? "response" : "responses"}`}
+                    className="flex h-full flex-col items-center justify-end gap-1"
+                  >
+                    <div className="flex h-8 w-3 items-end">
+                      <span
+                        className={`w-full rounded-xs transition-all ${
+                          day.count > 0
+                            ? "bg-emerald-600 dark:bg-emerald-500"
+                            : "bg-muted"
+                        }`}
+                        style={{ height: `${heightPct}%` }}
+                      />
+                    </div>
+                    <span className="text-[11px] leading-none text-muted-foreground">
+                      {day.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Studies Section */}

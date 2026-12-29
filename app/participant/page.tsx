@@ -7,7 +7,7 @@ import {
 } from "../components/ui/Card";
 import { ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
-import { CheckCircle, BookOpen, ArrowRight, ClipboardList } from "lucide-react";
+import { CheckCircle, BookOpen, ArrowRight, ClipboardList, MessageSquare } from "lucide-react";
 import { StudyBanner } from "../components/studies/StudyBanner";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { checkIsUserCollector } from "@/lib/collector/status";
@@ -20,6 +20,7 @@ import { StudyCardActions } from "./components/StudyCardActions";
 import { BecomeCollectorButton } from "../components/studies/BecomeCollectorButton";
 import { DailyResearchNoteCard } from "@/app/components/dashboard/DailyResearchNoteCard";
 import { getDailyAcademyNote } from "@/lib/dailyAcademyNote";
+import { CollectorOfflineBadge } from "./components/CollectorOfflineBadge";
 
 export default async function ParticipantDashboard() {
   const session = await getSession();
@@ -78,7 +79,8 @@ export default async function ParticipantDashboard() {
         s.creditBudget - s.creditsSpent >= (s.creditPerResponse || s.rewardCredits))
   );
 
-  const [isCollector, assignedCollectorRecords, userApplications] = await Promise.all([
+  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+  const [isCollector, assignedCollectorRecords, userApplications, commentReplies] = await Promise.all([
     checkIsUserCollector(user.id),
     prisma.studyDataCollector.findMany({
       where: { userId: user.id },
@@ -88,9 +90,31 @@ export default async function ParticipantDashboard() {
       where: { applicantId: user.id },
       select: { studyId: true, status: true },
     }),
+    prisma.studyComment.findMany({
+      where: {
+        parent: { userId: user.id },
+        userId: { not: user.id },
+        createdAt: { gte: sevenDaysAgo },
+        study: NON_FORM_STUDY_WHERE,
+      },
+      select: {
+        id: true,
+        text: true,
+        studyId: true,
+        createdAt: true,
+        study: { select: { title: true } },
+        user: { select: { name: true, role: true } },
+      },
+      orderBy: { createdAt: "desc" },
+      take: 3,
+    }),
   ]);
   const assignedStudyIds = new Set(assignedCollectorRecords.map((r) => r.studyId));
   const userCollectorApplications = new Map(userApplications.map((a) => [a.studyId, a.status]));
+  const resumeCollectorHref =
+    assignedCollectorRecords.length === 1
+      ? `/collector/studies/${assignedCollectorRecords[0].studyId}/collect`
+      : "/collector/dashboard";
 
   const dailyNote = getDailyAcademyNote();
 
@@ -109,24 +133,84 @@ export default async function ParticipantDashboard() {
 
       {/* Collector Banner */}
       {isCollector && (
-        <div className="mb-8 rounded-lg border border-border bg-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mb-6 rounded-lg border border-border bg-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-emerald-600 text-white">
+            <div className="p-2 rounded-lg bg-emerald-600 text-white shrink-0">
               <ClipboardList className="w-5 h-5" />
             </div>
-            <div>
-              <p className="text-sm font-bold text-foreground">
-                Field data collector
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Collect responses in person for researchers.
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-bold text-foreground">
+                  Field data collector
+                </p>
+                <span className="rounded-sm bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                  {assignedCollectorRecords.length}{" "}
+                  {assignedCollectorRecords.length === 1
+                    ? "assigned study"
+                    : "assigned studies"}
+                </span>
+                <CollectorOfflineBadge />
+              </div>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Collect responses in person and keep offline entries synced.
               </p>
             </div>
           </div>
-          <ButtonLink href="/collector/dashboard" size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs">
-            Open field workspace
+          <ButtonLink href={resumeCollectorHref} size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs shrink-0">
+            Resume collecting
           </ButtonLink>
         </div>
+      )}
+
+      {/* Comment Replies Notification */}
+      {commentReplies.length > 0 && (
+        <section
+          aria-label="Recent comment replies"
+          className="mb-6 rounded-md border border-border bg-card p-3.5"
+        >
+          <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>
+              {commentReplies.length}{" "}
+              {commentReplies.length === 1
+                ? "new reply on your comment"
+                : "new replies on your comments"}
+            </span>
+          </div>
+          <div className="divide-y divide-border/60">
+            {commentReplies.map((reply) => (
+              <div
+                key={reply.id}
+                className="flex flex-col gap-1.5 py-2 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="min-w-0 text-xs">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-semibold text-foreground">{reply.user.name}</span>
+                    {reply.user.role === "RESEARCHER" && (
+                      <span className="rounded-sm bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                        Researcher
+                      </span>
+                    )}
+                    <span className="text-muted-foreground truncate">
+                      replied on {reply.study.title}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 line-clamp-1 text-muted-foreground">
+                    &ldquo;{reply.text}&rdquo;
+                  </p>
+                </div>
+                <ButtonLink
+                  href={`/participant/studies/${reply.studyId}`}
+                  variant="ghost"
+                  size="sm"
+                  className="h-7 w-fit shrink-0 gap-1 px-2 text-xs text-emerald-700 dark:text-emerald-400"
+                >
+                  View study <ArrowRight className="h-3 w-3" />
+                </ButtonLink>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {/* Available Studies */}
