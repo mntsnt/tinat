@@ -62,6 +62,7 @@ export function FormAiGeneratorModal({
   const [prompt, setPrompt] = useState("");
   const [questionCount, setQuestionCount] = useState(8);
   const [language, setLanguage] = useState("English");
+  const [bilingual, setBilingual] = useState(true);
   const [modelId, setModelId] = useState("gemini");
   const [insertMode, setInsertMode] = useState<"replace" | "append">(
     hasExistingQuestions ? "append" : "replace"
@@ -184,6 +185,7 @@ export function FormAiGeneratorModal({
           literature: tab === "literature" ? selectedLiterature : [],
           questionCount,
           language,
+          bilingual: language !== "English" && bilingual,
           modelId,
         }),
       });
@@ -580,6 +582,23 @@ export function FormAiGeneratorModal({
                         </select>
                       </label>
                     </div>
+
+                    {language !== "English" && (
+                      <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs">
+                        <p className="leading-relaxed text-amber-900 dark:text-amber-200">
+                          <strong>Please recheck AI draft:</strong> Generated {language} questions may contain phrasing, dialect, or medical-term errors. Verify every item and scale label with a fluent speaker before publishing (forward&ndash;backward translation is recommended for IRB studies).
+                        </p>
+                        <label className="flex cursor-pointer items-center gap-2 text-[11px] font-medium text-foreground">
+                          <input
+                            type="checkbox"
+                            checked={bilingual}
+                            onChange={(e) => setBilingual(e.target.checked)}
+                            className="h-3.5 w-3.5 rounded border-input text-emerald-600"
+                          />
+                          <span>Include English alongside {language} (bilingual for easier review)</span>
+                        </label>
+                      </div>
+                    )}
 
                     {hasExistingQuestions && (
                       <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted/20 px-3 py-2 text-xs">

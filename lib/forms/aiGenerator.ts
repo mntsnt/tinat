@@ -30,6 +30,7 @@ export interface FormAiGenerateRequest {
   literature: FormAiLiteratureItem[];
   questionCount: number;
   language: string;
+  bilingual?: boolean;
   modelId: string;
 }
 
@@ -119,6 +120,8 @@ export function parseFormAiRequest(body: unknown): FormAiGenerateRequest {
       ? body.language.trim().slice(0, 40)
       : "English";
 
+  const bilingual = language !== "English" && body.bilingual === true;
+
   const modelId =
     typeof body.modelId === "string" && body.modelId.trim()
       ? body.modelId.trim()
@@ -130,6 +133,7 @@ export function parseFormAiRequest(body: unknown): FormAiGenerateRequest {
     literature,
     questionCount,
     language,
+    bilingual,
     modelId,
   };
 }
@@ -161,14 +165,26 @@ Strict Rules:
 1. "type" MUST be one of: ${FORM_AI_QUESTION_TYPES.join(", ")}.
 2. Choose diverse, natural question types matched to each variable (e.g. NUMBER for age/count/duration, YES_NO for binary screening, SINGLE_CHOICE/DROPDOWN for mutually exclusive categories, MULTIPLE_CHOICE for multi-select checkboxes, LINEAR_SCALE for Likert/satisfaction/severity ratings, SHORT_TEXT/LONG_TEXT for open-ended text).
 3. For SINGLE_CHOICE, MULTIPLE_CHOICE, and DROPDOWN: include 2 to 7 concise, mutually exclusive "options" strings.
-4. For YES_NO: set "options": ["Yes", "No"].
+4. For YES_NO: ${
+    input.language === "English"
+      ? `set "options": ["Yes", "No"].`
+      : input.bilingual
+        ? `set "options" to bilingual Yes/No pairs (e.g. localized Yes followed by " (Yes)", localized No followed by " (No)").`
+        : `set "options" to natural ${input.language} equivalents of Yes and No.`
+  }
 5. For LINEAR_SCALE: set "scaleMin" (default 1), "scaleMax" (5 or 7 or 10), "scaleMinLabel", and "scaleMaxLabel", with "options": [].
 6. For SHORT_TEXT, LONG_TEXT, NUMBER, and DATE: set "options": [].
-7. Write all title, description, question stems, options, and scale labels in ${input.language}.`;
+7. ${
+    input.language === "English"
+      ? `Write all title, description, question stems, options, and scale labels in English.`
+      : input.bilingual
+        ? `Write all title, description, question stems, options, and scale labels bilingually with natural ${input.language} first followed by its concise English translation in parentheses, e.g. "Local phrase (English translation)". Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali) and plain, respectful health-survey wording.`
+        : `Write all title, description, question stems, options, and scale labels in natural ${input.language}. Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali) and plain, respectful health-survey wording.`
+  }`;
 
   const lines: string[] = [
     `Generate a ${input.questionCount}-question survey/form.`,
-    `Language: ${input.language}.`,
+    `Language: ${input.language}${input.bilingual ? " (bilingual: include English translation in parentheses)" : ""}.`,
   ];
 
   if (input.prompt) {

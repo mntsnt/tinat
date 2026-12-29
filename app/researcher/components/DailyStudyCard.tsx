@@ -44,7 +44,7 @@ function formatPaperYear(paper: LiteraturePaper): string | null {
   return Number.isNaN(d.getTime()) ? null : String(d.getUTCFullYear());
 }
 
-export function DailyStudyCard() {
+export function DailyStudyCard({ className = "mt-8" }: { className?: string } = {}) {
   const [study, setStudy] = useState<DailyStudyPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -72,7 +72,7 @@ export function DailyStudyCard() {
 
   if (loading) {
     return (
-      <section aria-label="Daily study" className="mt-8">
+      <section aria-label="Daily study" className={className}>
         <div className="mb-3 flex items-center justify-between">
           <div className="h-4 w-28 animate-pulse rounded bg-muted" />
           <div className="h-3.5 w-24 animate-pulse rounded bg-muted" />
@@ -111,7 +111,7 @@ export function DailyStudyCard() {
   }
 
   return (
-    <section aria-label="Daily study" className="mt-8">
+    <section aria-label="Daily study" className={className}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <BookOpen className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />

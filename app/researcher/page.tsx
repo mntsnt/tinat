@@ -13,6 +13,8 @@ import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { PageShell } from "@/app/components/ui/PageShell";
 import { DailyStudyCard } from "./components/DailyStudyCard";
+import { DailyResearchNoteCard } from "@/app/components/dashboard/DailyResearchNoteCard";
+import { getDailyAcademyNote } from "@/lib/dailyAcademyNote";
 
 export default async function ResearcherDashboard() {
   const session = await getSession();
@@ -45,6 +47,8 @@ export default async function ResearcherDashboard() {
     if (status === "COMPLETED") return "secondary";
     return "warning";
   }
+
+  const dailyNote = getDailyAcademyNote();
 
   return (
     <PageShell>
@@ -199,8 +203,11 @@ export default async function ResearcherDashboard() {
         )}
       </div>
 
-      {/* Daily study discovery */}
-      <DailyStudyCard />
+      {/* Daily research discovery */}
+      <div className={`mt-8 grid gap-6 ${dailyNote ? "lg:grid-cols-2 lg:items-start" : ""}`}>
+        {dailyNote && <DailyResearchNoteCard note={dailyNote} />}
+        <DailyStudyCard className="" />
+      </div>
     </PageShell>
   );
 }
