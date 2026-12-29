@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-29T04:08:54.543Z<br />
+**Generated At:** 2026-12-29T04:56:32.899Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -154,7 +154,7 @@
 
 ---
 
-## 3. Web Application Page Routes (71 Pages)
+## 3. Web Application Page Routes (73 Pages)
 
 | Page Route | Relative Path |
 | :--- | :--- |
@@ -196,6 +196,7 @@
 | `/forms` | `app/forms/page.tsx` |
 | `/forms/[id]/edit` | `app/forms/[id]/edit/page.tsx` |
 | `/forms/[id]/responses` | `app/forms/[id]/responses/page.tsx` |
+| `/forms/[id]/responses/questions/[questionId]` | `app/forms/[id]/responses/questions/[questionId]/page.tsx` |
 | `/forms/new` | `app/forms/new/page.tsx` |
 | `/login` | `app/login/page.tsx` |
 | `/participant` | `app/participant/page.tsx` |
@@ -224,6 +225,7 @@
 | `/researcher/settings` | `app/researcher/settings/page.tsx` |
 | `/researcher/studies` | `app/researcher/studies/page.tsx` |
 | `/researcher/studies/[id]` | `app/researcher/studies/[id]/page.tsx` |
+| `/researcher/studies/[id]/questions/[questionId]` | `app/researcher/studies/[id]/questions/[questionId]/page.tsx` |
 | `/researcher/studies/new` | `app/researcher/studies/new/page.tsx` |
 | `/reset-password` | `app/reset-password/page.tsx` |
 | `/status` | `app/status/page.tsx` |

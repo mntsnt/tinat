@@ -544,24 +544,27 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
               .filter((answer): answer is NonNullable<typeof answer> => Boolean(answer));
 
             return (
-              <Card key={question.id}>
+              <Card key={question.id} className="transition-colors hover:border-emerald-500/40">
                 <CardHeader className="pb-3 border-b border-border">
-                  <div className="flex justify-between items-start">
-                    <CardTitle className="text-lg">
-                      <span className="text-muted-foreground mr-2">{idx + 1}.</span>
-                      {question.text}
-                    </CardTitle>
-                    <div className="flex items-center gap-2 ml-4 flex-shrink-0">
-                      {(question.type === "SINGLE_CHOICE" || question.type === "DROPDOWN" || question.type === "MULTIPLE_CHOICE" || question.type === "YES_NO") && (
-                        <Link
-                          href={`/researcher/studies/${study.id}?view=visualizations`}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20"
-                          title="View and export this question's bar graph or pie chart as an image"
-                        >
-                          <BarChart3 className="w-3.5 h-3.5" />
-                          <span>Figure &amp; Export</span>
-                        </Link>
-                      )}
+                  <div className="flex justify-between items-start gap-3">
+                    <Link
+                      href={`/researcher/studies/${study.id}/questions/${question.id}`}
+                      className="group min-w-0 flex-1"
+                    >
+                      <CardTitle className="text-lg group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                        <span className="text-muted-foreground mr-2">{idx + 1}.</span>
+                        {question.text}
+                      </CardTitle>
+                    </Link>
+                    <div className="flex items-center gap-2 ml-2 flex-shrink-0">
+                      <Link
+                        href={`/researcher/studies/${study.id}/questions/${question.id}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/15 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 transition-colors"
+                        title="Open deep analysis, interactive D3 graphs, and full data for this question"
+                      >
+                        <BarChart3 className="w-3.5 h-3.5" />
+                        <span>Analyze Question &rarr;</span>
+                      </Link>
                       <Badge variant="secondary">{answers.length} Responses</Badge>
                     </div>
                   </div>
