@@ -175,4 +175,14 @@ test("Question analysis pages and Responses tab links exist", () => {
 
   assert.match(studyPageSrc, /\/researcher\/studies\/\$\{study\.id\}\/questions\/\$\{question\.id\}/);
   assert.match(formResponsesSrc, /\/forms\/\$\{formId\}\/responses\/questions\/\$\{question\.id\}/);
+
+  const studyQuestionPageSrc = fs.readFileSync(studyRoute, "utf8");
+  assert.match(studyQuestionPageSrc, /StudyDetailSidebar/);
+  assert.match(studyQuestionPageSrc, /activeView="responses"/);
+
+  const formQuestionPageSrc = fs.readFileSync(formRoute, "utf8");
+  assert.match(formQuestionPageSrc, /lg:overflow-hidden/);
+
+  const landingSrc = fs.readFileSync(path.join(process.cwd(), "app/page.tsx"), "utf8");
+  assert.doesNotMatch(landingSrc, /From responses to research findings/);
 });

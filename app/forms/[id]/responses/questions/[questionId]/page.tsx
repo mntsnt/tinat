@@ -63,15 +63,17 @@ export default async function FormQuestionAnalysisPage({ params }: Props) {
   }));
 
   return (
-    <QuestionAnalysisView
-      sourceKind="form"
-      parentId={form.id}
-      parentTitle={form.title}
-      backHref={`/forms/${form.id}/responses`}
-      questionHrefPrefix={`/forms/${form.id}/responses/questions`}
-      question={targetQuestion}
-      allQuestions={form.questions}
-      responses={normalizedResponses}
-    />
+    <div className="flex-1 min-h-0 flex flex-col lg:h-[calc(100dvh-2.75rem)] lg:overflow-hidden">
+      <QuestionAnalysisView
+        sourceKind="form"
+        parentId={form.id}
+        parentTitle={form.title}
+        backHref={`/forms/${form.id}/responses`}
+        questionHrefPrefix={`/forms/${form.id}/responses/questions`}
+        question={targetQuestion}
+        allQuestions={form.questions}
+        responses={normalizedResponses}
+      />
+    </div>
   );
 }
