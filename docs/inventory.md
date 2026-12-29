@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-19T11:44:56.436Z<br />
+**Generated At:** 2026-12-29T04:08:54.543Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -21,10 +21,10 @@
 
 ## 2. Database Schema Summary
 
-- **Total Models:** 80
-- **Total Enums:** 36
+- **Total Models:** 81
+- **Total Enums:** 37
 
-### 2.1 Enums (36 Enums)
+### 2.1 Enums (37 Enums)
 
 | Enum Name | Allowed Values Count | Values |
 | :--- | :--- | :--- |
@@ -49,23 +49,24 @@
 | `ProjectOutputStatus` | 5 | `DRAFT`, `IN_REVIEW`, `SUBMITTED`, `ACCEPTED`, `PUBLISHED` |
 | `ProjectOutputType` | 7 | `RESEARCH_PAPER`, `POSTER`, `PRESENTATION`, `DATASET`, `ABSTRACT`, `PREPRINT`, `PUBLICATION` |
 | `ProjectPhase` | 12 | `IDEA`, `PLANNING`, `LITERATURE_REVIEW`, `PROTOCOL`, `ETHICS_APPROVAL`, `DATA_COLLECTION`, `DATA_CLEANING`, `ANALYSIS`, `MANUSCRIPT`, `SUBMISSION`, `PUBLICATION`, `COMPLETED` |
-| `ProjectRole` | 6 | `PROJECT_OWNER`, `PRINCIPAL_INVESTIGATOR`, `RESEARCHER`, `DATA_ANALYST`, `RESEARCH_ASSISTANT`, `ADVISOR_VIEWER` |
+| `ProjectRole` | 9 | `PROJECT_OWNER`, `PRINCIPAL_INVESTIGATOR`, `RESEARCHER`, `DATA_ANALYST`, `RESEARCH_ASSISTANT`, `ADVISOR_VIEWER`, `ENUMERATOR`, `FIELD_SUPERVISOR`, `ANALYST` |
 | `ProjectStatus` | 4 | `ACTIVE`, `PAUSED`, `COMPLETED`, `ARCHIVED` |
 | `ProjectTaskPriority` | 4 | `LOW`, `MEDIUM`, `HIGH`, `URGENT` |
 | `ProjectTaskStatus` | 5 | `TODO`, `IN_PROGRESS`, `IN_REVIEW`, `BLOCKED`, `COMPLETED` |
 | `ProjectVisibility` | 3 | `PRIVATE`, `TEAM`, `PUBLIC` |
-| `QuestionType` | 13 | `SHORT_TEXT`, `LONG_TEXT`, `SINGLE_CHOICE`, `MULTIPLE_CHOICE`, `NUMBER`, `YES_NO`, `DATE`, `DROPDOWN`, `FILE_UPLOAD`, `LINEAR_SCALE`, `MULTIPLE_CHOICE_GRID`, `CHECKBOX_GRID`, `TIME` |
+| `QuestionType` | 18 | `SHORT_TEXT`, `LONG_TEXT`, `SINGLE_CHOICE`, `MULTIPLE_CHOICE`, `NUMBER`, `YES_NO`, `DATE`, `DROPDOWN`, `FILE_UPLOAD`, `LINEAR_SCALE`, `MULTIPLE_CHOICE_GRID`, `CHECKBOX_GRID`, `TIME`, `GEOPOINT`, `CASCADING_SELECT`, `REPEAT_GROUP`, `BEGIN_GROUP`, `NOTE` |
 | `SessionStatus` | 3 | `ACTIVE`, `PAUSED`, `COMPLETED` |
 | `StudyFundingType` | 2 | `FREE`, `FUNDED` |
 | `StudyStatus` | 4 | `DRAFT`, `ACTIVE`, `PAUSED`, `COMPLETED` |
 | `StudyType` | 4 | `SURVEY`, `OBSERVATIONAL`, `FUNDED`, `FREE_DATA_COLLECTION` |
+| `SubmissionReviewStatus` | 4 | `PENDING`, `APPROVED`, `FLAGGED`, `REJECTED` |
 | `TransactionType` | 7 | `EARN`, `SPEND`, `WITHDRAW`, `REFUND`, `ADJUSTMENT`, `REWARD_CREDIT`, `ADMIN_ADJUSTMENT` |
-| `UserRole` | 4 | `PARTICIPANT`, `RESEARCHER`, `ADMIN`, `DATA_COLLECTOR` |
+| `UserRole` | 7 | `PARTICIPANT`, `RESEARCHER`, `ADMIN`, `DATA_COLLECTOR`, `ENUMERATOR`, `FIELD_SUPERVISOR`, `ANALYST` |
 | `VerificationStatus` | 5 | `UNVERIFIED`, `PENDING`, `VERIFIED`, `REJECTED`, `SUSPENDED` |
 | `VerificationType` | 2 | `RESEARCHER`, `DATA_COLLECTOR` |
 | `WithdrawalStatus` | 5 | `PENDING`, `PROCESSING`, `APPROVED`, `REJECTED`, `COMPLETED` |
 
-### 2.2 Models (80 Models)
+### 2.2 Models (81 Models)
 
 | Model Name | Field Count | Primary Key / Index Summary |
 | :--- | :--- | :--- |
@@ -102,6 +103,7 @@
 | `LedgerJournal` | 7 | `id: String` |
 | `ModerationReport` | 16 | `id: String` |
 | `Notification` | 8 | `id: String` |
+| `NotificationPreferences` | 11 | `id: String` |
 | `OrcidConnection` | 5 | `id: String` |
 | `ParticipantLink` | 7 | `id: String` |
 | `PasswordResetToken` | 6 | `id: String` |
@@ -126,13 +128,13 @@
 | `ProjectOutput` | 15 | `id: String` |
 | `ProjectTask` | 20 | `id: String` |
 | `ProjectZoteroReference` | 15 | `id: String` |
-| `Question` | 20 | `id: String` |
+| `Question` | 26 | `id: String` |
 | `QuestionOption` | 7 | `id: String` |
 | `QuestionRow` | 6 | `id: String` |
 | `QuestionTranslation` | 8 | `id: String` |
 | `ResearchProject` | 39 | `id: String` |
-| `Response` | 15 | `id: String` |
-| `Study` | 63 | `id: String` |
+| `Response` | 22 | `id: String` |
+| `Study` | 65 | `id: String` |
 | `StudyBookmark` | 6 | `id: String` |
 | `StudyComment` | 11 | `id: String` |
 | `StudyDataCollector` | 6 | `id: String` |
@@ -142,7 +144,7 @@
 | `StudyRating` | 8 | `id: String` |
 | `StudyTranslation` | 10 | `id: String` |
 | `TinatCreditTransaction` | 9 | `id: String` |
-| `User` | 94 | `id: String` |
+| `User` | 95 | `id: String` |
 | `Verification` | 13 | `id: String` |
 | `VerifyEtWebhookEvent` | 4 | `id: String` |
 | `Wallet` | 10 | `id: String` |
@@ -152,7 +154,7 @@
 
 ---
 
-## 3. Web Application Page Routes (67 Pages)
+## 3. Web Application Page Routes (71 Pages)
 
 | Page Route | Relative Path |
 | :--- | :--- |
@@ -171,6 +173,7 @@
 | `/admin/incidents` | `app/admin/incidents/page.tsx` |
 | `/admin/logs` | `app/admin/logs/page.tsx` |
 | `/admin/moderation` | `app/admin/moderation/page.tsx` |
+| `/admin/notifications` | `app/admin/notifications/page.tsx` |
 | `/admin/settings` | `app/admin/settings/page.tsx` |
 | `/admin/studies` | `app/admin/studies/page.tsx` |
 | `/admin/studies/[id]` | `app/admin/studies/[id]/page.tsx` |
@@ -184,6 +187,7 @@
 | `/charter` | `app/charter/page.tsx` |
 | `/code-of-conduct` | `app/code-of-conduct/page.tsx` |
 | `/collector/dashboard` | `app/collector/dashboard/page.tsx` |
+| `/collector/notifications` | `app/collector/notifications/page.tsx` |
 | `/collector/studies/[id]/collect` | `app/collector/studies/[id]/collect/page.tsx` |
 | `/dashboard` | `app/dashboard/page.tsx` |
 | `/dpa` | `app/dpa/page.tsx` |
@@ -196,6 +200,7 @@
 | `/login` | `app/login/page.tsx` |
 | `/participant` | `app/participant/page.tsx` |
 | `/participant/history` | `app/participant/history/page.tsx` |
+| `/participant/notifications` | `app/participant/notifications/page.tsx` |
 | `/participant/settings` | `app/participant/settings/page.tsx` |
 | `/participant/studies` | `app/participant/studies/page.tsx` |
 | `/participant/studies/[id]` | `app/participant/studies/[id]/page.tsx` |
@@ -215,6 +220,7 @@
 | `/research-tools/statistical-calculator` | `app/research-tools/statistical-calculator/page.tsx` |
 | `/researcher` | `app/researcher/page.tsx` |
 | `/researcher/literature` | `app/researcher/literature/page.tsx` |
+| `/researcher/notifications` | `app/researcher/notifications/page.tsx` |
 | `/researcher/settings` | `app/researcher/settings/page.tsx` |
 | `/researcher/studies` | `app/researcher/studies/page.tsx` |
 | `/researcher/studies/[id]` | `app/researcher/studies/[id]/page.tsx` |
@@ -226,7 +232,7 @@
 
 ---
 
-## 4. API Route Handlers (159 Handlers)
+## 4. API Route Handlers (165 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -277,6 +283,7 @@
 | `/api/auth/login` | `POST` | `PUBLIC / UNGUARDED` | `app/api/auth/login/route.ts` |
 | `/api/auth/logout` | `POST` | `SESSION_CHECKED` | `app/api/auth/logout/route.ts` |
 | `/api/auth/me` | `GET` | `SESSION_CHECKED` | `app/api/auth/me/route.ts` |
+| `/api/auth/notification-preferences` | `GET` `PATCH` | `SESSION_CHECKED` | `app/api/auth/notification-preferences/route.ts` |
 | `/api/auth/password-reset` | `POST` | `PUBLIC / UNGUARDED` | `app/api/auth/password-reset/route.ts` |
 | `/api/auth/password-reset/confirm` | `POST` | `PUBLIC / UNGUARDED` | `app/api/auth/password-reset/confirm/route.ts` |
 | `/api/auth/payments/chapa/callback` | `GET` | `PUBLIC / UNGUARDED` | `app/api/auth/payments/chapa/callback/route.ts` |
@@ -305,7 +312,9 @@
 | `/api/forms` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/forms/route.ts` |
 | `/api/forms/[id]` | `GET` `PATCH` `DELETE` | `AUTHENTICATED_USER` | `app/api/forms/[id]/route.ts` |
 | `/api/forms/[id]/export` | `GET` | `SESSION_CHECKED` | `app/api/forms/[id]/export/route.ts` |
+| `/api/forms/[id]/export-xlsform` | `GET` | `AUTHENTICATED_USER` | `app/api/forms/[id]/export-xlsform/route.ts` |
 | `/api/forms/[id]/responses` | `GET` | `SESSION_CHECKED` | `app/api/forms/[id]/responses/route.ts` |
+| `/api/forms/import-xlsform` | `POST` | `AUTHENTICATED_USER` | `app/api/forms/import-xlsform/route.ts` |
 | `/api/integrations/google/callback` | `GET` | `AUTHENTICATED_USER` | `app/api/integrations/google/callback/route.ts` |
 | `/api/integrations/google/connect` | `GET` | `AUTHENTICATED_USER` | `app/api/integrations/google/connect/route.ts` |
 | `/api/integrations/google/status` | `GET` | `AUTHENTICATED_USER` | `app/api/integrations/google/status/route.ts` |
@@ -354,6 +363,7 @@
 | `/api/projects/invite/[token]` | `GET` `POST` | `SESSION_CHECKED` | `app/api/projects/invite/[token]/route.ts` |
 | `/api/reports` | `POST` | `SESSION_CHECKED` | `app/api/reports/route.ts` |
 | `/api/research-images` | `POST` | `AUTHENTICATED_USER` | `app/api/research-images/route.ts` |
+| `/api/search` | `GET` | `SESSION_CHECKED` | `app/api/search/route.ts` |
 | `/api/status` | `GET` | `PUBLIC / UNGUARDED` | `app/api/status/route.ts` |
 | `/api/studies` | `GET` `POST` | `[RESEARCHER]` | `app/api/studies/route.ts` |
 | `/api/studies/[id]` | `GET` `PATCH` `DELETE` | `RESEARCHER (OWNER) | ADMIN; DELETE: designated admin` | `app/api/studies/[id]/route.ts` |
@@ -381,6 +391,8 @@
 | `/api/studies/[id]/submit` | `POST` | `[PARTICIPANT]` | `app/api/studies/[id]/submit/route.ts` |
 | `/api/studies/[id]/translations` | `GET` `POST` | `RESEARCHER (OWNER) | ADMIN` | `app/api/studies/[id]/translations/route.ts` |
 | `/api/studies/[id]/withdraw` | `POST` | `AUTHENTICATED_USER` | `app/api/studies/[id]/withdraw/route.ts` |
+| `/api/submissions/[id]/review` | `PATCH` | `AUTHENTICATED_USER` | `app/api/submissions/[id]/review/route.ts` |
+| `/api/submissions/batch` | `POST` | `AUTHENTICATED_USER` | `app/api/submissions/batch/route.ts` |
 | `/api/user/dsr/consent` | `POST` | `AUTHENTICATED_USER` | `app/api/user/dsr/consent/route.ts` |
 | `/api/user/dsr/delete` | `POST` | `AUTHENTICATED_USER` | `app/api/user/dsr/delete/route.ts` |
 | `/api/user/dsr/export` | `GET` | `AUTHENTICATED_USER` | `app/api/user/dsr/export/route.ts` |
