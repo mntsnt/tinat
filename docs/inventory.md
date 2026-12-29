@@ -1,7 +1,7 @@
 # System Inventory & Architecture Index
 
 **Auto-generated via:** `scripts/generate-inventory.ts`<br />
-**Generated At:** 2026-12-29T06:15:33.560Z<br />
+**Generated At:** 2026-12-29T06:49:47.726Z<br />
 **Platform:** Tinat Health Research Ecosystem (Ethiopia)<br />
 **Regulatory Standard:** Ethiopian Personal Data Protection Proclamation No. 1321/2024
 
@@ -234,7 +234,7 @@
 
 ---
 
-## 4. API Route Handlers (165 Handlers)
+## 4. API Route Handlers (166 Handlers)
 
 | Endpoint Path | HTTP Methods | Required Authorization / Role Gate | Source File |
 | :--- | :--- | :--- | :--- |
@@ -316,6 +316,7 @@
 | `/api/forms/[id]/export` | `GET` `POST` | `SESSION_CHECKED` | `app/api/forms/[id]/export/route.ts` |
 | `/api/forms/[id]/export-xlsform` | `GET` | `AUTHENTICATED_USER` | `app/api/forms/[id]/export-xlsform/route.ts` |
 | `/api/forms/[id]/responses` | `GET` | `SESSION_CHECKED` | `app/api/forms/[id]/responses/route.ts` |
+| `/api/forms/ai-generate` | `GET` `POST` | `AUTHENTICATED_USER` | `app/api/forms/ai-generate/route.ts` |
 | `/api/forms/import-xlsform` | `POST` | `AUTHENTICATED_USER` | `app/api/forms/import-xlsform/route.ts` |
 | `/api/integrations/google/callback` | `GET` | `AUTHENTICATED_USER` | `app/api/integrations/google/callback/route.ts` |
 | `/api/integrations/google/connect` | `GET` | `AUTHENTICATED_USER` | `app/api/integrations/google/connect/route.ts` |

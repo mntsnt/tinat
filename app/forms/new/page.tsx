@@ -26,6 +26,7 @@ import { Button, ButtonLink } from "../../components/ui/Button";
 import { useConfirm } from "../../components/ui/ConfirmDialog";
 import { ImageUploadField } from "../../components/ui/ImageUploadField";
 import { DEFAULT_BANNER_ASPECT, type BannerAspectRatio } from "@/lib/studyBanners";
+import { FormAiGeneratorModal } from "../components/FormAiGeneratorModal";
 
 type QuestionTypeOption = {
   type: string;
@@ -297,7 +298,34 @@ export default function NewFormPage() {
           Back to Tinat Forms
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <FormAiGeneratorModal
+            disabled={saving}
+            hasExistingQuestions={questions.some((q) => Boolean(q.text.trim()))}
+            onApply={({ mode, title: aiTitle, description: aiDesc, questions: aiQuestions }) => {
+              const now = Date.now();
+              const mapped: FormQuestion[] = aiQuestions.map((q, idx) => ({
+                id: `q_ai_${now}_${idx}`,
+                text: q.text,
+                type: q.type,
+                required: q.required,
+                options: q.options.length > 0 ? q.options : [""],
+                optionImages: q.options.length > 0 ? q.options.map(() => "") : [""],
+                scaleMin: q.scaleMin,
+                scaleMax: q.scaleMax,
+                scaleMinLabel: q.scaleMinLabel,
+                scaleMaxLabel: q.scaleMaxLabel,
+              }));
+              if (!title.trim() && aiTitle) setTitle(aiTitle);
+              if (!description.trim() && aiDesc) setDescription(aiDesc);
+              setQuestions((prev) =>
+                mode === "append"
+                  ? [...prev.filter((q) => q.text.trim().length > 0), ...mapped]
+                  : mapped
+              );
+              if (mapped[0]) setActiveQuestionId(mapped[0].id);
+            }}
+          />
           <Button
             variant="outline"
             onClick={() => handlePublish(true)}

@@ -7,6 +7,7 @@ import { Button, ButtonLink } from "../../../components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/Card";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
 import { DEFAULT_BANNER_ASPECT, normalizeBannerAspect, type BannerAspectRatio } from "@/lib/studyBanners";
+import { FormAiGeneratorModal } from "../../components/FormAiGeneratorModal";
 
 type EditableQuestion = {
   id: string;
@@ -256,10 +257,39 @@ export default function EditFormPage() {
               </div>
             ))}
           </div>
-          {formStatus === "DRAFT" && responsesCount === 0 && (
-            <Button variant="outline" onClick={addQuestion} disabled={saving} className="gap-2">
-              <Plus className="h-4 w-4" /> Add question
-            </Button>
+          {responsesCount === 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {formStatus === "DRAFT" && (
+                <Button variant="outline" onClick={addQuestion} disabled={saving} className="gap-2">
+                  <Plus className="h-4 w-4" /> Add question
+                </Button>
+              )}
+              <FormAiGeneratorModal
+                disabled={saving}
+                hasExistingQuestions={questions.some((q) => Boolean(q.text.trim()))}
+                onApply={({ mode, title: aiTitle, description: aiDesc, questions: aiQuestions }) => {
+                  const now = Date.now();
+                  const mapped: EditableQuestion[] = aiQuestions.map((q, idx) => ({
+                    id: `new_ai_${now}_${idx}`,
+                    text: q.text,
+                    type: q.type,
+                    required: q.required,
+                    scaleMin: q.scaleMin,
+                    scaleMax: q.scaleMax,
+                    scaleMinLabel: q.scaleMinLabel,
+                    scaleMaxLabel: q.scaleMaxLabel,
+                    options: q.options.map((text) => ({ text })),
+                  }));
+                  if (!title.trim() && aiTitle) setTitle(aiTitle);
+                  if (!description.trim() && aiDesc) setDescription(aiDesc);
+                  setQuestions((prev) =>
+                    mode === "append"
+                      ? [...prev.filter((q) => q.text.trim().length > 0), ...mapped]
+                      : mapped
+                  );
+                }}
+              />
+            </div>
           )}
           <div className="flex flex-wrap gap-2">
             {formStatus === "DRAFT" ? (
