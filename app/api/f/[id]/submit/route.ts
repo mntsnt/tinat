@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { prisma } from "@/lib/prisma";
-import { getOrCreateParticipantLink, getRespondentCode } from "@/lib/identity/linkService";
+import { generateRespondentCode, getOrCreateParticipantLink, getRespondentCode } from "@/lib/identity/linkService";
 import { isTinatFormRecord } from "@/lib/forms/classification";
 import { parseNonNegativeNumber } from "@/lib/nonNegativeNumber";
 
@@ -67,7 +67,7 @@ export async function POST(
 
     const { id } = await props.params;
     const body = await req.json();
-    const { answers, respondentName, submissionKey, formRevision } = body;
+    const { answers, submissionKey, formRevision } = body;
     const responseLanguage = typeof body?.language === "string" ? body.language.slice(0, 10) : "en";
 
     if (!answers || typeof answers !== "object") {
@@ -137,14 +137,13 @@ export async function POST(
       }
     }
 
-    // Determine respondent identity via LinkService
+    // Determine respondent identity without creating synthetic User accounts for guests
     const session = await getSession();
-    let respondentUserId: string;
-    let isGuest = false;
+    const signedInUserId = session?.userId ?? null;
+    const isGuest = !signedInUserId;
 
-    if (session?.userId) {
-      respondentUserId = session.userId;
-      const existingCode = await getRespondentCode({ userId: respondentUserId, studyId: form.id });
+    if (signedInUserId) {
+      const existingCode = await getRespondentCode({ userId: signedInUserId, studyId: form.id });
 
       if (existingCode) {
         const existing = await prisma.response.findUnique({
@@ -178,28 +177,19 @@ export async function POST(
           });
         }
       }
-    } else {
-      isGuest = true;
-      const guestSuffix = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
-      const guestUser = await prisma.user.create({
-        data: {
-          name: respondentName?.trim() || "Guest Respondent",
-          email: `guest_${guestSuffix}@guest.tinat.app`,
-          passwordHash: "GUEST_USER_NO_LOGIN",
-          role: "PARTICIPANT",
-          isVerified: false,
-        },
-      });
-      respondentUserId = guestUser.id;
     }
 
     // Create fresh response using unguessable respondentCode
     const createdResponse = await prisma.$transaction(async (tx) => {
-      const { respondentCode } = await getOrCreateParticipantLink({
-        userId: respondentUserId,
-        studyId: form.id,
-        tx,
-      });
+      const respondentCode = signedInUserId
+        ? (
+            await getOrCreateParticipantLink({
+              userId: signedInUserId,
+              studyId: form.id,
+              tx,
+            })
+          ).respondentCode
+        : generateRespondentCode();
 
       const resp = await tx.response.create({
         data: {

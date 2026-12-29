@@ -46,7 +46,10 @@ export async function getPlatformActivityTimeline(): Promise<PlatformActivityTim
   const [bounds] = await safeRawQuery(
     prisma.$queryRaw<Array<{ uMin: Date | null; sMin: Date | null; rMin: Date | null }>>`
       SELECT
-        (SELECT MIN("createdAt") FROM "User") AS "uMin",
+        (SELECT MIN("createdAt") FROM "User"
+          WHERE "passwordHash" NOT IN ('GUEST_USER_NO_LOGIN', 'NONE')
+            AND "email" NOT LIKE '%@guest.tinat.app'
+            AND NOT ("email" LIKE 'anon-%' AND "email" LIKE '%@tinat.app')) AS "uMin",
         (SELECT MIN("createdAt") FROM "Study") AS "sMin",
         (SELECT MIN("submittedAt") FROM "Response") AS "rMin"
     `,
@@ -91,6 +94,9 @@ export async function getPlatformActivityTimeline(): Promise<PlatformActivityTim
         SELECT TO_CHAR("createdAt" AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS bucket, COUNT(*)::int AS count
         FROM "User"
         WHERE "createdAt" >= ${effectiveStartDayUtc}
+          AND "passwordHash" NOT IN ('GUEST_USER_NO_LOGIN', 'NONE')
+          AND "email" NOT LIKE '%@guest.tinat.app'
+          AND NOT ("email" LIKE 'anon-%' AND "email" LIKE '%@tinat.app')
         GROUP BY 1
       `,
       []
@@ -118,6 +124,9 @@ export async function getPlatformActivityTimeline(): Promise<PlatformActivityTim
         SELECT TO_CHAR(DATE_TRUNC('hour', "createdAt" AT TIME ZONE 'UTC'), 'YYYY-MM-DD"T"HH24:00:00"Z"') AS bucket, COUNT(*)::int AS count
         FROM "User"
         WHERE "createdAt" >= ${hourlyStartUtc}
+          AND "passwordHash" NOT IN ('GUEST_USER_NO_LOGIN', 'NONE')
+          AND "email" NOT LIKE '%@guest.tinat.app'
+          AND NOT ("email" LIKE 'anon-%' AND "email" LIKE '%@tinat.app')
         GROUP BY 1
       `,
       []

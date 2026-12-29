@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import { canDeletePlatformData } from "@/lib/adminDeletionAccess";
 import { PageHeader } from "@/app/components/ui/PageHeader";
 import { PageShell } from "@/app/components/ui/PageShell";
+import { REGISTERED_USER_WHERE } from "@/lib/users/registeredUsers";
 
 export const metadata: Metadata = {
   title: "User Management | Tinat Admin",
@@ -31,6 +32,7 @@ export default async function AdminUsersPage() {
   }
 
   const users = await prisma.user.findMany({
+    where: REGISTERED_USER_WHERE,
     orderBy: { createdAt: "desc" },
     select: {
       id: true,

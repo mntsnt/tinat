@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
-import { getOrCreateParticipantLink } from "@/lib/identity/linkService";
+import { generateRespondentCode } from "@/lib/identity/linkService";
 
 type BatchSubmission = {
   submissionUuid?: unknown;
@@ -93,15 +93,7 @@ export async function POST(request: Request) {
           numberValue: typeof answer.numberValue === "number" && Number.isFinite(answer.numberValue) ? answer.numberValue : null,
         }));
 
-        const anonParticipant = await tx.user.create({
-          data: {
-            name: "Coded Participant",
-            email: `anon-${submissionUuid}@tinat.app`,
-            passwordHash: "NONE",
-            role: "PARTICIPANT",
-          },
-        });
-        const { respondentCode } = await getOrCreateParticipantLink({ userId: anonParticipant.id, studyId, tx });
+        const respondentCode = generateRespondentCode();
         const startedAt = typeof raw.startedAt === "string" ? new Date(raw.startedAt) : null;
         const completedAt = typeof raw.completedAt === "string" ? new Date(raw.completedAt) : null;
         const response = await tx.response.create({

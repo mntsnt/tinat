@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { REGISTERED_USER_WHERE } from "@/lib/users/registeredUsers";
 
 export async function GET(request: Request) {
   const session = await getSession();
@@ -51,6 +52,7 @@ export async function GET(request: Request) {
     user.role === "ADMIN"
       ? prisma.user.findMany({
           where: {
+            ...REGISTERED_USER_WHERE,
             OR: [
               { name: { contains: query, mode: "insensitive" } },
               { email: { contains: query, mode: "insensitive" } },

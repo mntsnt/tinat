@@ -17,6 +17,7 @@ import { getSession } from "../../lib/auth";
 import { prisma } from "../../lib/prisma";
 import { getPlatformActivityTimeline } from "../../lib/admin/activity";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { REGISTERED_USER_WHERE } from "@/lib/users/registeredUsers";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/Card";
 import { AdminCharts } from "./AdminCharts";
 import { PageHeader } from "@/app/components/ui/PageHeader";
@@ -80,9 +81,9 @@ export default async function AdminDashboard() {
         return { status: "offline" as const, latencyMs: null };
       }
     })(),
-    safeQuery(prisma.user.count(), 0),
-    safeQuery(prisma.user.count({ where: { role: "PARTICIPANT" } }), 0),
-    safeQuery(prisma.user.count({ where: { role: "RESEARCHER" } }), 0),
+    safeQuery(prisma.user.count({ where: REGISTERED_USER_WHERE }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, role: "PARTICIPANT" } }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, role: "RESEARCHER" } }), 0),
     safeQuery(prisma.study.count({ where: NON_FORM_STUDY_WHERE }), 0),
     safeQuery(prisma.study.count({ where: { status: "ACTIVE", ...NON_FORM_STUDY_WHERE } }), 0),
     safeQuery(prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }), 0),

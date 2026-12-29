@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/authGuard";
 import { getPlatformActivityTimeline } from "@/lib/admin/activity";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { REGISTERED_USER_WHERE } from "@/lib/users/registeredUsers";
 
 export async function GET(req: Request) {
   try {
@@ -43,10 +44,10 @@ export async function GET(req: Request) {
           return { status: "offline", latencyMs: null };
         }
       })(),
-      prisma.user.count(),
-      prisma.user.count({ where: { role: "PARTICIPANT" } }),
-      prisma.user.count({ where: { role: "RESEARCHER" } }),
-      prisma.user.count({ where: { role: "ADMIN" } }),
+      prisma.user.count({ where: REGISTERED_USER_WHERE }),
+      prisma.user.count({ where: { ...REGISTERED_USER_WHERE, role: "PARTICIPANT" } }),
+      prisma.user.count({ where: { ...REGISTERED_USER_WHERE, role: "RESEARCHER" } }),
+      prisma.user.count({ where: { ...REGISTERED_USER_WHERE, role: "ADMIN" } }),
       prisma.study.count({ where: NON_FORM_STUDY_WHERE }),
       prisma.study.count({ where: { status: "ACTIVE", ...NON_FORM_STUDY_WHERE } }),
       prisma.study.count({ where: { status: "DRAFT", ...NON_FORM_STUDY_WHERE } }),

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/authGuard";
 import { executeBalancedReward } from "@/lib/ledger";
-import { getOrCreateParticipantLink } from "@/lib/identity/linkService";
+import { generateRespondentCode } from "@/lib/identity/linkService";
 import { notifyResearcherStudyProgress } from "@/lib/platformEmailNotifications";
 import { parseNonNegativeNumber } from "@/lib/nonNegativeNumber";
 
@@ -68,16 +68,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
           );
         }
       }
-
-      // Coded participant placeholder per Ethiopian Data Protection Proclamation principles
-      const anonParticipant = await prisma.user.create({
-        data: {
-          name: "Coded Participant",
-          email: `anon-${Date.now()}-${Math.random().toString(36).substring(7)}@tinat.app`,
-          passwordHash: "NONE",
-          role: "PARTICIPANT"
-        }
-      });
 
       if (!answers || answers.length === 0) {
         console.warn(`Potential data-quality issue: Response submitted by collector ${user.id} with 0 answers.`);
@@ -151,11 +141,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             }
           }
 
-          const { respondentCode } = await getOrCreateParticipantLink({
-            userId: anonParticipant.id,
-            studyId: id,
-            tx,
-          });
+          const respondentCode = generateRespondentCode();
 
           const response = await tx.response.create({
             data: {

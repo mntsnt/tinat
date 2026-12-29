@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { NON_FORM_STUDY_WHERE, TINAT_FORM_WHERE } from "@/lib/forms/classification";
+import { REGISTERED_USER_WHERE } from "@/lib/users/registeredUsers";
 
 export interface PlatformIntelligence {
   timestamp: string;
@@ -164,19 +165,20 @@ export async function getPlatformIntelligenceSummary(): Promise<PlatformIntellig
     totalPayoutRecords,
     recentActivityRaw,
   ] = await Promise.all([
-    // User metrics
-    safeQuery(prisma.user.count(), 0),
-    safeQuery(prisma.user.count({ where: { role: "PARTICIPANT" } }), 0),
-    safeQuery(prisma.user.count({ where: { role: "RESEARCHER" } }), 0),
-    safeQuery(prisma.user.count({ where: { role: "DATA_COLLECTOR" } }), 0),
-    safeQuery(prisma.user.count({ where: { role: "ADMIN" } }), 0),
-    safeQuery(prisma.user.count({ where: { isVerified: true } }), 0),
-    safeQuery(prisma.user.count({ where: { faydaVerified: true } }), 0),
-    safeQuery(prisma.user.count({ where: { createdAt: { gte: startOfToday } } }), 0),
-    safeQuery(prisma.user.count({ where: { createdAt: { gte: sevenDaysAgo } } }), 0),
-    safeQuery(prisma.user.count({ where: { createdAt: { gte: thirtyDaysAgo } } }), 0),
+    // User metrics (registered accounts only)
+    safeQuery(prisma.user.count({ where: REGISTERED_USER_WHERE }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, role: "PARTICIPANT" } }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, role: "RESEARCHER" } }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, role: "DATA_COLLECTOR" } }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, role: "ADMIN" } }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, isVerified: true } }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, faydaVerified: true } }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, createdAt: { gte: startOfToday } } }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, createdAt: { gte: sevenDaysAgo } } }), 0),
+    safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, createdAt: { gte: thirtyDaysAgo } } }), 0),
     safeQuery(
       prisma.user.findMany({
+        where: REGISTERED_USER_WHERE,
         orderBy: { createdAt: "desc" },
         take: 5,
         select: {

@@ -28,6 +28,7 @@ import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { HEALTH_CATEGORIES } from "@/lib/healthCategories";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { REGISTERED_USER_WHERE } from "@/lib/users/registeredUsers";
 import { LandingFaq } from "./components/landing/LandingFaq";
 import { ViewDemoButton } from "./components/landing/ViewDemoButton";
 import { LandingProductShowcase } from "./components/landing/LandingProductShowcase";
@@ -70,7 +71,7 @@ export default async function Home() {
 
   try {
     const [users, responses, study] = await Promise.all([
-      prisma.user.count(),
+      prisma.user.count({ where: REGISTERED_USER_WHERE }),
       prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }),
       prisma.study.findFirst({
         where: { status: "ACTIVE", isPrivate: false, ...NON_FORM_STUDY_WHERE },

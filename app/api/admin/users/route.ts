@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/authGuard";
 import type { UserRole } from "@/generated/prisma/client";
+import { REGISTERED_USER_WHERE } from "@/lib/users/registeredUsers";
 
 export async function GET(req: Request) {
   try {
@@ -17,7 +18,7 @@ export async function GET(req: Request) {
     const limit = Math.min(100, Math.max(1, parseInt(searchParams.get("limit") || "20", 10)));
     const skip = (page - 1) * limit;
 
-    const where: any = {};
+    const where: any = { ...REGISTERED_USER_WHERE };
 
     if (roleParam && ["PARTICIPANT", "RESEARCHER", "ADMIN"].includes(roleParam.toUpperCase())) {
       where.role = roleParam.toUpperCase() as UserRole;
