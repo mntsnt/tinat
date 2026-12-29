@@ -566,7 +566,17 @@ export default function ResearcherLiteraturePage() {
     }
   }
 
-  function handleStartStudyWithPaper(paper: ScholarXivPaper) {
+  function handleStartStudyWithPaper(paper: ScholarXivPaper, recommendedQuestions?: unknown[]) {
+    if (Array.isArray(recommendedQuestions) && recommendedQuestions.length > 0) {
+      try {
+        sessionStorage.setItem(
+          "tinat_pending_ai_questions",
+          JSON.stringify(recommendedQuestions)
+        );
+      } catch {
+        // Ignore storage errors and still open study builder with literature context
+      }
+    }
     const params = new URLSearchParams({
       literatureTitle: paper.title,
       literatureArxiv: paper.arxivId,
@@ -2103,11 +2113,20 @@ export default function ResearcherLiteraturePage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleStartStudyWithPaper(insightsPaper)}
+                  onClick={() =>
+                    handleStartStudyWithPaper(
+                      insightsPaper,
+                      insightsData?.recommendedQuestions
+                    )
+                  }
                   className="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 text-xs font-semibold text-white hover:from-emerald-700 hover:to-teal-700 transition shadow-md shadow-emerald-500/15"
                 >
                   <Plus className="h-4 w-4" />
-                  <span>Create Study With This Context</span>
+                  <span>
+                    {insightsData?.recommendedQuestions?.length > 0
+                      ? `Create Study With ${insightsData.recommendedQuestions.length} Questions`
+                      : "Create Study With This Context"}
+                  </span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>

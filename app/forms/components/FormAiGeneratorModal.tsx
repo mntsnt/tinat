@@ -9,8 +9,6 @@ import {
   Loader2,
   X,
   Check,
-  Plus,
-  Replace,
   Wand2,
 } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
@@ -24,6 +22,9 @@ import type {
 interface FormAiGeneratorModalProps {
   disabled?: boolean;
   hasExistingQuestions: boolean;
+  entityLabel?: "form" | "study";
+  buttonLabel?: string;
+  initialLiterature?: FormAiLiteratureItem[];
   onApply: (payload: {
     mode: "replace" | "append";
     title: string;
@@ -49,6 +50,9 @@ const SOURCE_OPTIONS = [
 export function FormAiGeneratorModal({
   disabled = false,
   hasExistingQuestions,
+  entityLabel = "form",
+  buttonLabel = "Generate with AI",
+  initialLiterature,
   onApply,
 }: FormAiGeneratorModalProps) {
   const [open, setOpen] = useState(false);
@@ -59,6 +63,9 @@ export function FormAiGeneratorModal({
   const [questionCount, setQuestionCount] = useState(8);
   const [language, setLanguage] = useState("English");
   const [modelId, setModelId] = useState("gemini");
+  const [insertMode, setInsertMode] = useState<"replace" | "append">(
+    hasExistingQuestions ? "append" : "replace"
+  );
 
   // Literature search & saved papers
   const [litSubTab, setLitSubTab] = useState<"search" | "saved">("search");
@@ -68,13 +75,22 @@ export function FormAiGeneratorModal({
   const [savedPapers, setSavedPapers] = useState<FormAiLiteratureItem[]>([]);
   const [litLoading, setLitLoading] = useState(false);
   const [savedLoaded, setSavedLoaded] = useState(false);
-  const [selectedLiterature, setSelectedLiterature] = useState<FormAiLiteratureItem[]>([]);
+  const [selectedLiterature, setSelectedLiterature] = useState<FormAiLiteratureItem[]>(
+    () => initialLiterature?.slice(0, 6) ?? []
+  );
 
-  // Generation & preview state
+  // Generation state
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [generated, setGenerated] = useState<GeneratedFormPayload | null>(null);
-  const [selectedIndices, setSelectedIndices] = useState<Set<number>>(() => new Set());
+
+  useEffect(() => {
+    if (open) {
+      setInsertMode(hasExistingQuestions ? "append" : "replace");
+      if (initialLiterature && initialLiterature.length > 0 && selectedLiterature.length === 0) {
+        setSelectedLiterature(initialLiterature.slice(0, 6));
+      }
+    }
+  }, [open, hasExistingQuestions, initialLiterature, selectedLiterature.length]);
 
   useEffect(() => {
     if (!open) return;
@@ -149,7 +165,7 @@ export function FormAiGeneratorModal({
   async function handleGenerate() {
     setError(null);
     if (tab === "prompt" && prompt.trim().length < 5) {
-      setError("Describe your form idea in at least 5 characters.");
+      setError(`Describe your ${entityLabel} idea in at least 5 characters.`);
       return;
     }
     if (tab === "literature" && selectedLiterature.length === 0) {
@@ -171,33 +187,28 @@ export function FormAiGeneratorModal({
           modelId,
         }),
       });
-      const data = await res.json();
+      const data = (await res.json()) as Partial<GeneratedFormPayload> & { error?: string };
       if (!res.ok) throw new Error(data.error || "Failed to generate questions.");
-      setGenerated(data);
-      setSelectedIndices(
-        new Set((data.questions || []).map((_: unknown, idx: number) => idx))
-      );
+
+      const questions = Array.isArray(data.questions) ? data.questions : [];
+      if (questions.length === 0) {
+        throw new Error("AI did not return any usable questions. Try rephrasing your prompt.");
+      }
+
+      // Immediately insert real, editable questions directly into the builder space
+      onApply({
+        mode: hasExistingQuestions ? insertMode : "replace",
+        title: typeof data.title === "string" ? data.title : "",
+        description: typeof data.description === "string" ? data.description : "",
+        questions,
+      });
+      setPrompt("");
+      setOpen(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : "AI generation failed.");
     } finally {
       setGenerating(false);
     }
-  }
-
-  function handleApplyQuestions(mode: "replace" | "append") {
-    if (!generated) return;
-    const chosen = generated.questions.filter((_, idx) => selectedIndices.has(idx));
-    if (chosen.length === 0) {
-      setError("Select at least one generated question to insert.");
-      return;
-    }
-    onApply({
-      mode,
-      title: generated.title,
-      description: generated.description,
-      questions: chosen,
-    });
-    setOpen(false);
   }
 
   const displayedLiterature = litSubTab === "saved" ? savedPapers : litResults;
@@ -213,7 +224,7 @@ export function FormAiGeneratorModal({
         className="gap-1.5 text-xs border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
       >
         <Sparkles className="h-3.5 w-3.5" />
-        <span>Generate with AI</span>
+        <span>{buttonLabel}</span>
       </Button>
 
       {open &&
@@ -236,10 +247,10 @@ export function FormAiGeneratorModal({
                   <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                   <div>
                     <h2 id="form-ai-gen-title" className="text-sm font-semibold text-foreground">
-                      AI Form Question Generator
+                      {entityLabel === "study" ? "AI Study Question Generator" : "AI Form Question Generator"}
                     </h2>
                     <p className="text-[11px] text-muted-foreground">
-                      Draft structured questions from an idea prompt or selected literature, then edit freely.
+                      Generated questions are inserted directly into your {entityLabel} so you can edit, reorder, or delete any item.
                     </p>
                   </div>
                 </div>
@@ -261,8 +272,8 @@ export function FormAiGeneratorModal({
                   </div>
                 )}
 
-                {!generated ? (
-                  <>
+                {/* Generation form (auto-inserts directly into builder) */}
+                <>
                     {/* Mode Tabs */}
                     <div className="flex items-center gap-2 border-b border-border pb-2.5">
                       <button
@@ -309,7 +320,7 @@ export function FormAiGeneratorModal({
                             htmlFor="form-ai-prompt"
                             className="mb-1.5 block text-xs font-semibold text-foreground"
                           >
-                            What should this form collect?
+                            What should this {entityLabel} collect?
                           </label>
                           <textarea
                             id="form-ai-prompt"
@@ -569,101 +580,39 @@ export function FormAiGeneratorModal({
                         </select>
                       </label>
                     </div>
-                  </>
-                ) : (
-                  /* Generated Preview Step */
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-start justify-between gap-3 rounded-md border border-emerald-500/25 bg-emerald-500/5 p-3.5">
-                      <div className="space-y-1 min-w-0 flex-1">
-                        <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                          Generated Draft ({selectedIndices.size} / {generated.questions.length} selected)
-                        </div>
-                        <div className="text-sm font-bold text-foreground">{generated.title}</div>
-                        {generated.description && (
-                          <div className="text-xs text-muted-foreground">
-                            {generated.description}
-                          </div>
-                        )}
-                      </div>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="text-xs shrink-0"
-                        onClick={() => setGenerated(null)}
-                      >
-                        Back &amp; Edit Prompt
-                      </Button>
-                    </div>
 
-                    <div className="space-y-2">
-                      {generated.questions.map((q, idx) => {
-                        const checked = selectedIndices.has(idx);
-                        return (
-                          <div
-                            key={`${idx}-${q.text}`}
-                            onClick={() => {
-                              setSelectedIndices((prev) => {
-                                const next = new Set(prev);
-                                if (next.has(idx)) next.delete(idx);
-                                else next.add(idx);
-                                return next;
-                              });
-                            }}
-                            className={`cursor-pointer rounded-md border p-3 transition-colors ${
-                              checked
-                                ? "border-emerald-500/40 bg-emerald-500/5"
-                                : "border-border bg-background opacity-60"
+                    {hasExistingQuestions && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted/20 px-3 py-2 text-xs">
+                        <span className="text-muted-foreground">
+                          When questions are created:
+                        </span>
+                        <div className="flex items-center gap-1 rounded-md border border-border bg-background p-0.5">
+                          <button
+                            type="button"
+                            onClick={() => setInsertMode("append")}
+                            className={`rounded-sm px-2.5 py-1 font-medium transition-colors ${
+                              insertMode === "append"
+                                ? "bg-emerald-600 text-white"
+                                : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
-                            <div className="flex items-start gap-2.5">
-                              <input
-                                type="checkbox"
-                                checked={checked}
-                                onChange={() => {}}
-                                className="mt-0.5 h-4 w-4 rounded border-input text-emerald-600"
-                              />
-                              <div className="min-w-0 flex-1 space-y-1">
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="text-xs font-bold text-muted-foreground">
-                                    Q{idx + 1}
-                                  </span>
-                                  <Badge variant="outline" className="font-mono text-[10px]">
-                                    {q.type.replace(/_/g, " ")}
-                                  </Badge>
-                                  {q.required && (
-                                    <Badge variant="secondary" className="text-[10px]">
-                                      Required
-                                    </Badge>
-                                  )}
-                                </div>
-                                <div className="text-sm font-medium text-foreground">{q.text}</div>
-                                {q.options.length > 0 && (
-                                  <div className="flex flex-wrap gap-1.5 pt-1">
-                                    {q.options.map((opt, optIdx) => (
-                                      <span
-                                        key={optIdx}
-                                        className="rounded-sm border border-border bg-background px-2 py-0.5 text-[11px] text-muted-foreground"
-                                      >
-                                        {opt}
-                                      </span>
-                                    ))}
-                                  </div>
-                                )}
-                                {q.type === "LINEAR_SCALE" && (
-                                  <div className="text-[11px] text-muted-foreground pt-0.5">
-                                    Scale {q.scaleMin ?? 1} ({q.scaleMinLabel || "Low"}) to{" "}
-                                    {q.scaleMax ?? 5} ({q.scaleMaxLabel || "High"})
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
+                            Add below existing
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setInsertMode("replace")}
+                            className={`rounded-sm px-2.5 py-1 font-medium transition-colors ${
+                              insertMode === "replace"
+                                ? "bg-emerald-600 text-white"
+                                : "text-muted-foreground hover:text-foreground"
+                            }`}
+                          >
+                            Replace existing
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                </>
               </div>
 
               {/* Footer */}
@@ -673,58 +622,31 @@ export function FormAiGeneratorModal({
                   variant="outline"
                   size="sm"
                   onClick={() => setOpen(false)}
+                  disabled={generating}
                   className="text-xs"
                 >
                   Cancel
                 </Button>
 
-                {!generated ? (
-                  <Button
-                    type="button"
-                    size="sm"
-                    disabled={generating}
-                    onClick={handleGenerate}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs gap-1.5"
-                  >
-                    {generating ? (
-                      <>
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        <span>Generating questions...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles className="h-3.5 w-3.5" />
-                        <span>Generate {questionCount} Questions</span>
-                      </>
-                    )}
-                  </Button>
-                ) : (
-                  <div className="flex flex-wrap items-center gap-2">
-                    {hasExistingQuestions && (
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleApplyQuestions("append")}
-                        className="text-xs gap-1.5"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                        <span>Append Selected ({selectedIndices.size})</span>
-                      </Button>
-                    )}
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => handleApplyQuestions("replace")}
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs gap-1.5"
-                    >
-                      <Replace className="h-3.5 w-3.5" />
-                      <span>
-                        {hasExistingQuestions ? "Replace & Use Questions" : "Insert Questions"}
-                      </span>
-                    </Button>
-                  </div>
-                )}
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={generating}
+                  onClick={handleGenerate}
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs gap-1.5"
+                >
+                  {generating ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <span>Creating &amp; inserting questions...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-3.5 w-3.5" />
+                      <span>Generate &amp; Insert {questionCount} Questions</span>
+                    </>
+                  )}
+                </Button>
               </div>
             </div>
           </div>,

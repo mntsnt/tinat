@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/Card";
@@ -68,6 +68,7 @@ import {
   type VariableOperationalization,
 } from "@/lib/operationalization";
 import type { RecodeRule } from "../[id]/studyAnalysisHelpers";
+import { FormAiGeneratorModal } from "../../../forms/components/FormAiGeneratorModal";
 
 type Question = {
   text: string;
@@ -167,6 +168,8 @@ function CreateStudyForm() {
   const [questions, setQuestions] = useState<Question[]>([
     { text: "", type: "SHORT_TEXT", required: true, options: [] },
   ]);
+  const [aiInsertedNotice, setAiInsertedNotice] = useState<string | null>(null);
+  const questionsSectionRef = useRef<HTMLDivElement | null>(null);
 
   // Platform-determined participant TC reward (calculated from duration and question depth)
   const rewardCredits = calculateStudyRewardCredits(estimatedMinutes, questions.length);
@@ -231,6 +234,55 @@ function CreateStudyForm() {
       .then((data) => setFaydaVerified(Boolean(data.faydaVerified)))
       .catch(() => {});
   }, []);
+
+  // Automatically import any AI-generated questions passed from Literature Review
+  useEffect(() => {
+    if (draftId) return;
+    try {
+      const raw = sessionStorage.getItem("tinat_pending_ai_questions");
+      if (!raw) return;
+      sessionStorage.removeItem("tinat_pending_ai_questions");
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed) || parsed.length === 0) return;
+
+      const mapped: Question[] = parsed
+        .filter((q): q is Record<string, unknown> => typeof q === "object" && q !== null && typeof q.text === "string" && q.text.trim().length > 0)
+        .map((q) => {
+          const rawType = typeof q.type === "string" ? q.type : "SHORT_TEXT";
+          const options = Array.isArray(q.options)
+            ? q.options.filter((o): o is string => typeof o === "string" && o.trim().length > 0)
+            : [];
+          return {
+            text: String(q.text).trim(),
+            type: rawType,
+            required: typeof q.required === "boolean" ? q.required : true,
+            options:
+              rawType === "YES_NO"
+                ? options.length > 0
+                  ? options
+                  : ["Yes", "No"]
+                : options,
+            ...(rawType === "LINEAR_SCALE"
+              ? {
+                  scaleMin: typeof q.scaleMin === "number" ? q.scaleMin : 1,
+                  scaleMax: typeof q.scaleMax === "number" ? q.scaleMax : 5,
+                  scaleMinLabel: typeof q.scaleMinLabel === "string" ? q.scaleMinLabel : "Low",
+                  scaleMaxLabel: typeof q.scaleMaxLabel === "string" ? q.scaleMaxLabel : "High",
+                }
+              : {}),
+          };
+        });
+
+      if (mapped.length > 0) {
+        setQuestions(mapped);
+        setAiInsertedNotice(
+          `Inserted ${mapped.length} AI-generated questions from your selected paper. Edit, reorder, or delete any question below.`
+        );
+      }
+    } catch {
+      // Ignore malformed sessionStorage payload
+    }
+  }, [draftId]);
 
   useEffect(() => {
     if (!draftId) return;
@@ -1653,16 +1705,84 @@ function CreateStudyForm() {
         </details>
 
         {/* Questions Section */}
-        <div>
-          <div className="mb-4 flex items-center justify-between">
+        <div ref={questionsSectionRef}>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-xl font-bold tracking-tight text-foreground">Questions & Questionnaire</h2>
-              <p className="text-sm text-muted-foreground">Add survey questions, rating scales, or checklists.</p>
+              <p className="text-sm text-muted-foreground">Add survey questions, rating scales, or checklists — or generate editable questions with AI.</p>
             </div>
-            <Button variant="outline" size="sm" onClick={addQuestion}>
-              + Add Question
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <FormAiGeneratorModal
+                disabled={loading}
+                entityLabel="study"
+                hasExistingQuestions={questions.some((q) => Boolean(q.text.trim()))}
+                initialLiterature={
+                  attachedLiterature
+                    ? [
+                        {
+                          id: getLiteratureIdentifier(attachedLiterature.arxivId),
+                          title: attachedLiterature.title,
+                          abstract: attachedLiterature.abstract || null,
+                          authorsOrSponsor: attachedLiterature.authors || null,
+                          source: attachedLiterature.source,
+                          url: attachedLiterature.paperUrl || null,
+                        },
+                      ]
+                    : undefined
+                }
+                onApply={({ mode, title: aiTitle, description: aiDesc, questions: aiQuestions }) => {
+                  const mapped: Question[] = aiQuestions.map((q) => ({
+                    text: q.text,
+                    type: q.type,
+                    required: q.required,
+                    options:
+                      q.type === "YES_NO"
+                        ? q.options.length > 0
+                          ? q.options
+                          : ["Yes", "No"]
+                        : q.options,
+                    ...(q.type === "LINEAR_SCALE"
+                      ? {
+                          scaleMin: q.scaleMin ?? 1,
+                          scaleMax: q.scaleMax ?? 5,
+                          scaleMinLabel: q.scaleMinLabel || "Strongly Disagree",
+                          scaleMaxLabel: q.scaleMaxLabel || "Strongly Agree",
+                        }
+                      : {}),
+                  }));
+                  if (!title.trim() && aiTitle) setTitle(aiTitle);
+                  if (!description.trim() && aiDesc) setDescription(aiDesc);
+                  setQuestions((prev) =>
+                    mode === "append"
+                      ? [...prev.filter((q) => q.text.trim().length > 0), ...mapped]
+                      : mapped
+                  );
+                  setAiInsertedNotice(
+                    `Inserted ${mapped.length} AI-generated questions into your study. Edit any question, type, or option directly below.`
+                  );
+                  setTimeout(() => {
+                    questionsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }, 60);
+                }}
+              />
+              <Button variant="outline" size="sm" onClick={addQuestion}>
+                + Add Question
+              </Button>
+            </div>
           </div>
+
+          {aiInsertedNotice && (
+            <div className="mb-4 flex items-center justify-between gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-800 dark:text-emerald-200">
+              <span>{aiInsertedNotice}</span>
+              <button
+                type="button"
+                onClick={() => setAiInsertedNotice(null)}
+                className="text-emerald-700 hover:underline dark:text-emerald-300 shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
 
           <div className="space-y-4">
             {questions.map((q, idx) => (
