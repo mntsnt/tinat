@@ -153,7 +153,7 @@ export default async function ParticipantDashboard() {
                     </span>
                   </div>
                   {study.category && (
-                    <span className="mb-1 w-fit rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                    <span className="mb-1 w-fit rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
                       {study.category}
                     </span>
                   )}

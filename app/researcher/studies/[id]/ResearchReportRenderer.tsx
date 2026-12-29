@@ -796,7 +796,7 @@ function ReportTableCard({
           <span className="text-xs font-semibold text-foreground">
             {block.title || "Data Table"}
           </span>
-          <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+          <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
             {block.rows.length} {block.rows.length === 1 ? "row" : "rows"}
           </span>
         </div>

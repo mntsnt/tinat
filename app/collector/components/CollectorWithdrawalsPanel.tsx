@@ -345,15 +345,15 @@ export function CollectorWithdrawalsPanel({ onUpdated }: { onUpdated?: () => voi
                     <span className="text-muted-foreground">&rarr;</span>
                     <span className="font-mono text-muted-foreground">{req.telebirrNumber}</span>
                     {req.status === "PAID" ? (
-                      <Badge variant="success" className="gap-1 text-[10px]">
+                      <Badge variant="success" className="gap-1 text-[11px]">
                         <CheckCircle2 className="h-3 w-3" /> Paid
                       </Badge>
                     ) : req.status === "REJECTED" ? (
-                      <Badge variant="danger" className="gap-1 text-[10px]">
+                      <Badge variant="danger" className="gap-1 text-[11px]">
                         <XCircle className="h-3 w-3" /> Rejected
                       </Badge>
                     ) : (
-                      <Badge variant="warning" className="gap-1 text-[10px]">
+                      <Badge variant="warning" className="gap-1 text-[11px]">
                         <Clock3 className="h-3 w-3" /> Pending Admin
                       </Badge>
                     )}

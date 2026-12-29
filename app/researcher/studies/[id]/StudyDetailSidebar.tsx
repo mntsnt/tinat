@@ -250,7 +250,7 @@ export function StudyDetailSidebar({
           {!collapsed && item.badge !== null && (
             <span
               className={cn(
-                "shrink-0 rounded-sm px-1.5 py-0.5 text-[10px] font-bold leading-none",
+                "shrink-0 rounded-sm px-1.5 py-0.5 text-[11px] font-bold leading-none",
                 isActive
                   ? "bg-emerald-600 text-white dark:bg-emerald-500"
                   : "bg-muted text-muted-foreground"
@@ -261,7 +261,7 @@ export function StudyDetailSidebar({
           )}
 
           {collapsed && item.badge !== null && (
-            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[9px] font-bold text-white">
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[11px] font-bold text-white">
               {item.badge}
             </span>
           )}
@@ -272,7 +272,7 @@ export function StudyDetailSidebar({
     return (
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3">
         {!collapsed && (
-          <p className="px-2 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80">
+          <p className="px-2 pb-1.5 pt-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80">
             Study Sections
           </p>
         )}
@@ -365,7 +365,7 @@ export function StudyDetailSidebar({
             collapsed ? "justify-center" : "gap-2.5"
           )}
         >
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-700 text-[10px] font-bold text-white dark:bg-emerald-600">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-700 text-[11px] font-bold text-white dark:bg-emerald-600">
             {avatarUrl ? (
               <Image
                 src={avatarUrl}
@@ -468,12 +468,12 @@ export function StudyDetailSidebar({
         {!isCollapsed && (
           <div className="mx-3 mt-2.5 rounded-xl border border-border/60 p-3 bg-muted/20">
             <div className="flex items-center justify-between gap-1 mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">
                 {category || "Health Study"}
               </span>
               <span
                 className={cn(
-                  "rounded-sm px-1.5 py-0.2 text-[10px] font-bold uppercase",
+                  "rounded-sm px-1.5 py-0.5 text-[11px] font-bold uppercase",
                   studyStatus === "ACTIVE"
                     ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                     : studyStatus === "COMPLETED"
@@ -506,7 +506,7 @@ export function StudyDetailSidebar({
         <div className="flex items-center gap-1.5 shrink-0">
           <span
             className={cn(
-              "rounded-sm px-2 py-0.5 text-[10px] font-bold uppercase",
+              "rounded-sm px-2 py-0.5 text-[11px] font-bold uppercase",
               studyStatus === "ACTIVE"
                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                 : studyStatus === "COMPLETED"
@@ -554,7 +554,7 @@ export function StudyDetailSidebar({
             </div>
 
             <div className="border-b border-border/60 p-3 bg-muted/20">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                 {category || "Health Study"}
               </span>
               <p className="text-xs font-bold text-foreground mt-0.5 line-clamp-2">{studyTitle}</p>

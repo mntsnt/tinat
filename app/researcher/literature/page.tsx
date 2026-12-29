@@ -703,7 +703,7 @@ export default function ResearcherLiteraturePage() {
                       <span>{tab.label}</span>
                       {source === "all" && hasSearched && statusInfo && (
                         <span
-                          className={`rounded-sm px-1.5 py-0.2 text-[10px] font-bold ${
+                          className={`rounded-sm px-1.5 py-0.5 text-[11px] font-bold ${
                             isActive
                               ? "bg-white/20 text-white"
                               : statusInfo.ok
@@ -1573,7 +1573,7 @@ export default function ResearcherLiteraturePage() {
                       <h3 className="text-base sm:text-lg font-bold text-foreground">
                         AI Study Design Insights
                       </h3>
-                      <span className="inline-flex items-center gap-1 rounded-sm bg-purple-500/10 px-2 py-0.5 text-[10px] font-semibold text-purple-700 dark:text-purple-300 border border-purple-500/20">
+                      <span className="inline-flex items-center gap-1 rounded-sm bg-purple-500/10 px-2 py-0.5 text-[11px] font-semibold text-purple-700 dark:text-purple-300 border border-purple-500/20">
                         Tinat AI
                       </span>
                     </div>
@@ -1659,7 +1659,7 @@ export default function ResearcherLiteraturePage() {
                   <span>Survey Questions</span>
                   {insightsData.recommendedQuestions?.length > 0 && (
                     <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-sm font-bold ${
+                      className={`text-[11px] px-1.5 py-0.5 rounded-sm font-bold ${
                         activeInsightsTab === "questions"
                           ? "bg-white/20 text-white"
                           : "bg-muted text-muted-foreground"
@@ -1823,7 +1823,7 @@ export default function ResearcherLiteraturePage() {
                                     <span className="inline-flex items-center justify-center h-6 w-6 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 font-bold text-xs">
                                       {i + 1}
                                     </span>
-                                    <span className="inline-flex items-center rounded-lg bg-muted px-2.5 py-0.5 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                                    <span className="inline-flex items-center rounded-lg bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                                       {q.type === "LINEAR_SCALE"
                                         ? "5-Point Likert Scale"
                                         : q.type === "MULTIPLE_CHOICE"
@@ -1867,7 +1867,7 @@ export default function ResearcherLiteraturePage() {
 
                                 {/* Visual Preview of Question Controls */}
                                 <div className="rounded-md border border-border/70 bg-muted/20 p-3 pt-2.5">
-                                  <p className="text-[10px] uppercase tracking-wider font-bold text-muted-foreground mb-2">
+                                  <p className="text-[11px] uppercase tracking-wider font-bold text-muted-foreground mb-2">
                                     Question Preview:
                                   </p>
 

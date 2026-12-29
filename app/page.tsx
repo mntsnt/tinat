@@ -189,10 +189,10 @@ export default async function Home() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
                     <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white pointer-events-none">
-                      <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-xs px-2.5 py-0.5 rounded shadow-2xs">
+                      <span className="text-[11px] sm:text-[11px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-xs px-2.5 py-0.5 rounded shadow-2xs">
                         {featuredStudy?.category || "Medical Research"}
                       </span>
-                      <span className="text-[10px] sm:text-[11px] font-medium bg-black/50 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
+                      <span className="text-[11px] sm:text-[11px] font-medium bg-black/50 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
                         Verified Health Science
                       </span>
                     </div>
@@ -223,7 +223,7 @@ export default async function Home() {
                           <p className="text-xl font-bold text-foreground">
                             {featuredStudy._count.responses}
                           </p>
-                          <p className="text-[10px] text-muted-foreground uppercase tracking-wider mt-0.5">
+                          <p className="text-[11px] text-muted-foreground uppercase tracking-wider mt-0.5">
                             Responses
                           </p>
                         </div>
@@ -231,7 +231,7 @@ export default async function Home() {
                           <p className="text-xl font-bold text-foreground">
                             {featuredStudy._count.questions}
                           </p>
-                          <p className="text-[10px] text-muted-foreground uppercase tracking-wider mt-0.5">
+                          <p className="text-[11px] text-muted-foreground uppercase tracking-wider mt-0.5">
                             Questions
                           </p>
                         </div>
@@ -239,7 +239,7 @@ export default async function Home() {
                           <p className="text-xl font-bold text-foreground">
                             ~{featuredStudy.estimatedMinutes || 5} min
                           </p>
-                          <p className="text-[10px] text-muted-foreground uppercase tracking-wider mt-0.5">
+                          <p className="text-[11px] text-muted-foreground uppercase tracking-wider mt-0.5">
                             Est. Time
                           </p>
                         </div>

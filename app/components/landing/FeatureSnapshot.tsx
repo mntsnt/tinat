@@ -217,7 +217,7 @@ export function FeatureSnapshot() {
                         <Icon className="w-5 h-5" />
                       )}
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-sm bg-muted text-muted-foreground">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-sm bg-muted text-muted-foreground">
                       {feat.badge}
                     </span>
                   </div>

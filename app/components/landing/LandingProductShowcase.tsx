@@ -117,9 +117,9 @@ const WORKSPACE_LINKS: Array<{ id: FeatureId; label: string; icon: typeof Micros
 function MetricCard({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
     <div className="min-w-0 rounded-lg border border-border bg-background p-3 sm:p-4">
-      <p className="text-[10px] font-medium leading-tight text-muted-foreground sm:text-[11px]">{label}</p>
+      <p className="text-[11px] font-medium leading-tight text-muted-foreground sm:text-[11px]">{label}</p>
       <p className="mt-1 whitespace-nowrap text-lg font-semibold tracking-tight text-foreground sm:text-2xl">{value}</p>
-      <p className="mt-1 text-[9px] leading-snug text-muted-foreground sm:text-[10px]">{detail}</p>
+      <p className="mt-1 text-[11px] leading-snug text-muted-foreground sm:text-[11px]">{detail}</p>
     </div>
   );
 }
@@ -147,14 +147,14 @@ function StudiesPanel() {
           <div key={study.title} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3.5">
             <div className="min-w-0">
               <p className="truncate text-xs font-semibold text-foreground sm:text-sm">{study.title}</p>
-              <p className="mt-1 text-[10px] text-muted-foreground">{study.category} <span aria-hidden="true">·</span> Active</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">{study.category} <span aria-hidden="true">·</span> Active</p>
               <div className="mt-2 h-1.5 w-full max-w-64 overflow-hidden rounded-full bg-muted">
                 <div className="h-full rounded-full bg-foreground/70" style={{ width: study.progress }} />
               </div>
             </div>
             <div className="text-right">
               <p className="text-xs font-semibold text-foreground">{study.responses}<span className="font-normal text-muted-foreground"> / {study.target}</span></p>
-              <p className="mt-1 text-[10px] text-muted-foreground">responses</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">responses</p>
             </div>
           </div>
         ))}
@@ -182,13 +182,13 @@ function AnalysisPanel() {
             <h4 className="text-sm font-semibold text-foreground">Response trend</h4>
             <p className="mt-1 text-[11px] text-muted-foreground">Community health survey · last 7 weeks</p>
           </div>
-          <span className="rounded-md border border-border px-2 py-1 text-[10px] text-muted-foreground">Weekly</span>
+          <span className="rounded-md border border-border px-2 py-1 text-[11px] text-muted-foreground">Weekly</span>
         </div>
         <div role="img" aria-label="Bar chart showing responses increasing over seven weeks" className="mt-5 flex h-32 items-end justify-between gap-2 border-b border-border px-1">
           {bars.map((bar, index) => (
             <div key={bar.label} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
               <div className={`w-full max-w-8 rounded-t-sm ${index === 5 ? "bg-foreground/80" : "bg-muted-foreground/25"}`} style={{ height: bar.height }} />
-              <span className="whitespace-nowrap text-[9px] text-muted-foreground">{bar.label}</span>
+              <span className="whitespace-nowrap text-[11px] text-muted-foreground">{bar.label}</span>
             </div>
           ))}
         </div>
@@ -203,7 +203,7 @@ function AnalysisPanel() {
             ["Amhara", "23%", "w-[23%]"],
           ].map(([label, value, width]) => (
             <div key={label}>
-              <div className="mb-1 flex justify-between text-[10px]">
+              <div className="mb-1 flex justify-between text-[11px]">
                 <span className="text-muted-foreground">{label}</span>
                 <span className="font-medium text-foreground">{value}</span>
               </div>
@@ -231,13 +231,13 @@ function ProjectsPanel() {
         <div key={column.title} className="rounded-lg border border-border bg-background p-3">
           <div className="mb-3 flex items-center justify-between">
             <h4 className="text-xs font-semibold text-foreground">{column.title}</h4>
-            <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">{column.count}</span>
+            <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">{column.count}</span>
           </div>
           <div className="space-y-2">
             {column.tasks.map((task) => (
               <div key={task} className="rounded-md border border-border bg-card p-3">
                 <p className="text-[11px] font-medium leading-relaxed text-foreground">{task}</p>
-                <div className="mt-3 flex items-center justify-between text-[10px] text-muted-foreground">
+                <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
                   <span className="inline-flex items-center gap-1"><CalendarDays className="h-3 w-3" /> Jun 28</span>
                   <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-muted font-semibold">ML</span>
                 </div>
@@ -271,11 +271,11 @@ function FieldPanel() {
             </div>
             <div className="flex items-center gap-5">
               <div>
-                <p className="text-[10px] text-muted-foreground">Interviews</p>
+                <p className="text-[11px] text-muted-foreground">Interviews</p>
                 <p className="mt-1 text-xs font-semibold text-foreground">{assignment.collected}</p>
               </div>
               <div>
-                <p className="text-[10px] text-muted-foreground">Compensation</p>
+                <p className="text-[11px] text-muted-foreground">Compensation</p>
                 <p className="mt-1 text-xs font-semibold text-foreground">{assignment.rate}</p>
               </div>
             </div>
@@ -299,7 +299,7 @@ function AskPanel() {
           <h4 className="text-sm font-semibold text-foreground">Recent questions</h4>
           <p className="mt-0.5 text-[11px] text-muted-foreground">Your public research Q&amp;A inbox</p>
         </div>
-        <span className="rounded-md border border-border px-2 py-1 text-[10px] text-muted-foreground">2 new</span>
+        <span className="rounded-md border border-border px-2 py-1 text-[11px] text-muted-foreground">2 new</span>
       </div>
       <div className="divide-y divide-border">
         {questions.map((item) => (
@@ -309,9 +309,9 @@ function AskPanel() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium leading-relaxed text-foreground">{item.question}</p>
-              <p className="mt-1.5 text-[10px] text-muted-foreground">From {item.from}</p>
+              <p className="mt-1.5 text-[11px] text-muted-foreground">From {item.from}</p>
             </div>
-            <span className="hidden shrink-0 rounded-md bg-muted px-2 py-1 text-[10px] text-muted-foreground sm:block">{item.status}</span>
+            <span className="hidden shrink-0 rounded-md bg-muted px-2 py-1 text-[11px] text-muted-foreground sm:block">{item.status}</span>
           </div>
         ))}
       </div>
@@ -333,7 +333,7 @@ function FormsPanel() {
           <h4 className="text-sm font-semibold text-foreground">Community feedback form</h4>
           <p className="mt-0.5 text-[11px] text-muted-foreground">Standalone form · responses stay separate from studies</p>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-[10px] text-muted-foreground"><CircleDot className="h-3 w-3" /> Collecting</span>
+        <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground"><CircleDot className="h-3 w-3" /> Collecting</span>
       </div>
       <div className="divide-y divide-border">
         {responses.map((response, index) => (
@@ -344,10 +344,10 @@ function FormsPanel() {
               </div>
               <div className="min-w-0">
                 <p className="truncate text-xs font-medium text-foreground">{response.label}</p>
-                <p className="mt-1 text-[10px] text-muted-foreground">{response.time}</p>
+                <p className="mt-1 text-[11px] text-muted-foreground">{response.time}</p>
               </div>
             </div>
-            <span className="shrink-0 text-[10px] text-muted-foreground">{response.status}</span>
+            <span className="shrink-0 text-[11px] text-muted-foreground">{response.status}</span>
           </div>
         ))}
       </div>
@@ -416,7 +416,7 @@ export function LandingProductShowcase() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setActiveFeature(feature.id)}
-                    className={`inline-flex shrink-0 items-center gap-1.5 px-2.5 py-2 text-[10px] font-medium transition-colors sm:px-3 sm:text-xs ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 px-2.5 py-2 text-[11px] font-medium transition-colors sm:px-3 sm:text-xs ${
                       selected ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
@@ -426,7 +426,7 @@ export function LandingProductShowcase() {
                 );
               })}
             </nav>
-            <span className="hidden shrink-0 rounded-md border border-border bg-background px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wide text-muted-foreground sm:block sm:text-[10px]">
+            <span className="hidden shrink-0 rounded-md border border-border bg-background px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:block sm:text-[11px]">
               Sample workspace
             </span>
           </div>
@@ -439,10 +439,10 @@ export function LandingProductShowcase() {
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-[11px] font-semibold text-foreground">Research workspace</p>
-                  <p className="text-[10px] text-muted-foreground">Ethiopia · Demo</p>
+                  <p className="text-[11px] text-muted-foreground">Ethiopia · Demo</p>
                 </div>
               </div>
-              <p className="mb-2 px-2 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">Workspace</p>
+              <p className="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Workspace</p>
               <nav aria-label="Sample workspace features" className="space-y-1">
                 {WORKSPACE_LINKS.map((item) => {
                   const Icon = item.icon;
@@ -465,10 +465,10 @@ export function LandingProductShowcase() {
               </nav>
               <div className="mt-auto border-t border-border pt-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background">HB</div>
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-[11px] font-semibold text-background">HB</div>
                   <div className="min-w-0">
                     <p className="truncate text-[11px] font-semibold text-foreground">Hana Bekele</p>
-                    <p className="text-[10px] text-muted-foreground">Researcher · sample profile</p>
+                    <p className="text-[11px] text-muted-foreground">Researcher · sample profile</p>
                   </div>
                 </div>
               </div>
@@ -477,7 +477,7 @@ export function LandingProductShowcase() {
             <div className="min-w-0 p-4 sm:p-6 lg:p-7">
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="mb-1 inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                  <p className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
                     <CurrentIcon className="h-3 w-3" />
                     {currentFeature.label}
                   </p>
@@ -485,7 +485,7 @@ export function LandingProductShowcase() {
                   <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-muted-foreground sm:text-xs">{currentFeature.description}</p>
                 </div>
                 <div className="hidden shrink-0 items-center gap-2 sm:flex">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background">HB</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-[11px] font-semibold text-background">HB</span>
                   <span className="text-[11px] font-medium text-foreground">Hana Bekele</span>
                 </div>
               </div>
@@ -505,18 +505,18 @@ export function LandingProductShowcase() {
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
-                <span className="inline-flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
                   <CheckCircle2 className="h-3 w-3" />
                   Illustrative sample data
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                   Preview feature <ChevronRight className="h-3 w-3" />
                 </span>
               </div>
             </div>
           </div>
         </div>
-        <p className="mx-auto max-w-3xl text-center text-[10px] leading-relaxed text-muted-foreground">
+        <p className="mx-auto max-w-3xl text-center text-[11px] leading-relaxed text-muted-foreground">
           This interactive preview uses sample information for Hana Bekele. It is not a live account or platform data.
         </p>
       </div>

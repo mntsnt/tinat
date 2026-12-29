@@ -404,7 +404,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
                     title="Change profile picture"
                   >
                     <Camera className="h-5 w-5" />
-                    <span className="text-[10px] font-medium mt-0.5">Change</span>
+                    <span className="text-[11px] font-medium mt-0.5">Change</span>
                   </button>
                 )}
               </div>

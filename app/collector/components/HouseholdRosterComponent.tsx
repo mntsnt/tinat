@@ -113,7 +113,7 @@ export function HouseholdRosterComponent({
           <div>
             <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
               <span>Dynamic Household Roster</span>
-              <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-sm border border-emerald-500/20">
+              <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-sm border border-emerald-500/20">
                 Live Census Table
               </span>
             </h4>
@@ -180,7 +180,7 @@ export function HouseholdRosterComponent({
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               {/* Sex Selector */}
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
+                <label className="text-[11px] font-bold text-muted-foreground uppercase flex items-center gap-1">
                   <User className="w-3 h-3 text-emerald-600" />
                   <span>Sex</span>
                 </label>
@@ -212,7 +212,7 @@ export function HouseholdRosterComponent({
 
               {/* Age Input */}
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
+                <label className="text-[11px] font-bold text-muted-foreground uppercase flex items-center gap-1">
                   <Calendar className="w-3 h-3 text-emerald-600" />
                   <span>Age (Years)</span>
                 </label>
@@ -236,7 +236,7 @@ export function HouseholdRosterComponent({
 
               {/* Marital Status Dropdown */}
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
+                <label className="text-[11px] font-bold text-muted-foreground uppercase flex items-center gap-1">
                   <Heart className="w-3 h-3 text-emerald-600" />
                   <span>Marital Status</span>
                 </label>
@@ -255,7 +255,7 @@ export function HouseholdRosterComponent({
 
               {/* Education Dropdown */}
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
+                <label className="text-[11px] font-bold text-muted-foreground uppercase flex items-center gap-1">
                   <GraduationCap className="w-3 h-3 text-emerald-600" />
                   <span>Education</span>
                 </label>

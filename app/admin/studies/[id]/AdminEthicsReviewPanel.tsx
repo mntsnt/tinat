@@ -257,7 +257,7 @@ export function AdminEthicsReviewPanel({
               <label className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-muted/30 cursor-pointer">
                 <input
                   type="checkbox"
-                  className="mt-0.5 rounded border-gray-300 text-emerald-600"
+                  className="mt-0.5 rounded border-border text-emerald-600"
                   checked={checklist.committeeRecognized}
                   onChange={(e) =>
                     setChecklist({ ...checklist, committeeRecognized: e.target.checked })
@@ -276,7 +276,7 @@ export function AdminEthicsReviewPanel({
               <label className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-muted/30 cursor-pointer">
                 <input
                   type="checkbox"
-                  className="mt-0.5 rounded border-gray-300 text-emerald-600"
+                  className="mt-0.5 rounded border-border text-emerald-600"
                   checked={checklist.coversOnlineDataCollection}
                   onChange={(e) =>
                     setChecklist({ ...checklist, coversOnlineDataCollection: e.target.checked })
@@ -295,7 +295,7 @@ export function AdminEthicsReviewPanel({
               <label className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-muted/30 cursor-pointer">
                 <input
                   type="checkbox"
-                  className="mt-0.5 rounded border-gray-300 text-emerald-600"
+                  className="mt-0.5 rounded border-border text-emerald-600"
                   checked={checklist.incentiveDescribedCorrectly}
                   onChange={(e) =>
                     setChecklist({ ...checklist, incentiveDescribedCorrectly: e.target.checked })
@@ -314,7 +314,7 @@ export function AdminEthicsReviewPanel({
               <label className="flex items-start gap-2.5 p-2 rounded-lg hover:bg-muted/30 cursor-pointer">
                 <input
                   type="checkbox"
-                  className="mt-0.5 rounded border-gray-300 text-emerald-600"
+                  className="mt-0.5 rounded border-border text-emerald-600"
                   checked={checklist.consentMatches}
                   onChange={(e) =>
                     setChecklist({ ...checklist, consentMatches: e.target.checked })

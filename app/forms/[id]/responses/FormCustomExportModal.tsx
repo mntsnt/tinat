@@ -525,7 +525,7 @@ export function FormCustomExportModal({
                         />
                         <span className="min-w-0 flex-1 text-foreground leading-snug">
                           {q.text}
-                          <span className="ml-1.5 text-[10px] text-muted-foreground">
+                          <span className="ml-1.5 text-[11px] text-muted-foreground">
                             ({q.type.replace(/_/g, " ")})
                           </span>
                         </span>

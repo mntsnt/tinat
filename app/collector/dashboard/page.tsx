@@ -228,7 +228,7 @@ export default function CollectorDashboardPage() {
                         <CheckCircle className="w-3.5 h-3.5" />
                         {s.study._count.responses} collected
                       </div>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
+                      <span className={`px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider ${
                         s.study.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300" : "bg-muted text-muted-foreground"
                       }`}>
                         {s.study.status}

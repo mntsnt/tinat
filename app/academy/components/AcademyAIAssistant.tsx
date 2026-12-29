@@ -237,7 +237,7 @@ export function AcademyAIAssistant({
               )}
             </button>
           </form>
-          <p className="mb-0 mt-2 text-[10px] text-muted-foreground">
+          <p className="mb-0 mt-2 text-[11px] text-muted-foreground">
             AI can make mistakes. Verify important academic information.
           </p>
         </div>

@@ -853,7 +853,7 @@ export function QuestionChartCard({
                 <span className="text-xl font-bold tracking-tight text-foreground">
                   {totalAnswers}
                 </span>
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                <span className="text-[11px] uppercase tracking-wider text-muted-foreground">
                   N
                 </span>
               </div>

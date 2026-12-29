@@ -131,7 +131,7 @@ export function AcademySidebar({ module, activeLessonSlug }: AcademySidebarProps
               <span>Module Assessment</span>
             </div>
             {quizPassed ? (
-              <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+              <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                 PASSED
               </span>
             ) : (

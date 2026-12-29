@@ -233,7 +233,7 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
         {/* Scenario/Excerpt Box if present */}
         {activeQuestion.scenario && (
           <div className="rounded-md border border-sky-600/20 bg-sky-50/60 dark:bg-sky-950/20 p-4 text-xs sm:text-sm text-sky-950 dark:text-sky-200">
-            <strong className="block font-bold mb-1 uppercase tracking-wider text-[10px] text-sky-700 dark:text-sky-400">
+            <strong className="block font-bold mb-1 uppercase tracking-wider text-[11px] text-sky-700 dark:text-sky-400">
               CLINICAL / FIELD SCENARIO
             </strong>
             {activeQuestion.scenario}
@@ -242,7 +242,7 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
 
         {activeQuestion.excerpt && (
           <div className="rounded-md border border-border bg-muted/40 p-4 text-xs sm:text-sm font-serif italic text-foreground">
-            <strong className="block not-italic font-sans font-bold mb-1 uppercase tracking-wider text-[10px] text-muted-foreground">
+            <strong className="block not-italic font-sans font-bold mb-1 uppercase tracking-wider text-[11px] text-muted-foreground">
               PUBLISHED EXCERPT FOR CRITICAL APPRAISAL
             </strong>
             "{activeQuestion.excerpt}"
@@ -289,7 +289,7 @@ export function QuizEngine({ quiz }: QuizEngineProps) {
                   >
                     <span
                       className={cn(
-                        "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold",
+                        "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold",
                         isSelected
                           ? "border-emerald-600 bg-emerald-600 text-white"
                           : "border-muted-foreground/40"

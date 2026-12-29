@@ -159,7 +159,7 @@ export function QrCodeModal({
 
         <div className="p-5 flex flex-col items-center text-center space-y-4">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               {badgeText}
             </span>
             <h3 className="text-sm font-bold text-foreground line-clamp-2 mt-0.5">{title}</h3>
@@ -174,7 +174,7 @@ export function QrCodeModal({
                 className="h-52 w-52 object-contain"
               />
             ) : (
-              <div className="h-52 w-52 flex items-center justify-center text-xs text-slate-500">
+              <div className="h-52 w-52 flex items-center justify-center text-xs text-muted-foreground">
                 Generating QR...
               </div>
             )}

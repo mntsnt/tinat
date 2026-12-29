@@ -314,19 +314,19 @@ export function QuestionAnalysisView({
             </Link>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
-                <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20 text-[10px]">
+                <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20 text-[11px]">
                   Q{currentIdx + 1} / {allQuestions.length}
                 </Badge>
-                <Badge variant="outline" className="font-mono text-[10px]">
+                <Badge variant="outline" className="font-mono text-[11px]">
                   {question.type.replace(/_/g, " ")}
                 </Badge>
                 {question.required && (
-                  <Badge variant="secondary" className="text-[10px]">
+                  <Badge variant="secondary" className="text-[11px]">
                     Required
                   </Badge>
                 )}
                 {opMeta && (
-                  <Badge variant="secondary" className="text-[10px]">
+                  <Badge variant="secondary" className="text-[11px]">
                     {formatOperationalizationSummary(opMeta)}
                   </Badge>
                 )}
@@ -436,7 +436,7 @@ export function QuestionAnalysisView({
             <div className="text-base font-bold text-foreground mt-0.5">
               {analysis.missingCount}
               {analysis.preferNotCount > 0 && (
-                <span className="ml-1.5 text-[10px] font-normal text-muted-foreground">
+                <span className="ml-1.5 text-[11px] font-normal text-muted-foreground">
                   ({analysis.preferNotCount} refused)
                 </span>
               )}
@@ -458,7 +458,7 @@ export function QuestionAnalysisView({
             <div className="text-base font-bold text-foreground truncate mt-0.5" title={primaryMetricValue}>
               {primaryMetricValue}
             </div>
-            <div className="text-[10px] text-muted-foreground truncate" title={primaryMetricSub}>
+            <div className="text-[11px] text-muted-foreground truncate" title={primaryMetricSub}>
               {primaryMetricSub}
             </div>
           </div>
@@ -468,7 +468,7 @@ export function QuestionAnalysisView({
             <div className="text-base font-bold text-foreground truncate mt-0.5" title={secondaryMetricValue}>
               {secondaryMetricValue}
             </div>
-            <div className="text-[10px] text-muted-foreground truncate" title={secondaryMetricSub}>
+            <div className="text-[11px] text-muted-foreground truncate" title={secondaryMetricSub}>
               {secondaryMetricSub}
             </div>
           </div>
@@ -641,7 +641,7 @@ export function QuestionAnalysisView({
                 {analysis.reviewBreakdown.length > 0 ? (
                   analysis.reviewBreakdown.map((rev) => (
                     <div key={rev.status} className="flex items-center justify-between text-xs">
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge variant="outline" className="text-[11px]">
                         {rev.status}
                       </Badge>
                       <span className="font-mono text-muted-foreground">
@@ -732,7 +732,7 @@ export function QuestionAnalysisView({
                       {stratification.numericTest && (
                         <Badge
                           variant={stratification.numericTest.significant ? "default" : "secondary"}
-                          className="font-mono text-[10px]"
+                          className="font-mono text-[11px]"
                         >
                           {stratification.numericTest.statisticLabel} ={" "}
                           {fmt(stratification.numericTest.statistic)}, p ={" "}
@@ -742,7 +742,7 @@ export function QuestionAnalysisView({
                       {stratification.crosstab && stratification.crosstab.pValue !== null && (
                         <Badge
                           variant={stratification.crosstab.pValue < 0.05 ? "default" : "secondary"}
-                          className="font-mono text-[10px]"
+                          className="font-mono text-[11px]"
                         >
                           p = {formatPVal(stratification.crosstab.pValue)}
                           {stratification.crosstab.cramersV !== null
@@ -897,7 +897,7 @@ export function QuestionAnalysisView({
                             key={lbl}
                             className="rounded-sm border border-border bg-muted/30 px-1 py-1.5"
                           >
-                            <div className="text-[10px] text-muted-foreground">{lbl}</div>
+                            <div className="text-[11px] text-muted-foreground">{lbl}</div>
                             <div className="text-[11px] font-bold font-mono">{fmt(val, 1)}</div>
                           </div>
                         ))}
@@ -1009,7 +1009,7 @@ export function QuestionAnalysisView({
                               <span className="truncate">
                                 {pair.a} <span className="text-muted-foreground">+</span> {pair.b}
                               </span>
-                              <Badge variant="secondary" className="font-mono text-[10px]">
+                              <Badge variant="secondary" className="font-mono text-[11px]">
                                 {pair.count}
                               </Badge>
                             </div>
@@ -1043,7 +1043,7 @@ export function QuestionAnalysisView({
                             {row.cells.map((c) => (
                               <td key={c.optionValue} className="py-2 px-1.5 text-right font-mono">
                                 {c.count}
-                                <span className="block text-[10px] text-muted-foreground">
+                                <span className="block text-[11px] text-muted-foreground">
                                   {fmt(c.rowPct, 0)}%
                                 </span>
                               </td>

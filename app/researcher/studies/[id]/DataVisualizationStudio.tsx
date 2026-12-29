@@ -15,6 +15,8 @@ import {
   ShieldCheck,
   Tags,
   BookOpen,
+  MoreHorizontal,
+  ChevronDown,
 } from "lucide-react";
 import { useToast } from "@/app/components/ui/Toast";
 import { Badge } from "../../../components/ui/Badge";
@@ -268,7 +270,7 @@ function NumericDistributionChart({ values }: { values: number[] }) {
           ))}
         </svg>
       )}
-      <p className="text-[10px] text-muted-foreground">
+      <p className="text-[11px] text-muted-foreground">
         {chartType === "histogram"
           ? "Bars show the number of responses within each value range."
           : "Box shows the interquartile range; whiskers extend to the most extreme values within 1.5×IQR."}
@@ -326,7 +328,7 @@ function ResponseVolumeChart({ data }: { data: Array<{ date: string; count: numb
           <text x={left} y={height - 8} fontSize="10" fill="currentColor">{data[0].date}</text>
           <text x={width - right} y={height - 8} textAnchor="end" fontSize="10" fill="currentColor">{data[data.length - 1].date}</text>
         </svg>
-        <p className="text-[10px] text-muted-foreground">Daily response counts for the current cohort filter.</p>
+        <p className="text-[11px] text-muted-foreground">Daily response counts for the current cohort filter.</p>
       </CardContent>
     </Card>
   );
@@ -356,6 +358,26 @@ export function DataVisualizationStudio({
   const [excludeIncomplete, setExcludeIncomplete] = useState(false);
   const [manualExcludedIds, setManualExcludedIds] = useState<Set<string>>(new Set());
   const [spssExporting, setSpssExporting] = useState(false);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showMoreMenu) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(event.target as Node)) {
+        setShowMoreMenu(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowMoreMenu(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showMoreMenu]);
 
   const [recodes, setRecodes] = useState<RecodeRule[]>([]);
   const [variableMeta, setVariableMeta] = useState<Record<string, VariableOperationalization>>({});
@@ -1109,17 +1131,10 @@ export function DataVisualizationStudio({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <Link
-              href={`/researcher/studies/${studyId}?view=analysis-guide`}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              Studio guide
-            </Link>
             <button
               type="button"
               onClick={() => setShowFilterBuilder((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
                 filterRules.length > 0 || showFilterBuilder
                   ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                   : "border-border bg-card text-muted-foreground hover:text-foreground"
@@ -1129,64 +1144,18 @@ export function DataVisualizationStudio({
               Filter{filterRules.length > 0 ? ` (${filterRules.length})` : ""}
             </button>
 
-            {qualityAudit.missingRequiredIds.size > 0 && (
-              <button
-                type="button"
-                aria-pressed={excludeIncomplete}
-                onClick={() => setExcludeIncomplete((value) => !value)}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                  excludeIncomplete
-                    ? "border-amber-600 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-                    : "border-border bg-card text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                {excludeIncomplete
-                  ? `Incomplete excluded (${qualityAudit.missingRequiredIds.size})`
-                  : `Exclude incomplete (${qualityAudit.missingRequiredIds.size})`}
-              </button>
-            )}
-
-            {qualityAudit.flaggedIds.size > 0 && (
-              <button
-                type="button"
-                onClick={() => setExcludeFlagged((v) => !v)}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                  excludeFlagged
-                    ? "border-amber-600 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-                    : "border-border bg-card text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                {excludeFlagged ? `Cleaned (${qualityAudit.flaggedIds.size})` : `Exclude Flagged (${qualityAudit.flaggedIds.size})`}
-              </button>
-            )}
-
             <button
               type="button"
               onClick={() => setShowRecoder((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
                 recodes.length > 0 || showRecoder
                   ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                   : "border-border bg-card text-muted-foreground hover:text-foreground"
               }`}
             >
               <Tags className="h-3.5 w-3.5" />
-              Operationalize{recodes.length > 0 ? ` (${recodes.length})` : ""}
+              Recode / Score{recodes.length > 0 ? ` (${recodes.length})` : ""}
             </button>
-
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={spssExporting || filteredResponses.length === 0}
-              onClick={handleExportSpss}
-              className="h-8 gap-1.5 text-xs"
-              title="Export the current cleaned analysis cohort as an SPSS .sav file"
-            >
-              <Download className="h-3.5 w-3.5" />
-              {spssExporting ? "Exporting SPSS…" : "Export SPSS"}
-            </Button>
 
             <StudyCustomExportModal
               studyId={studyId}
@@ -1215,29 +1184,156 @@ export function DataVisualizationStudio({
               buttonClassName="h-8"
             />
 
-            <button
-              type="button"
-              onClick={handleCopyThesisAbstract}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card hover:bg-muted px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors"
-            >
-              <FileText className="h-3.5 w-3.5 text-emerald-600" />
-              Copy Summary
-            </button>
+            <div className="relative" ref={moreMenuRef}>
+              <button
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={showMoreMenu}
+                onClick={() => setShowMoreMenu((v) => !v)}
+                className={`inline-flex h-8 items-center gap-1 rounded-md border px-2.5 text-xs font-medium transition-colors ${
+                  excludeIncomplete || excludeFlagged
+                    ? "border-amber-600 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                    : "border-border bg-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <MoreHorizontal className="h-3.5 w-3.5" />
+                <span>More</span>
+                {(excludeIncomplete || excludeFlagged) && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />
+                )}
+                <ChevronDown className="h-3 w-3 opacity-70" />
+              </button>
 
-            <Link
-              href={`/research-tools/graph-builder?studyId=${studyId}`}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card hover:bg-muted px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors"
-            >
-              <BarChart3 className="h-3.5 w-3.5 text-emerald-600" />
-              Graph Builder
-            </Link>
+              {showMoreMenu && (
+                <div
+                  role="menu"
+                  aria-label="More analysis actions"
+                  className="absolute right-0 z-40 mt-1.5 w-60 overflow-hidden rounded-md border border-border bg-card py-1 shadow-lg"
+                >
+                  {(qualityAudit.missingRequiredIds.size > 0 || qualityAudit.flaggedIds.size > 0) && (
+                    <>
+                      <p className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                        Cohort Quality
+                      </p>
+                      {qualityAudit.missingRequiredIds.size > 0 && (
+                        <button
+                          type="button"
+                          role="menuitemcheckbox"
+                          aria-checked={excludeIncomplete}
+                          onClick={() => {
+                            setExcludeIncomplete((value) => !value);
+                            setShowMoreMenu(false);
+                          }}
+                          className={`flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition-colors hover:bg-muted ${
+                            excludeIncomplete
+                              ? "font-semibold text-amber-700 dark:text-amber-300"
+                              : "text-foreground"
+                          }`}
+                        >
+                          <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                          <span>
+                            {excludeIncomplete
+                              ? `Incomplete excluded (${qualityAudit.missingRequiredIds.size})`
+                              : `Exclude incomplete (${qualityAudit.missingRequiredIds.size})`}
+                          </span>
+                        </button>
+                      )}
+                      {qualityAudit.flaggedIds.size > 0 && (
+                        <button
+                          type="button"
+                          role="menuitemcheckbox"
+                          aria-checked={excludeFlagged}
+                          onClick={() => {
+                            setExcludeFlagged((v) => !v);
+                            setShowMoreMenu(false);
+                          }}
+                          className={`flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition-colors hover:bg-muted ${
+                            excludeFlagged
+                              ? "font-semibold text-amber-700 dark:text-amber-300"
+                              : "text-foreground"
+                          }`}
+                        >
+                          <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                          <span>
+                            {excludeFlagged
+                              ? `Cleaned (${qualityAudit.flaggedIds.size})`
+                              : `Exclude Flagged (${qualityAudit.flaggedIds.size})`}
+                          </span>
+                        </button>
+                      )}
+                      <div className="my-1 border-t border-border" />
+                    </>
+                  )}
 
-            {activeTab === "charts" && (
-              <Button variant="outline" size="sm" onClick={handleExportSvg} className="h-8 gap-1.5 text-xs">
-                <Download className="w-3.5 h-3.5" />
-                Print Figures
-              </Button>
-            )}
+                  <p className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    Export &amp; Summary
+                  </p>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    disabled={spssExporting || filteredResponses.length === 0}
+                    onClick={() => {
+                      setShowMoreMenu(false);
+                      handleExportSpss();
+                    }}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-foreground transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+                    title="Export the current cleaned analysis cohort as an SPSS .sav file"
+                  >
+                    <Download className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                    <span>{spssExporting ? "Exporting SPSS…" : "Export SPSS (.sav)"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setShowMoreMenu(false);
+                      handleCopyThesisAbstract();
+                    }}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-foreground transition-colors hover:bg-muted"
+                  >
+                    <FileText className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                    <span>Copy Summary</span>
+                  </button>
+                  {activeTab === "charts" && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setShowMoreMenu(false);
+                        handleExportSvg();
+                      }}
+                      className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-foreground transition-colors hover:bg-muted"
+                    >
+                      <Download className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                      <span>Print Figures</span>
+                    </button>
+                  )}
+
+                  <div className="my-1 border-t border-border" />
+                  <p className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    Tools &amp; Reference
+                  </p>
+                  <Link
+                    role="menuitem"
+                    href={`/research-tools/graph-builder?studyId=${studyId}`}
+                    onClick={() => setShowMoreMenu(false)}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-xs text-foreground transition-colors hover:bg-muted"
+                  >
+                    <BarChart3 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                    <span>Graph Builder</span>
+                  </Link>
+                  <Link
+                    role="menuitem"
+                    href={`/researcher/studies/${studyId}?view=analysis-guide`}
+                    onClick={() => setShowMoreMenu(false)}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-xs text-foreground transition-colors hover:bg-muted"
+                  >
+                    <BookOpen className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                    <span>Studio guide</span>
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
@@ -2152,7 +2248,7 @@ export function DataVisualizationStudio({
                   onChange={(e) => setEffectSize(parseFloat(e.target.value))}
                   className="w-full accent-primary"
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground">
+                <div className="flex justify-between text-[11px] text-muted-foreground">
                   <span>Small (0.2)</span>
                   <span>Medium (0.5)</span>
                   <span>Large (0.8+)</span>
@@ -2179,7 +2275,7 @@ export function DataVisualizationStudio({
                     </button>
                   ))}
                 </div>
-                <p className="text-[10px] text-muted-foreground">Standard medical research threshold is α = 0.05</p>
+                <p className="text-[11px] text-muted-foreground">Standard medical research threshold is α = 0.05</p>
               </div>
 
               <div className="space-y-1.5">
@@ -2202,13 +2298,13 @@ export function DataVisualizationStudio({
                     </button>
                   ))}
                 </div>
-                <p className="text-[10px] text-muted-foreground">80% is standard; 90% is high rigor</p>
+                <p className="text-[11px] text-muted-foreground">80% is standard; 90% is high rigor</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-md border border-border bg-card text-center">
-                <span className="text-[10px] uppercase font-bold text-muted-foreground">Current Statistical Power</span>
+                <span className="text-[11px] uppercase font-bold text-muted-foreground">Current Statistical Power</span>
                 <div
                   className={`text-2xl font-bold mt-1 ${
                     powerCurveData.currentPower >= 0.8
@@ -2220,17 +2316,17 @@ export function DataVisualizationStudio({
                 >
                   {Math.round(powerCurveData.currentPower * 100)}%
                 </div>
-                <span className="text-[10px] text-muted-foreground">with active cohort N = {totalN}</span>
+                <span className="text-[11px] text-muted-foreground">with active cohort N = {totalN}</span>
               </div>
 
               <div className="p-3 rounded-md border border-border bg-card text-center">
-                <span className="text-[10px] uppercase font-bold text-muted-foreground">Required Sample Size (N)</span>
+                <span className="text-[11px] uppercase font-bold text-muted-foreground">Required Sample Size (N)</span>
                 <div className="text-2xl font-bold text-primary mt-1">{powerCurveData.requiredN}</div>
-                <span className="text-[10px] text-muted-foreground">for {Math.round(targetPower * 100)}% power at d = {effectSize}</span>
+                <span className="text-[11px] text-muted-foreground">for {Math.round(targetPower * 100)}% power at d = {effectSize}</span>
               </div>
 
               <div className="p-3 rounded-md border border-border bg-card text-center">
-                <span className="text-[10px] uppercase font-bold text-muted-foreground">Study Power Status</span>
+                <span className="text-[11px] uppercase font-bold text-muted-foreground">Study Power Status</span>
                 <div className="text-sm font-bold mt-2">
                   {totalN >= powerCurveData.requiredN ? (
                     <span className="text-emerald-500 flex items-center justify-center gap-1">
@@ -2242,7 +2338,7 @@ export function DataVisualizationStudio({
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   {totalN >= powerCurveData.requiredN
                     ? "Sufficient to detect target effect"
                     : "Risk of Type II false-negative error"}

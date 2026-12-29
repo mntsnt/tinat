@@ -632,7 +632,7 @@ export default function AIChatPage() {
               <Plus className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform" />
               New Session
             </span>
-            <kbd className="hidden sm:inline-block rounded border border-border bg-muted/60 px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground">
+            <kbd className="hidden sm:inline-block rounded border border-border bg-muted/60 px-1.5 py-0.5 text-[11px] font-mono text-muted-foreground">
               Ctrl+N
             </kbd>
           </button>
@@ -731,7 +731,7 @@ export default function AIChatPage() {
                     <span className="min-w-0 flex-1 truncate text-xs">
                       {displayTitle(conversation.title)}
                     </span>
-                    <span className="shrink-0 text-[10px] text-muted-foreground font-normal">
+                    <span className="shrink-0 text-[11px] text-muted-foreground font-normal">
                       {formatChatDate(conversation.updatedAt)}
                     </span>
                   </button>
@@ -796,7 +796,7 @@ export default function AIChatPage() {
                   ? displayTitle(conversations.find((item) => item.id === activeConversationId)?.title || null)
                   : "New research session"}
               </h1>
-              <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground truncate">
+              <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground truncate">
                 <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium truncate">
                   <Database className="h-2.5 w-2.5 shrink-0" />
                   {selectedStudyTitle}
@@ -1138,12 +1138,12 @@ export default function AIChatPage() {
                   </span>
 
                   {isSavingSettings && (
-                    <span className="text-[10px] text-muted-foreground">Saving...</span>
+                    <span className="text-[11px] text-muted-foreground">Saving...</span>
                   )}
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="hidden sm:inline text-[10px] text-muted-foreground">
+                  <span className="hidden sm:inline text-[11px] text-muted-foreground">
                     Shift + Enter for new line
                   </span>
 
@@ -1164,7 +1164,7 @@ export default function AIChatPage() {
               </div>
             </div>
 
-            <p className="mt-1.5 text-center text-[10px] text-muted-foreground">
+            <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
               Tinat AI models clinical hypotheses. Always verify vital medical decisions against primary field data.
             </p>
           </div>

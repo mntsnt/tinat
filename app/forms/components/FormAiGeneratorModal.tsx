@@ -306,7 +306,7 @@ export function FormAiGeneratorModal({
                         <BookOpen className="h-3.5 w-3.5" />
                         From Selected Literature
                         {selectedLiterature.length > 0 && (
-                          <Badge variant="secondary" className="ml-1 text-[10px] px-1.5 py-0">
+                          <Badge variant="secondary" className="ml-1 text-[11px] px-1.5 py-0">
                             {selectedLiterature.length}
                           </Badge>
                         )}
@@ -490,12 +490,12 @@ export function FormAiGeneratorModal({
                                   <div className="min-w-0 flex-1 space-y-0.5">
                                     <div className="flex flex-wrap items-center gap-1.5">
                                       {paper.source && (
-                                        <Badge variant="outline" className="text-[10px] py-0">
+                                        <Badge variant="outline" className="text-[11px] py-0">
                                           {paper.source}
                                         </Badge>
                                       )}
                                       {paper.year && (
-                                        <span className="text-[10px] text-muted-foreground">
+                                        <span className="text-[11px] text-muted-foreground">
                                           {paper.year}
                                         </span>
                                       )}

@@ -275,12 +275,12 @@ export default async function StudyDiscoveryPage({
                       +{study.rewardCredits > 0 ? study.rewardCredits : 5} TC
                     </Badge>
                     {study.isPrivate && (
-                      <span className="text-[10px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-sm flex items-center gap-1">
+                      <span className="text-[11px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-sm flex items-center gap-1">
                         <Lock className="w-3 h-3" /> Private (Assigned)
                       </span>
                     )}
                     {study.collectorsNeeded > 0 && (
-                      <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded-sm flex items-center gap-1">
+                      <span className="text-[11px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded-sm flex items-center gap-1">
                         <Users className="w-3 h-3" /> Field
                       </span>
                     )}

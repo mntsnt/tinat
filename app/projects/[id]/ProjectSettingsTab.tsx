@@ -87,7 +87,7 @@ const RESEARCH_PHASES = [
 const PROJECT_STATUSES = [
   { id: "ACTIVE", label: "Active", color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20" },
   { id: "ON_HOLD", label: "On Hold", color: "text-amber-600 bg-amber-500/10 border-amber-500/20" },
-  { id: "ARCHIVED", label: "Archived", color: "text-slate-600 bg-slate-500/10 border-slate-500/20" },
+  { id: "ARCHIVED", label: "Archived", color: "text-muted-foreground bg-muted border-border" },
   { id: "COMPLETED", label: "Completed", color: "text-blue-600 bg-blue-500/10 border-blue-500/20" },
 ];
 
@@ -500,7 +500,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
 
           {/* Quick Phase Progress Chips */}
           <div className="pt-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block mb-2">
               Fast Transition Phase
             </span>
             <div className="flex flex-wrap gap-1.5">

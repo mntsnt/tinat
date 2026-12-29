@@ -320,7 +320,7 @@ export default async function AdminDashboard() {
                       <p className="truncate text-xs font-medium text-foreground">
                         {log.action.replace(/_/g, " ").toLowerCase().replace(/^\w/, (character) => character.toUpperCase())}
                       </p>
-                      <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+                      <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
                         {log.user?.name ?? "System"}
                         {log.user?.role && ` · ${roleLabel(log.user.role)}`}
                         {" · "}

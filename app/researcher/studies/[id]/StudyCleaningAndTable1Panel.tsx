@@ -567,7 +567,7 @@ export function StudyCleaningAndTable1Panel({
                               >
                                 {row.pValueText}
                                 {row.testNote && (
-                                  <span className="block text-[10px] font-sans opacity-75">{row.testNote}</span>
+                                  <span className="block text-[11px] font-sans opacity-75">{row.testNote}</span>
                                 )}
                               </span>
                             ) : null}
@@ -675,7 +675,7 @@ export function StudyCleaningAndTable1Panel({
                               </span>
                             )}
                             {!includedInAnalysis && (
-                              <span className="mt-1 block text-[10px] text-muted-foreground">
+                              <span className="mt-1 block text-[11px] text-muted-foreground">
                                 Outside active analysis cohort
                               </span>
                             )}
@@ -840,9 +840,9 @@ export function StudyCleaningAndTable1Panel({
                           )}
                         </td>
                         <td className="p-3 space-y-1">
-                          <Badge variant="outline" className="text-[10px] font-mono">{row.question.type}</Badge>
+                          <Badge variant="outline" className="text-[11px] font-mono">{row.question.type}</Badge>
                           {meta?.measurementLevel && (
-                            <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
+                            <span className="block text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
                               {meta.measurementLevel}
                             </span>
                           )}
@@ -853,7 +853,7 @@ export function StudyCleaningAndTable1Panel({
                             {row.missing} ({row.missingPct}%)
                           </span>
                           {row.outliers > 0 && (
-                            <span className="block text-[10px] text-blue-600">{row.outliers} IQR outliers</span>
+                            <span className="block text-[11px] text-blue-600">{row.outliers} IQR outliers</span>
                           )}
                         </td>
                         <td className="p-3 text-xs text-muted-foreground max-w-xs">{row.valuesHint}</td>
@@ -864,7 +864,7 @@ export function StudyCleaningAndTable1Panel({
                               onClick={() => setEditingCodebookId(isEditing ? null : row.question.id)}
                               className="text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
                             >
-                              {isEditing ? "Done" : "Operationalize"}
+                              {isEditing ? "Done" : "Edit metadata"}
                             </button>
                           </td>
                         )}

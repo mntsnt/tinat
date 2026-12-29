@@ -172,7 +172,7 @@ export function AdminEthicsBoardClient({
               <div key={m.id} className="p-4 rounded-md border border-border bg-card space-y-2 text-xs">
                 <div className="flex items-start justify-between">
                   <span className="font-semibold text-sm text-foreground">{m.name}</span>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-emerald-500/10 text-emerald-600">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-semibold bg-emerald-500/10 text-emerald-600">
                     Active
                   </span>
                 </div>

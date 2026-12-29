@@ -200,7 +200,7 @@ export function AdminCharts({ initialTimeline, growthData, data }: Props) {
             <div className="flex flex-wrap items-center gap-2">
               <Activity className="h-4 w-4 text-primary" />
               <CardTitle className="text-base">Platform activity</CardTitle>
-              <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded-sm border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 Live{mounted && updatedLabel ? ` · ${updatedLabel}` : ""}
               </span>

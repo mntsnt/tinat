@@ -161,7 +161,7 @@ export function PlatformAgreementPanel({
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               a. Terms of Use (Full Text)
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
               v{PLATFORM_DOCUMENT_VERSIONS.TERMS}
             </span>
           </div>
@@ -192,7 +192,7 @@ export function PlatformAgreementPanel({
               <span className="w-2 h-2 rounded-full bg-teal-500" />
               b. Privacy Notice (Full Text)
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
               v{PLATFORM_DOCUMENT_VERSIONS.PRIVACY}
             </span>
           </div>
@@ -223,7 +223,7 @@ export function PlatformAgreementPanel({
               <span className="w-2 h-2 rounded-full bg-emerald-600" />
               c. How your data is used on Tinat (Plain-Language Summary)
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
               v{PLATFORM_DOCUMENT_VERSIONS.SUMMARY}
             </span>
           </div>

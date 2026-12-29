@@ -137,7 +137,7 @@ export function Footer() {
             <h2 className="text-[15vw] sm:text-[16vw] font-black tracking-tighter leading-none uppercase bg-gradient-to-r from-neutral-800 via-emerald-600 to-neutral-800 dark:from-neutral-200 dark:via-emerald-400 dark:to-neutral-200 bg-clip-text text-transparent animate-tinat-shimmer transition-all duration-500 ease-out group-hover:tracking-normal group-hover:drop-shadow-[0_0_40px_rgba(16,185,129,0.35)]">
               Tinat
             </h2>
-            <span className="inline-flex items-center gap-1.5 mt-2 text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-muted-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-300">
+            <span className="inline-flex items-center gap-1.5 mt-2 text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-muted-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-300">
               Back to top &uarr;
             </span>
           </Link>

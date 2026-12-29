@@ -635,7 +635,7 @@ export function AskDashboardClient({
                   {profile.displayName || profile.username}
                 </h1>
                 <span
-                  className={`text-[9.5px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider shrink-0 ${
+                  className={`text-[11px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider shrink-0 ${
                     profile.isEnabled
                       ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
                       : "bg-amber-500/10 text-amber-600 border border-amber-500/20"
@@ -811,11 +811,11 @@ export function AskDashboardClient({
                     <span className="block break-words text-sm font-semibold">{sess.title}</span>
                     <span className="mt-1 flex flex-wrap gap-1.5">
                       {sess.isDefault && (
-                        <span className="rounded-sm bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        <span className="rounded-sm bg-emerald-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
                           Live on public link
                         </span>
                       )}
-                      <span className={`rounded-sm px-1.5 py-0.5 text-[10px] font-medium ${
+                      <span className={`rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${
                         sess.isActive
                           ? "bg-muted text-muted-foreground"
                           : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
@@ -908,7 +908,7 @@ export function AskDashboardClient({
       {/* 2. Compact 4-Metric Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
-          <span className="block text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
+          <span className="block text-[11px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
             Inbox (Unanswered)
           </span>
           <div className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
@@ -917,7 +917,7 @@ export function AskDashboardClient({
         </div>
 
         <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
-          <span className="block text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
+          <span className="block text-[11px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
             Answered
           </span>
           <div className="text-xl sm:text-2xl font-bold text-foreground mt-1">
@@ -926,7 +926,7 @@ export function AskDashboardClient({
         </div>
 
         <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
-          <span className="block text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
+          <span className="block text-[11px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
             Public Showcased
           </span>
           <div className="text-xl sm:text-2xl font-bold text-foreground mt-1">
@@ -935,7 +935,7 @@ export function AskDashboardClient({
         </div>
 
         <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
-          <span className="block text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
+          <span className="block text-[11px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
             Total Received
           </span>
           <div className="text-xl sm:text-2xl font-bold text-muted-foreground mt-1">
@@ -960,7 +960,7 @@ export function AskDashboardClient({
               <Inbox className="w-3.5 h-3.5" />
               <span>Inbox</span>
               {stats.unanswered > 0 && (
-                <span className="px-1.5 py-0.2 rounded-sm bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
+                <span className="px-1.5 py-0.5 rounded-sm bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
                   {stats.unanswered}
                 </span>
               )}
@@ -977,7 +977,7 @@ export function AskDashboardClient({
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Answered</span>
               {stats.answered > 0 && (
-                <span className="px-1.5 py-0.2 rounded-sm bg-muted text-muted-foreground text-[10px] font-bold">
+                <span className="px-1.5 py-0.5 rounded-sm bg-muted text-muted-foreground text-[11px] font-bold">
                   {stats.answered}
                 </span>
               )}
@@ -1083,7 +1083,7 @@ export function AskDashboardClient({
                         autoFocus
                       />
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-[11px] text-muted-foreground">
                           {answerDraft.length} / 1000 characters
                         </span>
 

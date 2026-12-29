@@ -609,7 +609,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                                       <span className="text-sm font-medium text-muted-foreground">{count} ({percentage(count)}%)</span>
                                     </div>
                                     <div className="overflow-hidden h-2 text-xs flex rounded bg-muted">
-                                      <div style={{ width: `${percentage(count)}%` }} className="shadow-none flex flex-col text-center whitespace-nowrap text-foreground justify-center bg-slate-600"></div>
+                                      <div style={{ width: `${percentage(count)}%` }} className="shadow-none flex flex-col text-center whitespace-nowrap text-foreground justify-center bg-muted-foreground"></div>
                                     </div>
                                   </div>
                                 );
@@ -662,7 +662,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                               <span className="text-sm font-medium text-muted-foreground">{count} ({percentage(count)}%)</span>
                             </div>
                             <div className="overflow-hidden h-2 text-xs flex rounded bg-muted">
-                                                            <div style={{ width: `${percentage(count)}%` }} className="shadow-none flex flex-col text-center whitespace-nowrap text-foreground justify-center bg-slate-600"></div>
+                                                            <div style={{ width: `${percentage(count)}%` }} className="shadow-none flex flex-col text-center whitespace-nowrap text-foreground justify-center bg-muted-foreground"></div>
                             </div>
                           </div>
                         );
@@ -692,7 +692,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                               <span className="text-sm font-medium text-muted-foreground">{count} ({percentage(count)}%)</span>
                             </div>
                             <div className="overflow-hidden h-2 text-xs flex rounded bg-muted">
-                              <div style={{ width: `${percentage(count)}%` }} className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-slate-600"></div>
+                              <div style={{ width: `${percentage(count)}%` }} className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-muted-foreground"></div>
                             </div>
                           </div>
                         );
@@ -727,7 +727,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                                     <span className="text-sm font-medium text-muted-foreground">{count} ({percentage(count)}%)</span>
                                   </div>
                                   <div className="overflow-hidden h-2 text-xs flex rounded bg-muted">
-                                    <div style={{ width: `${percentage(count)}%` }} className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-slate-600"></div>
+                                    <div style={{ width: `${percentage(count)}%` }} className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-muted-foreground"></div>
                                   </div>
                                 </div>
                               );
@@ -799,7 +799,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                       </div>
                       <div>
                         <p className="text-xs font-semibold text-foreground">{rating.user.name}</p>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-[11px] text-muted-foreground">
                           {new Date(rating.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                         </span>
                       </div>
@@ -865,11 +865,11 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                           {comment.user.name}
                         </Link>
                         {comment.user.role === "RESEARCHER" ? (
-                          <span className="text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-sm border border-emerald-500/20">
+                          <span className="text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-sm border border-emerald-500/20">
                             Researcher
                           </span>
                         ) : (
-                          <span className="text-[10px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 px-2 py-0.5 rounded-sm border border-teal-500/20">
+                          <span className="text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 px-2 py-0.5 rounded-sm border border-teal-500/20">
                             Participant
                           </span>
                         )}
@@ -907,11 +907,11 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                                 {reply.user.name}
                               </Link>
                               {reply.user.role === "RESEARCHER" ? (
-                                <span className="text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.2 rounded-sm border border-emerald-500/20">
+                                <span className="text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-sm border border-emerald-500/20">
                                   Researcher
                                 </span>
                               ) : (
-                                <span className="text-[10px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 px-2 py-0.2 rounded-sm border border-teal-500/20">
+                                <span className="text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 px-2 py-0.5 rounded-sm border border-teal-500/20">
                                   Participant
                                 </span>
                               )}

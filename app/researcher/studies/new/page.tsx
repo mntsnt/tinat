@@ -964,7 +964,7 @@ function CreateStudyForm() {
               <div className="rounded-md border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       Attached {attachedLiterature.source === "pubmed" ? "PubMed" : "ScholarXiv"} Literature
                     </span>
@@ -1102,7 +1102,7 @@ function CreateStudyForm() {
                         className="rounded-lg border border-border bg-card p-3 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-xs"
                       >
                         <div className="space-y-1 min-w-0 flex-1">
-                          <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
+                          <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                             <span className="font-semibold text-emerald-600">
                               {paper.source === "clinicaltrials"
                                 ? "Clinical Trial · "
@@ -1279,7 +1279,7 @@ function CreateStudyForm() {
                         <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                           <Calculator className="h-4 w-4" /> Integrated Sample Size Estimator
                         </span>
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-[11px]">
                           95% CI (Z=1.96)
                         </Badge>
                       </div>
@@ -1411,7 +1411,7 @@ function CreateStudyForm() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Visible on the Tinat discovery feed. Any participant can search, discover, and answer this questionnaire.
                 </p>
-                <span className="mt-3 inline-flex items-center text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
+                <span className="mt-3 inline-flex items-center text-[11px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
                   Open Discovery
                 </span>
               </button>
@@ -1436,7 +1436,7 @@ function CreateStudyForm() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Hidden from public discovery. Only directly assigned participants or deployed field collectors can access and submit responses.
                 </p>
-                <span className="mt-3 inline-flex items-center text-[10px] font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">
+                <span className="mt-3 inline-flex items-center text-[11px] font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">
                   Restricted Cohort
                 </span>
               </button>
@@ -1572,7 +1572,7 @@ function CreateStudyForm() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Volunteer or student enumerators collect data for free. Zero ETB budget and no bank deposit.
                 </p>
-                <span className="mt-2 inline-flex items-center text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
+                <span className="mt-2 inline-flex items-center text-[11px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
                   0 ETB Cost · Instant Activation
                 </span>
               </button>
@@ -1601,7 +1601,7 @@ function CreateStudyForm() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Configure approved enumerator compensation (ETB). Set fixed stipends or pay-per-response rates.
                 </p>
-                <span className="mt-2 inline-flex items-center text-[10px] font-bold text-blue-700 dark:text-blue-300 uppercase tracking-wider">
+                <span className="mt-2 inline-flex items-center text-[11px] font-bold text-blue-700 dark:text-blue-300 uppercase tracking-wider">
                   ETB Escrow Required
                 </span>
               </button>
@@ -1943,7 +1943,7 @@ function CreateStudyForm() {
                         Variable operationalization <span className="font-normal">(optional — for codebook, recoding &amp; analysis)</span>
                       </span>
                       {hasVariableOperationalization(q.operationalization) && (
-                        <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                        <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                           {q.operationalization?.variableCode || "Configured"}
                         </span>
                       )}

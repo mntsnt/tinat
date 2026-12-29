@@ -402,7 +402,7 @@ export function StudyCalculatorsTab({
           <div className="space-y-4">
             <Card className="border-2 border-emerald-600/40 bg-gradient-to-br from-emerald-500/10 via-card to-background">
               <CardHeader className="pb-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600">
                   Recommended Study Sample Size
                 </span>
                 <CardTitle className="text-4xl font-extrabold text-foreground mt-1">

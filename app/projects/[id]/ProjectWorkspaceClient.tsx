@@ -1363,7 +1363,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   </div>
                   {tab.count !== null && (
                     <span
-                      className={`rounded-sm px-1.5 py-0.5 text-[10px] font-bold ${
+                      className={`rounded-sm px-1.5 py-0.5 text-[11px] font-bold ${
                         isActive
                           ? "bg-primary/10 text-primary"
                           : "bg-muted text-muted-foreground"
@@ -1420,7 +1420,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   <span>{tab.label}</span>
                   {tab.count !== undefined && tab.count > 0 && (
                     <span
-                      className={`rounded-sm px-1.5 py-0.2 text-[10px] font-bold ${
+                      className={`rounded-sm px-1.5 py-0.5 text-[11px] font-bold ${
                         isActive ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
                       }`}
                     >
@@ -1648,7 +1648,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             {m.title}
                           </span>
                           {m.phase && (
-                            <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                            <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
                               {m.phase.replace(/_/g, " ")}
                             </span>
                           )}
@@ -1681,7 +1681,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         <p className="text-foreground font-medium leading-snug">
                           {act.description}
                         </p>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-[11px] text-muted-foreground">
                           {new Date(act.createdAt).toLocaleDateString()} {new Date(act.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
@@ -1813,7 +1813,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           >
                             <div className="flex items-center justify-between gap-1 mb-1.5">
                               <span
-                                className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                                className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${
                                   task.priority === "URGENT"
                                     ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
                                     : task.priority === "HIGH"
@@ -1823,7 +1823,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                               >
                                 {task.priority}
                               </span>
-                              <span className="text-[10px] text-muted-foreground font-medium">{task.phase}</span>
+                              <span className="text-[11px] text-muted-foreground font-medium">{task.phase}</span>
                             </div>
 
                             <h4 className="font-semibold text-foreground leading-snug">
@@ -1843,7 +1843,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                                 <select
                                   value={task.status}
                                   onChange={(e) => handleTaskStatusChange(task.id, e.target.value)}
-                                  className="text-[10px] rounded border border-border bg-muted/40 p-0.5"
+                                  className="text-[11px] rounded border border-border bg-muted/40 p-0.5"
                                 >
                                   <option value="TODO">To Do</option>
                                   <option value="IN_PROGRESS">Progress</option>
@@ -1914,7 +1914,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           >
                             {task.title}
                           </h4>
-                          <div className="flex items-center gap-2 text-[10px] text-muted-foreground mt-0.5">
+                          <div className="flex items-center gap-2 text-[11px] text-muted-foreground mt-0.5">
                             <span>Phase: {task.phase}</span>
                             <span>•</span>
                             <span>Priority: {task.priority}</span>
@@ -1933,7 +1933,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           {task.assignee?.name || "Unassigned"}
                         </span>
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-sm ${
+                          className={`text-[11px] font-bold px-2 py-0.5 rounded-sm ${
                             task.status === "COMPLETED"
                               ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
                               : "bg-muted text-muted-foreground"
@@ -2031,12 +2031,12 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       <div className="flex items-center justify-between">
                         <span className="text-muted-foreground">Data clearance:</span>
                         {canAccessHealth ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
                             <ShieldCheck className="w-3 h-3" />
                             Cleared
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-muted-foreground">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground">
                             <Lock className="w-3 h-3" />
                             Restricted
                           </span>
@@ -2120,16 +2120,16 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             <span className="font-semibold text-foreground">
                               {file.name}
                             </span>
-                            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
+                            <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
                               v{file.version}
                             </span>
                             {file.isSensitiveHealthData && (
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 flex items-center gap-1">
+                              <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 flex items-center gap-1">
                                 <Lock className="w-2.5 h-2.5" /> Sensitive PHI
                               </span>
                             )}
                           </div>
-                          <span className="text-[10px] text-muted-foreground">
+                          <span className="text-[11px] text-muted-foreground">
                             Uploaded by {file.uploader?.name || "Team Member"} · {file.folder}
                           </span>
                         </div>
@@ -2702,7 +2702,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       <span className="font-bold text-sm text-foreground">
                         {ls.study.title}
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-sm bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
                         {ls.study.status}
                       </span>
                     </div>
@@ -2717,17 +2717,17 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         <div className="text-base font-bold text-primary dark:text-primary">
                           {ls.study._count?.responses || 0}
                         </div>
-                        <span className="text-[10px] text-muted-foreground">Participant Responses</span>
+                        <span className="text-[11px] text-muted-foreground">Participant Responses</span>
                       </div>
                       <div>
                         <div className="text-base font-bold text-foreground">
                           {ls.study._count?.questions || 0}
                         </div>
-                        <span className="text-[10px] text-muted-foreground">Instrument Questions</span>
+                        <span className="text-[11px] text-muted-foreground">Instrument Questions</span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-border text-[10px] text-muted-foreground">
+                    <div className="flex items-center justify-between pt-2 border-t border-border text-[11px] text-muted-foreground">
                       <span>Linked by {ls.linkedBy?.name}</span>
                       <Link
                         href={`/researcher/studies`}

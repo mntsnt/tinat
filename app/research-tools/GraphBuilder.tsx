@@ -576,13 +576,13 @@ export function GraphBuilder({
             <h1 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
               Graph Builder
             </h1>
-            <span className="rounded-sm border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+            <span className="rounded-sm border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
               {engineMode === "d3" ? "D3.js Instant SVG" : "Python · matplotlib"}
             </span>
           </div>
           <p className="mt-0.5 text-xs text-muted-foreground">
             Instant interactive D3 figures from your dataset, or switch to Python ({" "}
-            <kbd className="rounded-xs border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">
+            <kbd className="rounded-xs border border-border bg-muted px-1 py-0.5 font-mono text-[11px]">
               Ctrl+Enter
             </kbd>
             ) for custom scripts.
@@ -846,7 +846,7 @@ export function GraphBuilder({
             </div>
             {columnsExpanded && (
               <div className="flex max-h-20 flex-wrap items-center gap-1.5 overflow-y-auto border-t border-border/70 pt-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
                   Columns ({selectedColumns.length}/{fullTable.headers.length}):
                 </span>
                 {fullTable.headers.map((header) => {
@@ -961,7 +961,7 @@ export function GraphBuilder({
             <div className="flex flex-1 min-h-0 flex-col">
               {selectedColumns.length > 0 && (
                 <div className="shrink-0 flex flex-wrap items-center gap-1.5 border-b border-border/70 bg-muted/20 px-3.5 py-2">
-                  <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                     Copy ref:
                   </span>
                   {selectedColumns.map((header) => (
@@ -970,7 +970,7 @@ export function GraphBuilder({
                       type="button"
                       onClick={() => handleCopyColumn(header)}
                       title={`Copy data[${JSON.stringify(header)}]`}
-                      className="rounded-xs border border-border/80 bg-background px-1.5 py-0.5 font-mono text-[10px] text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400"
+                      className="rounded-xs border border-border/80 bg-background px-1.5 py-0.5 font-mono text-[11px] text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400"
                     >
                       {copiedColumn === header ? "Copied!" : header}
                     </button>
@@ -1110,7 +1110,7 @@ export function GraphBuilder({
                           className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                         />
                       </th>
-                      <th className="w-10 px-2 py-2 font-mono text-[10px] text-muted-foreground">
+                      <th className="w-10 px-2 py-2 font-mono text-[11px] text-muted-foreground">
                         #
                       </th>
                       {fullTable.headers.map((header) => (
@@ -1158,7 +1158,7 @@ export function GraphBuilder({
                                 className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                               />
                             </td>
-                            <td className="px-2 py-1.5 font-mono text-[10px] text-muted-foreground">
+                            <td className="px-2 py-1.5 font-mono text-[11px] text-muted-foreground">
                               {idx + 1}
                             </td>
                             {fullTable.headers.map((header, colIndex) => (
@@ -1200,7 +1200,7 @@ export function GraphBuilder({
                 <span className="text-xs font-medium text-foreground">
                   {fileName ? fileName : "Chart preview"}
                 </span>
-                <span className="font-mono text-[10px] text-muted-foreground">
+                <span className="font-mono text-[11px] text-muted-foreground">
                   ({selectedRowIndices.length}r × {selectedColumns.length}c)
                 </span>
               </div>
@@ -1271,7 +1271,7 @@ export function GraphBuilder({
               )}
             </div>
 
-            <div className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border/60 px-3.5 py-1.5 text-[10px] text-muted-foreground">
+            <div className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border/60 px-3.5 py-1.5 text-[11px] text-muted-foreground">
               <span>Dataset: <strong className="font-medium text-foreground">{activeDatasetTitle}</strong></span>
               <span>Chart: <strong className="font-medium text-foreground">{activeChart}</strong></span>
               <span>Cohort: <strong className="font-medium text-foreground">{selectedRowIndices.length} rows</strong></span>

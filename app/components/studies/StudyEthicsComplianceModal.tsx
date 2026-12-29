@@ -476,12 +476,12 @@ export function StudyEthicsComplianceModal({
                       2. Study Institutional Ethics Approval (Optional)
                     </h3>
                     {ethicsExempt ? (
-                      <span className="rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                      <span className="rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                         EXEMPT (ADMIN APPROVED)
                       </span>
                     ) : ethicsApproval ? (
                       <span
-                        className={`rounded-sm border px-2 py-0.5 text-[10px] font-semibold ${
+                        className={`rounded-sm border px-2 py-0.5 text-[11px] font-semibold ${
                           ethicsApproval.status === "VERIFIED"
                             ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                             : ethicsApproval.status === "PENDING"
@@ -492,7 +492,7 @@ export function StudyEthicsComplianceModal({
                         {ethicsApproval.status}
                       </span>
                     ) : (
-                      <span className="rounded-sm border border-border bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                      <span className="rounded-sm border border-border bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
                         NOT SUBMITTED
                       </span>
                     )}

@@ -216,7 +216,7 @@ export default async function ParticipantWalletPage() {
                     <p className="text-sm font-bold text-foreground">
                       Field Enumerator Accruals
                     </p>
-                    <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                    <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase bg-emerald-500/10 px-1.5 py-0.5 rounded">
                       Ethiopian Birr (ETB)
                     </span>
                   </div>

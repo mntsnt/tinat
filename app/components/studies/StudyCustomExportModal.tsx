@@ -398,7 +398,7 @@ export function StudyCustomExportModal({
                         className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                       />
                       <span className="font-medium text-foreground">Respondent Code</span>
-                      <span className="ml-auto text-[10px] text-muted-foreground">ID</span>
+                      <span className="ml-auto text-[11px] text-muted-foreground">ID</span>
                     </label>
                     <label className="flex cursor-pointer items-center gap-2 rounded-xs px-2 py-1.5 hover:bg-muted/50">
                       <input
@@ -408,7 +408,7 @@ export function StudyCustomExportModal({
                         className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                       />
                       <span className="font-medium text-foreground">Submission Timestamp</span>
-                      <span className="ml-auto text-[10px] text-muted-foreground">DATETIME</span>
+                      <span className="ml-auto text-[11px] text-muted-foreground">DATETIME</span>
                     </label>
                     {operationalizedScores.length > 0 && (format === "spss" || format === "r" || format === "stata") && (
                       <label className="flex cursor-pointer items-center gap-2 rounded-xs bg-emerald-500/5 px-2 py-1.5 hover:bg-emerald-500/10">
@@ -421,7 +421,7 @@ export function StudyCustomExportModal({
                         <span className="font-medium text-emerald-800 dark:text-emerald-300">
                           Operationalized Scores ({operationalizedScores.length})
                         </span>
-                        <span className="ml-auto text-[10px] text-emerald-700 dark:text-emerald-400">DERIVED</span>
+                        <span className="ml-auto text-[11px] text-emerald-700 dark:text-emerald-400">DERIVED</span>
                       </label>
                     )}
 
@@ -439,7 +439,7 @@ export function StudyCustomExportModal({
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-input text-emerald-600"
                         />
                         <span className="min-w-0 flex-1 text-foreground">
-                          <span className="mr-1 font-mono text-[10px] text-muted-foreground">
+                          <span className="mr-1 font-mono text-[11px] text-muted-foreground">
                             Q{idx + 1}.
                           </span>
                           {q.text}
@@ -543,7 +543,7 @@ export function StudyCustomExportModal({
                               className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                             />
                           </th>
-                          <th className="px-2 py-2 font-mono text-[10px] text-muted-foreground">#</th>
+                          <th className="px-2 py-2 font-mono text-[11px] text-muted-foreground">#</th>
                           <th className="px-2.5 py-2 font-medium text-foreground">Code</th>
                           <th className="px-2.5 py-2 font-medium text-foreground">Submitted</th>
                           {previewQuestions.map((q) => (
@@ -575,7 +575,7 @@ export function StudyCustomExportModal({
                                   className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                                 />
                               </td>
-                              <td className="px-2 py-1.5 font-mono text-[10px] text-muted-foreground">
+                              <td className="px-2 py-1.5 font-mono text-[11px] text-muted-foreground">
                                 {rowNumber}
                               </td>
                               <td className="px-2.5 py-1.5 font-mono text-[11px] text-foreground">

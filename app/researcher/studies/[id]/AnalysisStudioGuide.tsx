@@ -379,11 +379,11 @@ function PracticeLab({ lessonId }: { lessonId: string }) {
     <section className="border-t border-border py-8">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Practice lab</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Practice lab</p>
           <h2 className="mt-2 text-lg font-bold text-foreground">{practice.title}</h2>
           <p className="mt-1 text-xs text-muted-foreground">{practice.description}</p>
         </div>
-        <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[10px] text-muted-foreground">Synthetic</span>
+        <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground">Synthetic</span>
       </div>
 
       <div className="mt-5 overflow-x-auto rounded-xl border border-border">
@@ -413,7 +413,7 @@ function PracticeLab({ lessonId }: { lessonId: string }) {
           <ol className="mt-3 space-y-2">
             {practice.tasks.map((task, index) => (
               <li key={task} className="flex gap-2 text-sm leading-6 text-muted-foreground">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-muted text-[10px] font-bold text-foreground">{index + 1}</span>
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-muted text-[11px] font-bold text-foreground">{index + 1}</span>
                 {task}
               </li>
             ))}
@@ -608,7 +608,7 @@ const lessons: Lesson[] = [
     ],
     studioSteps: [
       "Open Analysis Studio → Table 1 & Cleaning → Codebook & Completeness.",
-      "Click Operationalize on any variable to record its Variable Code (e.g., SBP_MMHG), Measurement Level (Nominal / Ordinal / Continuous / etc.), Unit, and Operational Definition.",
+      "Click Edit metadata on any variable to record its Variable Code (e.g., SBP_MMHG), Measurement Level (Nominal / Ordinal / Continuous / etc.), Unit, and Operational Definition.",
       "Check which variables appear in the Cross-Tabs dropdown (categorical only) vs. Group Tests outcome dropdown (NUMBER and LINEAR_SCALE).",
     ],
     reportTemplate: "Variables were classified as categorical (reported as n and % [with valid denominator]) or numeric (reported as mean ± SD if approximately symmetric, or median [IQR] if skewed). Ordered scales were documented explicitly in the codebook.",
@@ -702,7 +702,7 @@ const lessons: Lesson[] = [
     studioSteps: [
       "Open Analysis Studio → Table 1 & Cleaning → Data Cleaning & Audit.",
       "Review the four summary cards: Total Collected, Missing Required, Duplicate Patterns, and Numeric Outliers (IQR).",
-      "Inspect flagged rows individually before using Exclude or the global Exclude Flagged toggle. Record Raw n, each reason, and Final n in your study notes.",
+      "Inspect flagged rows individually before using Exclude or the Exclude Flagged toggle in the More menu. Record Raw n, each reason, and Final n in your study notes.",
     ],
     reportTemplate: "Prior to analysis, [Raw N] collected submissions were screened for missing required fields, duplicate patterns, and implausible numeric values. [k] confirmed duplicate(s) and [m] out-of-range/incomplete record(s) were excluded according to prespecified rules, leaving an analytic cohort of N = [Final N]. Raw submissions were preserved unchanged.",
     commonMistakes: [
@@ -793,7 +793,7 @@ const lessons: Lesson[] = [
     ],
     studioSteps: [
       "Open Analysis Studio → Table 1 & Cleaning → Codebook & Completeness to view valid cell counts and Missing (%) for every question.",
-      "Compare N = X / Raw N in the Studio header when toggling Exclude incomplete or adding Filter rules.",
+      "Compare N = X / Raw N in the Studio header when toggling Exclude incomplete (in the More menu) or adding Filter rules.",
       "In Regression & OR, inspect Complete-Case N (and the per-predictor n shown under Crude OR whenever it differs from the multivariable model).",
     ],
     reportTemplate: "Of [Raw N] collected records, missing data ranged from [min%] to [max%] across study variables ([variable]: [k] missing, [p%]). Primary analyses used complete cases (N = [final n] for [model]). Potential bias from missingness was assessed by comparing [observed baseline characteristics] between included and excluded participants.",
@@ -856,7 +856,7 @@ const lessons: Lesson[] = [
     objectives: [
       "Operationalize abstract health concepts into measurable variables, units, cut points, and scoring rules.",
       "Preserve raw source fields when creating numeric bins, collapsed categories, or reverse-coded composite scores.",
-      "Use Tinat's Operationalize panel accurately (including its localStorage persistence caveat).",
+      "Use Tinat's Recode / Score panel accurately (including its localStorage persistence caveat).",
     ],
     sections: [
       {
@@ -874,8 +874,8 @@ const lessons: Lesson[] = [
         callout: "Never adjust cut points repeatedly just to chase p < 0.05. Prespecify clinical or literature-based thresholds whenever possible, and keep the continuous version for sensitivity checks.",
       },
       {
-        heading: "How Tinat's Operationalize panel works",
-        text: "Analysis Studio provides three built-in derived variable types right from the Operationalize button:",
+        heading: "How Tinat's Recode / Score panel works",
+        text: "Analysis Studio provides three built-in derived variable types right from the Recode / Score button:",
         bullets: [
           "Numeric bins (`numeric_bins`): half-open ranges `[min, max)` from any NUMBER or LINEAR_SCALE question (e.g., `<25, 25-44, >=45` or `Inadequate: <7, Adequate: >=7`).",
           "Category map (`category_map`): collapses categorical options into a target/positive group versus reference/other.",
@@ -885,7 +885,7 @@ const lessons: Lesson[] = [
       },
     ],
     studioSteps: [
-      "Open Analysis Studio and click Operationalize in the top toolbar.",
+      "Open Analysis Studio and click Recode / Score in the top toolbar.",
       "Choose Recode to create numeric bins or category maps, or Score to combine 2–20 numeric/scale items (tick Reverse code for negatively worded LINEAR_SCALE items).",
       "Open Table 1 & Cleaning → Codebook & Completeness to verify derived variables (`R1…` / `D1…`) appear with clear labels, then export a backup summary.",
     ],
@@ -1152,7 +1152,7 @@ const lessons: Lesson[] = [
       },
       {
         heading: "Print Figures vs. Graph Builder",
-        text: "Use Print Figures for a quick printable overview of your current cohort cards. When you need custom axes, D3 figure types (grouped bar, box, scatter, line), colors, or manuscript captions, click Graph Builder in the top toolbar to open your study dataset directly there.",
+        text: "Use Print Figures (under the More menu) for a quick printable overview of your current cohort cards. When you need custom axes, D3 figure types (grouped bar, box, scatter, line), colors, or manuscript captions, choose Graph Builder from the More menu to open your study dataset directly there.",
         bullets: [
           "Pair every exported figure with population, units, valid n, and exclusion criteria.",
           "Keep underlying raw tables/exports alongside figures for reproducibility.",
@@ -1163,7 +1163,7 @@ const lessons: Lesson[] = [
       "Open Analysis Studio → Charts and note the header `N = …` count.",
       "Toggle `%` and `#` on a categorical question, then switch a numeric card between Histogram and Box plot.",
       "Click a category bar to test Click-to-Stratify, verify the emerald filter pill updates `N = filtered / raw`, then click Clear Filter.",
-      "Try Print Figures for a quick PDF/print snapshot, or click Graph Builder for customizable manuscript charts.",
+      "Try Print Figures for a quick PDF/print snapshot, or choose Graph Builder from the More menu for customizable manuscript charts.",
     ],
     reportTemplate: "Figures were generated in Tinat Analysis Studio from the [unfiltered / filtered] analytic cohort (N = [n] of [raw N] collected). Numeric distributions are shown as [histograms / 1.5×IQR box plots]; categorical items display valid response percentages (missing counts noted in Table 1).",
     commonMistakes: [
@@ -1245,7 +1245,7 @@ const lessons: Lesson[] = [
       },
       {
         heading: "Cleaning Workbench & Codebook caveats",
-        text: "The Data Cleaning & Audit sub-tab shows up to the first 100 records in the scrollable table (use the global Exclude Flagged toggle to apply across the full dataset). In Codebook & Completeness, editing variable codes, levels, units, or definitions stores changes in browser `localStorage`—document them in your study protocol before switching devices.",
+        text: "The Data Cleaning & Audit sub-tab shows up to the first 100 records in the scrollable table (use Exclude Flagged in the More menu to apply across the full dataset). In Codebook & Completeness, editing variable codes, levels, units, or definitions stores changes in browser `localStorage`—document them in your study protocol before switching devices.",
         bullets: [
           "Copy Table exports tab-separated (TSV) text ready to paste straight into Word, Google Docs, or Excel.",
           "CSV exports headers including exact subgroup sample sizes `(n=…)` and test labels.",
@@ -2232,7 +2232,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
           if (!moduleLessons.length) return null;
           return (
             <div key={module} className="mb-3">
-              <p className="px-2 pb-1 pt-2 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{module}</p>
+              <p className="px-2 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{module}</p>
               {moduleLessons.map((item) => {
                 const index = lessons.findIndex((entry) => entry.id === item.id);
                 const active = item.id === activeId;
@@ -2248,14 +2248,14 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
                         : "border-transparent hover:bg-muted"
                     }`}
                   >
-                    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[9px] font-bold ${
+                    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-bold ${
                       done ? "bg-emerald-600 text-white" : active ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300" : "bg-muted text-muted-foreground"
                     }`}>
                       {done ? <Check className="h-3 w-3" /> : index + 1}
                     </span>
                     <span className="min-w-0">
                       <span className={`block truncate text-[11px] font-semibold ${active ? "text-emerald-800 dark:text-emerald-300" : "text-foreground"}`}>{item.title}</span>
-                      <span className="mt-0.5 block text-[9px] text-muted-foreground">{item.minutes} min</span>
+                      <span className="mt-0.5 block text-[11px] text-muted-foreground">{item.minutes} min</span>
                     </span>
                   </button>
                 );
@@ -2304,14 +2304,14 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
           <article className="mx-auto max-w-[1100px] px-5 py-8 sm:px-8 sm:py-10 xl:px-12">
             <header className="border-b border-border pb-7">
               <div className="flex items-center justify-between gap-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">{lesson.module} · {lesson.eyebrow}</p>
-                <span className="rounded-full border border-border px-2.5 py-1 text-[10px] text-muted-foreground">{lesson.minutes} min</span>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">{lesson.module} · {lesson.eyebrow}</p>
+                <span className="rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground">{lesson.minutes} min</span>
               </div>
               <h1 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{lesson.title}</h1>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{lesson.summary}</p>
               {lesson.objectives && lesson.objectives.length > 0 && (
                 <div className="mt-5 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.05] p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">Learning objectives</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">Learning objectives</p>
                   <ul className="mt-2 space-y-1.5">
                     {lesson.objectives.map((obj) => (
                       <li key={obj} className="flex gap-2 text-xs leading-5 text-foreground/85">
@@ -2328,7 +2328,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
               {lesson.sections.map((section, index) => (
                 <section key={section.heading} className="py-7">
                   <div className="flex gap-3">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">{index + 1}</span>
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">{index + 1}</span>
                     <div className="min-w-0">
                       <h2 className="text-base font-bold text-foreground">{section.heading}</h2>
                       <p className="mt-2 text-sm leading-7 text-foreground/85">{section.text}</p>
@@ -2369,11 +2369,11 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
 
             {lesson.studioSteps && lesson.studioSteps.length > 0 && (
               <section className="border-t border-border py-7">
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Try it in Studio</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Try it in Studio</p>
                 <ol className="mt-3 space-y-2">
                   {lesson.studioSteps.map((step, i) => (
                     <li key={step} className="flex gap-2.5 text-sm leading-6 text-foreground/85">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">{i + 1}</span>
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">{i + 1}</span>
                       <span>{step}</span>
                     </li>
                   ))}
@@ -2385,13 +2385,13 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
               <section className="border-t border-border py-7 grid gap-4 md:grid-cols-2">
                 {lesson.reportTemplate && (
                   <div className="rounded-xl border border-border bg-muted/20 p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-foreground">How to report the result</p>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">How to report the result</p>
                     <p className="mt-2 text-xs leading-6 text-muted-foreground italic">{lesson.reportTemplate}</p>
                   </div>
                 )}
                 {lesson.commonMistakes && lesson.commonMistakes.length > 0 && (
                   <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.04] p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-800 dark:text-amber-300">Common mistakes</p>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-800 dark:text-amber-300">Common mistakes</p>
                     <ul className="mt-2 space-y-1.5">
                       {lesson.commonMistakes.map((mistake) => (
                         <li key={mistake} className="flex gap-2 text-xs leading-5 text-muted-foreground">
@@ -2414,7 +2414,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
                   </h2>
                 </div>
                 {completed.includes(lesson.id) && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                     <Check className="h-3 w-3" /> Complete
                   </span>
                 )}
@@ -2484,7 +2484,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
 
             {lesson.references && lesson.references.length > 0 && (
               <section className="mt-6 rounded-xl border border-border/70 bg-muted/15 p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">References</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">References</p>
                 <ul className="mt-2 space-y-1.5">
                   {lesson.references.map((ref) => (
                     <li key={ref.label} className="text-xs leading-5 text-muted-foreground">
@@ -2512,7 +2512,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
             </div>
 
             <section className="border-t border-border pb-12 pt-8">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Further learning</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Further learning</p>
               <h2 className="mt-2 text-xl font-bold text-foreground">Curated free resources</h2>
               <p className="mt-2 text-xs text-muted-foreground">Independent resources for deeper study. Availability and course structure may change.</p>
               <div className="mt-5 grid gap-3 md:grid-cols-2">
@@ -2520,7 +2520,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
                   <a key={resource.title} href={resource.href} target="_blank" rel="noreferrer" className="group rounded-xl border border-border p-4 transition hover:border-emerald-500/50 hover:bg-muted/30">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{resource.tag}</span>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{resource.tag}</span>
                         <h3 className="mt-1 text-sm font-bold text-foreground">{resource.title}</h3>
                       </div>
                       <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-emerald-600" />

@@ -231,7 +231,7 @@ export function AskPublicClient({
                       <span>No account needed</span>
                     </span>
                     <div className="flex items-center gap-2.5">
-                      <span className="hidden sm:inline font-mono text-[10px] opacity-70">
+                      <span className="hidden sm:inline font-mono text-[11px] opacity-70">
                         Ctrl+Enter
                       </span>
                       <span
@@ -331,7 +331,7 @@ export function AskPublicClient({
                         {question.questionText}
                       </p>
                       {dateLabel && (
-                        <span className="shrink-0 font-mono text-[10px] text-muted-foreground pt-0.5">
+                        <span className="shrink-0 font-mono text-[11px] text-muted-foreground pt-0.5">
                           {dateLabel}
                         </span>
                       )}

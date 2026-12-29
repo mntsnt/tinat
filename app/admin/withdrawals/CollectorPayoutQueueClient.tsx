@@ -161,20 +161,20 @@ export function CollectorPayoutQueueClient() {
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-bold text-sm text-foreground">{item.user.name}</span>
                         {item.user.faydaVerified && (
-                          <Badge variant="success" className="gap-1 text-[10px]">
+                          <Badge variant="success" className="gap-1 text-[11px]">
                             <ShieldCheck className="h-3 w-3" /> Fayda Verified
                           </Badge>
                         )}
                         {item.status === "PAID" ? (
-                          <Badge variant="success" className="gap-1 text-[10px]">
+                          <Badge variant="success" className="gap-1 text-[11px]">
                             <CheckCircle2 className="h-3 w-3" /> Paid
                           </Badge>
                         ) : item.status === "REJECTED" ? (
-                          <Badge variant="danger" className="gap-1 text-[10px]">
+                          <Badge variant="danger" className="gap-1 text-[11px]">
                             <XCircle className="h-3 w-3" /> Rejected
                           </Badge>
                         ) : (
-                          <Badge variant="warning" className="gap-1 text-[10px]">
+                          <Badge variant="warning" className="gap-1 text-[11px]">
                             <Clock3 className="h-3 w-3" /> Pending Review
                           </Badge>
                         )}

@@ -227,7 +227,7 @@ export function DashboardNotificationBell() {
                   Notifications
                 </span>
                 {unreadCount > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <span className="px-1.5 py-0.5 rounded-sm text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                     {unreadCount} new
                   </span>
                 )}
@@ -291,7 +291,7 @@ export function DashboardNotificationBell() {
                         <p className={cn("text-xs font-semibold truncate", !item.isRead ? "text-foreground" : "text-foreground/80")}>
                           {item.title}
                         </p>
-                        <span className="text-[10px] text-muted-foreground whitespace-nowrap shrink-0">
+                        <span className="text-[11px] text-muted-foreground whitespace-nowrap shrink-0">
                           {timeAgo(item.createdAt)}
                         </span>
                       </div>

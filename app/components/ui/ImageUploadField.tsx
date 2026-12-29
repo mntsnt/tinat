@@ -308,7 +308,7 @@ export function ImageUploadField({
                     <span className="block text-[11px] font-semibold text-foreground truncate leading-snug">
                       {preset.title}
                     </span>
-                    <span className="block text-[10px] text-muted-foreground truncate mt-0.5">
+                    <span className="block text-[11px] text-muted-foreground truncate mt-0.5">
                       {preset.category}
                     </span>
                   </div>

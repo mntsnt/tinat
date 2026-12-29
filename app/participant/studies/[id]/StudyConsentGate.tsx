@@ -210,7 +210,7 @@ export function StudyConsentGate({
             <label className="flex items-start gap-3 p-3.5 rounded-md border border-border hover:bg-muted/30 cursor-pointer transition-colors">
               <input
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                className="mt-0.5 h-4 w-4 rounded border-border text-emerald-600 focus:ring-emerald-500"
                 checked={affirmVoluntary}
                 onChange={(e) => setAffirmVoluntary(e.target.checked)}
               />
@@ -222,7 +222,7 @@ export function StudyConsentGate({
             <label className="flex items-start gap-3 p-3.5 rounded-md border border-border hover:bg-muted/30 cursor-pointer transition-colors">
               <input
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                className="mt-0.5 h-4 w-4 rounded border-border text-emerald-600 focus:ring-emerald-500"
                 checked={affirmUnderstood}
                 onChange={(e) => setAffirmUnderstood(e.target.checked)}
               />

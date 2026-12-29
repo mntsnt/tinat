@@ -126,7 +126,7 @@ export default async function AcademyModuleOverviewPage({ params }: Props) {
                   >
                     <div className="space-y-1 pr-4">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-muted text-[10px] font-bold text-muted-foreground group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-muted text-[11px] font-bold text-muted-foreground group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                           {lesson.orderIndex}
                         </span>
                         <h4 className="text-xs sm:text-sm font-bold text-foreground group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors m-0">
