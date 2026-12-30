@@ -3,6 +3,7 @@ import crypto from "crypto";
 import test from "node:test";
 import {
   escapeTelegramHtml,
+  getAppBaseUrl,
   verifyTelegramWebhookSecret,
 } from "../lib/telegram";
 import {
@@ -188,4 +189,26 @@ test("buildAskDeckSvg and renderAskDeckPng generate valid SVG and PNG Ask decks"
   const png = await renderAskDeckPng(input);
   assert.equal(png.subarray(0, 4).toString("hex"), "89504e47");
   assert.ok(png.length > 5000);
+});
+
+test("getAppBaseUrl blocks ngrok URLs in production and falls back to https://tinat.et", () => {
+  const env = process.env as Record<string, string | undefined>;
+  const prevNodeEnv = env.NODE_ENV;
+  const prevAppUrl = env.APP_URL;
+  const prevPublicUrl = env.NEXT_PUBLIC_APP_URL;
+  try {
+    env.NODE_ENV = "production";
+    env.APP_URL = "https://inconsiderately-unsarcastical-valentino.ngrok-free.dev";
+    env.NEXT_PUBLIC_APP_URL = "https://inconsiderately-unsarcastical-valentino.ngrok-free.dev";
+    assert.equal(getAppBaseUrl(), "https://tinat.et");
+
+    env.APP_URL = "https://tinat.et/";
+    assert.equal(getAppBaseUrl(), "https://tinat.et");
+  } finally {
+    env.NODE_ENV = prevNodeEnv;
+    if (prevAppUrl === undefined) delete env.APP_URL;
+    else env.APP_URL = prevAppUrl;
+    if (prevPublicUrl === undefined) delete env.NEXT_PUBLIC_APP_URL;
+    else env.NEXT_PUBLIC_APP_URL = prevPublicUrl;
+  }
 });

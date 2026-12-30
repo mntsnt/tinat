@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { prisma } from "./prisma";
-import { SITE_URL } from "./siteUrl";
+import { CANONICAL_SITE_URL } from "./siteUrl";
 
 export interface TelegramInlineButton {
   text: string;
@@ -50,9 +50,23 @@ export function getTelegramChannelId(): string {
   return configured || "@tinat_et";
 }
 
+const TEMP_TUNNEL_OR_LOCAL_RE = /(ngrok|trycloudflare\.com|loca\.lt|localhost|127\.0\.0\.1)/i;
+
 export function getAppBaseUrl(): string {
-  const configured = (process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL || SITE_URL).trim();
-  return configured.replace(/\/+$/, "");
+  const configured = (
+    process.env.APP_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    CANONICAL_SITE_URL
+  )
+    .trim()
+    .replace(/\/+$/, "");
+
+  // Never leak temporary dev tunnel URLs (like ngrok) into production Telegram links or QR codes.
+  if (process.env.NODE_ENV === "production" && TEMP_TUNNEL_OR_LOCAL_RE.test(configured)) {
+    return CANONICAL_SITE_URL;
+  }
+
+  return configured || CANONICAL_SITE_URL;
 }
 
 export function escapeTelegramHtml(text: string): string {
