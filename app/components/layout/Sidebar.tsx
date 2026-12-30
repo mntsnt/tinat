@@ -20,7 +20,6 @@ import {
   Settings,
   UserRound,
   Wrench,
-  Calculator,
   ChartSpline,
 } from "lucide-react";
 
@@ -267,8 +266,6 @@ export function Sidebar({
       );
     const researcherTools = [
       ...links.filter(isResearcherToolLink),
-      { title: "Sample Size Calculator", href: "/research-tools/sample-size-calculator", icon: <Calculator /> },
-      { title: "Statistical Calculator", href: "/research-tools/statistical-calculator", icon: <ChartSpline /> },
       { title: "Graph Builder", href: "/research-tools/graph-builder", icon: <ChartSpline /> },
     ];
     const primaryLinks = links.filter((link) => !isResearcherToolLink(link));
