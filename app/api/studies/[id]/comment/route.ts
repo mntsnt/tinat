@@ -124,14 +124,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       if (parentOwnerId !== user.id) {
         void notifyUserByTelegram(
           parentOwnerId,
-          `<b>New Reply to Your Comment</b>\n${escapeTelegramHtml(user.name)} replied:\n&ldquo;${escapeTelegramHtml(snippet)}&rdquo;`,
+          `<b>New Reply to Your Comment</b>\n${escapeTelegramHtml(user.name)} replied:\n“${escapeTelegramHtml(snippet)}”`,
           { text: "View Study", url: `${appBaseUrl}/participant/studies/${id}` }
         );
       }
     } else if (study.researcherId !== user.id) {
       void notifyUserByTelegram(
         study.researcherId,
-        `<b>New Study Comment</b>\n${escapeTelegramHtml(user.name)} commented:\n&ldquo;${escapeTelegramHtml(snippet)}&rdquo;`,
+        `<b>New Study Comment</b>\n${escapeTelegramHtml(user.name)} commented:\n“${escapeTelegramHtml(snippet)}”`,
         { text: "View Discussion", url: `${appBaseUrl}/researcher/studies/${id}?view=discussion` }
       );
     }

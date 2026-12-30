@@ -745,7 +745,7 @@ export async function buildCommentsView(user: BotUserContext, baseUrl: string): 
 
   comments.forEach((c, idx) => {
     lines.push(
-      `${idx + 1}. <b>${escapeTelegramHtml(c.user.name)}</b> on <i>${escapeTelegramHtml(shorten(c.study.title, 36))}</i>\n    &ldquo;${escapeTelegramHtml(shorten(c.text, 90))}&rdquo;`
+      `${idx + 1}. <b>${escapeTelegramHtml(c.user.name)}</b> on <i>${escapeTelegramHtml(shorten(c.study.title, 36))}</i>\n    “${escapeTelegramHtml(shorten(c.text, 90))}”`
     );
     if (!seenStudies.has(c.study.id) && keyboard.length < 3) {
       seenStudies.add(c.study.id);

@@ -229,7 +229,7 @@ export async function POST(request: Request) {
       if (!user) {
         await sendTelegramMessage(
           chatId,
-          "Your Telegram account is not linked to Tinat yet.\nOpen <b>Settings &rarr; Apps &rarr; Connect Telegram</b> on tinat.et to link it.",
+          "Your Telegram account is not linked to Tinat yet.\nOpen <b>Settings → Apps → Connect Telegram</b> on tinat.et to link it.",
           { button: { text: "Open Tinat", url: baseUrl } }
         );
         return NextResponse.json({ ok: true });
@@ -329,7 +329,7 @@ export async function POST(request: Request) {
         } else {
           await sendTelegramMessage(
             chatId,
-            "Welcome to <b>Tinat</b>.\n\nTo receive study, collector, and reply alerts and browse directly from Telegram, open <b>Settings &rarr; Apps &rarr; Connect Telegram</b> on tinat.et.",
+            "Welcome to <b>Tinat</b>.\n\nTo receive study, collector, and reply alerts and browse directly from Telegram, open <b>Settings → Apps → Connect Telegram</b> on tinat.et.",
             { button: { text: "Open Tinat", url: baseUrl } }
           );
         }
@@ -360,7 +360,7 @@ export async function POST(request: Request) {
       if (!linkToken || linkToken.usedAt || linkToken.expiresAt.getTime() < Date.now()) {
         await sendTelegramMessage(
           chatId,
-          "This connect link has expired or was already used. Please generate a fresh link from <b>Settings &rarr; Apps</b> on tinat.et."
+          "This connect link has expired or was already used. Please generate a fresh link from <b>Settings → Apps</b> on tinat.et."
         );
         return NextResponse.json({ ok: true });
       }
@@ -403,7 +403,7 @@ export async function POST(request: Request) {
     if (!user) {
       await sendTelegramMessage(
         chatId,
-        "Your Telegram account is not linked to Tinat yet.\nOpen <b>Settings &rarr; Apps &rarr; Connect Telegram</b> on tinat.et to link it.",
+        "Your Telegram account is not linked to Tinat yet.\nOpen <b>Settings → Apps → Connect Telegram</b> on tinat.et to link it.",
         { button: { text: "Open Tinat", url: baseUrl } }
       );
       return NextResponse.json({ ok: true });
