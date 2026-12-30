@@ -31,4 +31,17 @@ test("parseFormAiRequest and buildFormGenerationPrompts support bilingual Ethiop
     bilingual: true,
   });
   assert.equal(englishParsed.bilingual, false);
+
+  const sidaamuParsed = parseFormAiRequest({
+    target: "form",
+    mode: "prompt",
+    prompt: "Community event registration form",
+    questionCount: 5,
+    language: "Sidaamu Afoo",
+    bilingual: true,
+  });
+  const sidaamuPrompts = buildFormGenerationPrompts(sidaamuParsed);
+  assert.match(sidaamuPrompts.systemPrompt, /Sidaamu Afoo/);
+  assert.match(sidaamuPrompts.systemPrompt, /Latin orthography for Somali and Sidaamu Afoo/);
+  assert.match(sidaamuPrompts.userPrompt, /Language: Sidaamu Afoo/);
 });

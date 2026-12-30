@@ -580,7 +580,7 @@ export function FormAiGeneratorModal({
                           onChange={(e) => setLanguage(e.target.value)}
                           className="h-8.5 w-full rounded-md border border-border bg-background px-2.5 text-xs"
                         >
-                          {["English", "Amharic", "Afaan Oromo", "Tigrinya", "Somali"].map((lang) => (
+                          {["English", "Amharic", "Afaan Oromo", "Tigrinya", "Somali", "Sidaamu Afoo"].map((lang) => (
                             <option key={lang} value={lang}>
                               {lang}
                             </option>
