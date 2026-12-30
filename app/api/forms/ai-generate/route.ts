@@ -187,16 +187,19 @@ export async function POST(req: Request) {
 
     const generated = parseAndSanitizeGeneratedForm(
       aiResult.content,
-      parsedInput.mode === "literature"
-        ? parsedInput.literature[0]?.title || "Literature Survey Form"
-        : "AI Generated Survey"
+      parsedInput.target === "study" && parsedInput.mode === "literature"
+        ? parsedInput.literature[0]?.title || "Literature Study Questionnaire"
+        : parsedInput.target === "study"
+          ? "AI Generated Study Questionnaire"
+          : "AI Generated Form"
     );
 
     await logActivity({
       userId: user.id,
       action: "FORM_AI_GENERATED",
-      description: `Generated ${generated.questions.length} form questions using AI (${parsedInput.mode} mode).`,
+      description: `Generated ${generated.questions.length} ${parsedInput.target} questions using AI (${parsedInput.mode} mode).`,
       metadata: {
+        target: parsedInput.target,
         mode: parsedInput.mode,
         questionCount: generated.questions.length,
         literatureCount: parsedInput.literature.length,

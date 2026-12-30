@@ -266,6 +266,7 @@ export default function EditFormPage() {
               )}
               <FormAiGeneratorModal
                 disabled={saving}
+                entityLabel="form"
                 hasExistingQuestions={questions.some((q) => Boolean(q.text.trim()))}
                 onApply={({ mode, title: aiTitle, description: aiDesc, questions: aiQuestions }) => {
                   const now = Date.now();

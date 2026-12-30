@@ -33,7 +33,14 @@ interface FormAiGeneratorModalProps {
   }) => void;
 }
 
-const PROMPT_EXAMPLES = [
+const FORM_PROMPT_EXAMPLES = [
+  "Event registration form with name, contact info, session choice, and dietary needs",
+  "Workshop feedback form with ratings, highlights, and improvement suggestions",
+  "Volunteer signup and availability intake form",
+  "Customer satisfaction and service quality feedback form",
+];
+
+const STUDY_PROMPT_EXAMPLES = [
   "Outpatient clinic satisfaction and waiting time survey",
   "Community sleep quality, caffeine intake, and stress questionnaire",
   "Post-workshop medical training feedback & confidence scale",
@@ -55,8 +62,10 @@ export function FormAiGeneratorModal({
   initialLiterature,
   onApply,
 }: FormAiGeneratorModalProps) {
+  const isStudy = entityLabel === "study";
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"prompt" | "literature">("prompt");
+  const activeTab = isStudy ? tab : "prompt";
 
   // Prompt settings
   const [prompt, setPrompt] = useState("");
@@ -108,7 +117,7 @@ export function FormAiGeneratorModal({
   }, [open]);
 
   useEffect(() => {
-    if (!open || tab !== "literature" || litSubTab !== "saved" || savedLoaded) return;
+    if (!open || !isStudy || activeTab !== "literature" || litSubTab !== "saved" || savedLoaded) return;
     let active = true;
     setLitLoading(true);
     fetch("/api/forms/ai-generate?saved=true")
@@ -125,7 +134,7 @@ export function FormAiGeneratorModal({
     return () => {
       active = false;
     };
-  }, [open, tab, litSubTab, savedLoaded]);
+  }, [open, isStudy, activeTab, litSubTab, savedLoaded]);
 
   async function handleSearchLiterature(e?: React.FormEvent) {
     if (e) e.preventDefault();
@@ -165,11 +174,11 @@ export function FormAiGeneratorModal({
 
   async function handleGenerate() {
     setError(null);
-    if (tab === "prompt" && prompt.trim().length < 5) {
+    if (activeTab === "prompt" && prompt.trim().length < 5) {
       setError(`Describe your ${entityLabel} idea in at least 5 characters.`);
       return;
     }
-    if (tab === "literature" && selectedLiterature.length === 0) {
+    if (isStudy && activeTab === "literature" && selectedLiterature.length === 0) {
       setError("Select at least 1 paper or trial from literature.");
       return;
     }
@@ -180,9 +189,10 @@ export function FormAiGeneratorModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          mode: tab,
+          target: entityLabel,
+          mode: activeTab,
           prompt: prompt.trim(),
-          literature: tab === "literature" ? selectedLiterature : [],
+          literature: isStudy && activeTab === "literature" ? selectedLiterature : [],
           questionCount,
           language,
           bilingual: language !== "English" && bilingual,
@@ -276,60 +286,68 @@ export function FormAiGeneratorModal({
 
                 {/* Generation form (auto-inserts directly into builder) */}
                 <>
-                    {/* Mode Tabs */}
-                    <div className="flex items-center gap-2 border-b border-border pb-2.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setTab("prompt");
-                          setError(null);
-                        }}
-                        className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                          tab === "prompt"
-                            ? "bg-emerald-600 text-white"
-                            : "bg-muted text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        <Wand2 className="h-3.5 w-3.5" />
-                        From Idea / Prompt
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setTab("literature");
-                          setError(null);
-                        }}
-                        className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                          tab === "literature"
-                            ? "bg-emerald-600 text-white"
-                            : "bg-muted text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        <BookOpen className="h-3.5 w-3.5" />
-                        From Selected Literature
-                        {selectedLiterature.length > 0 && (
-                          <Badge variant="secondary" className="ml-1 text-[11px] px-1.5 py-0">
-                            {selectedLiterature.length}
-                          </Badge>
-                        )}
-                      </button>
-                    </div>
+                    {/* Mode Tabs (literature grounding is for research studies only) */}
+                    {isStudy && (
+                      <div className="flex items-center gap-2 border-b border-border pb-2.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTab("prompt");
+                            setError(null);
+                          }}
+                          className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                            activeTab === "prompt"
+                              ? "bg-emerald-600 text-white"
+                              : "bg-muted text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          <Wand2 className="h-3.5 w-3.5" />
+                          From Idea / Prompt
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTab("literature");
+                            setError(null);
+                          }}
+                          className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                            activeTab === "literature"
+                              ? "bg-emerald-600 text-white"
+                              : "bg-muted text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          <BookOpen className="h-3.5 w-3.5" />
+                          From Selected Literature
+                          {selectedLiterature.length > 0 && (
+                            <Badge variant="secondary" className="ml-1 text-[11px] px-1.5 py-0">
+                              {selectedLiterature.length}
+                            </Badge>
+                          )}
+                        </button>
+                      </div>
+                    )}
 
-                    {tab === "prompt" ? (
+                    {activeTab === "prompt" ? (
                       <div className="space-y-3">
                         <div>
                           <label
                             htmlFor="form-ai-prompt"
                             className="mb-1.5 block text-xs font-semibold text-foreground"
                           >
-                            What should this {entityLabel} collect?
+                            {isStudy
+                              ? "What should this study questionnaire collect?"
+                              : "Describe the form you want to create"}
                           </label>
                           <textarea
                             id="form-ai-prompt"
                             rows={4}
                             value={prompt}
                             onChange={(e) => setPrompt(e.target.value)}
-                            placeholder="e.g., A short follow-up questionnaire for hypertension clinic patients measuring medication adherence, side effects, blood pressure check frequency, and barriers to refill."
+                            placeholder={
+                              isStudy
+                                ? "e.g., A short follow-up questionnaire for hypertension clinic patients measuring medication adherence, side effects, blood pressure check frequency, and barriers to refill."
+                                : "e.g., An event registration form asking for full name, email, organization, preferred session track, meal preference, and any special accommodations."
+                            }
                             className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
                           />
                         </div>
@@ -339,7 +357,7 @@ export function FormAiGeneratorModal({
                             Starter ideas:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
-                            {PROMPT_EXAMPLES.map((ex) => (
+                            {(isStudy ? STUDY_PROMPT_EXAMPLES : FORM_PROMPT_EXAMPLES).map((ex) => (
                               <button
                                 key={ex}
                                 type="button"
@@ -586,7 +604,7 @@ export function FormAiGeneratorModal({
                     {language !== "English" && (
                       <div className="space-y-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs">
                         <p className="leading-relaxed text-amber-900 dark:text-amber-200">
-                          <strong>Please recheck AI draft:</strong> Generated {language} questions may contain phrasing, dialect, or medical-term errors. Verify every item and scale label with a fluent speaker before publishing (forward&ndash;backward translation is recommended for IRB studies).
+                          <strong>Please recheck AI draft:</strong> Generated {language} questions may contain phrasing or dialect errors. Verify every item and option label with a fluent speaker before sharing{isStudy ? " (forward–backward translation is recommended for IRB studies)" : ""}.
                         </p>
                         <label className="flex cursor-pointer items-center gap-2 text-[11px] font-medium text-foreground">
                           <input

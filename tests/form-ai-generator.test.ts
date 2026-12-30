@@ -19,15 +19,25 @@ test("parseFormAiRequest validates prompt and literature modes strictly", () => 
     FormAiValidationError
   );
 
+  assert.throws(
+    () => parseFormAiRequest({ target: "form", mode: "literature", literature: [{ title: "Some paper" }] }),
+    FormAiValidationError
+  );
+
   const fromPrompt = parseFormAiRequest({
+    target: "form",
     mode: "prompt",
-    prompt: "Evaluate diabetes clinic waiting times and satisfaction",
+    prompt: "Event registration form with name, session choice, and dietary needs",
     questionCount: 25,
     language: "Amharic",
   });
+  assert.equal(fromPrompt.target, "form");
   assert.equal(fromPrompt.mode, "prompt");
   assert.equal(fromPrompt.questionCount, 20);
   assert.equal(fromPrompt.language, "Amharic");
+  const formPrompts = buildFormGenerationPrompts(fromPrompt);
+  assert.match(formPrompts.systemPrompt, /Do NOT assume this is a medical or academic research study/);
+  assert.doesNotMatch(formPrompts.userPrompt, /Reference literature/);
 
   const fromLit = parseFormAiRequest({
     mode: "literature",
@@ -42,6 +52,7 @@ test("parseFormAiRequest validates prompt and literature modes strictly", () => 
       },
     ],
   });
+  assert.equal(fromLit.target, "study");
   assert.equal(fromLit.mode, "literature");
   assert.equal(fromLit.literature.length, 1);
   assert.equal(fromLit.questionCount, 8);
@@ -134,9 +145,18 @@ test("AI form generation endpoint and UI modal are wired into form builders", ()
     "utf8"
   );
 
+  const modalSrc = fs.readFileSync(
+    path.join(process.cwd(), "app/forms/components/FormAiGeneratorModal.tsx"),
+    "utf8"
+  );
+
   assert.match(apiSrc, /export async function GET/);
   assert.match(apiSrc, /export async function POST/);
   assert.match(apiSrc, /searchUnifiedLiterature/);
   assert.match(newFormSrc, /FormAiGeneratorModal/);
+  assert.match(newFormSrc, /entityLabel="form"/);
   assert.match(editFormSrc, /FormAiGeneratorModal/);
+  assert.match(editFormSrc, /entityLabel="form"/);
+  assert.match(modalSrc, /isStudy && \(/);
+  assert.match(modalSrc, /FORM_PROMPT_EXAMPLES/);
 });

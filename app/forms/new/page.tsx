@@ -301,6 +301,7 @@ export default function NewFormPage() {
         <div className="flex flex-wrap items-center gap-2">
           <FormAiGeneratorModal
             disabled={saving}
+            entityLabel="form"
             hasExistingQuestions={questions.some((q) => Boolean(q.text.trim()))}
             onApply={({ mode, title: aiTitle, description: aiDesc, questions: aiQuestions }) => {
               const now = Date.now();

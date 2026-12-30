@@ -26,6 +26,7 @@ export interface FormAiLiteratureItem {
 
 export interface FormAiGenerateRequest {
   mode: "prompt" | "literature";
+  target: "form" | "study";
   prompt: string;
   literature: FormAiLiteratureItem[];
   questionCount: number;
@@ -76,10 +77,25 @@ export function parseFormAiRequest(body: unknown): FormAiGenerateRequest {
     throw new FormAiValidationError("Invalid request body.", 400);
   }
 
-  const mode = body.mode === "literature" ? "literature" : "prompt";
+  const rawTarget =
+    body.target === "form"
+      ? "form"
+      : body.target === "study"
+        ? "study"
+        : body.mode === "literature"
+          ? "study"
+          : "form";
+  const requestedMode = body.mode === "literature" ? "literature" : "prompt";
+  if (rawTarget === "form" && requestedMode === "literature") {
+    throw new FormAiValidationError(
+      "Tinat Forms generate questions from a prompt only. Describe your form idea directly.",
+      400
+    );
+  }
+  const mode = rawTarget === "form" ? "prompt" : requestedMode;
   const prompt = typeof body.prompt === "string" ? body.prompt.trim().slice(0, 2000) : "";
 
-  const rawLiterature = Array.isArray(body.literature) ? body.literature : [];
+  const rawLiterature = rawTarget === "study" && Array.isArray(body.literature) ? body.literature : [];
   const literature: FormAiLiteratureItem[] = rawLiterature
     .filter((item): item is Record<string, unknown> => isRecord(item) && typeof item.title === "string" && item.title.trim().length > 0)
     .slice(0, 8)
@@ -129,6 +145,7 @@ export function parseFormAiRequest(body: unknown): FormAiGenerateRequest {
 
   return {
     mode,
+    target: rawTarget,
     prompt,
     literature,
     questionCount,
@@ -142,14 +159,25 @@ export function buildFormGenerationPrompts(input: FormAiGenerateRequest): {
   systemPrompt: string;
   userPrompt: string;
 } {
-  const systemPrompt = `You are a survey methodology expert building structured private questionnaires for the Tinat platform.
+  const isStudy = input.target === "study";
+  const roleLine = isStudy
+    ? "You are a survey methodology expert building structured research questionnaires for the Tinat platform."
+    : "You are a practical form designer building clean, everyday digital forms (registrations, RSVPs, feedback, intake, applications, signups, polls, or short surveys) for Tinat Forms. Do NOT assume this is a medical or academic research study unless the user's prompt explicitly asks for one.";
+  const descriptionGuide = isStudy
+    ? "1-2 sentence participant-facing instructions"
+    : "1-2 sentence clear respondent-facing description explaining what the form is for";
+  const wordingGuide = isStudy
+    ? "plain, respectful health-survey wording"
+    : "plain, natural, everyday wording suited to the form's audience";
+
+  const systemPrompt = `${roleLine}
 Output ONLY a single valid JSON object (no markdown fences, no commentary) matching this exact TypeScript shape:
 {
-  "title": "Concise, clear form title",
-  "description": "1-2 sentence participant-facing instructions",
+  "title": "Concise, clear ${isStudy ? "questionnaire" : "form"} title",
+  "description": "${descriptionGuide}",
   "questions": [
     {
-      "text": "Clear, non-leading question stem",
+      "text": "Clear, concise question",
       "type": "SHORT_TEXT | LONG_TEXT | SINGLE_CHOICE | MULTIPLE_CHOICE | DROPDOWN | LINEAR_SCALE | YES_NO | DATE | NUMBER",
       "required": true,
       "options": ["Option A", "Option B"],
@@ -163,7 +191,7 @@ Output ONLY a single valid JSON object (no markdown fences, no commentary) match
 
 Strict Rules:
 1. "type" MUST be one of: ${FORM_AI_QUESTION_TYPES.join(", ")}.
-2. Choose diverse, natural question types matched to each variable (e.g. NUMBER for age/count/duration, YES_NO for binary screening, SINGLE_CHOICE/DROPDOWN for mutually exclusive categories, MULTIPLE_CHOICE for multi-select checkboxes, LINEAR_SCALE for Likert/satisfaction/severity ratings, SHORT_TEXT/LONG_TEXT for open-ended text).
+2. Choose diverse, natural question types matched to each item (e.g. NUMBER for counts/quantity/age, YES_NO for binary questions, SINGLE_CHOICE/DROPDOWN for mutually exclusive choices, MULTIPLE_CHOICE for multi-select checkboxes, LINEAR_SCALE for ratings/satisfaction, DATE for schedules/dates, SHORT_TEXT/LONG_TEXT for names/notes/open answers).
 3. For SINGLE_CHOICE, MULTIPLE_CHOICE, and DROPDOWN: include 2 to 7 concise, mutually exclusive "options" strings.
 4. For YES_NO: ${
     input.language === "English"
@@ -178,20 +206,20 @@ Strict Rules:
     input.language === "English"
       ? `Write all title, description, question stems, options, and scale labels in English.`
       : input.bilingual
-        ? `Write all title, description, question stems, options, and scale labels bilingually with natural ${input.language} first followed by its concise English translation in parentheses, e.g. "Local phrase (English translation)". Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali) and plain, respectful health-survey wording.`
-        : `Write all title, description, question stems, options, and scale labels in natural ${input.language}. Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali) and plain, respectful health-survey wording.`
+        ? `Write all title, description, question stems, options, and scale labels bilingually with natural ${input.language} first followed by its concise English translation in parentheses, e.g. "Local phrase (English translation)". Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali) and ${wordingGuide}.`
+        : `Write all title, description, question stems, options, and scale labels in natural ${input.language}. Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali) and ${wordingGuide}.`
   }`;
 
   const lines: string[] = [
-    `Generate a ${input.questionCount}-question survey/form.`,
+    `Generate a ${input.questionCount}-question ${isStudy ? "research study questionnaire" : "form"}.`,
     `Language: ${input.language}${input.bilingual ? " (bilingual: include English translation in parentheses)" : ""}.`,
   ];
 
   if (input.prompt) {
-    lines.push("", `User prompt / focus:\n${input.prompt}`);
+    lines.push("", `User prompt:\n${input.prompt}`);
   }
 
-  if (input.literature.length > 0) {
+  if (isStudy && input.literature.length > 0) {
     lines.push("", "Reference literature selected by the user:");
     input.literature.forEach((paper, idx) => {
       const metaParts = [
