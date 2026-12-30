@@ -4,6 +4,8 @@ import test from "node:test";
 import {
   escapeTelegramHtml,
   getAppBaseUrl,
+  sanitizeTelegramButtonUrl,
+  truncateTelegramText,
   verifyTelegramWebhookSecret,
 } from "../lib/telegram";
 import {
@@ -189,6 +191,28 @@ test("buildAskDeckSvg and renderAskDeckPng generate valid SVG and PNG Ask decks"
   const png = await renderAskDeckPng(input);
   assert.equal(png.subarray(0, 4).toString("hex"), "89504e47");
   assert.ok(png.length > 5000);
+});
+
+test("sanitizeTelegramButtonUrl allows only valid http(s) URLs", () => {
+  assert.equal(sanitizeTelegramButtonUrl("https://tinat.et/studies/1"), "https://tinat.et/studies/1");
+  assert.equal(sanitizeTelegramButtonUrl("http://example.com/paper"), "http://example.com/paper");
+  assert.equal(sanitizeTelegramButtonUrl("javascript:alert(1)"), null);
+  assert.equal(sanitizeTelegramButtonUrl("/relative/path"), null);
+  assert.equal(sanitizeTelegramButtonUrl("not a url"), null);
+  assert.equal(sanitizeTelegramButtonUrl(""), null);
+});
+
+test("truncateTelegramText respects max length without splitting HTML tags or entities", () => {
+  assert.equal(truncateTelegramText("Hello", 20), "Hello");
+  const withTag = "Hello <b>world</b> test";
+  const cutTag = truncateTelegramText(withTag, 9);
+  assert.ok(cutTag.endsWith("…"));
+  assert.ok(!cutTag.includes("<b"));
+
+  const withEntity = "A &amp; B";
+  const cutEntity = truncateTelegramText(withEntity, 6);
+  assert.ok(cutEntity.endsWith("…"));
+  assert.ok(!cutEntity.includes("&am"));
 });
 
 test("getAppBaseUrl blocks ngrok URLs in production and falls back to https://tinat.et", () => {

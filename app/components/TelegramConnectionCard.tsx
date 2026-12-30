@@ -29,7 +29,11 @@ export function TelegramConnectionCard({
     setError("");
     try {
       const res = await fetch("/api/telegram/link");
-      if (!res.ok) return;
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        if (data?.error) setError(data.error);
+        return;
+      }
       const data = (await res.json()) as TelegramStatus;
       setStatus(data);
       if (data.linked) {
@@ -45,6 +49,21 @@ export function TelegramConnectionCard({
   useEffect(() => {
     void loadStatus();
   }, [loadStatus]);
+
+  useEffect(() => {
+    if (!awaitingStart) return;
+    const refreshOnReturn = () => {
+      if (document.visibilityState === "visible") {
+        void loadStatus();
+      }
+    };
+    window.addEventListener("focus", refreshOnReturn);
+    document.addEventListener("visibilitychange", refreshOnReturn);
+    return () => {
+      window.removeEventListener("focus", refreshOnReturn);
+      document.removeEventListener("visibilitychange", refreshOnReturn);
+    };
+  }, [awaitingStart, loadStatus]);
 
   async function handleConnect() {
     setWorking(true);

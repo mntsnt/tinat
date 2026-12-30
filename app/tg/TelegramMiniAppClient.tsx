@@ -46,6 +46,8 @@ export function TelegramMiniAppClient() {
     }
 
     attemptedRef.current = true;
+    setStatus("loading");
+    setMessage("Signing you into Tinat...");
     try {
       const res = await fetch("/api/telegram/webapp-auth", {
         method: "POST",
@@ -86,12 +88,12 @@ export function TelegramMiniAppClient() {
   }, [authenticate]);
 
   useEffect(() => {
-    // Fallback if telegram-web-app.js doesn't load (e.g., opened in regular browser)
+    // Give slow mobile connections time to load telegram-web-app.js before showing the browser fallback
     const timer = window.setTimeout(() => {
       if (!attemptedRef.current && status === "loading") {
         void authenticate();
       }
-    }, 1500);
+    }, 4000);
     return () => window.clearTimeout(timer);
   }, [authenticate, status]);
 
@@ -100,7 +102,10 @@ export function TelegramMiniAppClient() {
       <Script
         src="https://telegram.org/js/telegram-web-app.js"
         strategy="afterInteractive"
-        onLoad={() => void authenticate()}
+        onLoad={() => {
+          attemptedRef.current = false;
+          void authenticate();
+        }}
       />
 
       <main className="flex min-h-dvh items-center justify-center bg-background p-5 text-foreground">

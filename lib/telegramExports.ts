@@ -233,8 +233,8 @@ export async function sendStudyExportToTelegram(
       const artifacts = await buildRExportArtifacts(dataset);
       const archive = createRExportArchive(artifacts);
       const bufferPromise = collectStreamBuffer(archive);
-      void archive.finalize();
-      buffer = await bufferPromise;
+      const [zipBuffer] = await Promise.all([bufferPromise, archive.finalize()]);
+      buffer = zipBuffer;
       filename = `${slug}-r.zip`;
       mimeType = "application/zip";
       label = "R Bundle (.zip)";
@@ -247,8 +247,8 @@ export async function sendStudyExportToTelegram(
       archive.append(Buffer.from(artifacts.dataset), { name: "dataset.dta" });
       archive.append(artifacts.analysisDo, { name: "analysis.do" });
       archive.append(artifacts.variableMapCsv, { name: "variable_map.csv" });
-      void archive.finalize();
-      buffer = await bufferPromise;
+      const [zipBuffer] = await Promise.all([bufferPromise, archive.finalize()]);
+      buffer = zipBuffer;
       filename = `${slug}-stata.zip`;
       mimeType = "application/zip";
       label = "Stata Bundle (.zip)";

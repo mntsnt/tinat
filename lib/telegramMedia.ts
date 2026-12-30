@@ -167,7 +167,6 @@ export function buildAskDeckSvg(input: AskDeckInput): Buffer {
   const qLineHeight = Math.round(qFontSize * 1.24);
   const qMaxChars = Math.max(20, Math.floor((cardW - cardPadX * 2) / (qFontSize * 0.56)));
   const qLines = wrapLines(questionText, qMaxChars, 6);
-
   const aFontSize = answerText.length > 420 ? 24 : answerText.length > 220 ? 28 : 32;
   const aLineHeight = Math.round(aFontSize * 1.48);
   const aMaxChars = Math.max(28, Math.floor((cardW - cardPadX * 2) / (aFontSize * 0.53)));
@@ -277,11 +276,13 @@ export async function renderAskDeckPng(input: AskDeckInput): Promise<Buffer> {
   const p = DECK_PALETTES[resolveTheme(input.theme)];
   const questionText = input.questionText.trim();
   const answerText = input.answerText.trim();
+  const safeQuestion = questionText.length > 260 ? `${questionText.slice(0, 259).trimEnd()}…` : questionText;
+  const safeAnswer = answerText.length > 760 ? `${answerText.slice(0, 759).trimEnd()}…` : answerText;
   const displayName = input.displayName.trim() || input.username;
   const username = input.username.trim().replace(/^@/, "");
 
-  const qFontSize = questionText.length > 140 ? 38 : questionText.length > 80 ? 42 : 46;
-  const aFontSize = answerText.length > 420 ? 24 : answerText.length > 220 ? 28 : 32;
+  const qFontSize = safeQuestion.length > 140 ? 38 : safeQuestion.length > 80 ? 42 : 46;
+  const aFontSize = safeAnswer.length > 420 ? 24 : safeAnswer.length > 220 ? 28 : 32;
 
   const dotElements = [];
   for (let row = 0; row < 3; row++) {
@@ -407,7 +408,7 @@ export async function renderAskDeckPng(input: AskDeckInput): Promise<Buffer> {
                     lineHeight: 1.24,
                     color: p.question,
                   },
-                  children: questionText,
+                  children: safeQuestion,
                 },
               },
               {
@@ -443,7 +444,7 @@ export async function renderAskDeckPng(input: AskDeckInput): Promise<Buffer> {
                     lineHeight: 1.48,
                     color: p.answer,
                   },
-                  children: answerText,
+                  children: safeAnswer,
                 },
               },
             ],

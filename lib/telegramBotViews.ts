@@ -4,6 +4,7 @@ import { getCompletedStudyLinksForUser } from "./identity/linkService";
 import { searchUnifiedLiterature } from "./literatureSearch";
 import {
   escapeTelegramHtml,
+  sanitizeTelegramButtonUrl,
   sendTelegramDocument,
   sendTelegramMessage,
   type TelegramInlineKeyboard,
@@ -293,7 +294,7 @@ export async function buildStatusView(user: BotUserContext, baseUrl: string): Pr
 
   if (user.role === "RESEARCHER") {
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    const [activeCount, totalResponses, recentResponses, pendingApps, recentComments] =
+    const [activeCount, totalResponses, recentResponses, pendingApps, recentStudyComments] =
       await Promise.all([
         prisma.study.count({
           where: { researcherId: user.id, status: "ACTIVE", ...NON_FORM_STUDY_WHERE },
@@ -314,14 +315,41 @@ export async function buildStatusView(user: BotUserContext, baseUrl: string): Pr
             study: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
           },
         }),
-        prisma.studyComment.count({
+        prisma.studyComment.findMany({
           where: {
-            userId: { not: user.id },
             createdAt: { gte: sevenDaysAgo },
             study: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
           },
+          select: { id: true, parentId: true, userId: true, createdAt: true },
         }),
       ]);
+
+    // Mirror dashboard logic: count only threads where a participant's latest comment lacks a researcher reply.
+    const commentThreads = new Map<
+      string,
+      { latestParticipantAt: number | null; latestResearcherReplyAt: number | null }
+    >();
+    for (const c of recentStudyComments) {
+      const threadId = c.parentId ?? c.id;
+      const ts = c.createdAt.getTime();
+      const entry = commentThreads.get(threadId) ?? {
+        latestParticipantAt: null,
+        latestResearcherReplyAt: null,
+      };
+      if (c.userId === user.id) {
+        if (c.parentId !== null && (entry.latestResearcherReplyAt === null || ts > entry.latestResearcherReplyAt)) {
+          entry.latestResearcherReplyAt = ts;
+        }
+      } else if (entry.latestParticipantAt === null || ts > entry.latestParticipantAt) {
+        entry.latestParticipantAt = ts;
+      }
+      commentThreads.set(threadId, entry);
+    }
+    const unansweredCommentsCount = Array.from(commentThreads.values()).filter(
+      (t) =>
+        t.latestParticipantAt !== null &&
+        (t.latestResearcherReplyAt === null || t.latestResearcherReplyAt < t.latestParticipantAt)
+    ).length;
 
     const fmt = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Africa/Addis_Ababa",
@@ -348,7 +376,7 @@ export async function buildStatusView(user: BotUserContext, baseUrl: string): Pr
       `Pace: <code>${buildSparkline(counts)}</code>`,
       "",
       `Pending collector apps: <b>${pendingApps}</b>`,
-      `New comments (7d): <b>${recentComments}</b>`,
+      `Unanswered comments (7d): <b>${unansweredCommentsCount}</b>`,
     ];
 
     return {
@@ -371,8 +399,8 @@ export async function buildStatusView(user: BotUserContext, baseUrl: string): Pr
     prisma.study.count({
       where: { status: "ACTIVE", isPrivate: false, ...NON_FORM_STUDY_WHERE },
     }),
-    prisma.studyDataCollector.count({ where: { userId: user.id } }),
-    prisma.collectorApplication.count({ where: { applicantId: user.id, status: "PENDING" } }),
+    prisma.studyDataCollector.count({ where: { userId: user.id, study: NON_FORM_STUDY_WHERE } }),
+    prisma.collectorApplication.count({ where: { applicantId: user.id, status: "PENDING", study: NON_FORM_STUDY_WHERE } }),
   ]);
   const balance = user.wallet?.balance ?? 0;
 
@@ -764,11 +792,12 @@ export async function buildCommentsView(user: BotUserContext, baseUrl: string): 
 
 export async function buildBrowseStudiesView(user: BotUserContext, baseUrl: string): Promise<BotView> {
   const completedLinks = await getCompletedStudyLinksForUser(user.id);
-  const completedIds = new Set(completedLinks.map((item) => item.studyId));
+  const completedIds = completedLinks.map((item) => item.studyId);
 
   const studies = await prisma.study.findMany({
     where: {
       status: "ACTIVE",
+      ...(completedIds.length > 0 ? { id: { notIn: completedIds } } : {}),
       AND: [
         NON_FORM_STUDY_WHERE,
         {
@@ -788,15 +817,11 @@ export async function buildBrowseStudiesView(user: BotUserContext, baseUrl: stri
       _count: { select: { questions: true, responses: true } },
     },
     orderBy: { createdAt: "desc" },
-    take: 12,
+    take: 25,
   });
 
   const open = studies
-    .filter(
-      (s) =>
-        !completedIds.has(s.id) &&
-        (s.participantTarget === 0 || s._count.responses < s.participantTarget)
-    )
+    .filter((s) => s.participantTarget === 0 || s._count.responses < s.participantTarget)
     .slice(0, 5);
 
   if (open.length === 0) {
@@ -935,6 +960,12 @@ export async function buildCollectorModeView(user: BotUserContext, baseUrl: stri
     lines.push("", `<b>Assigned studies (${assigned.length})</b>`);
     assigned.forEach((item, idx) => {
       lines.push(`${idx + 1}. ${escapeTelegramHtml(shorten(item.study.title, 48))}`);
+      keyboard.push([
+        {
+          text: `Collect: ${shorten(item.study.title, 26)}`,
+          webAppUrl: miniAppUrl(baseUrl, `/collector/studies/${item.study.id}`),
+        },
+      ]);
     });
   } else {
     lines.push("No assigned field studies yet.");
@@ -963,8 +994,8 @@ export async function buildAdminOverviewView(baseUrl: string): Promise<BotView> 
       prisma.user.count({ where: { role: "PARTICIPANT" } }),
       prisma.study.count({ where: { status: "ACTIVE", ...NON_FORM_STUDY_WHERE } }),
       prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }),
-      prisma.collectorApplication.count({ where: { status: "PENDING" } }),
-      prisma.ethicsApproval.count({ where: { status: "PENDING" } }),
+      prisma.collectorApplication.count({ where: { status: "PENDING", study: NON_FORM_STUDY_WHERE } }),
+      prisma.ethicsApproval.count({ where: { status: "PENDING", study: NON_FORM_STUDY_WHERE } }),
     ]);
 
   return {
@@ -1009,22 +1040,33 @@ export async function buildAdminStudiesView(baseUrl: string): Promise<BotView> {
     };
   }
 
-  const lines = [
-    "<b>Active Studies</b>",
-    ...studies.map(
-      (s, idx) =>
-        `${idx + 1}. <b>${escapeTelegramHtml(shorten(s.title, 46))}</b>\n    ${s._count.responses}${s.participantTarget > 0 ? ` / ${s.participantTarget}` : ""} responses`
-    ),
-  ];
+  const lines = ["<b>Active Studies</b>"];
+  const keyboard: TelegramInlineKeyboard = [];
+
+  studies.forEach((s, idx) => {
+    lines.push(
+      `${idx + 1}. <b>${escapeTelegramHtml(shorten(s.title, 46))}</b>\n    ${s._count.responses}${s.participantTarget > 0 ? ` / ${s.participantTarget}` : ""} responses`
+    );
+    keyboard.push([
+      {
+        text: `${idx + 1}. ${shorten(s.title, 30)}`,
+        callbackData: `study:${s.id}`,
+      },
+      {
+        text: "QR",
+        callbackData: `qr_study:${s.id}`,
+      },
+    ]);
+  });
+
+  keyboard.push([
+    { text: "Manage Studies", webAppUrl: miniAppUrl(baseUrl, "/admin/studies") },
+    { text: "Menu", callbackData: "menu" },
+  ]);
 
   return {
     text: lines.join("\n"),
-    keyboard: [
-      [
-        { text: "Manage Studies", webAppUrl: miniAppUrl(baseUrl, "/admin/studies") },
-        { text: "Menu", callbackData: "menu" },
-      ],
-    ],
+    keyboard,
   };
 }
 
@@ -1112,9 +1154,10 @@ export async function buildLiteratureSearchView(
       lines.push(
         `${idx + 1}. <b>${escapeTelegramHtml(shorten(paper.title, 90))}</b>\n    ${sourceLabel}${year ? ` · ${year}` : ""}${author ? ` · ${escapeTelegramHtml(shorten(author, 36))}` : ""}`
       );
-      if (paper.paperUrl) {
+      const safePaperUrl = sanitizeTelegramButtonUrl(paper.paperUrl);
+      if (safePaperUrl) {
         linkRow.push([
-          { text: `Open #${idx + 1}: ${shorten(paper.title, 30)}`, url: paper.paperUrl },
+          { text: `Open #${idx + 1}: ${shorten(paper.title, 30)}`, url: safePaperUrl },
         ]);
       }
     });
@@ -1207,7 +1250,7 @@ export async function buildAskMenuView(user: BotUserContext, baseUrl: string): P
     };
   }
 
-  const askUrl = `${baseUrl}/ask/${profile.username}`;
+  const askUrl = `${baseUrl}/ask/${encodeURIComponent(profile.username)}`;
   return {
     text: [
       "<b>Tinat Ask</b>",
@@ -1314,7 +1357,7 @@ export async function sendQrPairForResource(
       await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
       return;
     }
-    targetUrl = `${baseUrl}/ask/${profile.username}`;
+    targetUrl = `${baseUrl}/ask/${encodeURIComponent(profile.username)}`;
     title = `Tinat Ask — @${profile.username}`;
     filePrefix = `tinat-ask-${safeSlug(profile.username, "qr")}-qr`;
     backCallback = "ask_menu";
@@ -1363,7 +1406,10 @@ export async function sendQrPairForResource(
     targetUrl = `${baseUrl}/participant/studies/${study.id}`;
     title = study.title;
     filePrefix = `tinat-study-${safeSlug(study.title, study.id.slice(0, 8))}-qr`;
-    backCallback = user.role === "RESEARCHER" ? `study:${study.id}` : "browse_studies";
+    backCallback =
+      user.role === "RESEARCHER" || user.role === "ADMIN"
+        ? `study:${study.id}`
+        : "browse_studies";
   } else {
     const view = await buildQrHubView(user);
     await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });

@@ -29,13 +29,10 @@ export async function GET(request: Request) {
     });
   } catch (error) {
     console.error("[Telegram] GET /api/telegram/link error:", error);
-    return NextResponse.json({
-      configured: false,
-      botUsername: null,
-      linked: false,
-      telegramUsername: null,
-      linkedAt: null,
-    });
+    return NextResponse.json(
+      { error: "Unable to check Telegram connection status right now." },
+      { status: 503 }
+    );
   }
 }
 
@@ -54,40 +51,56 @@ export async function POST(request: Request) {
   const token = crypto.randomBytes(16).toString("hex");
   const expiresAt = new Date(Date.now() + LINK_TOKEN_TTL_MS);
 
-  await prisma.$transaction([
-    prisma.telegramLinkToken.deleteMany({
-      where: {
-        userId: auth.user.id,
-        usedAt: null,
-      },
-    }),
-    prisma.telegramLinkToken.create({
-      data: {
-        token,
-        userId: auth.user.id,
-        expiresAt,
-      },
-    }),
-  ]);
+  try {
+    await prisma.$transaction([
+      prisma.telegramLinkToken.deleteMany({
+        where: {
+          userId: auth.user.id,
+          usedAt: null,
+        },
+      }),
+      prisma.telegramLinkToken.create({
+        data: {
+          token,
+          userId: auth.user.id,
+          expiresAt,
+        },
+      }),
+    ]);
 
-  return NextResponse.json({
-    url: `https://t.me/${botUsername}?start=${token}`,
-    expiresAt: expiresAt.toISOString(),
-  });
+    return NextResponse.json({
+      url: `https://t.me/${botUsername}?start=${token}`,
+      expiresAt: expiresAt.toISOString(),
+    });
+  } catch (error) {
+    console.error("[Telegram] POST /api/telegram/link error:", error);
+    return NextResponse.json(
+      { error: "Could not create a Telegram link right now. Please try again." },
+      { status: 500 }
+    );
+  }
 }
 
 export async function DELETE(request: Request) {
   const auth = await requireUser(request);
   if (!auth.ok) return auth.response;
 
-  await prisma.$transaction([
-    prisma.telegramConnection.deleteMany({
-      where: { userId: auth.user.id },
-    }),
-    prisma.telegramLinkToken.deleteMany({
-      where: { userId: auth.user.id },
-    }),
-  ]);
+  try {
+    await prisma.$transaction([
+      prisma.telegramConnection.deleteMany({
+        where: { userId: auth.user.id },
+      }),
+      prisma.telegramLinkToken.deleteMany({
+        where: { userId: auth.user.id },
+      }),
+    ]);
 
-  return NextResponse.json({ linked: false });
+    return NextResponse.json({ linked: false });
+  } catch (error) {
+    console.error("[Telegram] DELETE /api/telegram/link error:", error);
+    return NextResponse.json(
+      { error: "Could not disconnect Telegram right now. Please try again." },
+      { status: 500 }
+    );
+  }
 }

@@ -27,6 +27,13 @@ export async function POST(request: Request) {
   const initData = typeof body?.initData === "string" ? body.initData : "";
   const nextRaw = typeof body?.next === "string" ? body.next : null;
 
+  if (!initData || initData.length > 8192) {
+    return NextResponse.json(
+      { error: "Could not verify Telegram session. Please reopen from the bot." },
+      { status: 401 }
+    );
+  }
+
   const verified = verifyTelegramWebAppInitData(initData, botToken);
   if (!verified) {
     return NextResponse.json(
@@ -59,7 +66,7 @@ export async function POST(request: Request) {
     const token = await createSession(connection.user.id);
     const redirectTo = sanitizeMiniAppNextPath(nextRaw, connection.user.role);
 
-    const forwardedProto = request.headers.get("x-forwarded-proto");
+    const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
     const isHttps =
       forwardedProto === "https" ||
       request.url.startsWith("https://") ||

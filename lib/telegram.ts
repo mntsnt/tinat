@@ -11,6 +11,37 @@ export interface TelegramInlineButton {
 
 export type TelegramInlineKeyboard = TelegramInlineButton[][];
 
+export function sanitizeTelegramButtonUrl(rawUrl: string | undefined): string | null {
+  if (!rawUrl || typeof rawUrl !== "string") return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+export function truncateTelegramText(htmlText: string, maxLength = 4096): string {
+  if (htmlText.length <= maxLength) return htmlText;
+  const safeLimit = Math.max(1, maxLength - 1);
+  let cut = htmlText.slice(0, safeLimit);
+  // Avoid cutting in the middle of an open HTML tag or entity
+  const lastOpenTag = cut.lastIndexOf("<");
+  const lastCloseTag = cut.lastIndexOf(">");
+  if (lastOpenTag > lastCloseTag) {
+    cut = cut.slice(0, lastOpenTag);
+  }
+  const lastAmp = cut.lastIndexOf("&");
+  const lastSemi = cut.lastIndexOf(";");
+  if (lastAmp > lastSemi && cut.length - lastAmp <= 10) {
+    cut = cut.slice(0, lastAmp);
+  }
+  return `${cut.trimEnd()}…`;
+}
+
 function toTelegramReplyMarkup(
   keyboard?: TelegramInlineKeyboard
 ): { inline_keyboard: Array<Array<Record<string, unknown>>> } | undefined {
@@ -19,14 +50,23 @@ function toTelegramReplyMarkup(
     .map((row) =>
       row
         .map((btn): Record<string, unknown> | null => {
+          const text = btn.text.trim();
+          if (!text) return null;
           if (btn.callbackData) {
-            return { text: btn.text, callback_data: btn.callbackData.slice(0, 64) };
+            return { text, callback_data: btn.callbackData.slice(0, 64) };
           }
-          if (btn.webAppUrl && btn.webAppUrl.startsWith("https://")) {
-            return { text: btn.text, web_app: { url: btn.webAppUrl } };
+          if (btn.webAppUrl) {
+            const safeUrl = sanitizeTelegramButtonUrl(btn.webAppUrl);
+            if (!safeUrl) return null;
+            if (safeUrl.startsWith("https://")) {
+              return { text, web_app: { url: safeUrl } };
+            }
+            return { text, url: safeUrl };
           }
-          if (btn.url || btn.webAppUrl) {
-            return { text: btn.text, url: btn.url || btn.webAppUrl };
+          if (btn.url) {
+            const safeUrl = sanitizeTelegramButtonUrl(btn.url);
+            if (!safeUrl) return null;
+            return { text, url: safeUrl };
           }
           return null;
         })
@@ -35,6 +75,43 @@ function toTelegramReplyMarkup(
     .filter((row) => row.length > 0);
   if (rows.length === 0) return undefined;
   return { inline_keyboard: rows };
+}
+
+async function cleanupBlockedConnection(chatId: string | number, status: number, body: string): Promise<void> {
+  if (
+    status === 403 &&
+    (body.includes("bot was blocked by the user") || body.includes("user is deactivated"))
+  ) {
+    try {
+      await prisma.telegramConnection.deleteMany({ where: { chatId: String(chatId) } });
+      console.warn(`[Telegram] Removed blocked/deactivated connection for chatId ${chatId}`);
+    } catch (err) {
+      console.error("[Telegram] Failed to remove blocked connection:", err);
+    }
+  }
+}
+
+export async function sendTelegramChatAction(
+  chatId: string | number,
+  action: "typing" | "upload_document" | "upload_photo"
+): Promise<void> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!token) return;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3000);
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendChatAction`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: String(chatId), action }),
+      signal: controller.signal,
+    });
+  } catch {
+    // Best-effort typing/upload indicator
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 export function isTelegramConfigured(): boolean {
@@ -94,7 +171,7 @@ export async function sendTelegramMessage(
   try {
     const payload: Record<string, unknown> = {
       chat_id: String(chatId),
-      text: htmlText,
+      text: truncateTelegramText(htmlText, 4096),
       parse_mode: "HTML",
       disable_web_page_preview: options?.disableWebPagePreview ?? true,
     };
@@ -116,6 +193,7 @@ export async function sendTelegramMessage(
     if (!res.ok) {
       const body = await res.text().catch(() => "");
       console.error(`[Telegram] sendMessage failed (${res.status}):`, body.slice(0, 300));
+      await cleanupBlockedConnection(chatId, res.status, body);
       return false;
     }
     return true;
@@ -146,7 +224,7 @@ export async function editTelegramMessage(
     const payload: Record<string, unknown> = {
       chat_id: String(chatId),
       message_id: messageId,
-      text: htmlText,
+      text: truncateTelegramText(htmlText, 4096),
       parse_mode: "HTML",
       disable_web_page_preview: options?.disableWebPagePreview ?? true,
     };
@@ -165,6 +243,7 @@ export async function editTelegramMessage(
       const body = await res.text().catch(() => "");
       // "message is not modified" happens when tapping the same tab button twice
       if (body.includes("message is not modified")) return true;
+      console.error(`[Telegram] editMessageText failed (${res.status}):`, body.slice(0, 250));
       return false;
     }
     return true;
@@ -218,7 +297,7 @@ export async function sendTelegramPhotoUrl(
     const payload: Record<string, unknown> = {
       chat_id: String(chatId),
       photo: photoUrl,
-      caption: captionHtml.slice(0, 1024),
+      caption: truncateTelegramText(captionHtml, 1024),
       parse_mode: "HTML",
     };
     const replyMarkup = toTelegramReplyMarkup(options?.keyboard);
@@ -235,6 +314,7 @@ export async function sendTelegramPhotoUrl(
     if (!res.ok) {
       const body = await res.text().catch(() => "");
       console.error(`[Telegram] sendPhotoUrl failed (${res.status}):`, body.slice(0, 250));
+      await cleanupBlockedConnection(chatId, res.status, body);
       return false;
     }
     return true;
@@ -265,19 +345,13 @@ export async function sendTelegramPhoto(
     form.append("chat_id", String(chatId));
     form.append("photo", photo, filename);
     if (captionHtml.trim()) {
-      form.append("caption", captionHtml.slice(0, 1024));
+      form.append("caption", truncateTelegramText(captionHtml, 1024));
       form.append("parse_mode", "HTML");
     }
     if (button) {
-      const inlineBtn =
-        button.webAppUrl && button.webAppUrl.startsWith("https://")
-          ? { text: button.text, web_app: { url: button.webAppUrl } }
-          : { text: button.text, url: button.url || button.webAppUrl };
-      if (inlineBtn.url || "web_app" in inlineBtn) {
-        form.append(
-          "reply_markup",
-          JSON.stringify({ inline_keyboard: [[inlineBtn]] })
-        );
+      const replyMarkup = toTelegramReplyMarkup([[button]]);
+      if (replyMarkup) {
+        form.append("reply_markup", JSON.stringify(replyMarkup));
       }
     }
 
@@ -326,7 +400,7 @@ export async function sendTelegramDocument(
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const timeout = setTimeout(() => controller.abort(), 45000);
 
   try {
     const form = new FormData();
@@ -335,7 +409,7 @@ export async function sendTelegramDocument(
     form.append("document", blob, filename);
 
     if (options?.captionHtml?.trim()) {
-      form.append("caption", options.captionHtml.slice(0, 1024));
+      form.append("caption", truncateTelegramText(options.captionHtml, 1024));
       form.append("parse_mode", "HTML");
     }
 

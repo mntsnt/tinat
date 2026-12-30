@@ -5,6 +5,7 @@ import {
   editTelegramMessage,
   escapeTelegramHtml,
   getAppBaseUrl,
+  sendTelegramChatAction,
   sendTelegramMessage,
   sendTelegramPhotoUrl,
   verifyTelegramWebhookSecret,
@@ -241,50 +242,78 @@ export async function POST(request: Request) {
       }
 
       if (data === "qr_ask" && (user.role === "RESEARCHER" || user.role === "PARTICIPANT" || user.role === "DATA_COLLECTOR")) {
+        void sendTelegramChatAction(chatId, "upload_document");
         await sendQrPairForResource(chatId, user, "ask", null, baseUrl);
         return NextResponse.json({ ok: true });
       }
       if (data.startsWith("qr_study:")) {
         const studyId = data.slice("qr_study:".length).trim();
+        if (!studyId) return NextResponse.json({ ok: true });
+        void sendTelegramChatAction(chatId, "upload_document");
         await sendQrPairForResource(chatId, user, "study", studyId, baseUrl);
         return NextResponse.json({ ok: true });
       }
       if (data.startsWith("qr_form:")) {
         const formId = data.slice("qr_form:".length).trim();
+        if (!formId) return NextResponse.json({ ok: true });
+        void sendTelegramChatAction(chatId, "upload_document");
         await sendQrPairForResource(chatId, user, "form", formId, baseUrl);
         return NextResponse.json({ ok: true });
       }
       if (data.startsWith("ask_deck:") && (user.role === "RESEARCHER" || user.role === "PARTICIPANT" || user.role === "DATA_COLLECTOR")) {
         const questionId = data.slice("ask_deck:".length).trim();
+        if (!questionId) return NextResponse.json({ ok: true });
+        void sendTelegramChatAction(chatId, "upload_document");
         await sendAskDeckPair(chatId, user, questionId, baseUrl);
         return NextResponse.json({ ok: true });
       }
       if (data.startsWith("exp_form_csv:")) {
-        await sendFormExportToTelegram(chatId, user, data.slice("exp_form_csv:".length).trim(), "csv");
+        const formId = data.slice("exp_form_csv:".length).trim();
+        if (!formId) return NextResponse.json({ ok: true });
+        void sendTelegramChatAction(chatId, "upload_document");
+        await sendFormExportToTelegram(chatId, user, formId, "csv");
         return NextResponse.json({ ok: true });
       }
       if (data.startsWith("exp_form_xlsx:")) {
-        await sendFormExportToTelegram(chatId, user, data.slice("exp_form_xlsx:".length).trim(), "xlsx");
+        const formId = data.slice("exp_form_xlsx:".length).trim();
+        if (!formId) return NextResponse.json({ ok: true });
+        void sendTelegramChatAction(chatId, "upload_document");
+        await sendFormExportToTelegram(chatId, user, formId, "xlsx");
         return NextResponse.json({ ok: true });
       }
       if (data.startsWith("exp_study_csv:")) {
-        await sendStudyExportToTelegram(chatId, user, data.slice("exp_study_csv:".length).trim(), "csv");
+        const studyId = data.slice("exp_study_csv:".length).trim();
+        if (!studyId) return NextResponse.json({ ok: true });
+        void sendTelegramChatAction(chatId, "upload_document");
+        await sendStudyExportToTelegram(chatId, user, studyId, "csv");
         return NextResponse.json({ ok: true });
       }
       if (data.startsWith("exp_study_xlsx:")) {
-        await sendStudyExportToTelegram(chatId, user, data.slice("exp_study_xlsx:".length).trim(), "xlsx");
+        const studyId = data.slice("exp_study_xlsx:".length).trim();
+        if (!studyId) return NextResponse.json({ ok: true });
+        void sendTelegramChatAction(chatId, "upload_document");
+        await sendStudyExportToTelegram(chatId, user, studyId, "xlsx");
         return NextResponse.json({ ok: true });
       }
       if (data.startsWith("exp_study_spss:")) {
-        await sendStudyExportToTelegram(chatId, user, data.slice("exp_study_spss:".length).trim(), "spss");
+        const studyId = data.slice("exp_study_spss:".length).trim();
+        if (!studyId) return NextResponse.json({ ok: true });
+        void sendTelegramChatAction(chatId, "upload_document");
+        await sendStudyExportToTelegram(chatId, user, studyId, "spss");
         return NextResponse.json({ ok: true });
       }
       if (data.startsWith("exp_study_r:")) {
-        await sendStudyExportToTelegram(chatId, user, data.slice("exp_study_r:".length).trim(), "r");
+        const studyId = data.slice("exp_study_r:".length).trim();
+        if (!studyId) return NextResponse.json({ ok: true });
+        void sendTelegramChatAction(chatId, "upload_document");
+        await sendStudyExportToTelegram(chatId, user, studyId, "r");
         return NextResponse.json({ ok: true });
       }
       if (data.startsWith("exp_study_stata:")) {
-        await sendStudyExportToTelegram(chatId, user, data.slice("exp_study_stata:".length).trim(), "stata");
+        const studyId = data.slice("exp_study_stata:".length).trim();
+        if (!studyId) return NextResponse.json({ ok: true });
+        void sendTelegramChatAction(chatId, "upload_document");
+        await sendStudyExportToTelegram(chatId, user, studyId, "stata");
         return NextResponse.json({ ok: true });
       }
 
@@ -336,6 +365,14 @@ export async function POST(request: Request) {
         return NextResponse.json({ ok: true });
       }
 
+      if (!/^[0-9a-f]{32}$/i.test(token)) {
+        await sendTelegramMessage(
+          chatId,
+          "This connect link is invalid or expired. Please generate a fresh link from <b>Settings → Apps</b> on tinat.et."
+        );
+        return NextResponse.json({ ok: true });
+      }
+
       const linkToken = await prisma.telegramLinkToken.findUnique({
         where: { token },
         include: {
@@ -365,14 +402,24 @@ export async function POST(request: Request) {
         return NextResponse.json({ ok: true });
       }
 
-      await prisma.$transaction([
-        prisma.telegramConnection.deleteMany({
+      const linkedOk = await prisma.$transaction(async (tx) => {
+        const consumed = await tx.telegramLinkToken.updateMany({
+          where: {
+            id: linkToken.id,
+            usedAt: null,
+            expiresAt: { gt: new Date() },
+          },
+          data: { usedAt: new Date() },
+        });
+        if (consumed.count !== 1) return false;
+
+        await tx.telegramConnection.deleteMany({
           where: {
             chatId,
             userId: { not: linkToken.userId },
           },
-        }),
-        prisma.telegramConnection.upsert({
+        });
+        await tx.telegramConnection.upsert({
           where: { userId: linkToken.userId },
           create: {
             userId: linkToken.userId,
@@ -384,12 +431,17 @@ export async function POST(request: Request) {
             username: telegramUsername,
             linkedAt: new Date(),
           },
-        }),
-        prisma.telegramLinkToken.update({
-          where: { id: linkToken.id },
-          data: { usedAt: new Date() },
-        }),
-      ]);
+        });
+        return true;
+      });
+
+      if (!linkedOk) {
+        await sendTelegramMessage(
+          chatId,
+          "This connect link has expired or was already used. Please generate a fresh link from <b>Settings → Apps</b> on tinat.et."
+        );
+        return NextResponse.json({ ok: true });
+      }
 
       await sendTelegramMessage(
         chatId,
@@ -437,12 +489,17 @@ export async function POST(request: Request) {
     }
 
     if (command === "/unlink") {
-      await prisma.telegramConnection.deleteMany({
-        where: { userId: user.id },
-      });
+      await prisma.$transaction([
+        prisma.telegramConnection.deleteMany({
+          where: { userId: user.id },
+        }),
+        prisma.telegramLinkToken.deleteMany({
+          where: { userId: user.id },
+        }),
+      ]);
       await sendTelegramMessage(
         chatId,
-        "Your Telegram account has been disconnected from Tinat. You can reconnect anytime in Settings."
+        "Your Telegram account has been disconnected from Tinat. You can reconnect anytime in <b>Settings → Apps</b>."
       );
       return NextResponse.json({ ok: true });
     }
@@ -502,6 +559,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ ok: true });
       }
       const query = args.join(" ").trim();
+      if (query) void sendTelegramChatAction(chatId, "typing");
       const view = query
         ? await buildLiteratureSearchView(query, baseUrl)
         : buildSearchPromptView(baseUrl);
@@ -511,6 +569,7 @@ export async function POST(request: Request) {
 
     if (!isCommand && trimmed.length >= 2) {
       if (user.role === "RESEARCHER") {
+        void sendTelegramChatAction(chatId, "typing");
         const view = await buildLiteratureSearchView(trimmed, baseUrl);
         await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
         return NextResponse.json({ ok: true });
