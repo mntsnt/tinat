@@ -23,7 +23,7 @@ export default async function ResearcherDashboard() {
 
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
 
-  const [studies, pendingCollectorApps, recentParticipantComments, recentResponses] =
+  const [studies, pendingCollectorApps, recentStudyComments, recentResponses] =
     await Promise.all([
       prisma.study.findMany({
         where: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
@@ -42,11 +42,10 @@ export default async function ResearcherDashboard() {
       }),
       prisma.studyComment.findMany({
         where: {
-          userId: { not: user.id },
           createdAt: { gte: sevenDaysAgo },
           study: { researcherId: user.id, ...NON_FORM_STUDY_WHERE },
         },
-        select: { studyId: true },
+        select: { id: true, studyId: true, parentId: true, userId: true, createdAt: true },
         orderBy: { createdAt: "desc" },
       }),
       prisma.response.findMany({
@@ -57,6 +56,39 @@ export default async function ResearcherDashboard() {
         select: { submittedAt: true },
       }),
     ]);
+
+  // Only surface comment threads where a participant's latest message has not been replied to by the researcher yet.
+  const commentThreads = new Map<
+    string,
+    { studyId: string; latestParticipantAt: number | null; latestResearcherReplyAt: number | null }
+  >();
+  for (const comment of recentStudyComments) {
+    const threadId = comment.parentId ?? comment.id;
+    const timestamp = comment.createdAt.getTime();
+    const existing = commentThreads.get(threadId) ?? {
+      studyId: comment.studyId,
+      latestParticipantAt: null,
+      latestResearcherReplyAt: null,
+    };
+    if (comment.userId === user.id) {
+      if (comment.parentId !== null) {
+        if (existing.latestResearcherReplyAt === null || timestamp > existing.latestResearcherReplyAt) {
+          existing.latestResearcherReplyAt = timestamp;
+        }
+      }
+    } else if (existing.latestParticipantAt === null || timestamp > existing.latestParticipantAt) {
+      existing.latestParticipantAt = timestamp;
+    }
+    commentThreads.set(threadId, existing);
+  }
+  const unansweredComments = Array.from(commentThreads.values())
+    .filter(
+      (thread): thread is { studyId: string; latestParticipantAt: number; latestResearcherReplyAt: number | null } =>
+        thread.latestParticipantAt !== null &&
+        (thread.latestResearcherReplyAt === null ||
+          thread.latestResearcherReplyAt < thread.latestParticipantAt)
+    )
+    .sort((a, b) => b.latestParticipantAt - a.latestParticipantAt);
 
   const dateKeyFormatter = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Africa/Addis_Ababa",
@@ -94,7 +126,7 @@ export default async function ResearcherDashboard() {
   const sevenDayTotal = last7Days.reduce((sum, day) => sum + day.count, 0);
   const avgPerDay = sevenDayTotal / 7;
   const hasAttention =
-    pendingCollectorApps.length > 0 || recentParticipantComments.length > 0;
+    pendingCollectorApps.length > 0 || unansweredComments.length > 0;
 
   const totalResponses = studies.reduce((sum, s) => sum + s._count.responses, 0);
   const activeStudies = studies.filter((s) => s.status === "ACTIVE").length;
@@ -155,18 +187,18 @@ export default async function ResearcherDashboard() {
                 : "collector applications"}
             </ButtonLink>
           )}
-          {recentParticipantComments.length > 0 && (
+          {unansweredComments.length > 0 && (
             <ButtonLink
-              href={`/researcher/studies/${recentParticipantComments[0].studyId}?view=discussion`}
+              href={`/researcher/studies/${unansweredComments[0].studyId}?view=discussion`}
               variant="outline"
               size="sm"
               className="h-7 gap-1.5 px-2.5 text-xs"
             >
               <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-              {recentParticipantComments.length}{" "}
-              {recentParticipantComments.length === 1
-                ? "new comment (7d)"
-                : "new comments (7d)"}
+              {unansweredComments.length}{" "}
+              {unansweredComments.length === 1
+                ? "unanswered comment (7d)"
+                : "unanswered comments (7d)"}
             </ButtonLink>
           )}
         </section>

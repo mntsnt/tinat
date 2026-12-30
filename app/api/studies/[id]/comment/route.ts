@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
@@ -136,6 +137,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       );
     }
 
+    revalidatePath("/researcher");
     return NextResponse.json({ comment });
   } catch (error) {
     console.error("Comment error:", error);
