@@ -513,6 +513,7 @@ export async function buildStudyDetailView(
         { text: "Discussion", webAppUrl: miniAppUrl(baseUrl, `/researcher/studies/${study.id}?view=discussion`) },
       ],
       [
+        { text: "Export Responses", callbackData: `export_study:${study.id}` },
         { text: "QR Code (PNG + SVG)", callbackData: `qr_study:${study.id}` },
       ],
       [
@@ -548,7 +549,7 @@ export async function buildMyFormsView(user: BotUserContext, baseUrl: string): P
     };
   }
 
-  const lines = ["<b>My Forms</b>", "Tap any form to receive its QR code (PNG + SVG)."];
+  const lines = ["<b>My Forms</b>", "Tap any form to export responses (CSV / Excel) or get its QR code."];
   const keyboard: TelegramInlineKeyboard = [];
 
   forms.forEach((form, idx) => {
@@ -557,8 +558,8 @@ export async function buildMyFormsView(user: BotUserContext, baseUrl: string): P
     );
     keyboard.push([
       {
-        text: `QR #${idx + 1}: ${shorten(form.title, 28)}`,
-        callbackData: `qr_form:${form.id}`,
+        text: `${idx + 1}. ${shorten(form.title, 30)}`,
+        callbackData: `form:${form.id}`,
       },
     ]);
   });
@@ -569,6 +570,102 @@ export async function buildMyFormsView(user: BotUserContext, baseUrl: string): P
   ]);
 
   return { text: lines.join("\n"), keyboard };
+}
+
+export async function buildFormDetailView(
+  user: BotUserContext,
+  formId: string,
+  baseUrl: string
+): Promise<BotView> {
+  const form = await prisma.study.findFirst({
+    where: { id: formId, ...TINAT_FORM_WHERE },
+    select: {
+      id: true,
+      title: true,
+      status: true,
+      researcherId: true,
+      _count: { select: { responses: true, questions: true } },
+    },
+  });
+
+  if (!form || (form.researcherId !== user.id && user.role !== "ADMIN")) {
+    return {
+      text: "Form not found or you do not have access.",
+      keyboard: [[{ text: "My Forms", callbackData: "my_forms" }, { text: "Menu", callbackData: "menu" }]],
+    };
+  }
+
+  return {
+    text: [
+      `<b>${escapeTelegramHtml(form.title)}</b>`,
+      `${form.status} · ${form._count.questions} questions · <b>${form._count.responses}</b> responses`,
+      "",
+      "Export form responses as <b>CSV</b> or <b>Excel (.xlsx)</b>, or download its QR code (PNG + SVG).",
+    ].join("\n"),
+    keyboard: [
+      [
+        { text: "Export CSV", callbackData: `exp_form_csv:${form.id}` },
+        { text: "Export Excel (.xlsx)", callbackData: `exp_form_xlsx:${form.id}` },
+      ],
+      [
+        { text: "QR Code (PNG + SVG)", callbackData: `qr_form:${form.id}` },
+        { text: "Open Responses", webAppUrl: miniAppUrl(baseUrl, `/forms/${form.id}/responses`) },
+      ],
+      [
+        { text: "Back to Forms", callbackData: "my_forms" },
+        { text: "Menu", callbackData: "menu" },
+      ],
+    ],
+  };
+}
+
+export async function buildStudyExportMenuView(
+  user: BotUserContext,
+  studyId: string
+): Promise<BotView> {
+  const study = await prisma.study.findFirst({
+    where: { id: studyId, ...NON_FORM_STUDY_WHERE },
+    select: {
+      id: true,
+      title: true,
+      researcherId: true,
+      _count: { select: { responses: true } },
+    },
+  });
+
+  if (!study || (study.researcherId !== user.id && user.role !== "ADMIN")) {
+    return {
+      text: "Study not found or you do not have access.",
+      keyboard: [[{ text: "My Studies", callbackData: "my_studies" }, { text: "Menu", callbackData: "menu" }]],
+    };
+  }
+
+  return {
+    text: [
+      `<b>Export Study Responses</b>`,
+      `<b>${escapeTelegramHtml(study.title)}</b>`,
+      `Responses: <b>${study._count.responses}</b> (coded &amp; de-identified)`,
+      "",
+      "Choose a file format to receive directly in chat:",
+    ].join("\n"),
+    keyboard: [
+      [
+        { text: "CSV", callbackData: `exp_study_csv:${study.id}` },
+        { text: "Excel (.xlsx)", callbackData: `exp_study_xlsx:${study.id}` },
+      ],
+      [
+        { text: "SPSS (.sav)", callbackData: `exp_study_spss:${study.id}` },
+        { text: "R (.zip)", callbackData: `exp_study_r:${study.id}` },
+      ],
+      [
+        { text: "Stata (.zip)", callbackData: `exp_study_stata:${study.id}` },
+      ],
+      [
+        { text: "Back to Study", callbackData: `study:${study.id}` },
+        { text: "Menu", callbackData: "menu" },
+      ],
+    ],
+  };
 }
 
 export async function buildCollectorAppsView(user: BotUserContext, baseUrl: string): Promise<BotView> {

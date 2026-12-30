@@ -19,6 +19,7 @@ import {
   buildCollectorAppsView,
   buildCollectorModeView,
   buildCommentsView,
+  buildFormDetailView,
   buildHelpView,
   buildHomeMenuView,
   buildLiteratureSearchView,
@@ -29,6 +30,7 @@ import {
   buildSearchPromptView,
   buildStatusView,
   buildStudyDetailView,
+  buildStudyExportMenuView,
   buildSubmissionsView,
   buildWalletView,
   sendAskDeckPair,
@@ -36,6 +38,10 @@ import {
   type BotUserContext,
   type BotView,
 } from "@/lib/telegramBotViews";
+import {
+  sendFormExportToTelegram,
+  sendStudyExportToTelegram,
+} from "@/lib/telegramExports";
 
 export const dynamic = "force-dynamic";
 
@@ -127,6 +133,11 @@ async function resolveCallbackView(
   // Shared Researcher & Participant tools (Tinat Forms + Tinat Ask)
   if (isResearcher || isParticipant) {
     if (data === "my_forms") return buildMyFormsView(user, baseUrl);
+    if (data.startsWith("form:")) {
+      const formId = data.slice("form:".length).trim();
+      if (!formId) return null;
+      return buildFormDetailView(user, formId, baseUrl);
+    }
     if (data === "ask_menu") return buildAskMenuView(user, baseUrl);
     if (data === "ask_decks") return buildAskDecksListView(user, baseUrl);
   }
@@ -141,6 +152,11 @@ async function resolveCallbackView(
       const studyId = data.slice("study:".length).trim();
       if (!studyId) return null;
       return buildStudyDetailView(user, studyId, baseUrl);
+    }
+    if (data.startsWith("export_study:")) {
+      const studyId = data.slice("export_study:".length).trim();
+      if (!studyId) return null;
+      return buildStudyExportMenuView(user, studyId);
     }
   }
 
@@ -160,10 +176,20 @@ async function resolveCallbackView(
     if (data === "admin_ethics") return buildAdminEthicsView(baseUrl);
     if (data === "collector_apps") return buildCollectorAppsView(user, baseUrl);
     if (data === "my_forms") return buildMyFormsView(user, baseUrl);
+    if (data.startsWith("form:")) {
+      const formId = data.slice("form:".length).trim();
+      if (!formId) return null;
+      return buildFormDetailView(user, formId, baseUrl);
+    }
     if (data.startsWith("study:")) {
       const studyId = data.slice("study:".length).trim();
       if (!studyId) return null;
       return buildStudyDetailView(user, studyId, baseUrl);
+    }
+    if (data.startsWith("export_study:")) {
+      const studyId = data.slice("export_study:".length).trim();
+      if (!studyId) return null;
+      return buildStudyExportMenuView(user, studyId);
     }
   }
 
@@ -231,6 +257,34 @@ export async function POST(request: Request) {
       if (data.startsWith("ask_deck:") && (user.role === "RESEARCHER" || user.role === "PARTICIPANT" || user.role === "DATA_COLLECTOR")) {
         const questionId = data.slice("ask_deck:".length).trim();
         await sendAskDeckPair(chatId, user, questionId, baseUrl);
+        return NextResponse.json({ ok: true });
+      }
+      if (data.startsWith("exp_form_csv:")) {
+        await sendFormExportToTelegram(chatId, user, data.slice("exp_form_csv:".length).trim(), "csv");
+        return NextResponse.json({ ok: true });
+      }
+      if (data.startsWith("exp_form_xlsx:")) {
+        await sendFormExportToTelegram(chatId, user, data.slice("exp_form_xlsx:".length).trim(), "xlsx");
+        return NextResponse.json({ ok: true });
+      }
+      if (data.startsWith("exp_study_csv:")) {
+        await sendStudyExportToTelegram(chatId, user, data.slice("exp_study_csv:".length).trim(), "csv");
+        return NextResponse.json({ ok: true });
+      }
+      if (data.startsWith("exp_study_xlsx:")) {
+        await sendStudyExportToTelegram(chatId, user, data.slice("exp_study_xlsx:".length).trim(), "xlsx");
+        return NextResponse.json({ ok: true });
+      }
+      if (data.startsWith("exp_study_spss:")) {
+        await sendStudyExportToTelegram(chatId, user, data.slice("exp_study_spss:".length).trim(), "spss");
+        return NextResponse.json({ ok: true });
+      }
+      if (data.startsWith("exp_study_r:")) {
+        await sendStudyExportToTelegram(chatId, user, data.slice("exp_study_r:".length).trim(), "r");
+        return NextResponse.json({ ok: true });
+      }
+      if (data.startsWith("exp_study_stata:")) {
+        await sendStudyExportToTelegram(chatId, user, data.slice("exp_study_stata:".length).trim(), "stata");
         return NextResponse.json({ ok: true });
       }
 
