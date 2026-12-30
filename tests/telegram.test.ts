@@ -93,16 +93,31 @@ test("buildMenuKeyboard and buildHomeMenuView return role-aware interactive butt
   assert.ok(rMenu.some((b) => b.callbackData === "my_studies"));
   assert.ok(rMenu.some((b) => b.callbackData === "collector_apps"));
   assert.ok(rMenu.some((b) => b.callbackData === "my_forms"));
+  assert.ok(rMenu.some((b) => b.callbackData === "search_prompt"));
+  assert.ok(!rMenu.some((b) => b.callbackData === "wallet"));
+  assert.ok(!rMenu.some((b) => b.callbackData === "browse_studies"));
+  assert.ok(!rMenu.some((b) => b.callbackData === "saved_studies"));
+  assert.ok(!rMenu.some((b) => b.callbackData === "submissions"));
+  assert.ok(!rMenu.some((b) => b.callbackData === "collector_mode"));
   assert.ok(rMenu.some((b) => b.webAppUrl?.includes("/tg?next=")));
 
   const pMenu = buildMenuKeyboard("PARTICIPANT", "https://tinat.et").flat();
   assert.ok(pMenu.some((b) => b.callbackData === "browse_studies"));
   assert.ok(pMenu.some((b) => b.callbackData === "saved_studies"));
   assert.ok(pMenu.some((b) => b.callbackData === "collector_mode"));
+  assert.ok(pMenu.some((b) => b.callbackData === "wallet"));
+  assert.ok(pMenu.some((b) => b.callbackData === "my_forms"));
+  assert.ok(!pMenu.some((b) => b.callbackData === "search_prompt"));
+  assert.ok(!pMenu.some((b) => b.callbackData === "my_studies"));
+  assert.ok(!pMenu.some((b) => b.callbackData === "collector_apps"));
+  assert.ok(!pMenu.some((b) => b.callbackData === "comments"));
 
   const aMenu = buildMenuKeyboard("ADMIN", "https://tinat.et").flat();
   assert.ok(aMenu.some((b) => b.callbackData === "admin_overview"));
   assert.ok(aMenu.some((b) => b.callbackData === "admin_ethics"));
+  assert.ok(!aMenu.some((b) => b.callbackData === "wallet"));
+  assert.ok(!aMenu.some((b) => b.callbackData === "search_prompt"));
+  assert.ok(!aMenu.some((b) => b.callbackData === "ask_menu"));
 
   const home = buildHomeMenuView(
     {
@@ -115,6 +130,18 @@ test("buildMenuKeyboard and buildHomeMenuView return role-aware interactive butt
   );
   assert.match(home.text, /Hello, <b>Abebe<\/b>/);
   assert.match(home.text, /<code>/);
+
+  const participantHome = buildHomeMenuView(
+    {
+      id: "u2",
+      name: "Sara Ali",
+      role: "PARTICIPANT",
+      wallet: { balance: 45, pendingBalance: 0, totalEarned: 80, totalWithdrawn: 0 },
+    },
+    "https://tinat.et"
+  );
+  assert.match(participantHome.text, /Hello, <b>Sara<\/b>/);
+  assert.doesNotMatch(participantHome.text, /PubMed|ScholarXiv|ClinicalTrials/);
 
   const wallet = buildWalletView(
     {

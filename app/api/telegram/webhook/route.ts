@@ -115,33 +115,56 @@ async function resolveCallbackView(
   user: BotUserContext,
   baseUrl: string
 ): Promise<BotView | null> {
+  const isResearcher = user.role === "RESEARCHER";
+  const isAdmin = user.role === "ADMIN";
+  const isParticipant = user.role === "PARTICIPANT" || user.role === "DATA_COLLECTOR";
+
   if (data === "menu") return buildHomeMenuView(user, baseUrl);
   if (data === "help") return buildHelpView(user.role);
   if (data === "status") return buildStatusView(user, baseUrl);
-  if (data === "wallet") return buildWalletView(user, baseUrl);
-  if (data === "search_prompt") return buildSearchPromptView(baseUrl);
-  if (data === "my_studies") return buildMyStudiesView(user, baseUrl);
-  if (data === "my_forms") return buildMyFormsView(user, baseUrl);
-  if (data === "collector_apps") return buildCollectorAppsView(user, baseUrl);
-  if (data === "comments") return buildCommentsView(user, baseUrl);
-  if (data === "browse_studies") return buildBrowseStudiesView(user, baseUrl);
-  if (data === "saved_studies") return buildSavedStudiesView(user, baseUrl);
-  if (data === "submissions") return buildSubmissionsView(user, baseUrl);
-  if (data === "collector_mode") return buildCollectorModeView(user, baseUrl);
-  if (data === "qr_hub") return buildQrHubView(user, baseUrl);
-  if (data === "ask_menu") return buildAskMenuView(user, baseUrl);
-  if (data === "ask_decks") return buildAskDecksListView(user, baseUrl);
+  if (data === "qr_hub") return buildQrHubView(user);
 
-  if (data.startsWith("study:")) {
-    const studyId = data.slice("study:".length).trim();
-    if (!studyId) return null;
-    return buildStudyDetailView(user, studyId, baseUrl);
+  // Shared Researcher & Participant tools (Tinat Forms + Tinat Ask)
+  if (isResearcher || isParticipant) {
+    if (data === "my_forms") return buildMyFormsView(user, baseUrl);
+    if (data === "ask_menu") return buildAskMenuView(user, baseUrl);
+    if (data === "ask_decks") return buildAskDecksListView(user, baseUrl);
   }
 
-  if (user.role === "ADMIN") {
+  // Researcher-only features
+  if (isResearcher) {
+    if (data === "search_prompt") return buildSearchPromptView(baseUrl);
+    if (data === "my_studies") return buildMyStudiesView(user, baseUrl);
+    if (data === "comments") return buildCommentsView(user, baseUrl);
+    if (data === "collector_apps") return buildCollectorAppsView(user, baseUrl);
+    if (data.startsWith("study:")) {
+      const studyId = data.slice("study:".length).trim();
+      if (!studyId) return null;
+      return buildStudyDetailView(user, studyId, baseUrl);
+    }
+  }
+
+  // Participant-only features
+  if (isParticipant) {
+    if (data === "browse_studies") return buildBrowseStudiesView(user, baseUrl);
+    if (data === "saved_studies") return buildSavedStudiesView(user, baseUrl);
+    if (data === "submissions") return buildSubmissionsView(user, baseUrl);
+    if (data === "collector_mode") return buildCollectorModeView(user, baseUrl);
+    if (data === "wallet") return buildWalletView(user, baseUrl);
+  }
+
+  // Admin-only features
+  if (isAdmin) {
     if (data === "admin_overview") return buildAdminOverviewView(baseUrl);
     if (data === "admin_studies") return buildAdminStudiesView(baseUrl);
     if (data === "admin_ethics") return buildAdminEthicsView(baseUrl);
+    if (data === "collector_apps") return buildCollectorAppsView(user, baseUrl);
+    if (data === "my_forms") return buildMyFormsView(user, baseUrl);
+    if (data.startsWith("study:")) {
+      const studyId = data.slice("study:".length).trim();
+      if (!studyId) return null;
+      return buildStudyDetailView(user, studyId, baseUrl);
+    }
   }
 
   return null;
@@ -191,7 +214,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ ok: true });
       }
 
-      if (data === "qr_ask") {
+      if (data === "qr_ask" && (user.role === "RESEARCHER" || user.role === "PARTICIPANT" || user.role === "DATA_COLLECTOR")) {
         await sendQrPairForResource(chatId, user, "ask", null, baseUrl);
         return NextResponse.json({ ok: true });
       }
@@ -205,7 +228,7 @@ export async function POST(request: Request) {
         await sendQrPairForResource(chatId, user, "form", formId, baseUrl);
         return NextResponse.json({ ok: true });
       }
-      if (data.startsWith("ask_deck:")) {
+      if (data.startsWith("ask_deck:") && (user.role === "RESEARCHER" || user.role === "PARTICIPANT" || user.role === "DATA_COLLECTOR")) {
         const questionId = data.slice("ask_deck:".length).trim();
         await sendAskDeckPair(chatId, user, questionId, baseUrl);
         return NextResponse.json({ ok: true });
@@ -338,12 +361,16 @@ export async function POST(request: Request) {
     }
 
     if (command === "/qr") {
-      const view = await buildQrHubView(user, baseUrl);
+      const view = await buildQrHubView(user);
       await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
       return NextResponse.json({ ok: true });
     }
 
     if (command === "/ask") {
+      if (user.role === "ADMIN") {
+        await sendHomeMenu(chatId, user, baseUrl);
+        return NextResponse.json({ ok: true });
+      }
       const view = await buildAskMenuView(user, baseUrl);
       await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
       return NextResponse.json({ ok: true });
@@ -385,6 +412,14 @@ export async function POST(request: Request) {
     }
 
     if (command === "/wallet") {
+      if (user.role !== "PARTICIPANT" && user.role !== "DATA_COLLECTOR") {
+        await sendTelegramMessage(
+          chatId,
+          "The Tinat Credits wallet is available on Participant accounts. Use <b>/studies</b> to view your studies.",
+          { keyboard: [[{ text: "Menu", callbackData: "menu" }]] }
+        );
+        return NextResponse.json({ ok: true });
+      }
       const view = buildWalletView(user, baseUrl);
       await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
       return NextResponse.json({ ok: true });
@@ -408,6 +443,10 @@ export async function POST(request: Request) {
     }
 
     if (command === "/search") {
+      if (user.role !== "RESEARCHER") {
+        await sendHomeMenu(chatId, user, baseUrl);
+        return NextResponse.json({ ok: true });
+      }
       const query = args.join(" ").trim();
       const view = query
         ? await buildLiteratureSearchView(query, baseUrl)
@@ -417,8 +456,12 @@ export async function POST(request: Request) {
     }
 
     if (!isCommand && trimmed.length >= 2) {
-      const view = await buildLiteratureSearchView(trimmed, baseUrl);
-      await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
+      if (user.role === "RESEARCHER") {
+        const view = await buildLiteratureSearchView(trimmed, baseUrl);
+        await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
+        return NextResponse.json({ ok: true });
+      }
+      await sendHomeMenu(chatId, user, baseUrl);
       return NextResponse.json({ ok: true });
     }
 

@@ -84,7 +84,6 @@ export function buildMenuKeyboard(role: string, baseUrl: string): TelegramInline
         { text: "Tinat Ask", callbackData: "ask_menu" },
       ],
       [
-        { text: "Wallet", callbackData: "wallet" },
         { text: "Open Tinat", webAppUrl: miniAppUrl(baseUrl, "/researcher") },
         { text: "Help", callbackData: "help" },
       ],
@@ -103,10 +102,6 @@ export function buildMenuKeyboard(role: string, baseUrl: string): TelegramInline
       ],
       [
         { text: "QR Codes", callbackData: "qr_hub" },
-        { text: "Tinat Ask", callbackData: "ask_menu" },
-      ],
-      [
-        { text: "Search Papers", callbackData: "search_prompt" },
         { text: "Open Admin", webAppUrl: miniAppUrl(baseUrl, "/admin") },
         { text: "Help", callbackData: "help" },
       ],
@@ -124,7 +119,7 @@ export function buildMenuKeyboard(role: string, baseUrl: string): TelegramInline
     ],
     [
       { text: "Collector Mode", callbackData: "collector_mode" },
-      { text: "Search Papers", callbackData: "search_prompt" },
+      { text: "My Forms", callbackData: "my_forms" },
     ],
     [
       { text: "QR Codes", callbackData: "qr_hub" },
@@ -139,21 +134,39 @@ export function buildMenuKeyboard(role: string, baseUrl: string): TelegramInline
 
 export function buildHomeMenuView(user: BotUserContext, baseUrl: string): BotView {
   const firstName = user.name.trim().split(/\s+/)[0] || user.name;
-  const lines = [
-    `Hello, <b>${escapeTelegramHtml(firstName)}</b>.`,
-    "",
-    user.role === "RESEARCHER"
-      ? "Tap a button below to check your studies, reviews, or pace. Send any research topic to search PubMed, ScholarXiv &amp; ClinicalTrials.gov without leaving chat."
-      : user.role === "ADMIN"
-        ? "Tap a button below for platform metrics, pending ethics, or collector applications."
-        : "Tap a button below to browse studies, check submissions, or view credits. Send any health topic to search research papers right here.",
-    "",
-    "<b>Try searching</b>",
-    "<code>sleep quality medical students</code>",
-    "<code>malaria vaccine ethiopia</code>",
-    "",
-    "Your account is connected.",
-  ];
+  let lines: string[];
+
+  if (user.role === "RESEARCHER") {
+    lines = [
+      `Hello, <b>${escapeTelegramHtml(firstName)}</b>.`,
+      "",
+      "Tap a button below to manage your studies, forms, collector applications, comments, QR codes, or Tinat Ask.",
+      "Send any research topic directly to search <b>PubMed</b>, <b>ScholarXiv</b> &amp; <b>ClinicalTrials.gov</b> in chat.",
+      "",
+      "<b>Try searching</b>",
+      "<code>sleep quality medical students</code>",
+      "<code>malaria vaccine ethiopia</code>",
+      "",
+      "Your researcher account is connected.",
+    ];
+  } else if (user.role === "ADMIN") {
+    lines = [
+      `Hello, <b>${escapeTelegramHtml(firstName)}</b>.`,
+      "",
+      "Tap a button below for platform overview metrics, active studies, pending ethics reviews, collector applications, or study QR codes.",
+      "",
+      "Your admin account is connected.",
+    ];
+  } else {
+    lines = [
+      `Hello, <b>${escapeTelegramHtml(firstName)}</b>.`,
+      "",
+      "Tap a button below to discover studies, check saved studies and submissions, view your Tinat Credits wallet, manage field collection, forms, QR codes, or Tinat Ask.",
+      "",
+      "Your participant account is connected.",
+    ];
+  }
+
   return {
     text: lines.join("\n"),
     keyboard: buildMenuKeyboard(user.role, baseUrl),
@@ -161,27 +174,69 @@ export function buildHomeMenuView(user: BotUserContext, baseUrl: string): BotVie
 }
 
 export function buildHelpView(role: string): BotView {
-  const lines = [
-    "<b>Tinat Bot Commands</b>",
-    "/menu — Interactive button menu",
-    "/open — Launch Tinat Mini App",
-    "/qr — Get QR codes (PNG + SVG) for studies, forms &amp; Ask",
-    "/ask — Tinat Ask QR &amp; answer decks (PNG + SVG)",
-    "/search <i>topic</i> — Search PubMed, ScholarXiv &amp; ClinicalTrials.gov",
-    "/status — Quick summary &amp; activity",
-    "/studies — View studies",
-    "/wallet — Tinat Credits balance",
-    "/unlink — Disconnect this Telegram account",
-    "/help — Show this guide",
-    "",
-    "<i>Tip:</i> You can also send plain text directly to search literature.",
-  ];
+  if (role === "RESEARCHER") {
+    return {
+      text: [
+        "<b>Tinat Bot Commands (Researcher)</b>",
+        "/menu — Interactive researcher menu",
+        "/open — Launch Tinat Mini App",
+        "/studies — Your studies &amp; progress",
+        "/status — Summary &amp; 7-day response pace",
+        "/search <i>topic</i> — Search PubMed, ScholarXiv &amp; ClinicalTrials.gov",
+        "/qr — Study, form &amp; Ask QR codes (PNG + SVG)",
+        "/ask — Tinat Ask QR &amp; answer decks (PNG + SVG)",
+        "/unlink — Disconnect this Telegram account",
+        "/help — Show this guide",
+        "",
+        "<i>Tip:</i> Send plain text directly to search literature.",
+      ].join("\n"),
+      keyboard: [
+        [
+          { text: "My Studies", callbackData: "my_studies" },
+          { text: "Menu", callbackData: "menu" },
+        ],
+      ],
+    };
+  }
+
+  if (role === "ADMIN") {
+    return {
+      text: [
+        "<b>Tinat Bot Commands (Admin)</b>",
+        "/menu — Interactive admin menu",
+        "/open — Launch Admin Mini App",
+        "/status — Platform overview",
+        "/studies — Active studies",
+        "/qr — Study &amp; form QR codes (PNG + SVG)",
+        "/unlink — Disconnect this Telegram account",
+        "/help — Show this guide",
+      ].join("\n"),
+      keyboard: [
+        [
+          { text: "Platform Overview", callbackData: "admin_overview" },
+          { text: "Menu", callbackData: "menu" },
+        ],
+      ],
+    };
+  }
+
   return {
-    text: lines.join("\n"),
+    text: [
+      "<b>Tinat Bot Commands (Participant)</b>",
+      "/menu — Interactive participant menu",
+      "/open — Launch Tinat Mini App",
+      "/studies — Browse open studies",
+      "/status — Completed studies, credits &amp; collector summary",
+      "/wallet — Tinat Credits balance",
+      "/qr — Study, form &amp; Ask QR codes (PNG + SVG)",
+      "/ask — Tinat Ask QR &amp; answer decks (PNG + SVG)",
+      "/unlink — Disconnect this Telegram account",
+      "/help — Show this guide",
+    ].join("\n"),
     keyboard: [
       [
+        { text: "Browse Studies", callbackData: "browse_studies" },
         { text: "Menu", callbackData: "menu" },
-        { text: role === "RESEARCHER" ? "My Studies" : "Browse Studies", callbackData: role === "RESEARCHER" ? "my_studies" : "browse_studies" },
       ],
     ],
   };
@@ -990,27 +1045,39 @@ export async function buildLiteratureSearchView(
   }
 }
 
-export async function buildQrHubView(user: BotUserContext, baseUrl: string): Promise<BotView> {
-  const isStaff = user.role === "RESEARCHER" || user.role === "ADMIN";
+export async function buildQrHubView(user: BotUserContext): Promise<BotView> {
+  const isAdmin = user.role === "ADMIN";
+  const isResearcher = user.role === "RESEARCHER";
+
+  const keyboard: TelegramInlineKeyboard = isAdmin
+    ? [
+        [
+          { text: "Active Study QR", callbackData: "admin_studies" },
+          { text: "My Form QR", callbackData: "my_forms" },
+        ],
+        [{ text: "Menu", callbackData: "menu" }],
+      ]
+    : [
+        [
+          {
+            text: isResearcher ? "Study QR" : "Open Study QR",
+            callbackData: isResearcher ? "my_studies" : "browse_studies",
+          },
+          { text: "Form QR", callbackData: "my_forms" },
+        ],
+        [
+          { text: "Tinat Ask QR", callbackData: "qr_ask" },
+          { text: "Ask Decks", callbackData: "ask_decks" },
+        ],
+        [{ text: "Menu", callbackData: "menu" }],
+      ];
+
   return {
     text: [
       "<b>QR Codes (PNG + SVG)</b>",
       "Choose what you want to generate a printable QR code for. Both lossless <b>PNG</b> and scalable <b>SVG</b> files are sent right here in chat.",
     ].join("\n"),
-    keyboard: [
-      [
-        {
-          text: isStaff ? "Study QR" : "Open Study QR",
-          callbackData: isStaff ? "my_studies" : "browse_studies",
-        },
-        ...(isStaff ? [{ text: "Form QR", callbackData: "my_forms" }] : []),
-      ],
-      [
-        { text: "Tinat Ask QR", callbackData: "qr_ask" },
-        { text: "Ask Decks", callbackData: "ask_decks" },
-      ],
-      [{ text: "Menu", callbackData: "menu" }],
-    ],
+    keyboard,
   };
 }
 
@@ -1201,7 +1268,7 @@ export async function sendQrPairForResource(
     filePrefix = `tinat-study-${safeSlug(study.title, study.id.slice(0, 8))}-qr`;
     backCallback = user.role === "RESEARCHER" ? `study:${study.id}` : "browse_studies";
   } else {
-    const view = await buildQrHubView(user, baseUrl);
+    const view = await buildQrHubView(user);
     await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
     return;
   }
