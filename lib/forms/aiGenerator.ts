@@ -206,8 +206,8 @@ Strict Rules:
     input.language === "English"
       ? `Write all title, description, question stems, options, and scale labels in English.`
       : input.bilingual
-        ? `Write all title, description, question stems, options, and scale labels bilingually with natural ${input.language} first followed by its concise English translation in parentheses, e.g. "Local phrase (English translation)". Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali and Sidaamu Afoo) and ${wordingGuide}.`
-        : `Write all title, description, question stems, options, and scale labels in natural ${input.language}. Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali and Sidaamu Afoo) and ${wordingGuide}.`
+        ? `Write all title, description, question stems, options, and scale labels bilingually with natural ${input.language} first followed by its concise English translation in parentheses, e.g. "Local phrase (English translation)". Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali) and ${wordingGuide}.`
+        : `Write all title, description, question stems, options, and scale labels in natural ${input.language}. Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali) and ${wordingGuide}.`
   }`;
 
   const lines: string[] = [
