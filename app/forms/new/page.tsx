@@ -27,6 +27,7 @@ import { useConfirm } from "../../components/ui/ConfirmDialog";
 import { ImageUploadField } from "../../components/ui/ImageUploadField";
 import { DEFAULT_BANNER_ASPECT, type BannerAspectRatio } from "@/lib/studyBanners";
 import { FormAiGeneratorModal } from "../components/FormAiGeneratorModal";
+import { FormSkipLogicControl, type DraftSkipRule } from "../components/FormSkipLogicControl";
 
 type QuestionTypeOption = {
   type: string;
@@ -61,6 +62,7 @@ interface FormQuestion {
   imageUrl?: string | null;
   imageAspect?: "16:9" | "1:1" | "4:3" | "3:4";
   optionImages?: string[];
+  skipRule?: DraftSkipRule | null;
 }
 
 export default function NewFormPage() {
@@ -127,6 +129,7 @@ export default function NewFormPage() {
       id: `q_${Date.now()}`,
       options: [...source.options],
       optionImages: [...(source.optionImages || [])],
+      skipRule: source.skipRule ? { ...source.skipRule } : null,
     };
     const nextQuestions = [...questions];
     nextQuestions.splice(index + 1, 0, newQ);
@@ -227,16 +230,28 @@ export default function NewFormPage() {
         description: description.trim() || null,
         coverImageUrl,
         coverImageAspect,
-        questions: questions.map((q) => {
+        questions: questions.map((q, idx) => {
           const isChoice = ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "DROPDOWN"].includes(q.type);
           let options = isChoice ? q.options.map((opt) => opt.trim()).filter(Boolean) : [];
           if (q.type === "YES_NO") {
             options = ["Yes", "No"];
           }
+          let skipRule: { dependsOnOrder: number; operator: string; value: string } | null = null;
+          if (q.skipRule && q.skipRule.value.trim()) {
+            const depIndex = questions.findIndex((item) => item.id === q.skipRule?.dependsOnId);
+            if (depIndex >= 0 && depIndex < idx) {
+              skipRule = {
+                dependsOnOrder: depIndex,
+                operator: q.skipRule.operator,
+                value: q.skipRule.value.trim(),
+              };
+            }
+          }
           return {
             text: q.text.trim(),
             type: q.type,
             required: q.required,
+            skipRule,
             options,
             optionImages: q.optionImages || [],
             imageUrl: q.imageUrl || null,
@@ -305,8 +320,9 @@ export default function NewFormPage() {
             hasExistingQuestions={questions.some((q) => Boolean(q.text.trim()))}
             onApply={({ mode, title: aiTitle, description: aiDesc, questions: aiQuestions }) => {
               const now = Date.now();
+              const mappedIds = aiQuestions.map((_, idx) => `q_ai_${now}_${idx}`);
               const mapped: FormQuestion[] = aiQuestions.map((q, idx) => ({
-                id: `q_ai_${now}_${idx}`,
+                id: mappedIds[idx],
                 text: q.text,
                 type: q.type,
                 required: q.required,
@@ -316,6 +332,17 @@ export default function NewFormPage() {
                 scaleMax: q.scaleMax,
                 scaleMinLabel: q.scaleMinLabel,
                 scaleMaxLabel: q.scaleMaxLabel,
+                skipRule:
+                  q.showIf &&
+                  q.showIf.dependsOnOrder >= 0 &&
+                  q.showIf.dependsOnOrder < idx &&
+                  mappedIds[q.showIf.dependsOnOrder]
+                    ? {
+                        dependsOnId: mappedIds[q.showIf.dependsOnOrder],
+                        operator: q.showIf.operator,
+                        value: q.showIf.value,
+                      }
+                    : null,
               }));
               if (!title.trim() && aiTitle) setTitle(aiTitle);
               if (!description.trim() && aiDesc) setDescription(aiDesc);
@@ -578,6 +605,25 @@ export default function NewFormPage() {
                         </div>
                       </div>
                     </div>
+                  )}
+
+                  {/* Conditional Skip Logic */}
+                  {qIndex > 0 && (
+                    <FormSkipLogicControl
+                      priorQuestions={questions.slice(0, qIndex).map((pq, pIdx) => ({
+                        id: pq.id,
+                        order: pIdx,
+                        text: pq.text,
+                        type: pq.type,
+                        options: pq.options,
+                        scaleMin: pq.scaleMin,
+                        scaleMax: pq.scaleMax,
+                      }))}
+                      rule={question.skipRule}
+                      onChange={(nextRule) =>
+                        updateQuestion(question.id, { skipRule: nextRule })
+                      }
+                    />
                   )}
                 </div>
 

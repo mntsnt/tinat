@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activityLog";
 import type { QuestionType } from "@/generated/prisma/client";
 import { TINAT_FORM_WHERE } from "@/lib/forms/classification";
+import { parseFormSkipRule, serializeFormSkipRule } from "@/lib/forms/skipLogic";
 import { normalizeBannerAspect } from "@/lib/studyBanners";
 
 export async function GET(req: Request) {
@@ -157,10 +158,17 @@ export async function POST(req: Request) {
               ? Math.round(Number(q.scaleMax))
               : null;
 
+            const relevant =
+              serializeFormSkipRule(q.skipRule, idx) ??
+              (typeof q.relevant === "string"
+                ? serializeFormSkipRule(parseFormSkipRule(q.relevant, idx), idx)
+                : null);
+
             return {
               text: q.text.trim(),
               type: qType,
               required: Boolean(q.required),
+              relevant,
               order: idx,
               imageUrl: typeof q.imageUrl === "string" && q.imageUrl.startsWith("data:image/") ? q.imageUrl : null,
               imageAspect: ["16:9", "1:1", "4:3", "3:4"].includes(q.imageAspect) ? q.imageAspect : "4:3",

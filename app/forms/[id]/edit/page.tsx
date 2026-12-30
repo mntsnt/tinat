@@ -8,6 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
 import { DEFAULT_BANNER_ASPECT, normalizeBannerAspect, type BannerAspectRatio } from "@/lib/studyBanners";
 import { FormAiGeneratorModal } from "../../components/FormAiGeneratorModal";
+import { FormSkipLogicControl, type DraftSkipRule } from "../../components/FormSkipLogicControl";
+import { parseFormSkipRule } from "@/lib/forms/skipLogic";
 
 type EditableQuestion = {
   id: string;
@@ -21,6 +23,7 @@ type EditableQuestion = {
   imageUrl?: string | null;
   imageAspect?: "16:9" | "1:1" | "4:3" | "3:4";
   options: Array<{ text: string; imageUrl?: string | null }>;
+  skipRule?: DraftSkipRule | null;
 };
 
 export default function EditFormPage() {
@@ -54,19 +57,35 @@ export default function EditFormPage() {
       setDescription(form.description || "");
       setCoverImageUrl(form.coverImageUrl || null);
       setCoverImageAspect(normalizeBannerAspect(form.coverImageAspect));
-      setQuestions((form.questions || []).map((question: any) => ({
-        id: question.id,
-        text: question.text,
-        type: question.type,
-        required: question.required,
-        scaleMin: question.scaleMin,
-        scaleMax: question.scaleMax,
-        scaleMinLabel: question.scaleMinLabel,
-        scaleMaxLabel: question.scaleMaxLabel,
-        imageUrl: question.imageUrl,
-        imageAspect: question.imageAspect || "4:3",
-        options: (question.options || []).map((option: any) => ({ text: option.text, imageUrl: option.imageUrl })),
-      })));
+      const rawQuestions = Array.isArray(form.questions) ? form.questions : [];
+      setQuestions(rawQuestions.map((question: any, idx: number) => {
+        const parsedRule = parseFormSkipRule(question.relevant, idx);
+        const parentQuestion =
+          parsedRule && parsedRule.dependsOnOrder >= 0 && parsedRule.dependsOnOrder < idx
+            ? rawQuestions[parsedRule.dependsOnOrder]
+            : null;
+        return {
+          id: question.id,
+          text: question.text,
+          type: question.type,
+          required: question.required,
+          scaleMin: question.scaleMin,
+          scaleMax: question.scaleMax,
+          scaleMinLabel: question.scaleMinLabel,
+          scaleMaxLabel: question.scaleMaxLabel,
+          imageUrl: question.imageUrl,
+          imageAspect: question.imageAspect || "4:3",
+          options: (question.options || []).map((option: any) => ({ text: option.text, imageUrl: option.imageUrl })),
+          skipRule:
+            parsedRule && parentQuestion
+              ? {
+                  dependsOnId: parentQuestion.id,
+                  operator: parsedRule.operator,
+                  value: parsedRule.value,
+                }
+              : null,
+        };
+      }));
       setLoading(false);
     }
     void load();
@@ -101,19 +120,33 @@ export default function EditFormPage() {
           ...(publish ? { status: "ACTIVE" } : {}),
           ...(responsesCount === 0
             ? {
-                questions: questions.map((question) => ({
-                  text: question.text,
-                  type: question.type,
-                  required: question.required,
-                  scaleMin: question.scaleMin,
-                  scaleMax: question.scaleMax,
-                  scaleMinLabel: question.scaleMinLabel,
-                  scaleMaxLabel: question.scaleMaxLabel,
-                  imageUrl: question.imageUrl,
-                  imageAspect: question.imageAspect,
-                  options: question.options.map((option) => option.text),
-                  optionImages: question.options.map((option) => option.imageUrl || ""),
-                })),
+                questions: questions.map((question, idx) => {
+                  let skipRule: { dependsOnOrder: number; operator: string; value: string } | null = null;
+                  if (question.skipRule && question.skipRule.value.trim()) {
+                    const depIndex = questions.findIndex((item) => item.id === question.skipRule?.dependsOnId);
+                    if (depIndex >= 0 && depIndex < idx) {
+                      skipRule = {
+                        dependsOnOrder: depIndex,
+                        operator: question.skipRule.operator,
+                        value: question.skipRule.value.trim(),
+                      };
+                    }
+                  }
+                  return {
+                    text: question.text,
+                    type: question.type,
+                    required: question.required,
+                    skipRule,
+                    scaleMin: question.scaleMin,
+                    scaleMax: question.scaleMax,
+                    scaleMinLabel: question.scaleMinLabel,
+                    scaleMaxLabel: question.scaleMaxLabel,
+                    imageUrl: question.imageUrl,
+                    imageAspect: question.imageAspect,
+                    options: question.options.map((option) => option.text),
+                    optionImages: question.options.map((option) => option.imageUrl || ""),
+                  };
+                }),
               }
             : {}),
         }),
@@ -254,6 +287,28 @@ export default function EditFormPage() {
                     )}
                   </div>
                 )}
+                {index > 0 && (
+                  <FormSkipLogicControl
+                    disabled={responsesCount > 0}
+                    priorQuestions={questions.slice(0, index).map((pq, pIdx) => ({
+                      id: pq.id,
+                      order: pIdx,
+                      text: pq.text,
+                      type: pq.type,
+                      options: pq.options.map((opt) => opt.text),
+                      scaleMin: pq.scaleMin,
+                      scaleMax: pq.scaleMax,
+                    }))}
+                    rule={question.skipRule}
+                    onChange={(nextRule) =>
+                      setQuestions((prev) =>
+                        prev.map((item) =>
+                          item.id === question.id ? { ...item, skipRule: nextRule } : item
+                        )
+                      )
+                    }
+                  />
+                )}
               </div>
             ))}
           </div>
@@ -270,8 +325,9 @@ export default function EditFormPage() {
                 hasExistingQuestions={questions.some((q) => Boolean(q.text.trim()))}
                 onApply={({ mode, title: aiTitle, description: aiDesc, questions: aiQuestions }) => {
                   const now = Date.now();
+                  const mappedIds = aiQuestions.map((_, idx) => `new_ai_${now}_${idx}`);
                   const mapped: EditableQuestion[] = aiQuestions.map((q, idx) => ({
-                    id: `new_ai_${now}_${idx}`,
+                    id: mappedIds[idx],
                     text: q.text,
                     type: q.type,
                     required: q.required,
@@ -280,6 +336,17 @@ export default function EditFormPage() {
                     scaleMinLabel: q.scaleMinLabel,
                     scaleMaxLabel: q.scaleMaxLabel,
                     options: q.options.map((text) => ({ text })),
+                    skipRule:
+                      q.showIf &&
+                      q.showIf.dependsOnOrder >= 0 &&
+                      q.showIf.dependsOnOrder < idx &&
+                      mappedIds[q.showIf.dependsOnOrder]
+                        ? {
+                            dependsOnId: mappedIds[q.showIf.dependsOnOrder],
+                            operator: q.showIf.operator,
+                            value: q.showIf.value,
+                          }
+                        : null,
                   }));
                   if (!title.trim() && aiTitle) setTitle(aiTitle);
                   if (!description.trim() && aiDesc) setDescription(aiDesc);

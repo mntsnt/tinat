@@ -13,6 +13,7 @@ import { Button, ButtonLink } from "../../components/ui/Button";
 import { StudyBanner } from "../../components/studies/StudyBanner";
 import { bannerAspectCss } from "@/lib/studyBanners";
 import { parseNonNegativeNumber, sanitizeNonNegativeNumberInput } from "@/lib/nonNegativeNumber";
+import { getVisibleFormQuestions } from "@/lib/forms/skipLogic";
 import { cacheOfflineForm, getCachedOfflineForm, queueOfflineSubmission, updateOfflineSubmission, getOfflineSubmissions, deleteOfflineSubmission, type OfflineSubmissionStatus } from "@/lib/offlineQueue";
 
 type QuestionOption = {
@@ -28,6 +29,7 @@ type Question = {
   text: string;
   type: string;
   required: boolean;
+  relevant?: string | null;
   order: number;
   scaleMin?: number | null;
   scaleMax?: number | null;
@@ -178,9 +180,16 @@ export default function PublicFormFillingPage({
 
     setError(null);
 
-    // Validate required and numeric questions
-    for (const q of form.questions) {
-      const val = answers[q.id];
+    // Compute visible questions using live skip logic and strip stale hidden answers
+    const visibleQuestions = getVisibleFormQuestions(form.questions, answers);
+    const visibleAnswers: Record<string, any> = {};
+    for (const q of visibleQuestions) {
+      if (q.id in answers) visibleAnswers[q.id] = answers[q.id];
+    }
+
+    // Validate required and numeric questions (visible questions only)
+    for (const q of visibleQuestions) {
+      const val = visibleAnswers[q.id];
       const isEmpty =
         val === undefined ||
         val === null ||
@@ -205,7 +214,7 @@ export default function PublicFormFillingPage({
       const submissionKey = (typeof crypto !== "undefined" && "randomUUID" in crypto)
         ? crypto.randomUUID()
         : `offline-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      const body = { answers, submissionKey, formRevision: form.updatedAt };
+      const body = { answers: visibleAnswers, submissionKey, formRevision: form.updatedAt };
       const saveForSync = async () => {
         await queueOfflineSubmission({
           id: submissionKey,
@@ -395,8 +404,8 @@ export default function PublicFormFillingPage({
           </div>
         )}
 
-        {/* Questions Cards */}
-        {form.questions.map((q, idx) => {
+        {/* Questions Cards (filtered live by skip logic) */}
+        {getVisibleFormQuestions(form.questions, answers).map((q, idx) => {
           const currentAnswer = answers[q.id];
 
           return (

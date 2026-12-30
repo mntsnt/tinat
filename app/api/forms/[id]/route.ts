@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/authGuard";
 import { prisma } from "@/lib/prisma";
 import type { QuestionType } from "@/generated/prisma/client";
 import { isTinatFormRecord } from "@/lib/forms/classification";
+import { parseFormSkipRule, serializeFormSkipRule } from "@/lib/forms/skipLogic";
 import { normalizeBannerAspect } from "@/lib/studyBanners";
 
 export async function GET(
@@ -181,14 +182,20 @@ export async function PATCH(
           text: q.text.trim(),
           type: q.type,
           required: Boolean(q.required),
+          relevant: q.relevant || null,
           options: q.options.map((opt) => opt.text.trim()),
         }))
       );
       const serializedIncoming = JSON.stringify(
-        body.questions.map((q: any) => ({
+        body.questions.map((q: any, idx: number) => ({
           text: String(q.text || "").trim(),
           type: validQuestionTypes.has(q.type) ? q.type : "SHORT_TEXT",
           required: Boolean(q.required),
+          relevant:
+            serializeFormSkipRule(q.skipRule, idx) ??
+            (typeof q.relevant === "string"
+              ? serializeFormSkipRule(parseFormSkipRule(q.relevant, idx), idx)
+              : null),
           options:
             q.type === "YES_NO"
               ? ["Yes", "No"]
@@ -219,6 +226,11 @@ export async function PATCH(
                 "YES_NO", "DATE", "DROPDOWN", "LINEAR_SCALE",
               ].includes(q.type) ? q.type : "SHORT_TEXT") as QuestionType,
               required: Boolean(q.required),
+              relevant:
+                serializeFormSkipRule(q.skipRule, idx) ??
+                (typeof q.relevant === "string"
+                  ? serializeFormSkipRule(parseFormSkipRule(q.relevant, idx), idx)
+                  : null),
               order: idx,
               scaleMin: q.type === "LINEAR_SCALE" ? Number(q.scaleMin) || 1 : null,
               scaleMax: q.type === "LINEAR_SCALE" ? Number(q.scaleMax) || 5 : null,

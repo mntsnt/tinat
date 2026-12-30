@@ -1,3 +1,8 @@
+import {
+  normalizeFormSkipRule,
+  type FormSkipRule,
+} from "./skipLogic";
+
 export const FORM_AI_QUESTION_TYPES = [
   "SHORT_TEXT",
   "LONG_TEXT",
@@ -44,6 +49,7 @@ export interface GeneratedFormQuestion {
   scaleMax?: number;
   scaleMinLabel?: string;
   scaleMaxLabel?: string;
+  showIf?: FormSkipRule;
 }
 
 export interface GeneratedFormPayload {
@@ -184,7 +190,8 @@ Output ONLY a single valid JSON object (no markdown fences, no commentary) match
       "scaleMin": 1,
       "scaleMax": 5,
       "scaleMinLabel": "Lowest",
-      "scaleMaxLabel": "Highest"
+      "scaleMaxLabel": "Highest",
+      "showIf": { "questionIndex": 0, "operator": "EQUALS", "value": "Option A" }
     }
   ]
 }
@@ -208,7 +215,8 @@ Strict Rules:
       : input.bilingual
         ? `Write all title, description, question stems, options, and scale labels bilingually with natural ${input.language} first followed by its concise English translation in parentheses, e.g. "Local phrase (English translation)". Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali) and ${wordingGuide}.`
         : `Write all title, description, question stems, options, and scale labels in natural ${input.language}. Use standard script (Ge'ez for Amharic and Tigrinya, Qubee for Afaan Oromo, standard Latin orthography for Somali) and ${wordingGuide}.`
-  }`;
+  }
+8. Optional "showIf" skip logic: Omit "showIf" on standalone questions. Add "showIf" ONLY when a follow-up question genuinely depends on a previous question's answer (e.g. "If yes, specify...", "If other, explain...", pickup point when transport = Yes). Use a 0-based "questionIndex" strictly smaller than the current question's index, an "operator" from EQUALS, NOT_EQUALS, CONTAINS, GREATER_THAN, LESS_THAN_OR_EQUAL, and for YES_NO / SINGLE_CHOICE / MULTIPLE_CHOICE / DROPDOWN an exact matching option string as "value" (for YES_NO always use "Yes" or "No").`;
 
   const lines: string[] = [
     `Generate a ${input.questionCount}-question ${isStudy ? "research study questionnaire" : "form"}.`,
@@ -336,6 +344,27 @@ export function parseAndSanitizeGeneratedForm(
           : "Strongly Agree";
     }
 
+    const currentIndex = questions.length;
+    let showIf: FormSkipRule | undefined;
+    const normalizedRule = normalizeFormSkipRule(rawQ.showIf, currentIndex);
+    if (normalizedRule) {
+      const parent = questions[normalizedRule.dependsOnOrder];
+      if (parent && (CHOICE_TYPES.has(parent.type) || parent.type === "YES_NO")) {
+        if (normalizedRule.operator === "EQUALS" || normalizedRule.operator === "NOT_EQUALS") {
+          const exact = parent.options.find(
+            (opt) => opt.toLowerCase() === normalizedRule.value.toLowerCase()
+          );
+          if (exact) {
+            showIf = { ...normalizedRule, value: exact };
+          }
+        } else if (normalizedRule.operator === "CONTAINS") {
+          showIf = normalizedRule;
+        }
+      } else if (parent) {
+        showIf = normalizedRule;
+      }
+    }
+
     questions.push({
       text: rawQ.text.trim().slice(0, 400),
       type,
@@ -344,6 +373,7 @@ export function parseAndSanitizeGeneratedForm(
       ...(type === "LINEAR_SCALE"
         ? { scaleMin, scaleMax, scaleMinLabel, scaleMaxLabel }
         : {}),
+      ...(showIf ? { showIf } : {}),
     });
   }
 

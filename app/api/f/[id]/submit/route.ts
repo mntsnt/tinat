@@ -4,6 +4,7 @@ import { checkRateLimit } from "@/lib/rateLimit";
 import { prisma } from "@/lib/prisma";
 import { generateRespondentCode, getOrCreateParticipantLink, getRespondentCode } from "@/lib/identity/linkService";
 import { isTinatFormRecord } from "@/lib/forms/classification";
+import { getVisibleFormQuestions } from "@/lib/forms/skipLogic";
 import { parseNonNegativeNumber } from "@/lib/nonNegativeNumber";
 
 function buildFormAnswerRows(
@@ -113,9 +114,15 @@ export async function POST(
       }
     }
 
-    // Validate required and numeric questions
-    for (const q of form.questions) {
-      const val = answers[q.id];
+    // Evaluate skip logic server-side so hidden questions are neither required nor persisted.
+    const visibleQuestions = getVisibleFormQuestions(
+      form.questions,
+      answers as Record<string, unknown>
+    );
+
+    // Validate required and numeric questions (visible questions only)
+    for (const q of visibleQuestions) {
+      const val = (answers as Record<string, unknown>)[q.id];
       const isEmpty =
         val === undefined ||
         val === null ||
@@ -158,7 +165,7 @@ export async function POST(
               where: { responseId: existing.id },
             });
 
-            const rows = buildFormAnswerRows(form.questions, answers, existing.id);
+            const rows = buildFormAnswerRows(visibleQuestions, answers as Record<string, unknown>, existing.id);
             if (rows.length > 0) {
               await tx.answer.createMany({ data: rows });
             }
@@ -201,7 +208,7 @@ export async function POST(
         },
       });
 
-      const rows = buildFormAnswerRows(form.questions, answers, resp.id);
+      const rows = buildFormAnswerRows(visibleQuestions, answers as Record<string, unknown>, resp.id);
       if (rows.length > 0) {
         await tx.answer.createMany({ data: rows });
       }

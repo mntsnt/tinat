@@ -131,6 +131,44 @@ test("parseAndSanitizeGeneratedForm normalizes fenced JSON and enforces valid Ti
   assert.equal(result.questions[4].type, "SHORT_TEXT");
 });
 
+test("parseAndSanitizeGeneratedForm keeps valid AI showIf rules and drops invalid ones", () => {
+  const raw = JSON.stringify({
+    title: "Event RSVP",
+    description: "Register for our upcoming workshop.",
+    questions: [
+      {
+        text: "Do you need transport?",
+        type: "YES_NO",
+        required: true,
+        options: ["Yes", "No"],
+        showIf: { questionIndex: 1, operator: "EQUALS", value: "Yes" },
+      },
+      {
+        text: "Which pickup point?",
+        type: "SINGLE_CHOICE",
+        required: true,
+        options: ["Bole", "Piazza"],
+        showIf: { questionIndex: 0, operator: "EQUALS", value: "yes" },
+      },
+      {
+        text: "Other notes",
+        type: "SHORT_TEXT",
+        required: false,
+        showIf: { questionIndex: 1, operator: "EQUALS", value: "NonExistentOption" },
+      },
+    ],
+  });
+
+  const parsed = parseAndSanitizeGeneratedForm(raw);
+  assert.equal(parsed.questions[0].showIf, undefined);
+  assert.deepEqual(parsed.questions[1].showIf, {
+    dependsOnOrder: 0,
+    operator: "EQUALS",
+    value: "Yes",
+  });
+  assert.equal(parsed.questions[2].showIf, undefined);
+});
+
 test("AI form generation endpoint and UI modal are wired into form builders", () => {
   const apiSrc = fs.readFileSync(
     path.join(process.cwd(), "app/api/forms/ai-generate/route.ts"),

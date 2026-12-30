@@ -54,6 +54,7 @@ export async function GET(
           text: q.text,
           type: q.type,
           required: q.required,
+          relevant: q.relevant,
           order: q.order,
           scaleMin: q.scaleMin,
           scaleMax: q.scaleMax,
