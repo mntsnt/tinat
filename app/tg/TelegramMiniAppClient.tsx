@@ -66,7 +66,7 @@ export function TelegramMiniAppClient() {
         setStatus("unlinked");
         setMessage(
           data.error ||
-            "Your Telegram account is not linked to Tinat yet. Connect it in Settings → Notifications."
+            "Your Telegram account is not linked to Tinat yet. Connect it in Settings → Apps."
         );
         return;
       }

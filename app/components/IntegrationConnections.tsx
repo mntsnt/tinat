@@ -120,7 +120,7 @@ function ConnectorLogo({ provider }: { provider: "google" | "orcid" | "zotero" }
   );
 }
 
-export function IntegrationConnections() {
+export function IntegrationConnections({ embedded = false }: { embedded?: boolean } = {}) {
   const [google, setGoogle] = useState<GoogleStatus | null>(null);
   const [orcid, setOrcid] = useState<OrcidStatus | null>(null);
   const [zotero, setZotero] = useState<ZoteroStatus | null>(null);
@@ -232,12 +232,8 @@ export function IntegrationConnections() {
     }
   }
 
-  return (
-    <section
-      id="integrations"
-      className="scroll-mt-6 rounded-md border border-border bg-card"
-    >
-      <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8">
+  const inner = (
+    <div className={embedded ? "grid gap-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8" : "grid gap-6 p-5 sm:p-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8"}>
         <div>
           <h2 className="text-sm font-semibold text-foreground">Apps</h2>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
@@ -406,6 +402,16 @@ export function IntegrationConnections() {
           </div>
         </div>
       </div>
+  );
+
+  if (embedded) return inner;
+
+  return (
+    <section
+      id="integrations"
+      className="scroll-mt-6 rounded-md border border-border bg-card"
+    >
+      {inner}
     </section>
   );
 }

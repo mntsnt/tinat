@@ -317,9 +317,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
             { id: "security", label: "Security", icon: ShieldCheck },
             { id: "notifications", label: "Notifications", icon: Bell },
             { id: "appearance", label: "Appearance", icon: Palette },
-            ...(user.role === "RESEARCHER"
-              ? [{ id: "integrations", label: "Apps", icon: Link2 }]
-              : []),
+            { id: "integrations", label: "Apps", icon: Link2 },
             ...(user.faydaVerified !== undefined
               ? [{ id: "verification", label: "Verification", icon: CheckCircle }]
               : []),
@@ -657,7 +655,34 @@ export default function SettingsPage({ user }: { user: UserData }) {
             </form>
           </section>
 
-          {user.role === "RESEARCHER" && <IntegrationConnections />}
+          <section
+            id="integrations"
+            className="scroll-mt-6 space-y-4 rounded-md border border-border bg-card p-5 sm:p-6"
+          >
+            {user.role === "RESEARCHER" ? (
+              <>
+                <IntegrationConnections embedded />
+                <div className="grid gap-6 border-t border-border pt-4 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8">
+                  <div className="hidden lg:block" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <TelegramConnectionCard role={user.role} embedded />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="grid gap-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8">
+                <div>
+                  <h2 className="text-sm font-semibold text-foreground">Apps</h2>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                    Connect external apps to your Tinat account. You can disconnect anytime.
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <TelegramConnectionCard role={user.role} embedded />
+                </div>
+              </div>
+            )}
+          </section>
 
           <div className="grid gap-5 md:grid-cols-2">
             <section
@@ -769,8 +794,6 @@ export default function SettingsPage({ user }: { user: UserData }) {
               <Save className="h-4 w-4" />
               {notificationPreferencesLoading ? "Saving..." : "Save notification preferences"}
             </button>
-
-            <TelegramConnectionCard role={user.role} />
           </section>
 
           {user.faydaVerified !== undefined && (

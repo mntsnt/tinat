@@ -12,7 +12,13 @@ type TelegramStatus = {
   linkedAt: string | null;
 };
 
-export function TelegramConnectionCard({ role }: { role?: string }) {
+export function TelegramConnectionCard({
+  role,
+  embedded = false,
+}: {
+  role?: string;
+  embedded?: boolean;
+}) {
   const [status, setStatus] = useState<TelegramStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
@@ -79,7 +85,7 @@ export function TelegramConnectionCard({ role }: { role?: string }) {
   }
 
   return (
-    <div className="mt-6 rounded-md border border-border bg-muted/20 p-4">
+    <div className={embedded ? "" : "mt-6 rounded-md border border-border bg-muted/20 p-4"}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3 min-w-0">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">

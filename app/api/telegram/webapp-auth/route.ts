@@ -50,7 +50,7 @@ export async function POST(request: Request) {
         {
           linked: false,
           error:
-            "Your Telegram account is not linked to Tinat yet. Open Settings → Notifications → Connect Telegram on tinat.et first.",
+            "Your Telegram account is not linked to Tinat yet. Open Settings → Apps → Connect Telegram on tinat.et first.",
         },
         { status: 403 }
       );
