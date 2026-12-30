@@ -13,6 +13,8 @@ import {
   buildAdminEthicsView,
   buildAdminOverviewView,
   buildAdminStudiesView,
+  buildAskDecksListView,
+  buildAskMenuView,
   buildBrowseStudiesView,
   buildCollectorAppsView,
   buildCollectorModeView,
@@ -22,12 +24,15 @@ import {
   buildLiteratureSearchView,
   buildMyFormsView,
   buildMyStudiesView,
+  buildQrHubView,
   buildSavedStudiesView,
   buildSearchPromptView,
   buildStatusView,
   buildStudyDetailView,
   buildSubmissionsView,
   buildWalletView,
+  sendAskDeckPair,
+  sendQrPairForResource,
   type BotUserContext,
   type BotView,
 } from "@/lib/telegramBotViews";
@@ -123,6 +128,9 @@ async function resolveCallbackView(
   if (data === "saved_studies") return buildSavedStudiesView(user, baseUrl);
   if (data === "submissions") return buildSubmissionsView(user, baseUrl);
   if (data === "collector_mode") return buildCollectorModeView(user, baseUrl);
+  if (data === "qr_hub") return buildQrHubView(user, baseUrl);
+  if (data === "ask_menu") return buildAskMenuView(user, baseUrl);
+  if (data === "ask_decks") return buildAskDecksListView(user, baseUrl);
 
   if (data.startsWith("study:")) {
     const studyId = data.slice("study:".length).trim();
@@ -180,6 +188,26 @@ export async function POST(request: Request) {
 
       if (data === "menu") {
         await sendHomeMenu(chatId, user, baseUrl);
+        return NextResponse.json({ ok: true });
+      }
+
+      if (data === "qr_ask") {
+        await sendQrPairForResource(chatId, user, "ask", null, baseUrl);
+        return NextResponse.json({ ok: true });
+      }
+      if (data.startsWith("qr_study:")) {
+        const studyId = data.slice("qr_study:".length).trim();
+        await sendQrPairForResource(chatId, user, "study", studyId, baseUrl);
+        return NextResponse.json({ ok: true });
+      }
+      if (data.startsWith("qr_form:")) {
+        const formId = data.slice("qr_form:".length).trim();
+        await sendQrPairForResource(chatId, user, "form", formId, baseUrl);
+        return NextResponse.json({ ok: true });
+      }
+      if (data.startsWith("ask_deck:")) {
+        const questionId = data.slice("ask_deck:".length).trim();
+        await sendAskDeckPair(chatId, user, questionId, baseUrl);
         return NextResponse.json({ ok: true });
       }
 
@@ -306,6 +334,18 @@ export async function POST(request: Request) {
 
     if (command === "/menu") {
       await sendHomeMenu(chatId, user, baseUrl);
+      return NextResponse.json({ ok: true });
+    }
+
+    if (command === "/qr") {
+      const view = await buildQrHubView(user, baseUrl);
+      await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
+      return NextResponse.json({ ok: true });
+    }
+
+    if (command === "/ask") {
+      const view = await buildAskMenuView(user, baseUrl);
+      await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
       return NextResponse.json({ ok: true });
     }
 

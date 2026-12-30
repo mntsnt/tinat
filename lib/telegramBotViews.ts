@@ -4,8 +4,15 @@ import { getCompletedStudyLinksForUser } from "./identity/linkService";
 import { searchUnifiedLiterature } from "./literatureSearch";
 import {
   escapeTelegramHtml,
+  sendTelegramDocument,
+  sendTelegramMessage,
   type TelegramInlineKeyboard,
 } from "./telegram";
+import {
+  buildAskDeckSvg,
+  generateQrBuffers,
+  renderAskDeckPng,
+} from "./telegramMedia";
 
 export interface BotUserContext {
   id: string;
@@ -73,6 +80,10 @@ export function buildMenuKeyboard(role: string, baseUrl: string): TelegramInline
         { text: "My Forms", callbackData: "my_forms" },
       ],
       [
+        { text: "QR Codes", callbackData: "qr_hub" },
+        { text: "Tinat Ask", callbackData: "ask_menu" },
+      ],
+      [
         { text: "Wallet", callbackData: "wallet" },
         { text: "Open Tinat", webAppUrl: miniAppUrl(baseUrl, "/researcher") },
         { text: "Help", callbackData: "help" },
@@ -89,6 +100,10 @@ export function buildMenuKeyboard(role: string, baseUrl: string): TelegramInline
       [
         { text: "Pending Ethics", callbackData: "admin_ethics" },
         { text: "Collector Apps", callbackData: "collector_apps" },
+      ],
+      [
+        { text: "QR Codes", callbackData: "qr_hub" },
+        { text: "Tinat Ask", callbackData: "ask_menu" },
       ],
       [
         { text: "Search Papers", callbackData: "search_prompt" },
@@ -110,6 +125,10 @@ export function buildMenuKeyboard(role: string, baseUrl: string): TelegramInline
     [
       { text: "Collector Mode", callbackData: "collector_mode" },
       { text: "Search Papers", callbackData: "search_prompt" },
+    ],
+    [
+      { text: "QR Codes", callbackData: "qr_hub" },
+      { text: "Tinat Ask", callbackData: "ask_menu" },
     ],
     [
       { text: "Open Tinat", webAppUrl: miniAppUrl(baseUrl, "/participant") },
@@ -146,6 +165,8 @@ export function buildHelpView(role: string): BotView {
     "<b>Tinat Bot Commands</b>",
     "/menu — Interactive button menu",
     "/open — Launch Tinat Mini App",
+    "/qr — Get QR codes (PNG + SVG) for studies, forms &amp; Ask",
+    "/ask — Tinat Ask QR &amp; answer decks (PNG + SVG)",
     "/search <i>topic</i> — Search PubMed, ScholarXiv &amp; ClinicalTrials.gov",
     "/status — Quick summary &amp; activity",
     "/studies — View studies",
@@ -437,6 +458,9 @@ export async function buildStudyDetailView(
         { text: "Discussion", webAppUrl: miniAppUrl(baseUrl, `/researcher/studies/${study.id}?view=discussion`) },
       ],
       [
+        { text: "QR Code (PNG + SVG)", callbackData: `qr_study:${study.id}` },
+      ],
+      [
         { text: "Back to Studies", callbackData: "my_studies" },
         { text: "Menu", callbackData: "menu" },
       ],
@@ -469,23 +493,27 @@ export async function buildMyFormsView(user: BotUserContext, baseUrl: string): P
     };
   }
 
-  const lines = [
-    "<b>My Forms</b>",
-    ...forms.map(
-      (form, idx) =>
-        `${idx + 1}. <b>${escapeTelegramHtml(shorten(form.title, 48))}</b>\n    ${form.status} · ${form._count.responses} responses`
-    ),
-  ];
+  const lines = ["<b>My Forms</b>", "Tap any form to receive its QR code (PNG + SVG)."];
+  const keyboard: TelegramInlineKeyboard = [];
 
-  return {
-    text: lines.join("\n"),
-    keyboard: [
-      [
-        { text: "Open Forms", webAppUrl: miniAppUrl(baseUrl, "/forms") },
-        { text: "Menu", callbackData: "menu" },
-      ],
-    ],
-  };
+  forms.forEach((form, idx) => {
+    lines.push(
+      `${idx + 1}. <b>${escapeTelegramHtml(shorten(form.title, 48))}</b>\n    ${form.status} · ${form._count.responses} responses`
+    );
+    keyboard.push([
+      {
+        text: `QR #${idx + 1}: ${shorten(form.title, 28)}`,
+        callbackData: `qr_form:${form.id}`,
+      },
+    ]);
+  });
+
+  keyboard.push([
+    { text: "Open Forms", webAppUrl: miniAppUrl(baseUrl, "/forms") },
+    { text: "Menu", callbackData: "menu" },
+  ]);
+
+  return { text: lines.join("\n"), keyboard };
 }
 
 export async function buildCollectorAppsView(user: BotUserContext, baseUrl: string): Promise<BotView> {
@@ -636,8 +664,12 @@ export async function buildBrowseStudiesView(user: BotUserContext, baseUrl: stri
     );
     keyboard.push([
       {
-        text: `Participate #${idx + 1}: ${shorten(study.title, 24)}`,
+        text: `Open #${idx + 1}: ${shorten(study.title, 20)}`,
         webAppUrl: miniAppUrl(baseUrl, `/participant/studies/${study.id}`),
+      },
+      {
+        text: "QR",
+        callbackData: `qr_study:${study.id}`,
       },
     ]);
   });
@@ -955,5 +987,313 @@ export async function buildLiteratureSearchView(
         ],
       ],
     };
+  }
+}
+
+export async function buildQrHubView(user: BotUserContext, baseUrl: string): Promise<BotView> {
+  const isStaff = user.role === "RESEARCHER" || user.role === "ADMIN";
+  return {
+    text: [
+      "<b>QR Codes (PNG + SVG)</b>",
+      "Choose what you want to generate a printable QR code for. Both lossless <b>PNG</b> and scalable <b>SVG</b> files are sent right here in chat.",
+    ].join("\n"),
+    keyboard: [
+      [
+        {
+          text: isStaff ? "Study QR" : "Open Study QR",
+          callbackData: isStaff ? "my_studies" : "browse_studies",
+        },
+        ...(isStaff ? [{ text: "Form QR", callbackData: "my_forms" }] : []),
+      ],
+      [
+        { text: "Tinat Ask QR", callbackData: "qr_ask" },
+        { text: "Ask Decks", callbackData: "ask_decks" },
+      ],
+      [{ text: "Menu", callbackData: "menu" }],
+    ],
+  };
+}
+
+export async function buildAskMenuView(user: BotUserContext, baseUrl: string): Promise<BotView> {
+  const profile = await prisma.askProfile.findUnique({
+    where: { userId: user.id },
+    select: {
+      username: true,
+      displayName: true,
+      _count: {
+        select: {
+          questions: { where: { answerText: { not: null } } },
+        },
+      },
+    },
+  });
+
+  if (!profile) {
+    return {
+      text: [
+        "<b>Tinat Ask</b>",
+        "You haven't set up your Tinat Ask link yet. Create it on Tinat to get QR codes and shareable answer decks here.",
+      ].join("\n"),
+      keyboard: [
+        [
+          { text: "Set Up Tinat Ask", webAppUrl: miniAppUrl(baseUrl, "/ask") },
+          { text: "Menu", callbackData: "menu" },
+        ],
+      ],
+    };
+  }
+
+  const askUrl = `${baseUrl}/ask/${profile.username}`;
+  return {
+    text: [
+      "<b>Tinat Ask</b>",
+      `Link: <code>${escapeTelegramHtml(askUrl)}</code>`,
+      `Answered questions: <b>${profile._count.questions}</b>`,
+      "",
+      "Get your QR code or shareable answer decks in both <b>PNG</b> and <b>SVG</b> formats.",
+    ].join("\n"),
+    keyboard: [
+      [
+        { text: "Ask QR (PNG + SVG)", callbackData: "qr_ask" },
+        { text: "Ask Decks", callbackData: "ask_decks" },
+      ],
+      [
+        { text: "Open Tinat Ask", webAppUrl: miniAppUrl(baseUrl, "/ask") },
+        { text: "Menu", callbackData: "menu" },
+      ],
+    ],
+  };
+}
+
+export async function buildAskDecksListView(user: BotUserContext, baseUrl: string): Promise<BotView> {
+  const profile = await prisma.askProfile.findUnique({
+    where: { userId: user.id },
+    select: {
+      username: true,
+      questions: {
+        where: { answerText: { not: null } },
+        select: { id: true, questionText: true, answeredAt: true },
+        orderBy: { answeredAt: "desc" },
+        take: 6,
+      },
+    },
+  });
+
+  if (!profile) {
+    return buildAskMenuView(user, baseUrl);
+  }
+
+  if (profile.questions.length === 0) {
+    return {
+      text: "<b>Tinat Ask Decks</b>\nAnswer a question on Tinat Ask first, then tap here to export it as PNG + SVG.",
+      keyboard: [
+        [
+          { text: "Open Tinat Ask", webAppUrl: miniAppUrl(baseUrl, "/ask") },
+          { text: "Ask Menu", callbackData: "ask_menu" },
+        ],
+      ],
+    };
+  }
+
+  const lines = [
+    "<b>Tinat Ask Decks (PNG + SVG)</b>",
+    "Tap any answered question to receive both PNG and SVG deck files:",
+  ];
+  const keyboard: TelegramInlineKeyboard = [];
+
+  profile.questions.forEach((q, idx) => {
+    lines.push(`${idx + 1}. ${escapeTelegramHtml(shorten(q.questionText, 64))}`);
+    keyboard.push([
+      {
+        text: `Deck #${idx + 1}: ${shorten(q.questionText, 30)}`,
+        callbackData: `ask_deck:${q.id}`,
+      },
+    ]);
+  });
+
+  keyboard.push([
+    { text: "Ask QR", callbackData: "qr_ask" },
+    { text: "Menu", callbackData: "menu" },
+  ]);
+
+  return { text: lines.join("\n"), keyboard };
+}
+
+function safeSlug(text: string, fallback: string): string {
+  const slug = text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 32);
+  return slug || fallback;
+}
+
+export async function sendQrPairForResource(
+  chatId: string,
+  user: BotUserContext,
+  kind: "study" | "form" | "ask",
+  resourceId: string | null,
+  baseUrl: string
+): Promise<void> {
+  let targetUrl = "";
+  let title = "";
+  let filePrefix = "tinat-qr";
+  let backCallback = "qr_hub";
+
+  if (kind === "ask") {
+    const profile = await prisma.askProfile.findUnique({
+      where: { userId: user.id },
+      select: { username: true, displayName: true },
+    });
+    if (!profile) {
+      const view = await buildAskMenuView(user, baseUrl);
+      await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
+      return;
+    }
+    targetUrl = `${baseUrl}/ask/${profile.username}`;
+    title = `Tinat Ask — @${profile.username}`;
+    filePrefix = `tinat-ask-${safeSlug(profile.username, "qr")}-qr`;
+    backCallback = "ask_menu";
+  } else if (kind === "form" && resourceId) {
+    const form = await prisma.study.findFirst({
+      where: { id: resourceId, ...TINAT_FORM_WHERE },
+      select: { id: true, title: true, researcherId: true, status: true, isPrivate: true },
+    });
+    if (!form || (form.researcherId !== user.id && user.role !== "ADMIN" && (form.status !== "ACTIVE" || form.isPrivate))) {
+      await sendTelegramMessage(chatId, "Form not found or you do not have access.", {
+        keyboard: [[{ text: "My Forms", callbackData: "my_forms" }, { text: "Menu", callbackData: "menu" }]],
+      });
+      return;
+    }
+    targetUrl = `${baseUrl}/f/${form.id}`;
+    title = form.title;
+    filePrefix = `tinat-form-${safeSlug(form.title, form.id.slice(0, 8))}-qr`;
+    backCallback = "my_forms";
+  } else if (kind === "study" && resourceId) {
+    const study = await prisma.study.findFirst({
+      where: { id: resourceId, ...NON_FORM_STUDY_WHERE },
+      select: {
+        id: true,
+        title: true,
+        researcherId: true,
+        status: true,
+        isPrivate: true,
+        assignedParticipants: { where: { userId: user.id }, select: { id: true } },
+        dataCollectors: { where: { userId: user.id }, select: { id: true } },
+      },
+    });
+    const isAllowed =
+      study &&
+      (study.researcherId === user.id ||
+        user.role === "ADMIN" ||
+        (study.status === "ACTIVE" &&
+          (!study.isPrivate ||
+            study.assignedParticipants.length > 0 ||
+            study.dataCollectors.length > 0)));
+    if (!study || !isAllowed) {
+      await sendTelegramMessage(chatId, "Study not found or you do not have access.", {
+        keyboard: [[{ text: "Menu", callbackData: "menu" }]],
+      });
+      return;
+    }
+    targetUrl = `${baseUrl}/participant/studies/${study.id}`;
+    title = study.title;
+    filePrefix = `tinat-study-${safeSlug(study.title, study.id.slice(0, 8))}-qr`;
+    backCallback = user.role === "RESEARCHER" ? `study:${study.id}` : "browse_studies";
+  } else {
+    const view = await buildQrHubView(user, baseUrl);
+    await sendTelegramMessage(chatId, view.text, { keyboard: view.keyboard });
+    return;
+  }
+
+  try {
+    const { png, svg } = await generateQrBuffers(targetUrl);
+    await sendTelegramDocument(chatId, png, `${filePrefix}.png`, "image/png", {
+      captionHtml: `<b>${escapeTelegramHtml(shorten(title, 80))}</b>\nQR Code (PNG) — <code>${escapeTelegramHtml(targetUrl)}</code>`,
+    });
+    await sendTelegramDocument(chatId, svg, `${filePrefix}.svg`, "image/svg+xml", {
+      captionHtml: `QR Code (SVG vector) — scalable for posters &amp; print.`,
+      keyboard: [
+        [
+          { text: "Back", callbackData: backCallback },
+          { text: "Menu", callbackData: "menu" },
+        ],
+      ],
+    });
+  } catch (error) {
+    console.error("[Telegram] QR generation error:", error);
+    await sendTelegramMessage(chatId, "Could not generate the QR code right now. Please try again.", {
+      keyboard: [[{ text: "Menu", callbackData: "menu" }]],
+    });
+  }
+}
+
+export async function sendAskDeckPair(
+  chatId: string,
+  user: BotUserContext,
+  questionId: string,
+  baseUrl: string
+): Promise<void> {
+  const question = await prisma.askQuestion.findUnique({
+    where: { id: questionId },
+    select: {
+      id: true,
+      questionText: true,
+      answerText: true,
+      isPublic: true,
+      profile: {
+        select: {
+          userId: true,
+          username: true,
+          displayName: true,
+          theme: true,
+        },
+      },
+    },
+  });
+
+  if (
+    !question ||
+    !question.answerText?.trim() ||
+    (question.profile.userId !== user.id && user.role !== "ADMIN" && !question.isPublic)
+  ) {
+    await sendTelegramMessage(chatId, "Answered question not found or you do not have access.", {
+      keyboard: [[{ text: "Ask Decks", callbackData: "ask_decks" }, { text: "Menu", callbackData: "menu" }]],
+    });
+    return;
+  }
+
+  const deckInput = {
+    questionText: question.questionText,
+    answerText: question.answerText,
+    displayName: question.profile.displayName || question.profile.username,
+    username: question.profile.username,
+    theme: question.profile.theme,
+  };
+  const filePrefix = `tinat-ask-${safeSlug(question.profile.username, "deck")}-${question.id.slice(0, 6)}`;
+
+  try {
+    const [png, svg] = await Promise.all([
+      renderAskDeckPng(deckInput),
+      Promise.resolve(buildAskDeckSvg(deckInput)),
+    ]);
+
+    await sendTelegramDocument(chatId, png, `${filePrefix}.png`, "image/png", {
+      captionHtml: `<b>Tinat Ask Deck (PNG)</b>\n@${escapeTelegramHtml(question.profile.username)} — <code>${escapeTelegramHtml(baseUrl)}/ask/${escapeTelegramHtml(question.profile.username)}</code>`,
+    });
+    await sendTelegramDocument(chatId, svg, `${filePrefix}.svg`, "image/svg+xml", {
+      captionHtml: `Tinat Ask Deck (SVG vector) — scalable &amp; print-ready.`,
+      keyboard: [
+        [
+          { text: "More Decks", callbackData: "ask_decks" },
+          { text: "Menu", callbackData: "menu" },
+        ],
+      ],
+    });
+  } catch (error) {
+    console.error("[Telegram] Ask deck generation error:", error);
+    await sendTelegramMessage(chatId, "Could not render the Ask deck right now. Please try again.", {
+      keyboard: [[{ text: "Ask Decks", callbackData: "ask_decks" }, { text: "Menu", callbackData: "menu" }]],
+    });
   }
 }

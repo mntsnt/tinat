@@ -308,6 +308,71 @@ export async function sendTelegramPhoto(
   }
 }
 
+export async function sendTelegramDocument(
+  chatId: string | number,
+  fileBuffer: Buffer,
+  filename: string,
+  mimeType: string,
+  options?: {
+    captionHtml?: string;
+    button?: TelegramInlineButton;
+    keyboard?: TelegramInlineKeyboard;
+  }
+): Promise<{ ok: boolean; error?: string }> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!token) {
+    return { ok: false, error: "Telegram bot token is not configured on the server." };
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const form = new FormData();
+    form.append("chat_id", String(chatId));
+    const blob = new Blob([new Uint8Array(fileBuffer)], { type: mimeType });
+    form.append("document", blob, filename);
+
+    if (options?.captionHtml?.trim()) {
+      form.append("caption", options.captionHtml.slice(0, 1024));
+      form.append("parse_mode", "HTML");
+    }
+
+    const replyMarkup = toTelegramReplyMarkup(
+      options?.keyboard ?? (options?.button ? [[options.button]] : undefined)
+    );
+    if (replyMarkup) {
+      form.append("reply_markup", JSON.stringify(replyMarkup));
+    }
+
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
+      method: "POST",
+      body: form,
+      signal: controller.signal,
+    });
+
+    const payload = (await res.json().catch(() => null)) as
+      | { ok?: boolean; description?: string }
+      | null;
+
+    if (!res.ok || !payload?.ok) {
+      const description = payload?.description || `Telegram API error (${res.status})`;
+      console.error(`[Telegram] sendDocument failed (${res.status}):`, description);
+      return { ok: false, error: description };
+    }
+
+    return { ok: true };
+  } catch (error) {
+    console.error("[Telegram] sendDocument error:", error);
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Failed to send document.",
+    };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 export async function notifyUserByTelegram(
   userId: string,
   htmlText: string,

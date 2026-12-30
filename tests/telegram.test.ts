@@ -14,6 +14,11 @@ import {
   buildMenuKeyboard,
   buildWalletView,
 } from "../lib/telegramBotViews";
+import {
+  buildAskDeckSvg,
+  generateQrBuffers,
+  renderAskDeckPng,
+} from "../lib/telegramMedia";
 
 test("escapeTelegramHtml escapes HTML special characters safely", () => {
   assert.equal(
@@ -122,4 +127,38 @@ test("buildMenuKeyboard and buildHomeMenuView return role-aware interactive butt
   );
   assert.match(wallet.text, /45 TC/);
   assert.match(wallet.text, /Pending: <b>10 TC<\/b>/);
+  assert.ok(rMenu.some((b) => b.callbackData === "qr_hub"));
+  assert.ok(rMenu.some((b) => b.callbackData === "ask_menu"));
+  assert.ok(pMenu.some((b) => b.callbackData === "qr_hub"));
+  assert.ok(pMenu.some((b) => b.callbackData === "ask_menu"));
+});
+
+test("generateQrBuffers produces valid PNG and SVG QR buffers", async () => {
+  const { png, svg } = await generateQrBuffers("https://tinat.et/participant/studies/demo123");
+  assert.equal(png.subarray(0, 4).toString("hex"), "89504e47");
+  assert.ok(png.length > 500);
+  const svgText = svg.toString("utf8");
+  assert.match(svgText, /<svg/);
+  assert.match(svgText, /<\/svg>/);
+});
+
+test("buildAskDeckSvg and renderAskDeckPng generate valid SVG and PNG Ask decks", async () => {
+  const input = {
+    questionText: "How do I choose a sample size for a cross-sectional study?",
+    answerText: "Start with expected prevalence, precision (usually 5%), and 95% confidence level.",
+    displayName: "Dr. Hana Tesfaye",
+    username: "hana",
+    theme: "emerald",
+  };
+
+  const svg = buildAskDeckSvg(input).toString("utf8");
+  assert.match(svg, /<svg/);
+  assert.match(svg, /TINAT ASK/);
+  assert.match(svg, /@hana/);
+  assert.match(svg, /cross-sectional study/);
+  assert.match(svg, /tinat\.et\/ask\/hana/);
+
+  const png = await renderAskDeckPng(input);
+  assert.equal(png.subarray(0, 4).toString("hex"), "89504e47");
+  assert.ok(png.length > 5000);
 });
