@@ -11,6 +11,7 @@ import { Badge } from "../../../components/ui/Badge";
 import { ButtonLink, getButtonClasses } from "../../../components/ui/Button";
 import { AIAnalysisTab } from "./AIAnalysisTab";
 import { StudyCollectorsTab } from "./StudyCollectorsTab";
+import { StudyDiscussionClient } from "./StudyDiscussionClient";
 import { DataVisualizationStudio } from "./DataVisualizationStudio";
 import { StudyShareLink } from "./StudyShareLink";
 import { StudySettingsTab } from "./StudySettingsTab";
@@ -828,109 +829,32 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
       )}
 
       {/* Researcher Comments & Threaded Discussion View */}
-      <div className="mt-12 mb-6 flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight text-foreground">Discussion ({totalComments})</h2>
-          <p className="text-sm text-muted-foreground mt-1">Community inquiry and researcher responses regarding this protocol.</p>
-        </div>
-      </div>
-
-      <Card>
-        <CardContent className="pt-6 space-y-6">
-          {study.comments.length === 0 ? (
-            <p className="text-muted-foreground text-center py-6">No comments from participants yet.</p>
-          ) : (
-            study.comments.map((comment) => (
-              <div key={comment.id} className="space-y-3">
-                <div className="flex gap-4">
-                  <Link
-                    href={`/profile/${comment.user.id}`}
-                    title={`View ${comment.user.name}'s profile`}
-                    className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 hover:opacity-85 transition-opacity overflow-hidden"
-                  >
-                    {comment.user.avatarUrl ? (
-                      <img src={comment.user.avatarUrl} alt={comment.user.name} className="w-full h-full rounded-full object-cover" />
-                    ) : (
-                      <span className="font-semibold text-primary">{comment.user.name.charAt(0).toUpperCase()}</span>
-                    )}
-                  </Link>
-                  <div className="flex-1 bg-muted/30 rounded-md rounded-tl-none p-4 border border-border">
-                    <div className="flex items-baseline justify-between gap-4 mb-2">
-                      <div className="flex items-center gap-2">
-                        <Link
-                          href={`/profile/${comment.user.id}`}
-                          title={`View ${comment.user.name}'s profile`}
-                          className="font-semibold text-sm hover:text-emerald-600 hover:underline transition-colors"
-                        >
-                          {comment.user.name}
-                        </Link>
-                        {comment.user.role === "RESEARCHER" ? (
-                          <span className="text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-sm border border-emerald-500/20">
-                            Researcher
-                          </span>
-                        ) : (
-                          <span className="text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 px-2 py-0.5 rounded-sm border border-teal-500/20">
-                            Participant
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-xs text-muted-foreground">{new Date(comment.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
-                    </div>
-                    <p className="text-sm text-foreground/90 whitespace-pre-wrap">{comment.text}</p>
-                  </div>
-                </div>
-
-                {/* Nested Threaded Replies */}
-                {comment.replies && comment.replies.length > 0 && (
-                  <div className="pl-10 sm:pl-14 space-y-3">
-                    {comment.replies.map(reply => (
-                      <div key={reply.id} className="flex gap-3">
-                        <Link
-                          href={`/profile/${reply.user.id}`}
-                          title={`View ${reply.user.name}'s profile`}
-                          className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 text-xs font-semibold text-primary hover:opacity-85 transition-opacity overflow-hidden"
-                        >
-                          {reply.user.avatarUrl ? (
-                            <img src={reply.user.avatarUrl} alt={reply.user.name} className="w-full h-full rounded-full object-cover" />
-                          ) : (
-                            reply.user.name.charAt(0).toUpperCase()
-                          )}
-                        </Link>
-                        <div className="flex-1 bg-card rounded-md rounded-tl-none p-3.5 border border-border shadow-xs">
-                          <div className="flex items-baseline justify-between gap-3 mb-1.5">
-                            <div className="flex items-center gap-1.5">
-                              <Link
-                                href={`/profile/${reply.user.id}`}
-                                title={`View ${reply.user.name}'s profile`}
-                                className="font-semibold text-xs text-foreground hover:text-emerald-600 hover:underline transition-colors"
-                              >
-                                {reply.user.name}
-                              </Link>
-                              {reply.user.role === "RESEARCHER" ? (
-                                <span className="text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-sm border border-emerald-500/20">
-                                  Researcher
-                                </span>
-                              ) : (
-                                <span className="text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 px-2 py-0.5 rounded-sm border border-teal-500/20">
-                                  Participant
-                                </span>
-                              )}
-                            </div>
-                            <span className="text-[11px] text-muted-foreground">
-                              {new Date(reply.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
-                            </span>
-                          </div>
-                          <p className="text-xs text-foreground/90 whitespace-pre-wrap leading-relaxed">{reply.text}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))
-          )}
-        </CardContent>
-      </Card>
+      <StudyDiscussionClient
+        studyId={study.id}
+        initialTotalCount={totalComments}
+        initialComments={study.comments.map((comment) => ({
+          id: comment.id,
+          text: comment.text,
+          createdAt: comment.createdAt.toISOString(),
+          user: {
+            id: comment.user.id,
+            name: comment.user.name,
+            avatarUrl: comment.user.avatarUrl,
+            role: comment.user.role,
+          },
+          replies: (comment.replies ?? []).map((reply) => ({
+            id: reply.id,
+            text: reply.text,
+            createdAt: reply.createdAt.toISOString(),
+            user: {
+              id: reply.user.id,
+              name: reply.user.name,
+              avatarUrl: reply.user.avatarUrl,
+              role: reply.user.role,
+            },
+          })),
+        }))}
+      />
           </section>
         </div>
       )}

@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
+  Bookmark,
+  BookmarkCheck,
   Check,
   Copy,
   Heart,
@@ -13,6 +15,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/app/components/ui/Toast";
 import { Button } from "@/app/components/ui/Button";
+import { toggleBookmark } from "@/app/participant/studies/actions";
 
 type CommentUser = {
   name: string;
@@ -35,6 +38,8 @@ interface StudyCardActionsProps {
   initialLiked: boolean;
   initialLikeCount: number;
   initialCommentCount: number;
+  initialSaved?: boolean;
+  showSaveButton?: boolean;
   collectorAction?: ReactNode;
 }
 
@@ -69,9 +74,13 @@ export function StudyCardActions({
   initialLiked,
   initialLikeCount,
   initialCommentCount,
+  initialSaved = false,
+  showSaveButton = false,
   collectorAction,
 }: StudyCardActionsProps) {
   const { success: toastSuccess, error: toastError } = useToast();
+  const [saved, setSaved] = useState(initialSaved);
+  const [saving, startSaveTransition] = useTransition();
 
   const [liked, setLiked] = useState(initialLiked);
   const [likeCount, setLikeCount] = useState(initialLikeCount);
@@ -154,6 +163,27 @@ export function StudyCardActions({
     } finally {
       setLiking(false);
     }
+  }
+
+  function handleToggleSave() {
+    if (saving) return;
+    const prevSaved = saved;
+    setSaved(!prevSaved);
+    startSaveTransition(async () => {
+      try {
+        await toggleBookmark(studyId);
+        toastSuccess(
+          prevSaved ? "Removed from saved" : "Study saved",
+          prevSaved ? "Removed from your Saved Studies." : "Find it anytime in Saved Studies."
+        );
+      } catch (error) {
+        setSaved(prevSaved);
+        toastError(
+          "Could not update saved study",
+          error instanceof Error ? error.message : "Please try again."
+        );
+      }
+    });
   }
 
   async function handleCopyLink() {
@@ -252,6 +282,28 @@ export function StudyCardActions({
         </button>
 
         {collectorAction}
+
+        {showSaveButton && (
+          <button
+            type="button"
+            onClick={handleToggleSave}
+            disabled={saving}
+            aria-pressed={saved}
+            aria-label={saved ? "Remove saved study" : "Save study"}
+            title={saved ? "Saved — click to remove" : "Save study"}
+            className={`inline-flex items-center justify-center rounded-md px-2 py-1 text-xs font-medium transition-colors hover:bg-muted disabled:opacity-60 ${
+              saved
+                ? "text-emerald-600 dark:text-emerald-400"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {saved ? (
+              <BookmarkCheck className="h-3.5 w-3.5" />
+            ) : (
+              <Bookmark className="h-3.5 w-3.5" />
+            )}
+          </button>
+        )}
 
         <button
           type="button"

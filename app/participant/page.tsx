@@ -78,7 +78,7 @@ export default async function ParticipantDashboard() {
   );
 
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-  const [isCollector, assignedCollectorRecords, userApplications, commentReplies] = await Promise.all([
+  const [isCollector, assignedCollectorRecords, userApplications, allBookmarks, commentReplies] = await Promise.all([
     checkIsUserCollector(user.id),
     prisma.studyDataCollector.findMany({
       where: { userId: user.id },
@@ -87,6 +87,10 @@ export default async function ParticipantDashboard() {
     prisma.collectorApplication.findMany({
       where: { applicantId: user.id },
       select: { studyId: true, status: true },
+    }),
+    prisma.studyBookmark.findMany({
+      where: { userId: user.id, study: { is: NON_FORM_STUDY_WHERE } },
+      select: { studyId: true },
     }),
     prisma.studyComment.findMany({
       where: {
@@ -108,6 +112,7 @@ export default async function ParticipantDashboard() {
     }),
   ]);
   const assignedStudyIds = new Set(assignedCollectorRecords.map((r) => r.studyId));
+  const bookmarkedStudyIds = new Set(allBookmarks.map((b) => b.studyId));
   const userCollectorApplications = new Map(userApplications.map((a) => [a.studyId, a.status]));
   const resumeCollectorHref =
     assignedCollectorRecords.length === 1
@@ -277,6 +282,8 @@ export default async function ParticipantDashboard() {
                     initialLiked={study.likes.length > 0}
                     initialLikeCount={study._count.likes}
                     initialCommentCount={study._count.comments}
+                    initialSaved={bookmarkedStudyIds.has(study.id)}
+                    showSaveButton
                     collectorAction={
                       <BecomeCollectorButton
                         studyId={study.id}

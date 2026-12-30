@@ -113,7 +113,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         text: text.trim(),
       },
       include: {
-        user: { select: { name: true, avatarUrl: true, role: true } }
+        user: { select: { id: true, name: true, avatarUrl: true, role: true } }
       }
     });
 
