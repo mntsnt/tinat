@@ -770,7 +770,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
               {notificationPreferencesLoading ? "Saving..." : "Save notification preferences"}
             </button>
 
-            <TelegramConnectionCard />
+            <TelegramConnectionCard role={user.role} />
           </section>
 
           {user.faydaVerified !== undefined && (

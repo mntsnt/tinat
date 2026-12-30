@@ -12,7 +12,7 @@ type TelegramStatus = {
   linkedAt: string | null;
 };
 
-export function TelegramConnectionCard() {
+export function TelegramConnectionCard({ role }: { role?: string }) {
   const [status, setStatus] = useState<TelegramStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
@@ -99,9 +99,17 @@ export function TelegramConnectionCard() {
               {loading
                 ? "Checking Telegram status..."
                 : status?.linked
-                  ? `Linked to ${status.telegramUsername ? `@${status.telegramUsername}` : "your Telegram account"}. Receive instant study, collector, and reply alerts.`
+                  ? role === "RESEARCHER"
+                    ? `Linked to ${status.telegramUsername ? `@${status.telegramUsername}` : "your Telegram account"}. Receive alerts for collector applications, comments, and study milestones.`
+                    : role === "ADMIN"
+                      ? `Linked to ${status.telegramUsername ? `@${status.telegramUsername}` : "your Telegram account"}. Use /menu in Telegram for platform overview and pending reviews.`
+                      : `Linked to ${status.telegramUsername ? `@${status.telegramUsername}` : "your Telegram account"}. Receive alerts for collector decisions and comment replies.`
                   : status?.configured
-                    ? "Link your Telegram account for instant alerts on studies, collector applications, and comment replies."
+                    ? role === "RESEARCHER"
+                      ? "Link your Telegram account for instant alerts on collector applications, study comments, and milestones, plus quick access to your studies, forms, QR codes, and literature search."
+                      : role === "ADMIN"
+                        ? "Link your Telegram account for quick access to platform overview, active studies, pending ethics reviews, collector applications, and QR codes."
+                        : "Link your Telegram account for instant alerts on collector application decisions and comment replies, plus quick access to studies, wallet, forms, QR codes, and Tinat Ask."
                     : "Telegram bot is not configured on the server yet."}
             </p>
           </div>
