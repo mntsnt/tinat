@@ -76,3 +76,20 @@ test("renderMermaidFlowchartSvg formats inline bold/italic/br tags and strips ra
   assert.match(svg, /<tspan font-weight="700">Allocation<\/tspan>/);
   assert.match(svg, />Group A</);
 });
+
+test("handles Amharic labels, entity-encoded <br/>, spaced tags, and math inequalities", () => {
+  const diagram = `graph TD
+    A["የተጠናቀቁ ምላሾች ተሰብስበዋል &lt;br/&gt; n = 7 (14% የማጠናቀቂያ መጠን)"] --> B["p < 0.05 and score > 10 < br / > Significant"]`;
+
+  const parsed = parseMermaidFlowchart(diagram);
+  assert.ok(parsed);
+  const svg = renderMermaidFlowchartSvg(parsed, true);
+
+  assert.equal(svg.includes("&lt;br/&gt;"), false);
+  assert.equal(svg.includes("&lt; br / &gt;"), false);
+  assert.match(svg, /Noto Sans Ethiopic/);
+  assert.match(svg, /የተጠናቀቁ ምላሾች ተሰብስበዋል/);
+  assert.match(svg, /n = 7 \(14% የማጠናቀቂያ መጠን\)/);
+  assert.match(svg, /p &lt; 0\.05 and score &gt; 10/);
+  assert.match(svg, />Significant</);
+});

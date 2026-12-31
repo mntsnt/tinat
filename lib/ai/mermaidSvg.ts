@@ -187,12 +187,36 @@ function decodeBasicEntities(text: string): string {
     .replace(/&#39;|&apos;/gi, "'");
 }
 
+const HTML_TAG_PATTERN = /<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?\/?>/g;
+const SVG_FONT_FAMILY =
+  "Figtree, 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif";
+
+function unescapeKnownInlineTags(raw: string): string {
+  return raw
+    .replace(/&#0*60;/g, "<")
+    .replace(/&#0*62;/g, ">")
+    .replace(/&#0*10;|&#0*13;/g, "\n")
+    .replace(
+      /&lt;\s*(\/?\s*(?:br|b|strong|i|em|u|small|code|p|div|li|span|font|sub|sup|hr)\b(?:(?!&gt;)[\s\S])*?\/?)\s*&gt;/gi,
+      "<$1>"
+    );
+}
+
+function normalizeMarkupToLines(raw: string): string {
+  return unescapeKnownInlineTags(raw)
+    .replace(/<\s*(script|style)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
+    .replace(/<\s*br\b[^>]*\/?\s*>/gi, "\n")
+    .replace(/<\s*hr\b[^>]*\/?\s*>/gi, "\n")
+    .replace(/\\n/g, "\n")
+    .replace(/<\s*li\b[^>]*>/gi, "\n• ")
+    .replace(/<\s*\/\s*(?:p|div|li)\s*>/gi, "\n")
+    .replace(/<\s*(?:p|div)\b[^>]*>/gi, "");
+}
+
 function stripInlineMarkup(raw: string): string {
   return decodeBasicEntities(
-    raw
-      .replace(/<br\s*\/?>/gi, " ")
-      .replace(/\\n/g, " ")
-      .replace(/<\/?[^>]+>/g, "")
+    normalizeMarkupToLines(raw)
+      .replace(HTML_TAG_PATTERN, "")
       .replace(/\s+/g, " ")
       .trim()
   );
@@ -200,18 +224,14 @@ function stripInlineMarkup(raw: string): string {
 
 /**
  * Parses Mermaid HTML-formatted node labels (`<b>`, `<strong>`, `<i>`, `<em>`, `<br/>`, `\n`)
- * into safe styled lines, stripping any unsupported tags so raw markup never renders visibly.
+ * including entity-encoded variants (`&lt;br/&gt;`) into safe styled lines.
+ * Preserves mathematical inequalities such as `p < 0.05 and score > 10`.
  */
 function parseStyledLines(raw: string, maxChars: number): StyledLine[] {
-  const normalized = raw
-    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/\\n/g, "\n")
-    .replace(/<li\b[^>]*>/gi, "\n• ")
-    .replace(/<\/(?:p|div|li)>/gi, "\n")
-    .replace(/<(?:p|div)\b[^>]*>/gi, "");
+  const normalized = normalizeMarkupToLines(raw);
 
-  const tokenRegex = /(<\/?(?:b|strong|i|em)\b[^>]*>|<\/?[^>]+>|\n)/gi;
+  const tokenRegex =
+    /(<\s*\/?\s*(?:b|strong|i|em)\b[^>]*>|<\s*\/?\s*[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?\/?\s*>|\n)/gi;
   const paragraphs: StyledLine[] = [[]];
   let bold = false;
   let italic = false;
@@ -234,13 +254,13 @@ function parseStyledLines(raw: string, maxChars: number): StyledLine[] {
     const lower = token.toLowerCase();
     if (token === "\n") {
       paragraphs.push([]);
-    } else if (/^<(?:b|strong)\b/.test(lower)) {
+    } else if (/^<\s*(?:b|strong)\b/.test(lower)) {
       bold = true;
-    } else if (/^<\/(?:b|strong)>/.test(lower)) {
+    } else if (/^<\s*\/\s*(?:b|strong)\s*>/.test(lower)) {
       bold = false;
-    } else if (/^<(?:i|em)\b/.test(lower)) {
+    } else if (/^<\s*(?:i|em)\b/.test(lower)) {
       italic = true;
-    } else if (/^<\/(?:i|em)>/.test(lower)) {
+    } else if (/^<\s*\/\s*(?:i|em)\s*>/.test(lower)) {
       italic = false;
     }
     // Any other HTML tag is intentionally dropped for safety and clean display.
@@ -263,25 +283,26 @@ function parseStyledLines(raw: string, maxChars: number): StyledLine[] {
     if (tokens.length === 0) continue;
 
     let current: StyledLine = [];
-    let currentLen = 0;
+    let currentWidth = 0;
     for (const tk of tokens) {
-      const addition = currentLen === 0 ? tk.word.length : tk.word.length + 1;
-      if (currentLen > 0 && currentLen + addition > maxChars) {
+      const wordWidth = getVisualCharCount(tk.word);
+      const addition = currentWidth === 0 ? wordWidth : wordWidth + 1;
+      if (currentWidth > 0 && currentWidth + addition > maxChars) {
         wrapped.push(current);
         current = [];
-        currentLen = 0;
+        currentWidth = 0;
       }
       const prev = current[current.length - 1];
       if (prev && Boolean(prev.bold) === tk.bold && Boolean(prev.italic) === tk.italic) {
         prev.text += ` ${tk.word}`;
       } else {
         current.push({
-          text: currentLen === 0 ? tk.word : ` ${tk.word}`,
+          text: currentWidth === 0 ? tk.word : ` ${tk.word}`,
           bold: tk.bold,
           italic: tk.italic,
         });
       }
-      currentLen += currentLen === 0 ? tk.word.length : tk.word.length + 1;
+      currentWidth += currentWidth === 0 ? wordWidth : wordWidth + 1;
     }
     if (current.length > 0) wrapped.push(current);
   }
@@ -289,8 +310,18 @@ function parseStyledLines(raw: string, maxChars: number): StyledLine[] {
   return wrapped.length > 0 ? wrapped.slice(0, 10) : [[{ text: "" }]];
 }
 
+function getVisualCharCount(text: string): number {
+  let width = 0;
+  for (const ch of text) {
+    const code = ch.codePointAt(0) ?? 0;
+    // Ethiopic glyphs (Amharic/Tigrinya) are slightly wider than average Latin characters.
+    width += code >= 0x1200 && code <= 0x137f ? 1.25 : 1;
+  }
+  return width;
+}
+
 function getStyledLineLength(line: StyledLine): number {
-  return line.reduce((sum, span) => sum + span.text.length, 0);
+  return line.reduce((sum, span) => sum + getVisualCharCount(span.text), 0);
 }
 
 /**
@@ -494,7 +525,7 @@ export function renderMermaidFlowchartSvg(
         `<rect x="${(lx - labelW / 2).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="${labelW.toFixed(1)}" height="20" rx="4" fill="${palette.edgeBg}" stroke="${palette.line}" stroke-opacity="0.25" stroke-width="1" />`
       );
       edgeEls.push(
-        `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="${palette.edgeText}">${escapeXml(cleanEdgeLabel)}</text>`
+        `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-family="${SVG_FONT_FAMILY}" font-size="11" font-weight="500" fill="${palette.edgeText}">${escapeXml(cleanEdgeLabel)}</text>`
       );
     }
   }
@@ -535,7 +566,7 @@ export function renderMermaidFlowchartSvg(
               : escapeXml(span.text);
           })
           .join("");
-        return `<text x="${cx.toFixed(1)}" y="${(startY + idx * lineHeight).toFixed(1)}" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="${baseWeight}" fill="${palette.text}">${spans}</text>`;
+        return `<text x="${cx.toFixed(1)}" y="${(startY + idx * lineHeight).toFixed(1)}" text-anchor="middle" font-family="${SVG_FONT_FAMILY}" font-size="12.5" font-weight="${baseWeight}" fill="${palette.text}">${spans}</text>`;
       })
       .join("");
 
