@@ -54,3 +54,25 @@ test("parseMermaidFlowchart handles LR direction, pipe labels, and rejects unsup
   assert.equal(parseMermaidFlowchart("gantt\n  title Test"), null);
   assert.equal(parseMermaidFlowchart(""), null);
 });
+
+test("renderMermaidFlowchartSvg formats inline bold/italic/br tags and strips raw HTML safely", () => {
+  const diagram = `graph TD
+    A(["<b>Recruitment Phase</b><br/>Social Media, Clinics, &amp; Referrals"]) --> B["<b>Excluded</b><br/>n = ? Did not meet criteria<br/><i>Declined</i><script>alert(1)</script>"]
+    B -- "<b>Group A</b>" --> C{"<b>Allocation</b>"}`;
+
+  const parsed = parseMermaidFlowchart(diagram);
+  assert.ok(parsed);
+  const svg = renderMermaidFlowchartSvg(parsed, false);
+
+  assert.equal(svg.includes("&lt;b&gt;"), false);
+  assert.equal(svg.includes("&lt;/b&gt;"), false);
+  assert.equal(svg.includes("&lt;br/&gt;"), false);
+  assert.equal(svg.includes("<script>"), false);
+  assert.equal(svg.includes("alert(1)"), false);
+  assert.match(svg, /<tspan font-weight="700">Recruitment Phase<\/tspan>/);
+  assert.match(svg, /Social Media, Clinics, &amp;/);
+  assert.match(svg, />Referrals</);
+  assert.match(svg, /<tspan font-style="italic">Declined<\/tspan>/);
+  assert.match(svg, /<tspan font-weight="700">Allocation<\/tspan>/);
+  assert.match(svg, />Group A</);
+});

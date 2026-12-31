@@ -169,22 +169,128 @@ export function parseMermaidFlowchart(code: string): ParsedMermaidFlowchart | nu
   };
 }
 
-function wrapText(text: string, maxChars: number): string[] {
-  const words = text.split(/\s+/).filter(Boolean);
-  if (words.length === 0) return [""];
-  const lines: string[] = [];
-  let current = "";
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length <= maxChars) {
-      current = candidate;
-    } else {
-      if (current) lines.push(current);
-      current = word;
+interface StyledSpan {
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+}
+
+type StyledLine = StyledSpan[];
+
+function decodeBasicEntities(text: string): string {
+  return text
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'");
+}
+
+function stripInlineMarkup(raw: string): string {
+  return decodeBasicEntities(
+    raw
+      .replace(/<br\s*\/?>/gi, " ")
+      .replace(/\\n/g, " ")
+      .replace(/<\/?[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
+}
+
+/**
+ * Parses Mermaid HTML-formatted node labels (`<b>`, `<strong>`, `<i>`, `<em>`, `<br/>`, `\n`)
+ * into safe styled lines, stripping any unsupported tags so raw markup never renders visibly.
+ */
+function parseStyledLines(raw: string, maxChars: number): StyledLine[] {
+  const normalized = raw
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/\\n/g, "\n")
+    .replace(/<li\b[^>]*>/gi, "\n• ")
+    .replace(/<\/(?:p|div|li)>/gi, "\n")
+    .replace(/<(?:p|div)\b[^>]*>/gi, "");
+
+  const tokenRegex = /(<\/?(?:b|strong|i|em)\b[^>]*>|<\/?[^>]+>|\n)/gi;
+  const paragraphs: StyledLine[] = [[]];
+  let bold = false;
+  let italic = false;
+  let lastIndex = 0;
+
+  const pushText = (segment: string) => {
+    if (!segment) return;
+    const decoded = decodeBasicEntities(segment);
+    if (!decoded) return;
+    const currentLine = paragraphs[paragraphs.length - 1];
+    currentLine.push({ text: decoded, bold, italic });
+  };
+
+  for (const match of normalized.matchAll(tokenRegex)) {
+    const idx = match.index ?? 0;
+    if (idx > lastIndex) {
+      pushText(normalized.slice(lastIndex, idx));
     }
+    const token = match[0];
+    const lower = token.toLowerCase();
+    if (token === "\n") {
+      paragraphs.push([]);
+    } else if (/^<(?:b|strong)\b/.test(lower)) {
+      bold = true;
+    } else if (/^<\/(?:b|strong)>/.test(lower)) {
+      bold = false;
+    } else if (/^<(?:i|em)\b/.test(lower)) {
+      italic = true;
+    } else if (/^<\/(?:i|em)>/.test(lower)) {
+      italic = false;
+    }
+    // Any other HTML tag is intentionally dropped for safety and clean display.
+    lastIndex = idx + token.length;
   }
-  if (current) lines.push(current);
-  return lines.slice(0, 4);
+  if (lastIndex < normalized.length) {
+    pushText(normalized.slice(lastIndex));
+  }
+
+  // Word-wrap each explicit paragraph while preserving bold/italic styles.
+  const wrapped: StyledLine[] = [];
+  for (const para of paragraphs) {
+    const tokens: Array<{ word: string; bold: boolean; italic: boolean }> = [];
+    for (const span of para) {
+      const words = span.text.split(/\s+/).filter(Boolean);
+      for (const word of words) {
+        tokens.push({ word, bold: Boolean(span.bold), italic: Boolean(span.italic) });
+      }
+    }
+    if (tokens.length === 0) continue;
+
+    let current: StyledLine = [];
+    let currentLen = 0;
+    for (const tk of tokens) {
+      const addition = currentLen === 0 ? tk.word.length : tk.word.length + 1;
+      if (currentLen > 0 && currentLen + addition > maxChars) {
+        wrapped.push(current);
+        current = [];
+        currentLen = 0;
+      }
+      const prev = current[current.length - 1];
+      if (prev && Boolean(prev.bold) === tk.bold && Boolean(prev.italic) === tk.italic) {
+        prev.text += ` ${tk.word}`;
+      } else {
+        current.push({
+          text: currentLen === 0 ? tk.word : ` ${tk.word}`,
+          bold: tk.bold,
+          italic: tk.italic,
+        });
+      }
+      currentLen += currentLen === 0 ? tk.word.length : tk.word.length + 1;
+    }
+    if (current.length > 0) wrapped.push(current);
+  }
+
+  return wrapped.length > 0 ? wrapped.slice(0, 10) : [[{ text: "" }]];
+}
+
+function getStyledLineLength(line: StyledLine): number {
+  return line.reduce((sum, span) => sum + span.text.length, 0);
 }
 
 /**
@@ -270,19 +376,28 @@ export function renderMermaidFlowchartSvg(
 
   const sortedRanks = Array.from(layers.keys()).sort((a, b) => a - b);
 
-  // Measure each node
+  // Measure each node using visible text only (ignoring HTML markup tags)
   const nodeBox = new Map<
     string,
-    { x: number; y: number; w: number; h: number; lines: string[]; shape: NodeShape }
+    {
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+      lines: StyledLine[];
+      hasBold: boolean;
+      shape: NodeShape;
+    }
   >();
   for (const n of parsed.nodes) {
-    const lines = wrapText(n.label, n.shape === "diamond" ? 18 : 26);
-    const maxLineLen = Math.max(8, ...lines.map((l) => l.length));
-    const baseW = Math.min(260, Math.max(132, maxLineLen * 7.6 + 34));
-    const baseH = Math.max(46, lines.length * 18 + 24);
-    const w = n.shape === "diamond" ? Math.round(baseW * 1.15) : baseW;
-    const h = n.shape === "diamond" ? Math.round(baseH * 1.38) : baseH;
-    nodeBox.set(n.id, { x: 0, y: 0, w, h, lines, shape: n.shape });
+    const lines = parseStyledLines(n.label, n.shape === "diamond" ? 20 : 28);
+    const hasBold = lines.some((line) => line.some((span) => span.bold));
+    const maxLineLen = Math.max(8, ...lines.map(getStyledLineLength));
+    const baseW = Math.min(280, Math.max(138, maxLineLen * 7.8 + 38));
+    const baseH = Math.max(48, lines.length * 18 + 26);
+    const w = n.shape === "diamond" ? Math.round(baseW * 1.18) : baseW;
+    const h = n.shape === "diamond" ? Math.round(baseH * 1.42) : baseH;
+    nodeBox.set(n.id, { x: 0, y: 0, w, h, lines, hasBold, shape: n.shape });
   }
 
   const pad = 36;
@@ -371,14 +486,15 @@ export function renderMermaidFlowchartSvg(
     );
 
     if (edge.label) {
+      const cleanEdgeLabel = stripInlineMarkup(edge.label);
       const lx = (x1 + x2) / 2;
       const ly = (y1 + y2) / 2;
-      const labelW = Math.max(36, edge.label.length * 6.4 + 12);
+      const labelW = Math.max(36, cleanEdgeLabel.length * 6.4 + 14);
       edgeEls.push(
         `<rect x="${(lx - labelW / 2).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="${labelW.toFixed(1)}" height="20" rx="4" fill="${palette.edgeBg}" stroke="${palette.line}" stroke-opacity="0.25" stroke-width="1" />`
       );
       edgeEls.push(
-        `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="${palette.edgeText}">${escapeXml(edge.label)}</text>`
+        `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="${palette.edgeText}">${escapeXml(cleanEdgeLabel)}</text>`
       );
     }
   }
@@ -404,13 +520,23 @@ export function renderMermaidFlowchartSvg(
       shapeEl = `<rect x="${box.x.toFixed(1)}" y="${box.y.toFixed(1)}" width="${box.w.toFixed(1)}" height="${box.h.toFixed(1)}" rx="6" fill="${palette.nodeFill}" stroke="${palette.nodeStroke}" stroke-width="1.5" />`;
     }
 
-    const lineHeight = 16;
-    const startY = cy - ((box.lines.length - 1) * lineHeight) / 2 + 4;
+    const lineHeight = 17;
+    const startY = cy - ((box.lines.length - 1) * lineHeight) / 2 + 4.5;
+    const baseWeight = box.hasBold ? "400" : "500";
     const textEls = box.lines
-      .map(
-        (line, idx) =>
-          `<text x="${cx.toFixed(1)}" y="${(startY + idx * lineHeight).toFixed(1)}" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" fill="${palette.text}">${escapeXml(line)}</text>`
-      )
+      .map((line, idx) => {
+        const spans = line
+          .map((span) => {
+            const attrs: string[] = [];
+            if (span.bold) attrs.push('font-weight="700"');
+            if (span.italic) attrs.push('font-style="italic"');
+            return attrs.length > 0
+              ? `<tspan ${attrs.join(" ")}>${escapeXml(span.text)}</tspan>`
+              : escapeXml(span.text);
+          })
+          .join("");
+        return `<text x="${cx.toFixed(1)}" y="${(startY + idx * lineHeight).toFixed(1)}" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="${baseWeight}" fill="${palette.text}">${spans}</text>`;
+      })
       .join("");
 
     nodeEls.push(`${shapeEl}${textEls}`);
