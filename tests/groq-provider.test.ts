@@ -36,7 +36,7 @@ test("rotates Groq keys and retries another key after a rate limit", async () =>
 
     return new Response(
       JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: "openai/gpt-oss-120b",
         choices: [{ message: { content: "  Groq response  " } }],
         usage: { total_tokens: 9 },
       }),
@@ -46,11 +46,11 @@ test("rotates Groq keys and retries another key after a rate limit", async () =>
 
   try {
     const provider = new GroqProvider();
-    const model = getAIModel("groq-llama-3.3-70b");
+    const model = getAIModel("groq-gpt-oss-120b");
     assert.ok(model);
     assert.equal(getAIModel()?.id, "gemini");
     assert.ok(getProviderForModel(model.id) instanceof GroqProvider);
-    assert.equal(model.modelCode, "llama-3.3-70b-versatile");
+    assert.equal(model.modelCode, "openai/gpt-oss-120b");
     assert.equal(isAIModelConfigured(model.id), true);
     assert.deepEqual(getGroqApiKeys(), [
       "groq-test-a",
@@ -109,27 +109,33 @@ test("streams incremental deltas via GroqProvider.chatStream", async () => {
   process.env.GROQ_API_KEY_1 = "groq-stream-test";
 
   const ssePayload = [
-    'data: {"model":"llama-3.3-70b-versatile","choices":[{"delta":{"content":"Hello "}}]}\n\n',
-    'data: {"model":"llama-3.3-70b-versatile","choices":[{"delta":{"content":"world"}}],"usage":{"total_tokens":14}}\n\n',
+    'data: {"model":"openai/gpt-oss-120b","choices":[{"delta":{"content":"Hello "}}]}\n\n',
+    'data: {"model":"openai/gpt-oss-120b","choices":[{"delta":{"content":"world"}}],"usage":{"total_tokens":14}}\n\n',
     "data: [DONE]\n\n",
   ].join("");
 
-  globalThis.fetch = async () =>
-    new Response(ssePayload, {
+  let capturedBody: Record<string, unknown> | null = null;
+  globalThis.fetch = async (_input, init) => {
+    capturedBody = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
+    return new Response(ssePayload, {
       status: 200,
       headers: { "Content-Type": "text/event-stream" },
     });
+  };
 
   try {
     const provider = new GroqProvider();
     const chunks = [];
     for await (const chunk of provider.chatStream(
       [{ role: "user", content: "Hi" }],
-      { model: "llama-3.3-70b-versatile" }
+      { model: "openai/gpt-oss-120b" }
     )) {
       chunks.push(chunk);
     }
 
+    assert.equal(capturedBody?.["max_completion_tokens"], 2048);
+    assert.equal(capturedBody?.["reasoning_effort"], "low");
+    assert.equal("max_tokens" in (capturedBody ?? {}), false);
     assert.deepEqual(
       chunks.filter((c) => c.delta).map((c) => c.delta),
       ["Hello ", "world"]
@@ -137,6 +143,53 @@ test("streams incremental deltas via GroqProvider.chatStream", async () => {
     const finalChunk = chunks.at(-1);
     assert.equal(finalChunk?.done, true);
     assert.equal(finalChunk?.tokensUsed, 14);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalKey === undefined) delete process.env.GROQ_API_KEY_1;
+    else process.env.GROQ_API_KEY_1 = originalKey;
+  }
+});
+
+test("maps Groq 413 and 404 errors to clear provider errors", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalKey = process.env.GROQ_API_KEY_1;
+  process.env.GROQ_API_KEY_1 = "groq-error-test";
+
+  try {
+    const provider = new GroqProvider();
+
+    globalThis.fetch = async () =>
+      new Response(
+        JSON.stringify({
+          error: { message: "Request too large for model on tokens per minute (TPM)" },
+        }),
+        { status: 413, headers: { "Content-Type": "application/json" } }
+      );
+    await assert.rejects(
+      provider.chat([{ role: "user", content: "Huge prompt" }], {
+        model: "openai/gpt-oss-120b",
+      }),
+      (error: unknown) =>
+        error instanceof AIProviderError && error.code === "GROQ_REQUEST_TOO_LARGE"
+    );
+
+    globalThis.fetch = async () =>
+      new Response(
+        JSON.stringify({
+          error: {
+            code: "model_not_found",
+            message: "The model llama-3.3-70b-versatile has been decommissioned",
+          },
+        }),
+        { status: 404, headers: { "Content-Type": "application/json" } }
+      );
+    await assert.rejects(
+      provider.chat([{ role: "user", content: "Hi" }], {
+        model: "openai/gpt-oss-120b",
+      }),
+      (error: unknown) =>
+        error instanceof AIProviderError && error.code === "GROQ_MODEL_UNAVAILABLE"
+    );
   } finally {
     globalThis.fetch = originalFetch;
     if (originalKey === undefined) delete process.env.GROQ_API_KEY_1;

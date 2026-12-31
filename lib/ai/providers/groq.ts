@@ -91,6 +91,18 @@ export class GroqProvider implements AIProvider {
     let response: Response | null = null;
     const failedStatuses: number[] = [];
 
+    const isReasoningModel = config.model.startsWith("openai/gpt-oss-");
+    const requestBody: Record<string, unknown> = {
+      model: config.model,
+      messages: requestMessages,
+      temperature: config.temperature ?? 0.25,
+      max_completion_tokens: config.maxTokens ?? 2048,
+      stream,
+    };
+    if (isReasoningModel) {
+      requestBody.reasoning_effort = "low";
+    }
+
     for (const apiKey of getNextKeyOrder(keys)) {
       try {
         response = await fetch(GROQ_CHAT_COMPLETIONS_URL, {
@@ -99,13 +111,7 @@ export class GroqProvider implements AIProvider {
             Authorization: `Bearer ${apiKey}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            model: config.model,
-            messages: requestMessages,
-            temperature: config.temperature ?? 0.25,
-            max_tokens: config.maxTokens ?? 2500,
-            stream,
-          }),
+          body: JSON.stringify(requestBody),
           cache: "no-store",
           signal: AbortSignal.timeout(GROQ_REQUEST_TIMEOUT_MS),
         });
@@ -133,8 +139,50 @@ export class GroqProvider implements AIProvider {
         continue;
       }
 
+      const errPayload: unknown = await response.json().catch(() => null);
+      const errObj =
+        isRecord(errPayload) && isRecord(errPayload.error) ? errPayload.error : null;
+      const errCode =
+        errObj && typeof errObj.code === "string" ? errObj.code.toLowerCase() : "";
+      const errMessage =
+        errObj && typeof errObj.message === "string" ? errObj.message : "";
+      const errLower = `${errCode} ${errMessage}`.toLowerCase();
+
+      console.error("[GroqProvider] Non-retryable error", {
+        status: response.status,
+        model: config.model,
+        code: errCode || undefined,
+        message: errMessage ? errMessage.slice(0, 300) : undefined,
+      });
+
+      if (
+        response.status === 413 ||
+        errCode === "context_length_exceeded" ||
+        errLower.includes("request too large") ||
+        errLower.includes("tokens per minute")
+      ) {
+        throw new AIProviderError(
+          "This conversation or attached context is too large for Groq's token limit. Try a shorter prompt, switch to Data only, or use Gemini.",
+          "GROQ_REQUEST_TOO_LARGE",
+          413
+        );
+      }
+
+      if (
+        response.status === 404 ||
+        errCode === "model_not_found" ||
+        errLower.includes("decommissioned") ||
+        errLower.includes("deprecated")
+      ) {
+        throw new AIProviderError(
+          "The configured Groq model is unavailable or retired. Please refresh and try again, or switch to Gemini.",
+          "GROQ_MODEL_UNAVAILABLE",
+          502
+        );
+      }
+
       throw new AIProviderError(
-        "Groq could not complete the request. Please check the request and try again.",
+        "Groq could not complete the request. Please try again or switch to Gemini.",
         "GROQ_REQUEST_FAILED",
         502
       );

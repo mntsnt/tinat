@@ -1,6 +1,6 @@
 export type AIModelId =
   | "gemini"
-  | "groq-llama-3.3-70b";
+  | "groq-gpt-oss-120b";
 
 export type AIProviderId = "GEMINI" | "GROQ";
 
@@ -25,13 +25,13 @@ export const AVAILABLE_MODELS: AIModelInfo[] = [
     modelCode: "gemini-3-flash-preview",
   },
   {
-    id: "groq-llama-3.3-70b",
-    name: "Llama 3.3 70B",
+    id: "groq-gpt-oss-120b",
+    name: "GPT-OSS 120B",
     provider: "Groq",
     providerId: "GROQ",
     badge: "Fast",
-    description: "A fast general-purpose model for research chat and drafting",
-    modelCode: "llama-3.3-70b-versatile",
+    description: "Fast open-weight reasoning model on Groq for research chat and drafting",
+    modelCode: "openai/gpt-oss-120b",
   },
 ];
 
@@ -41,10 +41,18 @@ const LEGACY_GEMINI_MODEL_CODES = new Set([
   "gemini-2.5-flash",
 ]);
 
+const LEGACY_GROQ_MODEL_IDS = new Set([
+  "groq-llama-3.3-70b",
+  "llama-3.3-70b-versatile",
+]);
+
 export function getAIModel(modelId?: string | null): AIModelInfo | null {
   if (!modelId) return AVAILABLE_MODELS[0];
   if (LEGACY_GEMINI_MODEL_CODES.has(modelId)) {
     return AVAILABLE_MODELS[0];
+  }
+  if (LEGACY_GROQ_MODEL_IDS.has(modelId)) {
+    return AVAILABLE_MODELS.find((model) => model.id === "groq-gpt-oss-120b") ?? null;
   }
   return AVAILABLE_MODELS.find(
     (model) => model.id === modelId || model.modelCode === modelId
