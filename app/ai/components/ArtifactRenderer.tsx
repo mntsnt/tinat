@@ -3,7 +3,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 const AI_MARKDOWN_CLASS =
-  "prose prose-sm dark:prose-invert max-w-none break-words [&>h1]:mb-3 [&>h1]:text-xl [&>h1]:font-semibold [&>h1]:tracking-tight [&>h2]:mt-7 [&>h2]:border-b [&>h2]:border-border [&>h2]:pb-2 [&>h2]:text-lg [&>h2]:font-semibold [&>h3]:mt-5 [&>h3]:text-base [&>h3]:font-semibold [&>p]:my-3 [&>p]:leading-7 [&>ul]:my-3 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:my-3 [&>ol]:list-decimal [&>ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-muted [&_pre]:p-3 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_blockquote]:border-primary/40 [&_blockquote]:text-muted-foreground";
+  "prose prose-sm dark:prose-invert max-w-none break-words [&>h1]:mb-3 [&>h1]:text-xl [&>h1]:font-semibold [&>h1]:tracking-tight [&>h2]:mt-7 [&>h2]:border-b [&>h2]:border-border [&>h2]:pb-2 [&>h2]:text-lg [&>h2]:font-semibold [&>h3]:mt-5 [&>h3]:text-base [&>h3]:font-semibold [&>p]:my-3 [&>p]:leading-7 [&>ul]:my-3 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:my-3 [&>ol]:list-decimal [&>ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:bg-muted [&_pre]:p-3 [&_pre]:text-foreground [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-foreground [&_blockquote]:border-primary/40 [&_blockquote]:text-muted-foreground";
 
 function cleanMarkdownProps(props: Record<string, any>) {
   const cleaned = { ...props };
