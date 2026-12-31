@@ -28,6 +28,7 @@ import { ImageUploadField } from "../../components/ui/ImageUploadField";
 import { DEFAULT_BANNER_ASPECT, type BannerAspectRatio } from "@/lib/studyBanners";
 import { FormAiGeneratorModal } from "../components/FormAiGeneratorModal";
 import { FormSkipLogicControl, type DraftSkipRule } from "../components/FormSkipLogicControl";
+import { consumeAiDraftForBuilder } from "@/lib/forms/draftHandoff";
 
 type QuestionTypeOption = {
   type: string;
@@ -101,6 +102,42 @@ export default function NewFormPage() {
       })
       .catch(() => {});
   }, [router]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!new URLSearchParams(window.location.search).has("fromAi")) return;
+    const draft = consumeAiDraftForBuilder("form");
+    if (!draft) return;
+    const now = Date.now();
+    const mappedIds = draft.questions.map((_, idx) => `q_ai_${now}_${idx}`);
+    const mapped: FormQuestion[] = draft.questions.map((q, idx) => ({
+      id: mappedIds[idx],
+      text: q.text,
+      type: q.type,
+      required: q.required,
+      options: q.options.length > 0 ? q.options : [""],
+      optionImages: q.options.length > 0 ? q.options.map(() => "") : [""],
+      scaleMin: q.scaleMin,
+      scaleMax: q.scaleMax,
+      scaleMinLabel: q.scaleMinLabel,
+      scaleMaxLabel: q.scaleMaxLabel,
+      skipRule:
+        q.showIf &&
+        q.showIf.dependsOnOrder >= 0 &&
+        q.showIf.dependsOnOrder < idx &&
+        mappedIds[q.showIf.dependsOnOrder]
+          ? {
+              dependsOnId: mappedIds[q.showIf.dependsOnOrder],
+              operator: q.showIf.operator,
+              value: q.showIf.value,
+            }
+          : null,
+    }));
+    if (draft.title) setTitle(draft.title);
+    if (draft.description) setDescription(draft.description);
+    setQuestions(mapped);
+    if (mapped[0]) setActiveQuestionId(mapped[0].id);
+  }, []);
 
   function addQuestion() {
     const newId = `q_${Date.now()}`;

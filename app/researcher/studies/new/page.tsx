@@ -69,6 +69,7 @@ import {
 } from "@/lib/operationalization";
 import type { RecodeRule } from "../[id]/studyAnalysisHelpers";
 import { FormAiGeneratorModal } from "../../../forms/components/FormAiGeneratorModal";
+import { consumeAiDraftForBuilder } from "@/lib/forms/draftHandoff";
 
 type Question = {
   text: string;
@@ -170,6 +171,38 @@ function CreateStudyForm() {
   ]);
   const [aiInsertedNotice, setAiInsertedNotice] = useState<string | null>(null);
   const questionsSectionRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!new URLSearchParams(window.location.search).has("fromAi")) return;
+    const draft = consumeAiDraftForBuilder("study");
+    if (!draft) return;
+    const mapped: Question[] = draft.questions.map((q) => ({
+      text: q.text,
+      type: q.type,
+      required: q.required,
+      options:
+        q.type === "YES_NO"
+          ? q.options.length > 0
+            ? q.options
+            : ["Yes", "No"]
+          : q.options,
+      ...(q.type === "LINEAR_SCALE"
+        ? {
+            scaleMin: q.scaleMin ?? 1,
+            scaleMax: q.scaleMax ?? 5,
+            scaleMinLabel: q.scaleMinLabel || "Strongly Disagree",
+            scaleMaxLabel: q.scaleMaxLabel || "Strongly Agree",
+          }
+        : {}),
+    }));
+    if (draft.title) setTitle(draft.title);
+    if (draft.description) setDescription(draft.description);
+    setQuestions(mapped);
+    setAiInsertedNotice(
+      `Loaded ${mapped.length} AI-drafted questions from Tinat AI. Review and edit any item before publishing.`
+    );
+  }, []);
 
   // Platform-determined participant TC reward (calculated from duration and question depth)
   const rewardCredits = calculateStudyRewardCredits(estimatedMinutes, questions.length);

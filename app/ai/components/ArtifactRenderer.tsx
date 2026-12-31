@@ -1,6 +1,9 @@
 import { Download, Table2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { MermaidDiagram } from "./MermaidDiagram";
+import { ChatChartArtifact } from "./ChatChartArtifact";
+import { DraftQuestionsArtifact } from "./DraftQuestionsArtifact";
 
 const AI_MARKDOWN_CLASS =
   "prose prose-sm dark:prose-invert max-w-none break-words [&>h1]:mb-3 [&>h1]:text-xl [&>h1]:font-semibold [&>h1]:tracking-tight [&>h2]:mt-7 [&>h2]:border-b [&>h2]:border-border [&>h2]:pb-2 [&>h2]:text-lg [&>h2]:font-semibold [&>h3]:mt-5 [&>h3]:text-base [&>h3]:font-semibold [&>p]:my-3 [&>p]:leading-7 [&>ul]:my-3 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:my-3 [&>ol]:list-decimal [&>ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:bg-muted [&_pre]:p-3 [&_pre]:text-foreground [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-foreground [&_blockquote]:border-primary/40 [&_blockquote]:text-muted-foreground";
@@ -12,6 +15,25 @@ function cleanMarkdownProps(props: Record<string, any>) {
 }
 
 const markdownTableComponents = {
+  pre: (props: any) => {
+    const child = props?.children;
+    const childClass =
+      child && typeof child === "object" && "props" in child
+        ? String(child.props?.className || "")
+        : "";
+    if (/language-mermaid/i.test(childClass)) {
+      return <>{props.children}</>;
+    }
+    return <pre {...cleanMarkdownProps(props)} />;
+  },
+  code: (props: any) => {
+    const className = typeof props?.className === "string" ? props.className : "";
+    if (/language-mermaid/i.test(className)) {
+      const rawCode = String(props?.children ?? "").replace(/\n$/, "");
+      return <MermaidDiagram code={rawCode} />;
+    }
+    return <code {...cleanMarkdownProps(props)} />;
+  },
   table: (props: any) => (
     <div className="my-4 w-full overflow-x-auto rounded-md border border-border bg-card shadow-xs">
       <table className="w-full min-w-full divide-y divide-border border-collapse text-left text-sm" {...cleanMarkdownProps(props)} />
@@ -170,6 +192,18 @@ export function ArtifactRenderer({ content }: { content: string }) {
                 {normalizeMarkdownTables(part.content)}
               </ReactMarkdown>
             </div>
+          );
+        }
+
+        if (part.artifactType === "chart") {
+          return (
+            <ChatChartArtifact key={index} title={part.title} rawJson={part.data} />
+          );
+        }
+
+        if (part.artifactType === "form_draft" || part.artifactType === "study_draft") {
+          return (
+            <DraftQuestionsArtifact key={index} title={part.title} rawJson={part.data} />
           );
         }
 

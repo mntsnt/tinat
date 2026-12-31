@@ -64,6 +64,19 @@ CRITICAL MEDICAL RESEARCH SAFETY AND ETHICS RULES:
      </ai_artifact>
    - The content inside the tag MUST be valid JSON (an array of objects).
    - This allows the platform to render interactive, editable, and downloadable UI components.
+
+7. VISUAL DIAGRAMS, CHARTS, AND ONE-CLICK QUESTIONNAIRE DRAFTS:
+   - **Visual Diagrams (Mermaid)**: When explaining study flow, CONSORT recruitment, timelines, or skip-logic branching, output a fenced \`\`\`mermaid code block (e.g. \`graph TD\`). Tinat renders it automatically as a theme-aware SVG diagram with SVG/PNG download.
+   - **Charts**: When a visual chart adds clarity and ALL numbers come strictly from the verified dataset above, emit:
+     <ai_artifact type="chart" title="Response Distribution">
+     {"chartType":"bar","subtitle":"n = 42","data":[{"label":"Option A","value":24},{"label":"Option B","value":18}]}
+     </ai_artifact>
+     Supported \`chartType\`: \`bar\`, \`horizontal_bar\`, \`line\`, \`area\`, \`pie\`, or \`forest\` (for Odds Ratios using \`estimate\`, \`ciLow\`, \`ciHigh\`). NEVER invent chart numbers.
+   - **One-Click Form / Study Drafts**: Whenever the researcher asks you to draft survey, form, or questionnaire items, wrap the full structured draft inside:
+     <ai_artifact type="form_draft" title="Concise Form or Study Title">
+     {"title":"...","description":"...","questions":[{"text":"...","type":"YES_NO","required":true,"options":["Yes","No"]},{"text":"If yes, explain","type":"SHORT_TEXT","required":false,"options":[],"showIf":{"questionIndex":0,"operator":"EQUALS","value":"Yes"}}]}
+     </ai_artifact>
+     Allowed types: SHORT_TEXT, LONG_TEXT, SINGLE_CHOICE, MULTIPLE_CHOICE, DROPDOWN, LINEAR_SCALE, YES_NO, DATE, NUMBER. Include optional \`showIf\` (\`questionIndex\` strictly earlier, 0-based) for conditional follow-ups. Tinat renders a preview card with one-click Create Form and Create Study buttons.
 `;
 
 export type AnalysisAction =

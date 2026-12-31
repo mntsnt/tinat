@@ -1,0 +1,429 @@
+export type DiagramDirection = "TD" | "LR";
+export type NodeShape = "rect" | "rounded" | "diamond" | "stadium" | "circle";
+
+export interface MermaidNode {
+  id: string;
+  label: string;
+  shape: NodeShape;
+}
+
+export interface MermaidEdge {
+  from: string;
+  to: string;
+  label?: string;
+  dashed?: boolean;
+}
+
+export interface ParsedMermaidFlowchart {
+  direction: DiagramDirection;
+  nodes: MermaidNode[];
+  edges: MermaidEdge[];
+}
+
+function escapeXml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function cleanLabel(raw: string): string {
+  const trimmed = raw.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+function parseNodeToken(token: string): MermaidNode | null {
+  const clean = token.trim();
+  if (!clean) return null;
+
+  // Stadium: id(["label"]) or id([label])
+  const stadium = clean.match(/^([A-Za-z0-9_.-]+)\s*\(\[([\s\S]+?)\]\)$/);
+  if (stadium) return { id: stadium[1], label: cleanLabel(stadium[2]), shape: "stadium" };
+
+  // Circle: id((label))
+  const circle = clean.match(/^([A-Za-z0-9_.-]+)\s*\(\(([\s\S]+?)\)\)$/);
+  if (circle) return { id: circle[1], label: cleanLabel(circle[2]), shape: "circle" };
+
+  // Diamond: id{label}
+  const diamond = clean.match(/^([A-Za-z0-9_.-]+)\s*\{([\s\S]+?)\}$/);
+  if (diamond) return { id: diamond[1], label: cleanLabel(diamond[2]), shape: "diamond" };
+
+  // Rectangle: id[label]
+  const rect = clean.match(/^([A-Za-z0-9_.-]+)\s*\[([\s\S]+?)\]$/);
+  if (rect) return { id: rect[1], label: cleanLabel(rect[2]), shape: "rect" };
+
+  // Rounded: id(label)
+  const rounded = clean.match(/^([A-Za-z0-9_.-]+)\s*\(([\s\S]+?)\)$/);
+  if (rounded) return { id: rounded[1], label: cleanLabel(rounded[2]), shape: "rounded" };
+
+  // Bare node ID
+  const bare = clean.match(/^([A-Za-z0-9_.-]+)$/);
+  if (bare) return { id: bare[1], label: bare[1], shape: "rect" };
+
+  return null;
+}
+
+/**
+ * Parses common Mermaid flowchart/CONSORT syntax (`graph TD/LR`, `flowchart TD/LR`).
+ * Returns null if the code isn't a supported flowchart syntax.
+ */
+export function parseMermaidFlowchart(code: string): ParsedMermaidFlowchart | null {
+  const lines = code
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("%%"));
+
+  if (lines.length === 0) return null;
+
+  const headerMatch = lines[0].match(/^(?:graph|flowchart)\s+(TD|TB|BT|LR|RL)\b/i);
+  if (!headerMatch) return null;
+
+  const rawDir = headerMatch[1].toUpperCase();
+  const direction: DiagramDirection = rawDir === "LR" || rawDir === "RL" ? "LR" : "TD";
+
+  const nodeMap = new Map<string, MermaidNode>();
+  const edges: MermaidEdge[] = [];
+
+  const registerNode = (node: MermaidNode) => {
+    const existing = nodeMap.get(node.id);
+    if (!existing) {
+      nodeMap.set(node.id, node);
+    } else if (existing.label === existing.id && node.label !== node.id) {
+      nodeMap.set(node.id, node);
+    }
+  };
+
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i].replace(/;$/, "").trim();
+    if (!line || /^(subgraph|end|classDef|class|style|linkStyle|click)\b/i.test(line)) {
+      continue;
+    }
+
+    // Match: LEFT <arrow with optional label> RIGHT
+    // Supports:
+    //   A --> B
+    //   A -->|label| B
+    //   A -- label --> B
+    //   A -.-> B  /  A -. label .-> B
+    //   A ==> B
+    const dashLabelMatch = line.match(
+      /^(.+?)\s+(--|\.-)\s+(.+?)\s+(-->|\.->|==>)\s+(.+)$/
+    );
+    const arrowMatch =
+      !dashLabelMatch &&
+      line.match(/^(.+?)\s+(-->|\.->|==>|---)\s*(?:\|([^|]+)\|)?\s*(.+)$/);
+
+    if (dashLabelMatch) {
+      const leftNode = parseNodeToken(dashLabelMatch[1]);
+      const rightNode = parseNodeToken(dashLabelMatch[5]);
+      if (leftNode && rightNode) {
+        registerNode(leftNode);
+        registerNode(rightNode);
+        edges.push({
+          from: leftNode.id,
+          to: rightNode.id,
+          label: cleanLabel(dashLabelMatch[3]),
+          dashed: dashLabelMatch[4] === ".->",
+        });
+        continue;
+      }
+    }
+
+    if (arrowMatch) {
+      const leftNode = parseNodeToken(arrowMatch[1]);
+      const rightNode = parseNodeToken(arrowMatch[4]);
+      if (leftNode && rightNode) {
+        registerNode(leftNode);
+        registerNode(rightNode);
+        edges.push({
+          from: leftNode.id,
+          to: rightNode.id,
+          label: arrowMatch[3] ? cleanLabel(arrowMatch[3]) : undefined,
+          dashed: arrowMatch[2] === ".->",
+        });
+        continue;
+      }
+    }
+
+    // Standalone node definition
+    const singleNode = parseNodeToken(line);
+    if (singleNode) {
+      registerNode(singleNode);
+    }
+  }
+
+  if (nodeMap.size === 0) return null;
+
+  return {
+    direction,
+    nodes: Array.from(nodeMap.values()),
+    edges,
+  };
+}
+
+function wrapText(text: string, maxChars: number): string[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [""];
+  const lines: string[] = [];
+  let current = "";
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxChars) {
+      current = candidate;
+    } else {
+      if (current) lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines.slice(0, 4);
+}
+
+/**
+ * Generates a crisp, theme-aware SVG string for a parsed Mermaid flowchart.
+ */
+export function renderMermaidFlowchartSvg(
+  parsed: ParsedMermaidFlowchart,
+  isDark: boolean
+): string {
+  const palette = isDark
+    ? {
+        bg: "#141416",
+        nodeFill: "#063b2f",
+        nodeStroke: "#10b981",
+        diamondFill: "#1c2220",
+        diamondStroke: "#34d399",
+        text: "#f4f4f5",
+        line: "#a1a1aa",
+        edgeBg: "#18181b",
+        edgeText: "#e4e4e7",
+      }
+    : {
+        bg: "#ffffff",
+        nodeFill: "#ecfdf5",
+        nodeStroke: "#059669",
+        diamondFill: "#f4f4f5",
+        diamondStroke: "#52525b",
+        text: "#09090b",
+        line: "#52525b",
+        edgeBg: "#ffffff",
+        edgeText: "#3f3f46",
+      };
+
+  // Assign layered ranks using longest-path BFS (cycle-guarded)
+  const inDegree = new Map<string, number>();
+  const children = new Map<string, string[]>();
+  for (const n of parsed.nodes) {
+    inDegree.set(n.id, 0);
+    children.set(n.id, []);
+  }
+  for (const e of parsed.edges) {
+    if (inDegree.has(e.to)) inDegree.set(e.to, (inDegree.get(e.to) || 0) + 1);
+    children.get(e.from)?.push(e.to);
+  }
+
+  const rank = new Map<string, number>();
+  const queue: string[] = [];
+  for (const n of parsed.nodes) {
+    if ((inDegree.get(n.id) || 0) === 0) {
+      rank.set(n.id, 0);
+      queue.push(n.id);
+    }
+  }
+  if (queue.length === 0 && parsed.nodes.length > 0) {
+    rank.set(parsed.nodes[0].id, 0);
+    queue.push(parsed.nodes[0].id);
+  }
+
+  const maxRankCap = parsed.nodes.length;
+  let head = 0;
+  while (head < queue.length) {
+    const id = queue[head++];
+    const currentRank = rank.get(id) ?? 0;
+    for (const nextId of children.get(id) || []) {
+      const nextRank = Math.min(maxRankCap, currentRank + 1);
+      if ((rank.get(nextId) ?? -1) < nextRank) {
+        rank.set(nextId, nextRank);
+        queue.push(nextId);
+      }
+    }
+  }
+  for (const n of parsed.nodes) {
+    if (!rank.has(n.id)) rank.set(n.id, 0);
+  }
+
+  const layers = new Map<number, MermaidNode[]>();
+  for (const n of parsed.nodes) {
+    const r = rank.get(n.id) ?? 0;
+    const list = layers.get(r) || [];
+    list.push(n);
+    layers.set(r, list);
+  }
+
+  const sortedRanks = Array.from(layers.keys()).sort((a, b) => a - b);
+
+  // Measure each node
+  const nodeBox = new Map<
+    string,
+    { x: number; y: number; w: number; h: number; lines: string[]; shape: NodeShape }
+  >();
+  for (const n of parsed.nodes) {
+    const lines = wrapText(n.label, n.shape === "diamond" ? 18 : 26);
+    const maxLineLen = Math.max(8, ...lines.map((l) => l.length));
+    const baseW = Math.min(260, Math.max(132, maxLineLen * 7.6 + 34));
+    const baseH = Math.max(46, lines.length * 18 + 24);
+    const w = n.shape === "diamond" ? Math.round(baseW * 1.15) : baseW;
+    const h = n.shape === "diamond" ? Math.round(baseH * 1.38) : baseH;
+    nodeBox.set(n.id, { x: 0, y: 0, w, h, lines, shape: n.shape });
+  }
+
+  const pad = 36;
+  const siblingGap = 36;
+  const layerGap = parsed.direction === "LR" ? 76 : 64;
+
+  let totalW = 0;
+  let totalH = 0;
+
+  if (parsed.direction === "TD") {
+    const layerWidths = sortedRanks.map((r) => {
+      const nodes = layers.get(r) || [];
+      return nodes.reduce((sum, n, i) => sum + (nodeBox.get(n.id)!.w) + (i > 0 ? siblingGap : 0), 0);
+    });
+    const maxLayerW = Math.max(240, ...layerWidths);
+    let cursorY = pad;
+    sortedRanks.forEach((r, idx) => {
+      const nodes = layers.get(r) || [];
+      const rowW = layerWidths[idx];
+      const rowH = Math.max(...nodes.map((n) => nodeBox.get(n.id)!.h));
+      let cursorX = pad + (maxLayerW - rowW) / 2;
+      for (const n of nodes) {
+        const box = nodeBox.get(n.id)!;
+        box.x = cursorX;
+        box.y = cursorY + (rowH - box.h) / 2;
+        cursorX += box.w + siblingGap;
+      }
+      cursorY += rowH + layerGap;
+    });
+    totalW = maxLayerW + pad * 2;
+    totalH = cursorY - layerGap + pad;
+  } else {
+    const layerHeights = sortedRanks.map((r) => {
+      const nodes = layers.get(r) || [];
+      return nodes.reduce((sum, n, i) => sum + (nodeBox.get(n.id)!.h) + (i > 0 ? siblingGap : 0), 0);
+    });
+    const maxLayerH = Math.max(180, ...layerHeights);
+    let cursorX = pad;
+    sortedRanks.forEach((r, idx) => {
+      const nodes = layers.get(r) || [];
+      const colH = layerHeights[idx];
+      const colW = Math.max(...nodes.map((n) => nodeBox.get(n.id)!.w));
+      let cursorY = pad + (maxLayerH - colH) / 2;
+      for (const n of nodes) {
+        const box = nodeBox.get(n.id)!;
+        box.x = cursorX + (colW - box.w) / 2;
+        box.y = cursorY;
+        cursorY += box.h + siblingGap;
+      }
+      cursorX += colW + layerGap;
+    });
+    totalW = cursorX - layerGap + pad;
+    totalH = maxLayerH + pad * 2;
+  }
+
+  const arrowMarkerId = "tinat-flow-arrow";
+  const edgeEls: string[] = [];
+
+  for (const edge of parsed.edges) {
+    const a = nodeBox.get(edge.from);
+    const b = nodeBox.get(edge.to);
+    if (!a || !b) continue;
+
+    let x1: number, y1: number, x2: number, y2: number;
+    let d: string;
+    if (parsed.direction === "TD") {
+      x1 = a.x + a.w / 2;
+      y1 = a.y + a.h;
+      x2 = b.x + b.w / 2;
+      y2 = b.y;
+      const midY = (y1 + y2) / 2;
+      d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${(y2 - 2).toFixed(1)}`;
+    } else {
+      x1 = a.x + a.w;
+      y1 = a.y + a.h / 2;
+      x2 = b.x;
+      y2 = b.y + b.h / 2;
+      const midX = (x1 + x2) / 2;
+      d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${midX.toFixed(1)} ${y1.toFixed(1)}, ${midX.toFixed(1)} ${y2.toFixed(1)}, ${(x2 - 2).toFixed(1)} ${y2.toFixed(1)}`;
+    }
+
+    edgeEls.push(
+      `<path d="${d}" fill="none" stroke="${palette.line}" stroke-width="1.6" ${
+        edge.dashed ? 'stroke-dasharray="5 4"' : ""
+      } marker-end="url(#${arrowMarkerId})" />`
+    );
+
+    if (edge.label) {
+      const lx = (x1 + x2) / 2;
+      const ly = (y1 + y2) / 2;
+      const labelW = Math.max(36, edge.label.length * 6.4 + 12);
+      edgeEls.push(
+        `<rect x="${(lx - labelW / 2).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="${labelW.toFixed(1)}" height="20" rx="4" fill="${palette.edgeBg}" stroke="${palette.line}" stroke-opacity="0.25" stroke-width="1" />`
+      );
+      edgeEls.push(
+        `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="${palette.edgeText}">${escapeXml(edge.label)}</text>`
+      );
+    }
+  }
+
+  const nodeEls: string[] = [];
+  for (const n of parsed.nodes) {
+    const box = nodeBox.get(n.id)!;
+    const cx = box.x + box.w / 2;
+    const cy = box.y + box.h / 2;
+    let shapeEl = "";
+
+    if (box.shape === "diamond") {
+      const pts = `${cx.toFixed(1)},${box.y.toFixed(1)} ${(box.x + box.w).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(box.y + box.h).toFixed(1)} ${box.x.toFixed(1)},${cy.toFixed(1)}`;
+      shapeEl = `<polygon points="${pts}" fill="${palette.diamondFill}" stroke="${palette.diamondStroke}" stroke-width="1.5" />`;
+    } else if (box.shape === "stadium") {
+      shapeEl = `<rect x="${box.x.toFixed(1)}" y="${box.y.toFixed(1)}" width="${box.w.toFixed(1)}" height="${box.h.toFixed(1)}" rx="${(box.h / 2).toFixed(1)}" fill="${palette.nodeFill}" stroke="${palette.nodeStroke}" stroke-width="1.5" />`;
+    } else if (box.shape === "circle") {
+      const r = Math.max(box.w, box.h) / 2;
+      shapeEl = `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * 0.65).toFixed(1)}" fill="${palette.nodeFill}" stroke="${palette.nodeStroke}" stroke-width="1.5" />`;
+    } else if (box.shape === "rounded") {
+      shapeEl = `<rect x="${box.x.toFixed(1)}" y="${box.y.toFixed(1)}" width="${box.w.toFixed(1)}" height="${box.h.toFixed(1)}" rx="10" fill="${palette.nodeFill}" stroke="${palette.nodeStroke}" stroke-width="1.5" />`;
+    } else {
+      shapeEl = `<rect x="${box.x.toFixed(1)}" y="${box.y.toFixed(1)}" width="${box.w.toFixed(1)}" height="${box.h.toFixed(1)}" rx="6" fill="${palette.nodeFill}" stroke="${palette.nodeStroke}" stroke-width="1.5" />`;
+    }
+
+    const lineHeight = 16;
+    const startY = cy - ((box.lines.length - 1) * lineHeight) / 2 + 4;
+    const textEls = box.lines
+      .map(
+        (line, idx) =>
+          `<text x="${cx.toFixed(1)}" y="${(startY + idx * lineHeight).toFixed(1)}" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" fill="${palette.text}">${escapeXml(line)}</text>`
+      )
+      .join("");
+
+    nodeEls.push(`${shapeEl}${textEls}`);
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(totalW)}" height="${Math.ceil(totalH)}" viewBox="0 0 ${Math.ceil(totalW)} ${Math.ceil(totalH)}">
+  <defs>
+    <marker id="${arrowMarkerId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="${palette.line}" />
+    </marker>
+  </defs>
+  <rect width="${Math.ceil(totalW)}" height="${Math.ceil(totalH)}" fill="${palette.bg}" rx="8" />
+  ${edgeEls.join("\n  ")}
+  ${nodeEls.join("\n  ")}
+</svg>`;
+}
