@@ -125,7 +125,11 @@ export default async function AdminDashboard() {
     "GOOGLE_API_KEY",
     "GROQ_API_KEY_1",
     "GROQ_API_KEY_2",
-    "GROQ_API_KEY_3"
+    "GROQ_API_KEY_3",
+    "OPENROUTER_API_KEY",
+    "OPENROUTER_API_KEY_1",
+    "OPENROUTER_API_KEY_2",
+    "OPENROUTER_API_KEY_3"
   );
   const integrations = [
     {

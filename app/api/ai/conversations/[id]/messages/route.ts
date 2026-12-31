@@ -430,7 +430,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
             const message =
               typeof streamErr?.statusCode === "number" &&
               typeof streamErr?.code === "string" &&
-              streamErr.code.startsWith("GROQ_") &&
+              (streamErr.code.startsWith("GROQ_") ||
+                streamErr.code.startsWith("OPENROUTER_")) &&
               typeof streamErr?.message === "string"
                 ? streamErr.message
                 : "Failed to generate response";
@@ -491,7 +492,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (
       typeof err?.statusCode === "number" &&
       typeof err?.code === "string" &&
-      err.code.startsWith("GROQ_") &&
+      (err.code.startsWith("GROQ_") || err.code.startsWith("OPENROUTER_")) &&
       typeof err?.message === "string"
     ) {
       return NextResponse.json(

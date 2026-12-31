@@ -34,7 +34,11 @@ export const FEATURES = {
         process.env.GOOGLE_API_KEY ||
         process.env.GROQ_API_KEY_1?.trim() ||
         process.env.GROQ_API_KEY_2?.trim() ||
-        process.env.GROQ_API_KEY_3?.trim()
+        process.env.GROQ_API_KEY_3?.trim() ||
+        process.env.OPENROUTER_API_KEY?.trim() ||
+        process.env.OPENROUTER_API_KEY_1?.trim() ||
+        process.env.OPENROUTER_API_KEY_2?.trim() ||
+        process.env.OPENROUTER_API_KEY_3?.trim()
       )),
   MAX_CREDITS_PER_RESPONSE: Number(process.env.MAX_CREDITS_PER_RESPONSE || 100),
   MAX_CREDIT_BUDGET_PER_STUDY: Number(process.env.MAX_CREDIT_BUDGET_PER_STUDY || 10000),

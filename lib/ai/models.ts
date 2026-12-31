@@ -1,8 +1,9 @@
 export type AIModelId =
   | "gemini"
-  | "groq-gpt-oss-120b";
+  | "groq-gpt-oss-120b"
+  | "openrouter-free";
 
-export type AIProviderId = "GEMINI" | "GROQ";
+export type AIProviderId = "GEMINI" | "GROQ" | "OPENROUTER";
 
 export interface AIModelInfo {
   id: AIModelId;
@@ -32,6 +33,15 @@ export const AVAILABLE_MODELS: AIModelInfo[] = [
     badge: "Fast",
     description: "Fast open-weight reasoning model on Groq for research chat and drafting",
     modelCode: "openai/gpt-oss-120b",
+  },
+  {
+    id: "openrouter-free",
+    name: "OpenRouter Free",
+    provider: "OpenRouter",
+    providerId: "OPENROUTER",
+    badge: "Free",
+    description: "Automatically routes across currently available free open-weight models on OpenRouter",
+    modelCode: "openrouter/free",
   },
 ];
 

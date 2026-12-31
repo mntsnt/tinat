@@ -12,6 +12,14 @@ test("resolves Groq model IDs, legacy aliases, and provider model codes", () => 
   assert.equal(getAIModel("llama-3.3-70b-versatile")?.id, "groq-gpt-oss-120b");
 });
 
+test("resolves OpenRouter free model ID and model code", () => {
+  const model = getAIModel("openrouter-free");
+
+  assert.equal(model?.providerId, "OPENROUTER");
+  assert.equal(model?.modelCode, "openrouter/free");
+  assert.equal(getAIModel("openrouter/free")?.id, "openrouter-free");
+});
+
 test("keeps Gemini as the default and rejects unknown model IDs", () => {
   assert.equal(getAIModel()?.id, "gemini");
   assert.equal(getAIModel()?.modelCode, "gemini-3-flash-preview");

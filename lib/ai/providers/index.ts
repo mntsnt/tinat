@@ -3,6 +3,7 @@ import { GeminiProvider } from "./gemini";
 import { getAIModel } from "../models";
 import { getGeminiApiKeys } from "../gemini";
 import { getGroqApiKeys, GroqProvider } from "./groq";
+import { getOpenRouterApiKeys, OpenRouterProvider } from "./openrouter";
 
 export function getProviderForModel(modelId?: string): AIProvider {
   const model = getAIModel(modelId);
@@ -13,6 +14,8 @@ export function getProviderForModel(modelId?: string): AIProvider {
   switch (model.providerId) {
     case "GROQ":
       return new GroqProvider();
+    case "OPENROUTER":
+      return new OpenRouterProvider();
     case "GEMINI":
       return new GeminiProvider();
     default:
@@ -27,6 +30,8 @@ export function isAIModelConfigured(modelId?: string): boolean {
   switch (model.providerId) {
     case "GROQ":
       return getGroqApiKeys().length > 0;
+    case "OPENROUTER":
+      return getOpenRouterApiKeys().length > 0;
     case "GEMINI":
       return getGeminiApiKeys().length > 0;
     default:
@@ -41,6 +46,13 @@ export function getAIModelEnvironmentVariables(modelId?: string): string[] {
   switch (model.providerId) {
     case "GROQ":
       return ["GROQ_API_KEY_1", "GROQ_API_KEY_2", "GROQ_API_KEY_3"];
+    case "OPENROUTER":
+      return [
+        "OPENROUTER_API_KEY",
+        "OPENROUTER_API_KEY_1",
+        "OPENROUTER_API_KEY_2",
+        "OPENROUTER_API_KEY_3",
+      ];
     case "GEMINI":
       return [
         "GEMINI_API_KEY_1",
@@ -56,3 +68,4 @@ export function getAIModelEnvironmentVariables(modelId?: string): string[] {
 export * from "./provider";
 export * from "./gemini";
 export * from "./groq";
+export * from "./openrouter";

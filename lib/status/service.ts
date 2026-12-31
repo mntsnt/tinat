@@ -93,7 +93,11 @@ export async function getPlatformStatusSnapshot(): Promise<PlatformStatusSnapsho
     "GOOGLE_API_KEY",
     "GROQ_API_KEY_1",
     "GROQ_API_KEY_2",
-    "GROQ_API_KEY_3"
+    "GROQ_API_KEY_3",
+    "OPENROUTER_API_KEY",
+    "OPENROUTER_API_KEY_1",
+    "OPENROUTER_API_KEY_2",
+    "OPENROUTER_API_KEY_3"
   );
 
   const rawGroups: Array<Omit<StatusGroup, "status">> = [
