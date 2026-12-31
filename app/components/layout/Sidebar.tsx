@@ -8,6 +8,7 @@ import { cn } from "../../../lib/utils";
 import { TinatLogo } from "../ui/TinatLogo";
 import { DashboardNotificationBell } from "./DashboardNotificationBell";
 import { GlobalSearch } from "./GlobalSearch";
+import { SidebarChatHistory } from "./SidebarChatHistory";
 import {
   Menu,
   X,
@@ -306,6 +307,11 @@ export function Sidebar({
             </div>
           </>
         )}
+        {roleColor === "researcher" &&
+          !collapsed &&
+          (pathname === "/ai" || pathname.startsWith("/ai/")) && (
+            <SidebarChatHistory onNavigate={mobile ? closeMobileMenu : undefined} />
+          )}
       </nav>
     );
   }

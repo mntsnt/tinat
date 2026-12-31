@@ -127,15 +127,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       systemPrompt += `\n\n=======================================================\nCURRENT AUTHORIZED STUDY DATASET (STRICT GROUNDING CONTEXT):\n${contextText}\n=======================================================\nAlways ground your answers in the numbers and distributions above. If the user asks about a variable, relationship, or subgroup not collected in the data, state clearly: "The available dataset is insufficient to determine this."`;
     }
 
+    const priorMessages = historyRaw
+      .filter((msg) => msg.id !== userMessage.id)
+      .slice(0, 19)
+      .reverse();
+
     const aiMessages = [
-      ...historyRaw
-        .filter((msg) => msg.id !== userMessage.id)
-        .slice(0, 19)
-        .reverse()
-        .map((msg) => ({
-          role: msg.role.toLowerCase() as "user" | "assistant" | "system" | "tool",
-          content: msg.content,
-        })),
+      ...priorMessages.map((msg) => ({
+        role: msg.role.toLowerCase() as "user" | "assistant" | "system" | "tool",
+        content: msg.content,
+      })),
       { role: "user" as const, content },
     ];
 
@@ -151,6 +152,49 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       const stream = new ReadableStream({
         async start(controller) {
           controller.enqueue(formatEvent("meta", { userMessage }));
+
+          // Emit real, authentic backend progress steps
+          controller.enqueue(
+            formatEvent("step", {
+              id: "history",
+              kind: "history",
+              label:
+                priorMessages.length > 0
+                  ? `Reviewed ${priorMessages.length} prior ${priorMessages.length === 1 ? "message" : "messages"}`
+                  : "Started new research context",
+              status: "done",
+            })
+          );
+
+          if (conversation.study) {
+            controller.enqueue(
+              formatEvent("step", {
+                id: "study",
+                kind: "study",
+                label: "Loaded attached study",
+                detail: `${conversation.study.title} · ${conversation.study.questions.length} questions · ${conversation.study.responses.length} responses`,
+                status: "done",
+              })
+            );
+            controller.enqueue(
+              formatEvent("step", {
+                id: "stats",
+                kind: "stats",
+                label: "Prepared descriptive statistics",
+                detail: "Grounded study context",
+                status: "done",
+              })
+            );
+          }
+
+          controller.enqueue(
+            formatEvent("step", {
+              id: "generate",
+              kind: "generate",
+              label: `Thinking with ${modelInfo.name}`,
+              status: "running",
+            })
+          );
 
           let fullContent = "";
           let modelUsed = modelInfo.modelCode;
@@ -168,6 +212,15 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
                 controller.enqueue(formatEvent("delta", { text: chunk.delta }));
               }
             }
+
+            controller.enqueue(
+              formatEvent("step", {
+                id: "generate",
+                kind: "generate",
+                label: `Answered with ${modelInfo.name}`,
+                status: "done",
+              })
+            );
 
             if (!fullContent.trim()) {
               throw new Error("Empty response from AI model.");

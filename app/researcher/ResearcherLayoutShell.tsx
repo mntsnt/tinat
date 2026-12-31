@@ -33,6 +33,7 @@ export function ResearcherLayoutShell({
 
   const isSettings = pathname === "/researcher/settings";
   const isGraphBuilder = pathname === "/research-tools/graph-builder";
+  const isAiPage = pathname === "/ai" || pathname.startsWith("/ai/");
 
   if (isStudyDetailPage) {
     return (
@@ -58,7 +59,7 @@ export function ResearcherLayoutShell({
         <main
           id="main-content"
           className={`min-h-0 min-w-0 flex-1 ${
-            isSettings
+            isSettings || isAiPage
               ? "overflow-hidden"
               : isGraphBuilder
                 ? "overflow-y-auto lg:overflow-hidden"
@@ -67,8 +68,8 @@ export function ResearcherLayoutShell({
         >
           <div
             className={`mx-auto w-full flex-1 min-w-0 flex flex-col ${
-              isGraphBuilder ? "max-w-none lg:min-h-0 lg:overflow-hidden" : "max-w-[1600px]"
-            } ${isSettings ? "min-h-0 overflow-hidden" : ""}`}
+              isGraphBuilder || isAiPage ? "max-w-none lg:min-h-0 lg:overflow-hidden" : "max-w-[1600px]"
+            } ${isSettings || isAiPage ? "min-h-0 overflow-hidden" : ""}`}
           >
             {children}
           </div>
