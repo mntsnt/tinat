@@ -60,22 +60,22 @@ export function AIActivitySteps({ steps, isRunning = false }: AIActivityStepsPro
     : `Processed ${countLabel}`;
 
   return (
-    <div className="mb-2">
+    <div className="mb-2.5 max-w-xl rounded-lg border border-border/80 bg-muted/25">
       <button
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={isOpen}
-        className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-foreground transition-colors hover:bg-muted/70"
+        className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs text-foreground transition-colors hover:bg-muted/50 rounded-lg"
       >
-        {isRunning ? (
-          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-emerald-600 dark:text-emerald-400" />
-        ) : (
-          <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-        )}
-        <span className="truncate font-medium">{summaryLabel}</span>
-        {isRunning && (
-          <span className="shrink-0 text-[11px] text-muted-foreground">{countLabel}</span>
-        )}
+        <span className="flex min-w-0 items-center gap-2">
+          {isRunning ? (
+            <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-emerald-600 dark:text-emerald-400" />
+          ) : (
+            <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          )}
+          <span className="truncate font-medium">{summaryLabel}</span>
+          <span className="shrink-0 text-[11px] text-muted-foreground">· {countLabel}</span>
+        </span>
         <ChevronDown
           className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${
             isOpen ? "rotate-180" : ""
@@ -84,19 +84,23 @@ export function AIActivitySteps({ steps, isRunning = false }: AIActivityStepsPro
       </button>
 
       {isOpen && (
-        <div className="mt-2 ml-3 space-y-1.5 border-l border-border pl-3.5">
+        <div className="space-y-1 border-t border-border/60 px-3 py-2">
           {steps.map((step) => (
             <div
               key={step.id}
-              className="flex flex-wrap items-center gap-2 rounded-full border border-border/70 bg-muted/40 px-3 py-1.5 text-xs"
+              className="flex items-start gap-2 py-0.5 text-xs"
             >
-              <StepIcon kind={step.kind} status={step.status} />
-              <span className="font-medium text-foreground">{step.label}</span>
-              {step.detail && (
-                <span className="truncate text-[11px] text-muted-foreground">
-                  {step.detail}
-                </span>
-              )}
+              <span className="mt-0.5">
+                <StepIcon kind={step.kind} status={step.status} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <span className="font-medium text-foreground">{step.label}</span>
+                {step.detail && (
+                  <span className="ml-1.5 text-[11px] text-muted-foreground">
+                    {step.detail}
+                  </span>
+                )}
+              </div>
             </div>
           ))}
         </div>

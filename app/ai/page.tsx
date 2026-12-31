@@ -7,15 +7,19 @@ import { AIActivitySteps, type AIActivityStep } from "./components/AIActivitySte
 import {
   AlertCircle,
   ArrowUp,
+  BarChart3,
   Check,
   ChevronDown,
+  ClipboardList,
   Copy,
   Database,
+  FileText,
   Layers,
   Loader2,
   Plus,
-  Sparkles,
+  ShieldCheck,
   Trash2,
+  Users,
   X,
 } from "lucide-react";
 import type { AIChatMessage } from "@/lib/ai/providers";
@@ -62,12 +66,42 @@ type StudyOption = {
 const DEFAULT_MODEL = AVAILABLE_MODELS[0].id;
 
 const PROMPT_SUGGESTIONS = [
-  "Summarize the key descriptive findings and response trends from my active study",
-  "Draft 5 Likert-scale questions on treatment adherence and barrier perception",
-  "Break down sample demographics and distribution across regions",
-  "Highlight participant consent and data confidentiality safeguards for this protocol",
-  "Suggest appropriate statistical tests to compare outcomes across groups",
-  "Turn my preliminary results into a concise STROBE-aligned paragraph",
+  {
+    category: "Findings",
+    title: "Summarize study trends",
+    prompt: "Summarize the key descriptive findings and response trends from my active study.",
+    icon: BarChart3,
+  },
+  {
+    category: "Design",
+    title: "Draft Likert items",
+    prompt: "Draft 5 Likert-scale questions on treatment adherence and barrier perception.",
+    icon: ClipboardList,
+  },
+  {
+    category: "Sample",
+    title: "Review demographics",
+    prompt: "Break down sample demographics and distribution across regions.",
+    icon: Users,
+  },
+  {
+    category: "Ethics",
+    title: "Consent & privacy check",
+    prompt: "Highlight participant consent and data confidentiality safeguards for this protocol.",
+    icon: ShieldCheck,
+  },
+  {
+    category: "Analysis",
+    title: "Recommend tests",
+    prompt: "Suggest appropriate statistical tests to compare outcomes across groups.",
+    icon: Layers,
+  },
+  {
+    category: "Reporting",
+    title: "STROBE summary draft",
+    prompt: "Turn my preliminary results into a concise STROBE-aligned paragraph.",
+    icon: FileText,
+  },
 ];
 
 function errorMessage(data: { error?: string }, fallback: string) {
@@ -543,93 +577,24 @@ export default function AIChatPage() {
   const isBusy = isGenerating || isLoadingConversation || isSavingSettings;
   const isEmpty = messages.length === 0 && !isLoadingConversation;
 
-  function renderComposerPills() {
+  function renderComposerCard(large = false) {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
-          {/* Study Context Pill (emerald accent when a study is attached) */}
-          <label
-            className={`relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors ${
-              selectedStudyId
-                ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300"
-                : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
-            }`}
-          >
-            <Database className="h-3.5 w-3.5 shrink-0" />
-            <select
-              aria-label="Study context"
-              value={selectedStudyId}
-              disabled={isBusy}
-              onChange={(e) => void saveChatSettings(e.target.value, selectedModel)}
-              className="max-w-[200px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium outline-none"
-            >
-              <option value="" className="bg-card text-foreground">
-                No study attached
-              </option>
-              {studies.map((s) => (
-                <option key={s.id} value={s.id} className="bg-card text-foreground">
-                  {s.title}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 h-3 w-3 opacity-70" />
-          </label>
-
-          {isSavingSettings && (
-            <span className="text-[11px] text-muted-foreground">Saving…</span>
-          )}
-        </div>
-
-        {/* Model Selector Pill */}
-        <label className="relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
-          <Layers className="h-3.5 w-3.5 shrink-0" />
-          <select
-            aria-label="AI model"
-            value={selectedModel}
-            disabled={isBusy}
-            onChange={(e) => {
-              const m = getAIModel(e.target.value);
-              if (m) void saveChatSettings(selectedStudyId, m.id);
-            }}
-            className="max-w-[165px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium text-foreground outline-none"
-          >
-            {AVAILABLE_MODELS.map((m) => (
-              <option key={m.id} value={m.id} className="bg-card text-foreground">
-                {m.name}
-              </option>
-            ))}
-          </select>
-          <ChevronDown className="pointer-events-none absolute right-2.5 h-3 w-3 opacity-70" />
-        </label>
-      </div>
-    );
-  }
-
-  function renderComposerBox(prominent = false) {
-    return (
-      <div
-        className={`flex items-end gap-2 border border-border bg-card shadow-xs transition-colors focus-within:border-emerald-500/50 focus-within:ring-2 focus-within:ring-emerald-500/10 ${
-          prominent ? "rounded-2xl px-4 py-2.5" : "rounded-2xl px-3.5 py-2"
-        }`}
-      >
-        {prominent && (
-          <Sparkles className="mb-2 h-4 w-4 shrink-0 text-muted-foreground" />
-        )}
+      <div className="rounded-xl border border-border bg-card shadow-xs transition-colors focus-within:border-emerald-500/50 focus-within:ring-2 focus-within:ring-emerald-500/10">
         <textarea
           ref={inputRef}
-          rows={1}
+          rows={large ? 3 : 1}
           aria-label="Ask Tinat AI"
           placeholder={
             selectedStudyId
-              ? `Ask about ${selectedStudyTitle}…`
-              : "Ask any research question…"
+              ? `Ask about ${selectedStudyTitle}, request a Table 1 summary, or draft survey items…`
+              : "Ask a research question, plan an analysis, or draft questionnaire items…"
           }
           value={input}
           disabled={isBusy}
           onChange={(e) => {
             setInput(e.target.value);
             e.target.style.height = "auto";
-            e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
+            e.target.style.height = `${Math.min(e.target.scrollHeight, 180)}px`;
           }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
@@ -637,21 +602,93 @@ export default function AIChatPage() {
               void handleSend();
             }
           }}
-          className="max-h-40 min-h-[36px] flex-1 resize-none bg-transparent py-1.5 text-sm text-foreground placeholder:text-muted-foreground outline-none"
+          className={`w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-sm text-foreground placeholder:text-muted-foreground outline-none ${
+            large ? "min-h-[96px] max-h-48" : "min-h-[44px] max-h-40"
+          }`}
         />
-        <button
-          type="button"
-          onClick={() => void handleSend()}
-          disabled={!input.trim() || isBusy}
-          aria-label="Send prompt"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-all hover:opacity-90 active:scale-95 disabled:pointer-events-none disabled:opacity-30"
-        >
-          {isGenerating ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <ArrowUp className="h-4 w-4" />
-          )}
-        </button>
+
+        {/* Integrated bottom toolbar — distinct from floating pill UIs */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-muted/20 px-3 py-2 rounded-b-xl">
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+            {/* Study context control */}
+            <label
+              className={`relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition-colors ${
+                selectedStudyId
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300"
+                  : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <Database className="h-3 w-3 shrink-0" />
+              <select
+                aria-label="Study context"
+                value={selectedStudyId}
+                disabled={isBusy}
+                onChange={(e) => void saveChatSettings(e.target.value, selectedModel)}
+                className="max-w-[180px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium outline-none"
+              >
+                <option value="" className="bg-card text-foreground">
+                  No study
+                </option>
+                {studies.map((s) => (
+                  <option key={s.id} value={s.id} className="bg-card text-foreground">
+                    {s.title}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-70" />
+            </label>
+
+            <span className="hidden h-4 w-px bg-border sm:inline-block" />
+
+            {/* Model selector control */}
+            <label className="relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-background px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+              <Layers className="h-3 w-3 shrink-0" />
+              <select
+                aria-label="AI model"
+                value={selectedModel}
+                disabled={isBusy}
+                onChange={(e) => {
+                  const m = getAIModel(e.target.value);
+                  if (m) void saveChatSettings(selectedStudyId, m.id);
+                }}
+                className="max-w-[155px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium text-foreground outline-none"
+              >
+                {AVAILABLE_MODELS.map((m) => (
+                  <option key={m.id} value={m.id} className="bg-card text-foreground">
+                    {m.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-70" />
+            </label>
+
+            {isSavingSettings && (
+              <span className="text-[11px] text-muted-foreground">Saving…</span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="hidden text-[11px] text-muted-foreground lg:inline">
+              Enter to send
+            </span>
+            <button
+              type="button"
+              onClick={() => void handleSend()}
+              disabled={!input.trim() || isBusy}
+              aria-label="Send prompt"
+              className="inline-flex h-7 items-center gap-1.5 rounded-md bg-emerald-600 px-3 text-xs font-semibold text-white transition-all hover:bg-emerald-700 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-35"
+            >
+              {isGenerating ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <>
+                  <span>Send</span>
+                  <ArrowUp className="h-3.5 w-3.5" />
+                </>
+              )}
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
@@ -717,20 +754,35 @@ export default function AIChatPage() {
 
       {/* Main Stage */}
       {isEmpty ? (
-        /* ScholarXiv-inspired centered empty state with inline composer & stacked prompt pills */
-        <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-10 sm:px-6">
-          <div className="w-full max-w-2xl space-y-5">
-            <div className="text-center">
-              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                What would you like to research?
-              </h1>
-              <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
-                Ask questions grounded in your active study data and methodology
-              </p>
+        /* Distinct Tinat editorial workspace layout: left-aligned, integrated composer, 2-col starter grid */
+        <div className="flex-1 overflow-y-auto px-5 py-8 sm:px-8 sm:py-12">
+          <div className="mx-auto w-full max-w-3xl space-y-6">
+            {/* Header row aligned with Tinat Dashboard pages */}
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border/60 pb-5">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                  <TinatLogo size={18} variant="color" />
+                  <span>Tinat AI</span>
+                  <span className="text-border">/</span>
+                  <span className={selectedStudyId ? "text-emerald-600 dark:text-emerald-400" : ""}>
+                    {selectedStudyId ? "Study grounded" : "General mode"}
+                  </span>
+                </div>
+                <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[26px]">
+                  Research assistant
+                </h1>
+                <p className="text-sm text-muted-foreground">
+                  Explore study results, draft questions, or sanity-check your analysis plan.
+                </p>
+              </div>
+              <div className="hidden text-right text-[11px] text-muted-foreground sm:block">
+                <p className="font-medium text-foreground">{currentModelInfo.name}</p>
+                <p>Press <kbd className="rounded border border-border bg-muted px-1 py-0.5 font-mono text-[11px]">Ctrl+N</kbd> for new chat</p>
+              </div>
             </div>
 
             {error && (
-              <div className="flex items-center justify-between gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+              <div className="flex items-center justify-between gap-2 rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs text-destructive">
                 <span className="truncate">{error}</span>
                 <button type="button" onClick={() => setError("")} aria-label="Dismiss error">
                   <X className="h-3.5 w-3.5" />
@@ -738,29 +790,52 @@ export default function AIChatPage() {
               </div>
             )}
 
-            <div className="space-y-2.5 pt-2">
-              {renderComposerBox(true)}
-              {renderComposerPills()}
-            </div>
+            {/* Structured Editor-Style Composer */}
+            {renderComposerCard(true)}
 
-            <div className="pt-4">
-              <p className="mb-2.5 px-1 text-xs font-medium text-muted-foreground">
-                Prompt suggestions…
-              </p>
-              <div className="flex flex-col items-start gap-2">
-                {PROMPT_SUGGESTIONS.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    type="button"
-                    onClick={() => {
-                      setInput(suggestion);
-                      inputRef.current?.focus();
-                    }}
-                    className="rounded-full border border-border/80 bg-card px-4 py-2 text-left text-xs text-foreground transition-colors hover:border-border hover:bg-muted sm:text-[13px]"
-                  >
-                    {suggestion}
-                  </button>
-                ))}
+            {/* 2-Column Research Starter Grid (matches Tinat card language) */}
+            <div className="space-y-2.5 pt-1">
+              <div className="flex items-center justify-between px-0.5">
+                <h2 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Quick starters
+                </h2>
+                <span className="text-[11px] text-muted-foreground">
+                  Select to fill composer
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {PROMPT_SUGGESTIONS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      key={item.title}
+                      type="button"
+                      onClick={() => {
+                        setInput(item.prompt);
+                        inputRef.current?.focus();
+                      }}
+                      className="group flex items-start gap-3 rounded-lg border border-border/80 bg-card/60 p-3.5 text-left transition-colors hover:border-emerald-500/35 hover:bg-muted/50"
+                    >
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border/80 bg-background text-muted-foreground transition-colors group-hover:border-emerald-500/30 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+                        <Icon className="h-3.5 w-3.5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-semibold text-foreground">
+                            {item.title}
+                          </span>
+                          <span className="text-[11px] text-muted-foreground">
+                            {item.category}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-muted-foreground">
+                          {item.prompt}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -903,8 +978,7 @@ export default function AIChatPage() {
                   </button>
                 </div>
               )}
-              {renderComposerBox(false)}
-              {renderComposerPills()}
+              {renderComposerCard(false)}
             </div>
           </div>
         </>
