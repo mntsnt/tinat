@@ -17,6 +17,11 @@ import {
   formatLiteratureContext,
   shouldSearchLiterature,
 } from "@/lib/ai/literatureContext";
+import { runDeterministicAiStats } from "@/lib/ai/inferentialStats";
+import {
+  runDataQualityAudit,
+  shouldRunDataQualityAudit,
+} from "@/lib/ai/dataQualityAudit";
 import { searchUnifiedLiterature } from "@/lib/literatureSearch";
 import { isTinatFormRecord } from "@/lib/forms/classification";
 import { FEATURES } from "@/lib/config/features";
@@ -129,12 +134,26 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     // Build system prompt
     let systemPrompt = MEDICAL_RESEARCH_SYSTEM_PROMPT;
     const isAttachedForm = conversation.study ? isTinatFormRecord(conversation.study) : false;
+    const statsResult = conversation.study
+      ? runDeterministicAiStats(conversation.study, content)
+      : null;
+    const shouldAudit = Boolean(conversation.study) && shouldRunDataQualityAudit(content);
+    const auditResult =
+      conversation.study && shouldAudit
+        ? runDataQualityAudit(conversation.study)
+        : null;
 
     if (conversation.study) {
       const summary = computeStudyStatistics(conversation.study);
       const contextText = formatStudyContext(summary);
       const datasetLabel = isAttachedForm ? "FORM" : "STUDY";
       systemPrompt += `\n\n=======================================================\nCURRENT AUTHORIZED ${datasetLabel} DATASET (STRICT GROUNDING CONTEXT):\n${contextText}\n=======================================================\nAlways ground your answers in the numbers and distributions above. If the user asks about a variable, relationship, or subgroup not collected in the data, state clearly: "The available dataset is insufficient to determine this."`;
+      if (statsResult) {
+        systemPrompt += `\n\n=======================================================\n${statsResult.contextBlock}\n=======================================================`;
+      }
+      if (auditResult) {
+        systemPrompt += `\n\n=======================================================\n${auditResult.contextBlock}\n=======================================================`;
+      }
     }
 
     const priorMessages = historyRaw
@@ -231,6 +250,31 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
                 status: "done",
               })
             );
+            if (statsResult) {
+              controller.enqueue(
+                formatEvent("step", {
+                  id: "inferential",
+                  kind: "stats",
+                  label: `Computed ${statsResult.totalTestsRun} inferential ${statsResult.totalTestsRun === 1 ? "test" : "tests"}`,
+                  detail: statsResult.testFamilies.join(" · "),
+                  status: "done",
+                })
+              );
+            }
+            if (auditResult) {
+              controller.enqueue(
+                formatEvent("step", {
+                  id: "audit",
+                  kind: "audit",
+                  label:
+                    auditResult.flagCount > 0
+                      ? `Audited data quality & bias (${auditResult.flagCount} ${auditResult.flagCount === 1 ? "flag" : "flags"})`
+                      : "Audited data quality & bias (clean)",
+                  detail: "Missingness, wording, skew & skip logic",
+                  status: "done",
+                })
+              );
+            }
           }
 
           let activeSystemPrompt = systemPrompt;

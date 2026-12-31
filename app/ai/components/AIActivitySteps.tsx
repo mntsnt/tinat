@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Loader2,
   MessageSquare,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 
@@ -17,6 +18,7 @@ export type AIActivityStepKind =
   | "history"
   | "study"
   | "stats"
+  | "audit"
   | "literature"
   | "generate";
 
@@ -50,6 +52,8 @@ function StepIcon({ kind, status }: { kind: AIActivityStepKind; status: "running
       return <Database className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />;
     case "stats":
       return <BarChart3 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />;
+    case "audit":
+      return <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />;
     case "literature":
       return <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />;
     case "history":

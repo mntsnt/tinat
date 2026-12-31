@@ -88,15 +88,15 @@ const PROMPT_SUGGESTIONS = [
     icon: Users,
   },
   {
-    category: "Ethics",
-    title: "Consent & privacy check",
-    prompt: "Highlight participant consent and data confidentiality safeguards for this protocol.",
+    category: "Audit",
+    title: "Data quality & bias audit",
+    prompt: "Audit my attached dataset for missing values, skewed numeric fields, leading or double-barreled wording, and low-response skip-logic branches before exporting to SPSS, R, or Stata.",
     icon: ShieldCheck,
   },
   {
-    category: "Analysis",
-    title: "Recommend tests",
-    prompt: "Suggest appropriate statistical tests to compare outcomes across groups.",
+    category: "Stats",
+    title: "Test group differences",
+    prompt: "Run statistical tests (t-test, ANOVA, chi-square, Odds Ratio) to check which variables are significantly associated in my dataset.",
     icon: Layers,
   },
   {
