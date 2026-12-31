@@ -114,25 +114,39 @@ function getIdentifierBadgeText(paper: ScholarXivPaper): string {
   return `arXiv:${id}`;
 }
 
-function getStatusBadgeClass(status: string | null | undefined): string {
+function formatTrialStatusLabel(status: string | null | undefined): string {
   const upper = (status || "").toUpperCase();
-  if (upper === "RECRUITING") {
-    return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
-  }
-  if (upper === "COMPLETED") {
-    return "border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300";
-  }
+  const known: Record<string, string> = {
+    RECRUITING: "Recruiting",
+    NOT_YET_RECRUITING: "Not yet recruiting",
+    ACTIVE_NOT_RECRUITING: "Active, not recruiting",
+    ENROLLING_BY_INVITATION: "Enrolling by invitation",
+    COMPLETED: "Completed",
+    SUSPENDED: "Suspended",
+    TERMINATED: "Terminated",
+    WITHDRAWN: "Withdrawn",
+    UNKNOWN: "Unknown status",
+  };
+  if (known[upper]) return known[upper];
+  const cleaned = (status || "").replace(/_/g, " ").trim().toLowerCase();
+  return cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : "";
+}
+
+function getStatusDotClass(status: string | null | undefined): string {
+  const upper = (status || "").toUpperCase();
+  if (upper === "RECRUITING") return "bg-emerald-500";
+  if (upper === "COMPLETED") return "bg-muted-foreground/60";
   if (
     upper === "ACTIVE_NOT_RECRUITING" ||
     upper === "NOT_YET_RECRUITING" ||
     upper === "ENROLLING_BY_INVITATION"
   ) {
-    return "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300";
+    return "bg-amber-500/80";
   }
   if (upper === "TERMINATED" || upper === "SUSPENDED" || upper === "WITHDRAWN") {
-    return "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300";
+    return "bg-rose-500/80";
   }
-  return "border-border bg-muted text-muted-foreground";
+  return "bg-muted-foreground/50";
 }
 
 const QUICK_TOPICS = [
@@ -949,14 +963,13 @@ export default function ResearcherLiteraturePage() {
                   clinicalTrialsInResults.every((trial) => selectedTrialIds.includes(trial.arxivId));
 
                 return (
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-1">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Showing {papers.length} Results
-                      </p>
-                      <span className="text-xs text-muted-foreground">
-                        Page {currentPage + 1}
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-0.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      <span className="font-medium text-foreground">
+                        {papers.length} {papers.length === 1 ? "result" : "results"}
                       </span>
+                      <span aria-hidden="true">·</span>
+                      <span>Page {currentPage + 1}</span>
                     </div>
 
                     {clinicalTrialsInResults.length > 0 && (
@@ -970,29 +983,29 @@ export default function ResearcherLiteraturePage() {
                               setSelectedTrialIds(clinicalTrialsInResults.map((t) => t.arxivId));
                             }
                           }}
-                          className="rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
+                          className="h-8 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-foreground hover:bg-muted transition"
                         >
                           {allTrialsSelected
-                            ? "Clear trial selection"
+                            ? "Clear selection"
                             : `Select all trials (${clinicalTrialsInResults.length})`}
                         </button>
                         <button
                           type="button"
                           disabled={selectedTrialCount === 0}
                           onClick={handleExportSelectedTrialsCsv}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-45 disabled:cursor-not-allowed transition"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition"
                         >
-                          <Download className="h-3.5 w-3.5 text-emerald-600" />
-                          <span>Export Selected CSV ({selectedTrialCount})</span>
+                          <Download className="h-3.5 w-3.5 text-muted-foreground" />
+                          <span>Export CSV ({selectedTrialCount})</span>
                         </button>
                         <button
                           type="button"
                           disabled={selectedTrialCount === 0}
                           onClick={handleOpenTrialsInPythonSandbox}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-700 dark:text-sky-300 hover:bg-sky-500/15 disabled:opacity-45 disabled:cursor-not-allowed transition"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition"
                         >
-                          <FlaskConical className="h-3.5 w-3.5" />
-                          <span>Analyze in Python Sandbox</span>
+                          <FlaskConical className="h-3.5 w-3.5 text-muted-foreground" />
+                          <span>Python Sandbox</span>
                         </button>
                       </div>
                     )}
@@ -1008,20 +1021,27 @@ export default function ResearcherLiteraturePage() {
                 const trialPhases = isTrial
                   ? formatClinicalTrialPhases(paper.metadata?.phase)
                   : [];
+                const trialConditions = isTrial ? paper.metadata?.conditions ?? [] : [];
+                const trialInterventions = isTrial ? paper.metadata?.interventions ?? [] : [];
+                const visibleConditions = trialConditions.slice(0, 3);
+                const visibleInterventions = trialInterventions.slice(0, 2);
+                const remainingTagCount =
+                  Math.max(0, trialConditions.length - visibleConditions.length) +
+                  Math.max(0, trialInterventions.length - visibleInterventions.length);
 
                 return (
                   <article
                     key={paper.arxivId}
-                    className={`group rounded-md border bg-card p-5 sm:p-6 transition hover:shadow-xs ${
+                    className={`rounded-lg border bg-card p-5 transition ${
                       isSelectedForCsv
-                        ? "border-sky-500/50 ring-1 ring-sky-500/20"
-                        : "border-border hover:border-emerald-500/30"
+                        ? "border-emerald-600/50 bg-emerald-500/[0.02]"
+                        : "border-border hover:border-foreground/20"
                     }`}
                   >
                     {/* Header meta */}
-                    <div className="flex flex-wrap items-center gap-2 mb-2 text-xs text-muted-foreground">
+                    <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                       {isTrial && (
-                        <label className="inline-flex items-center gap-1.5 cursor-pointer select-none mr-1">
+                        <label className="inline-flex items-center cursor-pointer select-none mr-0.5">
                           <input
                             type="checkbox"
                             checked={isSelectedForCsv}
@@ -1032,109 +1052,124 @@ export default function ResearcherLiteraturePage() {
                           <span className="sr-only">Select trial for CSV export</span>
                         </label>
                       )}
-                      {isTrial && (
-                        <span className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 font-bold text-sky-700 dark:text-sky-300 text-[11px]">
-                          Clinical Trial
-                        </span>
-                      )}
-                      <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-300 text-[11px]">
+                      <span className="font-mono text-[11px] text-muted-foreground">
                         {getIdentifierBadgeText(paper)}
                       </span>
-                      {isTrial && paper.metadata?.status && (
-                        <span
-                          className={`rounded-md border px-2 py-0.5 font-semibold text-[11px] ${getStatusBadgeClass(
-                            paper.metadata.status
-                          )}`}
-                        >
-                          {paper.metadata.status}
-                        </span>
+                      {isTrial && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-foreground/75">Clinical Trial</span>
+                        </>
                       )}
-                      {isTrial &&
-                        trialPhases.map((phaseLabel) => (
-                          <span
-                            key={phaseLabel}
-                            className="rounded-md bg-muted px-2 py-0.5 font-medium text-[11px] text-foreground"
-                          >
-                            {phaseLabel}
+                      {isTrial && paper.metadata?.status && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="inline-flex items-center gap-1.5 text-foreground/80">
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${getStatusDotClass(
+                                paper.metadata.status
+                              )}`}
+                              aria-hidden="true"
+                            />
+                            {formatTrialStatusLabel(paper.metadata.status)}
                           </span>
-                        ))}
+                        </>
+                      )}
+                      {isTrial && trialPhases.length > 0 && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{trialPhases.join(", ")}</span>
+                        </>
+                      )}
                       {!isTrial && paper.primaryCategory && (
-                        <span className="rounded-md bg-muted px-2 py-0.5 font-medium text-[11px]">
-                          {paper.source === "pubmed" ? `Journal: ${paper.primaryCategory}` : paper.primaryCategory}
-                        </span>
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="truncate max-w-sm">{paper.primaryCategory}</span>
+                        </>
                       )}
                       {isTrial && (paper.year || paper.metadata?.startDate) && (
-                        <span>
-                          Started {paper.metadata?.startDate || paper.year}
-                        </span>
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>Started {paper.metadata?.startDate || paper.year}</span>
+                        </>
                       )}
                       {!isTrial && paper.publishedAt && (
-                        <span>
-                          Published {new Date(paper.publishedAt).toLocaleDateString(undefined, {
-                            year: "numeric",
-                            month: "short",
-                            day: "numeric",
-                          })}
-                        </span>
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>
+                            {new Date(paper.publishedAt).toLocaleDateString(undefined, {
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric",
+                            })}
+                          </span>
+                        </>
                       )}
                       {paper.doi && (
-                        <span className="text-muted-foreground truncate max-w-xs">
-                          DOI: {paper.doi}
-                        </span>
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="truncate max-w-[220px]">DOI: {paper.doi}</span>
+                        </>
                       )}
                     </div>
 
                     {/* Title */}
-                    <h2 className="text-base font-bold text-foreground leading-snug sm:text-lg mb-2">
+                    <h2 className="mb-1.5 text-base font-semibold leading-snug tracking-tight text-foreground">
                       {paper.title}
                     </h2>
 
                     {/* Authors / Sponsor */}
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-2.5 font-medium">
+                    <p className="mb-2.5 text-xs leading-relaxed text-muted-foreground">
                       {isTrial
                         ? `Sponsor: ${paper.authorsOrSponsor || paper.authors[0] || "Not specified"}`
                         : paper.authors.length > 0
                           ? paper.authors.join(", ")
                           : "Authors not specified"}
                       {isTrial && paper.metadata?.locations && paper.metadata.locations.length > 0 && (
-                        <span className="ml-2 inline-flex items-center gap-1 text-muted-foreground">
-                          &bull; <MapPin className="h-3 w-3 inline" />{" "}
-                          {paper.metadata.locations.slice(0, 4).join(", ")}
-                          {paper.metadata.locations.length > 4
-                            ? ` +${paper.metadata.locations.length - 4}`
-                            : ""}
+                        <span className="ml-2 inline-flex items-center gap-1">
+                          <span aria-hidden="true">·</span>
+                          <MapPin className="h-3 w-3 shrink-0" />
+                          <span>
+                            {paper.metadata.locations.slice(0, 4).join(", ")}
+                            {paper.metadata.locations.length > 4
+                              ? ` +${paper.metadata.locations.length - 4}`
+                              : ""}
+                          </span>
                         </span>
                       )}
                     </p>
 
-                    {/* Conditions & Interventions pills for Clinical Trials */}
-                    {isTrial &&
-                      ((paper.metadata?.conditions?.length ?? 0) > 0 ||
-                        (paper.metadata?.interventions?.length ?? 0) > 0) && (
-                        <div className="mb-3 flex flex-wrap gap-1.5 text-[11px]">
-                          {paper.metadata?.conditions?.slice(0, 4).map((cond) => (
-                            <span
-                              key={`cond-${cond}`}
-                              className="rounded-sm border border-border bg-muted/40 px-2 py-0.5 text-foreground/85"
-                            >
-                              {cond}
-                            </span>
-                          ))}
-                          {paper.metadata?.interventions?.slice(0, 3).map((intervention) => (
-                            <span
-                              key={`int-${intervention}`}
-                              className="rounded-sm border border-emerald-500/20 bg-emerald-500/5 px-2 py-0.5 text-emerald-700 dark:text-emerald-300"
-                            >
-                              {intervention}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                    {/* Conditions & Interventions for Clinical Trials */}
+                    {(visibleConditions.length > 0 || visibleInterventions.length > 0) && (
+                      <div className="mb-3 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+                        {visibleConditions.map((cond) => (
+                          <span
+                            key={`cond-${cond}`}
+                            className="rounded bg-muted/60 px-1.5 py-0.5 text-foreground/75"
+                          >
+                            {cond}
+                          </span>
+                        ))}
+                        {visibleInterventions.map((intervention) => (
+                          <span
+                            key={`int-${intervention}`}
+                            className="rounded bg-muted/40 px-1.5 py-0.5 text-muted-foreground"
+                          >
+                            {intervention}
+                          </span>
+                        ))}
+                        {remainingTagCount > 0 && (
+                          <span className="px-1 text-[11px] text-muted-foreground">
+                            +{remainingTagCount} more
+                          </span>
+                        )}
+                      </div>
+                    )}
 
                     {/* Abstract */}
                     <div className="relative mb-4">
                       <p
-                        className={`text-xs sm:text-sm text-foreground/80 leading-relaxed ${
+                        className={`text-[13px] leading-relaxed text-foreground/75 ${
                           isExpanded ? "" : "line-clamp-3"
                         }`}
                       >
@@ -1144,7 +1179,7 @@ export default function ResearcherLiteraturePage() {
                         <button
                           type="button"
                           onClick={() => toggleAbstract(paper.arxivId)}
-                          className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
+                          className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition"
                         >
                           {isExpanded ? (
                             <>
@@ -1162,33 +1197,33 @@ export default function ResearcherLiteraturePage() {
                     </div>
 
                     {/* Action Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border/70 pt-3">
                       {/* Left: External Links */}
-                      <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                      <div className="flex flex-wrap items-center gap-4 text-xs">
                         <a
                           href={paper.url || paper.paperUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 font-medium text-foreground hover:bg-muted transition"
+                          className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground transition"
                         >
                           <span>
                             {paper.source === "clinicaltrials"
-                              ? "ClinicalTrials.gov Record"
+                              ? "ClinicalTrials.gov"
                               : paper.source === "pubmed"
-                                ? "PubMed Record"
-                                : "arXiv Page"}
+                                ? "PubMed"
+                                : "arXiv"}
                           </span>
-                          <ExternalLink className="h-3 w-3 text-muted-foreground" />
+                          <ExternalLink className="h-3 w-3" />
                         </a>
                         {paper.pdfUrl && (
                           <a
                             href={paper.pdfUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-1.5 font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 transition"
+                            className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground transition"
                           >
                             <FileText className="h-3 w-3" />
-                            <span>{paper.source === "pubmed" ? "PMC Full Text" : "PDF Full Text"}</span>
+                            <span>{paper.source === "pubmed" ? "PMC Full Text" : "PDF"}</span>
                           </a>
                         )}
                       </div>
@@ -1203,65 +1238,64 @@ export default function ResearcherLiteraturePage() {
                             setCiteFormat("apa");
                             setCopiedFormat(false);
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 font-medium text-foreground hover:bg-muted transition"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-transparent px-2.5 font-medium text-foreground hover:bg-muted transition"
                           title="Generate BibTeX, APA, MLA citation"
                         >
                           <Quote className="h-3.5 w-3.5 text-muted-foreground" />
                           <span>Cite</span>
                         </button>
 
-                        {/* AI Study Design Insights */}
+                        {/* Study Design Insights */}
                         <button
                           type="button"
                           onClick={() => void openInsights(paper)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-purple-500/30 bg-purple-500/5 px-3 py-1.5 font-medium text-purple-700 dark:text-purple-300 hover:bg-purple-500/10 transition"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-transparent px-2.5 font-medium text-foreground hover:bg-muted transition"
                           title="Generate methodology notes & suggested survey questions"
                         >
-                          <TinatLogo size={16} variant="color" />
-                          <span>Study Insights</span>
+                          <Lightbulb className="h-3.5 w-3.5 text-muted-foreground" />
+                          <span>Insights</span>
                         </button>
+
+                        {/* Save to Project Dropdown */}
+                        {userProjects.length > 0 && (
+                          <select
+                            defaultValue=""
+                            disabled={savingPaperId === paper.arxivId}
+                            onChange={(e) => {
+                              const projectId = e.target.value;
+                              if (projectId) {
+                                void handleSaveToProject(paper, projectId);
+                                e.target.value = "";
+                              }
+                            }}
+                            aria-label="Save paper to project"
+                            className="h-8 max-w-[170px] truncate rounded-md border border-border bg-card px-2.5 text-xs font-medium text-foreground hover:bg-muted focus:border-foreground/40 focus:outline-none transition"
+                          >
+                            <option value="" disabled>
+                              {isSaved ? "Saved · add another" : "Save to project"}
+                            </option>
+                            {userProjects.map((p) => (
+                              <option key={p.id} value={p.id}>
+                                {p.title}
+                              </option>
+                            ))}
+                          </select>
+                        )}
 
                         {/* Use in New Study */}
                         <button
                           type="button"
                           onClick={() => handleStartStudyWithPaper(paper)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700 transition"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-emerald-600 px-3 font-medium text-white hover:bg-emerald-700 transition"
                           title="Pre-fill study objective and rationale with this paper"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           <span>Use in Study</span>
                         </button>
 
-                        {/* Save to Project Dropdown */}
-                        {userProjects.length > 0 && (
-                          <div className="relative inline-block">
-                            <select
-                              defaultValue=""
-                              disabled={savingPaperId === paper.arxivId}
-                              onChange={(e) => {
-                                const projectId = e.target.value;
-                                if (projectId) {
-                                  void handleSaveToProject(paper, projectId);
-                                  e.target.value = "";
-                                }
-                              }}
-                              className="rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted focus:border-emerald-600 focus:outline-none"
-                            >
-                              <option value="" disabled>
-                                {isSaved ? "Saved to Project (add another)" : "Save to Project..."}
-                              </option>
-                              {userProjects.map((p) => (
-                                <option key={p.id} value={p.id}>
-                                  + {p.title}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                        )}
-
                         {saveSuccessArxivId === paper.arxivId && (
-                          <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold animate-pulse">
-                            <Check className="h-3.5 w-3.5" /> Saved!
+                          <span className="inline-flex items-center gap-1 text-emerald-600 font-medium">
+                            <Check className="h-3.5 w-3.5" /> Saved
                           </span>
                         )}
                       </div>
@@ -1367,29 +1401,32 @@ export default function ResearcherLiteraturePage() {
               {savedReferences.map((ref) => (
                 <article
                   key={ref.id}
-                  className="rounded-md border border-border bg-card p-5 sm:p-6 transition hover:shadow-xs"
+                  className="rounded-lg border border-border bg-card p-5 transition hover:border-foreground/20"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      {ref.source === "clinicaltrials" && (
-                        <span className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 font-bold text-sky-700 dark:text-sky-300 text-[11px]">
-                          Clinical Trial
-                        </span>
-                      )}
-                      <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-300 text-[11px]">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                      <span className="font-mono text-[11px] text-muted-foreground">
                         {getIdentifierBadgeText(ref)}
                       </span>
-                      {ref.project && (
-                        <Link
-                          href={`/projects/${ref.project.id}`}
-                          className="rounded-md bg-muted px-2.5 py-0.5 font-semibold text-[11px] text-primary hover:underline"
-                        >
-                          Project: {ref.project.title}
-                        </Link>
+                      {ref.source === "clinicaltrials" && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-foreground/75">Clinical Trial</span>
+                        </>
                       )}
-                      <span className="text-xs text-muted-foreground">
-                        Saved on {new Date(ref.savedAt).toLocaleDateString()}
-                      </span>
+                      {ref.project && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <Link
+                            href={`/projects/${ref.project.id}`}
+                            className="font-medium text-foreground/80 hover:text-foreground hover:underline"
+                          >
+                            {ref.project.title}
+                          </Link>
+                        </>
+                      )}
+                      <span aria-hidden="true">·</span>
+                      <span>Saved {new Date(ref.savedAt).toLocaleDateString()}</span>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -1400,43 +1437,46 @@ export default function ResearcherLiteraturePage() {
                           setCiteFormat("apa");
                           setCopiedFormat(false);
                         }}
-                        className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs font-medium text-foreground hover:bg-muted transition"
                       >
-                        <Quote className="h-3 w-3 text-muted-foreground" />
+                        <Quote className="h-3.5 w-3.5 text-muted-foreground" />
                         <span>Cite</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => handleStartStudyWithPaper(ref)}
-                        className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-md bg-emerald-600 px-3 text-xs font-medium text-white hover:bg-emerald-700 transition"
                       >
-                        <Plus className="h-3 w-3" />
+                        <Plus className="h-3.5 w-3.5" />
                         <span>Use in Study</span>
                       </button>
                     </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-foreground mb-1.5">{ref.title}</h3>
-                  <p className="text-xs text-muted-foreground mb-3 font-medium">
+                  <h3 className="mb-1.5 text-base font-semibold tracking-tight text-foreground">
+                    {ref.title}
+                  </h3>
+                  <p className="mb-2.5 text-xs text-muted-foreground">
                     {ref.authors.join(", ") || "Authors not listed"}
                   </p>
-                  <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed mb-4">
+                  <p className="mb-4 text-[13px] leading-relaxed text-foreground/75">
                     {ref.abstract}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3 text-xs border-t border-border pt-3">
+                  <div className="flex flex-wrap items-center gap-4 border-t border-border/70 pt-3 text-xs">
                     <a
                       href={ref.paperUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-emerald-600 hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground transition"
                     >
-                      View{" "}
-                      {ref.source === "clinicaltrials"
-                        ? "on ClinicalTrials.gov"
-                        : ref.source === "pubmed"
-                          ? "on PubMed"
-                          : "on arXiv"}{" "}
+                      <span>
+                        {ref.source === "clinicaltrials"
+                          ? "ClinicalTrials.gov"
+                          : ref.source === "pubmed"
+                            ? "PubMed"
+                            : "arXiv"}
+                      </span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
                     {ref.pdfUrl && (
@@ -1444,9 +1484,10 @@ export default function ResearcherLiteraturePage() {
                         href={ref.pdfUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-emerald-600 hover:underline"
+                        className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground transition"
                       >
-                        {ref.source === "pubmed" ? "PMC Full Text" : "PDF Full Text"} <ExternalLink className="h-3 w-3" />
+                        <span>{ref.source === "pubmed" ? "PMC Full Text" : "PDF"}</span>
+                        <ExternalLink className="h-3 w-3" />
                       </a>
                     )}
                     {ref.doi && (
@@ -1454,9 +1495,10 @@ export default function ResearcherLiteraturePage() {
                         href={`https://doi.org/${encodeURIComponent(ref.doi)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-muted-foreground hover:underline"
+                        className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition"
                       >
-                        DOI <ExternalLink className="h-3 w-3" />
+                        <span>DOI</span>
+                        <ExternalLink className="h-3 w-3" />
                       </a>
                     )}
                   </div>
