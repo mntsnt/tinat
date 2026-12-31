@@ -7,20 +7,16 @@ import { AIActivitySteps, type AIActivityStep } from "./components/AIActivitySte
 import {
   AlertCircle,
   ArrowUp,
-  BarChart3,
   BookOpen,
   Check,
   ChevronDown,
   ClipboardList,
   Copy,
   Database,
-  FileText,
   Layers,
   Loader2,
   Plus,
-  ShieldCheck,
   Trash2,
-  Users,
   X,
 } from "lucide-react";
 import type { AIChatMessage } from "@/lib/ai/providers";
@@ -69,42 +65,14 @@ type ContextOption = {
 const DEFAULT_MODEL = AVAILABLE_MODELS[0].id;
 
 const PROMPT_SUGGESTIONS = [
-  {
-    category: "Findings",
-    title: "Summarize study trends",
-    prompt: "Summarize the key descriptive findings and response trends from my active study.",
-    icon: BarChart3,
-  },
-  {
-    category: "Design",
-    title: "Draft Likert items",
-    prompt: "Draft 5 Likert-scale questions on treatment adherence and barrier perception.",
-    icon: ClipboardList,
-  },
-  {
-    category: "Sample",
-    title: "Review demographics",
-    prompt: "Break down sample demographics and distribution across regions.",
-    icon: Users,
-  },
-  {
-    category: "Audit",
-    title: "Data quality & bias audit",
-    prompt: "Audit my attached dataset for missing values, skewed numeric fields, leading or double-barreled wording, and low-response skip-logic branches before exporting to SPSS, R, or Stata.",
-    icon: ShieldCheck,
-  },
-  {
-    category: "Stats",
-    title: "Test group differences",
-    prompt: "Run statistical tests (t-test, ANOVA, chi-square, Odds Ratio) to check which variables are significantly associated in my dataset.",
-    icon: Layers,
-  },
-  {
-    category: "Reporting",
-    title: "STROBE summary draft",
-    prompt: "Turn my preliminary results into a concise STROBE-aligned paragraph.",
-    icon: FileText,
-  },
+  "Summarize key findings from my active study",
+  "Is there a significant difference between groups in my dataset?",
+  "Audit my study for missing data, skew, and wording bias",
+  "Draw a CONSORT participant flow diagram for 500 screened",
+  "Show a D3 bar chart of my top question's responses",
+  "Draft an 8-question feedback form with skip logic",
+  "Search recent PubMed studies on hypertension adherence in Ethiopia",
+  "How can I connect with Telegram?",
 ];
 
 function errorMessage(data: { error?: string }, fallback: string) {
@@ -608,169 +576,165 @@ export default function AIChatPage() {
   const isBusy = isGenerating || isLoadingConversation || isSavingSettings;
   const isEmpty = messages.length === 0 && !isLoadingConversation;
 
+  function renderControlPills() {
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          {/* Live literature repositories pill */}
+          <label
+            className={`relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors ${
+              literatureMode === "off"
+                ? "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
+                : "border-border bg-card text-foreground hover:bg-muted"
+            }`}
+            title="Search PubMed, ScholarXiv & ClinicalTrials.gov"
+          >
+            <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <select
+              aria-label="Literature search mode"
+              value={literatureMode}
+              disabled={isBusy}
+              onChange={(e) => setLiteratureMode(e.target.value as LiteratureMode)}
+              className="cursor-pointer appearance-none bg-transparent pr-4 text-xs font-medium outline-none"
+            >
+              <option value="auto" className="bg-card text-foreground">
+                Auto
+              </option>
+              <option value="on" className="bg-card text-foreground">
+                Always search
+              </option>
+              <option value="off" className="bg-card text-foreground">
+                Data only
+              </option>
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2.5 h-3 w-3 opacity-60" />
+          </label>
+
+          {/* Study or Form context pill (emerald highlight when attached) */}
+          <label
+            className={`relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors ${
+              selectedSource
+                ? "border-emerald-500/35 bg-emerald-500/15 text-emerald-800 hover:bg-emerald-500/20 dark:text-emerald-200"
+                : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
+            }`}
+          >
+            {isSelectedForm ? (
+              <ClipboardList className="h-3.5 w-3.5 shrink-0" />
+            ) : (
+              <Database className="h-3.5 w-3.5 shrink-0" />
+            )}
+            <select
+              aria-label="Study or form context"
+              value={selectedStudyId}
+              disabled={isBusy}
+              onChange={(e) => void saveChatSettings(e.target.value, selectedModel)}
+              className="max-w-[200px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium outline-none"
+            >
+              <option value="" className="bg-card text-foreground">
+                No study or form
+              </option>
+              {studies.length > 0 && (
+                <optgroup label="Studies" className="bg-card text-foreground">
+                  {studies.map((s) => (
+                    <option key={s.id} value={s.id} className="bg-card text-foreground">
+                      {s.title}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {forms.length > 0 && (
+                <optgroup label="Tinat Forms" className="bg-card text-foreground">
+                  {forms.map((f) => (
+                    <option key={f.id} value={f.id} className="bg-card text-foreground">
+                      {f.title}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2.5 h-3 w-3 opacity-60" />
+          </label>
+
+          {isSavingSettings && (
+            <span className="text-[11px] text-muted-foreground">Saving…</span>
+          )}
+        </div>
+
+        {/* Model selector pill */}
+        <label className="relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+          <Layers className="h-3.5 w-3.5 shrink-0" />
+          <select
+            aria-label="AI model"
+            value={selectedModel}
+            disabled={isBusy}
+            onChange={(e) => {
+              const m = getAIModel(e.target.value);
+              if (m) void saveChatSettings(selectedStudyId, m.id);
+            }}
+            className="max-w-[170px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium text-foreground outline-none"
+          >
+            {AVAILABLE_MODELS.map((m) => (
+              <option key={m.id} value={m.id} className="bg-card text-foreground">
+                {m.name}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-2.5 h-3 w-3 opacity-60" />
+        </label>
+      </div>
+    );
+  }
+
   function renderComposerCard(large = false) {
     return (
-      <div className="rounded-xl border border-border bg-card shadow-xs transition-colors focus-within:border-emerald-500/50 focus-within:ring-2 focus-within:ring-emerald-500/10">
-        <textarea
-          ref={inputRef}
-          rows={large ? 3 : 1}
-          aria-label="Ask Tinat AI"
-          placeholder={
-            selectedSource
-              ? isSelectedForm
-                ? `Ask about "${selectedStudyTitle}" form responses, trends, or open-text themes…`
-                : `Ask about "${selectedStudyTitle}", request a Table 1 summary, or draft survey items…`
-              : "Ask a research question, plan an analysis, or draft questionnaire items…"
-          }
-          value={input}
-          disabled={isBusy}
-          onChange={(e) => {
-            setInput(e.target.value);
-            e.target.style.height = "auto";
-            e.target.style.height = `${Math.min(e.target.scrollHeight, 180)}px`;
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              void handleSend();
-            }
-          }}
-          className={`w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-sm text-foreground placeholder:text-muted-foreground outline-none ${
-            large ? "min-h-[96px] max-h-48" : "min-h-[44px] max-h-40"
+      <div className="space-y-2.5">
+        <div
+          className={`flex items-end gap-2.5 border border-border bg-card shadow-2xs transition-colors focus-within:border-emerald-500/50 focus-within:ring-2 focus-within:ring-emerald-500/10 ${
+            large ? "rounded-3xl px-5 py-2.5" : "rounded-2xl px-4 py-2"
           }`}
-        />
-
-        {/* Integrated bottom toolbar — distinct from floating pill UIs */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-muted/20 px-3 py-2 rounded-b-xl">
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            {/* Study or Form context control */}
-            <label
-              className={`relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition-colors ${
-                selectedSource
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300"
-                  : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
-            >
-              {isSelectedForm ? (
-                <ClipboardList className="h-3 w-3 shrink-0" />
-              ) : (
-                <Database className="h-3 w-3 shrink-0" />
-              )}
-              <select
-                aria-label="Study or form context"
-                value={selectedStudyId}
-                disabled={isBusy}
-                onChange={(e) => void saveChatSettings(e.target.value, selectedModel)}
-                className="max-w-[190px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium outline-none"
-              >
-                <option value="" className="bg-card text-foreground">
-                  No study or form
-                </option>
-                {studies.length > 0 && (
-                  <optgroup label="Studies" className="bg-card text-foreground">
-                    {studies.map((s) => (
-                      <option key={s.id} value={s.id} className="bg-card text-foreground">
-                        {s.title}
-                      </option>
-                    ))}
-                  </optgroup>
-                )}
-                {forms.length > 0 && (
-                  <optgroup label="Tinat Forms" className="bg-card text-foreground">
-                    {forms.map((f) => (
-                      <option key={f.id} value={f.id} className="bg-card text-foreground">
-                        {f.title}
-                      </option>
-                    ))}
-                  </optgroup>
-                )}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-70" />
-            </label>
-
-            <span className="hidden h-4 w-px bg-border sm:inline-block" />
-
-            {/* Live literature repositories control */}
-            <label
-              className={`relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition-colors ${
-                literatureMode === "off"
-                  ? "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
-                  : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300"
-              }`}
-              title="Search PubMed, ScholarXiv & ClinicalTrials.gov"
-            >
-              <BookOpen className="h-3 w-3 shrink-0" />
-              <select
-                aria-label="Literature search mode"
-                value={literatureMode}
-                disabled={isBusy}
-                onChange={(e) => setLiteratureMode(e.target.value as LiteratureMode)}
-                className="cursor-pointer appearance-none bg-transparent pr-4 text-xs font-medium outline-none"
-              >
-                <option value="auto" className="bg-card text-foreground">
-                  Papers: Auto
-                </option>
-                <option value="on" className="bg-card text-foreground">
-                  Papers: Always
-                </option>
-                <option value="off" className="bg-card text-foreground">
-                  Papers: Off
-                </option>
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-70" />
-            </label>
-
-            <span className="hidden h-4 w-px bg-border sm:inline-block" />
-
-            {/* Model selector control */}
-            <label className="relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-background px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
-              <Layers className="h-3 w-3 shrink-0" />
-              <select
-                aria-label="AI model"
-                value={selectedModel}
-                disabled={isBusy}
-                onChange={(e) => {
-                  const m = getAIModel(e.target.value);
-                  if (m) void saveChatSettings(selectedStudyId, m.id);
-                }}
-                className="max-w-[155px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium text-foreground outline-none"
-              >
-                {AVAILABLE_MODELS.map((m) => (
-                  <option key={m.id} value={m.id} className="bg-card text-foreground">
-                    {m.name}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-70" />
-            </label>
-
-            {isSavingSettings && (
-              <span className="text-[11px] text-muted-foreground">Saving…</span>
+        >
+          <TinatLogo size={large ? 18 : 16} variant="color" className="mb-2.5 shrink-0" />
+          <textarea
+            ref={inputRef}
+            rows={1}
+            aria-label="Ask Tinat AI"
+            placeholder={
+              selectedSource
+                ? isSelectedForm
+                  ? `ask about "${selectedStudyTitle}" …`
+                  : `ask any research question …`
+                : "ask any research question …"
+            }
+            value={input}
+            disabled={isBusy}
+            onChange={(e) => {
+              setInput(e.target.value);
+              e.target.style.height = "auto";
+              e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                void handleSend();
+              }
+            }}
+            className="max-h-40 min-h-[38px] flex-1 resize-none bg-transparent py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none"
+          />
+          <button
+            type="button"
+            onClick={() => void handleSend()}
+            disabled={!input.trim() || isBusy}
+            aria-label="Send prompt"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-all hover:opacity-90 active:scale-95 disabled:pointer-events-none disabled:opacity-30"
+          >
+            {isGenerating ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <ArrowUp className="h-4 w-4" />
             )}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="hidden text-[11px] text-muted-foreground lg:inline">
-              Enter to send
-            </span>
-            <button
-              type="button"
-              onClick={() => void handleSend()}
-              disabled={!input.trim() || isBusy}
-              aria-label="Send prompt"
-              className="inline-flex h-7 items-center gap-1.5 rounded-md bg-emerald-600 px-3 text-xs font-semibold text-white transition-all hover:bg-emerald-700 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-35"
-            >
-              {isGenerating ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <>
-                  <span>Send</span>
-                  <ArrowUp className="h-3.5 w-3.5" />
-                </>
-              )}
-            </button>
-          </div>
+          </button>
         </div>
+        {renderControlPills()}
       </div>
     );
   }
@@ -836,39 +800,19 @@ export default function AIChatPage() {
 
       {/* Main Stage */}
       {isEmpty ? (
-        /* Distinct Tinat editorial workspace layout: left-aligned, integrated composer, 2-col starter grid */
-        <div className="flex-1 overflow-y-auto px-5 py-8 sm:px-8 sm:py-12">
-          <div className="mx-auto w-full max-w-3xl space-y-6">
-            {/* Header row aligned with Tinat Dashboard pages */}
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border/60 pb-5">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                  <TinatLogo size={18} variant="color" />
-                  <span>Tinat AI</span>
-                  <span className="text-border">/</span>
-                  <span className={selectedSource ? "text-emerald-600 dark:text-emerald-400" : ""}>
-                    {selectedSource
-                      ? isSelectedForm
-                        ? "Form grounded"
-                        : "Study grounded"
-                      : "General mode"}
-                  </span>
-                </div>
-                <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[26px]">
-                  Research assistant
-                </h1>
-                <p className="text-sm text-muted-foreground">
-                  Explore study or form responses, draft questions, or sanity-check your analysis plan.
-                </p>
-              </div>
-              <div className="hidden text-right text-[11px] text-muted-foreground sm:block">
-                <p className="font-medium text-foreground">{currentModelInfo.name}</p>
-                <p>Press <kbd className="rounded border border-border bg-muted px-1 py-0.5 font-mono text-[11px]">Ctrl+N</kbd> for new chat</p>
-              </div>
+        <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-12 sm:px-6">
+          <div className="w-full max-w-2xl space-y-6">
+            <div className="text-center">
+              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                What are you researching today?
+              </h1>
+              <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
+                Analyze studies &amp; forms, run statistical tests, or search live literature
+              </p>
             </div>
 
             {error && (
-              <div className="flex items-center justify-between gap-2 rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs text-destructive">
                 <span className="truncate">{error}</span>
                 <button type="button" onClick={() => setError("")} aria-label="Dismiss error">
                   <X className="h-3.5 w-3.5" />
@@ -876,52 +820,28 @@ export default function AIChatPage() {
               </div>
             )}
 
-            {/* Structured Editor-Style Composer */}
-            {renderComposerCard(true)}
+            <div className="pt-1">
+              {renderComposerCard(true)}
+            </div>
 
-            {/* 2-Column Research Starter Grid (matches Tinat card language) */}
-            <div className="space-y-2.5 pt-1">
-              <div className="flex items-center justify-between px-0.5">
-                <h2 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Quick starters
-                </h2>
-                <span className="text-[11px] text-muted-foreground">
-                  Select to fill composer
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {PROMPT_SUGGESTIONS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      key={item.title}
-                      type="button"
-                      onClick={() => {
-                        setInput(item.prompt);
-                        inputRef.current?.focus();
-                      }}
-                      className="group flex items-start gap-3 rounded-lg border border-border/80 bg-card/60 p-3.5 text-left transition-colors hover:border-emerald-500/35 hover:bg-muted/50"
-                    >
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border/80 bg-background text-muted-foreground transition-colors group-hover:border-emerald-500/30 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
-                        <Icon className="h-3.5 w-3.5" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold text-foreground">
-                            {item.title}
-                          </span>
-                          <span className="text-[11px] text-muted-foreground">
-                            {item.category}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-muted-foreground">
-                          {item.prompt}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
+            <div className="pt-5">
+              <p className="mb-3 px-2 text-xs font-medium text-muted-foreground">
+                Prompt suggestions…
+              </p>
+              <div className="flex flex-col items-start gap-2">
+                {PROMPT_SUGGESTIONS.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    onClick={() => {
+                      setInput(suggestion);
+                      inputRef.current?.focus();
+                    }}
+                    className="rounded-full border border-border/80 bg-card px-4 py-2 text-left text-xs text-foreground transition-colors hover:border-border hover:bg-muted sm:text-[13px]"
+                  >
+                    {suggestion}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
