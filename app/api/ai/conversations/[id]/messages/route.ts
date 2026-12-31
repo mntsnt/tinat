@@ -22,6 +22,10 @@ import {
   runDataQualityAudit,
   shouldRunDataQualityAudit,
 } from "@/lib/ai/dataQualityAudit";
+import {
+  buildPlatformGuideContext,
+  shouldIncludePlatformGuide,
+} from "@/lib/ai/platformGuide";
 import { searchUnifiedLiterature } from "@/lib/literatureSearch";
 import { isTinatFormRecord } from "@/lib/forms/classification";
 import { FEATURES } from "@/lib/config/features";
@@ -142,6 +146,22 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       conversation.study && shouldAudit
         ? runDataQualityAudit(conversation.study)
         : null;
+    const shouldLoadGuide = shouldIncludePlatformGuide(content);
+    const guideContext = shouldLoadGuide
+      ? buildPlatformGuideContext(
+          conversation.study
+            ? {
+                id: conversation.study.id,
+                title: conversation.study.title,
+                isForm: isAttachedForm,
+              }
+            : null
+        )
+      : null;
+
+    if (guideContext) {
+      systemPrompt += `\n\n=======================================================\n${guideContext}\n=======================================================`;
+    }
 
     if (conversation.study) {
       const summary = computeStudyStatistics(conversation.study);
@@ -228,6 +248,18 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
               status: "done",
             })
           );
+
+          if (guideContext) {
+            controller.enqueue(
+              formatEvent("step", {
+                id: "guide",
+                kind: "guide",
+                label: "Looked up Tinat platform guide",
+                detail: "Verified links & instructions",
+                status: "done",
+              })
+            );
+          }
 
           if (conversation.study) {
             controller.enqueue(

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Download, Table2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -15,6 +16,33 @@ function cleanMarkdownProps(props: Record<string, any>) {
 }
 
 const markdownTableComponents = {
+  a: (props: any) => {
+    const cleaned = cleanMarkdownProps(props);
+    const href = typeof cleaned.href === "string" ? cleaned.href.trim() : "";
+    if (href.startsWith("/") && !href.startsWith("//")) {
+      return (
+        <Link
+          href={href}
+          className="font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
+        >
+          {cleaned.children}
+        </Link>
+      );
+    }
+    if (/^https?:\/\//i.test(href)) {
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
+        >
+          {cleaned.children}
+        </a>
+      );
+    }
+    return <span>{cleaned.children}</span>;
+  },
   pre: (props: any) => {
     const child = props?.children;
     const childClass =
