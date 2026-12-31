@@ -8,6 +8,7 @@ import {
   AlertCircle,
   ArrowUp,
   BarChart3,
+  BookOpen,
   Check,
   ChevronDown,
   ClipboardList,
@@ -24,6 +25,7 @@ import {
 } from "lucide-react";
 import type { AIChatMessage } from "@/lib/ai/providers";
 import { AVAILABLE_MODELS, getAIModel, type AIModelId } from "@/lib/ai/models";
+import type { LiteratureMode } from "@/lib/ai/literatureContext";
 import { ArtifactRenderer } from "./components/ArtifactRenderer";
 import {
   AI_ACTIVE_CONVERSATION_EVENT,
@@ -137,6 +139,7 @@ export default function AIChatPage() {
   const [input, setInput] = useState("");
   const [selectedModel, setSelectedModel] = useState<AIModelId>(DEFAULT_MODEL);
   const [selectedStudyId, setSelectedStudyId] = useState("");
+  const [literatureMode, setLiteratureMode] = useState<LiteratureMode>("auto");
   const [isGenerating, setIsGenerating] = useState(false);
   const [isLoadingConversation, setIsLoadingConversation] = useState(false);
   const [isSavingSettings, setIsSavingSettings] = useState(false);
@@ -373,7 +376,7 @@ export default function AIChatPage() {
           "Content-Type": "application/json",
           Accept: "text/event-stream, application/json",
         },
-        body: JSON.stringify({ content }),
+        body: JSON.stringify({ content, literatureMode }),
       });
 
       const contentType = response.headers.get("content-type") || "";
@@ -410,6 +413,7 @@ export default function AIChatPage() {
             label?: string;
             detail?: string;
             status?: AIActivityStep["status"];
+            links?: AIActivityStep["links"];
           } | null = null;
           try {
             parsed = JSON.parse(dataLines.join("\n"));
@@ -424,6 +428,7 @@ export default function AIChatPage() {
               label: parsed.label,
               detail: parsed.detail,
               status: parsed.status,
+              ...(Array.isArray(parsed.links) ? { links: parsed.links } : {}),
             };
             const existingIdx = collectedSteps.findIndex((s) => s.id === incomingStep.id);
             if (existingIdx >= 0) collectedSteps[existingIdx] = incomingStep;
@@ -679,6 +684,38 @@ export default function AIChatPage() {
                     ))}
                   </optgroup>
                 )}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-70" />
+            </label>
+
+            <span className="hidden h-4 w-px bg-border sm:inline-block" />
+
+            {/* Live literature repositories control */}
+            <label
+              className={`relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition-colors ${
+                literatureMode === "off"
+                  ? "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
+                  : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300"
+              }`}
+              title="Search PubMed, ScholarXiv & ClinicalTrials.gov"
+            >
+              <BookOpen className="h-3 w-3 shrink-0" />
+              <select
+                aria-label="Literature search mode"
+                value={literatureMode}
+                disabled={isBusy}
+                onChange={(e) => setLiteratureMode(e.target.value as LiteratureMode)}
+                className="cursor-pointer appearance-none bg-transparent pr-4 text-xs font-medium outline-none"
+              >
+                <option value="auto" className="bg-card text-foreground">
+                  Papers: Auto
+                </option>
+                <option value="on" className="bg-card text-foreground">
+                  Papers: Always
+                </option>
+                <option value="off" className="bg-card text-foreground">
+                  Papers: Off
+                </option>
               </select>
               <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-70" />
             </label>

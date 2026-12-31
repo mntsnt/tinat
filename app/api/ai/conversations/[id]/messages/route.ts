@@ -12,12 +12,19 @@ import { MEDICAL_RESEARCH_SYSTEM_PROMPT } from "@/lib/ai/prompts";
 import { computeStudyStatistics } from "@/lib/ai/data-analysis";
 import { formatStudyContext } from "@/lib/ai/context";
 import { getAIModel } from "@/lib/ai/models";
+import {
+  extractLiteratureQuery,
+  formatLiteratureContext,
+  shouldSearchLiterature,
+} from "@/lib/ai/literatureContext";
+import { searchUnifiedLiterature } from "@/lib/literatureSearch";
 import { isTinatFormRecord } from "@/lib/forms/classification";
 import { FEATURES } from "@/lib/config/features";
 import { z } from "zod";
 
 const postMessageSchema = z.object({
   content: z.string().min(1, "Message content is required"),
+  literatureMode: z.enum(["off", "auto", "on"]).optional(),
 });
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -92,7 +99,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
     const validation = await validateBody(postMessageSchema, request);
     if (!validation.ok) return validation.response;
-    const { content } = validation.data;
+    const { content, literatureMode = "auto" } = validation.data;
 
     const modelInfo = getAIModel(conversation.model);
     if (!modelInfo) {
@@ -146,6 +153,40 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const provider = getProviderForModel(modelInfo.id);
     const wantsStream =
       request.headers.get("accept")?.includes("text/event-stream") ?? false;
+    const willSearchLiterature = shouldSearchLiterature(content, literatureMode);
+    const literatureQuery = willSearchLiterature ? extractLiteratureQuery(content) : "";
+
+    const runLiteratureSearch = async () => {
+      if (!willSearchLiterature || literatureQuery.length < 2) return null;
+      try {
+        const result = await searchUnifiedLiterature({
+          source: "all",
+          query: literatureQuery,
+          limit: 8,
+          page: 0,
+          scholarxivApiKey: process.env.SCHOLARXIV_API_KEY,
+          pubmedApiKey: process.env.PUBMED_API_KEY,
+        });
+        const papers = result.papers.slice(0, 8);
+        const sourceBreakdown = [
+          result.sourceStatuses.pubmed?.ok && result.sourceStatuses.pubmed.count > 0
+            ? `PubMed ${result.sourceStatuses.pubmed.count}`
+            : null,
+          result.sourceStatuses.scholarxiv?.ok && result.sourceStatuses.scholarxiv.count > 0
+            ? `ScholarXiv ${result.sourceStatuses.scholarxiv.count}`
+            : null,
+          result.sourceStatuses.clinicaltrials?.ok && result.sourceStatuses.clinicaltrials.count > 0
+            ? `ClinicalTrials.gov ${result.sourceStatuses.clinicaltrials.count}`
+            : null,
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        return { papers, sourceBreakdown };
+      } catch (err) {
+        console.error("[Tinat AI] literature search failed:", err);
+        return { papers: [], sourceBreakdown: "" };
+      }
+    };
 
     if (wantsStream && provider.chatStream) {
       const encoder = new TextEncoder();
@@ -192,6 +233,53 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
             );
           }
 
+          let activeSystemPrompt = systemPrompt;
+          if (willSearchLiterature && literatureQuery.length >= 2) {
+            controller.enqueue(
+              formatEvent("step", {
+                id: "literature",
+                kind: "literature",
+                label: `Searching PubMed, ScholarXiv & ClinicalTrials.gov`,
+                detail: `"${literatureQuery}"`,
+                status: "running",
+              })
+            );
+
+            const litResult = await runLiteratureSearch();
+            const papers = litResult?.papers ?? [];
+            const links = papers
+              .filter((p) => Boolean(p.paperUrl || p.url))
+              .map((p) => ({
+                title: p.title,
+                source:
+                  p.source === "clinicaltrials"
+                    ? "ClinicalTrials.gov"
+                    : p.source === "pubmed"
+                      ? "PubMed"
+                      : "ScholarXiv",
+                year: p.year ?? (p.publishedAt ? new Date(p.publishedAt).getUTCFullYear() : null),
+                url: p.paperUrl || p.url || "",
+              }));
+
+            controller.enqueue(
+              formatEvent("step", {
+                id: "literature",
+                kind: "literature",
+                label:
+                  papers.length > 0
+                    ? `Found ${papers.length} ${papers.length === 1 ? "paper" : "papers"} for "${literatureQuery}"`
+                    : `No live papers found for "${literatureQuery}"`,
+                detail: litResult?.sourceBreakdown || (papers.length === 0 ? "Proceeding without external citations" : undefined),
+                status: "done",
+                links,
+              })
+            );
+
+            if (papers.length > 0) {
+              activeSystemPrompt += `\n\n=======================================================\n${formatLiteratureContext(literatureQuery, papers)}\n=======================================================`;
+            }
+          }
+
           controller.enqueue(
             formatEvent("step", {
               id: "generate",
@@ -208,7 +296,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
           try {
             for await (const chunk of provider.chatStream!(aiMessages, {
               model: modelInfo.modelCode,
-              systemPrompt,
+              systemPrompt: activeSystemPrompt,
             })) {
               if (chunk.modelUsed) modelUsed = chunk.modelUsed;
               if (typeof chunk.tokensUsed === "number") tokensUsed = chunk.tokensUsed;
@@ -287,9 +375,15 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     }
 
     // Standard JSON fallback for non-streaming clients
+    const litFallback = await runLiteratureSearch();
+    const nonStreamSystemPrompt =
+      litFallback && litFallback.papers.length > 0
+        ? `${systemPrompt}\n\n=======================================================\n${formatLiteratureContext(literatureQuery, litFallback.papers)}\n=======================================================`
+        : systemPrompt;
+
     const aiResponse = await provider.chat(aiMessages, {
       model: modelInfo.modelCode,
-      systemPrompt,
+      systemPrompt: nonStreamSystemPrompt,
     });
 
     const [assistantMessage] = await Promise.all([

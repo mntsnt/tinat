@@ -3,9 +3,11 @@
 import { useState } from "react";
 import {
   BarChart3,
+  BookOpen,
   Check,
   ChevronDown,
   Database,
+  ExternalLink,
   Loader2,
   MessageSquare,
   Sparkles,
@@ -15,7 +17,15 @@ export type AIActivityStepKind =
   | "history"
   | "study"
   | "stats"
+  | "literature"
   | "generate";
+
+export interface AIActivityStepLink {
+  title: string;
+  source: string;
+  year?: number | null;
+  url: string;
+}
 
 export interface AIActivityStep {
   id: string;
@@ -23,6 +33,7 @@ export interface AIActivityStep {
   label: string;
   detail?: string;
   status: "running" | "done";
+  links?: AIActivityStepLink[];
 }
 
 interface AIActivityStepsProps {
@@ -39,6 +50,8 @@ function StepIcon({ kind, status }: { kind: AIActivityStepKind; status: "running
       return <Database className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />;
     case "stats":
       return <BarChart3 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />;
+    case "literature":
+      return <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />;
     case "history":
       return <MessageSquare className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />;
     case "generate":
@@ -99,6 +112,28 @@ export function AIActivitySteps({ steps, isRunning = false }: AIActivityStepsPro
                   <span className="ml-1.5 text-[11px] text-muted-foreground">
                     {step.detail}
                   </span>
+                )}
+                {step.links && step.links.length > 0 && (
+                  <ul className="mt-1.5 space-y-1">
+                    {step.links
+                      .filter((link) => /^https?:\/\//i.test(link.url))
+                      .map((link) => (
+                      <li key={`${link.url}-${link.title}`}>
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex max-w-full items-center gap-1.5 text-[11px] text-emerald-700 hover:underline dark:text-emerald-300"
+                        >
+                          <span className="truncate">{link.title}</span>
+                          <span className="shrink-0 text-muted-foreground">
+                            ({link.source}{link.year ? `, ${link.year}` : ""})
+                          </span>
+                          <ExternalLink className="h-2.5 w-2.5 shrink-0" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
             </div>
