@@ -13,9 +13,17 @@ import {
   getAIModelEnvironmentVariables,
   isAIModelConfigured,
 } from "@/lib/ai/providers";
+import {
+  AIRouterExhaustedError,
+  generateAIResponse,
+  type AIRouterMessage,
+  type AIRouterTaskType,
+} from "@/lib/ai/aiService";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 
 export const dynamic = "force-dynamic";
+
+const VALID_TASK_TYPES = new Set<AIRouterTaskType>(["general", "fast", "vision"]);
 
 export async function POST(request: Request) {
   try {
@@ -43,6 +51,59 @@ export async function POST(request: Request) {
 
     // 2. Parse request body
     const body = await request.json().catch(() => ({}));
+
+    // Multi-provider router mode: { messages, taskType?, maxTokens? }
+    if (body && typeof body === "object" && "messages" in body) {
+      const { messages, taskType = "general", maxTokens } = body as {
+        messages?: unknown;
+        taskType?: unknown;
+        maxTokens?: unknown;
+      };
+
+      if (!Array.isArray(messages) || messages.length === 0) {
+        return NextResponse.json(
+          { error: "messages must be a non-empty array." },
+          { status: 400 }
+        );
+      }
+
+      const normalizedTaskType: AIRouterTaskType =
+        typeof taskType === "string" && VALID_TASK_TYPES.has(taskType as AIRouterTaskType)
+          ? (taskType as AIRouterTaskType)
+          : "general";
+
+      const normalizedMessages: AIRouterMessage[] = messages
+        .slice(-20)
+        .filter(
+          (item): item is AIRouterMessage =>
+            typeof item === "object" &&
+            item !== null &&
+            "role" in item &&
+            (item.role === "system" || item.role === "user" || item.role === "assistant") &&
+            "content" in item &&
+            (typeof item.content === "string" || Array.isArray(item.content))
+        );
+
+      if (normalizedMessages.length === 0) {
+        return NextResponse.json(
+          { error: "messages must contain at least one valid message with role and content." },
+          { status: 400 }
+        );
+      }
+
+      const result = await generateAIResponse({
+        messages: normalizedMessages,
+        taskType: normalizedTaskType,
+        maxTokens: typeof maxTokens === "number" ? maxTokens : undefined,
+      });
+
+      return NextResponse.json({
+        reply: result.reply,
+        provider: result.provider,
+        modelUsed: result.modelUsed,
+      });
+    }
+
     const { studyId, message, history = [], model } = body as {
       studyId?: string;
       message?: string;
@@ -154,20 +215,31 @@ Always ground your answers in the numbers and distributions above. If the user a
     return NextResponse.json({
       success: true,
       reply: aiResult.content,
+      provider: modelInfo.providerId,
       modelUsed: aiResult.modelUsed,
       timestamp: new Date().toISOString(),
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("AI Chat API Error:", err);
-    const status = err?.statusCode || 500;
-    const message = err?.message || "An error occurred in the AI Research Assistant.";
+    if (err instanceof AIRouterExhaustedError) {
+      return NextResponse.json(
+        { error: err.message, code: err.code },
+        { status: err.statusCode }
+      );
+    }
+    const status =
+      typeof err === "object" && err !== null && "statusCode" in err && typeof err.statusCode === "number"
+        ? err.statusCode
+        : 500;
+    const message =
+      err instanceof Error && err.message
+        ? err.message
+        : "An error occurred in the AI Research Assistant.";
+    const code =
+      typeof err === "object" && err !== null && "code" in err && typeof err.code === "string"
+        ? err.code
+        : "INTERNAL_ERROR";
 
-    return NextResponse.json(
-      {
-        error: message,
-        code: err?.code || "INTERNAL_ERROR",
-      },
-      { status }
-    );
+    return NextResponse.json({ error: message, code }, { status });
   }
 }

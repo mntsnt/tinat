@@ -123,6 +123,7 @@ export default async function AdminDashboard() {
     "GEMINI_API_KEY_3",
     "GOOGLE_AI_KEY",
     "GOOGLE_API_KEY",
+    "GROQ_API_KEY",
     "GROQ_API_KEY_1",
     "GROQ_API_KEY_2",
     "GROQ_API_KEY_3",

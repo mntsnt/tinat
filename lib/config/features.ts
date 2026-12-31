@@ -32,6 +32,7 @@ export const FEATURES = {
         process.env.GEMINI_API_KEY_2?.trim() ||
         process.env.GEMINI_API_KEY_3?.trim() ||
         process.env.GOOGLE_API_KEY ||
+        process.env.GROQ_API_KEY?.trim() ||
         process.env.GROQ_API_KEY_1?.trim() ||
         process.env.GROQ_API_KEY_2?.trim() ||
         process.env.GROQ_API_KEY_3?.trim() ||

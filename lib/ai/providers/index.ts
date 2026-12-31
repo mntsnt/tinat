@@ -45,7 +45,7 @@ export function getAIModelEnvironmentVariables(modelId?: string): string[] {
 
   switch (model.providerId) {
     case "GROQ":
-      return ["GROQ_API_KEY_1", "GROQ_API_KEY_2", "GROQ_API_KEY_3"];
+      return ["GROQ_API_KEY", "GROQ_API_KEY_1", "GROQ_API_KEY_2", "GROQ_API_KEY_3"];
     case "OPENROUTER":
       return [
         "OPENROUTER_API_KEY",
