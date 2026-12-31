@@ -501,6 +501,7 @@ export type UserWhereInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceListRelationFilter
   telegramConnection?: Prisma.XOR<Prisma.TelegramConnectionNullableScalarRelationFilter, Prisma.TelegramConnectionWhereInput> | null
   telegramLinkTokens?: Prisma.TelegramLinkTokenListRelationFilter
+  hostedGameRooms?: Prisma.GameRoomListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -601,6 +602,7 @@ export type UserOrderByWithRelationInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceOrderByRelationAggregateInput
   telegramConnection?: Prisma.TelegramConnectionOrderByWithRelationInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenOrderByRelationAggregateInput
+  hostedGameRooms?: Prisma.GameRoomOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -704,6 +706,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceListRelationFilter
   telegramConnection?: Prisma.XOR<Prisma.TelegramConnectionNullableScalarRelationFilter, Prisma.TelegramConnectionWhereInput> | null
   telegramLinkTokens?: Prisma.TelegramLinkTokenListRelationFilter
+  hostedGameRooms?: Prisma.GameRoomListRelationFilter
 }, "id" | "username" | "email" | "faydaFanHash">
 
 export type UserOrderByWithAggregationInput = {
@@ -882,6 +885,7 @@ export type UserCreateInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -982,6 +986,7 @@ export type UserUncheckedCreateInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserUpdateInput = {
@@ -1082,6 +1087,7 @@ export type UserUpdateInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -1182,6 +1188,7 @@ export type UserUncheckedUpdateInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -2380,6 +2387,20 @@ export type UserUpdateOneRequiredWithoutAcademyCertificatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAcademyCertificatesInput, Prisma.UserUpdateWithoutAcademyCertificatesInput>, Prisma.UserUncheckedUpdateWithoutAcademyCertificatesInput>
 }
 
+export type UserCreateNestedOneWithoutHostedGameRoomsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHostedGameRoomsInput, Prisma.UserUncheckedCreateWithoutHostedGameRoomsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHostedGameRoomsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutHostedGameRoomsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHostedGameRoomsInput, Prisma.UserUncheckedCreateWithoutHostedGameRoomsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHostedGameRoomsInput
+  upsert?: Prisma.UserUpsertWithoutHostedGameRoomsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutHostedGameRoomsInput, Prisma.UserUpdateWithoutHostedGameRoomsInput>, Prisma.UserUncheckedUpdateWithoutHostedGameRoomsInput>
+}
+
 export type UserCreateWithoutTelegramConnectionInput = {
   id?: string
   name: string
@@ -2477,6 +2498,7 @@ export type UserCreateWithoutTelegramConnectionInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutTelegramConnectionInput = {
@@ -2576,6 +2598,7 @@ export type UserUncheckedCreateWithoutTelegramConnectionInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutTelegramConnectionInput = {
@@ -2691,6 +2714,7 @@ export type UserUpdateWithoutTelegramConnectionInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTelegramConnectionInput = {
@@ -2790,6 +2814,7 @@ export type UserUncheckedUpdateWithoutTelegramConnectionInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutTelegramLinkTokensInput = {
@@ -2889,6 +2914,7 @@ export type UserCreateWithoutTelegramLinkTokensInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutTelegramLinkTokensInput = {
@@ -2988,6 +3014,7 @@ export type UserUncheckedCreateWithoutTelegramLinkTokensInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutTelegramLinkTokensInput = {
@@ -3103,6 +3130,7 @@ export type UserUpdateWithoutTelegramLinkTokensInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTelegramLinkTokensInput = {
@@ -3202,6 +3230,7 @@ export type UserUncheckedUpdateWithoutTelegramLinkTokensInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutGoogleWorkspaceConnectionInput = {
@@ -3301,6 +3330,7 @@ export type UserCreateWithoutGoogleWorkspaceConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutGoogleWorkspaceConnectionInput = {
@@ -3400,6 +3430,7 @@ export type UserUncheckedCreateWithoutGoogleWorkspaceConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutGoogleWorkspaceConnectionInput = {
@@ -3515,6 +3546,7 @@ export type UserUpdateWithoutGoogleWorkspaceConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGoogleWorkspaceConnectionInput = {
@@ -3614,6 +3646,7 @@ export type UserUncheckedUpdateWithoutGoogleWorkspaceConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutOrcidConnectionInput = {
@@ -3713,6 +3746,7 @@ export type UserCreateWithoutOrcidConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutOrcidConnectionInput = {
@@ -3812,6 +3846,7 @@ export type UserUncheckedCreateWithoutOrcidConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutOrcidConnectionInput = {
@@ -3927,6 +3962,7 @@ export type UserUpdateWithoutOrcidConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrcidConnectionInput = {
@@ -4026,6 +4062,7 @@ export type UserUncheckedUpdateWithoutOrcidConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutZoteroConnectionInput = {
@@ -4125,6 +4162,7 @@ export type UserCreateWithoutZoteroConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutZoteroConnectionInput = {
@@ -4224,6 +4262,7 @@ export type UserUncheckedCreateWithoutZoteroConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutZoteroConnectionInput = {
@@ -4339,6 +4378,7 @@ export type UserUpdateWithoutZoteroConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutZoteroConnectionInput = {
@@ -4438,6 +4478,7 @@ export type UserUncheckedUpdateWithoutZoteroConnectionInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutZoteroOAuthRequestInput = {
@@ -4537,6 +4578,7 @@ export type UserCreateWithoutZoteroOAuthRequestInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutZoteroOAuthRequestInput = {
@@ -4636,6 +4678,7 @@ export type UserUncheckedCreateWithoutZoteroOAuthRequestInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutZoteroOAuthRequestInput = {
@@ -4751,6 +4794,7 @@ export type UserUpdateWithoutZoteroOAuthRequestInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutZoteroOAuthRequestInput = {
@@ -4850,6 +4894,7 @@ export type UserUncheckedUpdateWithoutZoteroOAuthRequestInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokenInput = {
@@ -4949,6 +4994,7 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
@@ -5048,6 +5094,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokenInput = {
@@ -5163,6 +5210,7 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
@@ -5262,6 +5310,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutStudiesInput = {
@@ -5361,6 +5410,7 @@ export type UserCreateWithoutStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutStudiesInput = {
@@ -5460,6 +5510,7 @@ export type UserUncheckedCreateWithoutStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutStudiesInput = {
@@ -5575,6 +5626,7 @@ export type UserUpdateWithoutStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudiesInput = {
@@ -5674,6 +5726,7 @@ export type UserUncheckedUpdateWithoutStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutBookmarksInput = {
@@ -5773,6 +5826,7 @@ export type UserCreateWithoutBookmarksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutBookmarksInput = {
@@ -5872,6 +5926,7 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutBookmarksInput = {
@@ -5987,6 +6042,7 @@ export type UserUpdateWithoutBookmarksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBookmarksInput = {
@@ -6086,6 +6142,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutRatingsInput = {
@@ -6185,6 +6242,7 @@ export type UserCreateWithoutRatingsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutRatingsInput = {
@@ -6284,6 +6342,7 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutRatingsInput = {
@@ -6399,6 +6458,7 @@ export type UserUpdateWithoutRatingsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRatingsInput = {
@@ -6498,6 +6558,7 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutLikesInput = {
@@ -6597,6 +6658,7 @@ export type UserCreateWithoutLikesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutLikesInput = {
@@ -6696,6 +6758,7 @@ export type UserUncheckedCreateWithoutLikesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutLikesInput = {
@@ -6811,6 +6874,7 @@ export type UserUpdateWithoutLikesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLikesInput = {
@@ -6910,6 +6974,7 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutCommentsInput = {
@@ -7009,6 +7074,7 @@ export type UserCreateWithoutCommentsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutCommentsInput = {
@@ -7108,6 +7174,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutCommentsInput = {
@@ -7223,6 +7290,7 @@ export type UserUpdateWithoutCommentsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -7322,6 +7390,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -7421,6 +7490,7 @@ export type UserCreateWithoutNotificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -7520,6 +7590,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -7635,6 +7706,7 @@ export type UserUpdateWithoutNotificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -7734,6 +7806,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutNotificationPreferencesInput = {
@@ -7833,6 +7906,7 @@ export type UserCreateWithoutNotificationPreferencesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutNotificationPreferencesInput = {
@@ -7932,6 +8006,7 @@ export type UserUncheckedCreateWithoutNotificationPreferencesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutNotificationPreferencesInput = {
@@ -8047,6 +8122,7 @@ export type UserUpdateWithoutNotificationPreferencesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationPreferencesInput = {
@@ -8146,6 +8222,7 @@ export type UserUncheckedUpdateWithoutNotificationPreferencesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutActivityLogsInput = {
@@ -8245,6 +8322,7 @@ export type UserCreateWithoutActivityLogsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutActivityLogsInput = {
@@ -8344,6 +8422,7 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutActivityLogsInput = {
@@ -8459,6 +8538,7 @@ export type UserUpdateWithoutActivityLogsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActivityLogsInput = {
@@ -8558,6 +8638,7 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAdminChatMessagesInput = {
@@ -8657,6 +8738,7 @@ export type UserCreateWithoutAdminChatMessagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
@@ -8756,6 +8838,7 @@ export type UserUncheckedCreateWithoutAdminChatMessagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAdminChatMessagesInput = {
@@ -8871,6 +8954,7 @@ export type UserUpdateWithoutAdminChatMessagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
@@ -8970,6 +9054,7 @@ export type UserUncheckedUpdateWithoutAdminChatMessagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutParticipantLinksInput = {
@@ -9069,6 +9154,7 @@ export type UserCreateWithoutParticipantLinksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutParticipantLinksInput = {
@@ -9168,6 +9254,7 @@ export type UserUncheckedCreateWithoutParticipantLinksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutParticipantLinksInput = {
@@ -9283,6 +9370,7 @@ export type UserUpdateWithoutParticipantLinksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutParticipantLinksInput = {
@@ -9382,6 +9470,7 @@ export type UserUncheckedUpdateWithoutParticipantLinksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutDataSubjectRequestsInput = {
@@ -9481,6 +9570,7 @@ export type UserCreateWithoutDataSubjectRequestsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
@@ -9580,6 +9670,7 @@ export type UserUncheckedCreateWithoutDataSubjectRequestsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutDataSubjectRequestsInput = {
@@ -9695,6 +9786,7 @@ export type UserUpdateWithoutDataSubjectRequestsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
@@ -9794,6 +9886,7 @@ export type UserUncheckedUpdateWithoutDataSubjectRequestsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutCollectedResponsesInput = {
@@ -9893,6 +9986,7 @@ export type UserCreateWithoutCollectedResponsesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutCollectedResponsesInput = {
@@ -9992,6 +10086,7 @@ export type UserUncheckedCreateWithoutCollectedResponsesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutCollectedResponsesInput = {
@@ -10107,6 +10202,7 @@ export type UserUpdateWithoutCollectedResponsesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
@@ -10206,6 +10302,7 @@ export type UserUncheckedUpdateWithoutCollectedResponsesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutWalletInput = {
@@ -10305,6 +10402,7 @@ export type UserCreateWithoutWalletInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutWalletInput = {
@@ -10404,6 +10502,7 @@ export type UserUncheckedCreateWithoutWalletInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutWalletInput = {
@@ -10519,6 +10618,7 @@ export type UserUpdateWithoutWalletInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWalletInput = {
@@ -10618,6 +10718,7 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutLedgerAccountInput = {
@@ -10717,6 +10818,7 @@ export type UserCreateWithoutLedgerAccountInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutLedgerAccountInput = {
@@ -10816,6 +10918,7 @@ export type UserUncheckedCreateWithoutLedgerAccountInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutLedgerAccountInput = {
@@ -10931,6 +11034,7 @@ export type UserUpdateWithoutLedgerAccountInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLedgerAccountInput = {
@@ -11030,6 +11134,7 @@ export type UserUncheckedUpdateWithoutLedgerAccountInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutStudyPaymentsInput = {
@@ -11129,6 +11234,7 @@ export type UserCreateWithoutStudyPaymentsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutStudyPaymentsInput = {
@@ -11228,6 +11334,7 @@ export type UserUncheckedCreateWithoutStudyPaymentsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutStudyPaymentsInput = {
@@ -11343,6 +11450,7 @@ export type UserUpdateWithoutStudyPaymentsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
@@ -11442,6 +11550,7 @@ export type UserUncheckedUpdateWithoutStudyPaymentsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutCollectorFundingVerificationsInput = {
@@ -11541,6 +11650,7 @@ export type UserCreateWithoutCollectorFundingVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
@@ -11640,6 +11750,7 @@ export type UserUncheckedCreateWithoutCollectorFundingVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutCollectorFundingVerificationsInput = {
@@ -11755,6 +11866,7 @@ export type UserUpdateWithoutCollectorFundingVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
@@ -11854,6 +11966,7 @@ export type UserUncheckedUpdateWithoutCollectorFundingVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutCollectorPayoutsInput = {
@@ -11953,6 +12066,7 @@ export type UserCreateWithoutCollectorPayoutsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
@@ -12052,6 +12166,7 @@ export type UserUncheckedCreateWithoutCollectorPayoutsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutCollectorPayoutsInput = {
@@ -12156,6 +12271,7 @@ export type UserCreateWithoutRecordedCollectorPayoutsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
@@ -12255,6 +12371,7 @@ export type UserUncheckedCreateWithoutRecordedCollectorPayoutsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutRecordedCollectorPayoutsInput = {
@@ -12370,6 +12487,7 @@ export type UserUpdateWithoutCollectorPayoutsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
@@ -12469,6 +12587,7 @@ export type UserUncheckedUpdateWithoutCollectorPayoutsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserUpsertWithoutRecordedCollectorPayoutsInput = {
@@ -12579,6 +12698,7 @@ export type UserUpdateWithoutRecordedCollectorPayoutsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
@@ -12678,6 +12798,7 @@ export type UserUncheckedUpdateWithoutRecordedCollectorPayoutsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutCollectorWithdrawalRequestsInput = {
@@ -12777,6 +12898,7 @@ export type UserCreateWithoutCollectorWithdrawalRequestsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput = {
@@ -12876,6 +12998,7 @@ export type UserUncheckedCreateWithoutCollectorWithdrawalRequestsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutCollectorWithdrawalRequestsInput = {
@@ -12980,6 +13103,7 @@ export type UserCreateWithoutReviewedCollectorWithdrawalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput = {
@@ -13079,6 +13203,7 @@ export type UserUncheckedCreateWithoutReviewedCollectorWithdrawalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutReviewedCollectorWithdrawalsInput = {
@@ -13194,6 +13319,7 @@ export type UserUpdateWithoutCollectorWithdrawalRequestsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput = {
@@ -13293,6 +13419,7 @@ export type UserUncheckedUpdateWithoutCollectorWithdrawalRequestsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserUpsertWithoutReviewedCollectorWithdrawalsInput = {
@@ -13403,6 +13530,7 @@ export type UserUpdateWithoutReviewedCollectorWithdrawalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput = {
@@ -13502,6 +13630,7 @@ export type UserUncheckedUpdateWithoutReviewedCollectorWithdrawalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutWithdrawalsInput = {
@@ -13601,6 +13730,7 @@ export type UserCreateWithoutWithdrawalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutWithdrawalsInput = {
@@ -13700,6 +13830,7 @@ export type UserUncheckedCreateWithoutWithdrawalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutWithdrawalsInput = {
@@ -13815,6 +13946,7 @@ export type UserUpdateWithoutWithdrawalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWithdrawalsInput = {
@@ -13914,6 +14046,7 @@ export type UserUncheckedUpdateWithoutWithdrawalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAskProfileInput = {
@@ -14013,6 +14146,7 @@ export type UserCreateWithoutAskProfileInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAskProfileInput = {
@@ -14112,6 +14246,7 @@ export type UserUncheckedCreateWithoutAskProfileInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAskProfileInput = {
@@ -14227,6 +14362,7 @@ export type UserUpdateWithoutAskProfileInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAskProfileInput = {
@@ -14326,6 +14462,7 @@ export type UserUncheckedUpdateWithoutAskProfileInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutLeadProjectsInput = {
@@ -14425,6 +14562,7 @@ export type UserCreateWithoutLeadProjectsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutLeadProjectsInput = {
@@ -14524,6 +14662,7 @@ export type UserUncheckedCreateWithoutLeadProjectsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutLeadProjectsInput = {
@@ -14639,6 +14778,7 @@ export type UserUpdateWithoutLeadProjectsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadProjectsInput = {
@@ -14738,6 +14878,7 @@ export type UserUncheckedUpdateWithoutLeadProjectsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectMembershipsInput = {
@@ -14837,6 +14978,7 @@ export type UserCreateWithoutProjectMembershipsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectMembershipsInput = {
@@ -14936,6 +15078,7 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectMembershipsInput = {
@@ -15051,6 +15194,7 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
@@ -15150,6 +15294,7 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutSentProjectInvitationsInput = {
@@ -15249,6 +15394,7 @@ export type UserCreateWithoutSentProjectInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
@@ -15348,6 +15494,7 @@ export type UserUncheckedCreateWithoutSentProjectInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutSentProjectInvitationsInput = {
@@ -15463,6 +15610,7 @@ export type UserUpdateWithoutSentProjectInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
@@ -15562,6 +15710,7 @@ export type UserUncheckedUpdateWithoutSentProjectInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAssignedProjectTasksInput = {
@@ -15661,6 +15810,7 @@ export type UserCreateWithoutAssignedProjectTasksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
@@ -15760,6 +15910,7 @@ export type UserUncheckedCreateWithoutAssignedProjectTasksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAssignedProjectTasksInput = {
@@ -15864,6 +16015,7 @@ export type UserCreateWithoutCreatedProjectTasksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
@@ -15963,6 +16115,7 @@ export type UserUncheckedCreateWithoutCreatedProjectTasksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutCreatedProjectTasksInput = {
@@ -16078,6 +16231,7 @@ export type UserUpdateWithoutAssignedProjectTasksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
@@ -16177,6 +16331,7 @@ export type UserUncheckedUpdateWithoutAssignedProjectTasksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserUpsertWithoutCreatedProjectTasksInput = {
@@ -16287,6 +16442,7 @@ export type UserUpdateWithoutCreatedProjectTasksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
@@ -16386,6 +16542,7 @@ export type UserUncheckedUpdateWithoutCreatedProjectTasksInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutUploadedProjectFilesInput = {
@@ -16485,6 +16642,7 @@ export type UserCreateWithoutUploadedProjectFilesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
@@ -16584,6 +16742,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFilesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutUploadedProjectFilesInput = {
@@ -16699,6 +16858,7 @@ export type UserUpdateWithoutUploadedProjectFilesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
@@ -16798,6 +16958,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFilesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutUploadedProjectFileVersionsInput = {
@@ -16897,6 +17058,7 @@ export type UserCreateWithoutUploadedProjectFileVersionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
@@ -16996,6 +17158,7 @@ export type UserUncheckedCreateWithoutUploadedProjectFileVersionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutUploadedProjectFileVersionsInput = {
@@ -17111,6 +17274,7 @@ export type UserUpdateWithoutUploadedProjectFileVersionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
@@ -17210,6 +17374,7 @@ export type UserUncheckedUpdateWithoutUploadedProjectFileVersionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectNotesInput = {
@@ -17309,6 +17474,7 @@ export type UserCreateWithoutProjectNotesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectNotesInput = {
@@ -17408,6 +17574,7 @@ export type UserUncheckedCreateWithoutProjectNotesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectNotesInput = {
@@ -17523,6 +17690,7 @@ export type UserUpdateWithoutProjectNotesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectNotesInput = {
@@ -17622,6 +17790,7 @@ export type UserUncheckedUpdateWithoutProjectNotesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectLiteratureReferencesInput = {
@@ -17721,6 +17890,7 @@ export type UserCreateWithoutProjectLiteratureReferencesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
@@ -17820,6 +17990,7 @@ export type UserUncheckedCreateWithoutProjectLiteratureReferencesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectLiteratureReferencesInput = {
@@ -17935,6 +18106,7 @@ export type UserUpdateWithoutProjectLiteratureReferencesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
@@ -18034,6 +18206,7 @@ export type UserUncheckedUpdateWithoutProjectLiteratureReferencesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutImportedZoteroReferencesInput = {
@@ -18133,6 +18306,7 @@ export type UserCreateWithoutImportedZoteroReferencesInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutImportedZoteroReferencesInput = {
@@ -18232,6 +18406,7 @@ export type UserUncheckedCreateWithoutImportedZoteroReferencesInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutImportedZoteroReferencesInput = {
@@ -18347,6 +18522,7 @@ export type UserUpdateWithoutImportedZoteroReferencesInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImportedZoteroReferencesInput = {
@@ -18446,6 +18622,7 @@ export type UserUncheckedUpdateWithoutImportedZoteroReferencesInput = {
   zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectDiscussionsInput = {
@@ -18545,6 +18722,7 @@ export type UserCreateWithoutProjectDiscussionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
@@ -18644,6 +18822,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectDiscussionsInput = {
@@ -18759,6 +18938,7 @@ export type UserUpdateWithoutProjectDiscussionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
@@ -18858,6 +19038,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectDiscussionRepliesInput = {
@@ -18957,6 +19138,7 @@ export type UserCreateWithoutProjectDiscussionRepliesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
@@ -19056,6 +19238,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionRepliesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectDiscussionRepliesInput = {
@@ -19171,6 +19354,7 @@ export type UserUpdateWithoutProjectDiscussionRepliesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
@@ -19270,6 +19454,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionRepliesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectDiscussionReactionsInput = {
@@ -19369,6 +19554,7 @@ export type UserCreateWithoutProjectDiscussionReactionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
@@ -19468,6 +19654,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReactionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectDiscussionReactionsInput = {
@@ -19583,6 +19770,7 @@ export type UserUpdateWithoutProjectDiscussionReactionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
@@ -19682,6 +19870,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReactionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
@@ -19781,6 +19970,7 @@ export type UserCreateWithoutProjectDiscussionReplyReactionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
@@ -19880,6 +20070,7 @@ export type UserUncheckedCreateWithoutProjectDiscussionReplyReactionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectDiscussionReplyReactionsInput = {
@@ -19995,6 +20186,7 @@ export type UserUpdateWithoutProjectDiscussionReplyReactionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
@@ -20094,6 +20286,7 @@ export type UserUncheckedUpdateWithoutProjectDiscussionReplyReactionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectDecisionsInput = {
@@ -20193,6 +20386,7 @@ export type UserCreateWithoutProjectDecisionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectDecisionsInput = {
@@ -20292,6 +20486,7 @@ export type UserUncheckedCreateWithoutProjectDecisionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectDecisionsInput = {
@@ -20407,6 +20602,7 @@ export type UserUpdateWithoutProjectDecisionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
@@ -20506,6 +20702,7 @@ export type UserUncheckedUpdateWithoutProjectDecisionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectActivitiesInput = {
@@ -20605,6 +20802,7 @@ export type UserCreateWithoutProjectActivitiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectActivitiesInput = {
@@ -20704,6 +20902,7 @@ export type UserUncheckedCreateWithoutProjectActivitiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectActivitiesInput = {
@@ -20819,6 +21018,7 @@ export type UserUpdateWithoutProjectActivitiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
@@ -20918,6 +21118,7 @@ export type UserUncheckedUpdateWithoutProjectActivitiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectChatMessagesInput = {
@@ -21017,6 +21218,7 @@ export type UserCreateWithoutProjectChatMessagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
@@ -21116,6 +21318,7 @@ export type UserUncheckedCreateWithoutProjectChatMessagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectChatMessagesInput = {
@@ -21231,6 +21434,7 @@ export type UserUpdateWithoutProjectChatMessagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
@@ -21330,6 +21534,7 @@ export type UserUncheckedUpdateWithoutProjectChatMessagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutLinkedProjectStudiesInput = {
@@ -21429,6 +21634,7 @@ export type UserCreateWithoutLinkedProjectStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
@@ -21528,6 +21734,7 @@ export type UserUncheckedCreateWithoutLinkedProjectStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutLinkedProjectStudiesInput = {
@@ -21643,6 +21850,7 @@ export type UserUpdateWithoutLinkedProjectStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
@@ -21742,6 +21950,7 @@ export type UserUncheckedUpdateWithoutLinkedProjectStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutProjectGoogleDriveFoldersInput = {
@@ -21841,6 +22050,7 @@ export type UserCreateWithoutProjectGoogleDriveFoldersInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutProjectGoogleDriveFoldersInput = {
@@ -21940,6 +22150,7 @@ export type UserUncheckedCreateWithoutProjectGoogleDriveFoldersInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutProjectGoogleDriveFoldersInput = {
@@ -22055,6 +22266,7 @@ export type UserUpdateWithoutProjectGoogleDriveFoldersInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectGoogleDriveFoldersInput = {
@@ -22154,6 +22366,7 @@ export type UserUncheckedUpdateWithoutProjectGoogleDriveFoldersInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAiConversationsInput = {
@@ -22253,6 +22466,7 @@ export type UserCreateWithoutAiConversationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAiConversationsInput = {
@@ -22352,6 +22566,7 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAiConversationsInput = {
@@ -22467,6 +22682,7 @@ export type UserUpdateWithoutAiConversationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiConversationsInput = {
@@ -22566,6 +22782,7 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAiUsagesInput = {
@@ -22665,6 +22882,7 @@ export type UserCreateWithoutAiUsagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAiUsagesInput = {
@@ -22764,6 +22982,7 @@ export type UserUncheckedCreateWithoutAiUsagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAiUsagesInput = {
@@ -22879,6 +23098,7 @@ export type UserUpdateWithoutAiUsagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiUsagesInput = {
@@ -22978,6 +23198,7 @@ export type UserUncheckedUpdateWithoutAiUsagesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutReviewedVerificationsInput = {
@@ -23077,6 +23298,7 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
@@ -23176,6 +23398,7 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutReviewedVerificationsInput = {
@@ -23280,6 +23503,7 @@ export type UserCreateWithoutVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutVerificationsInput = {
@@ -23379,6 +23603,7 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutVerificationsInput = {
@@ -23494,6 +23719,7 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
@@ -23593,6 +23819,7 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserUpsertWithoutVerificationsInput = {
@@ -23703,6 +23930,7 @@ export type UserUpdateWithoutVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerificationsInput = {
@@ -23802,6 +24030,7 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAssignedStudiesInput = {
@@ -23901,6 +24130,7 @@ export type UserCreateWithoutAssignedStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAssignedStudiesInput = {
@@ -24000,6 +24230,7 @@ export type UserUncheckedCreateWithoutAssignedStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAssignedStudiesInput = {
@@ -24115,6 +24346,7 @@ export type UserUpdateWithoutAssignedStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
@@ -24214,6 +24446,7 @@ export type UserUncheckedUpdateWithoutAssignedStudiesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAssignedStudyParticipationsInput = {
@@ -24313,6 +24546,7 @@ export type UserCreateWithoutAssignedStudyParticipationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
@@ -24412,6 +24646,7 @@ export type UserUncheckedCreateWithoutAssignedStudyParticipationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAssignedStudyParticipationsInput = {
@@ -24527,6 +24762,7 @@ export type UserUpdateWithoutAssignedStudyParticipationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
@@ -24626,6 +24862,7 @@ export type UserUncheckedUpdateWithoutAssignedStudyParticipationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutReceivedCollectorInvitationsInput = {
@@ -24725,6 +24962,7 @@ export type UserCreateWithoutReceivedCollectorInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
@@ -24824,6 +25062,7 @@ export type UserUncheckedCreateWithoutReceivedCollectorInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutReceivedCollectorInvitationsInput = {
@@ -24928,6 +25167,7 @@ export type UserCreateWithoutSentCollectorInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
@@ -25027,6 +25267,7 @@ export type UserUncheckedCreateWithoutSentCollectorInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutSentCollectorInvitationsInput = {
@@ -25142,6 +25383,7 @@ export type UserUpdateWithoutReceivedCollectorInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
@@ -25241,6 +25483,7 @@ export type UserUncheckedUpdateWithoutReceivedCollectorInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserUpsertWithoutSentCollectorInvitationsInput = {
@@ -25351,6 +25594,7 @@ export type UserUpdateWithoutSentCollectorInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
@@ -25450,6 +25694,7 @@ export type UserUncheckedUpdateWithoutSentCollectorInvitationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutCollectorApplicationsInput = {
@@ -25549,6 +25794,7 @@ export type UserCreateWithoutCollectorApplicationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
@@ -25648,6 +25894,7 @@ export type UserUncheckedCreateWithoutCollectorApplicationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutCollectorApplicationsInput = {
@@ -25763,6 +26010,7 @@ export type UserUpdateWithoutCollectorApplicationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
@@ -25862,6 +26110,7 @@ export type UserUncheckedUpdateWithoutCollectorApplicationsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutCollectionSessionsInput = {
@@ -25961,6 +26210,7 @@ export type UserCreateWithoutCollectionSessionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutCollectionSessionsInput = {
@@ -26060,6 +26310,7 @@ export type UserUncheckedCreateWithoutCollectionSessionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutCollectionSessionsInput = {
@@ -26175,6 +26426,7 @@ export type UserUpdateWithoutCollectionSessionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
@@ -26274,6 +26526,7 @@ export type UserUncheckedUpdateWithoutCollectionSessionsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
@@ -26373,6 +26626,7 @@ export type UserCreateWithoutVerifiedEthicsApprovalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
@@ -26472,6 +26726,7 @@ export type UserUncheckedCreateWithoutVerifiedEthicsApprovalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedEthicsApprovalsInput = {
@@ -26587,6 +26842,7 @@ export type UserUpdateWithoutVerifiedEthicsApprovalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
@@ -26686,6 +26942,7 @@ export type UserUncheckedUpdateWithoutVerifiedEthicsApprovalsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutModerationReportsInput = {
@@ -26785,6 +27042,7 @@ export type UserCreateWithoutModerationReportsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutModerationReportsInput = {
@@ -26884,6 +27142,7 @@ export type UserUncheckedCreateWithoutModerationReportsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutModerationReportsInput = {
@@ -26999,6 +27258,7 @@ export type UserUpdateWithoutModerationReportsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutModerationReportsInput = {
@@ -27098,6 +27358,7 @@ export type UserUncheckedUpdateWithoutModerationReportsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutPlatformConsentRecordsInput = {
@@ -27197,6 +27458,7 @@ export type UserCreateWithoutPlatformConsentRecordsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
@@ -27296,6 +27558,7 @@ export type UserUncheckedCreateWithoutPlatformConsentRecordsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutPlatformConsentRecordsInput = {
@@ -27411,6 +27674,7 @@ export type UserUpdateWithoutPlatformConsentRecordsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
@@ -27510,6 +27774,7 @@ export type UserUncheckedUpdateWithoutPlatformConsentRecordsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAcademyProgressInput = {
@@ -27609,6 +27874,7 @@ export type UserCreateWithoutAcademyProgressInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAcademyProgressInput = {
@@ -27708,6 +27974,7 @@ export type UserUncheckedCreateWithoutAcademyProgressInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAcademyProgressInput = {
@@ -27823,6 +28090,7 @@ export type UserUpdateWithoutAcademyProgressInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcademyProgressInput = {
@@ -27922,6 +28190,7 @@ export type UserUncheckedUpdateWithoutAcademyProgressInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAcademyQuizAttemptsInput = {
@@ -28021,6 +28290,7 @@ export type UserCreateWithoutAcademyQuizAttemptsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
@@ -28120,6 +28390,7 @@ export type UserUncheckedCreateWithoutAcademyQuizAttemptsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAcademyQuizAttemptsInput = {
@@ -28235,6 +28506,7 @@ export type UserUpdateWithoutAcademyQuizAttemptsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
@@ -28334,6 +28606,7 @@ export type UserUncheckedUpdateWithoutAcademyQuizAttemptsInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAcademyNotesInput = {
@@ -28433,6 +28706,7 @@ export type UserCreateWithoutAcademyNotesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAcademyNotesInput = {
@@ -28532,6 +28806,7 @@ export type UserUncheckedCreateWithoutAcademyNotesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAcademyNotesInput = {
@@ -28647,6 +28922,7 @@ export type UserUpdateWithoutAcademyNotesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcademyNotesInput = {
@@ -28746,6 +29022,7 @@ export type UserUncheckedUpdateWithoutAcademyNotesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
 }
 
 export type UserCreateWithoutAcademyCertificatesInput = {
@@ -28845,6 +29122,7 @@ export type UserCreateWithoutAcademyCertificatesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomCreateNestedManyWithoutHostInput
 }
 
 export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
@@ -28944,6 +29222,7 @@ export type UserUncheckedCreateWithoutAcademyCertificatesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedCreateNestedManyWithoutHostInput
 }
 
 export type UserCreateOrConnectWithoutAcademyCertificatesInput = {
@@ -29059,6 +29338,7 @@ export type UserUpdateWithoutAcademyCertificatesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUpdateManyWithoutHostNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
@@ -29158,6 +29438,423 @@ export type UserUncheckedUpdateWithoutAcademyCertificatesInput = {
   importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
   telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
   telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  hostedGameRooms?: Prisma.GameRoomUncheckedUpdateManyWithoutHostNestedInput
+}
+
+export type UserCreateWithoutHostedGameRoomsInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesCreateNestedOneWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutUserInput
+  telegramLinkTokens?: Prisma.TelegramLinkTokenCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutHostedGameRoomsInput = {
+  id?: string
+  name: string
+  username?: string | null
+  email: string
+  passwordHash: string
+  sessionVersion?: number
+  role?: $Enums.UserRole
+  phone?: string | null
+  telebirrNumber?: string | null
+  institution?: string | null
+  fieldOfStudy?: string | null
+  yearOfStudy?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatarUrl?: string | null
+  bio?: string | null
+  isVerified?: boolean
+  faydaVerified?: boolean
+  faydaFanHash?: string | null
+  faydaVerifiedAt?: Date | string | null
+  verificationCode?: string | null
+  verificationCodeExpiresAt?: Date | string | null
+  termsAcceptedVersion?: string | null
+  termsAcceptedAt?: Date | string | null
+  charterAcceptedVersion?: string | null
+  charterAcceptedAt?: Date | string | null
+  codeOfConductAcceptedVersion?: string | null
+  codeOfConductAcceptedAt?: Date | string | null
+  dpaAcceptedVersion?: string | null
+  dpaAcceptedAt?: Date | string | null
+  privacyNoticeVersion?: string
+  privacyAcceptedAt?: Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutUserInput
+  aiUsages?: Prisma.AIUsageUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  askProfile?: Prisma.AskProfileUncheckedCreateNestedOneWithoutUserInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedCreateNestedManyWithoutCollectorInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedCreateNestedManyWithoutInviterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedCreateNestedOneWithoutUserInput
+  projectActivities?: Prisma.ProjectActivityUncheckedCreateNestedManyWithoutUserInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedCreateNestedManyWithoutMadeByInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedCreateNestedManyWithoutUserInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedCreateNestedManyWithoutUserInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedCreateNestedManyWithoutUploaderInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedCreateNestedManyWithoutInviterInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedCreateNestedManyWithoutLinkedByInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedCreateNestedManyWithoutAddedByInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatorInput
+  leadProjects?: Prisma.ResearchProjectUncheckedCreateNestedManyWithoutLeadInput
+  collectedResponses?: Prisma.ResponseUncheckedCreateNestedManyWithoutCollectorInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedCreateNestedManyWithoutUserInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedCreateNestedManyWithoutUserInput
+  moderationReports?: Prisma.ModerationReportUncheckedCreateNestedManyWithoutReporterInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedCreateNestedManyWithoutVerifiedByAdminInput
+  studies?: Prisma.StudyUncheckedCreateNestedManyWithoutResearcherInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.StudyCommentUncheckedCreateNestedManyWithoutUserInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedCreateNestedManyWithoutUserInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedCreateNestedManyWithoutUserInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutCollectorInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedCreateNestedManyWithoutRecordedByInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedCreateNestedManyWithoutResearcherInput
+  likes?: Prisma.StudyLikeUncheckedCreateNestedManyWithoutUserInput
+  studyPayments?: Prisma.StudyPaymentUncheckedCreateNestedManyWithoutResearcherInput
+  ratings?: Prisma.StudyRatingUncheckedCreateNestedManyWithoutUserInput
+  reviewedVerifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutReviewedByInput
+  verifications?: Prisma.VerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedCreateNestedOneWithoutUserInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutUserInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  academyProgress?: Prisma.AcademyProgressUncheckedCreateNestedManyWithoutUserInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  academyNotes?: Prisma.AcademyNoteUncheckedCreateNestedManyWithoutUserInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedCreateNestedManyWithoutUserInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedCreateNestedOneWithoutUserInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedCreateNestedManyWithoutUserInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedCreateNestedOneWithoutUserInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedCreateNestedOneWithoutUserInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedCreateNestedManyWithoutImportedByInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutUserInput
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutHostedGameRoomsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutHostedGameRoomsInput, Prisma.UserUncheckedCreateWithoutHostedGameRoomsInput>
+}
+
+export type UserUpsertWithoutHostedGameRoomsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutHostedGameRoomsInput, Prisma.UserUncheckedUpdateWithoutHostedGameRoomsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutHostedGameRoomsInput, Prisma.UserUncheckedCreateWithoutHostedGameRoomsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutHostedGameRoomsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutHostedGameRoomsInput, Prisma.UserUncheckedUpdateWithoutHostedGameRoomsInput>
+}
+
+export type UserUpdateWithoutHostedGameRoomsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUpdateOneWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutUserNestedInput
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutHostedGameRoomsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telebirrNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fieldOfStudy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearOfStudy?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faydaFanHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faydaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charterAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charterAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  codeOfConductAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  codeOfConductAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dpaAcceptedVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dpaAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  privacyNoticeVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutUserNestedInput
+  aiUsages?: Prisma.AIUsageUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  adminChatMessages?: Prisma.AdminChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  askProfile?: Prisma.AskProfileUncheckedUpdateOneWithoutUserNestedInput
+  collectionSessions?: Prisma.CollectionSessionUncheckedUpdateManyWithoutCollectorNestedInput
+  receivedCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  sentCollectorInvitations?: Prisma.CollectorInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferencesUncheckedUpdateOneWithoutUserNestedInput
+  projectActivities?: Prisma.ProjectActivityUncheckedUpdateManyWithoutUserNestedInput
+  projectChatMessages?: Prisma.ProjectChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  projectDecisions?: Prisma.ProjectDecisionUncheckedUpdateManyWithoutMadeByNestedInput
+  projectDiscussions?: Prisma.ProjectDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReplies?: Prisma.ProjectDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  projectDiscussionReactions?: Prisma.ProjectDiscussionReactionUncheckedUpdateManyWithoutUserNestedInput
+  projectDiscussionReplyReactions?: Prisma.ProjectDiscussionReplyReactionUncheckedUpdateManyWithoutUserNestedInput
+  uploadedProjectFiles?: Prisma.ProjectFileUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedProjectFileVersions?: Prisma.ProjectFileVersionUncheckedUpdateManyWithoutUploaderNestedInput
+  sentProjectInvitations?: Prisma.ProjectInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  linkedProjectStudies?: Prisma.ProjectLinkedStudyUncheckedUpdateManyWithoutLinkedByNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  projectLiteratureReferences?: Prisma.ProjectLiteratureReferenceUncheckedUpdateManyWithoutAddedByNestedInput
+  assignedProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdProjectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  leadProjects?: Prisma.ResearchProjectUncheckedUpdateManyWithoutLeadNestedInput
+  collectedResponses?: Prisma.ResponseUncheckedUpdateManyWithoutCollectorNestedInput
+  participantLinks?: Prisma.ParticipantLinkUncheckedUpdateManyWithoutUserNestedInput
+  dataSubjectRequests?: Prisma.DataSubjectRequestUncheckedUpdateManyWithoutUserNestedInput
+  moderationReports?: Prisma.ModerationReportUncheckedUpdateManyWithoutReporterNestedInput
+  verifiedEthicsApprovals?: Prisma.EthicsApprovalUncheckedUpdateManyWithoutVerifiedByAdminNestedInput
+  studies?: Prisma.StudyUncheckedUpdateManyWithoutResearcherNestedInput
+  bookmarks?: Prisma.StudyBookmarkUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.StudyCommentUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudies?: Prisma.StudyDataCollectorUncheckedUpdateManyWithoutUserNestedInput
+  assignedStudyParticipations?: Prisma.StudyParticipantUncheckedUpdateManyWithoutUserNestedInput
+  collectorApplications?: Prisma.CollectorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  collectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutCollectorNestedInput
+  recordedCollectorPayouts?: Prisma.CollectorPayoutUncheckedUpdateManyWithoutRecordedByNestedInput
+  collectorFundingVerifications?: Prisma.CollectorFundingVerificationUncheckedUpdateManyWithoutResearcherNestedInput
+  likes?: Prisma.StudyLikeUncheckedUpdateManyWithoutUserNestedInput
+  studyPayments?: Prisma.StudyPaymentUncheckedUpdateManyWithoutResearcherNestedInput
+  ratings?: Prisma.StudyRatingUncheckedUpdateManyWithoutUserNestedInput
+  reviewedVerifications?: Prisma.VerificationUncheckedUpdateManyWithoutReviewedByNestedInput
+  verifications?: Prisma.VerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  ledgerAccount?: Prisma.LedgerAccountUncheckedUpdateOneWithoutUserNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutUserNestedInput
+  collectorWithdrawalRequests?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedCollectorWithdrawals?: Prisma.CollectorWithdrawalRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  platformConsentRecords?: Prisma.PlatformConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  academyProgress?: Prisma.AcademyProgressUncheckedUpdateManyWithoutUserNestedInput
+  academyQuizAttempts?: Prisma.AcademyQuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  academyNotes?: Prisma.AcademyNoteUncheckedUpdateManyWithoutUserNestedInput
+  academyCertificates?: Prisma.AcademyCertificateUncheckedUpdateManyWithoutUserNestedInput
+  googleWorkspaceConnection?: Prisma.GoogleWorkspaceConnectionUncheckedUpdateOneWithoutUserNestedInput
+  projectGoogleDriveFolders?: Prisma.ProjectGoogleDriveFolderUncheckedUpdateManyWithoutUserNestedInput
+  orcidConnection?: Prisma.OrcidConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroConnection?: Prisma.ZoteroConnectionUncheckedUpdateOneWithoutUserNestedInput
+  zoteroOAuthRequest?: Prisma.ZoteroOAuthRequestUncheckedUpdateOneWithoutUserNestedInput
+  importedZoteroReferences?: Prisma.ProjectZoteroReferenceUncheckedUpdateManyWithoutImportedByNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutUserNestedInput
+  telegramLinkTokens?: Prisma.TelegramLinkTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -29221,6 +29918,7 @@ export type UserCountOutputType = {
   projectGoogleDriveFolders: number
   importedZoteroReferences: number
   telegramLinkTokens: number
+  hostedGameRooms: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -29279,6 +29977,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   projectGoogleDriveFolders?: boolean | UserCountOutputTypeCountProjectGoogleDriveFoldersArgs
   importedZoteroReferences?: boolean | UserCountOutputTypeCountImportedZoteroReferencesArgs
   telegramLinkTokens?: boolean | UserCountOutputTypeCountTelegramLinkTokensArgs
+  hostedGameRooms?: boolean | UserCountOutputTypeCountHostedGameRoomsArgs
 }
 
 /**
@@ -29676,6 +30375,13 @@ export type UserCountOutputTypeCountTelegramLinkTokensArgs<ExtArgs extends runti
   where?: Prisma.TelegramLinkTokenWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountHostedGameRoomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GameRoomWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -29775,6 +30481,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   importedZoteroReferences?: boolean | Prisma.User$importedZoteroReferencesArgs<ExtArgs>
   telegramConnection?: boolean | Prisma.User$telegramConnectionArgs<ExtArgs>
   telegramLinkTokens?: boolean | Prisma.User$telegramLinkTokensArgs<ExtArgs>
+  hostedGameRooms?: boolean | Prisma.User$hostedGameRoomsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -29950,6 +30657,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   importedZoteroReferences?: boolean | Prisma.User$importedZoteroReferencesArgs<ExtArgs>
   telegramConnection?: boolean | Prisma.User$telegramConnectionArgs<ExtArgs>
   telegramLinkTokens?: boolean | Prisma.User$telegramLinkTokensArgs<ExtArgs>
+  hostedGameRooms?: boolean | Prisma.User$hostedGameRoomsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -30023,6 +30731,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     importedZoteroReferences: Prisma.$ProjectZoteroReferencePayload<ExtArgs>[]
     telegramConnection: Prisma.$TelegramConnectionPayload<ExtArgs> | null
     telegramLinkTokens: Prisma.$TelegramLinkTokenPayload<ExtArgs>[]
+    hostedGameRooms: Prisma.$GameRoomPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -30516,6 +31225,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   importedZoteroReferences<T extends Prisma.User$importedZoteroReferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$importedZoteroReferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectZoteroReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   telegramConnection<T extends Prisma.User$telegramConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$telegramConnectionArgs<ExtArgs>>): Prisma.Prisma__TelegramConnectionClient<runtime.Types.Result.GetResult<Prisma.$TelegramConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   telegramLinkTokens<T extends Prisma.User$telegramLinkTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$telegramLinkTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TelegramLinkTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  hostedGameRooms<T extends Prisma.User$hostedGameRoomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$hostedGameRoomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GameRoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -32477,6 +33187,30 @@ export type User$telegramLinkTokensArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.TelegramLinkTokenScalarFieldEnum | Prisma.TelegramLinkTokenScalarFieldEnum[]
+}
+
+/**
+ * User.hostedGameRooms
+ */
+export type User$hostedGameRoomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GameRoom
+   */
+  select?: Prisma.GameRoomSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GameRoom
+   */
+  omit?: Prisma.GameRoomOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GameRoomInclude<ExtArgs> | null
+  where?: Prisma.GameRoomWhereInput
+  orderBy?: Prisma.GameRoomOrderByWithRelationInput | Prisma.GameRoomOrderByWithRelationInput[]
+  cursor?: Prisma.GameRoomWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GameRoomScalarFieldEnum | Prisma.GameRoomScalarFieldEnum[]
 }
 
 /**

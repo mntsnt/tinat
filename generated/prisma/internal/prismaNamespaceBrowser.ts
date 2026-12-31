@@ -133,7 +133,10 @@ export const ModelName = {
   AcademyProgress: 'AcademyProgress',
   AcademyQuizAttempt: 'AcademyQuizAttempt',
   AcademyNote: 'AcademyNote',
-  AcademyCertificate: 'AcademyCertificate'
+  AcademyCertificate: 'AcademyCertificate',
+  GameRoom: 'GameRoom',
+  GamePlayer: 'GamePlayer',
+  GameAnswer: 'GameAnswer'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1412,6 +1415,58 @@ export const AcademyCertificateScalarFieldEnum = {
 } as const
 
 export type AcademyCertificateScalarFieldEnum = (typeof AcademyCertificateScalarFieldEnum)[keyof typeof AcademyCertificateScalarFieldEnum]
+
+
+export const GameRoomScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  hostUserId: 'hostUserId',
+  title: 'title',
+  packSlug: 'packSlug',
+  description: 'description',
+  status: 'status',
+  questionsJson: 'questionsJson',
+  wrongPenaltyMs: 'wrongPenaltyMs',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GameRoomScalarFieldEnum = (typeof GameRoomScalarFieldEnum)[keyof typeof GameRoomScalarFieldEnum]
+
+
+export const GamePlayerScalarFieldEnum = {
+  id: 'id',
+  roomId: 'roomId',
+  nickname: 'nickname',
+  clientToken: 'clientToken',
+  color: 'color',
+  currentIndex: 'currentIndex',
+  correctCount: 'correctCount',
+  wrongCount: 'wrongCount',
+  score: 'score',
+  penaltyMs: 'penaltyMs',
+  finishedAt: 'finishedAt',
+  joinedAt: 'joinedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GamePlayerScalarFieldEnum = (typeof GamePlayerScalarFieldEnum)[keyof typeof GamePlayerScalarFieldEnum]
+
+
+export const GameAnswerScalarFieldEnum = {
+  id: 'id',
+  playerId: 'playerId',
+  questionIndex: 'questionIndex',
+  selectedIndex: 'selectedIndex',
+  isCorrect: 'isCorrect',
+  responseMs: 'responseMs',
+  answeredAt: 'answeredAt'
+} as const
+
+export type GameAnswerScalarFieldEnum = (typeof GameAnswerScalarFieldEnum)[keyof typeof GameAnswerScalarFieldEnum]
 
 
 export const SortOrder = {

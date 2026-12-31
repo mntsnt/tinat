@@ -456,3 +456,18 @@ export type AcademyNote = Prisma.AcademyNoteModel
  * 
  */
 export type AcademyCertificate = Prisma.AcademyCertificateModel
+/**
+ * Model GameRoom
+ * 
+ */
+export type GameRoom = Prisma.GameRoomModel
+/**
+ * Model GamePlayer
+ * 
+ */
+export type GamePlayer = Prisma.GamePlayerModel
+/**
+ * Model GameAnswer
+ * 
+ */
+export type GameAnswer = Prisma.GameAnswerModel

@@ -405,3 +405,12 @@ export const SessionStatus = {
 } as const
 
 export type SessionStatus = (typeof SessionStatus)[keyof typeof SessionStatus]
+
+
+export const GameStatus = {
+  LOBBY: 'LOBBY',
+  LIVE: 'LIVE',
+  FINISHED: 'FINISHED'
+} as const
+
+export type GameStatus = (typeof GameStatus)[keyof typeof GameStatus]

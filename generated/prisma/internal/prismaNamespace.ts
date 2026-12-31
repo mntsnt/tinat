@@ -479,7 +479,10 @@ export const ModelName = {
   AcademyProgress: 'AcademyProgress',
   AcademyQuizAttempt: 'AcademyQuizAttempt',
   AcademyNote: 'AcademyNote',
-  AcademyCertificate: 'AcademyCertificate'
+  AcademyCertificate: 'AcademyCertificate',
+  GameRoom: 'GameRoom',
+  GamePlayer: 'GamePlayer',
+  GameAnswer: 'GameAnswer'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -495,7 +498,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "telegramConnection" | "telegramLinkToken" | "googleWorkspaceConnection" | "orcidConnection" | "zoteroConnection" | "zoteroOAuthRequest" | "passwordResetToken" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "notificationPreferences" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "paymentReferenceClaim" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectZoteroReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectGoogleDriveFolder" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate"
+    modelProps: "user" | "telegramConnection" | "telegramLinkToken" | "googleWorkspaceConnection" | "orcidConnection" | "zoteroConnection" | "zoteroOAuthRequest" | "passwordResetToken" | "study" | "studyBookmark" | "studyRating" | "studyLike" | "studyComment" | "notification" | "notificationPreferences" | "activityLog" | "incidentLog" | "adminChatMessage" | "question" | "questionRow" | "questionOption" | "participantLink" | "dataSubjectRequest" | "response" | "answer" | "wallet" | "tinatCreditTransaction" | "ledgerAccount" | "ledgerJournal" | "ledgerEntry" | "studyPayment" | "paymentReferenceClaim" | "collectorFundingVerification" | "verifyEtWebhookEvent" | "collectorPayout" | "collectorWithdrawalRequest" | "withdrawal" | "askProfile" | "askSession" | "askQuestion" | "researchProject" | "projectMember" | "projectInvitation" | "projectMilestone" | "projectTask" | "projectFile" | "projectFileVersion" | "projectNote" | "projectLiteratureReference" | "projectZoteroReference" | "projectDiscussion" | "projectDiscussionReply" | "projectDiscussionReaction" | "projectDiscussionReplyReaction" | "projectDecision" | "projectActivity" | "projectChatMessage" | "projectLinkedStudy" | "projectGoogleDriveFolder" | "projectOutput" | "aIConversation" | "aIMessage" | "aIArtifact" | "aIUsage" | "verification" | "studyDataCollector" | "studyParticipant" | "collectorInvitation" | "collectorApplication" | "collectionSession" | "ethicsApproval" | "consentForm" | "consentRecord" | "moderationReport" | "ethicsBoardMember" | "ethicsBoardDecision" | "studyTranslation" | "questionTranslation" | "platformConsentRecord" | "academyProgress" | "academyQuizAttempt" | "academyNote" | "academyCertificate" | "gameRoom" | "gamePlayer" | "gameAnswer"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -6641,6 +6644,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GameRoom: {
+      payload: Prisma.$GameRoomPayload<ExtArgs>
+      fields: Prisma.GameRoomFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GameRoomFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GameRoomFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload>
+        }
+        findFirst: {
+          args: Prisma.GameRoomFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GameRoomFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload>
+        }
+        findMany: {
+          args: Prisma.GameRoomFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload>[]
+        }
+        create: {
+          args: Prisma.GameRoomCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload>
+        }
+        createMany: {
+          args: Prisma.GameRoomCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GameRoomCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload>[]
+        }
+        delete: {
+          args: Prisma.GameRoomDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload>
+        }
+        update: {
+          args: Prisma.GameRoomUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload>
+        }
+        deleteMany: {
+          args: Prisma.GameRoomDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GameRoomUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GameRoomUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload>[]
+        }
+        upsert: {
+          args: Prisma.GameRoomUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameRoomPayload>
+        }
+        aggregate: {
+          args: Prisma.GameRoomAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGameRoom>
+        }
+        groupBy: {
+          args: Prisma.GameRoomGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameRoomGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GameRoomCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameRoomCountAggregateOutputType> | number
+        }
+      }
+    }
+    GamePlayer: {
+      payload: Prisma.$GamePlayerPayload<ExtArgs>
+      fields: Prisma.GamePlayerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GamePlayerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GamePlayerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload>
+        }
+        findFirst: {
+          args: Prisma.GamePlayerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GamePlayerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload>
+        }
+        findMany: {
+          args: Prisma.GamePlayerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload>[]
+        }
+        create: {
+          args: Prisma.GamePlayerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload>
+        }
+        createMany: {
+          args: Prisma.GamePlayerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GamePlayerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload>[]
+        }
+        delete: {
+          args: Prisma.GamePlayerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload>
+        }
+        update: {
+          args: Prisma.GamePlayerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload>
+        }
+        deleteMany: {
+          args: Prisma.GamePlayerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GamePlayerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GamePlayerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload>[]
+        }
+        upsert: {
+          args: Prisma.GamePlayerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePlayerPayload>
+        }
+        aggregate: {
+          args: Prisma.GamePlayerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGamePlayer>
+        }
+        groupBy: {
+          args: Prisma.GamePlayerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GamePlayerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GamePlayerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GamePlayerCountAggregateOutputType> | number
+        }
+      }
+    }
+    GameAnswer: {
+      payload: Prisma.$GameAnswerPayload<ExtArgs>
+      fields: Prisma.GameAnswerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GameAnswerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GameAnswerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload>
+        }
+        findFirst: {
+          args: Prisma.GameAnswerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GameAnswerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload>
+        }
+        findMany: {
+          args: Prisma.GameAnswerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload>[]
+        }
+        create: {
+          args: Prisma.GameAnswerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload>
+        }
+        createMany: {
+          args: Prisma.GameAnswerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GameAnswerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload>[]
+        }
+        delete: {
+          args: Prisma.GameAnswerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload>
+        }
+        update: {
+          args: Prisma.GameAnswerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload>
+        }
+        deleteMany: {
+          args: Prisma.GameAnswerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GameAnswerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GameAnswerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload>[]
+        }
+        upsert: {
+          args: Prisma.GameAnswerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameAnswerPayload>
+        }
+        aggregate: {
+          args: Prisma.GameAnswerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGameAnswer>
+        }
+        groupBy: {
+          args: Prisma.GameAnswerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameAnswerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GameAnswerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameAnswerCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -7942,6 +8167,58 @@ export const AcademyCertificateScalarFieldEnum = {
 export type AcademyCertificateScalarFieldEnum = (typeof AcademyCertificateScalarFieldEnum)[keyof typeof AcademyCertificateScalarFieldEnum]
 
 
+export const GameRoomScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  hostUserId: 'hostUserId',
+  title: 'title',
+  packSlug: 'packSlug',
+  description: 'description',
+  status: 'status',
+  questionsJson: 'questionsJson',
+  wrongPenaltyMs: 'wrongPenaltyMs',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GameRoomScalarFieldEnum = (typeof GameRoomScalarFieldEnum)[keyof typeof GameRoomScalarFieldEnum]
+
+
+export const GamePlayerScalarFieldEnum = {
+  id: 'id',
+  roomId: 'roomId',
+  nickname: 'nickname',
+  clientToken: 'clientToken',
+  color: 'color',
+  currentIndex: 'currentIndex',
+  correctCount: 'correctCount',
+  wrongCount: 'wrongCount',
+  score: 'score',
+  penaltyMs: 'penaltyMs',
+  finishedAt: 'finishedAt',
+  joinedAt: 'joinedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GamePlayerScalarFieldEnum = (typeof GamePlayerScalarFieldEnum)[keyof typeof GamePlayerScalarFieldEnum]
+
+
+export const GameAnswerScalarFieldEnum = {
+  id: 'id',
+  playerId: 'playerId',
+  questionIndex: 'questionIndex',
+  selectedIndex: 'selectedIndex',
+  isCorrect: 'isCorrect',
+  responseMs: 'responseMs',
+  answeredAt: 'answeredAt'
+} as const
+
+export type GameAnswerScalarFieldEnum = (typeof GameAnswerScalarFieldEnum)[keyof typeof GameAnswerScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -8590,6 +8867,20 @@ export type EnumModerationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
 export type ListEnumModerationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModerationStatus[]'>
     
 
+
+/**
+ * Reference to a field of type 'GameStatus'
+ */
+export type EnumGameStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GameStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'GameStatus[]'
+ */
+export type ListEnumGameStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GameStatus[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -8824,6 +9115,9 @@ export type GlobalOmitConfig = {
   academyQuizAttempt?: Prisma.AcademyQuizAttemptOmit
   academyNote?: Prisma.AcademyNoteOmit
   academyCertificate?: Prisma.AcademyCertificateOmit
+  gameRoom?: Prisma.GameRoomOmit
+  gamePlayer?: Prisma.GamePlayerOmit
+  gameAnswer?: Prisma.GameAnswerOmit
 }
 
 /* Types for Logging */
