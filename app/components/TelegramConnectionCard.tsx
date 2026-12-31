@@ -114,7 +114,7 @@ export function TelegramConnectionCard({
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-sm font-semibold text-foreground">Telegram Bot Alerts</h3>
               {status?.linked && (
-                <span className="inline-flex items-center gap-1 rounded-sm bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-sm bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                   <CheckCircle2 className="h-3 w-3" />
                   Connected
                 </span>
@@ -190,7 +190,7 @@ export function TelegramConnectionCard({
       </div>
 
       {awaitingStart && !status?.linked && (
-        <p className="mt-3 rounded-sm border border-border bg-background px-3 py-2 text-[11px] text-muted-foreground">
+        <p className="mt-3 rounded-sm border border-border bg-background px-3 py-2 text-xs text-muted-foreground">
           Press <strong className="text-foreground">Start</strong> in the opened Telegram chat (link expires in 10 minutes), then click <strong className="text-foreground">Refresh</strong>.
         </p>
       )}

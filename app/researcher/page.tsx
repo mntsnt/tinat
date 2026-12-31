@@ -170,7 +170,7 @@ export default async function ResearcherDashboard() {
           aria-label="Needs your attention"
           className="mb-5 flex flex-wrap items-center gap-2 rounded-md border border-border bg-card px-3.5 py-2.5"
         >
-          <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             Needs attention
           </span>
           {pendingCollectorApps.length > 0 && (
@@ -251,7 +251,7 @@ export default async function ResearcherDashboard() {
                         style={{ height: `${heightPct}%` }}
                       />
                     </div>
-                    <span className="text-[11px] leading-none text-muted-foreground">
+                    <span className="text-xs leading-none text-muted-foreground">
                       {day.label}
                     </span>
                   </div>
@@ -299,7 +299,7 @@ export default async function ResearcherDashboard() {
                       {study.status}
                     </Badge>
                     {study.category && (
-                      <span className="truncate rounded bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
+                      <span className="truncate rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                         {study.category}
                       </span>
                     )}

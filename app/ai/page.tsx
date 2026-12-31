@@ -709,7 +709,7 @@ export default function AIChatPage() {
               </label>
 
               {isSavingSettings && (
-                <span className="px-1 text-[11px] text-muted-foreground">Saving…</span>
+                <span className="px-1 text-xs text-muted-foreground">Saving…</span>
               )}
             </div>
 
@@ -753,7 +753,7 @@ export default function AIChatPage() {
           </div>
         </div>
         {large && (
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-muted-foreground/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-muted-foreground">
             <span>Shift + Enter for new line</span>
             <span>Verify statistical output before publication</span>
           </div>
@@ -826,7 +826,7 @@ export default function AIChatPage() {
         <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-10 sm:px-6">
           <div className="w-full max-w-3xl space-y-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 <TinatLogo size={16} variant="color" />
                 <span>Tinat AI</span>
               </div>
@@ -863,7 +863,7 @@ export default function AIChatPage() {
                       }}
                       className="group flex flex-col items-start gap-1.5 rounded-lg border border-border/70 bg-card/60 p-3.5 text-left transition-colors hover:border-foreground/20 hover:bg-card"
                     >
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                         <Icon className="h-3.5 w-3.5" />
                         <span>{item.category}</span>
                       </span>
@@ -897,7 +897,7 @@ export default function AIChatPage() {
                           <div className="rounded-2xl rounded-br-sm border border-border bg-muted/80 px-4 py-2.5 text-sm leading-relaxed text-foreground">
                             <p className="whitespace-pre-wrap">{message.content}</p>
                           </div>
-                          <div className="mt-1 flex items-center justify-end gap-2 pr-1 text-[11px] text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">
+                          <div className="mt-1 flex items-center justify-end gap-2 pr-1 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">
                             <button
                               type="button"
                               onClick={() => handleCopyMessage(message.content, index)}
@@ -942,7 +942,7 @@ export default function AIChatPage() {
                           <ArtifactRenderer content={message.content} />
                         </div>
                         {!isStreamingMessage && (
-                          <div className="flex items-center gap-3 pt-1 text-[11px] text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+                          <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
                             <button
                               type="button"
                               onClick={() => handleCopyMessage(message.content, index)}

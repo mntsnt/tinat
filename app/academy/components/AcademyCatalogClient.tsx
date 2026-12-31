@@ -151,7 +151,7 @@ export function AcademyCatalogClient({ paths, modules }: AcademyCatalogClientPro
                     loading={idx === 0 ? "eager" : "lazy"}
                     fetchPriority={idx === 0 ? "high" : "auto"}
                   />
-                  <div className="absolute top-2.5 left-2.5 rounded-md border border-border/50 bg-background/90 px-2 py-0.5 text-[11px] font-semibold text-foreground backdrop-blur-xs">
+                  <div className="absolute top-2.5 left-2.5 rounded-md border border-border/50 bg-background/90 px-2 py-0.5 text-xs font-semibold text-foreground backdrop-blur-xs">
                     MODULE {module.number}
                   </div>
                 </div>

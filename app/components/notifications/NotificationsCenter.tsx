@@ -103,7 +103,7 @@ export function NotificationsCenter() {
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-foreground">{item.title}</span>
                 <span className="mt-1 block text-sm leading-6 text-muted-foreground">{item.message}</span>
-                <span className="mt-1 block text-[11px] text-muted-foreground">
+                <span className="mt-1 block text-xs text-muted-foreground">
                   {new Date(item.createdAt).toLocaleString()}
                 </span>
               </span>

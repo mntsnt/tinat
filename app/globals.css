@@ -28,7 +28,7 @@ html {
   --secondary-foreground: #18181b;
 
   --muted: #f4f4f5;
-  --muted-foreground: #555b65;
+  --muted-foreground: #4b5563;
 
   --accent: #f4f4f5;
   --accent-foreground: #18181b;
@@ -64,7 +64,7 @@ html {
   --secondary-foreground: #fafafa;
 
   --muted: #232326;
-  --muted-foreground: #a1a1aa;
+  --muted-foreground: #b4b4bc;
 
   --accent: #232326;
   --accent-foreground: #fafafa;
@@ -123,6 +123,10 @@ html {
 
   --font-sans: var(--font-figtree), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-outfit), var(--font-plus-jakarta), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs--line-height: 1.45;
+  --text-sm--line-height: 1.5;
+  --text-base--line-height: 1.55;
 }
 
 /* Base layer overrides */
@@ -137,9 +141,14 @@ html {
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font-size: 0.9375rem;
+    line-height: 1.55;
     letter-spacing: -0.01em;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted-foreground);
+    opacity: 0.85;
   }
   select option {
     background-color: var(--background);

@@ -218,7 +218,7 @@ export function BecomeCollectorButton({
             <div className="my-4 rounded-md border border-border bg-muted/30 p-3.5 text-xs space-y-1.5">
               <div className="font-semibold text-foreground line-clamp-1">{studyTitle}</div>
               {category && (
-                <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                <div className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
                   {category}
                 </div>
               )}

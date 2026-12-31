@@ -189,10 +189,10 @@ export default async function Home() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
                     <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white pointer-events-none">
-                      <span className="text-[11px] sm:text-[11px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-xs px-2.5 py-0.5 rounded shadow-2xs">
+                      <span className="text-xs sm:text-xs font-bold uppercase tracking-wider bg-black/70 backdrop-blur-xs px-2.5 py-0.5 rounded shadow-2xs">
                         {featuredStudy?.category || "Medical Research"}
                       </span>
-                      <span className="text-[11px] sm:text-[11px] font-medium bg-black/50 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
+                      <span className="text-xs sm:text-xs font-medium bg-black/50 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
                         Verified Health Science
                       </span>
                     </div>
@@ -202,7 +202,7 @@ export default async function Home() {
                     <div className="space-y-4">
                       <div className="rounded-md border border-border bg-muted/40 p-4 sm:p-5">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                             {featuredStudy.category || "Public Health"}
                           </span>
                           <span className="text-xs font-semibold text-foreground">
@@ -223,7 +223,7 @@ export default async function Home() {
                           <p className="text-xl font-bold text-foreground">
                             {featuredStudy._count.responses}
                           </p>
-                          <p className="text-[11px] text-muted-foreground uppercase tracking-wider mt-0.5">
+                          <p className="text-xs text-muted-foreground uppercase tracking-wider mt-0.5">
                             Responses
                           </p>
                         </div>
@@ -231,7 +231,7 @@ export default async function Home() {
                           <p className="text-xl font-bold text-foreground">
                             {featuredStudy._count.questions}
                           </p>
-                          <p className="text-[11px] text-muted-foreground uppercase tracking-wider mt-0.5">
+                          <p className="text-xs text-muted-foreground uppercase tracking-wider mt-0.5">
                             Questions
                           </p>
                         </div>
@@ -239,7 +239,7 @@ export default async function Home() {
                           <p className="text-xl font-bold text-foreground">
                             ~{featuredStudy.estimatedMinutes || 5} min
                           </p>
-                          <p className="text-[11px] text-muted-foreground uppercase tracking-wider mt-0.5">
+                          <p className="text-xs text-muted-foreground uppercase tracking-wider mt-0.5">
                             Est. Time
                           </p>
                         </div>
@@ -384,7 +384,7 @@ export default async function Home() {
                   <AnimatedNumber value={stats.totalResponses} />
                 </p>
                 <p className="mt-1 text-xs font-semibold text-foreground">Responses Submitted</p>
-                <p className="text-[11px] text-muted-foreground">Across all health questionnaires</p>
+                <p className="text-xs text-muted-foreground">Across all health questionnaires</p>
               </div>
 
               <div>
@@ -392,7 +392,7 @@ export default async function Home() {
                   <AnimatedNumber value={stats.totalUsers} />
                 </p>
                 <p className="mt-1 text-xs font-semibold text-foreground">Members</p>
-                <p className="text-[11px] text-muted-foreground">Researchers &amp; participants</p>
+                <p className="text-xs text-muted-foreground">Researchers &amp; participants</p>
               </div>
 
               <div>
@@ -400,7 +400,7 @@ export default async function Home() {
                   <AnimatedNumber value={HEALTH_CATEGORIES.length} />
                 </p>
                 <p className="mt-1 text-xs font-semibold text-foreground">Health Disciplines</p>
-                <p className="text-[11px] text-muted-foreground">From epidemiology to clinical care</p>
+                <p className="text-xs text-muted-foreground">From epidemiology to clinical care</p>
               </div>
             </div>
           </FadeIn>
@@ -501,10 +501,10 @@ export default async function Home() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-black/70 backdrop-blur-xs px-2.5 py-1 rounded-sm shadow-2xs">
+                        <span className="text-xs font-bold uppercase tracking-wider text-white bg-black/70 backdrop-blur-xs px-2.5 py-1 rounded-sm shadow-2xs">
                           Online Participants
                         </span>
-                        <span className="text-[11px] font-medium text-white/90 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
+                        <span className="text-xs font-medium text-white/90 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
                           Self-Administered
                         </span>
                       </div>
@@ -514,7 +514,7 @@ export default async function Home() {
                       <div className="p-2.5 rounded-sm bg-muted text-muted-foreground">
                         <Coins className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-1 rounded-sm">
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-1 rounded-sm">
                         Online Participants
                       </span>
                     </div>
@@ -561,10 +561,10 @@ export default async function Home() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-white bg-black/70 backdrop-blur-xs px-2.5 py-1 rounded-sm shadow-2xs">
+                        <span className="text-xs font-bold uppercase tracking-wider text-white bg-black/70 backdrop-blur-xs px-2.5 py-1 rounded-sm shadow-2xs">
                           Field Enumerators
                         </span>
-                        <span className="text-[11px] font-medium text-white/90 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
+                        <span className="text-xs font-medium text-white/90 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
                           In-Person &bull; Community Field
                         </span>
                       </div>
@@ -574,7 +574,7 @@ export default async function Home() {
                       <div className="p-2.5 rounded-sm bg-muted text-muted-foreground">
                         <MapPin className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-1 rounded-sm">
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-1 rounded-sm">
                         Field Enumerators &bull; Paid in ETB
                       </span>
                     </div>

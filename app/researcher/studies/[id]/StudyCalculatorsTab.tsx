@@ -304,7 +304,7 @@ export function StudyCalculatorsTab({
                     onChange={(e) => setP(Number(e.target.value))}
                     className="w-full accent-emerald-600"
                   />
-                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     Use 50% ($P=0.50$) if unknown for maximum conservative sample size.
                   </p>
                 </div>
@@ -324,7 +324,7 @@ export function StudyCalculatorsTab({
                     onChange={(e) => setMargin(Number(e.target.value))}
                     className="w-full accent-emerald-600"
                   />
-                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     Standard convention in health research is 5% ($d=0.05$).
                   </p>
                 </div>
@@ -383,7 +383,7 @@ export function StudyCalculatorsTab({
 
               {/* Formula & Methodological Transparency */}
               <div className="rounded-md border border-border bg-muted/30 p-3.5 text-xs space-y-1.5 font-mono">
-                <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-bold">
+                <p className="text-xs uppercase tracking-wider text-muted-foreground font-bold">
                   Calculated Formula:
                 </p>
                 <p className="text-foreground">
@@ -402,7 +402,7 @@ export function StudyCalculatorsTab({
           <div className="space-y-4">
             <Card className="border-2 border-emerald-600/40 bg-gradient-to-br from-emerald-500/10 via-card to-background">
               <CardHeader className="pb-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
                   Recommended Study Sample Size
                 </span>
                 <CardTitle className="text-4xl font-extrabold text-foreground mt-1">
@@ -523,7 +523,7 @@ export function StudyCalculatorsTab({
                   <div className="rounded-md border border-border">
                     <div className="border-b border-border px-4 py-3">
                       <p className="text-sm font-bold text-foreground">Frequency distribution</p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         {categoricalDataset.length} selected values from {scopedResponses.length} scoped responses
                       </p>
                     </div>
@@ -553,7 +553,7 @@ export function StudyCalculatorsTab({
                     <p className="text-2xl font-bold font-mono text-foreground mt-1">
                       {typeof statsResults.mean === "number" ? statsResults.mean.toFixed(2) : "N/A"}
                     </p>
-                    <p className="text-[11px] text-muted-foreground mt-1">Arithmetic average of {statsResults.n} observations</p>
+                    <p className="text-xs text-muted-foreground mt-1">Arithmetic average of {statsResults.n} observations</p>
                   </div>
 
                   {/* Median */}
@@ -564,7 +564,7 @@ export function StudyCalculatorsTab({
                     <p className="text-2xl font-bold font-mono text-foreground mt-1">
                       {typeof statsResults.median === "number" ? statsResults.median.toFixed(2) : "N/A"}
                     </p>
-                    <p className="text-[11px] text-muted-foreground mt-1">Robust to extreme outliers</p>
+                    <p className="text-xs text-muted-foreground mt-1">Robust to extreme outliers</p>
                   </div>
 
                   {/* Standard Deviation */}
@@ -575,7 +575,7 @@ export function StudyCalculatorsTab({
                     <p className="text-2xl font-bold font-mono text-emerald-600 font-bold mt-1">
                       {typeof statsResults.sd === "number" ? statsResults.sd.toFixed(2) : "N/A"}
                     </p>
-                    <p className="text-[11px] text-muted-foreground mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       Variance: {typeof statsResults.variance === "number" ? statsResults.variance.toFixed(2) : "N/A"}
                     </p>
                   </div>
@@ -588,7 +588,7 @@ export function StudyCalculatorsTab({
                     <p className="text-xl font-bold font-mono text-foreground mt-1">
                       IQR: {typeof statsResults.iqr === "number" ? statsResults.iqr.toFixed(2) : "N/A"}
                     </p>
-                    <p className="text-[11px] text-muted-foreground mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       Total Range: {statsResults.range}
                     </p>
                   </div>

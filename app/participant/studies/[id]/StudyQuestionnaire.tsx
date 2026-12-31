@@ -813,7 +813,7 @@ export default function StudyQuestionnaire({
             variant="ghost"
             size="sm"
             onClick={() => setDraftRestored(false)}
-            className="text-[11px] h-6 text-muted-foreground hover:text-foreground"
+            className="text-xs h-6 text-muted-foreground hover:text-foreground"
           >
             Dismiss
           </Button>
@@ -860,7 +860,7 @@ export default function StudyQuestionnaire({
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 {isOffline ? (
                   <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400 font-medium">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
@@ -979,7 +979,7 @@ export default function StudyQuestionnaire({
                 Submission Successful
               </h3>
               <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-400">{success}</p>
-              <p className="mt-2 text-[11px] text-emerald-600 dark:text-emerald-500">
+              <p className="mt-2 text-xs text-emerald-600 dark:text-emerald-500">
                 Redirecting to dashboard...
               </p>
             </div>

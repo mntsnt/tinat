@@ -37,7 +37,7 @@ export function AcademyCertificateCard({
             <Award className="h-6 w-6" />
           </div>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
               {isPath ? "Tinat Academy · Learning Path Certificate" : "Tinat Academy · Module Certificate"}
             </p>
             <h3 className="text-lg font-bold text-foreground">{certificate.title}</h3>
@@ -58,17 +58,17 @@ export function AcademyCertificateCard({
 
       <div className="mt-4 grid gap-4 sm:grid-cols-3 text-sm">
         <div>
-          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Awarded to</p>
+          <p className="text-xs uppercase tracking-wider text-muted-foreground">Awarded to</p>
           <p className="mt-0.5 font-semibold text-foreground">{certificate.learnerName}</p>
         </div>
         <div>
-          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Assessment score</p>
+          <p className="text-xs uppercase tracking-wider text-muted-foreground">Assessment score</p>
           <p className="mt-0.5 font-semibold text-emerald-700 dark:text-emerald-400">
             {certificate.averageScore}%
           </p>
         </div>
         <div>
-          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Issued on</p>
+          <p className="text-xs uppercase tracking-wider text-muted-foreground">Issued on</p>
           <p className="mt-0.5 font-medium text-foreground">{issuedLabel}</p>
         </div>
       </div>
@@ -77,7 +77,7 @@ export function AcademyCertificateCard({
         <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
           Verification ID:
-          <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px]">
+          <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
             {certificate.verificationCode}
           </code>
         </span>

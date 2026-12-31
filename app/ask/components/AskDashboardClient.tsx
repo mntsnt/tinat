@@ -545,7 +545,7 @@ export function AskDashboardClient({
                   maxLength={30}
                 />
               </div>
-              <p className="text-[11px] text-muted-foreground mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Letters, numbers, underscores, and hyphens (3-30 chars).
               </p>
             </div>
@@ -635,7 +635,7 @@ export function AskDashboardClient({
                   {profile.displayName || profile.username}
                 </h1>
                 <span
-                  className={`text-[11px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider shrink-0 ${
+                  className={`text-xs font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider shrink-0 ${
                     profile.isEnabled
                       ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
                       : "bg-amber-500/10 text-amber-600 border border-amber-500/20"
@@ -698,7 +698,7 @@ export function AskDashboardClient({
         <div className="pt-3.5 border-t border-border/60 flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Ask Link Copy Pill */}
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0 flex-1">
-            <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider shrink-0">
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider shrink-0">
               Ask Link:
             </span>
             <div className="flex items-center justify-between gap-1.5 rounded-md border border-border/80 bg-muted/30 px-3 py-1.5 text-xs font-mono text-foreground min-w-0 w-full sm:w-auto sm:max-w-md flex-1 md:flex-initial">
@@ -716,7 +716,7 @@ export function AskDashboardClient({
               </button>
             </div>
             {copiedLink && (
-              <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 shrink-0 animate-in fade-in">
+              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 shrink-0 animate-in fade-in">
                 Copied!
               </span>
             )}
@@ -724,11 +724,11 @@ export function AskDashboardClient({
 
           {/* Social Share Pills + QR Code */}
           <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-            <span className="text-[11px] text-muted-foreground mr-1">Share:</span>
+            <span className="text-xs text-muted-foreground mr-1">Share:</span>
             <button
               type="button"
               onClick={() => setQrOpen(true)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 transition-colors shrink-0"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-300 transition-colors shrink-0"
             >
               <QrCode className="w-3 h-3" />
               QR Code
@@ -739,7 +739,7 @@ export function AskDashboardClient({
               )}&text=${encodeURIComponent("Ask me anything confidentially on Tinat Ask! 🤫")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 rounded-md border border-border bg-card hover:bg-muted text-[11px] font-medium text-foreground transition-colors shrink-0"
+              className="px-2.5 py-1 rounded-md border border-border bg-card hover:bg-muted text-xs font-medium text-foreground transition-colors shrink-0"
             >
               Telegram
             </a>
@@ -749,7 +749,7 @@ export function AskDashboardClient({
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 rounded-md border border-border bg-card hover:bg-muted text-[11px] font-medium text-foreground transition-colors shrink-0"
+              className="px-2.5 py-1 rounded-md border border-border bg-card hover:bg-muted text-xs font-medium text-foreground transition-colors shrink-0"
             >
               WhatsApp
             </a>
@@ -759,7 +759,7 @@ export function AskDashboardClient({
               )}&url=${encodeURIComponent(askUrl)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 rounded-md border border-border bg-card hover:bg-muted text-[11px] font-medium text-foreground transition-colors shrink-0"
+              className="px-2.5 py-1 rounded-md border border-border bg-card hover:bg-muted text-xs font-medium text-foreground transition-colors shrink-0"
             >
               X / Twitter
             </a>
@@ -811,11 +811,11 @@ export function AskDashboardClient({
                     <span className="block break-words text-sm font-semibold">{sess.title}</span>
                     <span className="mt-1 flex flex-wrap gap-1.5">
                       {sess.isDefault && (
-                        <span className="rounded-sm bg-emerald-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                        <span className="rounded-sm bg-emerald-600 px-1.5 py-0.5 text-xs font-bold text-white">
                           Live on public link
                         </span>
                       )}
-                      <span className={`rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${
+                      <span className={`rounded-sm px-1.5 py-0.5 text-xs font-medium ${
                         sess.isActive
                           ? "bg-muted text-muted-foreground"
                           : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
@@ -908,7 +908,7 @@ export function AskDashboardClient({
       {/* 2. Compact 4-Metric Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
-          <span className="block text-[11px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
+          <span className="block text-xs sm:text-xs font-medium text-muted-foreground uppercase tracking-wider truncate">
             Inbox (Unanswered)
           </span>
           <div className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
@@ -917,7 +917,7 @@ export function AskDashboardClient({
         </div>
 
         <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
-          <span className="block text-[11px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
+          <span className="block text-xs sm:text-xs font-medium text-muted-foreground uppercase tracking-wider truncate">
             Answered
           </span>
           <div className="text-xl sm:text-2xl font-bold text-foreground mt-1">
@@ -926,7 +926,7 @@ export function AskDashboardClient({
         </div>
 
         <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
-          <span className="block text-[11px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
+          <span className="block text-xs sm:text-xs font-medium text-muted-foreground uppercase tracking-wider truncate">
             Public Showcased
           </span>
           <div className="text-xl sm:text-2xl font-bold text-foreground mt-1">
@@ -935,7 +935,7 @@ export function AskDashboardClient({
         </div>
 
         <div className="rounded-md border border-border/80 bg-card p-3 sm:p-4 shadow-2xs min-w-0">
-          <span className="block text-[11px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">
+          <span className="block text-xs sm:text-xs font-medium text-muted-foreground uppercase tracking-wider truncate">
             Total Received
           </span>
           <div className="text-xl sm:text-2xl font-bold text-muted-foreground mt-1">
@@ -960,7 +960,7 @@ export function AskDashboardClient({
               <Inbox className="w-3.5 h-3.5" />
               <span>Inbox</span>
               {stats.unanswered > 0 && (
-                <span className="px-1.5 py-0.5 rounded-sm bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
+                <span className="px-1.5 py-0.5 rounded-sm bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                   {stats.unanswered}
                 </span>
               )}
@@ -977,7 +977,7 @@ export function AskDashboardClient({
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Answered</span>
               {stats.answered > 0 && (
-                <span className="px-1.5 py-0.5 rounded-sm bg-muted text-muted-foreground text-[11px] font-bold">
+                <span className="px-1.5 py-0.5 rounded-sm bg-muted text-muted-foreground text-xs font-bold">
                   {stats.answered}
                 </span>
               )}
@@ -1045,7 +1045,7 @@ export function AskDashboardClient({
                   className="rounded-md border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-3 transition-colors hover:border-emerald-500/30"
                 >
                   {/* Question Header */}
-                  <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span className="flex items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400">
                       <MessageCircleQuestion className="w-3 h-3" />
                       Private Question
@@ -1061,7 +1061,7 @@ export function AskDashboardClient({
                   {/* Display Existing Answer (if answered & not editing) */}
                   {q.answerText && !isAnswering && (
                     <div className="pl-3.5 border-l-2 border-emerald-500/80 space-y-1 my-2">
-                      <span className="text-[11px] font-semibold text-muted-foreground">
+                      <span className="text-xs font-semibold text-muted-foreground">
                         Your Answer:
                       </span>
                       <p className="text-xs sm:text-sm text-foreground whitespace-pre-wrap leading-relaxed">
@@ -1083,7 +1083,7 @@ export function AskDashboardClient({
                         autoFocus
                       />
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {answerDraft.length} / 1000 characters
                         </span>
 
@@ -1273,7 +1273,7 @@ export function AskDashboardClient({
               <div className="flex items-center justify-between p-3 rounded-md border border-border/80 bg-muted/20">
                 <div>
                   <p className="text-xs font-semibold text-foreground">Public Answers</p>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Display showcased answers on your public link.
                   </p>
                 </div>
@@ -1368,7 +1368,7 @@ export function AskDashboardClient({
               <label className="flex items-center justify-between p-3 rounded-md border border-border/80 bg-muted/20 cursor-pointer">
                 <div>
                   <p className="text-xs font-semibold text-foreground">Set as Live Public Session</p>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Visitors opening /ask/{profile.username} will land on this session.
                   </p>
                 </div>

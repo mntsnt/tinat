@@ -681,7 +681,7 @@ export function QuestionChartCard({
       <CardHeader className="pb-2.5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1">
+            <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
               <span className="font-mono font-semibold">Q{figureIndex}</span>
               <span>&middot;</span>
               <span>n = {totalAnswers}</span>
@@ -724,7 +724,7 @@ export function QuestionChartCard({
               type="button"
               onClick={() => setMetricMode((m) => (m === "count" ? "percent" : "count"))}
               title="Toggle Count / Percentage"
-              className="px-1.5 py-1 rounded-sm text-[11px] font-mono font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="px-1.5 py-1 rounded-sm text-xs font-mono font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
             >
               {metricMode === "count" ? "#" : "%"}
             </button>
@@ -802,7 +802,7 @@ export function QuestionChartCard({
                 >
                   <div className="flex items-baseline justify-between gap-2 text-xs mb-1">
                     <span className="font-medium text-foreground truncate">{item.label}</span>
-                    <span className="font-mono text-[11px] shrink-0 text-muted-foreground">
+                    <span className="font-mono text-xs shrink-0 text-muted-foreground">
                       <span className="font-semibold text-foreground">
                         {metricMode === "count" ? item.count : `${item.percent}%`}
                       </span>{" "}
@@ -853,7 +853,7 @@ export function QuestionChartCard({
                 <span className="text-xl font-bold tracking-tight text-foreground">
                   {totalAnswers}
                 </span>
-                <span className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                <span className="text-xs uppercase tracking-wider text-muted-foreground">
                   N
                 </span>
               </div>
@@ -880,7 +880,7 @@ export function QuestionChartCard({
                       />
                       <span className="truncate text-foreground">{item.label}</span>
                     </span>
-                    <span className="font-mono text-[11px] shrink-0 text-muted-foreground">
+                    <span className="font-mono text-xs shrink-0 text-muted-foreground">
                       {item.count} ({item.percent}%)
                     </span>
                   </button>

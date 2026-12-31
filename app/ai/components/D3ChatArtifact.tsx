@@ -177,7 +177,7 @@ export function D3ChatArtifact({
           </span>
           <div className="min-w-0">
             <h3 className="truncate text-sm font-semibold text-foreground">{title}</h3>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Instant D3 figure · {parsed.template.replace(/_/g, " ")}
             </p>
           </div>
@@ -188,7 +188,7 @@ export function D3ChatArtifact({
             aria-label="Figure color palette"
             value={paletteId}
             onChange={(e) => setPaletteId(e.target.value as D3PaletteId)}
-            className="h-7 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-foreground outline-none"
+            className="h-7 rounded-sm border border-border bg-background px-2 text-xs font-medium text-foreground outline-none"
           >
             {(Object.keys(D3_PALETTES) as D3PaletteId[]).map((id) => (
               <option key={id} value={id}>
@@ -201,7 +201,7 @@ export function D3ChatArtifact({
             type="button"
             disabled={downloading !== null}
             onClick={() => void handleExport("svg")}
-            className="inline-flex h-7 items-center gap-1 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-60"
+            className="inline-flex h-7 items-center gap-1 rounded-sm border border-border bg-background px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-60"
           >
             <Download className="h-3 w-3" />
             SVG
@@ -211,7 +211,7 @@ export function D3ChatArtifact({
             type="button"
             disabled={downloading !== null}
             onClick={() => void handleExport("png")}
-            className="inline-flex h-7 items-center gap-1 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-60"
+            className="inline-flex h-7 items-center gap-1 rounded-sm border border-border bg-background px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-60"
           >
             <Download className="h-3 w-3" />
             PNG
@@ -220,7 +220,7 @@ export function D3ChatArtifact({
           <button
             type="button"
             onClick={handleOpenInGraphBuilder}
-            className="inline-flex h-7 items-center gap-1 rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 text-[11px] font-medium text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:text-emerald-300"
+            className="inline-flex h-7 items-center gap-1 rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:text-emerald-300"
           >
             <ExternalLink className="h-3 w-3" />
             Graph Builder

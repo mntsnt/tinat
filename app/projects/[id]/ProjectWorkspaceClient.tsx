@@ -1307,7 +1307,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
         >
           {/* Sidebar Top: Workspace Views Label */}
           <div className="mx-3 flex items-center justify-between px-1 py-3.5 border-b border-border/60">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Workspace Views
             </span>
             <button
@@ -1363,7 +1363,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   </div>
                   {tab.count !== null && (
                     <span
-                      className={`rounded-sm px-1.5 py-0.5 text-[11px] font-bold ${
+                      className={`rounded-sm px-1.5 py-0.5 text-xs font-bold ${
                         isActive
                           ? "bg-primary/10 text-primary"
                           : "bg-muted text-muted-foreground"
@@ -1378,7 +1378,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
           </nav>
 
           {/* Sidebar Footer: Compliance standard indicator */}
-          <div className="p-3 border-t border-border/60 text-[11px] text-muted-foreground flex items-center gap-2 bg-muted/20">
+          <div className="p-3 border-t border-border/60 text-xs text-muted-foreground flex items-center gap-2 bg-muted/20">
             <ShieldCheck className="h-4 w-4 text-emerald-500 shrink-0" />
             <span className="truncate">IRB & Ethics Compliant</span>
           </div>
@@ -1420,7 +1420,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   <span>{tab.label}</span>
                   {tab.count !== undefined && tab.count > 0 && (
                     <span
-                      className={`rounded-sm px-1.5 py-0.5 text-[11px] font-bold ${
+                      className={`rounded-sm px-1.5 py-0.5 text-xs font-bold ${
                         isActive ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
                       }`}
                     >
@@ -1438,18 +1438,18 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     {/* Study Design Badge */}
-                    <span className="rounded-md border border-border/80 bg-muted/60 px-2 py-0.5 text-[11px] font-semibold text-foreground uppercase tracking-wider">
+                    <span className="rounded-md border border-border/80 bg-muted/60 px-2 py-0.5 text-xs font-semibold text-foreground uppercase tracking-wider">
                       {project.studyDesign || "Research project"}
                     </span>
 
                     {/* Visibility Badge */}
                     {project.visibility === "PUBLIC" ? (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-muted/40 px-2 py-0.5 text-xs font-medium text-muted-foreground">
                         <Globe2 className="h-3 w-3" />
                         Public project
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-muted/40 px-2 py-0.5 text-xs font-medium text-muted-foreground">
                         <Lock className="h-3 w-3" />
                         Private project
                       </span>
@@ -1510,7 +1510,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
           ) : (
             <div className="shrink-0 border-b border-border/60 bg-card/60 backdrop-blur-xs px-4 py-2 sm:px-6 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="rounded-md border border-border/80 bg-muted/60 px-2 py-0.5 text-[11px] font-semibold text-foreground uppercase tracking-wider shrink-0">
+                <span className="rounded-md border border-border/80 bg-muted/60 px-2 py-0.5 text-xs font-semibold text-foreground uppercase tracking-wider shrink-0">
                   {project.studyDesign || project.category || "Research project"}
                 </span>
                 <span className="text-sm font-semibold text-foreground truncate">
@@ -1575,7 +1575,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
               {/* Research Protocol Card */}
               <div className="p-4 rounded-md border border-border bg-card">
-                <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                   Hypothesis / Research Question
                 </span>
                 <p className="mt-2 text-xs text-foreground line-clamp-3 leading-relaxed">
@@ -1601,7 +1601,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 <p className="text-xs text-muted-foreground mt-1">
                   {project.ethicsCommittee ? `Committee: ${project.ethicsCommittee}` : "No review board registered."}
                 </p>
-                <div className="mt-4 pt-3 border-t border-border text-[11px] text-muted-foreground flex items-center gap-1">
+                <div className="mt-4 pt-3 border-t border-border text-xs text-muted-foreground flex items-center gap-1">
                   <Lock className="w-3.5 h-3.5 text-emerald-500" />
                   <span>Participant health data access segregated</span>
                 </div>
@@ -1648,7 +1648,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             {m.title}
                           </span>
                           {m.phase && (
-                            <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                            <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                               {m.phase.replace(/_/g, " ")}
                             </span>
                           )}
@@ -1656,7 +1656,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       </div>
 
                       {m.deadline && (
-                        <span className="text-[11px] text-muted-foreground font-medium">
+                        <span className="text-xs text-muted-foreground font-medium">
                           {new Date(m.deadline).toLocaleDateString()}
                         </span>
                       )}
@@ -1681,7 +1681,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         <p className="text-foreground font-medium leading-snug">
                           {act.description}
                         </p>
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {new Date(act.createdAt).toLocaleDateString()} {new Date(act.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
@@ -1774,7 +1774,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           <span className="font-semibold text-xs text-foreground">
                             {col.label}
                           </span>
-                          <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-sm bg-muted text-muted-foreground">
+                          <span className="text-xs font-bold px-1.5 py-0.5 rounded-sm bg-muted text-muted-foreground">
                             {tasksInCol.length}
                           </span>
                         </div>
@@ -1813,7 +1813,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           >
                             <div className="flex items-center justify-between gap-1 mb-1.5">
                               <span
-                                className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${
+                                className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                                   task.priority === "URGENT"
                                     ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
                                     : task.priority === "HIGH"
@@ -1823,7 +1823,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                               >
                                 {task.priority}
                               </span>
-                              <span className="text-[11px] text-muted-foreground font-medium">{task.phase}</span>
+                              <span className="text-xs text-muted-foreground font-medium">{task.phase}</span>
                             </div>
 
                             <h4 className="font-semibold text-foreground leading-snug">
@@ -1831,19 +1831,19 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             </h4>
 
                             {task.description && (
-                              <p className="text-[11px] text-muted-foreground mt-1 line-clamp-2">
+                              <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
                                 {task.description}
                               </p>
                             )}
 
                             {/* Footer */}
-                            <div className="mt-3 pt-2.5 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
+                            <div className="mt-3 pt-2.5 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
                               <span>{task.assignee?.name || "Unassigned"}</span>
                               {canEditTasks && (
                                 <select
                                   value={task.status}
                                   onChange={(e) => handleTaskStatusChange(task.id, e.target.value)}
-                                  className="text-[11px] rounded border border-border bg-muted/40 p-0.5"
+                                  className="text-xs rounded border border-border bg-muted/40 p-0.5"
                                 >
                                   <option value="TODO">To Do</option>
                                   <option value="IN_PROGRESS">Progress</option>
@@ -1914,7 +1914,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           >
                             {task.title}
                           </h4>
-                          <div className="flex items-center gap-2 text-[11px] text-muted-foreground mt-0.5">
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
                             <span>Phase: {task.phase}</span>
                             <span>•</span>
                             <span>Priority: {task.priority}</span>
@@ -1929,11 +1929,11 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="text-[11px] font-medium text-muted-foreground">
+                        <span className="text-xs font-medium text-muted-foreground">
                           {task.assignee?.name || "Unassigned"}
                         </span>
                         <span
-                          className={`text-[11px] font-bold px-2 py-0.5 rounded-sm ${
+                          className={`text-xs font-bold px-2 py-0.5 rounded-sm ${
                             task.status === "COMPLETED"
                               ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
                               : "bg-muted text-muted-foreground"
@@ -2016,7 +2016,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         <h4 className="font-semibold text-foreground text-sm">
                           {member.user.name}
                         </h4>
-                        <span className="text-[11px] text-muted-foreground">{member.user.email}</span>
+                        <span className="text-xs text-muted-foreground">{member.user.email}</span>
                       </div>
                     </div>
 
@@ -2031,12 +2031,12 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       <div className="flex items-center justify-between">
                         <span className="text-muted-foreground">Data clearance:</span>
                         {canAccessHealth ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600">
                             <ShieldCheck className="w-3 h-3" />
                             Cleared
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground">
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-muted-foreground">
                             <Lock className="w-3 h-3" />
                             Restricted
                           </span>
@@ -2120,16 +2120,16 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             <span className="font-semibold text-foreground">
                               {file.name}
                             </span>
-                            <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
+                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
                               v{file.version}
                             </span>
                             {file.isSensitiveHealthData && (
-                              <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 flex items-center gap-1">
+                              <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 flex items-center gap-1">
                                 <Lock className="w-2.5 h-2.5" /> Sensitive PHI
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] text-muted-foreground">
+                          <span className="text-xs text-muted-foreground">
                             Uploaded by {file.uploader?.name || "Team Member"} · {file.folder}
                           </span>
                         </div>
@@ -2146,7 +2146,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                             Download
                           </button>
                         ) : (
-                          <span className="text-[11px] font-semibold text-rose-500 flex items-center gap-1">
+                          <span className="text-xs font-semibold text-rose-500 flex items-center gap-1">
                             <Lock className="w-3 h-3" /> Access Restricted
                           </span>
                         )}
@@ -2702,7 +2702,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                       <span className="font-bold text-sm text-foreground">
                         {ls.study.title}
                       </span>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-sm bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-sm bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
                         {ls.study.status}
                       </span>
                     </div>
@@ -2717,17 +2717,17 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                         <div className="text-base font-bold text-primary dark:text-primary">
                           {ls.study._count?.responses || 0}
                         </div>
-                        <span className="text-[11px] text-muted-foreground">Participant Responses</span>
+                        <span className="text-xs text-muted-foreground">Participant Responses</span>
                       </div>
                       <div>
                         <div className="text-base font-bold text-foreground">
                           {ls.study._count?.questions || 0}
                         </div>
-                        <span className="text-[11px] text-muted-foreground">Instrument Questions</span>
+                        <span className="text-xs text-muted-foreground">Instrument Questions</span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-border text-[11px] text-muted-foreground">
+                    <div className="flex items-center justify-between pt-2 border-t border-border text-xs text-muted-foreground">
                       <span>Linked by {ls.linkedBy?.name}</span>
                       <Link
                         href={`/researcher/studies`}
@@ -2838,7 +2838,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
 
               {/* Quick Action Suggestion Chips */}
               <div className="shrink-0 flex items-center gap-2 overflow-x-auto border-b border-border/60 bg-muted/10 px-4 py-2 sm:px-6">
-                <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider shrink-0 mr-1">
+                <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider shrink-0 mr-1">
                   Quick Tasks:
                 </span>
                 {PROJECT_AI_ACTIONS.map((act) => (
@@ -2876,7 +2876,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           className="rounded-md border border-border bg-card p-3.5 text-left transition hover:border-primary/40 hover:bg-muted/60 disabled:opacity-50"
                         >
                           <div className="text-xs font-semibold text-foreground">{act.label}</div>
-                          <div className="mt-0.5 text-[11px] text-muted-foreground">{act.desc}</div>
+                          <div className="mt-0.5 text-xs text-muted-foreground">{act.desc}</div>
                         </button>
                       ))}
                     </div>
@@ -2917,7 +2917,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                           <div className="flex items-start gap-3 text-xs leading-relaxed text-muted-foreground">
                             <div className="flex-1">
                               <p className="font-medium text-foreground">{errorText}</p>
-                              <p className="mt-1 text-[11px] text-muted-foreground">
+                              <p className="mt-1 text-xs text-muted-foreground">
                                 You can try asking a narrower question, or re-running the analysis with different project context.
                               </p>
                             </div>
@@ -3029,7 +3029,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                 {actionNotice.message}
                 {actionNotice.inviteLink && (
                   <span className="mt-2 flex items-center gap-2 rounded-md bg-muted p-2">
-                    <code className="min-w-0 flex-1 break-all font-mono text-[11px]">
+                    <code className="min-w-0 flex-1 break-all font-mono text-xs">
                       {typeof window === "undefined"
                         ? actionNotice.inviteLink
                         : `${window.location.origin}${actionNotice.inviteLink}`}
@@ -3596,7 +3596,7 @@ export function ProjectWorkspaceClient({ projectId, currentUserId }: ProjectWork
                   />
                   <span>Sensitive Health Data (PHI / Microdata)</span>
                 </label>
-                <p className="text-[11px] text-muted-foreground mt-1 ml-5">
+                <p className="text-xs text-muted-foreground mt-1 ml-5">
                   Restricts download access to verified team members with data clearance.
                 </p>
               </div>

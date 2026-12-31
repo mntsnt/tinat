@@ -631,7 +631,7 @@ export default function FormResponsesPage({
                         <td className="p-3 whitespace-nowrap">
                           <Badge
                             variant="secondary"
-                            className="text-[11px] font-normal"
+                            className="text-xs font-normal"
                           >
                             {resp.isGuest ? "Guest Link" : "Signed-in Link"}
                           </Badge>

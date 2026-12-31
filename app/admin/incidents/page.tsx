@@ -211,7 +211,7 @@ export default function AdminIncidentsPage() {
                   <tr key={inc.id} className="hover:bg-muted/20 transition-colors">
                     <td className="p-3 font-semibold text-foreground">{inc.type}</td>
                     <td className="p-3">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded border text-[11px] font-bold ${getSeverityBadge(inc.severity)}`}>
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded border text-xs font-bold ${getSeverityBadge(inc.severity)}`}>
                         {inc.severity}
                       </span>
                     </td>
@@ -228,7 +228,7 @@ export default function AdminIncidentsPage() {
                       {inc.notifiedParties || "Internal Only"}
                     </td>
                     <td className="p-3">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded border text-[11px] font-bold ${getStatusBadge(inc.status)}`}>
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded border text-xs font-bold ${getStatusBadge(inc.status)}`}>
                         {inc.status}
                       </span>
                     </td>

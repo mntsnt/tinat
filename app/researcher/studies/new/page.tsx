@@ -997,7 +997,7 @@ function CreateStudyForm() {
               <div className="rounded-md border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       Attached {attachedLiterature.source === "pubmed" ? "PubMed" : "ScholarXiv"} Literature
                     </span>
@@ -1135,7 +1135,7 @@ function CreateStudyForm() {
                         className="rounded-lg border border-border bg-card p-3 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-xs"
                       >
                         <div className="space-y-1 min-w-0 flex-1">
-                          <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground">
                             <span className="font-semibold text-emerald-600">
                               {paper.source === "clinicaltrials"
                                 ? "Clinical Trial · "
@@ -1149,11 +1149,11 @@ function CreateStudyForm() {
                           <h5 className="font-semibold text-foreground text-xs leading-snug line-clamp-2">
                             {paper.title}
                           </h5>
-                          <p className="text-[11px] text-muted-foreground line-clamp-1">
+                          <p className="text-xs text-muted-foreground line-clamp-1">
                             {Array.isArray(paper.authors) ? paper.authors.join(", ") : paper.authors}
                           </p>
                           {paper.abstract && (
-                            <p className="text-[11px] text-muted-foreground/80 line-clamp-2 pt-0.5">
+                            <p className="text-xs text-muted-foreground line-clamp-2 pt-0.5">
                               {paper.abstract}
                             </p>
                           )}
@@ -1259,7 +1259,7 @@ function CreateStudyForm() {
                   <label className="block text-sm font-medium text-foreground">
                     Platform-Determined Participant Reward
                   </label>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
                     <CheckCircle2 className="w-3 h-3" /> Auto-Standardized
                   </span>
                 </div>
@@ -1274,7 +1274,7 @@ function CreateStudyForm() {
                   </div>
                   <Coins className="w-7 h-7 text-emerald-600/40" />
                 </div>
-                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                <p className="text-xs text-muted-foreground leading-relaxed">
                   Tinat automatically issues these credits to participants when they submit valid responses at zero cost to you.
                 </p>
               </div>
@@ -1312,14 +1312,14 @@ function CreateStudyForm() {
                         <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                           <Calculator className="h-4 w-4" /> Integrated Sample Size Estimator
                         </span>
-                        <Badge variant="outline" className="text-[11px]">
+                        <Badge variant="outline" className="text-xs">
                           95% CI (Z=1.96)
                         </Badge>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                          <label className="block text-[11px] font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-1">
                             Expected Prevalence ($P$): {(helperP * 100).toFixed(0)}%
                           </label>
                           <input
@@ -1333,7 +1333,7 @@ function CreateStudyForm() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-1">
                             Margin of Error ($d$): {(helperMargin * 100).toFixed(1)}%
                           </label>
                           <input
@@ -1347,7 +1347,7 @@ function CreateStudyForm() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-semibold text-foreground mb-1">
+                          <label className="block text-xs font-semibold text-foreground mb-1">
                             Non-Response Buffer: {helperAttrition}%
                           </label>
                           <input
@@ -1444,7 +1444,7 @@ function CreateStudyForm() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Visible on the Tinat discovery feed. Any participant can search, discover, and answer this questionnaire.
                 </p>
-                <span className="mt-3 inline-flex items-center text-[11px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
+                <span className="mt-3 inline-flex items-center text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
                   Open Discovery
                 </span>
               </button>
@@ -1469,7 +1469,7 @@ function CreateStudyForm() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Hidden from public discovery. Only directly assigned participants or deployed field collectors can access and submit responses.
                 </p>
-                <span className="mt-3 inline-flex items-center text-[11px] font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">
+                <span className="mt-3 inline-flex items-center text-xs font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">
                   Restricted Cohort
                 </span>
               </button>
@@ -1482,7 +1482,7 @@ function CreateStudyForm() {
                   <Lock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-semibold text-foreground">Assign Participants to Private Study</h4>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       Enter usernames or email addresses of participants allowed to access this study. You can also assign more anytime after publishing.
                     </p>
                   </div>
@@ -1544,7 +1544,7 @@ function CreateStudyForm() {
               Field data collection
             </span>
             <span className="flex items-center gap-2">
-              <span className="rounded-sm bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
+              <span className="rounded-sm bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">
                 {fieldMode === "NONE" ? "Online only" : fieldMode === "FREE" ? "Volunteer" : "Paid"}
               </span>
               <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
@@ -1605,7 +1605,7 @@ function CreateStudyForm() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Volunteer or student enumerators collect data for free. Zero ETB budget and no bank deposit.
                 </p>
-                <span className="mt-2 inline-flex items-center text-[11px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
+                <span className="mt-2 inline-flex items-center text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
                   0 ETB Cost · Instant Activation
                 </span>
               </button>
@@ -1634,7 +1634,7 @@ function CreateStudyForm() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Configure approved enumerator compensation (ETB). Set fixed stipends or pay-per-response rates.
                 </p>
-                <span className="mt-2 inline-flex items-center text-[11px] font-bold text-blue-700 dark:text-blue-300 uppercase tracking-wider">
+                <span className="mt-2 inline-flex items-center text-xs font-bold text-blue-700 dark:text-blue-300 uppercase tracking-wider">
                   ETB Escrow Required
                 </span>
               </button>
@@ -1663,7 +1663,7 @@ function CreateStudyForm() {
                     value={collectorsNeeded}
                     onChange={(e) => setCollectorsNeeded(Math.max(1, Math.floor(Number(e.target.value) || 1)))}
                   />
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Number of volunteer positions open for direct assignment or application.
                   </p>
                 </div>
@@ -1976,7 +1976,7 @@ function CreateStudyForm() {
                         Variable operationalization <span className="font-normal">(optional — for codebook, recoding &amp; analysis)</span>
                       </span>
                       {hasVariableOperationalization(q.operationalization) && (
-                        <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                        <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                           {q.operationalization?.variableCode || "Configured"}
                         </span>
                       )}
@@ -1984,7 +1984,7 @@ function CreateStudyForm() {
                     <div className="mt-3 space-y-3 pt-2 border-t border-border/60">
                       <div className="grid gap-3 sm:grid-cols-3">
                         <div className="space-y-1">
-                          <label className="text-[11px] font-medium text-muted-foreground">Variable code</label>
+                          <label className="text-xs font-medium text-muted-foreground">Variable code</label>
                           <Input
                             value={q.operationalization?.variableCode || ""}
                             onChange={(e) =>
@@ -1999,7 +1999,7 @@ function CreateStudyForm() {
                           />
                         </div>
                         <div className="space-y-1">
-                          <label className="text-[11px] font-medium text-muted-foreground">Measurement scale</label>
+                          <label className="text-xs font-medium text-muted-foreground">Measurement scale</label>
                           <select
                             value={q.operationalization?.measurementLevel || ""}
                             onChange={(e) =>
@@ -2019,7 +2019,7 @@ function CreateStudyForm() {
                           </select>
                         </div>
                         <div className="space-y-1">
-                          <label className="text-[11px] font-medium text-muted-foreground">Unit (if numeric)</label>
+                          <label className="text-xs font-medium text-muted-foreground">Unit (if numeric)</label>
                           <Input
                             value={q.operationalization?.unit || ""}
                             onChange={(e) =>
@@ -2035,7 +2035,7 @@ function CreateStudyForm() {
                         </div>
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[11px] font-medium text-muted-foreground">
+                        <label className="text-xs font-medium text-muted-foreground">
                           Operational definition &amp; coding criteria
                         </label>
                         <textarea
@@ -2053,7 +2053,7 @@ function CreateStudyForm() {
                       </div>
                       {(q.type === "NUMBER" || q.type === "LINEAR_SCALE") && (
                         <div className="space-y-1">
-                          <label className="text-[11px] font-medium text-muted-foreground">
+                          <label className="text-xs font-medium text-muted-foreground">
                             Optional cutoff / category rule (auto-available in Analysis)
                           </label>
                           <Input

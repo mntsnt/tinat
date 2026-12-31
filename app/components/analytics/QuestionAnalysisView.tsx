@@ -314,19 +314,19 @@ export function QuestionAnalysisView({
             </Link>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
-                <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20 text-[11px]">
+                <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20 text-xs">
                   Q{currentIdx + 1} / {allQuestions.length}
                 </Badge>
-                <Badge variant="outline" className="font-mono text-[11px]">
+                <Badge variant="outline" className="font-mono text-xs">
                   {question.type.replace(/_/g, " ")}
                 </Badge>
                 {question.required && (
-                  <Badge variant="secondary" className="text-[11px]">
+                  <Badge variant="secondary" className="text-xs">
                     Required
                   </Badge>
                 )}
                 {opMeta && (
-                  <Badge variant="secondary" className="text-[11px]">
+                  <Badge variant="secondary" className="text-xs">
                     {formatOperationalizationSummary(opMeta)}
                   </Badge>
                 )}
@@ -413,7 +413,7 @@ export function QuestionAnalysisView({
         {/* Compact KPI Strip */}
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           <div className="rounded-md border border-border bg-background px-3 py-2">
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Valid Responses</span>
               <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                 {fmt(analysis.responseRatePct, 1)}%
@@ -429,14 +429,14 @@ export function QuestionAnalysisView({
           </div>
 
           <div className="rounded-md border border-border bg-background px-3 py-2">
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Missing / Skipped</span>
               <span>{fmt(analysis.missingRatePct, 1)}%</span>
             </div>
             <div className="text-base font-bold text-foreground mt-0.5">
               {analysis.missingCount}
               {analysis.preferNotCount > 0 && (
-                <span className="ml-1.5 text-[11px] font-normal text-muted-foreground">
+                <span className="ml-1.5 text-xs font-normal text-muted-foreground">
                   ({analysis.preferNotCount} refused)
                 </span>
               )}
@@ -444,7 +444,7 @@ export function QuestionAnalysisView({
           </div>
 
           <div className="rounded-md border border-border bg-background px-3 py-2 min-w-0">
-            <div className="text-[11px] text-muted-foreground truncate">
+            <div className="text-xs text-muted-foreground truncate">
               {analysis.numeric
                 ? "Mean ± SD"
                 : analysis.categorical
@@ -458,17 +458,17 @@ export function QuestionAnalysisView({
             <div className="text-base font-bold text-foreground truncate mt-0.5" title={primaryMetricValue}>
               {primaryMetricValue}
             </div>
-            <div className="text-[11px] text-muted-foreground truncate" title={primaryMetricSub}>
+            <div className="text-xs text-muted-foreground truncate" title={primaryMetricSub}>
               {primaryMetricSub}
             </div>
           </div>
 
           <div className="rounded-md border border-border bg-background px-3 py-2 min-w-0">
-            <div className="text-[11px] text-muted-foreground truncate">{secondaryMetricLabel}</div>
+            <div className="text-xs text-muted-foreground truncate">{secondaryMetricLabel}</div>
             <div className="text-base font-bold text-foreground truncate mt-0.5" title={secondaryMetricValue}>
               {secondaryMetricValue}
             </div>
-            <div className="text-[11px] text-muted-foreground truncate" title={secondaryMetricSub}>
+            <div className="text-xs text-muted-foreground truncate" title={secondaryMetricSub}>
               {secondaryMetricSub}
             </div>
           </div>
@@ -486,7 +486,7 @@ export function QuestionAnalysisView({
                   <BarChart3 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                   <div>
                     <CardTitle className="text-sm font-semibold">Interactive Question Graph</CardTitle>
-                    <CardDescription className="text-[11px]">
+                    <CardDescription className="text-xs">
                       D3.js visualization with SVG &amp; high-resolution PNG export
                     </CardDescription>
                   </div>
@@ -552,7 +552,7 @@ export function QuestionAnalysisView({
                   <div className="flex items-center gap-1.5">
                     <label
                       htmlFor="stratify-select"
-                      className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground shrink-0"
+                      className="flex items-center gap-1 text-xs font-medium text-muted-foreground shrink-0"
                     >
                       <Layers className="h-3.5 w-3.5" />
                       Stratify:
@@ -575,7 +575,7 @@ export function QuestionAnalysisView({
                 <div className="flex items-center gap-1.5">
                   <label
                     htmlFor="figure-title-input"
-                    className="text-[11px] font-medium text-muted-foreground shrink-0"
+                    className="text-xs font-medium text-muted-foreground shrink-0"
                   >
                     Title:
                   </label>
@@ -585,7 +585,7 @@ export function QuestionAnalysisView({
                     value={customTitle}
                     onChange={(e) => setCustomTitle(e.target.value)}
                     placeholder={question.text}
-                    className="h-7.5 w-full rounded-md border border-border bg-background px-2 text-xs text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="h-7.5 w-full rounded-md border border-border bg-background px-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
               </div>
@@ -641,7 +641,7 @@ export function QuestionAnalysisView({
                 {analysis.reviewBreakdown.length > 0 ? (
                   analysis.reviewBreakdown.map((rev) => (
                     <div key={rev.status} className="flex items-center justify-between text-xs">
-                      <Badge variant="outline" className="text-[11px]">
+                      <Badge variant="outline" className="text-xs">
                         {rev.status}
                       </Badge>
                       <span className="font-mono text-muted-foreground">
@@ -711,7 +711,7 @@ export function QuestionAnalysisView({
             {sourceKind === "study" && (
               <Link
                 href={`/researcher/studies/${parentId}?view=visualizations`}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline"
               >
                 <Sparkles className="h-3 w-3" />
                 <span className="hidden sm:inline">Full Studio</span>
@@ -732,7 +732,7 @@ export function QuestionAnalysisView({
                       {stratification.numericTest && (
                         <Badge
                           variant={stratification.numericTest.significant ? "default" : "secondary"}
-                          className="font-mono text-[11px]"
+                          className="font-mono text-xs"
                         >
                           {stratification.numericTest.statisticLabel} ={" "}
                           {fmt(stratification.numericTest.statistic)}, p ={" "}
@@ -742,7 +742,7 @@ export function QuestionAnalysisView({
                       {stratification.crosstab && stratification.crosstab.pValue !== null && (
                         <Badge
                           variant={stratification.crosstab.pValue < 0.05 ? "default" : "secondary"}
-                          className="font-mono text-[11px]"
+                          className="font-mono text-xs"
                         >
                           p = {formatPVal(stratification.crosstab.pValue)}
                           {stratification.crosstab.cramersV !== null
@@ -782,7 +782,7 @@ export function QuestionAnalysisView({
                             </table>
                           </div>
                           {stratification.numericTest && (
-                            <p className="text-[11px] text-muted-foreground leading-relaxed">
+                            <p className="text-xs text-muted-foreground leading-relaxed">
                               {stratification.numericTest.interpretation}
                             </p>
                           )}
@@ -823,7 +823,7 @@ export function QuestionAnalysisView({
                             </table>
                           </div>
                           {stratification.crosstab.lowExpectedWarning && (
-                            <div className="flex items-center gap-1.5 text-[11px] text-amber-700 dark:text-amber-300">
+                            <div className="flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-300">
                               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                               <span>Cell expected count &lt; 5; interpret cautiously.</span>
                             </div>
@@ -897,8 +897,8 @@ export function QuestionAnalysisView({
                             key={lbl}
                             className="rounded-sm border border-border bg-muted/30 px-1 py-1.5"
                           >
-                            <div className="text-[11px] text-muted-foreground">{lbl}</div>
-                            <div className="text-[11px] font-bold font-mono">{fmt(val, 1)}</div>
+                            <div className="text-xs text-muted-foreground">{lbl}</div>
+                            <div className="text-xs font-bold font-mono">{fmt(val, 1)}</div>
                           </div>
                         ))}
                       </div>
@@ -965,7 +965,7 @@ export function QuestionAnalysisView({
                                 <td className="py-2 px-2 text-right font-mono">
                                   {fmt(row.validPct, 1)}%
                                 </td>
-                                <td className="py-2 pl-2 text-right font-mono text-[11px] text-muted-foreground">
+                                <td className="py-2 pl-2 text-right font-mono text-xs text-muted-foreground">
                                   [{fmt(row.ci95LowPct, 1)}–{fmt(row.ci95HighPct, 1)}%]
                                 </td>
                               </tr>
@@ -1009,7 +1009,7 @@ export function QuestionAnalysisView({
                               <span className="truncate">
                                 {pair.a} <span className="text-muted-foreground">+</span> {pair.b}
                               </span>
-                              <Badge variant="secondary" className="font-mono text-[11px]">
+                              <Badge variant="secondary" className="font-mono text-xs">
                                 {pair.count}
                               </Badge>
                             </div>
@@ -1043,7 +1043,7 @@ export function QuestionAnalysisView({
                             {row.cells.map((c) => (
                               <td key={c.optionValue} className="py-2 px-1.5 text-right font-mono">
                                 {c.count}
-                                <span className="block text-[11px] text-muted-foreground">
+                                <span className="block text-xs text-muted-foreground">
                                   {fmt(c.rowPct, 0)}%
                                 </span>
                               </td>
@@ -1153,7 +1153,7 @@ export function QuestionAnalysisView({
                   <div className="divide-y divide-border rounded-md border border-border">
                     {filteredEntries.slice(0, pageLimit).map((entry) => (
                       <div key={entry.responseId} className="p-2.5 text-xs space-y-1 hover:bg-muted/20">
-                        <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                        <div className="flex items-center justify-between text-xs text-muted-foreground">
                           <span className="font-mono font-semibold text-foreground">
                             Resp {entry.respondentCode.replace("resp_", "").slice(0, 8).toUpperCase()}
                           </span>

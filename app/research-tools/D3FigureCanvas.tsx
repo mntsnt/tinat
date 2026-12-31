@@ -1224,7 +1224,7 @@ export function D3FigureCanvas({
       />
       {tooltip && (
         <div
-          className="pointer-events-none absolute z-20 rounded-md border border-slate-200 bg-slate-900/95 px-2.5 py-1.5 text-[11px] text-white shadow-md"
+          className="pointer-events-none absolute z-20 rounded-md border border-slate-200 bg-slate-900/95 px-2.5 py-1.5 text-xs text-white shadow-md"
           style={{
             left: Math.min(tooltip.x + 12, 480),
             top: Math.max(8, tooltip.y - 42),

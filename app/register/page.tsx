@@ -326,7 +326,7 @@ function RegisterContent() {
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="text-[11px] text-muted-foreground">Must be at least 8 characters.</p>
+              <p className="text-xs text-muted-foreground">Must be at least 8 characters.</p>
             </div>
 
             {/* Agreement Checkbox */}

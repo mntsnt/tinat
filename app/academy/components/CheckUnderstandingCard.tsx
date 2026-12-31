@@ -59,7 +59,7 @@ export function CheckUnderstandingCard({
                 btnClass
               )}
             >
-              <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold">
+              <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-xs font-bold">
                 {String.fromCharCode(65 + idx)}
               </span>
               <span className="flex-1">{option}</span>

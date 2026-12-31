@@ -172,7 +172,7 @@ export default async function ParticipantWalletPage() {
               <p className="text-xl font-bold text-foreground">
                 {formatCredits(balance)}
               </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Participation credits
               </p>
             </div>
@@ -185,7 +185,7 @@ export default async function ParticipantWalletPage() {
               <p className="text-xl font-bold text-foreground">
                 {formatCredits(totalEarnedCredits)}
               </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Total study rewards
               </p>
             </div>
@@ -198,7 +198,7 @@ export default async function ParticipantWalletPage() {
               <p className="text-xl font-bold text-foreground">
                 {completedLinks.length}
               </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Completed studies
               </p>
             </div>
@@ -216,7 +216,7 @@ export default async function ParticipantWalletPage() {
                     <p className="text-sm font-bold text-foreground">
                       Field Enumerator Accruals
                     </p>
-                    <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase bg-emerald-500/10 px-1.5 py-0.5 rounded">
                       Ethiopian Birr (ETB)
                     </span>
                   </div>
@@ -311,7 +311,7 @@ export default async function ParticipantWalletPage() {
                         <p className="text-xs font-semibold text-foreground truncate">
                           {tx.reason || (isPositive ? "Research Study Reward" : "Credit Adjustment")}
                         </p>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           {tx.createdAt.toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",

@@ -127,7 +127,7 @@ export function MermaidDiagram({ code }: MermaidDiagramProps) {
               <button
                 type="button"
                 onClick={handleDownloadSvg}
-                className="inline-flex h-6 items-center gap-1 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-foreground transition-colors hover:bg-muted"
+                className="inline-flex h-6 items-center gap-1 rounded-sm border border-border bg-background px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
               >
                 <Download className="h-3 w-3" />
                 SVG
@@ -135,7 +135,7 @@ export function MermaidDiagram({ code }: MermaidDiagramProps) {
               <button
                 type="button"
                 onClick={handleDownloadPng}
-                className="inline-flex h-6 items-center gap-1 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-foreground transition-colors hover:bg-muted"
+                className="inline-flex h-6 items-center gap-1 rounded-sm border border-border bg-background px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
               >
                 <Download className="h-3 w-3" />
                 PNG
@@ -145,7 +145,7 @@ export function MermaidDiagram({ code }: MermaidDiagramProps) {
           <button
             type="button"
             onClick={handleCopyCode}
-            className="inline-flex h-6 items-center gap-1 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="inline-flex h-6 items-center gap-1 rounded-sm border border-border bg-background px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             title="Copy Mermaid source"
           >
             {copied ? (
@@ -158,7 +158,7 @@ export function MermaidDiagram({ code }: MermaidDiagramProps) {
             <button
               type="button"
               onClick={() => setShowCode((prev) => !prev)}
-              className="inline-flex h-6 items-center gap-1 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex h-6 items-center gap-1 rounded-sm border border-border bg-background px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {showCode ? <Eye className="h-3 w-3" /> : <Code2 className="h-3 w-3" />}
               {showCode ? "View" : "Code"}

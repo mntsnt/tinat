@@ -855,7 +855,7 @@ export function AdminStudyAnnouncementDeck({
                 <div className="min-w-0 space-y-5 md:col-span-5">
                   {/* Format */}
                   <div className="space-y-2">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Format
                     </span>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -889,7 +889,7 @@ export function AdminStudyAnnouncementDeck({
 
                   {/* Layout */}
                   <div className="space-y-2">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Layout
                     </span>
                     <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-muted/30 p-1">
@@ -919,7 +919,7 @@ export function AdminStudyAnnouncementDeck({
 
                   {/* Palette */}
                   <div className="space-y-2">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Palette
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -996,10 +996,10 @@ export function AdminStudyAnnouncementDeck({
                     {telegramConfigured && (
                       <div className="space-y-2 rounded-xl border border-border/70 bg-muted/20 p-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                             Telegram ({channelName})
                           </span>
-                          <span className="text-[11px] text-muted-foreground">
+                          <span className="text-xs text-muted-foreground">
                             {caption.length}/1000
                           </span>
                         </div>
@@ -1033,7 +1033,7 @@ export function AdminStudyAnnouncementDeck({
                           </span>
                         </button>
                         {telegramError && (
-                          <p className="rounded-md border border-destructive/30 bg-destructive/10 px-2.5 py-1.5 text-[11px] text-destructive">
+                          <p className="rounded-md border border-destructive/30 bg-destructive/10 px-2.5 py-1.5 text-xs text-destructive">
                             {telegramError}
                           </p>
                         )}

@@ -184,7 +184,7 @@ function NumericDistributionChart({ values }: { values: number[] }) {
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
         <h4 className="text-xs font-semibold text-foreground">Numeric distribution</h4>
-        <div className="flex rounded-lg border border-border bg-muted/50 p-0.5 text-[11px]">
+        <div className="flex rounded-lg border border-border bg-muted/50 p-0.5 text-xs">
           {(["histogram", "box"] as const).map((type) => (
             <button
               key={type}
@@ -270,7 +270,7 @@ function NumericDistributionChart({ values }: { values: number[] }) {
           ))}
         </svg>
       )}
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         {chartType === "histogram"
           ? "Bars show the number of responses within each value range."
           : "Box shows the interquartile range; whiskers extend to the most extreme values within 1.5×IQR."}
@@ -328,7 +328,7 @@ function ResponseVolumeChart({ data }: { data: Array<{ date: string; count: numb
           <text x={left} y={height - 8} fontSize="10" fill="currentColor">{data[0].date}</text>
           <text x={width - right} y={height - 8} textAnchor="end" fontSize="10" fill="currentColor">{data[data.length - 1].date}</text>
         </svg>
-        <p className="text-[11px] text-muted-foreground">Daily response counts for the current cohort filter.</p>
+        <p className="text-xs text-muted-foreground">Daily response counts for the current cohort filter.</p>
       </CardContent>
     </Card>
   );
@@ -1212,7 +1212,7 @@ export function DataVisualizationStudio({
                 >
                   {(qualityAudit.missingRequiredIds.size > 0 || qualityAudit.flaggedIds.size > 0) && (
                     <>
-                      <p className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                      <p className="px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                         Cohort Quality
                       </p>
                       {qualityAudit.missingRequiredIds.size > 0 && (
@@ -1265,7 +1265,7 @@ export function DataVisualizationStudio({
                     </>
                   )}
 
-                  <p className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <p className="px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Export &amp; Summary
                   </p>
                   <button
@@ -1310,7 +1310,7 @@ export function DataVisualizationStudio({
                   )}
 
                   <div className="my-1 border-t border-border" />
-                  <p className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <p className="px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Tools &amp; Reference
                   </p>
                   <Link
@@ -1367,7 +1367,7 @@ export function DataVisualizationStudio({
           </div>
 
           {activeTab === "charts" && (
-            <div className="flex items-center gap-1 pb-1.5 text-[11px] font-medium">
+            <div className="flex items-center gap-1 pb-1.5 text-xs font-medium">
               <button
                 type="button"
                 onClick={() => setMetricDisplay("percent")}
@@ -1526,7 +1526,7 @@ export function DataVisualizationStudio({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs font-semibold text-foreground">Operationalize a Study Variable</p>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Define a derived measure for this analysis. These definitions are not saved to participant responses.
                 </p>
               </div>
@@ -1560,7 +1560,7 @@ export function DataVisualizationStudio({
             </div>
 
             <div className="max-w-sm">
-              <label className="text-[11px] font-medium block mb-1">New Variable Name</label>
+              <label className="text-xs font-medium block mb-1">New Variable Name</label>
               <input
                 type="text"
                 value={recodeName}
@@ -1574,7 +1574,7 @@ export function DataVisualizationStudio({
             {operationalizationMode === "recode" ? (
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="text-[11px] font-medium block mb-1">Source Question</label>
+                  <label className="text-xs font-medium block mb-1">Source Question</label>
                   <select
                     value={recodeSourceId}
                     onChange={(e) => {
@@ -1593,7 +1593,7 @@ export function DataVisualizationStudio({
 
                 {recodeSourceQ && (recodeSourceQ.type === "NUMBER" || recodeSourceQ.type === "LINEAR_SCALE") ? (
                   <div>
-                    <label className="text-[11px] font-medium block mb-1">
+                    <label className="text-xs font-medium block mb-1">
                       Bins / cutoffs (e.g. Insufficient: &lt;7, Adequate: &gt;=7)
                     </label>
                     <div className="flex gap-1.5">
@@ -1617,12 +1617,12 @@ export function DataVisualizationStudio({
                 ) : (
                   <div className="space-y-2">
                     <div>
-                      <label className="text-[11px] font-medium block mb-1">
+                      <label className="text-xs font-medium block mb-1">
                         Options Mapped to Target Category
                       </label>
                       <div className="max-h-24 overflow-y-auto rounded-md border border-border bg-card p-1.5 space-y-1">
                         {(recodeSourceQ ? getQuestionCategories(recodeSourceQ) : []).map((cat) => (
-                          <label key={cat} className="flex items-center gap-1.5 text-[11px] cursor-pointer">
+                          <label key={cat} className="flex items-center gap-1.5 text-xs cursor-pointer">
                             <input
                               type="checkbox"
                               checked={recodePositiveCats.includes(cat)}
@@ -1659,7 +1659,7 @@ export function DataVisualizationStudio({
               </div>
             ) : (
               <div className="space-y-3">
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Select 2–20 numeric or linear-scale items. A score is left missing unless every selected item is answered.
                 </p>
                 <div className="max-h-52 overflow-y-auto rounded-md border border-border bg-card p-2 space-y-1.5">
@@ -1670,7 +1670,7 @@ export function DataVisualizationStudio({
                       const selected = scoreQuestionIds.includes(question.id);
                       const reversed = reverseScoreQuestionIds.includes(question.id);
                       return (
-                        <div key={question.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                        <div key={question.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                           <label className="flex min-w-0 flex-1 items-center gap-1.5">
                             <input
                               type="checkbox"
@@ -1716,7 +1716,7 @@ export function DataVisualizationStudio({
                     <p className="text-muted-foreground">This study has no numeric or linear-scale questions.</p>
                   )}
                 </div>
-                <label className="flex items-center gap-2 text-[11px] font-medium">
+                <label className="flex items-center gap-2 text-xs font-medium">
                   Score calculation
                   <select
                     value={scoreMethod}
@@ -1733,7 +1733,7 @@ export function DataVisualizationStudio({
             <div className="flex items-center justify-between pt-1">
               <div className="flex flex-wrap gap-1.5">
                 {recodes.map((r) => (
-                  <Badge key={r.id} variant="secondary" className="gap-1 text-[11px]">
+                  <Badge key={r.id} variant="secondary" className="gap-1 text-xs">
                     {r.name}
                     <button
                       type="button"
@@ -1836,7 +1836,7 @@ export function DataVisualizationStudio({
                     <CardHeader className="pb-2.5">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1">
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
                             <span className="font-mono font-semibold">Q{idx + 1}</span>
                             <span>&middot;</span>
                             <span>n = {stats.totalAnswers}</span>
@@ -1853,7 +1853,7 @@ export function DataVisualizationStudio({
                     </CardHeader>
 
                     <CardContent className="pt-1 pb-4 space-y-2.5">
-                      <div className="flex justify-between text-[11px] text-muted-foreground">
+                      <div className="flex justify-between text-xs text-muted-foreground">
                         <span>{q.scaleMin || 1}: {stats.minLabel}</span>
                         <span>{q.scaleMax || 5}: {stats.maxLabel}</span>
                       </div>
@@ -1863,7 +1863,7 @@ export function DataVisualizationStudio({
                           <div key={item.score} className="space-y-1">
                             <div className="flex justify-between text-xs">
                               <span className="font-medium text-foreground">Score {item.score}</span>
-                              <span className="text-muted-foreground font-mono text-[11px]">
+                              <span className="text-muted-foreground font-mono text-xs">
                                 {metricDisplay === "percent" ? `${item.percent}% (${item.count})` : `${item.count} (${item.percent}%)`}
                               </span>
                             </div>
@@ -1889,7 +1889,7 @@ export function DataVisualizationStudio({
                   <Card key={q.id} className="border-border/80 bg-card shadow-none">
                     <CardHeader className="pb-2.5">
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1 flex-wrap">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1 flex-wrap">
                           <span className="font-mono font-semibold">Q{idx + 1}</span>
                           <span>&middot;</span>
                           <span>n = {stats.totalAnswers}</span>
@@ -1940,7 +1940,7 @@ export function DataVisualizationStudio({
                       return (
                         <Card key={v.id} className="border-border/80 bg-card shadow-none">
                           <CardHeader className="pb-2.5">
-                            <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1 flex-wrap">
+                            <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1 flex-wrap">
                               <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">{v.code}</span>
                               <span>&middot;</span>
                               <span>n = {vals.length}</span>
@@ -2248,7 +2248,7 @@ export function DataVisualizationStudio({
                   onChange={(e) => setEffectSize(parseFloat(e.target.value))}
                   className="w-full accent-primary"
                 />
-                <div className="flex justify-between text-[11px] text-muted-foreground">
+                <div className="flex justify-between text-xs text-muted-foreground">
                   <span>Small (0.2)</span>
                   <span>Medium (0.5)</span>
                   <span>Large (0.8+)</span>
@@ -2275,7 +2275,7 @@ export function DataVisualizationStudio({
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] text-muted-foreground">Standard medical research threshold is α = 0.05</p>
+                <p className="text-xs text-muted-foreground">Standard medical research threshold is α = 0.05</p>
               </div>
 
               <div className="space-y-1.5">
@@ -2298,13 +2298,13 @@ export function DataVisualizationStudio({
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] text-muted-foreground">80% is standard; 90% is high rigor</p>
+                <p className="text-xs text-muted-foreground">80% is standard; 90% is high rigor</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-md border border-border bg-card text-center">
-                <span className="text-[11px] uppercase font-bold text-muted-foreground">Current Statistical Power</span>
+                <span className="text-xs uppercase font-bold text-muted-foreground">Current Statistical Power</span>
                 <div
                   className={`text-2xl font-bold mt-1 ${
                     powerCurveData.currentPower >= 0.8
@@ -2316,17 +2316,17 @@ export function DataVisualizationStudio({
                 >
                   {Math.round(powerCurveData.currentPower * 100)}%
                 </div>
-                <span className="text-[11px] text-muted-foreground">with active cohort N = {totalN}</span>
+                <span className="text-xs text-muted-foreground">with active cohort N = {totalN}</span>
               </div>
 
               <div className="p-3 rounded-md border border-border bg-card text-center">
-                <span className="text-[11px] uppercase font-bold text-muted-foreground">Required Sample Size (N)</span>
+                <span className="text-xs uppercase font-bold text-muted-foreground">Required Sample Size (N)</span>
                 <div className="text-2xl font-bold text-primary mt-1">{powerCurveData.requiredN}</div>
-                <span className="text-[11px] text-muted-foreground">for {Math.round(targetPower * 100)}% power at d = {effectSize}</span>
+                <span className="text-xs text-muted-foreground">for {Math.round(targetPower * 100)}% power at d = {effectSize}</span>
               </div>
 
               <div className="p-3 rounded-md border border-border bg-card text-center">
-                <span className="text-[11px] uppercase font-bold text-muted-foreground">Study Power Status</span>
+                <span className="text-xs uppercase font-bold text-muted-foreground">Study Power Status</span>
                 <div className="text-sm font-bold mt-2">
                   {totalN >= powerCurveData.requiredN ? (
                     <span className="text-emerald-500 flex items-center justify-center gap-1">
@@ -2338,7 +2338,7 @@ export function DataVisualizationStudio({
                     </span>
                   )}
                 </div>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {totalN >= powerCurveData.requiredN
                     ? "Sufficient to detect target effect"
                     : "Risk of Type II false-negative error"}

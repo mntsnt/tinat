@@ -379,11 +379,11 @@ function PracticeLab({ lessonId }: { lessonId: string }) {
     <section className="border-t border-border py-8">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Practice lab</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Practice lab</p>
           <h2 className="mt-2 text-lg font-bold text-foreground">{practice.title}</h2>
           <p className="mt-1 text-xs text-muted-foreground">{practice.description}</p>
         </div>
-        <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground">Synthetic</span>
+        <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">Synthetic</span>
       </div>
 
       <div className="mt-5 overflow-x-auto rounded-xl border border-border">
@@ -413,7 +413,7 @@ function PracticeLab({ lessonId }: { lessonId: string }) {
           <ol className="mt-3 space-y-2">
             {practice.tasks.map((task, index) => (
               <li key={task} className="flex gap-2 text-sm leading-6 text-muted-foreground">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-muted text-[11px] font-bold text-foreground">{index + 1}</span>
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-bold text-foreground">{index + 1}</span>
                 {task}
               </li>
             ))}
@@ -2210,7 +2210,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
           <GraduationCap className="h-5 w-5 text-emerald-600" />
           <div>
             <p className="text-sm font-bold text-foreground">Analysis Academy</p>
-            <p className="text-[11px] text-muted-foreground">{completed.length} of {lessons.length} lessons complete</p>
+            <p className="text-xs text-muted-foreground">{completed.length} of {lessons.length} lessons complete</p>
           </div>
         </div>
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
@@ -2232,7 +2232,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
           if (!moduleLessons.length) return null;
           return (
             <div key={module} className="mb-3">
-              <p className="px-2 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{module}</p>
+              <p className="px-2 pb-1 pt-2 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">{module}</p>
               {moduleLessons.map((item) => {
                 const index = lessons.findIndex((entry) => entry.id === item.id);
                 const active = item.id === activeId;
@@ -2248,14 +2248,14 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
                         : "border-transparent hover:bg-muted"
                     }`}
                   >
-                    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-bold ${
+                    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-xs font-bold ${
                       done ? "bg-emerald-600 text-white" : active ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300" : "bg-muted text-muted-foreground"
                     }`}>
                       {done ? <Check className="h-3 w-3" /> : index + 1}
                     </span>
                     <span className="min-w-0">
-                      <span className={`block truncate text-[11px] font-semibold ${active ? "text-emerald-800 dark:text-emerald-300" : "text-foreground"}`}>{item.title}</span>
-                      <span className="mt-0.5 block text-[11px] text-muted-foreground">{item.minutes} min</span>
+                      <span className={`block truncate text-xs font-semibold ${active ? "text-emerald-800 dark:text-emerald-300" : "text-foreground"}`}>{item.title}</span>
+                      <span className="mt-0.5 block text-xs text-muted-foreground">{item.minutes} min</span>
                     </span>
                   </button>
                 );
@@ -2304,14 +2304,14 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
           <article className="mx-auto max-w-[1100px] px-5 py-8 sm:px-8 sm:py-10 xl:px-12">
             <header className="border-b border-border pb-7">
               <div className="flex items-center justify-between gap-4">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">{lesson.module} · {lesson.eyebrow}</p>
-                <span className="rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground">{lesson.minutes} min</span>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">{lesson.module} · {lesson.eyebrow}</p>
+                <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">{lesson.minutes} min</span>
               </div>
               <h1 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{lesson.title}</h1>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{lesson.summary}</p>
               {lesson.objectives && lesson.objectives.length > 0 && (
                 <div className="mt-5 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.05] p-4">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">Learning objectives</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">Learning objectives</p>
                   <ul className="mt-2 space-y-1.5">
                     {lesson.objectives.map((obj) => (
                       <li key={obj} className="flex gap-2 text-xs leading-5 text-foreground/85">
@@ -2328,7 +2328,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
               {lesson.sections.map((section, index) => (
                 <section key={section.heading} className="py-7">
                   <div className="flex gap-3">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">{index + 1}</span>
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-xs font-bold text-emerald-700 dark:text-emerald-400">{index + 1}</span>
                     <div className="min-w-0">
                       <h2 className="text-base font-bold text-foreground">{section.heading}</h2>
                       <p className="mt-2 text-sm leading-7 text-foreground/85">{section.text}</p>
@@ -2369,11 +2369,11 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
 
             {lesson.studioSteps && lesson.studioSteps.length > 0 && (
               <section className="border-t border-border py-7">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Try it in Studio</p>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Try it in Studio</p>
                 <ol className="mt-3 space-y-2">
                   {lesson.studioSteps.map((step, i) => (
                     <li key={step} className="flex gap-2.5 text-sm leading-6 text-foreground/85">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">{i + 1}</span>
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-xs font-bold text-emerald-700 dark:text-emerald-400">{i + 1}</span>
                       <span>{step}</span>
                     </li>
                   ))}
@@ -2385,13 +2385,13 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
               <section className="border-t border-border py-7 grid gap-4 md:grid-cols-2">
                 {lesson.reportTemplate && (
                   <div className="rounded-xl border border-border bg-muted/20 p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">How to report the result</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-foreground">How to report the result</p>
                     <p className="mt-2 text-xs leading-6 text-muted-foreground italic">{lesson.reportTemplate}</p>
                   </div>
                 )}
                 {lesson.commonMistakes && lesson.commonMistakes.length > 0 && (
                   <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.04] p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-800 dark:text-amber-300">Common mistakes</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-800 dark:text-amber-300">Common mistakes</p>
                     <ul className="mt-2 space-y-1.5">
                       {lesson.commonMistakes.map((mistake) => (
                         <li key={mistake} className="flex gap-2 text-xs leading-5 text-muted-foreground">
@@ -2414,7 +2414,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
                   </h2>
                 </div>
                 {completed.includes(lesson.id) && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                     <Check className="h-3 w-3" /> Complete
                   </span>
                 )}
@@ -2484,7 +2484,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
 
             {lesson.references && lesson.references.length > 0 && (
               <section className="mt-6 rounded-xl border border-border/70 bg-muted/15 p-4">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground">References</p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">References</p>
                 <ul className="mt-2 space-y-1.5">
                   {lesson.references.map((ref) => (
                     <li key={ref.label} className="text-xs leading-5 text-muted-foreground">
@@ -2512,7 +2512,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
             </div>
 
             <section className="border-t border-border pb-12 pt-8">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Further learning</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Further learning</p>
               <h2 className="mt-2 text-xl font-bold text-foreground">Curated free resources</h2>
               <p className="mt-2 text-xs text-muted-foreground">Independent resources for deeper study. Availability and course structure may change.</p>
               <div className="mt-5 grid gap-3 md:grid-cols-2">
@@ -2520,7 +2520,7 @@ export function AnalysisStudioGuide({ studyId }: { studyId: string }) {
                   <a key={resource.title} href={resource.href} target="_blank" rel="noreferrer" className="group rounded-xl border border-border p-4 transition hover:border-emerald-500/50 hover:bg-muted/30">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{resource.tag}</span>
+                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{resource.tag}</span>
                         <h3 className="mt-1 text-sm font-bold text-foreground">{resource.title}</h3>
                       </div>
                       <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-emerald-600" />

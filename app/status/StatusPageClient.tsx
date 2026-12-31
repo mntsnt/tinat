@@ -170,16 +170,16 @@ export function StatusPageClient({
                           <div className="min-w-0">
                             <p className="font-medium text-foreground">
                               {item.name}
-                              <span className="ml-2 font-mono text-[11px] font-normal text-muted-foreground">
+                              <span className="ml-2 font-mono text-xs font-normal text-muted-foreground">
                                 {item.target}
                               </span>
                             </p>
-                            <p className="mt-0.5 text-[11px] text-muted-foreground">
+                            <p className="mt-0.5 text-xs text-muted-foreground">
                               {item.detail}
                             </p>
                           </div>
 
-                          <span className={`shrink-0 font-mono text-[11px] ${itemStyle.textClass}`}>
+                          <span className={`shrink-0 font-mono text-xs ${itemStyle.textClass}`}>
                             {item.latencyMs !== undefined && item.latencyMs !== null
                               ? `${item.latencyMs} ms`
                               : itemStyle.label}

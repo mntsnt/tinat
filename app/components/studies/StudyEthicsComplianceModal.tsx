@@ -365,7 +365,7 @@ export function StudyEthicsComplianceModal({
                     : "Review and accept the required researcher governance agreements to continue.")}
               </span>
             </p>
-            <p className="text-[11px] leading-relaxed text-amber-900/90 dark:text-amber-200/80">
+            <p className="text-xs leading-relaxed text-amber-900/90 dark:text-amber-200/80">
               Tinat ethics verification is an administrative review gate to confirm platform protocol
               compliance and does not replace independent Institutional Review Board (IRB) or
               national ethics committee approval.
@@ -386,7 +386,7 @@ export function StudyEthicsComplianceModal({
                     1. Researcher Governance Agreements
                   </h3>
                   {!allPoliciesAccepted && !studyId && (
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       Required before creating studies
                     </span>
                   )}
@@ -410,18 +410,18 @@ export function StudyEthicsComplianceModal({
                               href={policy.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] text-emerald-700 hover:underline dark:text-emerald-400"
+                              className="inline-flex items-center gap-1 text-xs text-emerald-700 hover:underline dark:text-emerald-400"
                             >
                               Read
                               <ExternalLink className="h-3 w-3" />
                             </Link>
                           </div>
-                          <p className="text-[11px] text-muted-foreground">{policy.summary}</p>
+                          <p className="text-xs text-muted-foreground">{policy.summary}</p>
                         </div>
 
                         <div className="shrink-0">
                           {acceptedAt ? (
-                            <span className="inline-flex items-center gap-1 rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                            <span className="inline-flex items-center gap-1 rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                               <CheckCircle2 className="h-3 w-3" />
                               Accepted
                             </span>
@@ -432,7 +432,7 @@ export function StudyEthicsComplianceModal({
                               size="sm"
                               disabled={Boolean(acceptingPolicy) || submitting}
                               onClick={() => void handleAcceptSingle(policy.key)}
-                              className="h-7 text-[11px]"
+                              className="h-7 text-xs"
                             >
                               {isAccepting ? "Accepting…" : "Accept"}
                             </Button>
@@ -476,12 +476,12 @@ export function StudyEthicsComplianceModal({
                       2. Study Institutional Ethics Approval (Optional)
                     </h3>
                     {ethicsExempt ? (
-                      <span className="rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                      <span className="rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                         EXEMPT (ADMIN APPROVED)
                       </span>
                     ) : ethicsApproval ? (
                       <span
-                        className={`rounded-sm border px-2 py-0.5 text-[11px] font-semibold ${
+                        className={`rounded-sm border px-2 py-0.5 text-xs font-semibold ${
                           ethicsApproval.status === "VERIFIED"
                             ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                             : ethicsApproval.status === "PENDING"
@@ -492,7 +492,7 @@ export function StudyEthicsComplianceModal({
                         {ethicsApproval.status}
                       </span>
                     ) : (
-                      <span className="rounded-sm border border-border bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+                      <span className="rounded-sm border border-border bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
                         NOT SUBMITTED
                       </span>
                     )}

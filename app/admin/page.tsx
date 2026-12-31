@@ -282,7 +282,7 @@ export default async function AdminDashboard() {
               </Link>
             )}
 
-            <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3 text-[11px] text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
               {integrations.map((item) => (
                 <span
                   key={item.name}
@@ -325,7 +325,7 @@ export default async function AdminDashboard() {
                       <p className="truncate text-xs font-medium text-foreground">
                         {log.action.replace(/_/g, " ").toLowerCase().replace(/^\w/, (character) => character.toUpperCase())}
                       </p>
-                      <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                      <p className="mt-0.5 truncate text-xs text-muted-foreground">
                         {log.user?.name ?? "System"}
                         {log.user?.role && ` · ${roleLabel(log.user.role)}`}
                         {" · "}

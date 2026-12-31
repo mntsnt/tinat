@@ -241,7 +241,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
               <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <h3 className="text-sm font-semibold text-foreground">General Protocol Information</h3>
             </div>
-            <span className="text-[11px] text-muted-foreground">Core scientific registry</span>
+            <span className="text-xs text-muted-foreground">Core scientific registry</span>
           </div>
 
           {/* Title */}
@@ -453,7 +453,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
               <Activity className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <h3 className="text-sm font-semibold text-foreground">Research Lifecycle &amp; Phase</h3>
             </div>
-            <span className="text-[11px] text-muted-foreground">Progression stage tracking</span>
+            <span className="text-xs text-muted-foreground">Progression stage tracking</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -472,7 +472,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
                   </option>
                 ))}
               </select>
-              <p className="text-[11px] text-muted-foreground leading-normal">
+              <p className="text-xs text-muted-foreground leading-normal">
                 Updates milestone grouping and progress indicators across the workspace.
               </p>
             </div>
@@ -492,7 +492,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
                   </option>
                 ))}
               </select>
-              <p className="text-[11px] text-muted-foreground leading-normal">
+              <p className="text-xs text-muted-foreground leading-normal">
                 Setting to On Hold pauses automated task reminders and active recruitment notices.
               </p>
             </div>
@@ -500,7 +500,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
 
           {/* Quick Phase Progress Chips */}
           <div className="pt-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block mb-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-2">
               Fast Transition Phase
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -512,7 +512,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
                     type="button"
                     disabled={!canManage}
                     onClick={() => setCurrentPhase(p.id)}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
                       isSelected
                         ? "bg-emerald-600 text-white font-semibold shadow-xs"
                         : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
@@ -558,7 +558,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
               <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               <h3 className="text-sm font-semibold text-rose-700 dark:text-rose-300">Danger Zone</h3>
             </div>
-            <span className="text-[11px] font-medium text-rose-600/80">Irreversible actions</span>
+            <span className="text-xs font-medium text-rose-600/80">Irreversible actions</span>
           </div>
 
           <div className="space-y-4">
@@ -568,7 +568,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
                 <h4 className="text-xs font-semibold text-foreground">
                   {isArchived ? "Unarchive Research Project" : "Archive Research Project"}
                 </h4>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   {isArchived
                     ? "Restore this project to active workspace views and resume team collaboration."
                     : "Archived projects become read-only and hidden from default project listings."}
@@ -601,7 +601,7 @@ export function ProjectSettingsTab({ project, auth, onProjectUpdated }: ProjectS
                 <h4 className="text-xs font-semibold text-rose-700 dark:text-rose-300">
                   Permanently Delete Project
                 </h4>
-                <p className="text-[11px] text-rose-600/90 dark:text-rose-400/90 mt-0.5">
+                <p className="text-xs text-rose-600/90 dark:text-rose-400/90 mt-0.5">
                   Permanently removes this research project, all tasks, milestones, discussions, decisions, and files.
                   This action is irreversible.
                 </p>

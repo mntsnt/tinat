@@ -800,7 +800,7 @@ export default async function ResearchStudyPage({ params, searchParams }: Props)
                       </div>
                       <div>
                         <p className="text-xs font-semibold text-foreground">{rating.user.name}</p>
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {new Date(rating.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                         </span>
                       </div>

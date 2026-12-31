@@ -145,7 +145,7 @@ export function SidebarChatHistory({ onNavigate }: SidebarChatHistoryProps) {
 
       {/* Section header matching ScholarXiv style */}
       <div className="mb-1.5 flex items-center justify-between px-2.5">
-        <span className="text-[11px] font-semibold text-muted-foreground">Chats</span>
+        <span className="text-xs font-semibold text-muted-foreground">Chats</span>
         <div className="flex items-center gap-0.5">
           <button
             type="button"
@@ -204,14 +204,14 @@ export function SidebarChatHistory({ onNavigate }: SidebarChatHistoryProps) {
           <div className="h-6 animate-pulse rounded-md bg-muted/60" />
         </div>
       ) : groups.length === 0 ? (
-        <p className="px-2.5 py-2 text-[11px] text-muted-foreground">
+        <p className="px-2.5 py-2 text-xs text-muted-foreground">
           {searchQuery ? "No matching chats." : "No chats yet."}
         </p>
       ) : (
         <div className="space-y-3 pb-2">
           {groups.map((group) => (
             <div key={group.label} className="space-y-0.5">
-              <p className="px-2.5 pb-0.5 text-[11px] text-muted-foreground/80">
+              <p className="px-2.5 pb-0.5 text-xs text-muted-foreground">
                 {group.label}
               </p>
               {group.items.map((chat) => {
@@ -220,7 +220,7 @@ export function SidebarChatHistory({ onNavigate }: SidebarChatHistoryProps) {
                   return (
                     <div
                       key={chat.id}
-                      className="mx-1 rounded-md border border-destructive/30 bg-destructive/5 p-1.5 text-[11px]"
+                      className="mx-1 rounded-md border border-destructive/30 bg-destructive/5 p-1.5 text-xs"
                     >
                       <p className="truncate font-medium text-foreground">Delete chat?</p>
                       <div className="mt-1 flex items-center justify-end gap-1">

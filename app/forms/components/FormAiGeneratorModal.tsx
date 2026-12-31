@@ -261,7 +261,7 @@ export function FormAiGeneratorModal({
                     <h2 id="form-ai-gen-title" className="text-sm font-semibold text-foreground">
                       {entityLabel === "study" ? "AI Study Question Generator" : "AI Form Question Generator"}
                     </h2>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       Generated questions are inserted directly into your {entityLabel} so you can edit, reorder, or delete any item.
                     </p>
                   </div>
@@ -319,7 +319,7 @@ export function FormAiGeneratorModal({
                           <BookOpen className="h-3.5 w-3.5" />
                           From Selected Literature
                           {selectedLiterature.length > 0 && (
-                            <Badge variant="secondary" className="ml-1 text-[11px] px-1.5 py-0">
+                            <Badge variant="secondary" className="ml-1 text-xs px-1.5 py-0">
                               {selectedLiterature.length}
                             </Badge>
                           )}
@@ -353,7 +353,7 @@ export function FormAiGeneratorModal({
                         </div>
 
                         <div className="space-y-1.5">
-                          <span className="text-[11px] font-medium text-muted-foreground">
+                          <span className="text-xs font-medium text-muted-foreground">
                             Starter ideas:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
@@ -362,7 +362,7 @@ export function FormAiGeneratorModal({
                                 key={ex}
                                 type="button"
                                 onClick={() => setPrompt(ex)}
-                                className="rounded-full border border-border bg-muted/40 px-2.5 py-1 text-[11px] text-foreground hover:bg-muted transition-colors"
+                                className="rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs text-foreground hover:bg-muted transition-colors"
                               >
                                 {ex}
                               </button>
@@ -375,14 +375,14 @@ export function FormAiGeneratorModal({
                         {/* Selected chips */}
                         {selectedLiterature.length > 0 && (
                           <div className="rounded-md border border-emerald-500/25 bg-emerald-500/5 p-2.5 space-y-1.5">
-                            <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                            <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                               Selected Literature ({selectedLiterature.length}/6)
                             </div>
                             <div className="flex flex-wrap gap-1.5">
                               {selectedLiterature.map((paper) => (
                                 <span
                                   key={paperKey(paper)}
-                                  className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-1 text-[11px] max-w-full"
+                                  className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-1 text-xs max-w-full"
                                 >
                                   <span className="truncate max-w-[240px] font-medium">
                                     {paper.title}
@@ -510,12 +510,12 @@ export function FormAiGeneratorModal({
                                   <div className="min-w-0 flex-1 space-y-0.5">
                                     <div className="flex flex-wrap items-center gap-1.5">
                                       {paper.source && (
-                                        <Badge variant="outline" className="text-[11px] py-0">
+                                        <Badge variant="outline" className="text-xs py-0">
                                           {paper.source}
                                         </Badge>
                                       )}
                                       {paper.year && (
-                                        <span className="text-[11px] text-muted-foreground">
+                                        <span className="text-xs text-muted-foreground">
                                           {paper.year}
                                         </span>
                                       )}
@@ -524,7 +524,7 @@ export function FormAiGeneratorModal({
                                       {paper.title}
                                     </div>
                                     {paper.abstract && (
-                                      <div className="text-[11px] text-muted-foreground line-clamp-2">
+                                      <div className="text-xs text-muted-foreground line-clamp-2">
                                         {paper.abstract}
                                       </div>
                                     )}
@@ -606,7 +606,7 @@ export function FormAiGeneratorModal({
                         <p className="leading-relaxed text-amber-900 dark:text-amber-200">
                           <strong>Please recheck AI draft:</strong> Generated {language} questions may contain phrasing or dialect errors. Verify every item and option label with a fluent speaker before sharing{isStudy ? " (forward–backward translation is recommended for IRB studies)" : ""}.
                         </p>
-                        <label className="flex cursor-pointer items-center gap-2 text-[11px] font-medium text-foreground">
+                        <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground">
                           <input
                             type="checkbox"
                             checked={bilingual}

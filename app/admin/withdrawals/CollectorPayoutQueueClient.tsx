@@ -161,20 +161,20 @@ export function CollectorPayoutQueueClient() {
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-bold text-sm text-foreground">{item.user.name}</span>
                         {item.user.faydaVerified && (
-                          <Badge variant="success" className="gap-1 text-[11px]">
+                          <Badge variant="success" className="gap-1 text-xs">
                             <ShieldCheck className="h-3 w-3" /> Fayda Verified
                           </Badge>
                         )}
                         {item.status === "PAID" ? (
-                          <Badge variant="success" className="gap-1 text-[11px]">
+                          <Badge variant="success" className="gap-1 text-xs">
                             <CheckCircle2 className="h-3 w-3" /> Paid
                           </Badge>
                         ) : item.status === "REJECTED" ? (
-                          <Badge variant="danger" className="gap-1 text-[11px]">
+                          <Badge variant="danger" className="gap-1 text-xs">
                             <XCircle className="h-3 w-3" /> Rejected
                           </Badge>
                         ) : (
-                          <Badge variant="warning" className="gap-1 text-[11px]">
+                          <Badge variant="warning" className="gap-1 text-xs">
                             <Clock3 className="h-3 w-3" /> Pending Review
                           </Badge>
                         )}
@@ -197,7 +197,7 @@ export function CollectorPayoutQueueClient() {
                         <Banknote className="h-4 w-4" />
                         {amountEtb} ETB
                       </div>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         Requested {new Date(item.createdAt).toLocaleString()}
                       </p>
                     </div>

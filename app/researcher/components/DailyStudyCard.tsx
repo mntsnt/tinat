@@ -130,14 +130,14 @@ export function DailyStudyCard({ className = "mt-8" }: { className?: string } = 
 
       <article className="rounded-md border border-border bg-card p-5 transition-colors hover:border-primary/40">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+          <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
             {study.topic}
           </span>
-          <span className="rounded bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+          <span className="rounded bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
             {getSourceLabel(paper.source)}
           </span>
           {year && (
-            <span className="text-[11px] text-muted-foreground">{year}</span>
+            <span className="text-xs text-muted-foreground">{year}</span>
           )}
         </div>
 

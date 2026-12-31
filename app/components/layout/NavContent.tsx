@@ -125,7 +125,7 @@ export default function NavContent({ user, links }: NavContentProps) {
                                   {sub.title}
                                 </p>
                                 {sub.description && (
-                                  <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
+                                  <p className="text-xs text-muted-foreground mt-0.5 leading-snug">
                                     {sub.description}
                                   </p>
                                 )}
@@ -241,7 +241,7 @@ export default function NavContent({ user, links }: NavContentProps) {
             if (item.items) {
               return (
                 <div key={item.title} className="pt-2 mt-1 border-t border-border/60 first:border-t-0 first:pt-0">
-                  <p className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <p className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {item.title}
                   </p>
                   <div className="space-y-0.5">

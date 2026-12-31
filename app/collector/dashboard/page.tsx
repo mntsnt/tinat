@@ -104,7 +104,7 @@ export default function CollectorDashboardPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold text-foreground">Field Collector ETB Wallet</h2>
-                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
+                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
                   ETB compensation
                 </span>
               </div>
@@ -125,43 +125,43 @@ export default function CollectorDashboardPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mt-5">
           <div className="p-3 sm:p-4 rounded-lg bg-muted/40 border border-border">
-            <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
+            <span className="text-xs text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
               Accrued / Payable
             </span>
             <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
               {(pendingCents / 100).toFixed(2)} <span className="text-xs font-medium text-muted-foreground">ETB</span>
             </span>
-            <p className="text-[11px] text-muted-foreground mt-1">Pending disbursement</p>
+            <p className="text-xs text-muted-foreground mt-1">Pending disbursement</p>
           </div>
 
           <div className="p-3 sm:p-4 rounded-lg bg-muted/40 border border-border">
-            <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
+            <span className="text-xs text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
               Lifetime Earned
             </span>
             <span className="text-2xl font-black text-foreground">
               {(totalEarnedCents / 100).toFixed(2)} <span className="text-xs font-medium text-muted-foreground">ETB</span>
             </span>
-            <p className="text-[11px] text-muted-foreground mt-1">Total field earnings</p>
+            <p className="text-xs text-muted-foreground mt-1">Total field earnings</p>
           </div>
 
           <div className="p-3 sm:p-4 rounded-lg bg-muted/40 border border-border">
-            <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
+            <span className="text-xs text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
               Total Paid Out
             </span>
             <span className="text-2xl font-black text-foreground">
               {(totalPaidCents / 100).toFixed(2)} <span className="text-xs font-medium text-muted-foreground">ETB</span>
             </span>
-            <p className="text-[11px] text-muted-foreground mt-1">Settled direct payouts</p>
+            <p className="text-xs text-muted-foreground mt-1">Settled direct payouts</p>
           </div>
 
           <div className="p-3 sm:p-4 rounded-lg bg-muted/40 border border-border">
-            <span className="text-[11px] text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
+            <span className="text-xs text-muted-foreground uppercase tracking-wider font-semibold block mb-1">
               Surveys Collected
             </span>
             <span className="text-2xl font-black text-foreground">
               {totalResponses}
             </span>
-            <p className="text-[11px] text-muted-foreground mt-1">Across {studies.length} active studies</p>
+            <p className="text-xs text-muted-foreground mt-1">Across {studies.length} active studies</p>
           </div>
         </div>
       </div>
@@ -228,7 +228,7 @@ export default function CollectorDashboardPage() {
                         <CheckCircle className="w-3.5 h-3.5" />
                         {s.study._count.responses} collected
                       </div>
-                      <span className={`px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-semibold uppercase tracking-wider ${
                         s.study.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300" : "bg-muted text-muted-foreground"
                       }`}>
                         {s.study.status}

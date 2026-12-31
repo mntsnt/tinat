@@ -115,7 +115,7 @@ function ForestPlotView({ data }: { data: ChartArtifactPoint[] }) {
 
   return (
     <div className="space-y-2.5 px-4 py-4">
-      <div className="grid grid-cols-[minmax(120px,1.2fr)_minmax(140px,2fr)_auto] items-center gap-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+      <div className="grid grid-cols-[minmax(120px,1.2fr)_minmax(140px,2fr)_auto] items-center gap-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         <span>Predictor</span>
         <span>Odds Ratio (95% CI)</span>
         <span className="text-right">aOR [95% CI]</span>
@@ -151,14 +151,14 @@ function ForestPlotView({ data }: { data: ChartArtifactPoint[] }) {
                   style={{ left: `${pct(est)}%` }}
                 />
               </div>
-              <span className="whitespace-nowrap text-right font-mono text-[11px] text-foreground">
+              <span className="whitespace-nowrap text-right font-mono text-xs text-foreground">
                 {est.toFixed(2)} [{low.toFixed(2)}–{high.toFixed(2)}]
               </span>
             </div>
           );
         })}
       </div>
-      <div className="flex justify-between pt-1 text-[11px] text-muted-foreground">
+      <div className="flex justify-between pt-1 text-xs text-muted-foreground">
         <span>{minVal.toFixed(1)}</span>
         <span>Dashed line = 1.0 (no association)</span>
         <span>{maxVal.toFixed(1)}</span>
@@ -200,7 +200,7 @@ export function ChatChartArtifact({ title, rawJson }: { title: string; rawJson: 
           <div className="min-w-0">
             <h3 className="truncate text-sm font-semibold text-foreground">{title}</h3>
             {spec.subtitle && (
-              <p className="truncate text-[11px] text-muted-foreground">{spec.subtitle}</p>
+              <p className="truncate text-xs text-muted-foreground">{spec.subtitle}</p>
             )}
           </div>
         </div>

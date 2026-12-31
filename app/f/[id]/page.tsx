@@ -343,11 +343,11 @@ export default function PublicFormFillingPage({
     <div className="min-h-screen bg-muted/30 dark:bg-background py-8 sm:py-12 px-4">
       <form onSubmit={handleSubmit} className="max-w-2xl mx-auto space-y-4">
         <div className="flex justify-end" role="status" aria-live="polite">
-          <span className="rounded-sm border border-border bg-card px-3 py-1 text-[11px] font-semibold text-muted-foreground">
+          <span className="rounded-sm border border-border bg-card px-3 py-1 text-xs font-semibold text-muted-foreground">
             {syncStatus === "SYNCED" ? "Synced" : syncStatus === "OFFLINE" ? "Offline" : syncStatus === "PENDING" ? "Pending" : syncStatus === "SYNCING" ? "Syncing" : "Sync failed"}
           </span>
           {syncStatus === "FAILED" && (
-            <button type="button" onClick={() => window.dispatchEvent(new Event("online"))} className="ml-2 text-[11px] font-bold text-primary underline">
+            <button type="button" onClick={() => window.dispatchEvent(new Event("online"))} className="ml-2 text-xs font-bold text-primary underline">
               Retry
             </button>
           )}
@@ -381,7 +381,7 @@ export default function PublicFormFillingPage({
               </p>
             )}
 
-            <div className="pt-2 text-[11px] text-muted-foreground border-t flex items-center justify-between">
+            <div className="pt-2 text-xs text-muted-foreground border-t flex items-center justify-between">
               <span className="text-destructive font-medium">* Required question</span>
               <span>No sign-in required to submit</span>
             </div>

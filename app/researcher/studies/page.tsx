@@ -94,7 +94,7 @@ export default async function ResearcherStudiesPage() {
                     {study.status}
                   </Badge>
                   {study.category && (
-                    <span className="truncate rounded bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
+                    <span className="truncate rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                       {study.category}
                     </span>
                   )}

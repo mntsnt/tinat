@@ -95,7 +95,7 @@ export function AIActivitySteps({ steps, isRunning = false }: AIActivityStepsPro
             <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
           )}
           <span className="truncate font-medium">{summaryLabel}</span>
-          <span className="shrink-0 text-[11px] text-muted-foreground">· {countLabel}</span>
+          <span className="shrink-0 text-xs text-muted-foreground">· {countLabel}</span>
         </span>
         <ChevronDown
           className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${
@@ -117,7 +117,7 @@ export function AIActivitySteps({ steps, isRunning = false }: AIActivityStepsPro
               <div className="min-w-0 flex-1">
                 <span className="font-medium text-foreground">{step.label}</span>
                 {step.detail && (
-                  <span className="ml-1.5 text-[11px] text-muted-foreground">
+                  <span className="ml-1.5 text-xs text-muted-foreground">
                     {step.detail}
                   </span>
                 )}
@@ -131,7 +131,7 @@ export function AIActivitySteps({ steps, isRunning = false }: AIActivityStepsPro
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex max-w-full items-center gap-1.5 text-[11px] text-emerald-700 hover:underline dark:text-emerald-300"
+                          className="inline-flex max-w-full items-center gap-1.5 text-xs text-emerald-700 hover:underline dark:text-emerald-300"
                         >
                           <span className="truncate">{link.title}</span>
                           <span className="shrink-0 text-muted-foreground">

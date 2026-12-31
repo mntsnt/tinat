@@ -114,21 +114,21 @@ export function PlatformAgreementPanel({
           <button
             type="button"
             onClick={() => jumpTo(termsRef)}
-            className="px-2 py-1 rounded bg-background border border-border hover:bg-muted text-[11px] font-medium transition-colors"
+            className="px-2 py-1 rounded bg-background border border-border hover:bg-muted text-xs font-medium transition-colors"
           >
             a. Terms of Use
           </button>
           <button
             type="button"
             onClick={() => jumpTo(privacyRef)}
-            className="px-2 py-1 rounded bg-background border border-border hover:bg-muted text-[11px] font-medium transition-colors"
+            className="px-2 py-1 rounded bg-background border border-border hover:bg-muted text-xs font-medium transition-colors"
           >
             b. Privacy Notice
           </button>
           <button
             type="button"
             onClick={() => jumpTo(summaryRef)}
-            className="px-2 py-1 rounded bg-background border border-border hover:bg-muted text-[11px] font-medium transition-colors"
+            className="px-2 py-1 rounded bg-background border border-border hover:bg-muted text-xs font-medium transition-colors"
           >
             c. How Data is Used
           </button>
@@ -136,7 +136,7 @@ export function PlatformAgreementPanel({
             <button
               type="button"
               onClick={skipToEnd}
-              className="px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold flex items-center gap-1 transition-colors"
+              className="px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1 transition-colors"
               aria-label="Skip to end of agreement panel to enable acceptance"
             >
               Skip to End <ArrowDown className="w-3 h-3" />
@@ -161,7 +161,7 @@ export function PlatformAgreementPanel({
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               a. Terms of Use (Full Text)
             </h3>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
               v{PLATFORM_DOCUMENT_VERSIONS.TERMS}
             </span>
           </div>
@@ -192,7 +192,7 @@ export function PlatformAgreementPanel({
               <span className="w-2 h-2 rounded-full bg-teal-500" />
               b. Privacy Notice (Full Text)
             </h3>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
               v{PLATFORM_DOCUMENT_VERSIONS.PRIVACY}
             </span>
           </div>
@@ -223,7 +223,7 @@ export function PlatformAgreementPanel({
               <span className="w-2 h-2 rounded-full bg-emerald-600" />
               c. How your data is used on Tinat (Plain-Language Summary)
             </h3>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground">
               v{PLATFORM_DOCUMENT_VERSIONS.SUMMARY}
             </span>
           </div>
@@ -244,7 +244,7 @@ export function PlatformAgreementPanel({
         </div>
 
         {/* End of Panel Anchor */}
-        <div className="pt-2 pb-1 text-center text-[11px] text-muted-foreground border-t border-dashed border-border/80">
+        <div className="pt-2 pb-1 text-center text-xs text-muted-foreground border-t border-dashed border-border/80">
           &mdash; End of Platform Legal Agreements (Document Hash: {payload.documentHash.slice(0, 16)}...) &mdash;
         </div>
       </div>

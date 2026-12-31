@@ -47,13 +47,13 @@ function formatCommentDate(iso: string): string {
 function RoleBadge({ role }: { role: string }) {
   if (role === "RESEARCHER") {
     return (
-      <span className="rounded-sm border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+      <span className="rounded-sm border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
         Researcher
       </span>
     );
   }
   return (
-    <span className="rounded-sm border border-teal-500/20 bg-teal-500/10 px-2 py-0.5 text-[11px] font-semibold text-teal-600 dark:text-teal-400">
+    <span className="rounded-sm border border-teal-500/20 bg-teal-500/10 px-2 py-0.5 text-xs font-semibold text-teal-600 dark:text-teal-400">
       Participant
     </span>
   );
@@ -286,7 +286,7 @@ export function StudyDiscussionClient({
                                 </Link>
                                 <RoleBadge role={reply.user.role} />
                               </div>
-                              <span className="text-[11px] text-muted-foreground">
+                              <span className="text-xs text-muted-foreground">
                                 {formatCommentDate(reply.createdAt)}
                               </span>
                             </div>

@@ -86,7 +86,7 @@ export function GlobalSearch({
           {!collapsed && (
             <>
               <span className="flex-1 text-left truncate">Search…</span>
-              <kbd className="rounded-md border border-border/80 bg-muted/70 px-1.5 py-0.5 font-mono text-[11px] leading-none text-muted-foreground">
+              <kbd className="rounded-md border border-border/80 bg-muted/70 px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground">
                 Ctrl K
               </kbd>
             </>
@@ -101,7 +101,7 @@ export function GlobalSearch({
         >
           <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Search</span>
-          <kbd className="hidden rounded border border-border/80 bg-muted/70 px-1 py-0.5 font-mono text-[11px] leading-none sm:inline">
+          <kbd className="hidden rounded border border-border/80 bg-muted/70 px-1 py-0.5 font-mono text-xs leading-none sm:inline">
             Ctrl K
           </kbd>
         </button>
@@ -130,7 +130,7 @@ export function GlobalSearch({
                 placeholder="Search studies or users..."
                 className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none"
               />
-              <kbd className="rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">Esc</kbd>
+              <kbd className="rounded border border-border px-1.5 py-0.5 text-xs text-muted-foreground">Esc</kbd>
             </div>
             <div className="max-h-[60vh] overflow-y-auto p-2">
               {loading ? (
@@ -151,7 +151,7 @@ export function GlobalSearch({
                       <Search className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-medium">{study.title}</span>
-                        <span className="text-[11px] text-muted-foreground">Study · {study.status}</span>
+                        <span className="text-xs text-muted-foreground">Study · {study.status}</span>
                       </span>
                     </button>
                   ))}
@@ -165,7 +165,7 @@ export function GlobalSearch({
                       <Users className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-medium">{result.name}</span>
-                        <span className="block truncate text-[11px] text-muted-foreground">{result.email} · {result.role}</span>
+                        <span className="block truncate text-xs text-muted-foreground">{result.email} · {result.role}</span>
                       </span>
                     </button>
                   ))}

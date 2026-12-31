@@ -157,14 +157,14 @@ export function CollectorWithdrawalsPanel({ onUpdated }: { onUpdated?: () => voi
 
         <div className="flex items-center gap-3 text-xs">
           <div className="text-right">
-            <span className="text-muted-foreground block text-[11px]">Available to Withdraw</span>
+            <span className="text-muted-foreground block text-xs">Available to Withdraw</span>
             <span className="font-mono text-base font-bold text-emerald-700 dark:text-emerald-400">
               {availableEtb} ETB
             </span>
           </div>
           {summary.reservedPendingCents > 0 && (
             <div className="border-l border-border pl-3 text-right">
-              <span className="text-muted-foreground block text-[11px]">Pending Approval</span>
+              <span className="text-muted-foreground block text-xs">Pending Approval</span>
               <span className="font-mono text-sm font-semibold text-amber-600 dark:text-amber-400">
                 {reservedEtb} ETB
               </span>
@@ -197,7 +197,7 @@ export function CollectorWithdrawalsPanel({ onUpdated }: { onUpdated?: () => voi
               <button
                 type="button"
                 onClick={() => setEditingTelebirr(true)}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+                className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
               >
                 <Edit3 className="h-3 w-3" /> Change
               </button>
@@ -242,7 +242,7 @@ export function CollectorWithdrawalsPanel({ onUpdated }: { onUpdated?: () => voi
           ) : (
             <div>
               <p className="font-mono text-lg font-bold text-foreground">{telebirrNumber}</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Admin transfers approved ETB payouts directly to this registered number.
               </p>
             </div>
@@ -262,7 +262,7 @@ export function CollectorWithdrawalsPanel({ onUpdated }: { onUpdated?: () => voi
               <button
                 type="button"
                 onClick={() => setAmountInput(availableEtb)}
-                className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+                className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
               >
                 Max ({availableEtb} ETB)
               </button>
@@ -314,11 +314,11 @@ export function CollectorWithdrawalsPanel({ onUpdated }: { onUpdated?: () => voi
           </div>
 
           {!isVerified ? (
-            <p className="text-[11px] text-amber-600">Verify your email address before requesting payouts.</p>
+            <p className="text-xs text-amber-600">Verify your email address before requesting payouts.</p>
           ) : !telebirrNumber ? (
-            <p className="text-[11px] text-muted-foreground">Register your Telebirr number first.</p>
+            <p className="text-xs text-muted-foreground">Register your Telebirr number first.</p>
           ) : summary.availableToWithdrawCents < 100 ? (
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Collect assigned paid surveys to accumulate withdrawable ETB (min 1.00 ETB).
             </p>
           ) : null}
@@ -345,30 +345,30 @@ export function CollectorWithdrawalsPanel({ onUpdated }: { onUpdated?: () => voi
                     <span className="text-muted-foreground">&rarr;</span>
                     <span className="font-mono text-muted-foreground">{req.telebirrNumber}</span>
                     {req.status === "PAID" ? (
-                      <Badge variant="success" className="gap-1 text-[11px]">
+                      <Badge variant="success" className="gap-1 text-xs">
                         <CheckCircle2 className="h-3 w-3" /> Paid
                       </Badge>
                     ) : req.status === "REJECTED" ? (
-                      <Badge variant="danger" className="gap-1 text-[11px]">
+                      <Badge variant="danger" className="gap-1 text-xs">
                         <XCircle className="h-3 w-3" /> Rejected
                       </Badge>
                     ) : (
-                      <Badge variant="warning" className="gap-1 text-[11px]">
+                      <Badge variant="warning" className="gap-1 text-xs">
                         <Clock3 className="h-3 w-3" /> Pending Admin
                       </Badge>
                     )}
                   </div>
                   {req.paymentReference && (
-                    <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono">
+                    <p className="text-xs text-emerald-700 dark:text-emerald-400 font-mono">
                       Telebirr Ref: {req.paymentReference}
                     </p>
                   )}
                   {req.adminNote && req.status === "REJECTED" && (
-                    <p className="text-[11px] text-destructive">{req.adminNote}</p>
+                    <p className="text-xs text-destructive">{req.adminNote}</p>
                   )}
                 </div>
 
-                <span className="text-[11px] text-muted-foreground shrink-0">
+                <span className="text-xs text-muted-foreground shrink-0">
                   {new Date(req.createdAt).toLocaleDateString()}
                 </span>
               </div>

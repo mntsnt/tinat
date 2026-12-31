@@ -235,7 +235,7 @@ export function Sidebar({
           if (mobile) closeMobileMenu();
         }}
         className={cn(
-          "group flex items-center rounded-xl px-3 py-2 text-[13px] font-medium transition-colors",
+          "group flex items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors",
           mobile ? "min-h-11" : "min-h-9",
           collapsed ? "justify-center gap-0 px-2" : "gap-2.5",
           isActive
@@ -290,7 +290,7 @@ export function Sidebar({
               title={collapsed ? "Research tools" : undefined}
               onClick={() => setResearchToolsOpen((open) => !open)}
               className={cn(
-                "flex min-h-9 w-full items-center rounded-xl px-3 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground",
+                "flex min-h-9 w-full items-center rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground",
                 collapsed ? "justify-center px-2" : "gap-2.5"
               )}
             >
@@ -331,7 +331,7 @@ export function Sidebar({
           )}
         >
           <div className="border-b border-border px-3 py-2.5">
-            <p className="truncate text-[13px] font-semibold text-foreground">{userName}</p>
+            <p className="truncate text-sm font-semibold text-foreground">{userName}</p>
             {userEmail && <p className="truncate text-xs text-muted-foreground">{userEmail}</p>}
           </div>
           <Link
@@ -341,7 +341,7 @@ export function Sidebar({
               setAccountMenuOpen(false);
               if (mobile) closeMobileMenu();
             }}
-            className="flex min-h-9 items-center gap-2.5 rounded-md px-3 py-2 text-[13px] text-foreground transition-colors hover:bg-muted"
+            className="flex min-h-9 items-center gap-2.5 rounded-md px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
           >
             <UserRound className="h-4 w-4 text-muted-foreground" />
             View profile
@@ -353,7 +353,7 @@ export function Sidebar({
               setAccountMenuOpen(false);
               if (mobile) closeMobileMenu();
             }}
-            className="flex min-h-9 items-center gap-2.5 rounded-md px-3 py-2 text-[13px] text-foreground transition-colors hover:bg-muted"
+            className="flex min-h-9 items-center gap-2.5 rounded-md px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
           >
             <Settings className="h-4 w-4 text-muted-foreground" />
             Settings
@@ -363,7 +363,7 @@ export function Sidebar({
             role="menuitem"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="flex min-h-9 w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-[13px] text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-60"
+            className="flex min-h-9 w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-60"
           >
             <LogOut className="h-4 w-4" />
             {loggingOut ? "Logging out..." : "Log out"}
@@ -385,7 +385,7 @@ export function Sidebar({
       >
         <div
           className={cn(
-            "flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full text-[11px] font-bold",
+            "flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-bold",
             !avatarUrl && colors.avatar
           )}
         >
@@ -405,7 +405,7 @@ export function Sidebar({
         {!collapsed && (
           <>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-semibold text-foreground">{userName}</p>
+              <p className="truncate text-sm font-semibold text-foreground">{userName}</p>
               {userEmail && <p className="truncate text-xs text-muted-foreground">{userEmail}</p>}
             </div>
             <ChevronUp className={cn("h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform", accountMenuOpen && "rotate-180")} />
@@ -418,7 +418,7 @@ export function Sidebar({
           onClick={toggleCollapse}
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           className={cn(
-            "flex min-h-9 items-center rounded-md px-2.5 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted active:scale-[0.99] w-full",
+            "flex min-h-9 items-center rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted active:scale-[0.99] w-full",
             collapsed ? "justify-center" : "gap-2.5"
           )}
         >
@@ -442,7 +442,7 @@ export function Sidebar({
             <p className="text-sm font-bold text-foreground leading-tight">Tinat</p>
             <span
               className={cn(
-                "mt-0.5 inline-flex rounded px-1.5 py-0.5 text-[11px] font-semibold",
+                "mt-0.5 inline-flex rounded px-1.5 py-0.5 text-xs font-semibold",
                 colors.badge
               )}
             >
@@ -464,7 +464,7 @@ export function Sidebar({
         className={cn(
           "relative z-30 hidden h-full shrink-0 flex-col md:flex rounded-2xl border border-border bg-card/70 shadow-xs",
           isAnimating && "transition-[width] duration-200 ease-out",
-          isCollapsed ? "w-16" : "w-56"
+          isCollapsed ? "w-16" : "w-60"
         )}
       >
         {renderSidebarHeader()}
@@ -480,7 +480,7 @@ export function Sidebar({
         <Link href={dashboardHref} className="flex items-center gap-2 min-w-0">
           <TinatLogo size={22} variant="color" />
           <span className="font-semibold text-sm text-foreground truncate">
-            Tinat <span className={cn("font-medium text-[11px] px-1.5 py-0.5 rounded", colors.badge)}>{roleTitle}</span>
+            Tinat <span className={cn("font-medium text-xs px-1.5 py-0.5 rounded", colors.badge)}>{roleTitle}</span>
           </span>
         </Link>
         <div className="flex items-center gap-1.5 shrink-0">

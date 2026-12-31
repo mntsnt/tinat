@@ -63,7 +63,7 @@ export function GpsCaptureField({
           {capturing ? "Capturing…" : "Capture GPS"}
         </button>
       </div>
-      {value && <p className="font-mono text-[11px] text-muted-foreground">{value.lat.toFixed(6)}, {value.lng.toFixed(6)} · altitude {value.altitude == null ? "N/A" : `${Math.round(value.altitude)} m`}</p>}
+      {value && <p className="font-mono text-xs text-muted-foreground">{value.lat.toFixed(6)}, {value.lng.toFixed(6)} · altitude {value.altitude == null ? "N/A" : `${Math.round(value.altitude)} m`}</p>}
       {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
     </div>
   );

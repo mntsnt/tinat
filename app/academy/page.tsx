@@ -54,13 +54,13 @@ export default async function AcademyPage() {
                 }
                 className="rounded-lg border border-border bg-card p-3 transition-colors hover:border-emerald-500/50"
               >
-                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   {cert.type === "PATH" ? "Learning Path" : "Module"} · {cert.averageScore}%
                 </p>
                 <p className="mt-0.5 truncate text-sm font-semibold text-foreground">
                   {cert.title}
                 </p>
-                <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground">
+                <p className="mt-1 truncate font-mono text-xs text-muted-foreground">
                   ID: {cert.verificationCode}
                 </p>
               </Link>

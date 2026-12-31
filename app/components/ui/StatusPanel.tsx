@@ -69,7 +69,7 @@ export function StatusPanel({
           <span className={`mx-auto flex h-12 w-12 items-center justify-center rounded-md ${style.iconClass}`}>
             <Icon className="h-6 w-6" />
           </span>
-          <p className={`mx-auto mt-5 w-fit rounded-sm px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] ${style.badgeClass}`}>
+          <p className={`mx-auto mt-5 w-fit rounded-sm px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] ${style.badgeClass}`}>
             {eyebrow}
           </p>
           <h1 id="status-panel-title" className="mt-3 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -81,7 +81,7 @@ export function StatusPanel({
           {reference && (
             <div className="mt-5 inline-flex items-center gap-2 rounded-sm border border-border/80 bg-muted/60 px-3.5 py-1 text-xs text-muted-foreground shadow-2xs">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[11px] font-medium">Tracking Code:</span>
+              <span className="text-xs font-medium">Tracking Code:</span>
               <code className="font-mono font-semibold text-foreground">{reference}</code>
             </div>
           )}

@@ -577,13 +577,13 @@ export function GraphBuilder({
             <h1 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
               Graph Builder
             </h1>
-            <span className="rounded-sm border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+            <span className="rounded-sm border border-border bg-muted/50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
               {engineMode === "d3" ? "D3.js Instant SVG" : "Python · matplotlib"}
             </span>
           </div>
           <p className="mt-0.5 text-xs text-muted-foreground">
             Instant interactive D3 figures from your dataset, or switch to Python ({" "}
-            <kbd className="rounded-xs border border-border bg-muted px-1 py-0.5 font-mono text-[11px]">
+            <kbd className="rounded-xs border border-border bg-muted px-1 py-0.5 font-mono text-xs">
               Ctrl+Enter
             </kbd>
             ) for custom scripts.
@@ -603,7 +603,7 @@ export function GraphBuilder({
                 setEngineMode("d3");
                 setError("");
               }}
-              className={`inline-flex h-full items-center gap-1 rounded-xs px-2.5 text-[11px] font-medium transition-colors ${
+              className={`inline-flex h-full items-center gap-1 rounded-xs px-2.5 text-xs font-medium transition-colors ${
                 engineMode === "d3"
                   ? "bg-background text-foreground shadow-2xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -619,7 +619,7 @@ export function GraphBuilder({
                 setEngineMode("python");
                 setEditorTab("script");
               }}
-              className={`inline-flex h-full items-center gap-1 rounded-xs px-2.5 text-[11px] font-medium transition-colors ${
+              className={`inline-flex h-full items-center gap-1 rounded-xs px-2.5 text-xs font-medium transition-colors ${
                 engineMode === "python"
                   ? "bg-background text-foreground shadow-2xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -668,7 +668,7 @@ export function GraphBuilder({
                   type="button"
                   aria-pressed={format === outputFormat}
                   onClick={() => setFormat(outputFormat)}
-                  className={`h-full rounded-xs px-2.5 text-[11px] font-medium uppercase transition-colors ${
+                  className={`h-full rounded-xs px-2.5 text-xs font-medium uppercase transition-colors ${
                     format === outputFormat
                       ? "bg-background text-foreground shadow-2xs"
                       : "text-muted-foreground hover:text-foreground"
@@ -725,12 +725,12 @@ export function GraphBuilder({
         className="shrink-0 rounded-md border border-border bg-card p-2.5 space-y-2"
       >
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold text-foreground">Chart controls</span>
+          <span className="text-xs font-semibold text-foreground">Chart controls</span>
           <button
             type="button"
             aria-expanded={controlsExpanded}
             onClick={() => setControlsExpanded((expanded) => !expanded)}
-            className="text-[11px] font-medium text-muted-foreground hover:text-foreground"
+            className="text-xs font-medium text-muted-foreground hover:text-foreground"
           >
             {controlsExpanded ? "Collapse" : "Expand"}
           </button>
@@ -765,7 +765,7 @@ export function GraphBuilder({
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2 text-xs">
           <div className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-1.5">
-              <span className="text-[11px] font-medium text-muted-foreground">X / Category</span>
+              <span className="text-xs font-medium text-muted-foreground">X / Category</span>
               <select
                 aria-label="X or category column"
                 value={mapping.xCol || ""}
@@ -782,7 +782,7 @@ export function GraphBuilder({
             </label>
 
             <label className="flex items-center gap-1.5">
-              <span className="text-[11px] font-medium text-muted-foreground">Y / Metric</span>
+              <span className="text-xs font-medium text-muted-foreground">Y / Metric</span>
               <select
                 aria-label="Y or metric column"
                 value={mapping.yCol || ""}
@@ -799,7 +799,7 @@ export function GraphBuilder({
             </label>
 
             <label className="flex items-center gap-1.5">
-              <span className="text-[11px] font-medium text-muted-foreground">Group</span>
+              <span className="text-xs font-medium text-muted-foreground">Group</span>
               <select
                 aria-label="Grouping column"
                 value={mapping.groupCol || ""}
@@ -822,7 +822,7 @@ export function GraphBuilder({
               setEditorTab("data");
               setEditingRawCsv(false);
             }}
-            className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-muted"
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-border bg-background px-2.5 text-xs font-medium text-foreground hover:bg-muted"
             title="Select which rows are included in the plot"
           >
             <Table2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
@@ -840,14 +840,14 @@ export function GraphBuilder({
                 type="button"
                 aria-expanded={columnsExpanded}
                 onClick={() => setColumnsExpanded((expanded) => !expanded)}
-                className="text-[11px] font-medium text-muted-foreground hover:text-foreground"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground"
               >
                 {columnsExpanded ? "Hide columns" : `Show columns (${selectedColumns.length}/${fullTable.headers.length})`}
               </button>
             </div>
             {columnsExpanded && (
               <div className="flex max-h-20 flex-wrap items-center gap-1.5 overflow-y-auto border-t border-border/70 pt-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mr-1">
                   Columns ({selectedColumns.length}/{fullTable.headers.length}):
                 </span>
                 {fullTable.headers.map((header) => {
@@ -858,7 +858,7 @@ export function GraphBuilder({
                       type="button"
                       aria-pressed={included}
                       onClick={() => togglePlotColumn(header)}
-                      className={`inline-flex items-center gap-1 rounded-xs border px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                      className={`inline-flex items-center gap-1 rounded-xs border px-2 py-0.5 font-mono text-xs transition-colors ${
                         included
                           ? "border-emerald-600/40 bg-emerald-600/10 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300"
                           : "border-border bg-background text-muted-foreground hover:text-foreground"
@@ -872,14 +872,14 @@ export function GraphBuilder({
                 <button
                   type="button"
                   onClick={selectAllPlotColumns}
-                  className="ml-1 text-[11px] font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                  className="ml-1 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
                 >
                   All
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedColumns([])}
-                  className="text-[11px] text-muted-foreground hover:text-foreground hover:underline"
+                  className="text-xs text-muted-foreground hover:text-foreground hover:underline"
                 >
                   Clear
                 </button>
@@ -958,7 +958,7 @@ export function GraphBuilder({
               <button
                 type="button"
                 onClick={() => selectChartType(activeChart)}
-                className="text-[11px] font-medium text-muted-foreground hover:text-foreground hover:underline"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground hover:underline"
               >
                 Reset template
               </button>
@@ -966,7 +966,7 @@ export function GraphBuilder({
               <button
                 type="button"
                 onClick={() => setEditingRawCsv((v) => !v)}
-                className="text-[11px] font-medium text-muted-foreground hover:text-foreground hover:underline"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground hover:underline"
               >
                 {editingRawCsv ? "Select rows" : "Edit raw CSV"}
               </button>
@@ -977,7 +977,7 @@ export function GraphBuilder({
             <div className="flex flex-1 min-h-0 flex-col">
               {selectedColumns.length > 0 && (
                 <div className="shrink-0 flex flex-nowrap items-center gap-1.5 overflow-x-auto border-b border-border/70 bg-muted/20 px-3.5 py-2">
-                  <span className="shrink-0 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                  <span className="shrink-0 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                     Copy ref:
                   </span>
                   {selectedColumns.map((header) => (
@@ -986,7 +986,7 @@ export function GraphBuilder({
                       type="button"
                       onClick={() => handleCopyColumn(header)}
                       title={`Copy data[${JSON.stringify(header)}]`}
-                      className="max-w-[180px] shrink-0 truncate rounded-xs border border-border/80 bg-background px-1.5 py-0.5 font-mono text-[11px] text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400"
+                      className="max-w-[180px] shrink-0 truncate rounded-xs border border-border/80 bg-background px-1.5 py-0.5 font-mono text-xs text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400"
                     >
                       {copiedColumn === header ? "Copied!" : header}
                     </button>
@@ -1062,13 +1062,13 @@ export function GraphBuilder({
                   <button
                     type="button"
                     onClick={applyRowRange}
-                    className="h-7 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-foreground hover:bg-muted"
+                    className="h-7 rounded-sm border border-border bg-background px-2 text-xs font-medium text-foreground hover:bg-muted"
                   >
                     Apply
                   </button>
                 </div>
 
-                <div className="flex items-center gap-2 text-[11px]">
+                <div className="flex items-center gap-2 text-xs">
                   <button
                     type="button"
                     onClick={() =>
@@ -1126,7 +1126,7 @@ export function GraphBuilder({
                           className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                         />
                       </th>
-                      <th className="w-10 px-2 py-2 font-mono text-[11px] text-muted-foreground">
+                      <th className="w-10 px-2 py-2 font-mono text-xs text-muted-foreground">
                         #
                       </th>
                       {fullTable.headers.map((header) => (
@@ -1174,7 +1174,7 @@ export function GraphBuilder({
                                 className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                               />
                             </td>
-                            <td className="px-2 py-1.5 font-mono text-[11px] text-muted-foreground">
+                            <td className="px-2 py-1.5 font-mono text-xs text-muted-foreground">
                               {idx + 1}
                             </td>
                             {fullTable.headers.map((header, colIndex) => (
@@ -1216,14 +1216,14 @@ export function GraphBuilder({
                 <span className="text-xs font-medium text-foreground">
                   {fileName ? fileName : "Chart preview"}
                 </span>
-                <span className="font-mono text-[11px] text-muted-foreground">
+                <span className="font-mono text-xs text-muted-foreground">
                   ({selectedRowIndices.length}r × {selectedColumns.length}c)
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewExpanded((expanded) => !expanded)}
-                className="inline-flex h-7 items-center gap-1 rounded-sm border border-border bg-background px-2 text-[11px] font-medium text-foreground hover:bg-muted"
+                className="inline-flex h-7 items-center gap-1 rounded-sm border border-border bg-background px-2 text-xs font-medium text-foreground hover:bg-muted"
               >
                 {previewExpanded ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
                 {previewExpanded ? "Restore" : "Maximize"}
@@ -1235,7 +1235,7 @@ export function GraphBuilder({
                       aria-label="PNG export scale"
                       value={pngScale}
                       onChange={(event) => setPngScale(Number(event.target.value) as 1 | 2 | 3)}
-                      className="h-7 rounded-sm border border-border bg-background px-2 text-[11px] text-foreground"
+                      className="h-7 rounded-sm border border-border bg-background px-2 text-xs text-foreground"
                     >
                       <option value={1}>PNG 1×</option>
                       <option value={2}>PNG 2×</option>
@@ -1245,7 +1245,7 @@ export function GraphBuilder({
                       aria-label="Color palette"
                       value={d3Palette}
                       onChange={(e) => setD3Palette(e.target.value as D3PaletteId)}
-                      className="h-7 rounded-sm border border-border bg-background px-2 text-[11px] text-foreground outline-none"
+                      className="h-7 rounded-sm border border-border bg-background px-2 text-xs text-foreground outline-none"
                     >
                       {(Object.keys(D3_PALETTES) as D3PaletteId[]).map((pid) => (
                         <option key={pid} value={pid}>
@@ -1257,7 +1257,7 @@ export function GraphBuilder({
                       type="button"
                       disabled={d3Downloading}
                       onClick={() => void handleD3Download("svg")}
-                      className="inline-flex items-center gap-1 rounded-sm border border-border bg-background px-2 py-1 text-[11px] font-medium text-foreground hover:bg-muted"
+                      className="inline-flex items-center gap-1 rounded-sm border border-border bg-background px-2 py-1 text-xs font-medium text-foreground hover:bg-muted"
                     >
                       <Download className="h-3 w-3" />
                       SVG
@@ -1266,7 +1266,7 @@ export function GraphBuilder({
                       type="button"
                       disabled={d3Downloading}
                       onClick={() => void handleD3Download("png")}
-                      className="inline-flex items-center gap-1 rounded-sm border border-emerald-600/40 bg-emerald-600/10 px-2 py-1 text-[11px] font-medium text-emerald-700 hover:bg-emerald-600/20 dark:text-emerald-300"
+                      className="inline-flex items-center gap-1 rounded-sm border border-emerald-600/40 bg-emerald-600/10 px-2 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-600/20 dark:text-emerald-300"
                     >
                       <Download className="h-3 w-3" />
                       PNG
@@ -1287,7 +1287,7 @@ export function GraphBuilder({
               )}
             </div>
 
-            <div className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border/60 px-3.5 py-1.5 text-[11px] text-muted-foreground">
+            <div className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border/60 px-3.5 py-1.5 text-xs text-muted-foreground">
               <span>Dataset: <strong className="font-medium text-foreground">{activeDatasetTitle}</strong></span>
               <span>Chart: <strong className="font-medium text-foreground">{activeChart}</strong></span>
               <span>Cohort: <strong className="font-medium text-foreground">{selectedRowIndices.length} rows</strong></span>
@@ -1343,7 +1343,7 @@ export function GraphBuilder({
                       : "Rendering figure…"}
                   </p>
                   {runState === "loading" && (
-                    <p className="max-w-xs text-[11px] text-muted-foreground">
+                    <p className="max-w-xs text-xs text-muted-foreground">
                       Only happens on your first run in this session.
                     </p>
                   )}
@@ -1368,7 +1368,7 @@ export function GraphBuilder({
                 <div className="flex flex-1 min-h-[280px] flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-border bg-muted/15 px-5 text-center">
                   <ImageIcon className="h-5 w-5 text-muted-foreground/70" />
                   <p className="text-xs font-medium text-foreground">Ready to run Python script</p>
-                  <p className="max-w-xs text-[11px] text-muted-foreground">
+                  <p className="max-w-xs text-xs text-muted-foreground">
                     Edit the matplotlib script on the left and click Run Python to render.
                   </p>
                 </div>

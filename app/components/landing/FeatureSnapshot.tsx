@@ -217,7 +217,7 @@ export function FeatureSnapshot() {
                         <Icon className="w-5 h-5" />
                       )}
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-sm bg-muted text-muted-foreground">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-sm bg-muted text-muted-foreground">
                       {feat.badge}
                     </span>
                   </div>
@@ -232,7 +232,7 @@ export function FeatureSnapshot() {
 
                   <ul className="space-y-2 mb-6">
                     {feat.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-2 text-[11px] text-foreground/80">
+                      <li key={i} className="flex items-start gap-2 text-xs text-foreground/80">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </li>

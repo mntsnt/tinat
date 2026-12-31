@@ -87,7 +87,7 @@ export function LessonNotes({
         <div className="flex items-center justify-between border-b border-border pb-3 mb-4">
           <div>
             <h4 className="text-sm font-bold text-foreground m-0">Personal Study Notes</h4>
-            <span className="text-[11px] text-muted-foreground">Saved to your Tinat account</span>
+            <span className="text-xs text-muted-foreground">Saved to your Tinat account</span>
           </div>
           <button
             type="button"

@@ -218,7 +218,7 @@ export function AdminUsersClient({
             >
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
               <span>Verified Only</span>
-              <span className="ml-0.5 rounded-sm bg-emerald-500/20 px-1.5 py-0.5 text-[11px] font-mono">
+              <span className="ml-0.5 rounded-sm bg-emerald-500/20 px-1.5 py-0.5 text-xs font-mono">
                 {counts.verified}
               </span>
             </button>
@@ -449,7 +449,7 @@ export function AdminUsersClient({
                           {user.faydaVerified && (
                             <span
                               title={`Fayda Verified`}
-                              className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 rounded-sm px-2 py-0.5 border border-emerald-500/25 text-[11px] font-bold"
+                              className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 rounded-sm px-2 py-0.5 border border-emerald-500/25 text-xs font-bold"
                             >
                               <ShieldCheck className="w-3.5 h-3.5" />
                               <span>Verified</span>

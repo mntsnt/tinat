@@ -296,7 +296,7 @@ export default function AdminAIPage() {
             <div className="min-w-0">
               <div className="flex min-w-0 items-center gap-2">
                 <h1 className="truncate text-sm font-bold text-foreground sm:text-base">Tinat Admin AI</h1>
-                <span className="hidden items-center gap-1 rounded-sm bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 sm:inline-flex">
+                <span className="hidden items-center gap-1 rounded-sm bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 sm:inline-flex">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
                   Live Database Grounding
                 </span>
@@ -355,13 +355,13 @@ export default function AdminAIPage() {
             {/* Users Metric */}
             <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-md sm:p-2.5">
               <div>
-                <p className="text-[11px] uppercase font-semibold text-muted-foreground tracking-wider">
+                <p className="text-xs uppercase font-semibold text-muted-foreground tracking-wider">
                   Total Users
                 </p>
                 <p className="text-base font-bold text-foreground">
                   {isLoadingSummary ? "—" : summary?.users.total.toLocaleString()}
                 </p>
-                <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
+                <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium">
                   +{summary?.users.signupsThisWeek ?? 0} this week
                 </p>
               </div>
@@ -373,13 +373,13 @@ export default function AdminAIPage() {
             {/* Studies Metric */}
             <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-md sm:p-2.5">
               <div>
-                <p className="text-[11px] uppercase font-semibold text-muted-foreground tracking-wider">
+                <p className="text-xs uppercase font-semibold text-muted-foreground tracking-wider">
                   Active Studies
                 </p>
                 <p className="text-base font-bold text-foreground">
                   {isLoadingSummary ? "—" : summary?.studies.active}
                 </p>
-                <p className="text-[11px] text-muted-foreground font-medium">
+                <p className="text-xs text-muted-foreground font-medium">
                   {summary?.studies.totalResponses.toLocaleString() ?? 0} responses
                 </p>
               </div>
@@ -391,13 +391,13 @@ export default function AdminAIPage() {
             {/* Forms Metric */}
             <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-md sm:p-2.5">
               <div>
-                <p className="text-[11px] uppercase font-semibold text-muted-foreground tracking-wider">
+                <p className="text-xs uppercase font-semibold text-muted-foreground tracking-wider">
                   Tinat Forms
                 </p>
                 <p className="text-base font-bold text-foreground">
                   {isLoadingSummary ? "—" : summary?.forms.total}
                 </p>
-                <p className="text-[11px] text-muted-foreground font-medium">
+                <p className="text-xs text-muted-foreground font-medium">
                   {summary?.forms.totalResponses ?? 0} responses
                 </p>
               </div>
@@ -409,7 +409,7 @@ export default function AdminAIPage() {
             {/* Action Items Metric */}
             <div className="min-w-0 rounded-lg border border-border/80 bg-background/50 p-2 flex items-center justify-between sm:rounded-md sm:p-2.5">
               <div>
-                <p className="text-[11px] uppercase font-semibold text-muted-foreground tracking-wider">
+                <p className="text-xs uppercase font-semibold text-muted-foreground tracking-wider">
                   Pending Review
                 </p>
                 <p className="text-base font-bold text-foreground">
@@ -417,7 +417,7 @@ export default function AdminAIPage() {
                     ? "—"
                     : (summary?.verifications.pending ?? 0) + (summary?.governance.openModerationReports ?? 0)}
                 </p>
-                <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                <p className="text-xs text-amber-600 dark:text-amber-400 font-medium">
                   {summary?.verifications.pending ?? 0} verifications
                 </p>
               </div>
@@ -463,7 +463,7 @@ export default function AdminAIPage() {
                     <p className="text-xs font-semibold text-foreground group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                       {item.title}
                     </p>
-                    <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
+                    <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
                       {item.desc}
                     </p>
                   </div>
@@ -495,7 +495,7 @@ export default function AdminAIPage() {
                     }`}
                   >
                     {!isUser && (
-                      <div className="flex items-center justify-between gap-3 mb-2 pb-1.5 border-b border-border/40 text-[11px] font-semibold text-muted-foreground">
+                      <div className="flex items-center justify-between gap-3 mb-2 pb-1.5 border-b border-border/40 text-xs font-semibold text-muted-foreground">
                         <span>Tinat Platform Intelligence</span>
                         <button
                           onClick={() => handleCopy(msg.content, index)}
@@ -566,7 +566,7 @@ export default function AdminAIPage() {
         <div className="max-w-3xl mx-auto space-y-2">
           {/* Quick chip suggestions when chat is active */}
           {messages.length > 0 && (
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 text-[11px] no-scrollbar">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar">
               <span className="text-muted-foreground whitespace-nowrap font-medium">Ask next:</span>
               {[
                 "Who signed up today?",
@@ -612,8 +612,8 @@ export default function AdminAIPage() {
             </button>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-muted-foreground px-1">
-            <span className="hidden sm:inline">Press <kbd className="rounded border border-border px-1 py-0.5 font-mono text-[11px]">Enter</kbd> to send, <kbd className="rounded border border-border px-1 py-0.5 font-mono text-[11px]">Shift+Enter</kbd> for newline</span>
+          <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
+            <span className="hidden sm:inline">Press <kbd className="rounded border border-border px-1 py-0.5 font-mono text-xs">Enter</kbd> to send, <kbd className="rounded border border-border px-1 py-0.5 font-mono text-xs">Shift+Enter</kbd> for newline</span>
             <span className="sm:hidden">Tinat Admin Copilot</span>
             <span>Grounded in live database state</span>
           </div>

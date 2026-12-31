@@ -58,11 +58,11 @@ export function DraftQuestionsArtifact({
             <h3 className="truncate text-sm font-semibold text-foreground">
               {draft.title}
             </h3>
-            <span className="rounded-sm border border-border bg-background px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+            <span className="rounded-sm border border-border bg-background px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
               {draft.questions.length} {draft.questions.length === 1 ? "question" : "questions"}
             </span>
             {skipRuleCount > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+              <span className="inline-flex items-center gap-1 rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                 <GitBranch className="h-3 w-3" />
                 {skipRuleCount} skip {skipRuleCount === 1 ? "rule" : "rules"}
               </span>
@@ -85,12 +85,12 @@ export function DraftQuestionsArtifact({
                 {q.text}
                 {q.required && <span className="ml-0.5 text-destructive">*</span>}
               </p>
-              <span className="shrink-0 rounded-sm bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">
+              <span className="shrink-0 rounded-sm bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
                 {q.type.replace(/_/g, " ")}
               </span>
             </div>
             {(q.options.length > 0 || q.showIf) && (
-              <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+              <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 {q.options.length > 0 && (
                   <span className="truncate max-w-md">
                     {q.options.join(" · ")}

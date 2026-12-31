@@ -172,7 +172,7 @@ export function AdminEthicsBoardClient({
               <div key={m.id} className="p-4 rounded-md border border-border bg-card space-y-2 text-xs">
                 <div className="flex items-start justify-between">
                   <span className="font-semibold text-sm text-foreground">{m.name}</span>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-semibold bg-emerald-500/10 text-emerald-600">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-semibold bg-emerald-500/10 text-emerald-600">
                     Active
                   </span>
                 </div>
@@ -181,7 +181,7 @@ export function AdminEthicsBoardClient({
                   <p className="flex items-center gap-1 mt-0.5">
                     <Building className="w-3 h-3 text-muted-foreground" /> {m.institution}
                   </p>
-                  <p className="text-[11px] mt-1 text-muted-foreground">Role: {m.role}</p>
+                  <p className="text-xs mt-1 text-muted-foreground">Role: {m.role}</p>
                 </div>
               </div>
             ))}
@@ -223,7 +223,7 @@ export function AdminEthicsBoardClient({
               <div key={d.id} className="p-4 rounded-md border border-border bg-card text-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-sm text-foreground">{d.title}</span>
-                  <span className="text-muted-foreground flex items-center gap-1 text-[11px]">
+                  <span className="text-muted-foreground flex items-center gap-1 text-xs">
                     <Calendar className="w-3 h-3" /> {new Date(d.meetingDate).toLocaleDateString()}
                   </span>
                 </div>

@@ -126,19 +126,19 @@ export default async function AcademyModuleOverviewPage({ params }: Props) {
                   >
                     <div className="space-y-1 pr-4">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-muted text-[11px] font-bold text-muted-foreground group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-muted text-xs font-bold text-muted-foreground group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                           {lesson.orderIndex}
                         </span>
                         <h4 className="text-xs sm:text-sm font-bold text-foreground group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors m-0">
                           {lesson.title}
                         </h4>
                       </div>
-                      <p className="text-[11px] text-muted-foreground line-clamp-1 pl-7">
+                      <p className="text-xs text-muted-foreground line-clamp-1 pl-7">
                         {lesson.learningObjectives?.[0] || "Methodology lesson with worked examples"}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-[11px] text-muted-foreground hidden sm:inline">
+                      <span className="text-xs text-muted-foreground hidden sm:inline">
                         {lesson.readingTimeMinutes} min
                       </span>
                       <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />

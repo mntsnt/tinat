@@ -652,7 +652,7 @@ export default function ResearcherLiteraturePage() {
           <Search className="h-4 w-4" />
           <span>Search Literature</span>
           {papers.length > 0 && (
-            <span className="ml-1.5 rounded-sm bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
+            <span className="ml-1.5 rounded-sm bg-muted px-2 py-0.5 text-xs text-muted-foreground">
               {papers.length}
             </span>
           )}
@@ -672,7 +672,7 @@ export default function ResearcherLiteraturePage() {
         >
           <BookmarkCheck className="h-4 w-4" />
           <span>My Saved Literature</span>
-          <span className="ml-1.5 rounded-sm bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
+          <span className="ml-1.5 rounded-sm bg-muted px-2 py-0.5 text-xs text-muted-foreground">
             {savedReferences.length}
           </span>
         </button>
@@ -717,7 +717,7 @@ export default function ResearcherLiteraturePage() {
                       <span>{tab.label}</span>
                       {source === "all" && hasSearched && statusInfo && (
                         <span
-                          className={`rounded-sm px-1.5 py-0.5 text-[11px] font-bold ${
+                          className={`rounded-sm px-1.5 py-0.5 text-xs font-bold ${
                             isActive
                               ? "bg-white/20 text-white"
                               : statusInfo.ok
@@ -790,7 +790,7 @@ export default function ResearcherLiteraturePage() {
                   <div>
                     <label
                       htmlFor="ct-condition"
-                      className="mb-1 block text-[11px] font-semibold text-muted-foreground"
+                      className="mb-1 block text-xs font-semibold text-muted-foreground"
                     >
                       Condition / Disease (query.cond)
                     </label>
@@ -806,7 +806,7 @@ export default function ResearcherLiteraturePage() {
                   <div>
                     <label
                       htmlFor="ct-status"
-                      className="mb-1 block text-[11px] font-semibold text-muted-foreground"
+                      className="mb-1 block text-xs font-semibold text-muted-foreground"
                     >
                       Recruitment Status
                     </label>
@@ -832,7 +832,7 @@ export default function ResearcherLiteraturePage() {
                   <div>
                     <label
                       htmlFor="ct-location"
-                      className="mb-1 block text-[11px] font-semibold text-muted-foreground"
+                      className="mb-1 block text-xs font-semibold text-muted-foreground"
                     >
                       Trial Location (query.locn)
                     </label>
@@ -908,7 +908,7 @@ export default function ResearcherLiteraturePage() {
 
               {/* Quick Topic Chips */}
               <div className="flex flex-wrap items-center gap-1.5 pt-2">
-                <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mr-1">
+                <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mr-1">
                   Topics:
                 </span>
                 {QUICK_TOPICS.map((topic) => (
@@ -919,7 +919,7 @@ export default function ResearcherLiteraturePage() {
                       setQuery(topic);
                       void executeSearch(0, topic, category);
                     }}
-                    className="rounded-sm border border-border/70 bg-muted/40 px-2.5 py-1 text-[11px] font-medium text-foreground transition hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300"
+                    className="rounded-sm border border-border/70 bg-muted/40 px-2.5 py-1 text-xs font-medium text-foreground transition hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300"
                   >
                     {topic}
                   </button>
@@ -1052,7 +1052,7 @@ export default function ResearcherLiteraturePage() {
                           <span className="sr-only">Select trial for CSV export</span>
                         </label>
                       )}
-                      <span className="font-mono text-[11px] text-muted-foreground">
+                      <span className="font-mono text-xs text-muted-foreground">
                         {getIdentifierBadgeText(paper)}
                       </span>
                       {isTrial && (
@@ -1141,7 +1141,7 @@ export default function ResearcherLiteraturePage() {
 
                     {/* Conditions & Interventions for Clinical Trials */}
                     {(visibleConditions.length > 0 || visibleInterventions.length > 0) && (
-                      <div className="mb-3 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+                      <div className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                         {visibleConditions.map((cond) => (
                           <span
                             key={`cond-${cond}`}
@@ -1159,7 +1159,7 @@ export default function ResearcherLiteraturePage() {
                           </span>
                         ))}
                         {remainingTagCount > 0 && (
-                          <span className="px-1 text-[11px] text-muted-foreground">
+                          <span className="px-1 text-xs text-muted-foreground">
                             +{remainingTagCount} more
                           </span>
                         )}
@@ -1405,7 +1405,7 @@ export default function ResearcherLiteraturePage() {
                 >
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                      <span className="font-mono text-[11px] text-muted-foreground">
+                      <span className="font-mono text-xs text-muted-foreground">
                         {getIdentifierBadgeText(ref)}
                       </span>
                       {ref.source === "clinicaltrials" && (
@@ -1531,7 +1531,7 @@ export default function ResearcherLiteraturePage() {
               <p className="text-xs font-semibold text-foreground line-clamp-2">
                 {citeModalPaper.title}
               </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 {getIdentifierBadgeText(citeModalPaper)} &bull;{" "}
                 {(citeModalPaper.authorsOrSponsor ? [citeModalPaper.authorsOrSponsor] : citeModalPaper.authors)
                   .slice(0, 3)
@@ -1576,7 +1576,7 @@ export default function ResearcherLiteraturePage() {
             </div>
 
             <div className="flex items-center justify-between pt-2">
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Ready to paste into Overleaf, Word, or Tinat study description.
               </p>
               <button
@@ -1615,7 +1615,7 @@ export default function ResearcherLiteraturePage() {
                       <h3 className="text-base sm:text-lg font-bold text-foreground">
                         AI Study Design Insights
                       </h3>
-                      <span className="inline-flex items-center gap-1 rounded-sm bg-purple-500/10 px-2 py-0.5 text-[11px] font-semibold text-purple-700 dark:text-purple-300 border border-purple-500/20">
+                      <span className="inline-flex items-center gap-1 rounded-sm bg-purple-500/10 px-2 py-0.5 text-xs font-semibold text-purple-700 dark:text-purple-300 border border-purple-500/20">
                         Tinat AI
                       </span>
                     </div>
@@ -1654,7 +1654,7 @@ export default function ResearcherLiteraturePage() {
                 <p className="text-xs sm:text-sm font-semibold text-foreground line-clamp-2">
                   {insightsPaper.title}
                 </p>
-                <div className="flex items-center gap-2 flex-wrap text-[11px] text-muted-foreground">
+                <div className="flex items-center gap-2 flex-wrap text-xs text-muted-foreground">
                   <span>
                     {insightsPaper.authors.slice(0, 3).join(", ")}
                     {insightsPaper.authors.length > 3 ? " et al." : ""}
@@ -1701,7 +1701,7 @@ export default function ResearcherLiteraturePage() {
                   <span>Survey Questions</span>
                   {insightsData.recommendedQuestions?.length > 0 && (
                     <span
-                      className={`text-[11px] px-1.5 py-0.5 rounded-sm font-bold ${
+                      className={`text-xs px-1.5 py-0.5 rounded-sm font-bold ${
                         activeInsightsTab === "questions"
                           ? "bg-white/20 text-white"
                           : "bg-muted text-muted-foreground"
@@ -1826,7 +1826,7 @@ export default function ResearcherLiteraturePage() {
                             <ListChecks className="h-4 w-4 text-purple-600" />
                             Recommended Questionnaire Indicators
                           </h4>
-                          <p className="text-[11px] text-muted-foreground mt-0.5">
+                          <p className="text-xs text-muted-foreground mt-0.5">
                             Standardized for participant survey clarity & field enumerator ease.
                           </p>
                         </div>
@@ -1865,7 +1865,7 @@ export default function ResearcherLiteraturePage() {
                                     <span className="inline-flex items-center justify-center h-6 w-6 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 font-bold text-xs">
                                       {i + 1}
                                     </span>
-                                    <span className="inline-flex items-center rounded-lg bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                                    <span className="inline-flex items-center rounded-lg bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                                       {q.type === "LINEAR_SCALE"
                                         ? "5-Point Likert Scale"
                                         : q.type === "MULTIPLE_CHOICE"
@@ -1890,14 +1890,14 @@ export default function ResearcherLiteraturePage() {
                                     {isCopied ? (
                                       <>
                                         <Check className="h-3.5 w-3.5 text-emerald-600" />
-                                        <span className="text-emerald-600 font-semibold text-[11px]">
+                                        <span className="text-emerald-600 font-semibold text-xs">
                                           Copied
                                         </span>
                                       </>
                                     ) : (
                                       <>
                                         <Copy className="h-3.5 w-3.5" />
-                                        <span className="text-[11px]">Copy</span>
+                                        <span className="text-xs">Copy</span>
                                       </>
                                     )}
                                   </button>
@@ -1909,13 +1909,13 @@ export default function ResearcherLiteraturePage() {
 
                                 {/* Visual Preview of Question Controls */}
                                 <div className="rounded-md border border-border/70 bg-muted/20 p-3 pt-2.5">
-                                  <p className="text-[11px] uppercase tracking-wider font-bold text-muted-foreground mb-2">
+                                  <p className="text-xs uppercase tracking-wider font-bold text-muted-foreground mb-2">
                                     Question Preview:
                                   </p>
 
                                   {q.type === "LINEAR_SCALE" ? (
                                     <div className="space-y-2">
-                                      <div className="flex items-center justify-between text-[11px] text-muted-foreground font-medium">
+                                      <div className="flex items-center justify-between text-xs text-muted-foreground font-medium">
                                         <span>{q.scaleMinLabel || "1 - Strongly Disagree"}</span>
                                         <span>{q.scaleMaxLabel || "5 - Strongly Agree"}</span>
                                       </div>
@@ -1974,7 +1974,7 @@ export default function ResearcherLiteraturePage() {
                               <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">
                                 Background Rationale Paragraph
                               </h4>
-                              <p className="text-[11px] text-muted-foreground">
+                              <p className="text-xs text-muted-foreground">
                                 Ready to insert into study description, ethical board submission, or methodology section.
                               </p>
                             </div>
@@ -2022,12 +2022,12 @@ export default function ResearcherLiteraturePage() {
                               {copiedInsightsKey === "apa" ? (
                                 <>
                                   <Check className="h-3.5 w-3.5 text-emerald-600" />
-                                  <span className="text-emerald-600 font-semibold text-[11px]">Copied</span>
+                                  <span className="text-emerald-600 font-semibold text-xs">Copied</span>
                                 </>
                               ) : (
                                 <>
                                   <Copy className="h-3.5 w-3.5" />
-                                  <span className="text-[11px]">Copy APA</span>
+                                  <span className="text-xs">Copy APA</span>
                                 </>
                               )}
                             </button>
@@ -2054,12 +2054,12 @@ export default function ResearcherLiteraturePage() {
                               {copiedInsightsKey === "bibtex" ? (
                                 <>
                                   <Check className="h-3.5 w-3.5 text-emerald-600" />
-                                  <span className="text-emerald-600 font-semibold text-[11px]">Copied</span>
+                                  <span className="text-emerald-600 font-semibold text-xs">Copied</span>
                                 </>
                               ) : (
                                 <>
                                   <Copy className="h-3.5 w-3.5" />
-                                  <span className="text-[11px]">Copy BibTeX</span>
+                                  <span className="text-xs">Copy BibTeX</span>
                                 </>
                               )}
                             </button>
@@ -2099,7 +2099,7 @@ export default function ResearcherLiteraturePage() {
                             </span>
                             Language Localization
                           </div>
-                          <p className="text-[11px] text-muted-foreground leading-relaxed">
+                          <p className="text-xs text-muted-foreground leading-relaxed">
                             Ensure scale endpoints and options are translated into Amharic, Afaan Oromoo, or Tigrinya with culturally calibrated terminology.
                           </p>
                         </div>
@@ -2111,7 +2111,7 @@ export default function ResearcherLiteraturePage() {
                             </span>
                             Offline Data Collection
                           </div>
-                          <p className="text-[11px] text-muted-foreground leading-relaxed">
+                          <p className="text-xs text-muted-foreground leading-relaxed">
                             For rural kebeles or clinics with intermittent connectivity, instruct enumerators to use Tinat's offline cache mode for instant local sync.
                           </p>
                         </div>
@@ -2123,7 +2123,7 @@ export default function ResearcherLiteraturePage() {
                             </span>
                             Community Consent & Trust
                           </div>
-                          <p className="text-[11px] text-muted-foreground leading-relaxed">
+                          <p className="text-xs text-muted-foreground leading-relaxed">
                             Pair formal written consent with brief verbal walkthroughs to maintain clarity and participant comfort across diverse literacy levels.
                           </p>
                         </div>

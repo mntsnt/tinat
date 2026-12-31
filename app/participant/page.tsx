@@ -144,7 +144,7 @@ export default async function ParticipantDashboard() {
                 <p className="text-sm font-bold text-foreground">
                   Field data collector
                 </p>
-                <span className="rounded-sm bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                <span className="rounded-sm bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                   {assignedCollectorRecords.length}{" "}
                   {assignedCollectorRecords.length === 1
                     ? "assigned study"
@@ -169,7 +169,7 @@ export default async function ParticipantDashboard() {
           aria-label="Recent comment replies"
           className="mb-6 rounded-md border border-border bg-card p-3.5"
         >
-          <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>
               {commentReplies.length}{" "}
@@ -188,7 +188,7 @@ export default async function ParticipantDashboard() {
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-semibold text-foreground">{reply.user.name}</span>
                     {reply.user.role === "RESEARCHER" && (
-                      <span className="rounded-sm bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                      <span className="rounded-sm bg-emerald-500/10 px-1.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                         Researcher
                       </span>
                     )}
@@ -258,7 +258,7 @@ export default async function ParticipantDashboard() {
                     </span>
                   </div>
                   {study.category && (
-                    <span className="mb-1 w-fit rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                    <span className="mb-1 w-fit rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                       {study.category}
                     </span>
                   )}

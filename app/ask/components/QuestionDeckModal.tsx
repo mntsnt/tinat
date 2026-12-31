@@ -654,7 +654,7 @@ export function QuestionDeckModal({
           <div className="min-w-0 space-y-5 md:col-span-5">
             {/* Format */}
             <div className="space-y-2">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Format
               </span>
               <div className="grid grid-cols-2 gap-1.5">
@@ -688,7 +688,7 @@ export function QuestionDeckModal({
 
             {/* Layout */}
             <div className="space-y-2">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Layout
               </span>
               <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-muted/30 p-1">
@@ -718,7 +718,7 @@ export function QuestionDeckModal({
 
             {/* Theme Palette */}
             <div className="space-y-2">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Palette
               </span>
               <div className="flex flex-wrap gap-1.5">

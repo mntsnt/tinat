@@ -157,7 +157,7 @@ export function LessonReaderContainer({
 
             {lesson.references?.length > 0 && (
               <div className="my-8 pt-6 border-t border-border text-xs text-muted-foreground space-y-2">
-                <h4 className="font-bold text-foreground uppercase tracking-wider text-[11px]">
+                <h4 className="font-bold text-foreground uppercase tracking-wider text-xs">
                   Academic References (Vancouver Style)
                 </h4>
                 <ol className="list-decimal pl-4 space-y-1.5">

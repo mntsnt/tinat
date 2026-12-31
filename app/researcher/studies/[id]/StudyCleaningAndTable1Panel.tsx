@@ -512,7 +512,7 @@ export function StudyCleaningAndTable1Panel({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs sm:text-sm text-left border-collapse">
-                  <thead className="bg-muted/50 border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <thead className="bg-muted/50 border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
                     <tr>
                       <th className="p-3 font-semibold">Characteristic</th>
                       <th className="p-3 font-semibold">Overall (N={filteredResponses.length})</th>
@@ -542,7 +542,7 @@ export function StudyCleaningAndTable1Panel({
                             <div>
                               <span className="font-semibold text-foreground">{row.variable}</span>
                               {row.level && (
-                                <span className="ml-1.5 text-[11px] text-muted-foreground">({row.level})</span>
+                                <span className="ml-1.5 text-xs text-muted-foreground">({row.level})</span>
                               )}
                             </div>
                           ) : (
@@ -567,7 +567,7 @@ export function StudyCleaningAndTable1Panel({
                               >
                                 {row.pValueText}
                                 {row.testNote && (
-                                  <span className="block text-[11px] font-sans opacity-75">{row.testNote}</span>
+                                  <span className="block text-xs font-sans opacity-75">{row.testNote}</span>
                                 )}
                               </span>
                             ) : null}
@@ -589,25 +589,25 @@ export function StudyCleaningAndTable1Panel({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <Card>
               <CardContent className="p-4">
-                <p className="text-[11px] font-semibold uppercase text-muted-foreground">Total Collected</p>
+                <p className="text-xs font-semibold uppercase text-muted-foreground">Total Collected</p>
                 <p className="text-2xl font-bold mt-1">{allResponses.length}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4">
-                <p className="text-[11px] font-semibold uppercase text-muted-foreground">Missing Required</p>
+                <p className="text-xs font-semibold uppercase text-muted-foreground">Missing Required</p>
                 <p className="text-2xl font-bold text-amber-600 mt-1">{qualityAudit.missingRequiredIds.size}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4">
-                <p className="text-[11px] font-semibold uppercase text-muted-foreground">Duplicate Patterns</p>
+                <p className="text-xs font-semibold uppercase text-muted-foreground">Duplicate Patterns</p>
                 <p className="text-2xl font-bold text-rose-600 mt-1">{qualityAudit.duplicateSignatureIds.size}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4">
-                <p className="text-[11px] font-semibold uppercase text-muted-foreground">Numeric Outliers (IQR)</p>
+                <p className="text-xs font-semibold uppercase text-muted-foreground">Numeric Outliers (IQR)</p>
                 <p className="text-2xl font-bold text-blue-600 mt-1">{qualityAudit.outlierResponseIds.size}</p>
               </CardContent>
             </Card>
@@ -631,7 +631,7 @@ export function StudyCleaningAndTable1Panel({
             <CardContent className="p-0">
               <div className="max-h-[420px] overflow-auto">
                 <table className="w-full text-xs text-left border-collapse">
-                  <thead className="sticky top-0 bg-muted/80 backdrop-blur-xs border-b border-border text-[11px] uppercase text-muted-foreground">
+                  <thead className="sticky top-0 bg-muted/80 backdrop-blur-xs border-b border-border text-xs uppercase text-muted-foreground">
                     <tr>
                       <th className="p-3">Respondent</th>
                       <th className="p-3">Mode</th>
@@ -675,7 +675,7 @@ export function StudyCleaningAndTable1Panel({
                               </span>
                             )}
                             {!includedInAnalysis && (
-                              <span className="mt-1 block text-[11px] text-muted-foreground">
+                              <span className="mt-1 block text-xs text-muted-foreground">
                                 Outside active analysis cohort
                               </span>
                             )}
@@ -712,7 +712,7 @@ export function StudyCleaningAndTable1Panel({
                             <button
                               type="button"
                               onClick={() => onToggleExcludeId(resp.id)}
-                              className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
+                              className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
                                 isExcluded
                                   ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                                   : "border-border text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -729,7 +729,7 @@ export function StudyCleaningAndTable1Panel({
                 </table>
               </div>
               {allResponses.length > 100 && (
-                <p className="p-3 text-[11px] text-muted-foreground border-t border-border">
+                <p className="p-3 text-xs text-muted-foreground border-t border-border">
                   Showing first 100 records. Use the global &ldquo;Exclude flagged records&rdquo; toggle above to clean all flagged entries across the full dataset.
                 </p>
               )}
@@ -750,7 +750,7 @@ export function StudyCleaningAndTable1Panel({
             </CardHeader>
             <CardContent className="p-0 overflow-x-auto">
               <table className="w-full text-xs sm:text-sm text-left border-collapse">
-                <thead className="bg-muted/50 border-b border-border text-[11px] uppercase text-muted-foreground">
+                <thead className="bg-muted/50 border-b border-border text-xs uppercase text-muted-foreground">
                   <tr>
                     <th className="p-3">Var</th>
                     <th className="p-3">Question Label &amp; Operationalization</th>
@@ -773,7 +773,7 @@ export function StudyCleaningAndTable1Panel({
                         <td className="p-3 max-w-md space-y-1">
                           <p className="font-medium text-foreground">{row.question.text}</p>
                           {(meta?.operationalDefinition || meta?.unit || meta?.cutoffRule) && !isEditing && (
-                            <p className="text-[11px] text-muted-foreground">
+                            <p className="text-xs text-muted-foreground">
                               {meta.unit ? `[${meta.unit}] ` : ""}
                               {meta.operationalDefinition || ""}
                               {meta.cutoffRule ? ` (${meta.cutoffRule})` : ""}
@@ -840,9 +840,9 @@ export function StudyCleaningAndTable1Panel({
                           )}
                         </td>
                         <td className="p-3 space-y-1">
-                          <Badge variant="outline" className="text-[11px] font-mono">{row.question.type}</Badge>
+                          <Badge variant="outline" className="text-xs font-mono">{row.question.type}</Badge>
                           {meta?.measurementLevel && (
-                            <span className="block text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
+                            <span className="block text-xs text-emerald-700 dark:text-emerald-400 font-medium">
                               {meta.measurementLevel}
                             </span>
                           )}
@@ -853,7 +853,7 @@ export function StudyCleaningAndTable1Panel({
                             {row.missing} ({row.missingPct}%)
                           </span>
                           {row.outliers > 0 && (
-                            <span className="block text-[11px] text-blue-600">{row.outliers} IQR outliers</span>
+                            <span className="block text-xs text-blue-600">{row.outliers} IQR outliers</span>
                           )}
                         </td>
                         <td className="p-3 text-xs text-muted-foreground max-w-xs">{row.valuesHint}</td>
@@ -890,7 +890,7 @@ export function StudyCleaningAndTable1Panel({
                       </span>
                       <span className="font-semibold text-foreground">{rule.name}</span>
                     </div>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {rule.kind === "numeric_bins"
                         ? `Cutoffs: ${rule.bins.map((b) => b.label).join(", ")}`
                         : rule.kind === "category_map"

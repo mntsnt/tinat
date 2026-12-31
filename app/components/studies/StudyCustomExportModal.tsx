@@ -297,7 +297,7 @@ export function StudyCustomExportModal({
                   <h2 id="custom-study-export-title" className="text-sm font-semibold text-foreground">
                     Custom Export — Choose Rows &amp; Columns
                   </h2>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     De-identification rules still apply to all exported subsets.
                   </p>
                 </div>
@@ -329,7 +329,7 @@ export function StudyCustomExportModal({
                     </button>
                   ))}
                 </div>
-                <span className="font-mono text-[11px] text-muted-foreground">
+                <span className="font-mono text-xs text-muted-foreground">
                   {selectedResponseIds.size} / {responses.length} rows · {selectedColumnCount} cols
                 </span>
               </div>
@@ -342,7 +342,7 @@ export function StudyCustomExportModal({
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Columns ({selectedColumnCount})
                     </span>
-                    <div className="flex items-center gap-2 text-[11px]">
+                    <div className="flex items-center gap-2 text-xs">
                       <button
                         type="button"
                         onClick={() => {
@@ -398,7 +398,7 @@ export function StudyCustomExportModal({
                         className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                       />
                       <span className="font-medium text-foreground">Respondent Code</span>
-                      <span className="ml-auto text-[11px] text-muted-foreground">ID</span>
+                      <span className="ml-auto text-xs text-muted-foreground">ID</span>
                     </label>
                     <label className="flex cursor-pointer items-center gap-2 rounded-xs px-2 py-1.5 hover:bg-muted/50">
                       <input
@@ -408,7 +408,7 @@ export function StudyCustomExportModal({
                         className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                       />
                       <span className="font-medium text-foreground">Submission Timestamp</span>
-                      <span className="ml-auto text-[11px] text-muted-foreground">DATETIME</span>
+                      <span className="ml-auto text-xs text-muted-foreground">DATETIME</span>
                     </label>
                     {operationalizedScores.length > 0 && (format === "spss" || format === "r" || format === "stata") && (
                       <label className="flex cursor-pointer items-center gap-2 rounded-xs bg-emerald-500/5 px-2 py-1.5 hover:bg-emerald-500/10">
@@ -421,7 +421,7 @@ export function StudyCustomExportModal({
                         <span className="font-medium text-emerald-800 dark:text-emerald-300">
                           Operationalized Scores ({operationalizedScores.length})
                         </span>
-                        <span className="ml-auto text-[11px] text-emerald-700 dark:text-emerald-400">DERIVED</span>
+                        <span className="ml-auto text-xs text-emerald-700 dark:text-emerald-400">DERIVED</span>
                       </label>
                     )}
 
@@ -439,7 +439,7 @@ export function StudyCustomExportModal({
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-input text-emerald-600"
                         />
                         <span className="min-w-0 flex-1 text-foreground">
-                          <span className="mr-1 font-mono text-[11px] text-muted-foreground">
+                          <span className="mr-1 font-mono text-xs text-muted-foreground">
                             Q{idx + 1}.
                           </span>
                           {q.text}
@@ -455,7 +455,7 @@ export function StudyCustomExportModal({
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Rows ({selectedResponseIds.size} / {responses.length})
                     </span>
-                    <div className="flex items-center gap-2 text-[11px]">
+                    <div className="flex items-center gap-2 text-xs">
                       <button
                         type="button"
                         onClick={() =>
@@ -543,7 +543,7 @@ export function StudyCustomExportModal({
                               className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                             />
                           </th>
-                          <th className="px-2 py-2 font-mono text-[11px] text-muted-foreground">#</th>
+                          <th className="px-2 py-2 font-mono text-xs text-muted-foreground">#</th>
                           <th className="px-2.5 py-2 font-medium text-foreground">Code</th>
                           <th className="px-2.5 py-2 font-medium text-foreground">Submitted</th>
                           {previewQuestions.map((q) => (
@@ -575,19 +575,19 @@ export function StudyCustomExportModal({
                                   className="h-3.5 w-3.5 rounded border-input text-emerald-600"
                                 />
                               </td>
-                              <td className="px-2 py-1.5 font-mono text-[11px] text-muted-foreground">
+                              <td className="px-2 py-1.5 font-mono text-xs text-muted-foreground">
                                 {rowNumber}
                               </td>
-                              <td className="px-2.5 py-1.5 font-mono text-[11px] text-foreground">
+                              <td className="px-2.5 py-1.5 font-mono text-xs text-foreground">
                                 {resp.respondentCode.slice(0, 10)}
                               </td>
-                              <td className="whitespace-nowrap px-2.5 py-1.5 text-[11px] text-muted-foreground">
+                              <td className="whitespace-nowrap px-2.5 py-1.5 text-xs text-muted-foreground">
                                 {new Date(resp.submittedAt).toLocaleDateString()}
                               </td>
                               {previewQuestions.map((q) => (
                                 <td
                                   key={q.id}
-                                  className="max-w-[140px] truncate px-2.5 py-1.5 text-[11px] text-foreground"
+                                  className="max-w-[140px] truncate px-2.5 py-1.5 text-xs text-foreground"
                                 >
                                   {formatCellPreview(rowMap?.get(q.id))}
                                 </td>

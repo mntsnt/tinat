@@ -375,7 +375,7 @@ export function FormCustomExportModal({
                   <h2 id="custom-form-export-title" className="text-sm font-semibold text-foreground">
                     Filter &amp; Custom Export — Select Rows &amp; Columns
                   </h2>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Filter submissions by answer, source, or date, then choose exact columns and rows to export.
                   </p>
                 </div>
@@ -407,7 +407,7 @@ export function FormCustomExportModal({
                     </button>
                   ))}
                 </div>
-                <span className="font-mono text-[11px] text-muted-foreground">
+                <span className="font-mono text-xs text-muted-foreground">
                   {selectedResponseIds.size} / {responses.length} rows · {selectedColumnCount} cols
                 </span>
               </div>
@@ -420,7 +420,7 @@ export function FormCustomExportModal({
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Columns ({selectedColumnCount})
                     </span>
-                    <div className="flex items-center gap-2 text-[11px]">
+                    <div className="flex items-center gap-2 text-xs">
                       <button
                         type="button"
                         onClick={() => {
@@ -525,7 +525,7 @@ export function FormCustomExportModal({
                         />
                         <span className="min-w-0 flex-1 text-foreground leading-snug">
                           {q.text}
-                          <span className="ml-1.5 text-[11px] text-muted-foreground">
+                          <span className="ml-1.5 text-xs text-muted-foreground">
                             ({q.type.replace(/_/g, " ")})
                           </span>
                         </span>
@@ -540,7 +540,7 @@ export function FormCustomExportModal({
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Filter &amp; Select Rows ({selectedResponseIds.size} selected · {indexedFilteredRows.length} matching)
                     </span>
-                    <div className="flex items-center gap-2 text-[11px]">
+                    <div className="flex items-center gap-2 text-xs">
                       <button
                         type="button"
                         onClick={selectOnlyFilteredRows}
@@ -669,7 +669,7 @@ export function FormCustomExportModal({
                         <button
                           type="button"
                           onClick={clearFilters}
-                          className="text-[11px] font-medium text-muted-foreground hover:text-foreground underline"
+                          className="text-xs font-medium text-muted-foreground hover:text-foreground underline"
                         >
                           Reset filters
                         </button>
@@ -695,7 +695,7 @@ export function FormCustomExportModal({
                         variant="outline"
                         size="sm"
                         onClick={applyRowRange}
-                        className="h-7.5 px-2.5 text-[11px]"
+                        className="h-7.5 px-2.5 text-xs"
                       >
                         Apply range
                       </Button>

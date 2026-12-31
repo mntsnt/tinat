@@ -796,7 +796,7 @@ function ReportTableCard({
           <span className="text-xs font-semibold text-foreground">
             {block.title || "Data Table"}
           </span>
-          <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+          <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
             {block.rows.length} {block.rows.length === 1 ? "row" : "rows"}
           </span>
         </div>
@@ -805,7 +805,7 @@ function ReportTableCard({
             type="button"
             onClick={copyTableTsv}
             title="Copy table to clipboard (Excel / Sheets compatible)"
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           >
             {copied ? (
               <>
@@ -823,7 +823,7 @@ function ReportTableCard({
             type="button"
             onClick={downloadCsv}
             title="Download as CSV"
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           >
             <Download className="h-3 w-3" />
             <span>CSV</span>

@@ -36,7 +36,7 @@ export function AuthStepper({ currentStep }: AuthStepperProps) {
                   {isDone ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : step.num}
                 </div>
                 <span
-                  className={`text-[11px] font-medium whitespace-nowrap ${
+                  className={`text-xs font-medium whitespace-nowrap ${
                     isCurrent
                       ? "text-foreground font-semibold"
                       : isDone

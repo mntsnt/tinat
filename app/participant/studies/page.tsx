@@ -268,7 +268,7 @@ export default async function StudyDiscoveryPage({
                 )}
                 {/* Category Top Banner */}
                 <div className="px-6 pt-5 pb-0 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-sm truncate max-w-[180px]">
+                  <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-sm truncate max-w-[180px]">
                     {study.category || "Health Research"}
                   </span>
 
@@ -277,12 +277,12 @@ export default async function StudyDiscoveryPage({
                       +{study.rewardCredits > 0 ? study.rewardCredits : 5} TC
                     </Badge>
                     {study.isPrivate && (
-                      <span className="text-[11px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-sm flex items-center gap-1">
+                      <span className="text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-sm flex items-center gap-1">
                         <Lock className="w-3 h-3" /> Private (Assigned)
                       </span>
                     )}
                     {study.collectorsNeeded > 0 && (
-                      <span className="text-[11px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded-sm flex items-center gap-1">
+                      <span className="text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded-sm flex items-center gap-1">
                         <Users className="w-3 h-3" /> Field
                       </span>
                     )}
@@ -351,7 +351,7 @@ export default async function StudyDiscoveryPage({
                       {study._count.questions} questions
                     </span>
                     {study.targetPopulation && (
-                      <span className="truncate max-w-full text-[11px] text-muted-foreground/90 bg-muted px-2 py-0.5 rounded">
+                      <span className="truncate max-w-full text-xs text-muted-foreground/90 bg-muted px-2 py-0.5 rounded">
                         Cohort: {study.targetPopulation}
                       </span>
                     )}
@@ -369,7 +369,7 @@ export default async function StudyDiscoveryPage({
                           }}
                         />
                       </div>
-                      <span className="whitespace-nowrap font-medium text-foreground text-[11px]">
+                      <span className="whitespace-nowrap font-medium text-foreground text-xs">
                         {spotsRemaining} spots left
                       </span>
                     </div>

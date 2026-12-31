@@ -678,7 +678,7 @@ export default function FieldCollectionPage() {
               <ChevronLeft className="w-4 h-4" />
               <span>Dashboard</span>
             </button>
-            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-3 py-1 rounded-sm border border-emerald-500/20">
+            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-3 py-1 rounded-sm border border-emerald-500/20">
               Field Collection Mode
             </span>
           </header>
@@ -719,7 +719,7 @@ export default function FieldCollectionPage() {
                 <span className="text-xs font-bold text-foreground uppercase tracking-wider block">
                   Questionnaire Sections ({sections.length} Parts &bull; {questions.length} Indicators)
                 </span>
-                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
+                <span className="text-xs font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-sm">
                   Real-Time Logic Active
                 </span>
               </div>
@@ -862,19 +862,19 @@ export default function FieldCollectionPage() {
                           >
                             <div className="space-y-1">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-muted text-[11px] font-bold text-foreground">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-muted text-xs font-bold text-foreground">
                                   Q{globalIndex + 1}
                                 </span>
                                 {skipStatus.skipped ? (
-                                  <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase bg-amber-500/10 px-1.5 py-0.5 rounded">
+                                  <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase bg-amber-500/10 px-1.5 py-0.5 rounded">
                                     Skipped
                                   </span>
                                 ) : question.required ? (
-                                  <span className="text-[11px] font-bold text-rose-500 uppercase">
+                                  <span className="text-xs font-bold text-rose-500 uppercase">
                                     Required
                                   </span>
                                 ) : (
-                                  <span className="text-[11px] font-medium text-muted-foreground">
+                                  <span className="text-xs font-medium text-muted-foreground">
                                     Optional
                                   </span>
                                 )}
@@ -887,20 +887,20 @@ export default function FieldCollectionPage() {
                             <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/40 text-xs">
                               <div className="truncate flex-1">
                                 {skipStatus.skipped ? (
-                                  <span className="text-amber-700 dark:text-amber-300 italic text-[11px] truncate block">
+                                  <span className="text-amber-700 dark:text-amber-300 italic text-xs truncate block">
                                     {displayAnswer}
                                   </span>
                                 ) : isProvided ? (
-                                  <span className="text-emerald-700 dark:text-emerald-300 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-md text-[11px] truncate block">
+                                  <span className="text-emerald-700 dark:text-emerald-300 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-md text-xs truncate block">
                                     {displayAnswer}
                                   </span>
                                 ) : (
-                                  <span className="text-muted-foreground italic text-[11px]">
+                                  <span className="text-muted-foreground italic text-xs">
                                     Not recorded
                                   </span>
                                 )}
                               </div>
-                              <span className="text-[11px] font-semibold text-muted-foreground group-hover:text-emerald-600 inline-flex items-center gap-1 shrink-0">
+                              <span className="text-xs font-semibold text-muted-foreground group-hover:text-emerald-600 inline-flex items-center gap-1 shrink-0">
                                 <Edit3 className="w-3 h-3" />
                                 <span>Edit</span>
                               </span>
@@ -981,7 +981,7 @@ export default function FieldCollectionPage() {
             <h2 className="text-xs font-bold text-foreground truncate">
               {study.title}
             </h2>
-            <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground mt-0.5">
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
               <span className="font-semibold text-emerald-600">{answeredCount} of {questions.length} answered</span>
               <span>&bull;</span>
               <span>{progressPercent}%</span>
@@ -998,10 +998,10 @@ export default function FieldCollectionPage() {
         </div>
 
         {/* Filter Toggle */}
-        <div className="px-3 py-2 border-b border-border bg-muted/20 flex items-center justify-between text-[11px]">
+        <div className="px-3 py-2 border-b border-border bg-muted/20 flex items-center justify-between text-xs">
           <span className="font-semibold text-muted-foreground flex items-center gap-1.5">
             <span>Outline</span>
-            <span className="text-[11px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-mono">
+            <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-mono">
               Branching ON
             </span>
           </span>
@@ -1026,11 +1026,11 @@ export default function FieldCollectionPage() {
 
             return (
               <div key={sIdx} className="space-y-1.5">
-                <div className="flex items-center justify-between px-1.5 text-[11px]">
+                <div className="flex items-center justify-between px-1.5 text-xs">
                   <span className={`font-bold uppercase tracking-wider ${isSectionActive ? "text-emerald-600" : "text-muted-foreground"}`}>
                     {section.part}
                   </span>
-                  <span className="text-[11px] text-muted-foreground truncate max-w-[150px]">
+                  <span className="text-xs text-muted-foreground truncate max-w-[150px]">
                     {section.title}
                   </span>
                 </div>
@@ -1057,21 +1057,21 @@ export default function FieldCollectionPage() {
                             : skipStatusClass(skipCheck.skipped, isAnswered)
                         }`}
                       >
-                        <span className={skipCheck.skipped ? "line-through opacity-60 text-[11px]" : ""}>
+                        <span className={skipCheck.skipped ? "line-through opacity-60 text-xs" : ""}>
                           {idx + 1}
                         </span>
                         {isAnswered && !isCurrent && !skipCheck.skipped && (
-                          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-emerald-600 text-[11px] text-white">
+                          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-emerald-600 text-xs text-white">
                             ✓
                           </span>
                         )}
                         {skipCheck.skipped && !isCurrent && (
-                          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-amber-500 text-[11px] text-white">
+                          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-amber-500 text-xs text-white">
                             -
                           </span>
                         )}
                         {sq.required && !isAnswered && !isCurrent && !skipCheck.skipped && (
-                          <span className="absolute top-0.5 right-1 text-[11px] text-rose-500">
+                          <span className="absolute top-0.5 right-1 text-xs text-rose-500">
                             *
                           </span>
                         )}
@@ -1139,7 +1139,7 @@ export default function FieldCollectionPage() {
             <div className="min-w-0 hidden sm:block">
               <div className="flex items-center gap-2">
                 {currentSection && (
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider shrink-0">
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider shrink-0">
                     {currentSection.part}
                   </span>
                 )}
@@ -1152,11 +1152,11 @@ export default function FieldCollectionPage() {
 
           {/* Right: Step Counter, Exit */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div className="hidden sm:inline-flex items-center rounded-sm border border-border bg-muted/50 px-2.5 py-1 text-[11px] font-semibold text-muted-foreground" role="status" aria-live="polite">
+            <div className="hidden sm:inline-flex items-center rounded-sm border border-border bg-muted/50 px-2.5 py-1 text-xs font-semibold text-muted-foreground" role="status" aria-live="polite">
               {syncStatus === "SYNCED" ? "Synced" : syncStatus === "OFFLINE" ? "Offline" : syncStatus === "PENDING" ? "Pending" : syncStatus === "SYNCING" ? "Syncing" : "Sync failed"}
             </div>
             {syncStatus === "FAILED" && (
-              <button type="button" onClick={() => window.dispatchEvent(new Event("online"))} className="hidden text-[11px] font-bold text-primary underline sm:block">
+              <button type="button" onClick={() => window.dispatchEvent(new Event("online"))} className="hidden text-xs font-bold text-primary underline sm:block">
                 Retry
               </button>
             )}
@@ -1207,24 +1207,24 @@ export default function FieldCollectionPage() {
             <div className="space-y-2.5 border-b border-border/60 pb-5">
               <div className="flex items-center gap-2 flex-wrap">
                 {currentSection && (
-                  <span className="inline-flex items-center rounded-lg bg-muted text-muted-foreground px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider border border-border/60">
+                  <span className="inline-flex items-center rounded-lg bg-muted text-muted-foreground px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider border border-border/60">
                     {currentSection.part}: {currentSection.title}
                   </span>
                 )}
-                <span className="inline-flex items-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider">
                   Question {currentStep + 1} of {questions.length}
                 </span>
                 {currentSkip.skipped ? (
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 px-2 py-0.5 text-[11px] font-bold border border-amber-500/30">
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 px-2 py-0.5 text-xs font-bold border border-amber-500/30">
                     <SkipForward className="w-3 h-3" />
                     Skipped by Logic
                   </span>
                 ) : q.required ? (
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 px-2 py-0.5 text-[11px] font-semibold">
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 px-2 py-0.5 text-xs font-semibold">
                     * {t.required}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center rounded-lg bg-muted text-muted-foreground px-2 py-0.5 text-[11px] font-medium">
+                  <span className="inline-flex items-center rounded-lg bg-muted text-muted-foreground px-2 py-0.5 text-xs font-medium">
                     {t.optional}
                   </span>
                 )}
@@ -1244,7 +1244,7 @@ export default function FieldCollectionPage() {
                   <SkipForward className="w-7 h-7" />
                 </div>
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-500/20 px-3 py-1 rounded-sm border border-amber-500/30 inline-block">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-500/20 px-3 py-1 rounded-sm border border-amber-500/30 inline-block">
                     Real-Time Logic Branch
                   </span>
                   <h3 className="text-base sm:text-lg font-bold text-foreground">
@@ -1331,7 +1331,7 @@ export default function FieldCollectionPage() {
                               {questionTranslations[q.id]?.options?.[opt.id] || opt.text}
                             </span>
                           </div>
-                          <span className="hidden sm:inline-block text-[11px] font-mono font-semibold text-muted-foreground shrink-0">
+                          <span className="hidden sm:inline-block text-xs font-mono font-semibold text-muted-foreground shrink-0">
                             [{optIndex + 1}]
                           </span>
                         </button>
@@ -1382,7 +1382,7 @@ export default function FieldCollectionPage() {
                 {/* MULTIPLE_CHOICE */}
                 {q.type === "MULTIPLE_CHOICE" && (
                   <div className="space-y-3">
-                    <p className="text-[11px] text-muted-foreground font-medium mb-1">
+                    <p className="text-xs text-muted-foreground font-medium mb-1">
                       Select all options that apply:
                     </p>
                     <div
@@ -1699,14 +1699,14 @@ export default function FieldCollectionPage() {
             </button>
 
             {/* Center: Desktop Key Indicator or Required Hint */}
-            <div className="hidden md:flex items-center gap-2 text-[11px] text-muted-foreground font-medium">
+            <div className="hidden md:flex items-center gap-2 text-xs text-muted-foreground font-medium">
               {currentSkip.skipped ? (
                 <span className="text-amber-600 dark:text-amber-400 text-xs font-semibold flex items-center gap-1">
                   <SkipForward className="w-3.5 h-3.5" />
                   <span>Skipped by survey branching logic</span>
                 </span>
               ) : canAdvance ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted border border-border text-[11px] font-mono">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted border border-border text-xs font-mono">
                   <span>Press</span>
                   <CornerDownLeft className="w-3.5 h-3.5 text-emerald-600" />
                   <span className="font-bold text-foreground">Enter</span>
@@ -1776,7 +1776,7 @@ export default function FieldCollectionPage() {
                 const sectionQuestions = questions.slice(section.start, section.end + 1);
                 return (
                   <div key={sIdx} className="space-y-1.5">
-                    <div className="text-[11px] font-bold text-emerald-600 uppercase">
+                    <div className="text-xs font-bold text-emerald-600 uppercase">
                       {section.part}: {section.title}
                     </div>
                     <div className="grid grid-cols-6 gap-2">

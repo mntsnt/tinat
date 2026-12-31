@@ -321,14 +321,14 @@ export function ProjectTeamChat({
           <div className="flex items-center justify-end gap-2">
             <span
               title="Refreshes automatically every 5s"
-              className="hidden items-center gap-1.5 pr-1 text-[11px] text-muted-foreground sm:flex"
+              className="hidden items-center gap-1.5 pr-1 text-xs text-muted-foreground sm:flex"
             >
               <span
                 className={`h-2 w-2 rounded-full ${
                   isRefreshing ? "animate-pulse bg-amber-500" : "bg-emerald-500"
                 }`}
               />
-              <span className="text-[11px]">Live</span>
+              <span className="text-xs">Live</span>
             </span>
 
             <button
@@ -390,7 +390,7 @@ export function ProjectTeamChat({
                 <span className="capitalize">#{channel.label}</span>
                 {msgCount > 0 && (
                   <span
-                    className={`ml-1 rounded-sm px-1.5 py-0.5 text-[11px] font-bold ${
+                    className={`ml-1 rounded-sm px-1.5 py-0.5 text-xs font-bold ${
                       isActive
                         ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950"
                         : "bg-muted-foreground/15 text-muted-foreground"
@@ -452,7 +452,7 @@ export function ProjectTeamChat({
             </div>
             <span
               title="Private project room"
-              className="flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-sm"
+              className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-sm"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
               Private room
@@ -501,7 +501,7 @@ export function ProjectTeamChat({
                       {showDate && (
                         <div className="mb-4 flex items-center gap-3 py-1">
                           <span className="h-px w-6 bg-emerald-600/50" />
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                             {formatMessageDate(message.createdAt)}
                           </span>
                           <span className="h-px flex-1 bg-border" />
@@ -523,12 +523,12 @@ export function ProjectTeamChat({
                               {isOwnMessage ? "You" : message.sender.name || "Collaborator"}
                             </span>
                             {!isOwnMessage && (
-                              <span className="text-[11px] text-muted-foreground capitalize">
+                              <span className="text-xs text-muted-foreground capitalize">
                                 {senderRole}
                                 {message.sender.institution ? ` · ${message.sender.institution}` : ""}
                               </span>
                             )}
-                            <time className="ml-auto text-[11px] tabular-nums text-muted-foreground">
+                            <time className="ml-auto text-xs tabular-nums text-muted-foreground">
                               {formatMessageTime(message.createdAt)}
                             </time>
                           </div>
@@ -590,7 +590,7 @@ export function ProjectTeamChat({
                 {isSending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </button>
             </div>
-            <div className="mt-1.5 flex items-center justify-between px-1 text-[11px] text-muted-foreground">
+            <div className="mt-1.5 flex items-center justify-between px-1 text-xs text-muted-foreground">
               <span className="hidden sm:inline">Enter to send · Shift + Enter for new line</span>
               <span className="sm:hidden">Team Chat</span>
               <span>{draft.length}/1500</span>
@@ -681,21 +681,21 @@ export function ProjectTeamChat({
                               {member.name || "Collaborator"}
                             </p>
                             {isCurrent && (
-                              <span className="shrink-0 rounded-sm bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                              <span className="shrink-0 rounded-sm bg-emerald-500/10 px-1.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                                 You
                               </span>
                             )}
                             {isLead && (
-                              <span className="shrink-0 rounded-sm bg-primary/10 px-1.5 py-0.5 text-[11px] font-medium text-primary">
+                              <span className="shrink-0 rounded-sm bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary">
                                 Lead
                               </span>
                             )}
                           </div>
-                          <p className="truncate text-[11px] text-muted-foreground capitalize">
+                          <p className="truncate text-xs text-muted-foreground capitalize">
                             {displayRole}
                           </p>
                           {member.institution && (
-                            <p className="truncate text-[11px] text-muted-foreground">
+                            <p className="truncate text-xs text-muted-foreground">
                               {member.institution}
                             </p>
                           )}
@@ -708,7 +708,7 @@ export function ProjectTeamChat({
             </div>
 
             {/* Privacy guidelines */}
-            <div className="shrink-0 border-t border-border bg-emerald-500/[0.04] p-3 text-[11px] text-muted-foreground">
+            <div className="shrink-0 border-t border-border bg-emerald-500/[0.04] p-3 text-xs text-muted-foreground">
               <span className="font-semibold text-foreground">Research Ethics:</span> Maintain protocol compliance and participant privacy.
             </div>
           </aside>

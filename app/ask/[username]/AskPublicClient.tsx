@@ -193,7 +193,7 @@ export function AskPublicClient({
 
             {session && (
               <div className="mt-4 rounded-xl border border-border/60 bg-muted/35 px-3.5 py-2.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   <MessageSquare className="h-3 w-3" />
                   <span>{session.title}</span>
                 </div>
@@ -225,13 +225,13 @@ export function AskPublicClient({
                     maxLength={maxChars}
                     disabled={isSubmitting}
                   />
-                  <div className="flex items-center justify-between border-t border-border/40 px-3.5 py-2 text-[11px] text-muted-foreground">
+                  <div className="flex items-center justify-between border-t border-border/40 px-3.5 py-2 text-xs text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
                       <Lock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                       <span>No account needed</span>
                     </span>
                     <div className="flex items-center gap-2.5">
-                      <span className="hidden sm:inline font-mono text-[11px] opacity-70">
+                      <span className="hidden sm:inline font-mono text-xs opacity-70">
                         Ctrl+Enter
                       </span>
                       <span
@@ -302,7 +302,7 @@ export function AskPublicClient({
         </div>
 
         {/* Subtle Privacy Footnote */}
-        <p className="mt-4 text-center text-[11px] text-muted-foreground/80">
+        <p className="mt-4 text-center text-xs text-muted-foreground/80">
           Powered by Tinat Ask · Strictly confidential questions without sign-up
         </p>
 
@@ -313,7 +313,7 @@ export function AskPublicClient({
               <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Public Answers
               </h2>
-              <span className="font-mono text-[11px] text-muted-foreground">
+              <span className="font-mono text-xs text-muted-foreground">
                 {publicQuestions.length}
               </span>
             </div>
@@ -331,7 +331,7 @@ export function AskPublicClient({
                         {question.questionText}
                       </p>
                       {dateLabel && (
-                        <span className="shrink-0 font-mono text-[11px] text-muted-foreground pt-0.5">
+                        <span className="shrink-0 font-mono text-xs text-muted-foreground pt-0.5">
                           {dateLabel}
                         </span>
                       )}

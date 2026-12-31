@@ -110,7 +110,7 @@ export function FormSkipLogicControl({
         <button
           type="button"
           onClick={handleEnable}
-          className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <GitBranch className="h-3 w-3" />
           <span>Add skip logic</span>
@@ -128,7 +128,7 @@ export function FormSkipLogicControl({
   return (
     <div className="mt-3 rounded-md border border-emerald-500/25 bg-emerald-500/5 px-3 py-2.5">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
           <GitBranch className="h-3.5 w-3.5" />
           Only show if
         </span>

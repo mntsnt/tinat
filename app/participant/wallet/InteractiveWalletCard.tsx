@@ -157,17 +157,17 @@ export function InteractiveWalletCard({
                 <TinatLogo size={16} variant="color" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs font-black tracking-[0.2em] sm:tracking-[0.25em] text-white leading-tight">
+                <p className="text-xs sm:text-xs font-black tracking-[0.2em] sm:tracking-[0.25em] text-white leading-tight">
                   TINAT
                 </p>
-                <p className="text-[11px] sm:text-[11px] uppercase tracking-wider text-emerald-400 font-semibold leading-tight mt-0.5 truncate">
+                <p className="text-xs sm:text-xs uppercase tracking-wider text-emerald-400 font-semibold leading-tight mt-0.5 truncate">
                   {isCollector ? "Field Contributor Pass" : "Health Contributor Pass"}
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <span className="inline-flex items-center gap-1 text-[11px] sm:text-[11px] uppercase tracking-wider font-semibold text-emerald-300 px-1.5 sm:px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 text-xs sm:text-xs uppercase tracking-wider font-semibold text-emerald-300 px-1.5 sm:px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 whitespace-nowrap">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
                 Verified
               </span>
@@ -190,12 +190,12 @@ export function InteractiveWalletCard({
 
             {/* Clear, High-Contrast Available Balance */}
             <div className="text-right min-w-0">
-              <p className="text-[11px] sm:text-[11px] uppercase tracking-wider text-emerald-400 font-bold">
+              <p className="text-xs sm:text-xs uppercase tracking-wider text-emerald-400 font-bold">
                 Participation TC
               </p>
               <p className="text-xl sm:text-3xl font-black tracking-tight text-white font-mono mt-0.5 whitespace-nowrap">
                 {Math.floor(balance ?? 0).toLocaleString()}{" "}
-                <span className="text-[11px] sm:text-xs font-bold text-emerald-400">TC</span>
+                <span className="text-xs sm:text-xs font-bold text-emerald-400">TC</span>
               </p>
             </div>
           </div>
@@ -223,19 +223,19 @@ export function InteractiveWalletCard({
           {/* 4. Footer: Cardholder, Valid Thru, and Mastercard Interlocking Circles */}
           <div className="flex items-end justify-between gap-2 pt-1 sm:pt-2 min-w-0">
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] uppercase tracking-wider text-white/50 font-medium">
+              <p className="text-xs uppercase tracking-wider text-white/50 font-medium">
                 Cardholder
               </p>
-              <p className="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white truncate mt-0.5">
+              <p className="text-xs sm:text-xs font-bold tracking-wider uppercase text-white truncate mt-0.5">
                 {userName}
               </p>
             </div>
 
             <div className="text-center px-1 sm:px-2 shrink-0">
-              <p className="text-[11px] uppercase tracking-wider text-white/50 font-medium whitespace-nowrap">
+              <p className="text-xs uppercase tracking-wider text-white/50 font-medium whitespace-nowrap">
                 Valid Thru
               </p>
-              <p className="text-[11px] sm:text-xs font-mono font-bold text-white mt-0.5 whitespace-nowrap">
+              <p className="text-xs sm:text-xs font-mono font-bold text-white mt-0.5 whitespace-nowrap">
                 12/28
               </p>
             </div>

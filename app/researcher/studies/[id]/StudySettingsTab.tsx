@@ -403,7 +403,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
                 placeholder="0"
                 className="text-sm"
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Current response count: {study.responsesCount} responses.
               </p>
             </div>
@@ -466,7 +466,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
                   <Globe className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-xs text-foreground block">Public Study</span>
-                    <span className="text-[11px] text-muted-foreground block mt-0.5">
+                    <span className="text-xs text-muted-foreground block mt-0.5">
                       Open to discovery across Tinat. Any participant can participate.
                     </span>
                   </div>
@@ -484,7 +484,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
                   <Lock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-xs text-foreground block">Private Study</span>
-                    <span className="text-[11px] text-muted-foreground block mt-0.5">
+                    <span className="text-xs text-muted-foreground block mt-0.5">
                       Hidden from discovery. Only assigned participants or field collectors can access.
                     </span>
                   </div>
@@ -599,7 +599,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
                       <span className="font-semibold text-foreground block">
                         {p.user.name || p.user.email}
                       </span>
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {p.user.username ? `@${p.user.username} · ` : ""}{p.user.email}
                       </span>
                     </div>
@@ -667,7 +667,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
             <div className="rounded-md border border-border p-3.5 bg-muted/20 space-y-2 flex flex-col justify-between">
               <div>
                 <p className="text-xs font-bold text-foreground">Pause Recruitment</p>
-                <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
+                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
                   Temporarily stop accepting responses.
                 </p>
               </div>
@@ -687,7 +687,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
             <div className="rounded-md border border-border p-3.5 bg-muted/20 space-y-2 flex flex-col justify-between">
               <div>
                 <p className="text-xs font-bold text-foreground">Resume Intake</p>
-                <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
+                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
                   Open study for participant responses.
                 </p>
               </div>
@@ -707,7 +707,7 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
             <div className="rounded-md border border-border p-3.5 bg-muted/20 space-y-2 flex flex-col justify-between">
               <div>
                 <p className="text-xs font-bold text-foreground">Mark Completed</p>
-                <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
+                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
                   Close study permanently once data is collected.
                 </p>
               </div>

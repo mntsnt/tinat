@@ -338,11 +338,11 @@ function ProjectCard({ project }: { project: ProjectSummary }) {
     >
       {/* Header row */}
       <div className="flex items-start justify-between gap-2 mb-3">
-        <span className="text-[11px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded bg-muted text-muted-foreground">
+        <span className="text-xs font-semibold tracking-wide uppercase px-2 py-0.5 rounded bg-muted text-muted-foreground">
           {project.studyDesign?.replace(/_/g, " ") || project.category || "Research"}
         </span>
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className={`rounded-sm px-2 py-0.5 text-[11px] font-semibold ${statusColors[statusLabel] ?? statusColors.ARCHIVED}`}>
+          <span className={`rounded-sm px-2 py-0.5 text-xs font-semibold ${statusColors[statusLabel] ?? statusColors.ARCHIVED}`}>
             {statusLabel.charAt(0) + statusLabel.slice(1).toLowerCase()}
           </span>
           {project.visibility === "PUBLIC" ? (
@@ -380,7 +380,7 @@ function ProjectCard({ project }: { project: ProjectSummary }) {
         {/* Footer */}
         <div className="flex items-center justify-between pt-3 border-t border-border">
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <span className={`text-[11px] font-medium px-2 py-0.5 rounded-sm border ${healthColor}`}>
+            <span className={`text-xs font-medium px-2 py-0.5 rounded-sm border ${healthColor}`}>
               {progress.health.label}
             </span>
             <div className="flex items-center gap-1">
@@ -394,13 +394,13 @@ function ProjectCard({ project }: { project: ProjectSummary }) {
             {members.slice(0, 3).map((m) => (
               <div
                 key={m.id}
-                className="h-6 w-6 rounded-full ring-2 ring-card bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center uppercase"
+                className="h-6 w-6 rounded-full ring-2 ring-card bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center uppercase"
               >
                 {m.user?.name?.charAt(0) || "U"}
               </div>
             ))}
             {members.length > 3 && (
-              <div className="h-6 w-6 rounded-full ring-2 ring-card bg-muted text-muted-foreground text-[11px] font-bold flex items-center justify-center">
+              <div className="h-6 w-6 rounded-full ring-2 ring-card bg-muted text-muted-foreground text-xs font-bold flex items-center justify-center">
                 +{members.length - 3}
               </div>
             )}

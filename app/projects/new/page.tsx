@@ -323,7 +323,7 @@ export default function NewProjectPage() {
                           <div className="flex items-center gap-1.5 mb-0.5">
                             <span className="text-xs font-semibold text-foreground leading-tight">{tmpl.title}</span>
                           </div>
-                          <p className="text-[11px] text-muted-foreground leading-snug">{tmpl.description}</p>
+                          <p className="text-xs text-muted-foreground leading-snug">{tmpl.description}</p>
                         </div>
                         {isSelected && <Check className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5 ml-auto" />}
                       </button>
@@ -408,7 +408,7 @@ export default function NewProjectPage() {
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-muted-foreground mt-2">You can add these later once approval is granted.</p>
+                <p className="text-xs text-muted-foreground mt-2">You can add these later once approval is granted.</p>
               </div>
 
               {/* Invite team */}

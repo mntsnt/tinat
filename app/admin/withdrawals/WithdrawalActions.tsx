@@ -16,7 +16,7 @@ export default function WithdrawalActions({ status }: Props) {
           {status === "PENDING" ? "Paused (Read-Only)" : status || "Archived"}
         </Badge>
       </div>
-      <p className="text-[11px] text-muted-foreground italic">
+      <p className="text-xs text-muted-foreground italic">
         Payout operations are paused. No external funds can be disbursed.
       </p>
     </div>

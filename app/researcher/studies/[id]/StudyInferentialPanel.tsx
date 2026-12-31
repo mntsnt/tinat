@@ -393,7 +393,7 @@ export function StudyInferentialPanel({
                     </p>
                   )}
                   {groupComparison.warnings.map((w, idx) => (
-                    <p key={idx} className="text-[11px] text-amber-700 dark:text-amber-300">
+                    <p key={idx} className="text-xs text-amber-700 dark:text-amber-300">
                       Note: {w}
                     </p>
                   ))}
@@ -402,7 +402,7 @@ export function StudyInferentialPanel({
 
               <div className="overflow-x-auto rounded-md border border-border">
                 <table className="w-full text-xs sm:text-sm text-left border-collapse">
-                  <thead className="bg-muted/50 border-b border-border text-[11px] uppercase text-muted-foreground">
+                  <thead className="bg-muted/50 border-b border-border text-xs uppercase text-muted-foreground">
                     <tr>
                       <th className="p-3">Subgroup</th>
                       <th className="p-3 font-mono">n</th>
@@ -616,7 +616,7 @@ export function StudyInferentialPanel({
 
                     <div className="overflow-x-auto rounded-md border border-border">
                       <table className="w-full text-xs sm:text-sm text-left border-collapse">
-                        <thead className="bg-muted/50 border-b border-border text-[11px] uppercase text-muted-foreground">
+                        <thead className="bg-muted/50 border-b border-border text-xs uppercase text-muted-foreground">
                           <tr>
                             <th className="p-3">Predictor Term</th>
                             <th className="p-3 font-mono">Crude OR (95% CI)</th>
@@ -630,14 +630,14 @@ export function StudyInferentialPanel({
                             <tr key={meta.termName} className="hover:bg-muted/20">
                               <td className="p-3">
                                 <span className="font-medium text-foreground">{meta.termName}</span>
-                                <span className="block text-[11px] text-muted-foreground">{meta.referenceNote}</span>
+                                <span className="block text-xs text-muted-foreground">{meta.referenceNote}</span>
                               </td>
                               <td className="p-3 font-mono text-xs">
                                 {crude ? (
                                   <>
                                     <span>{`${crude.or.toFixed(2)} (${crude.ciLo.toFixed(2)}–${crude.ciHi.toFixed(2)})`}</span>
                                     {logisticTable.mvModel && crude.n !== logisticTable.mvModel.n && (
-                                      <span className="block text-[11px] font-sans text-muted-foreground">
+                                      <span className="block text-xs font-sans text-muted-foreground">
                                         n = {crude.n}
                                       </span>
                                     )}
@@ -730,30 +730,30 @@ export function StudyInferentialPanel({
               <>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="rounded-md border border-border bg-muted/20 p-3">
-                    <span className="text-[11px] font-bold uppercase text-muted-foreground">Pearson r</span>
+                    <span className="text-xs font-bold uppercase text-muted-foreground">Pearson r</span>
                     <div className="text-xl font-bold font-mono mt-0.5">{corrData.stats.pearsonR.toFixed(3)}</div>
-                    <span className="block text-[11px] text-muted-foreground">p = {formatP(corrData.stats.pearsonP)}</span>
-                    <span className="block text-[11px] font-mono text-muted-foreground">
+                    <span className="block text-xs text-muted-foreground">p = {formatP(corrData.stats.pearsonP)}</span>
+                    <span className="block text-xs font-mono text-muted-foreground">
                       95% CI [{corrData.stats.pearsonCiLower.toFixed(2)}, {corrData.stats.pearsonCiUpper.toFixed(2)}]
                     </span>
                   </div>
                   <div className="rounded-md border border-border bg-muted/20 p-3">
-                    <span className="text-[11px] font-bold uppercase text-muted-foreground">Spearman ρ</span>
+                    <span className="text-xs font-bold uppercase text-muted-foreground">Spearman ρ</span>
                     <div className="text-xl font-bold font-mono mt-0.5">{corrData.stats.spearmanRho.toFixed(3)}</div>
-                    <span className="text-[11px] text-muted-foreground">p = {formatP(corrData.stats.spearmanP)}</span>
+                    <span className="text-xs text-muted-foreground">p = {formatP(corrData.stats.spearmanP)}</span>
                   </div>
                   <div className="rounded-md border border-border bg-muted/20 p-3">
-                    <span className="text-[11px] font-bold uppercase text-muted-foreground">Variance Explained (R²)</span>
+                    <span className="text-xs font-bold uppercase text-muted-foreground">Variance Explained (R²)</span>
                     <div className="text-xl font-bold font-mono mt-0.5">{(corrData.stats.rSquared * 100).toFixed(1)}%</div>
-                    <span className="text-[11px] text-muted-foreground">Paired N = {corrData.stats.n}</span>
+                    <span className="text-xs text-muted-foreground">Paired N = {corrData.stats.n}</span>
                   </div>
                   <div className="rounded-md border border-border bg-muted/20 p-3">
-                    <span className="text-[11px] font-bold uppercase text-muted-foreground">Regression Equation</span>
+                    <span className="text-xs font-bold uppercase text-muted-foreground">Regression Equation</span>
                     <div className="text-sm font-bold font-mono mt-1">
                       ŷ = {corrData.stats.slope.toFixed(2)}x {corrData.stats.intercept >= 0 ? "+" : "-"}{" "}
                       {Math.abs(corrData.stats.intercept).toFixed(2)}
                     </div>
-                    <span className="block text-[11px] text-muted-foreground">
+                    <span className="block text-xs text-muted-foreground">
                       Slope p = {formatP(corrData.stats.regressionP)}
                     </span>
                   </div>

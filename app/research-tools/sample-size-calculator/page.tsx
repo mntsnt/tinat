@@ -9,7 +9,7 @@ import { singleMean, singleProportion, twoMeans, twoProportions } from "@/lib/sa
 type Method = "single-proportion" | "single-mean" | "two-proportions" | "two-means";
 
 function Field({ label, value, onChange, hint }: { label: string; value: string; onChange: (value: string) => void; hint?: string }) {
-  return <label className="block"><span className="mb-1.5 block text-xs font-semibold">{label}</span><Input type="number" value={value} onChange={(event) => onChange(event.target.value)} /><span className="mt-1 block text-[11px] text-muted-foreground">{hint}</span></label>;
+  return <label className="block"><span className="mb-1.5 block text-xs font-semibold">{label}</span><Input type="number" value={value} onChange={(event) => onChange(event.target.value)} /><span className="mt-1 block text-xs text-muted-foreground">{hint}</span></label>;
 }
 
 export default function SampleSizeCalculatorPage() {

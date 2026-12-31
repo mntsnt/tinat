@@ -403,7 +403,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
                     title="Change profile picture"
                   >
                     <Camera className="h-5 w-5" />
-                    <span className="text-[11px] font-medium mt-0.5">Change</span>
+                    <span className="text-xs font-medium mt-0.5">Change</span>
                   </button>
                 )}
               </div>
@@ -452,7 +452,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
                       <span>Remove</span>
                     </Button>
                   )}
-                  <span className="text-[11px] text-muted-foreground hidden sm:inline">
+                  <span className="text-xs text-muted-foreground hidden sm:inline">
                     JPG, PNG, or WebP (max 5MB, auto-cropped)
                   </span>
                 </div>
@@ -524,7 +524,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
                 <div className="space-y-1.5">
                   <label htmlFor="settings-username" className="text-xs font-medium text-foreground flex items-center justify-between">
                     <span>Username</span>
-                    <span className="text-[11px] text-muted-foreground">Tinat &amp; Tinat Ask</span>
+                    <span className="text-xs text-muted-foreground">Tinat &amp; Tinat Ask</span>
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted-foreground select-none">
@@ -544,7 +544,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
                       className={`${inputClassName} pl-8 font-mono`}
                     />
                   </div>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Unique handle for your profile, Tinat Ask, and field collector assignment.
                   </p>
                 </div>
@@ -580,7 +580,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
                       placeholder="09XXXXXXXX or 07XXXXXXXX"
                       className={`${inputClassName} font-mono`}
                     />
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       Used for field collector ETB payout requests.
                     </p>
                   </div>
@@ -629,7 +629,7 @@ export default function SettingsPage({ user }: { user: UserData }) {
                   placeholder="A short introduction for your profile"
                   className={`${inputClassName} resize-y`}
                 />
-                <p className="text-right text-[11px] text-muted-foreground">{formData.bio.length}/500</p>
+                <p className="text-right text-xs text-muted-foreground">{formData.bio.length}/500</p>
               </div>
 
               {message && (

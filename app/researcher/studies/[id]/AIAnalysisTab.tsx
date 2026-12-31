@@ -209,7 +209,7 @@ export function AIAnalysisTab({
           </h4>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="rounded bg-muted px-2 py-0.5 text-[11px] font-semibold text-foreground">
+          <span className="rounded bg-muted px-2 py-0.5 text-xs font-semibold text-foreground">
             {status}
           </span>
           {isMobileDrawer && (
@@ -229,12 +229,12 @@ export function AIAnalysisTab({
         <div>
           <div className="flex flex-wrap items-center gap-1.5 mb-1">
             {category && (
-              <span className="rounded-sm bg-primary/10 text-primary font-medium text-[11px] px-2 py-0.5">
+              <span className="rounded-sm bg-primary/10 text-primary font-medium text-xs px-2 py-0.5">
                 {category}
               </span>
             )}
             {studyType && (
-              <span className="rounded-sm bg-muted text-muted-foreground font-medium text-[11px] px-2 py-0.5">
+              <span className="rounded-sm bg-muted text-muted-foreground font-medium text-xs px-2 py-0.5">
                 {studyType === "FUNDED" ? "Funded Study" : "Open Research"}
               </span>
             )}
@@ -245,7 +245,7 @@ export function AIAnalysisTab({
         {/* Objective */}
         {objective && (
           <div className="rounded-lg border border-border bg-muted/30 p-2.5">
-            <span className="font-semibold text-[11px] uppercase tracking-wider text-muted-foreground block mb-1">
+            <span className="font-semibold text-xs uppercase tracking-wider text-muted-foreground block mb-1">
               Objective:
             </span>
             <p className="text-xs text-foreground/90 italic leading-relaxed">
@@ -257,7 +257,7 @@ export function AIAnalysisTab({
         {/* Key Metrics 2x2 Grid */}
         <div className="grid grid-cols-2 gap-2">
           <div className="rounded-lg border border-border bg-card p-2.5 text-center shadow-2xs">
-            <div className="flex items-center justify-center gap-1 text-muted-foreground text-[11px] font-semibold uppercase mb-1">
+            <div className="flex items-center justify-center gap-1 text-muted-foreground text-xs font-semibold uppercase mb-1">
               <Users className="h-3 w-3 text-primary" />
               Responses
             </div>
@@ -275,7 +275,7 @@ export function AIAnalysisTab({
                     style={{ width: `${completionRate}%` }}
                   />
                 </div>
-                <span className="text-[11px] text-muted-foreground font-medium mt-0.5 block">
+                <span className="text-xs text-muted-foreground font-medium mt-0.5 block">
                   {completionRate}% target
                 </span>
               </div>
@@ -283,24 +283,24 @@ export function AIAnalysisTab({
           </div>
 
           <div className="rounded-lg border border-border bg-card p-2.5 text-center shadow-2xs">
-            <div className="flex items-center justify-center gap-1 text-muted-foreground text-[11px] font-semibold uppercase mb-1">
+            <div className="flex items-center justify-center gap-1 text-muted-foreground text-xs font-semibold uppercase mb-1">
               <FileQuestion className="h-3 w-3 text-primary" />
               Questions
             </div>
             <div className="text-lg font-bold text-foreground">{questionCount}</div>
-            <span className="text-[11px] text-muted-foreground font-medium mt-0.5 block">
+            <span className="text-xs text-muted-foreground font-medium mt-0.5 block">
               items in survey
             </span>
           </div>
 
           {estimatedMinutes && (
             <div className="rounded-lg border border-border bg-card p-2.5 text-center shadow-2xs">
-              <div className="flex items-center justify-center gap-1 text-muted-foreground text-[11px] font-semibold uppercase mb-1">
+              <div className="flex items-center justify-center gap-1 text-muted-foreground text-xs font-semibold uppercase mb-1">
                 <Clock className="h-3 w-3 text-primary" />
                 Est. Time
               </div>
               <div className="text-sm font-bold text-foreground">~{estimatedMinutes} min</div>
-              <span className="text-[11px] text-muted-foreground font-medium mt-0.5 block">
+              <span className="text-xs text-muted-foreground font-medium mt-0.5 block">
                 completion
               </span>
             </div>
@@ -308,14 +308,14 @@ export function AIAnalysisTab({
 
           {rewardCredits !== undefined && rewardCredits !== null && rewardCredits > 0 && (
             <div className="rounded-lg border border-border bg-card p-2.5 text-center shadow-2xs">
-              <div className="flex items-center justify-center gap-1 text-muted-foreground text-[11px] font-semibold uppercase mb-1">
+              <div className="flex items-center justify-center gap-1 text-muted-foreground text-xs font-semibold uppercase mb-1">
                 <Coins className="h-3 w-3 text-emerald-600" />
                 Reward
               </div>
               <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
                 {rewardCredits} TC
               </div>
-              <span className="text-[11px] text-muted-foreground font-medium mt-0.5 block">
+              <span className="text-xs text-muted-foreground font-medium mt-0.5 block">
                 per participant
               </span>
             </div>
@@ -325,7 +325,7 @@ export function AIAnalysisTab({
         {/* Collection Breakdown */}
         {fieldCollectedResponses > 0 && (
           <div className="rounded-lg border border-border bg-muted/20 p-2.5 space-y-1.5">
-            <span className="font-semibold text-[11px] uppercase tracking-wider text-muted-foreground block">
+            <span className="font-semibold text-xs uppercase tracking-wider text-muted-foreground block">
               Collection Method:
             </span>
             <div className="flex justify-between text-xs text-foreground">
@@ -342,7 +342,7 @@ export function AIAnalysisTab({
         {/* Target Population */}
         {targetPopulation && (
           <div>
-            <span className="font-semibold text-[11px] uppercase tracking-wider text-muted-foreground block mb-1">
+            <span className="font-semibold text-xs uppercase tracking-wider text-muted-foreground block mb-1">
               Target Population:
             </span>
             <p className="text-xs text-muted-foreground leading-relaxed">{targetPopulation}</p>
@@ -352,7 +352,7 @@ export function AIAnalysisTab({
         {/* Description */}
         {description && (
           <div>
-            <span className="font-semibold text-[11px] uppercase tracking-wider text-muted-foreground block mb-1">
+            <span className="font-semibold text-xs uppercase tracking-wider text-muted-foreground block mb-1">
               Description:
             </span>
             <p className="text-xs text-muted-foreground leading-relaxed line-clamp-4">{description}</p>
@@ -362,7 +362,7 @@ export function AIAnalysisTab({
         {/* Privacy & Grounding Notice */}
         <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-2.5 flex items-start gap-2 text-emerald-800 dark:text-emerald-300">
           <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
-          <p className="text-[11px] leading-relaxed">
+          <p className="text-xs leading-relaxed">
             Data is strictly verified and anonymized. Participant PII is protected.
           </p>
         </div>
@@ -383,12 +383,12 @@ export function AIAnalysisTab({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h3 className="truncate text-sm font-semibold text-foreground">AI Study Assistant</h3>
-                <span className="hidden sm:inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                <span className="hidden sm:inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                   {responsesCount} responses
                 </span>
               </div>
-              <p className="truncate text-[11px] text-muted-foreground">
+              <p className="truncate text-xs text-muted-foreground">
                 Empirical dataset query & synthesis
               </p>
             </div>
@@ -500,7 +500,7 @@ export function AIAnalysisTab({
                   className={`flex gap-2.5 ${isUser ? "flex-row-reverse" : "flex-row"}`}
                 >
                   <span
-                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
                       isUser
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted text-foreground border border-border"
@@ -514,12 +514,12 @@ export function AIAnalysisTab({
                       isUser ? "items-end text-right" : "items-start text-left"
                     }`}
                   >
-                    <div className="mb-1 flex items-center gap-2 text-[11px] text-muted-foreground">
+                    <div className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
                       <span className="font-semibold text-foreground">
                         {isUser ? "You" : "AI Assistant"}
                       </span>
                       {!isUser && msg.modelUsed && (
-                        <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium lowercase">
+                        <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium lowercase">
                           {msg.modelUsed}
                         </span>
                       )}
@@ -592,7 +592,7 @@ export function AIAnalysisTab({
 
         {/* Quick Prompts Row */}
         <div className="shrink-0 border-t border-border/60 bg-muted/20 px-3 py-1.5 overflow-x-auto no-scrollbar flex items-center gap-1.5">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground shrink-0 px-1">
+          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground shrink-0 px-1">
             Quick Ask:
           </span>
           {QUICK_ACTIONS.map((action) => (
@@ -601,7 +601,7 @@ export function AIAnalysisTab({
               type="button"
               onClick={() => handleSendMessage(action.prompt)}
               disabled={chatLoading}
-              className="shrink-0 text-[11px] bg-background hover:bg-muted text-foreground px-2.5 py-0.5 rounded-sm border border-border transition-colors whitespace-nowrap disabled:opacity-50"
+              className="shrink-0 text-xs bg-background hover:bg-muted text-foreground px-2.5 py-0.5 rounded-sm border border-border transition-colors whitespace-nowrap disabled:opacity-50"
             >
               {action.label}
             </button>
@@ -644,7 +644,7 @@ export function AIAnalysisTab({
               <span className="hidden sm:inline">Send</span>
             </button>
           </div>
-          <div className="mt-1 flex items-center justify-between px-1 text-[11px] text-muted-foreground">
+          <div className="mt-1 flex items-center justify-between px-1 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
               <ShieldCheck className="h-3 w-3 text-emerald-600" />
               Grounded on study data &bull; PII protected

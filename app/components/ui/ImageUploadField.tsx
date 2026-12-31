@@ -238,7 +238,7 @@ export function ImageUploadField({
                   <ImagePlus className="h-5 w-5" />
                 </div>
                 <span className="text-xs font-semibold text-foreground">Select from Presets</span>
-                <span className="text-[11px] text-muted-foreground mt-0.5">
+                <span className="text-xs text-muted-foreground mt-0.5">
                   Choose from 8 curated research covers
                 </span>
               </button>
@@ -255,7 +255,7 @@ export function ImageUploadField({
               <span className="text-xs font-semibold text-foreground">
                 {uploading ? "Uploading & optimizing..." : "Upload your own"}
               </span>
-              <span className="text-[11px] text-muted-foreground mt-0.5">
+              <span className="text-xs text-muted-foreground mt-0.5">
                 PNG, JPG, or WebP up to 8 MB
               </span>
             </button>
@@ -271,7 +271,7 @@ export function ImageUploadField({
               <ImagePlus className="h-4 w-4 text-emerald-600" />
               <span className="text-xs font-semibold text-foreground">Preset Cover Library</span>
             </div>
-            <span className="text-[11px] text-muted-foreground">Click any image to select</span>
+            <span className="text-xs text-muted-foreground">Click any image to select</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -305,10 +305,10 @@ export function ImageUploadField({
                     )}
                   </div>
                   <div className="p-2 bg-card">
-                    <span className="block text-[11px] font-semibold text-foreground truncate leading-snug">
+                    <span className="block text-xs font-semibold text-foreground truncate leading-snug">
                       {preset.title}
                     </span>
-                    <span className="block text-[11px] text-muted-foreground truncate mt-0.5">
+                    <span className="block text-xs text-muted-foreground truncate mt-0.5">
                       {preset.category}
                     </span>
                   </div>
