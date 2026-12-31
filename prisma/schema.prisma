@@ -105,6 +105,7 @@ model User {
   importedZoteroReferences        ProjectZoteroReference[]         @relation("ZoteroReferenceImporter")
   telegramConnection              TelegramConnection?
   telegramLinkTokens              TelegramLinkToken[]
+  hostedGameRooms                 GameRoom[]                       @relation("HostedGameRooms")
 }
 
 model TelegramConnection {
@@ -1803,4 +1804,69 @@ model AcademyCertificate {
 
   @@index([verificationCode])
   @@index([userId])
+}
+
+enum GameStatus {
+  LOBBY
+  LIVE
+  FINISHED
+}
+
+model GameRoom {
+  id             String       @id @default(cuid())
+  code           String       @unique
+  hostUserId     String
+  title          String
+  packSlug       String       @default("custom")
+  description    String?
+  status         GameStatus   @default(LOBBY)
+  questionsJson  Json
+  wrongPenaltyMs Int          @default(3000)
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  expiresAt      DateTime
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  host    User         @relation("HostedGameRooms", fields: [hostUserId], references: [id], onDelete: Cascade)
+  players GamePlayer[]
+
+  @@index([hostUserId, createdAt])
+  @@index([status, expiresAt])
+}
+
+model GamePlayer {
+  id           String       @id @default(cuid())
+  roomId       String
+  nickname     String
+  clientToken  String
+  color        String       @default("#059669")
+  currentIndex Int          @default(0)
+  correctCount Int          @default(0)
+  wrongCount   Int          @default(0)
+  score        Int          @default(0)
+  penaltyMs    Int          @default(0)
+  finishedAt   DateTime?
+  joinedAt     DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  room    GameRoom     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  answers GameAnswer[]
+
+  @@unique([roomId, clientToken])
+  @@index([roomId, finishedAt, score])
+}
+
+model GameAnswer {
+  id            String     @id @default(cuid())
+  playerId      String
+  questionIndex Int
+  selectedIndex Int
+  isCorrect     Boolean
+  responseMs    Int        @default(0)
+  answeredAt    DateTime   @default(now())
+
+  player GamePlayer @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([playerId, questionIndex])
 }

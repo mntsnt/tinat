@@ -22,6 +22,7 @@ import {
   UserRound,
   Wrench,
   ChartSpline,
+  Gamepad2,
 } from "lucide-react";
 
 export type SidebarLink = {
@@ -46,6 +47,7 @@ const RESEARCHER_TOOL_PATHS: string[] = [
   "/forms",
   "/ask",
   "/research-tools",
+  "/researcher/games",
 ];
 
 export function Sidebar({
@@ -268,6 +270,7 @@ export function Sidebar({
     const researcherTools = [
       ...links.filter(isResearcherToolLink),
       { title: "Graph Builder", href: "/research-tools/graph-builder", icon: <ChartSpline /> },
+      { title: "Live Games", href: "/researcher/games", icon: <Gamepad2 /> },
     ];
     const primaryLinks = links.filter((link) => !isResearcherToolLink(link));
     const toolsNavigationId = mobile
