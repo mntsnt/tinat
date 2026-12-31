@@ -69,36 +69,11 @@ type ContextOption = {
 const DEFAULT_MODEL = AVAILABLE_MODELS[0].id;
 
 const PROMPT_SUGGESTIONS = [
-  {
-    category: "Statistics",
-    icon: BarChart3,
-    prompt: "Is there a significant difference between groups in my dataset?",
-  },
-  {
-    category: "Quality audit",
-    icon: ShieldCheck,
-    prompt: "Audit my study for missing data, skew, and wording bias",
-  },
-  {
-    category: "Literature",
-    icon: FileSearch,
-    prompt: "Search recent PubMed studies on hypertension adherence in Ethiopia",
-  },
-  {
-    category: "Diagrams",
-    icon: GitFork,
-    prompt: "Draw a CONSORT participant flow diagram for 500 screened",
-  },
-  {
-    category: "Form builder",
-    icon: ClipboardList,
-    prompt: "Draft an 8-question feedback form with skip logic",
-  },
-  {
-    category: "Charts",
-    icon: BarChart3,
-    prompt: "Show a D3 bar chart of my top question's responses",
-  },
+  { icon: BarChart3, label: "Compare groups in my dataset", prompt: "Is there a significant difference between groups in my dataset?" },
+  { icon: ShieldCheck, label: "Audit missing data & bias", prompt: "Audit my study for missing data, skew, and wording bias" },
+  { icon: GitFork, label: "CONSORT flow diagram", prompt: "Draw a CONSORT participant flow diagram for 500 screened" },
+  { icon: FileSearch, label: "Search PubMed literature", prompt: "Search recent PubMed studies on hypertension adherence in Ethiopia" },
+  { icon: ClipboardList, label: "Draft form with skip logic", prompt: "Draft an 8-question feedback form with skip logic" },
 ];
 
 function errorMessage(data: { error?: string }, fallback: string) {
@@ -596,168 +571,166 @@ export default function AIChatPage() {
 
   const allSources = [...studies, ...forms];
   const selectedSource = allSources.find((item) => item.id === selectedStudyId) || null;
-  const selectedStudyTitle = selectedSource?.title || "No study or form";
   const isSelectedForm = selectedSource?.kind === "form";
   const currentModelInfo = getAIModel(selectedModel) || AVAILABLE_MODELS[0];
   const isBusy = isGenerating || isLoadingConversation || isSavingSettings;
   const isEmpty = messages.length === 0 && !isLoadingConversation;
 
-  function renderComposerCard(large = false) {
+  function renderControlPills() {
     return (
-      <div className="space-y-2">
-        <div className="overflow-hidden rounded-xl border border-border bg-card transition-colors focus-within:border-emerald-600/50 focus-within:ring-2 focus-within:ring-emerald-600/10">
-          <div className={large ? "px-4 pt-3.5 pb-2" : "px-3.5 pt-2.5 pb-1.5"}>
-            <textarea
-              ref={inputRef}
-              rows={large ? 2 : 1}
-              aria-label="Ask Tinat AI"
-              placeholder={
-                selectedSource
-                  ? `Ask about "${selectedStudyTitle}", request a statistical test, or search literature…`
-                  : "Ask about your study or form data, request a diagram, or search literature…"
-              }
-              value={input}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          {/* Study or Form context pill */}
+          <label
+            className={`relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors ${
+              selectedSource
+                ? "border-emerald-500/40 bg-emerald-500/12 text-emerald-800 hover:bg-emerald-500/20 dark:text-emerald-200"
+                : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
+            }`}
+          >
+            {isSelectedForm ? (
+              <ClipboardList className="h-3.5 w-3.5 shrink-0" />
+            ) : (
+              <Database className="h-3.5 w-3.5 shrink-0" />
+            )}
+            <select
+              aria-label="Study or form context"
+              value={selectedStudyId}
               disabled={isBusy}
-              onChange={(e) => {
-                setInput(e.target.value);
-                e.target.style.height = "auto";
-                e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  void handleSend();
-                }
-              }}
-              className={`max-h-40 w-full resize-none bg-transparent text-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none ${
-                large ? "min-h-[60px]" : "min-h-[38px]"
-              }`}
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-muted/25 px-2.5 py-2">
-            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-              {/* Attach Study or Form */}
-              <label
-                className={`relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition-colors ${
-                  selectedSource
-                    ? "border-emerald-600/35 bg-emerald-500/10 text-emerald-800 hover:bg-emerald-500/15 dark:text-emerald-200"
-                    : "border-transparent bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
-              >
-                {isSelectedForm ? (
-                  <ClipboardList className="h-3.5 w-3.5 shrink-0" />
-                ) : (
-                  <Database className="h-3.5 w-3.5 shrink-0" />
-                )}
-                <select
-                  aria-label="Study or form context"
-                  value={selectedStudyId}
-                  disabled={isBusy}
-                  onChange={(e) => void saveChatSettings(e.target.value, selectedModel)}
-                  className="max-w-[180px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium outline-none"
-                >
-                  <option value="" className="bg-card text-foreground">
-                    Attach data
-                  </option>
-                  {studies.length > 0 && (
-                    <optgroup label="Studies" className="bg-card text-foreground">
-                      {studies.map((s) => (
-                        <option key={s.id} value={s.id} className="bg-card text-foreground">
-                          {s.title}
-                        </option>
-                      ))}
-                    </optgroup>
-                  )}
-                  {forms.length > 0 && (
-                    <optgroup label="Tinat Forms" className="bg-card text-foreground">
-                      {forms.map((f) => (
-                        <option key={f.id} value={f.id} className="bg-card text-foreground">
-                          {f.title}
-                        </option>
-                      ))}
-                    </optgroup>
-                  )}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-60" />
-              </label>
-
-              {/* Literature source mode */}
-              <label
-                className="relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                title="Search PubMed, ScholarXiv & ClinicalTrials.gov"
-              >
-                <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                <select
-                  aria-label="Literature search mode"
-                  value={literatureMode}
-                  disabled={isBusy}
-                  onChange={(e) => setLiteratureMode(e.target.value as LiteratureMode)}
-                  className="cursor-pointer appearance-none bg-transparent pr-4 text-xs font-medium outline-none"
-                >
-                  <option value="auto" className="bg-card text-foreground">
-                    Auto search
-                  </option>
-                  <option value="on" className="bg-card text-foreground">
-                    Always search
-                  </option>
-                  <option value="off" className="bg-card text-foreground">
-                    Data only
-                  </option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-60" />
-              </label>
-
-              {isSavingSettings && (
-                <span className="px-1 text-xs text-muted-foreground">Saving…</span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              {/* Model selector */}
-              <label className="relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
-                <Layers className="h-3.5 w-3.5 shrink-0" />
-                <select
-                  aria-label="AI model"
-                  value={selectedModel}
-                  disabled={isBusy}
-                  onChange={(e) => {
-                    const m = getAIModel(e.target.value);
-                    if (m) void saveChatSettings(selectedStudyId, m.id);
-                  }}
-                  className="max-w-[150px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium text-foreground outline-none"
-                >
-                  {AVAILABLE_MODELS.map((m) => (
-                    <option key={m.id} value={m.id} className="bg-card text-foreground">
-                      {m.name}
+              onChange={(e) => void saveChatSettings(e.target.value, selectedModel)}
+              className="max-w-[180px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium outline-none"
+            >
+              <option value="" className="bg-card text-foreground">
+                No data attached
+              </option>
+              {studies.length > 0 && (
+                <optgroup label="Studies" className="bg-card text-foreground">
+                  {studies.map((s) => (
+                    <option key={s.id} value={s.id} className="bg-card text-foreground">
+                      {s.title}
                     </option>
                   ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-60" />
-              </label>
+                </optgroup>
+              )}
+              {forms.length > 0 && (
+                <optgroup label="Tinat Forms" className="bg-card text-foreground">
+                  {forms.map((f) => (
+                    <option key={f.id} value={f.id} className="bg-card text-foreground">
+                      {f.title}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2.5 h-3 w-3 opacity-60" />
+          </label>
 
-              <button
-                type="button"
-                onClick={() => void handleSend()}
-                disabled={!input.trim() || isBusy}
-                aria-label="Send prompt"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white transition-colors hover:bg-emerald-700 disabled:pointer-events-none disabled:opacity-35"
-              >
-                {isGenerating ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  <ArrowUp className="h-3.5 w-3.5" />
-                )}
-              </button>
-            </div>
-          </div>
+          {/* Live literature repositories pill */}
+          <label
+            className="relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            title="Search PubMed, ScholarXiv & ClinicalTrials.gov"
+          >
+            <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <select
+              aria-label="Literature search mode"
+              value={literatureMode}
+              disabled={isBusy}
+              onChange={(e) => setLiteratureMode(e.target.value as LiteratureMode)}
+              className="cursor-pointer appearance-none bg-transparent pr-4 text-xs font-medium text-foreground outline-none"
+            >
+              <option value="auto" className="bg-card text-foreground">
+                Auto
+              </option>
+              <option value="on" className="bg-card text-foreground">
+                Search web
+              </option>
+              <option value="off" className="bg-card text-foreground">
+                Data only
+              </option>
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2.5 h-3 w-3 opacity-60" />
+          </label>
+
+          {isSavingSettings && (
+            <span className="text-xs text-muted-foreground">Saving…</span>
+          )}
         </div>
-        {large && (
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-muted-foreground">
-            <span>Shift + Enter for new line</span>
-            <span>Verify statistical output before publication</span>
-          </div>
-        )}
+
+        {/* Model selector pill */}
+        <label className="relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+          <Layers className="h-3.5 w-3.5 shrink-0" />
+          <select
+            aria-label="AI model"
+            value={selectedModel}
+            disabled={isBusy}
+            onChange={(e) => {
+              const m = getAIModel(e.target.value);
+              if (m) void saveChatSettings(selectedStudyId, m.id);
+            }}
+            className="max-w-[165px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium text-foreground outline-none"
+          >
+            {AVAILABLE_MODELS.map((m) => (
+              <option key={m.id} value={m.id} className="bg-card text-foreground">
+                {m.name}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-2.5 h-3 w-3 opacity-60" />
+        </label>
+      </div>
+    );
+  }
+
+  function renderComposerCard(large = false) {
+    return (
+      <div className="space-y-3">
+        <div
+          className={`flex items-end gap-2.5 border border-border bg-card shadow-xs transition-colors focus-within:border-emerald-500/50 focus-within:ring-2 focus-within:ring-emerald-500/10 ${
+            large ? "rounded-2xl px-4 py-2.5" : "rounded-2xl px-3.5 py-2"
+          }`}
+        >
+          <TinatLogo size={large ? 18 : 16} variant="color" className="mb-2.5 shrink-0" />
+          <textarea
+            ref={inputRef}
+            rows={1}
+            aria-label="Ask Tinat AI"
+            placeholder={
+              selectedSource
+                ? isSelectedForm
+                  ? "Ask about your form responses…"
+                  : "Ask about your study or literature…"
+                : "Ask a research question…"
+            }
+            value={input}
+            disabled={isBusy}
+            onChange={(e) => {
+              setInput(e.target.value);
+              e.target.style.height = "auto";
+              e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                void handleSend();
+              }
+            }}
+            className="max-h-40 min-h-[38px] flex-1 resize-none bg-transparent py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none"
+          />
+          <button
+            type="button"
+            onClick={() => void handleSend()}
+            disabled={!input.trim() || isBusy}
+            aria-label="Send prompt"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white transition-all hover:bg-emerald-700 active:scale-95 disabled:pointer-events-none disabled:opacity-35"
+          >
+            {isGenerating ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <ArrowUp className="h-4 w-4" />
+            )}
+          </button>
+        </div>
+        {renderControlPills()}
       </div>
     );
   }
@@ -823,18 +796,15 @@ export default function AIChatPage() {
 
       {/* Main Stage */}
       {isEmpty ? (
-        <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-10 sm:px-6">
-          <div className="w-full max-w-3xl space-y-6">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                <TinatLogo size={16} variant="color" />
-                <span>Tinat AI</span>
-              </div>
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[28px]">
-                Analyze a study, form, or literature.
+        <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-12 sm:px-6">
+          <div className="w-full max-w-2xl space-y-6">
+            <div className="flex flex-col items-center text-center">
+              <TinatLogo size={32} variant="color" className="mb-3" />
+              <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                What are you researching?
               </h1>
-              <p className="max-w-xl text-xs text-muted-foreground sm:text-sm">
-                Exact statistical tests, data quality audits, flowcharts, and live PubMed · ScholarXiv · ClinicalTrials.gov search.
+              <p className="mt-1.5 text-sm text-muted-foreground">
+                Grounded in your studies, forms, and live literature
               </p>
             </div>
 
@@ -849,31 +819,24 @@ export default function AIChatPage() {
 
             {renderComposerCard(true)}
 
-            <div className="pt-2">
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {PROMPT_SUGGESTIONS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      key={item.prompt}
-                      type="button"
-                      onClick={() => {
-                        setInput(item.prompt);
-                        inputRef.current?.focus();
-                      }}
-                      className="group flex flex-col items-start gap-1.5 rounded-lg border border-border/70 bg-card/60 p-3.5 text-left transition-colors hover:border-foreground/20 hover:bg-card"
-                    >
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                        <Icon className="h-3.5 w-3.5" />
-                        <span>{item.category}</span>
-                      </span>
-                      <span className="text-[13px] font-medium leading-snug text-foreground">
-                        {item.prompt}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+              {PROMPT_SUGGESTIONS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.prompt}
+                    type="button"
+                    onClick={() => {
+                      setInput(item.prompt);
+                      inputRef.current?.focus();
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3.5 py-2 text-xs font-medium text-foreground/85 transition-colors hover:border-foreground/25 hover:bg-muted hover:text-foreground"
+                  >
+                    <Icon className="h-3.5 w-3.5 text-muted-foreground" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
