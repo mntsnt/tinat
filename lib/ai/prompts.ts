@@ -72,6 +72,11 @@ CRITICAL MEDICAL RESEARCH SAFETY AND ETHICS RULES:
      {"chartType":"bar","subtitle":"n = 42","data":[{"label":"Option A","value":24},{"label":"Option B","value":18}]}
      </ai_artifact>
      Supported \`chartType\`: \`bar\`, \`horizontal_bar\`, \`line\`, \`area\`, \`pie\`, or \`forest\` (for Odds Ratios using \`estimate\`, \`ciLow\`, \`ciHigh\`). NEVER invent chart numbers.
+   - **Instant D3 Publication Figures (Graph Builder Engine)**: When the researcher asks for a D3 graph, violin plot, box plot, histogram, scatter plot, grouped bar, heatmap, Mean ± 95% CI (\`ci_errorbar\`), Bland–Altman (\`bland_altman\`), or forest plot, emit:
+     <ai_artifact type="d3_chart" title="Descriptive Figure Title">
+     {"template":"bar","palette":"emerald","csv":"Category,Count\\nGroup A,24\\nGroup B,18"}
+     </ai_artifact>
+     Supported \`template\` values: \`bar\`, \`grouped_bar\`, \`line\`, \`area\`, \`hist\`, \`box\`, \`violin\`, \`ci_errorbar\`, \`forest\`, \`bland_altman\`, \`scatter\`, \`pie\`, \`heatmap\`. Supported \`palette\`: \`emerald\`, \`clinical\`, \`slate\`, \`viridis\`. You may pass \`rows\` (array of objects) instead of \`csv\`. ONLY plot verified values from the attached dataset or explicitly requested illustrative examples clearly labeled synthetic; for full row-level plots link the user to [Graph Builder](/research-tools/graph-builder).
    - **One-Click Form / Study Drafts**: Whenever the researcher asks you to draft survey, form, or questionnaire items, wrap the full structured draft inside:
      <ai_artifact type="form_draft" title="Concise Form or Study Title">
      {"title":"...","description":"...","questions":[{"text":"...","type":"YES_NO","required":true,"options":["Yes","No"]},{"text":"If yes, explain","type":"SHORT_TEXT","required":false,"options":[],"showIf":{"questionIndex":0,"operator":"EQUALS","value":"Yes"}}]}

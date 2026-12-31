@@ -917,13 +917,28 @@ export function GraphBuilder({
                 type="button"
                 onClick={() => setEditorTab("script")}
                 className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs font-medium transition-colors ${
-                  editorTab === "script"
+                  editorTab === "script" && engineMode !== "python"
                     ? "bg-muted text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <Code2 className="h-3.5 w-3.5" />
                 Script
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEngineMode("python");
+                  setEditorTab("script");
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs font-medium transition-colors ${
+                  editorTab === "script" && engineMode === "python"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Code2 className="h-3.5 w-3.5" />
+                Python
               </button>
               <button
                 type="button"
@@ -961,8 +976,8 @@ export function GraphBuilder({
           {editorTab === "script" ? (
             <div className="flex flex-1 min-h-0 flex-col">
               {selectedColumns.length > 0 && (
-                <div className="shrink-0 flex flex-wrap items-center gap-1.5 border-b border-border/70 bg-muted/20 px-3.5 py-2">
-                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                <div className="shrink-0 flex flex-nowrap items-center gap-1.5 overflow-x-auto border-b border-border/70 bg-muted/20 px-3.5 py-2">
+                  <span className="shrink-0 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                     Copy ref:
                   </span>
                   {selectedColumns.map((header) => (
@@ -971,7 +986,7 @@ export function GraphBuilder({
                       type="button"
                       onClick={() => handleCopyColumn(header)}
                       title={`Copy data[${JSON.stringify(header)}]`}
-                      className="rounded-xs border border-border/80 bg-background px-1.5 py-0.5 font-mono text-[11px] text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400"
+                      className="max-w-[180px] shrink-0 truncate rounded-xs border border-border/80 bg-background px-1.5 py-0.5 font-mono text-[11px] text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400"
                     >
                       {copiedColumn === header ? "Copied!" : header}
                     </button>
@@ -997,7 +1012,7 @@ export function GraphBuilder({
                 }}
                 spellCheck={false}
                 rows={16}
-                className="block flex-1 min-h-[280px] lg:min-h-0 w-full resize-none overflow-auto bg-transparent px-4 py-3 font-mono text-xs leading-5 text-foreground outline-none"
+                className="block flex-1 min-h-[260px] w-full resize-none overflow-auto bg-transparent px-4 py-3 font-mono text-xs leading-5 text-foreground outline-none"
               />
             </div>
           ) : editingRawCsv ? (

@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { MermaidDiagram } from "./MermaidDiagram";
 import { ChatChartArtifact } from "./ChatChartArtifact";
+import { D3ChatArtifact } from "./D3ChatArtifact";
 import { DraftQuestionsArtifact } from "./DraftQuestionsArtifact";
 
 const AI_MARKDOWN_CLASS =
@@ -226,6 +227,12 @@ export function ArtifactRenderer({ content }: { content: string }) {
         if (part.artifactType === "chart") {
           return (
             <ChatChartArtifact key={index} title={part.title} rawJson={part.data} />
+          );
+        }
+
+        if (part.artifactType === "d3_chart") {
+          return (
+            <D3ChatArtifact key={index} title={part.title} rawJson={part.data} />
           );
         }
 
