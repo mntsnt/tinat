@@ -164,6 +164,103 @@ export const SUPPORTED_GAME_LANGUAGES = [
 
 export type SupportedGameLanguage = (typeof SUPPORTED_GAME_LANGUAGES)[number];
 
+export function normalizeGeneratedQuizPayload(raw: unknown, fallbackTitle: string): {
+  title: string;
+  questions: GameQuestion[];
+} {
+  const root =
+    typeof raw === "object" && raw !== null && !Array.isArray(raw)
+      ? (raw as Record<string, unknown>)
+      : {};
+  const rawQuestions = Array.isArray(root.questions)
+    ? root.questions
+    : Array.isArray(raw)
+      ? raw
+      : [];
+
+  const letterToIndex: Record<string, 0 | 1 | 2 | 3> = {
+    A: 0,
+    B: 1,
+    C: 2,
+    D: 3,
+  };
+
+  const normalized: GameQuestion[] = [];
+  for (const item of rawQuestions) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const q = item as Record<string, unknown>;
+    const prompt = typeof q.prompt === "string"
+      ? q.prompt.trim()
+      : typeof q.question === "string"
+        ? q.question.trim()
+        : "";
+    if (prompt.length < 5) continue;
+
+    let opts: string[] = [];
+    if (Array.isArray(q.options)) {
+      opts = q.options.map((o) => String(o ?? "").trim()).filter(Boolean);
+    } else if (q.options && typeof q.options === "object") {
+      const obj = q.options as Record<string, unknown>;
+      opts = ["A", "B", "C", "D"]
+        .map((k) => String(obj[k] ?? obj[k.toLowerCase()] ?? "").trim())
+        .filter(Boolean);
+    }
+    if (opts.length < 4) continue;
+    const optionsTuple: [string, string, string, string] = [
+      opts[0].slice(0, 200),
+      opts[1].slice(0, 200),
+      opts[2].slice(0, 200),
+      opts[3].slice(0, 200),
+    ];
+
+    let correctIndex: 0 | 1 | 2 | 3 | null = null;
+    const rawIdx = q.correctIndex ?? q.correct_index ?? q.answerIndex ?? q.answer;
+    if (typeof rawIdx === "number" && Number.isInteger(rawIdx)) {
+      if (rawIdx >= 0 && rawIdx <= 3) correctIndex = rawIdx as 0 | 1 | 2 | 3;
+    } else if (typeof rawIdx === "string") {
+      const trimmed = rawIdx.trim().toUpperCase();
+      if (trimmed in letterToIndex) {
+        correctIndex = letterToIndex[trimmed];
+      } else if (/^[0-3]$/.test(trimmed)) {
+        correctIndex = Number(trimmed) as 0 | 1 | 2 | 3;
+      } else {
+        const matchIdx = optionsTuple.findIndex(
+          (opt) => opt.toLowerCase() === rawIdx.trim().toLowerCase()
+        );
+        if (matchIdx >= 0 && matchIdx <= 3) {
+          correctIndex = matchIdx as 0 | 1 | 2 | 3;
+        }
+      }
+    }
+    if (correctIndex === null) continue;
+
+    const rawExplanation =
+      typeof q.explanation === "string" && q.explanation.trim().length >= 3
+        ? q.explanation.trim()
+        : `Correct answer: ${optionsTuple[correctIndex]}.`;
+
+    const candidate = GameQuestionSchema.safeParse({
+      prompt: prompt.slice(0, 400),
+      options: optionsTuple,
+      correctIndex,
+      explanation: rawExplanation.slice(0, 400),
+    });
+    if (candidate.success) {
+      normalized.push(candidate.data as GameQuestion);
+    }
+  }
+
+  if (normalized.length < 3) {
+    throw new Error("The AI returned an incomplete quiz. Please try again.");
+  }
+
+  const rawTitle = typeof root.title === "string" ? root.title.trim() : "";
+  return {
+    title: rawTitle.length >= 3 ? rawTitle.slice(0, 80) : fallbackTitle,
+    questions: normalized.slice(0, 20),
+  };
+}
+
 /**
  * Generates a custom multiple-choice quiz pack via Tinat's multi-provider AI router.
  */
@@ -197,7 +294,7 @@ Return STRICT JSON ONLY (no markdown fences, no commentary) matching this exact 
 Requirements:
 - Generate exactly ${count} questions.
 - Every question MUST have exactly 4 distinct options and only 1 unambiguously correct answer.
-- Varying correctIndex across 0, 1, 2, 3.
+- correctIndex MUST be an integer 0, 1, 2, or 3 (varying across questions).
 - Do NOT invent unsafe exact drug dosing regimens or fake citations.`;
 
   const result = await generateAIResponse({
@@ -221,18 +318,9 @@ Requirements:
   const jsonStart = stripped.indexOf("{");
   const jsonEnd = stripped.lastIndexOf("}");
   if (jsonStart === -1 || jsonEnd === -1 || jsonEnd <= jsonStart) {
-    throw new Error("AI did not return valid quiz JSON. Please try again.");
+    throw new Error("The AI did not return valid quiz JSON. Please try again.");
   }
 
   const parsedRaw: unknown = JSON.parse(stripped.slice(jsonStart, jsonEnd + 1));
-  const EnvelopeSchema = z.object({
-    title: z.string().trim().min(3).max(80).optional(),
-    questions: GameQuestionsArraySchema,
-  });
-  const parsed = EnvelopeSchema.parse(parsedRaw);
-
-  return {
-    title: parsed.title || topic,
-    questions: parsed.questions as GameQuestion[],
-  };
+  return normalizeGeneratedQuizPayload(parsedRaw, topic);
 }

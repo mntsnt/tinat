@@ -6,6 +6,7 @@ import {
   formatElapsedMs,
   GAME_CODE_ALPHABET,
   generateRoomCode,
+  normalizeGeneratedQuizPayload,
   normalizeRoomCode,
   rankPlayers,
   sanitizeNickname,
@@ -103,4 +104,44 @@ test("rankPlayers orders finished players by accuracy then effective finish time
   assert.equal(ranked[1].effectiveTimeMs, 36_000);
   assert.equal(formatElapsedMs(ranked[0].effectiveTimeMs), "40.0s");
   assert.equal(formatElapsedMs(75_000), "1m 15s");
+});
+
+test("normalizeGeneratedQuizPayload coerces string/letter indices and drops broken items", () => {
+  const result = normalizeGeneratedQuizPayload(
+    {
+      title: "Cardiology Quiz",
+      questions: [
+        {
+          prompt: "First valid question with string index?",
+          options: ["Alpha", "Beta", "Gamma", "Delta"],
+          correctIndex: "2",
+          explanation: "Gamma is right.",
+        },
+        {
+          prompt: "Second valid question with letter answer?",
+          options: ["One", "Two", "Three", "Four"],
+          correctIndex: "B",
+          explanation: "Two is right.",
+        },
+        {
+          prompt: "Third valid question matching option text?",
+          options: ["Aspirin", "Water", "Sugar", "Salt"],
+          correctIndex: "Aspirin",
+        },
+        {
+          prompt: "Broken question missing valid correctIndex",
+          options: ["A", "B", "C", "D"],
+          correctIndex: "Z",
+        },
+      ],
+    },
+    "Fallback"
+  );
+
+  assert.equal(result.title, "Cardiology Quiz");
+  assert.equal(result.questions.length, 3);
+  assert.equal(result.questions[0].correctIndex, 2);
+  assert.equal(result.questions[1].correctIndex, 1);
+  assert.equal(result.questions[2].correctIndex, 0);
+  assert.ok(result.questions[2].explanation.includes("Aspirin"));
 });

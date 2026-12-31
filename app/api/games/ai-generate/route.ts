@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ZodError } from "zod";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rateLimit";
@@ -79,6 +80,12 @@ export async function POST(request: Request) {
     console.error("[POST /api/games/ai-generate]", err);
     if (err instanceof AIRouterExhaustedError) {
       return jsonError(err.message, err.statusCode);
+    }
+    if (err instanceof ZodError || err instanceof SyntaxError) {
+      return jsonError(
+        "The AI returned an unexpected quiz format. Please try again.",
+        502
+      );
     }
     return jsonError(
       err instanceof Error ? err.message : "Could not generate quiz questions.",
