@@ -47,11 +47,30 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "The selected AI model is not available." }, { status: 400 });
     }
 
+    const requestedStudyId =
+      "studyId" in body && typeof body.studyId === "string" && body.studyId.trim()
+        ? body.studyId.trim()
+        : null;
+
+    if (requestedStudyId) {
+      const targetRecord = await prisma.study.findUnique({
+        where: { id: requestedStudyId },
+        select: { id: true, researcherId: true },
+      });
+      const userRecord = await prisma.user.findUnique({
+        where: { id: session.userId },
+        select: { role: true },
+      });
+      if (!targetRecord || (targetRecord.researcherId !== session.userId && userRecord?.role !== "ADMIN")) {
+        return NextResponse.json({ error: "Selected study or form was not found." }, { status: 403 });
+      }
+    }
+
     const newConversation = await prisma.aIConversation.create({
       data: {
         userId: session.userId,
         title: "title" in body && typeof body.title === "string" ? body.title : "New Research Chat",
-        studyId: "studyId" in body && typeof body.studyId === "string" ? body.studyId : null,
+        studyId: requestedStudyId,
         projectId: "projectId" in body && typeof body.projectId === "string" ? body.projectId : null,
         provider: modelInfo.providerId,
         model: modelInfo.id,

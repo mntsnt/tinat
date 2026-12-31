@@ -58,9 +58,10 @@ type ConversationDetails = ConversationSummary & {
   messages: StoredMessage[];
 };
 
-type StudyOption = {
+type ContextOption = {
   id: string;
   title: string;
+  kind: "study" | "form";
 };
 
 const DEFAULT_MODEL = AVAILABLE_MODELS[0].id;
@@ -130,7 +131,8 @@ export default function AIChatPage() {
   const router = useRouter();
   const [messages, setMessages] = useState<ChatMessageItem[]>([]);
   const [activeTitle, setActiveTitle] = useState<string | null>(null);
-  const [studies, setStudies] = useState<StudyOption[]>([]);
+  const [studies, setStudies] = useState<ContextOption[]>([]);
+  const [forms, setForms] = useState<ContextOption[]>([]);
   const [activeConversationId, setActiveConversationId] = useState("");
   const [input, setInput] = useState("");
   const [selectedModel, setSelectedModel] = useState<AIModelId>(DEFAULT_MODEL);
@@ -204,21 +206,43 @@ export default function AIChatPage() {
 
   useEffect(() => {
     let mounted = true;
-    async function loadStudies() {
+    async function loadSources() {
       try {
-        const res = await fetch("/api/auth/studies");
-        const data = (await res.json()) as { studies?: StudyOption[]; error?: string };
-        if (!res.ok || !mounted) return;
-        const list = data.studies || [];
-        setStudies(list);
-        if (list.length > 0) {
-          setSelectedStudyId((prev) => prev || list[0].id);
+        const [studiesRes, formsRes] = await Promise.all([
+          fetch("/api/studies"),
+          fetch("/api/forms"),
+        ]);
+        const [studiesData, formsData] = await Promise.all([
+          studiesRes.ok
+            ? (studiesRes.json() as Promise<{ studies?: Array<{ id: string; title: string }> }>)
+            : Promise.resolve<{ studies?: Array<{ id: string; title: string }> }>({}),
+          formsRes.ok
+            ? (formsRes.json() as Promise<{ forms?: Array<{ id: string; title: string }> }>)
+            : Promise.resolve<{ forms?: Array<{ id: string; title: string }> }>({}),
+        ]);
+        if (!mounted) return;
+        const studyList: ContextOption[] = (studiesData.studies || []).map((s) => ({
+          id: s.id,
+          title: s.title,
+          kind: "study",
+        }));
+        const formList: ContextOption[] = (formsData.forms || []).map((f) => ({
+          id: f.id,
+          title: f.title,
+          kind: "form",
+        }));
+        setStudies(studyList);
+        setForms(formList);
+        if (studyList.length > 0) {
+          setSelectedStudyId((prev) => prev || studyList[0].id);
+        } else if (formList.length > 0) {
+          setSelectedStudyId((prev) => prev || formList[0].id);
         }
       } catch {
-        // Keep page usable even without studies list
+        // Keep page usable even without source lists
       }
     }
-    void loadStudies();
+    void loadSources();
 
     if (typeof window !== "undefined") {
       const initialId = new URLSearchParams(window.location.search).get("c");
@@ -571,8 +595,10 @@ export default function AIChatPage() {
     setTimeout(() => setCopiedIndex(null), 2000);
   };
 
-  const selectedStudyTitle =
-    studies.find((study) => study.id === selectedStudyId)?.title || "No study attached";
+  const allSources = [...studies, ...forms];
+  const selectedSource = allSources.find((item) => item.id === selectedStudyId) || null;
+  const selectedStudyTitle = selectedSource?.title || "No study or form";
+  const isSelectedForm = selectedSource?.kind === "form";
   const currentModelInfo = getAIModel(selectedModel) || AVAILABLE_MODELS[0];
   const isBusy = isGenerating || isLoadingConversation || isSavingSettings;
   const isEmpty = messages.length === 0 && !isLoadingConversation;
@@ -585,8 +611,10 @@ export default function AIChatPage() {
           rows={large ? 3 : 1}
           aria-label="Ask Tinat AI"
           placeholder={
-            selectedStudyId
-              ? `Ask about ${selectedStudyTitle}, request a Table 1 summary, or draft survey items…`
+            selectedSource
+              ? isSelectedForm
+                ? `Ask about "${selectedStudyTitle}" form responses, trends, or open-text themes…`
+                : `Ask about "${selectedStudyTitle}", request a Table 1 summary, or draft survey items…`
               : "Ask a research question, plan an analysis, or draft questionnaire items…"
           }
           value={input}
@@ -610,30 +638,47 @@ export default function AIChatPage() {
         {/* Integrated bottom toolbar — distinct from floating pill UIs */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-muted/20 px-3 py-2 rounded-b-xl">
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            {/* Study context control */}
+            {/* Study or Form context control */}
             <label
               className={`relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition-colors ${
-                selectedStudyId
+                selectedSource
                   ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300"
                   : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
-              <Database className="h-3 w-3 shrink-0" />
+              {isSelectedForm ? (
+                <ClipboardList className="h-3 w-3 shrink-0" />
+              ) : (
+                <Database className="h-3 w-3 shrink-0" />
+              )}
               <select
-                aria-label="Study context"
+                aria-label="Study or form context"
                 value={selectedStudyId}
                 disabled={isBusy}
                 onChange={(e) => void saveChatSettings(e.target.value, selectedModel)}
-                className="max-w-[180px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium outline-none"
+                className="max-w-[190px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium outline-none"
               >
                 <option value="" className="bg-card text-foreground">
-                  No study
+                  No study or form
                 </option>
-                {studies.map((s) => (
-                  <option key={s.id} value={s.id} className="bg-card text-foreground">
-                    {s.title}
-                  </option>
-                ))}
+                {studies.length > 0 && (
+                  <optgroup label="Studies" className="bg-card text-foreground">
+                    {studies.map((s) => (
+                      <option key={s.id} value={s.id} className="bg-card text-foreground">
+                        {s.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                {forms.length > 0 && (
+                  <optgroup label="Tinat Forms" className="bg-card text-foreground">
+                    {forms.map((f) => (
+                      <option key={f.id} value={f.id} className="bg-card text-foreground">
+                        {f.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
               </select>
               <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-70" />
             </label>
@@ -764,15 +809,19 @@ export default function AIChatPage() {
                   <TinatLogo size={18} variant="color" />
                   <span>Tinat AI</span>
                   <span className="text-border">/</span>
-                  <span className={selectedStudyId ? "text-emerald-600 dark:text-emerald-400" : ""}>
-                    {selectedStudyId ? "Study grounded" : "General mode"}
+                  <span className={selectedSource ? "text-emerald-600 dark:text-emerald-400" : ""}>
+                    {selectedSource
+                      ? isSelectedForm
+                        ? "Form grounded"
+                        : "Study grounded"
+                      : "General mode"}
                   </span>
                 </div>
                 <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[26px]">
                   Research assistant
                 </h1>
                 <p className="text-sm text-muted-foreground">
-                  Explore study results, draft questions, or sanity-check your analysis plan.
+                  Explore study or form responses, draft questions, or sanity-check your analysis plan.
                 </p>
               </div>
               <div className="hidden text-right text-[11px] text-muted-foreground sm:block">

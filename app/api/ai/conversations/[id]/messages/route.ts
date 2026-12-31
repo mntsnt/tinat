@@ -12,6 +12,7 @@ import { MEDICAL_RESEARCH_SYSTEM_PROMPT } from "@/lib/ai/prompts";
 import { computeStudyStatistics } from "@/lib/ai/data-analysis";
 import { formatStudyContext } from "@/lib/ai/context";
 import { getAIModel } from "@/lib/ai/models";
+import { isTinatFormRecord } from "@/lib/forms/classification";
 import { FEATURES } from "@/lib/config/features";
 import { z } from "zod";
 
@@ -120,11 +121,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
     // Build system prompt
     let systemPrompt = MEDICAL_RESEARCH_SYSTEM_PROMPT;
+    const isAttachedForm = conversation.study ? isTinatFormRecord(conversation.study) : false;
 
     if (conversation.study) {
       const summary = computeStudyStatistics(conversation.study);
       const contextText = formatStudyContext(summary);
-      systemPrompt += `\n\n=======================================================\nCURRENT AUTHORIZED STUDY DATASET (STRICT GROUNDING CONTEXT):\n${contextText}\n=======================================================\nAlways ground your answers in the numbers and distributions above. If the user asks about a variable, relationship, or subgroup not collected in the data, state clearly: "The available dataset is insufficient to determine this."`;
+      const datasetLabel = isAttachedForm ? "FORM" : "STUDY";
+      systemPrompt += `\n\n=======================================================\nCURRENT AUTHORIZED ${datasetLabel} DATASET (STRICT GROUNDING CONTEXT):\n${contextText}\n=======================================================\nAlways ground your answers in the numbers and distributions above. If the user asks about a variable, relationship, or subgroup not collected in the data, state clearly: "The available dataset is insufficient to determine this."`;
     }
 
     const priorMessages = historyRaw
@@ -171,7 +174,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
               formatEvent("step", {
                 id: "study",
                 kind: "study",
-                label: "Loaded attached study",
+                label: isAttachedForm ? "Loaded attached form" : "Loaded attached study",
                 detail: `${conversation.study.title} · ${conversation.study.questions.length} questions · ${conversation.study.responses.length} responses`,
                 status: "done",
               })
@@ -180,8 +183,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
               formatEvent("step", {
                 id: "stats",
                 kind: "stats",
-                label: "Prepared descriptive statistics",
-                detail: "Grounded study context",
+                label: isAttachedForm
+                  ? "Prepared form response summary"
+                  : "Prepared descriptive statistics",
+                detail: isAttachedForm ? "Grounded form data" : "Grounded study context",
                 status: "done",
               })
             );

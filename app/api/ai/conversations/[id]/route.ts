@@ -68,6 +68,16 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       return jsonError("The selected AI model is not available", 400);
     }
 
+    if (typeof body.studyId === "string" && body.studyId.trim()) {
+      const targetRecord = await prisma.study.findUnique({
+        where: { id: body.studyId.trim() },
+        select: { id: true, researcherId: true },
+      });
+      if (!targetRecord || (targetRecord.researcherId !== auth.user.id && auth.user.role !== "ADMIN")) {
+        return jsonError("Selected study or form was not found", 403);
+      }
+    }
+
     const updatedConversation = await prisma.aIConversation.update({
       where: { id: conversationId },
       data: {
