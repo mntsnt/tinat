@@ -6,6 +6,7 @@ import { TinatLogo } from "../components/ui/TinatLogo";
 import { AIRequestProgress } from "@/app/components/ui/AIRequestProgress";
 import {
   AlertCircle,
+  ArrowLeft,
   ArrowUp,
   Check,
   ChevronDown,
@@ -65,23 +66,7 @@ function errorMessage(data: { error?: string }, fallback: string) {
 }
 
 function displayTitle(title: string | null) {
-  return title?.trim() || "New research session";
-}
-
-function formatChatDate(dateStr: string): string {
-  try {
-    const d = new Date(dateStr);
-    const now = new Date();
-    const diffMs = now.getTime() - d.getTime();
-    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) return "Today";
-    if (diffDays === 1) return "Yesterday";
-    if (diffDays < 7) return `${diffDays}d ago`;
-    return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-  } catch {
-    return "";
-  }
+  return title?.trim() || "New chat";
 }
 
 export default function AIChatPage() {
@@ -568,10 +553,8 @@ export default function AIChatPage() {
   }, [conversations, searchQuery]);
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-background font-sans text-foreground selection:bg-emerald-500/20">
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* MOBILE BACKDROP                                                */}
-      {/* ───────────────────────────────────────────────────────────── */}
+    <div className="fixed inset-0 flex h-[100dvh] max-h-[100dvh] w-full flex-col md:flex-row overflow-hidden bg-background font-sans text-foreground md:p-3 md:gap-3 selection:bg-emerald-500/20">
+      {/* Mobile Backdrop */}
       {isSidebarOpen && (
         <button
           aria-label="Close chat history"
@@ -580,78 +563,75 @@ export default function AIChatPage() {
         />
       )}
 
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* SIDEBAR: RECENT SESSIONS                                       */}
-      {/* ───────────────────────────────────────────────────────────── */}
+      {/* Floating Sidebar — matches ResearcherLayoutShell / Sidebar.tsx */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-border bg-card/95 backdrop-blur-md transition-all duration-200 md:static md:translate-x-0 ${
-          isSidebarOpen ? "translate-x-0 w-[280px]" : "-translate-x-full md:translate-x-0"
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-border bg-card shadow-sm transition-all duration-200 md:static md:h-full md:translate-x-0 md:rounded-2xl md:border md:bg-card/70 md:shadow-xs ${
+          isSidebarOpen ? "translate-x-0 w-64" : "-translate-x-full md:translate-x-0"
         } ${
           isDesktopSidebarCollapsed
-            ? "md:w-0 md:border-0 md:my-0 md:ml-0 md:overflow-hidden"
-            : "md:w-[280px] md:shrink-0 md:my-3 md:ml-3 md:h-[calc(100%-1.5rem)] md:rounded-2xl md:border md:shadow-xs"
+            ? "md:hidden"
+            : "md:w-60 md:shrink-0"
         }`}
       >
-        {/* Sidebar Header */}
-        <div className="mx-3 flex h-14 items-center justify-between border-b border-border/80 px-1">
+        {/* Sidebar Header (h-16 matching Sidebar.tsx) */}
+        <div className="mx-3 flex h-16 shrink-0 items-center justify-between border-b border-border/60 px-1">
           <Link
             href="/researcher"
-            className="flex items-center gap-2 group transition-opacity hover:opacity-85"
+            className="flex items-center gap-2.5 transition-opacity hover:opacity-80"
           >
-            <TinatLogo size={28} variant="color" />
-            <span className="text-sm font-bold tracking-tight text-foreground">Tinat AI</span>
+            <TinatLogo size={22} variant="color" />
+            <div>
+              <p className="text-sm font-bold leading-tight text-foreground">Tinat AI</p>
+              <span className="mt-0.5 inline-flex rounded bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                Researcher
+              </span>
+            </div>
           </Link>
 
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => setSidebarOpen(false)}
-              className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
-              aria-label="Close sidebar"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <button
-              onClick={() => setIsDesktopSidebarCollapsed(true)}
-              className="hidden md:flex rounded-sm p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-              title="Collapse sidebar"
-              aria-label="Collapse sidebar"
-            >
-              <PanelLeftClose className="h-4 w-4" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
+            aria-label="Close sidebar"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
 
         {/* New Session Button */}
-        <div className="p-3">
+        <div className="px-3 pt-3 pb-2">
           <button
+            type="button"
             onClick={startNewChat}
             disabled={isGenerating}
-            className="group flex w-full items-center justify-between rounded-md border border-border/80 bg-background px-3 py-2 text-xs font-semibold text-foreground shadow-2xs hover:border-emerald-500/40 hover:bg-muted transition-all disabled:opacity-50"
+            className="flex w-full items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-50"
           >
             <span className="flex items-center gap-2">
-              <Plus className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform" />
-              New Session
+              <Plus className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              New chat
             </span>
-            <kbd className="hidden sm:inline-block rounded border border-border bg-muted/60 px-1.5 py-0.5 text-[11px] font-mono text-muted-foreground">
-              Ctrl+N
+            <kbd className="hidden sm:inline-block rounded border border-border/80 bg-muted/60 px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+              ⌘N
             </kbd>
           </button>
         </div>
 
-        {/* Search bar inside sidebar */}
+        {/* Search input when history grows */}
         {conversations.length > 5 && (
           <div className="px-3 pb-2">
             <div className="relative flex items-center">
-              <Search className="absolute left-2.5 h-3.5 w-3.5 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted-foreground" />
               <input
                 type="text"
-                placeholder="Search history..."
+                placeholder="Search chats..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-lg border border-border/60 bg-muted/30 py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-emerald-500/40 focus:bg-background transition-colors"
+                className="w-full rounded-md border border-border/70 bg-background/80 py-1.5 pl-8 pr-7 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-emerald-500/50 transition-colors"
               />
               {searchQuery && (
                 <button
+                  type="button"
+                  aria-label="Clear search"
                   onClick={() => setSearchQuery("")}
                   className="absolute right-2 text-muted-foreground hover:text-foreground"
                 >
@@ -663,16 +643,21 @@ export default function AIChatPage() {
         )}
 
         {/* Sessions List */}
-        <div className="flex-1 overflow-y-auto px-2 py-1 space-y-0.5 text-xs">
+        <div className="flex-1 overflow-y-auto px-3 py-1 space-y-0.5">
+          {!isLoading && filteredConversations.length > 0 && (
+            <p className="px-2 pb-1 pt-1 text-[11px] font-medium text-muted-foreground">
+              Recent
+            </p>
+          )}
           {isLoading ? (
-            <div className="space-y-1.5 p-2">
-              <div className="h-8 animate-pulse rounded-lg bg-muted/60" />
-              <div className="h-8 animate-pulse rounded-lg bg-muted/60" />
-              <div className="h-8 animate-pulse rounded-lg bg-muted/60" />
+            <div className="space-y-1.5 py-1">
+              <div className="h-8 animate-pulse rounded-md bg-muted/60" />
+              <div className="h-8 animate-pulse rounded-md bg-muted/60" />
+              <div className="h-8 animate-pulse rounded-md bg-muted/60" />
             </div>
           ) : filteredConversations.length === 0 ? (
-            <div className="p-4 text-center text-muted-foreground text-[11px]">
-              {searchQuery ? "No matching chats found." : "No previous chats yet."}
+            <div className="px-2 py-6 text-center text-[11px] text-muted-foreground">
+              {searchQuery ? "No matching chats." : "No chats yet."}
             </div>
           ) : (
             filteredConversations.map((conversation) => {
@@ -683,24 +668,24 @@ export default function AIChatPage() {
                 return (
                   <div
                     key={conversation.id}
-                    className="my-1 rounded-lg border border-destructive/30 bg-destructive/5 p-2 text-xs space-y-1.5 animate-in fade-in"
+                    className="my-1 rounded-md border border-destructive/30 bg-destructive/5 p-2 text-xs space-y-1.5"
                   >
-                    <p className="font-medium text-foreground truncate">Delete this chat?</p>
-                    <div className="flex items-center gap-1.5 justify-end">
+                    <p className="truncate font-medium text-foreground">Delete this chat?</p>
+                    <div className="flex items-center justify-end gap-1.5">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           setDeletingConversationId(null);
                         }}
-                        className="rounded px-2 py-0.5 text-[11px] text-muted-foreground hover:bg-muted transition-colors"
+                        className="rounded-sm px-2 py-0.5 text-[11px] text-muted-foreground hover:bg-muted transition-colors"
                       >
                         Cancel
                       </button>
                       <button
                         type="button"
                         onClick={(e) => void handleDeleteConversation(conversation.id, e)}
-                        className="rounded bg-destructive text-destructive-foreground px-2 py-0.5 text-[11px] font-semibold hover:bg-destructive/90 transition-colors"
+                        className="rounded-sm bg-destructive px-2 py-0.5 text-[11px] font-semibold text-destructive-foreground hover:bg-destructive/90 transition-colors"
                       >
                         Delete
                       </button>
@@ -712,27 +697,25 @@ export default function AIChatPage() {
               return (
                 <div
                   key={conversation.id}
-                  className={`group flex items-center gap-1 rounded-lg pr-1.5 transition-colors ${
+                  className={`group flex items-center gap-1 rounded-md pr-1 transition-colors ${
                     isActive
-                      ? "bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 font-medium"
-                      : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                      ? "bg-emerald-500/10 font-medium text-emerald-800 dark:text-emerald-200"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
                   <button
+                    type="button"
                     onClick={() => void openConversation(conversation.id)}
                     disabled={isBusy}
-                    className="flex min-w-0 flex-1 items-center gap-2 py-2 pl-2.5 pr-1 text-left"
+                    className="flex min-w-0 flex-1 items-center gap-2 py-2 pl-2 pr-1 text-left"
                   >
                     <MessageSquare
                       className={`h-3.5 w-3.5 shrink-0 ${
                         isActive ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground/70"
                       }`}
                     />
-                    <span className="min-w-0 flex-1 truncate text-xs">
+                    <span className="min-w-0 flex-1 truncate text-[13px]">
                       {displayTitle(conversation.title)}
-                    </span>
-                    <span className="shrink-0 text-[11px] text-muted-foreground font-normal">
-                      {formatChatDate(conversation.updatedAt)}
                     </span>
                   </button>
 
@@ -744,7 +727,7 @@ export default function AIChatPage() {
                       e.stopPropagation();
                       setDeletingConversationId(conversation.id);
                     }}
-                    className="shrink-0 rounded p-1 text-muted-foreground/70 opacity-80 transition-colors hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100"
+                    className="shrink-0 rounded-sm p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100 focus:opacity-100"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -754,34 +737,47 @@ export default function AIChatPage() {
           )}
         </div>
 
-        {/* Sidebar Footer */}
-        <div className="border-t border-border/80 p-3 text-[11px] text-muted-foreground flex items-center justify-between">
-          <span>Grounded in Ethiopian Research</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+        {/* Sidebar Footer — aligned with Sidebar.tsx */}
+        <div className="mx-3 mt-auto space-y-1 border-t border-border/60 py-2.5">
+          <Link
+            href="/researcher"
+            className="flex min-h-9 w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            <span>Dashboard</span>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setIsDesktopSidebarCollapsed(true)}
+            title="Collapse sidebar"
+            aria-label="Collapse sidebar"
+            className="hidden md:flex min-h-9 w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <PanelLeftClose className="h-4 w-4 shrink-0" />
+            <span>Collapse</span>
+          </button>
         </div>
       </aside>
 
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* MAIN CHAT STAGE                                                */}
-      {/* ───────────────────────────────────────────────────────────── */}
-      <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
-        {/* Compact, Ultra-Sleek Top Bar (Single-Row, Mobile & Desktop Perfect) */}
-        <header className="flex h-14 shrink-0 items-center justify-between border-b border-border/70 bg-card/60 backdrop-blur-md px-3 sm:px-5 z-20">
-          <div className="flex items-center gap-2 min-w-0">
-            {/* Mobile menu toggle */}
+      {/* Main Floating Content Frame — matches ResearcherLayoutShell */}
+      <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-muted/10 md:rounded-2xl md:border md:border-border/70 md:bg-card/20">
+        {/* Minimal Single-Row Top Bar */}
+        <header className="flex h-14 shrink-0 items-center justify-between border-b border-border/60 px-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2">
             <button
+              type="button"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
+              className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
               aria-label="Open sidebar"
             >
               <Menu className="h-4 w-4" />
             </button>
 
-            {/* Desktop uncollapse button (if collapsed) */}
             {isDesktopSidebarCollapsed && (
               <button
+                type="button"
                 onClick={() => setIsDesktopSidebarCollapsed(false)}
-                className="hidden md:flex rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors mr-1"
+                className="hidden md:flex rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
                 title="Expand sidebar"
                 aria-label="Expand sidebar"
               >
@@ -789,47 +785,39 @@ export default function AIChatPage() {
               </button>
             )}
 
-            {/* Active Session Info */}
-            <div className="min-w-0">
-              <h1 className="text-xs sm:text-sm font-semibold text-foreground truncate max-w-[220px] sm:max-w-md">
-                {activeConversationId
-                  ? displayTitle(conversations.find((item) => item.id === activeConversationId)?.title || null)
-                  : "New research session"}
-              </h1>
-              <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground truncate">
-                <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium truncate">
-                  <Database className="h-2.5 w-2.5 shrink-0" />
-                  {selectedStudyTitle}
-                </span>
-                <span>&bull;</span>
-                <span className="truncate">{currentModelInfo.name}</span>
-              </div>
-            </div>
+            <h1 className="max-w-[200px] truncate text-sm font-semibold text-foreground sm:max-w-md">
+              {activeConversationId
+                ? displayTitle(conversations.find((item) => item.id === activeConversationId)?.title || null)
+                : "New chat"}
+            </h1>
+            {isSavingSettings && (
+              <span className="text-[11px] text-muted-foreground">Saving...</span>
+            )}
           </div>
 
-          {/* Right Header Actions */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            {/* Mobile Quick Action for New Session */}
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={startNewChat}
-              className="flex md:hidden items-center justify-center h-8 w-8 rounded-lg border border-border bg-card text-foreground hover:bg-muted transition-colors"
-              title="New Chat"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-muted md:hidden"
+              title="New chat"
+              aria-label="New chat"
             >
-              <Plus className="h-4 w-4 text-emerald-600" />
+              <Plus className="h-4 w-4" />
             </button>
 
-            {/* Desktop Study Selector Pill */}
+            {/* Desktop Study Context Selector */}
             <div className="relative hidden md:block">
-              <label className="flex items-center gap-1.5 rounded-lg border border-border/80 bg-card/80 px-2.5 py-1.5 text-xs text-foreground hover:border-emerald-500/40 transition-colors cursor-pointer">
-                <Database className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+              <label className="flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-border/80 bg-background/90 px-2.5 text-xs text-foreground transition-colors hover:bg-muted">
+                <Database className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <select
+                  aria-label="Study context"
                   value={selectedStudyId}
                   disabled={isBusy}
                   onChange={(e) => void saveChatSettings(e.target.value, selectedModel)}
-                  className="appearance-none bg-transparent pr-4 text-xs text-foreground outline-none font-medium max-w-[170px] truncate cursor-pointer"
+                  className="max-w-[180px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium text-foreground outline-none"
                 >
-                  <option value="">General Research (No Study)</option>
+                  <option value="">No study attached</option>
                   {studies.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.title}
@@ -840,18 +828,19 @@ export default function AIChatPage() {
               </label>
             </div>
 
-            {/* Desktop Model Selector Pill */}
+            {/* Desktop Model Selector */}
             <div className="relative hidden md:block">
-              <label className="flex items-center gap-1.5 rounded-lg border border-border/80 bg-card/80 px-2.5 py-1.5 text-xs text-foreground hover:border-emerald-500/40 transition-colors cursor-pointer">
-                <Layers className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+              <label className="flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-border/80 bg-background/90 px-2.5 text-xs text-foreground transition-colors hover:bg-muted">
+                <Layers className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                 <select
+                  aria-label="AI model"
                   value={selectedModel}
                   disabled={isBusy}
                   onChange={(e) => {
                     const m = getAIModel(e.target.value);
                     if (m) void saveChatSettings(selectedStudyId, m.id);
                   }}
-                  className="appearance-none bg-transparent pr-4 text-xs text-foreground outline-none font-medium max-w-[150px] truncate cursor-pointer"
+                  className="max-w-[150px] cursor-pointer appearance-none truncate bg-transparent pr-4 text-xs font-medium text-foreground outline-none"
                 >
                   {AVAILABLE_MODELS.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -863,23 +852,24 @@ export default function AIChatPage() {
               </label>
             </div>
 
-            {/* Mobile Settings Trigger (Single Clean Modal, Zero Clutter) */}
+            {/* Mobile Settings Trigger */}
             <button
               type="button"
               onClick={() => setShowSettingsModal(true)}
-              className="flex md:hidden items-center justify-center h-8 w-8 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-              title="Context & Model Settings"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:hidden"
+              title="Context & model settings"
+              aria-label="Context and model settings"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
             </button>
 
-            {/* Delete Chat Button (understated) */}
             {activeConversationId && (
               <button
                 type="button"
                 onClick={() => setShowDeleteActiveConfirm((prev) => !prev)}
-                className="h-8 w-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                title="Delete this chat"
+                className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                title="Delete chat"
+                aria-label="Delete chat"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -887,25 +877,25 @@ export default function AIChatPage() {
           </div>
         </header>
 
-        {/* Delete Confirmation Alert Banner */}
+        {/* Delete Confirmation Strip */}
         {showDeleteActiveConfirm && activeConversationId && (
-          <div className="flex items-center justify-between gap-3 border-b border-destructive/20 bg-destructive/10 px-4 py-2 text-xs text-foreground animate-in slide-in-from-top-2">
+          <div className="flex items-center justify-between gap-3 border-b border-destructive/20 bg-destructive/10 px-4 py-2 text-xs text-foreground">
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-3.5 w-3.5 text-destructive shrink-0" />
-              <span>Permanently delete this chat history?</span>
+              <AlertCircle className="h-3.5 w-3.5 shrink-0 text-destructive" />
+              <span>Delete this conversation permanently?</span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() => setShowDeleteActiveConfirm(false)}
-                className="rounded px-2 py-0.5 text-xs text-muted-foreground hover:bg-muted font-medium"
+                className="rounded-sm px-2 py-0.5 text-xs font-medium text-muted-foreground hover:bg-muted"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => void handleDeleteConversation(activeConversationId)}
-                className="rounded bg-destructive text-destructive-foreground px-2.5 py-0.5 text-xs font-semibold hover:bg-destructive/90 transition-colors"
+                className="rounded-sm bg-destructive px-2.5 py-0.5 text-xs font-semibold text-destructive-foreground hover:bg-destructive/90 transition-colors"
               >
                 Delete
               </button>
@@ -913,44 +903,40 @@ export default function AIChatPage() {
           </div>
         )}
 
-        {/* ───────────────────────────────────────────────────────────── */}
-        {/* CHAT MESSAGES STREAM                                           */}
-        {/* ───────────────────────────────────────────────────────────── */}
-        <div className="flex-1 overflow-y-auto px-3 py-4 sm:px-6 md:px-8 overscroll-contain">
-          <div className="mx-auto max-w-3xl space-y-6 pb-28">
+        {/* Messages Stream */}
+        <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 md:px-8 overscroll-contain [scrollbar-gutter:stable]">
+          <div className="mx-auto max-w-3xl space-y-6 pb-8">
             {isLoadingConversation ? (
-              <div className="flex flex-col items-center justify-center py-20 text-xs text-muted-foreground space-y-2">
-                <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
-                <span>Loading research session...</span>
+              <div className="flex flex-col items-center justify-center space-y-2 py-24 text-xs text-muted-foreground">
+                <Loader2 className="h-5 w-5 animate-spin text-emerald-600 dark:text-emerald-400" />
+                <span>Loading chat...</span>
               </div>
             ) : messages.length === 0 ? (
-              /* Sleek Empty State Hero */
-              <div className="flex min-h-[50vh] flex-col items-center justify-center text-center px-2 py-6">
-                <TinatLogo size={48} variant="color" className="mb-4" />
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                  Tinat Research Copilot
+              <div className="flex min-h-[54vh] flex-col items-center justify-center px-2 py-8 text-center">
+                <TinatLogo size={36} variant="color" className="mb-4" />
+                <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                  What are you researching?
                 </h2>
-                <p className="mt-1.5 max-w-md text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Analyze clinical study data, draft validated questions, or synthesize epidemiological hypotheses across Ethiopia.
+                <p className="mt-1.5 max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  Explore study results, draft survey questions, or check methodology with your active study context.
                 </p>
 
-                {/* Prompt Suggestions Grid */}
-                <div className="mt-6 grid w-full max-w-2xl gap-2.5 sm:grid-cols-2 text-left">
+                <div className="mt-7 grid w-full max-w-xl gap-2 text-left sm:grid-cols-2">
                   {[
                     {
-                      label: "Summarize Study Findings",
+                      label: "Summarize study findings",
                       prompt: "Summarize the key descriptive findings and response trends from my active study.",
                     },
                     {
-                      label: "Draft Survey Questions",
+                      label: "Draft survey questions",
                       prompt: "Draft 5 Likert-scale questions on treatment adherence and barrier perception.",
                     },
                     {
-                      label: "Analyze Demographics",
+                      label: "Analyze demographics",
                       prompt: "Break down sample demographics and evaluate geographic distribution across regions.",
                     },
                     {
-                      label: "Ethics & Compliance Review",
+                      label: "Ethics & consent check",
                       prompt: "Highlight participant consent and data confidentiality safeguards for this protocol.",
                     },
                   ].map((item) => (
@@ -961,12 +947,10 @@ export default function AIChatPage() {
                         setInput(item.prompt);
                         inputRef.current?.focus();
                       }}
-                      className="group rounded-md border border-border/80 bg-card/60 p-3 text-left transition-all hover:border-emerald-500/40 hover:bg-muted hover:shadow-xs active:scale-[0.99]"
+                      className="rounded-md border border-border/80 bg-card/80 p-3 text-left transition-colors hover:border-border hover:bg-muted/60"
                     >
-                      <p className="text-xs font-semibold text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                        {item.label}
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground line-clamp-2 leading-snug">
+                      <p className="text-xs font-medium text-foreground">{item.label}</p>
+                      <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-muted-foreground">
                         {item.prompt}
                       </p>
                     </button>
@@ -974,24 +958,25 @@ export default function AIChatPage() {
                 </div>
               </div>
             ) : (
-              /* Conversational Messages */
               messages.map((message, index) => {
                 const isUser = message.role === "user";
 
                 if (isUser) {
                   return (
-                    <div key={index} className="flex justify-end group">
-                      <div className="max-w-[88%] sm:max-w-[78%] rounded-md rounded-tr-xs bg-emerald-600 text-white px-4 py-2.5 text-xs sm:text-sm leading-relaxed shadow-xs">
-                        <p className="whitespace-pre-wrap">{message.content}</p>
-                        <div className="flex items-center justify-end gap-1 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div key={message.id || index} className="group flex justify-end">
+                      <div className="max-w-[88%] sm:max-w-[78%]">
+                        <div className="rounded-xl rounded-tr-sm border border-border bg-muted/80 px-4 py-2.5 text-sm leading-relaxed text-foreground">
+                          <p className="whitespace-pre-wrap">{message.content}</p>
+                        </div>
+                        <div className="mt-1 flex items-center justify-end gap-2 pr-1 text-[11px] text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">
                           <button
                             type="button"
                             onClick={() => handleCopyMessage(message.content, index)}
-                            className="p-1 text-white/70 hover:text-white"
+                            className="inline-flex items-center gap-1 hover:text-foreground"
                             title="Copy message"
                           >
                             {copiedIndex === index ? (
-                              <Check className="h-3 w-3 text-emerald-200" />
+                              <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                             ) : (
                               <Copy className="h-3 w-3" />
                             )}
@@ -999,7 +984,7 @@ export default function AIChatPage() {
                           <button
                             type="button"
                             onClick={() => void handleDeleteMessage(message.id, index)}
-                            className="p-1 text-white/70 hover:text-red-200"
+                            className="inline-flex items-center gap-1 hover:text-destructive"
                             title="Delete message"
                           >
                             <Trash2 className="h-3 w-3" />
@@ -1010,22 +995,20 @@ export default function AIChatPage() {
                   );
                 }
 
-                // Assistant Message: Sleek, fluid, no clunky nested cards
                 const isStreamingMessage = message.id === "streaming-assistant";
                 return (
-                  <div key={message.id || index} className="flex gap-3 group">
-                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center">
-                      <TinatLogo size={24} variant="color" />
+                  <div key={message.id || index} className="group flex gap-3">
+                    <div className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center">
+                      <TinatLogo size={20} variant="color" />
                     </div>
 
-                    <div className="min-w-0 flex-1 space-y-2">
-                      <div className="text-xs sm:text-sm leading-relaxed text-foreground">
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="text-sm leading-relaxed text-foreground">
                         <ArtifactRenderer content={message.content} />
                       </div>
 
-                      {/* Quiet Action Toolbar */}
                       {!isStreamingMessage && (
-                        <div className="flex items-center gap-3 pt-1 text-[11px] text-muted-foreground opacity-60 group-hover:opacity-100 transition-opacity">
+                        <div className="flex items-center gap-3 pt-1 text-[11px] text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
                           <button
                             type="button"
                             onClick={() => handleCopyMessage(message.content, index)}
@@ -1033,13 +1016,13 @@ export default function AIChatPage() {
                           >
                             {copiedIndex === index ? (
                               <>
-                                <Check className="h-3 w-3 text-emerald-500" />
-                                <span className="text-emerald-500">Copied</span>
+                                <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                                <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
                               </>
                             ) : (
                               <>
                                 <Copy className="h-3 w-3" />
-                                <span>Copy response</span>
+                                <span>Copy</span>
                               </>
                             )}
                           </button>
@@ -1061,7 +1044,6 @@ export default function AIChatPage() {
               })
             )}
 
-            {/* Thinking / Generating Indicator (hidden once live streamed text starts rendering) */}
             {isGenerating && !messages.some((m) => m.id === "streaming-assistant") && (
               <div className="mx-auto w-full max-w-md animate-in fade-in">
                 <AIRequestProgress
@@ -1081,25 +1063,22 @@ export default function AIChatPage() {
           </div>
         </div>
 
-        {/* ───────────────────────────────────────────────────────────── */}
-        {/* COMPOSER / INPUT DOCK                                          */}
-        {/* ───────────────────────────────────────────────────────────── */}
-        <div className="shrink-0 border-t border-border/80 bg-background/95 backdrop-blur-md px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
+        {/* Seamless Floating Composer Dock */}
+        <div className="shrink-0 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
           <div className="mx-auto max-w-3xl">
             {error && (
-              <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-1.5 text-xs text-destructive animate-in fade-in">
-                <div className="flex items-center gap-1.5 min-w-0">
+              <div className="mb-2 flex items-center justify-between gap-2 rounded-md border border-destructive/20 bg-destructive/10 px-3 py-1.5 text-xs text-destructive">
+                <div className="flex min-w-0 items-center gap-1.5">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">{error}</span>
                 </div>
-                <button onClick={() => setError("")} className="shrink-0 p-0.5">
+                <button type="button" onClick={() => setError("")} aria-label="Dismiss error" className="shrink-0 p-0.5">
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
             )}
 
-            {/* Elevated Floating Composer Box */}
-            <div className="rounded-md border border-border/90 bg-card shadow-sm transition-all focus-within:border-emerald-500/50 focus-within:ring-2 focus-within:ring-emerald-500/10">
+            <div className="rounded-xl border border-border bg-card shadow-xs transition-colors focus-within:border-emerald-500/50 focus-within:ring-2 focus-within:ring-emerald-500/10">
               <textarea
                 ref={inputRef}
                 rows={1}
@@ -1107,7 +1086,7 @@ export default function AIChatPage() {
                 placeholder={
                   selectedStudyId
                     ? `Ask about ${selectedStudyTitle}...`
-                    : "Ask Tinat AI a question, explore hypotheses..."
+                    : "Ask anything about your research..."
                 }
                 value={input}
                 disabled={isBusy}
@@ -1122,86 +1101,77 @@ export default function AIChatPage() {
                     void handleSend();
                   }
                 }}
-                className="max-h-44 min-h-[52px] w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground outline-none"
+                className="max-h-44 min-h-[48px] w-full resize-none bg-transparent px-4 pt-3 pb-1.5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground outline-none"
               />
 
-              {/* Composer Bottom Row */}
-              <div className="flex items-center justify-between px-3 pb-2.5 pt-1 border-t border-border/30">
-                <div className="flex items-center gap-2 min-w-0">
-                  {/* Context Pill Indicator */}
-                  <span
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground max-w-[200px] sm:max-w-xs truncate"
-                    title={selectedStudyTitle}
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
-                    <span className="truncate">{selectedStudyTitle}</span>
+              <div className="flex items-center justify-between px-3 pb-2.5 pt-1">
+                <div className="flex min-w-0 items-center gap-2 text-[11px] text-muted-foreground">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 md:hidden" title={selectedStudyTitle}>
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                    <span className="max-w-[180px] truncate">{selectedStudyTitle}</span>
                   </span>
+                  <span className="hidden md:inline">Shift+Enter for new line</span>
+                </div>
 
-                  {isSavingSettings && (
-                    <span className="text-[11px] text-muted-foreground">Saving...</span>
+                <button
+                  type="button"
+                  onClick={() => void handleSend()}
+                  disabled={!input.trim() || isBusy}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-background transition-all hover:opacity-90 active:scale-95 disabled:pointer-events-none disabled:opacity-30"
+                  aria-label="Send prompt"
+                >
+                  {isGenerating ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <ArrowUp className="h-4 w-4" />
                   )}
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="hidden sm:inline text-[11px] text-muted-foreground">
-                    Shift + Enter for new line
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => void handleSend()}
-                    disabled={!input.trim() || isBusy}
-                    className="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-600 text-white shadow-xs hover:bg-emerald-700 active:scale-95 disabled:opacity-40 disabled:pointer-events-none transition-all"
-                    aria-label="Send prompt"
-                  >
-                    {isGenerating ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <ArrowUp className="h-4 w-4" />
-                    )}
-                  </button>
-                </div>
+                </button>
               </div>
             </div>
 
             <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
-              Tinat AI models clinical hypotheses. Always verify vital medical decisions against primary field data.
+              Verify statistical results and clinical decisions against primary study data.
             </p>
           </div>
         </div>
       </main>
 
-      {/* ───────────────────────────────────────────────────────────── */}
-      {/* MOBILE CONTEXT & MODEL SETTINGS MODAL                          */}
-      {/* ───────────────────────────────────────────────────────────── */}
+      {/* Mobile Context & Model Settings Modal */}
       {showSettingsModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-3">
-          <div className="w-full max-w-sm rounded-md border border-border bg-card p-5 shadow-xl space-y-4 animate-in slide-in-from-bottom-4">
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-xs sm:items-center"
+          onClick={() => setShowSettingsModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm space-y-4 rounded-xl border border-border bg-card p-5 shadow-xl animate-in slide-in-from-bottom-4"
+          >
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-emerald-600" />
-                <h3 className="text-sm font-bold text-foreground">AI Research Context</h3>
+                <SlidersHorizontal className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <h3 className="text-sm font-semibold text-foreground">Chat settings</h3>
               </div>
               <button
+                type="button"
+                aria-label="Close settings"
                 onClick={() => setShowSettingsModal(false)}
-                className="rounded-lg p-1 text-muted-foreground hover:bg-muted"
+                className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Study Select */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                <Database className="h-3.5 w-3.5 text-emerald-500" />
-                Target Study Context
+              <label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                <Database className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                Study context
               </label>
               <select
                 value={selectedStudyId}
                 onChange={(e) => void saveChatSettings(e.target.value, selectedModel)}
                 className="w-full rounded-md border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-emerald-500"
               >
-                <option value="">General Research (No Study)</option>
+                <option value="">No study attached</option>
                 {studies.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.title}
@@ -1210,11 +1180,10 @@ export default function AIChatPage() {
               </select>
             </div>
 
-            {/* Model Select */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                <Layers className="h-3.5 w-3.5 text-emerald-500" />
-                Intelligence Model
+              <label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                <Layers className="h-3.5 w-3.5 text-muted-foreground" />
+                AI model
               </label>
               <select
                 value={selectedModel}
@@ -1226,17 +1195,18 @@ export default function AIChatPage() {
               >
                 {AVAILABLE_MODELS.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.name} &bull; {m.badge}
+                    {m.name} · {m.badge}
                   </option>
                 ))}
               </select>
             </div>
 
             <button
+              type="button"
               onClick={() => setShowSettingsModal(false)}
-              className="w-full rounded-md bg-emerald-600 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-xs"
+              className="w-full rounded-md bg-foreground py-2 text-xs font-semibold text-background transition-opacity hover:opacity-90"
             >
-              Apply Settings
+              Done
             </button>
           </div>
         </div>
