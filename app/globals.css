@@ -8,8 +8,8 @@ html {
 
 :root {
   color-scheme: light;
-  --font-figtree: 'Figtree', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  --font-outfit: 'Outfit', 'Noto Sans Ethiopic', var(--font-figtree), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-figtree: 'Figtree', 'Menbere', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-outfit: 'Outfit', 'Menbere', 'Noto Sans Ethiopic', var(--font-figtree), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-inter: var(--font-figtree);
   --font-plus-jakarta: var(--font-outfit);
   --background: #ffffff;

@@ -87,6 +87,7 @@ test("handles Amharic labels, entity-encoded <br/>, spaced tags, and math inequa
 
   assert.equal(svg.includes("&lt;br/&gt;"), false);
   assert.equal(svg.includes("&lt; br / &gt;"), false);
+  assert.match(svg, /Menbere/);
   assert.match(svg, /Noto Sans Ethiopic/);
   assert.match(svg, /የተጠናቀቁ ምላሾች ተሰብስበዋል/);
   assert.match(svg, /n = 7 \(14% የማጠናቀቂያ መጠን\)/);

@@ -189,7 +189,7 @@ function decodeBasicEntities(text: string): string {
 
 const HTML_TAG_PATTERN = /<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?\/?>/g;
 const SVG_FONT_FAMILY =
-  "Figtree, 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif";
+  "Figtree, 'Menbere', 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif";
 
 function unescapeKnownInlineTags(raw: string): string {
   return raw
