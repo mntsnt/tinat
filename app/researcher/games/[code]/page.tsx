@@ -14,7 +14,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { formatElapsedMs } from "@/lib/games/core";
+import { formatElapsedMs } from "@/lib/games/constants";
 
 interface RoomPayload {
   code: string;

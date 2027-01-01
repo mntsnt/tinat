@@ -2,14 +2,17 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { BUILT_IN_GAME_PACKS, getGamePackBySlug } from "../lib/games/packs";
 import {
+  ALLOWED_QUIZ_UPLOAD_MIMES,
   computeRaceScore,
   formatElapsedMs,
   GAME_CODE_ALPHABET,
   generateRoomCode,
+  MAX_SOURCE_CONTENT_CHARS,
   normalizeGeneratedQuizPayload,
   normalizeRoomCode,
   rankPlayers,
   sanitizeNickname,
+  sanitizeSourceContent,
 } from "../lib/games/core";
 
 test("all built-in research and medical packs are valid", () => {
@@ -144,4 +147,16 @@ test("normalizeGeneratedQuizPayload coerces string/letter indices and drops brok
   assert.equal(result.questions[1].correctIndex, 1);
   assert.equal(result.questions[2].correctIndex, 0);
   assert.ok(result.questions[2].explanation.includes("Aspirin"));
+});
+
+test("sanitizeSourceContent trims control chars, collapses blanks, and caps length", () => {
+  const dirty = `  Title\u0000\r\n\r\n\r\n\r\n\r\nParagraph two  `;
+  assert.equal(sanitizeSourceContent(dirty), "Title\n\n\nParagraph two");
+
+  const huge = "A".repeat(MAX_SOURCE_CONTENT_CHARS + 500);
+  assert.equal(sanitizeSourceContent(huge).length, MAX_SOURCE_CONTENT_CHARS);
+
+  assert.equal(ALLOWED_QUIZ_UPLOAD_MIMES.has("application/pdf"), true);
+  assert.equal(ALLOWED_QUIZ_UPLOAD_MIMES.has("image/png"), true);
+  assert.equal(ALLOWED_QUIZ_UPLOAD_MIMES.has("application/x-msdownload"), false);
 });

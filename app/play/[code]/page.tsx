@@ -14,7 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { TinatLogo } from "@/app/components/ui/TinatLogo";
-import { formatElapsedMs } from "@/lib/games/core";
+import { formatElapsedMs } from "@/lib/games/constants";
 
 interface QuestionView {
   index: number;

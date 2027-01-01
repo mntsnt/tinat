@@ -1,12 +1,46 @@
 import crypto from "node:crypto";
+import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import type { GameQuestion } from "./packs";
 import { generateAIResponse } from "@/lib/ai/aiService";
+import {
+  getGeminiApiKeys,
+  getGeminiCandidateModels,
+  getGeminiThinkingConfig,
+} from "@/lib/ai/gemini";
+
+import {
+  GAME_DIFFICULTIES,
+  MAX_SOURCE_CONTENT_CHARS,
+  MAX_SOURCE_FILE_BYTES,
+  MIN_SOURCE_CONTENT_CHARS,
+  SUPPORTED_GAME_LANGUAGES,
+  formatElapsedMs,
+  type GameDifficulty,
+  type SupportedGameLanguage,
+} from "./constants";
+
+export {
+  GAME_DIFFICULTIES,
+  MAX_SOURCE_CONTENT_CHARS,
+  MAX_SOURCE_FILE_BYTES,
+  MIN_SOURCE_CONTENT_CHARS,
+  SUPPORTED_GAME_LANGUAGES,
+  formatElapsedMs,
+  type GameDifficulty,
+  type SupportedGameLanguage,
+};
 
 export const GAME_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export const MAX_PLAYERS_PER_ROOM = 100;
 export const DEFAULT_WRONG_PENALTY_MS = 3000;
 export const ROOM_TTL_MS = 48 * 60 * 60 * 1000; // 48 hours
+export const ALLOWED_QUIZ_UPLOAD_MIMES = new Set([
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+]);
 
 const PLAYER_COLORS = [
   "#059669",
@@ -145,25 +179,6 @@ export function rankPlayers(
   }));
 }
 
-export function formatElapsedMs(ms: number | null | undefined): string {
-  if (ms === null || ms === undefined || !Number.isFinite(ms)) return "—";
-  const totalSeconds = Math.max(0, ms / 1000);
-  if (totalSeconds < 60) return `${totalSeconds.toFixed(1)}s`;
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = Math.floor(totalSeconds % 60);
-  return `${mins}m ${String(secs).padStart(2, "0")}s`;
-}
-
-export const SUPPORTED_GAME_LANGUAGES = [
-  "English",
-  "Amharic",
-  "Afaan Oromo",
-  "Tigrinya",
-  "Somali",
-] as const;
-
-export type SupportedGameLanguage = (typeof SUPPORTED_GAME_LANGUAGES)[number];
-
 export function normalizeGeneratedQuizPayload(raw: unknown, fallbackTitle: string): {
   title: string;
   questions: GameQuestion[];
@@ -261,24 +276,59 @@ export function normalizeGeneratedQuizPayload(raw: unknown, fallbackTitle: strin
   };
 }
 
-/**
- * Generates a custom multiple-choice quiz pack via Tinat's multi-provider AI router.
- */
-export async function generateCustomGamePack(params: {
+export function sanitizeSourceContent(raw: string): string {
+  return raw
+    .replace(/\r\n/g, "\n")
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
+    .replace(/\n{4,}/g, "\n\n\n")
+    .trim()
+    .slice(0, MAX_SOURCE_CONTENT_CHARS);
+}
+
+function buildQuizPrompt(params: {
   topic: string;
   questionCount: number;
   language: SupportedGameLanguage;
-}): Promise<{ title: string; questions: GameQuestion[] }> {
-  const count = Math.min(Math.max(Math.round(params.questionCount), 4), 12);
-  const topic = params.topic.trim().slice(0, 160);
+  difficulty: GameDifficulty;
+  sourceContent?: string;
+  hasAttachment?: boolean;
+}): string {
   const languageNote =
     params.language === "English"
       ? "Write in clear academic/clinical English."
       : `Write all prompts, options, and explanations in ${params.language}. Keep established medical abbreviations (e.g., ECG, HbA1c, p-value, ANOVA) clear where helpful.`;
 
-  const prompt = `Create a fast-paced educational multiple-choice quiz game on: "${topic}".
+  const difficultyNote =
+    params.difficulty === "intro"
+      ? "Keep questions approachable and focused on core definitions and high-yield recall."
+      : params.difficulty === "challenging"
+        ? "Write challenging scenario-based or application questions that test deeper understanding and subtle distinctions."
+        : "Mix foundational recall questions with applied scenario questions.";
+
+  const hasGroundedSource = Boolean(params.sourceContent || params.hasAttachment);
+  const sourceHeader = params.hasAttachment
+    ? params.topic
+      ? `Generate the quiz strictly from the attached document/image, focusing on: "${params.topic}".`
+      : "Generate the quiz strictly from the attached document/image."
+    : params.sourceContent
+      ? params.topic
+        ? `Generate the quiz strictly from the source content below, focusing on: "${params.topic}".`
+        : "Generate the quiz strictly from the source content below."
+      : `Create a fast-paced educational multiple-choice quiz game on: "${params.topic}".`;
+
+  const groundingRule = hasGroundedSource
+    ? "- Every question, correct answer, and explanation MUST be directly supported by the provided source content or attachment. Do NOT invent outside facts not supported by it."
+    : "- Do NOT invent unsafe exact drug dosing regimens or fake citations.";
+
+  const contentBlock = params.sourceContent
+    ? `\nSOURCE CONTENT (use this as the sole source of facts):\n"""\n${params.sourceContent}\n"""\n`
+    : "";
+
+  return `${sourceHeader}
 Target audience: health researchers, medical students, and public health teams.
 ${languageNote}
+${difficultyNote}
+${contentBlock}
 Return STRICT JSON ONLY (no markdown fences, no commentary) matching this exact shape:
 {
   "title": "Short catchy title (max 6 words)",
@@ -292,15 +342,121 @@ Return STRICT JSON ONLY (no markdown fences, no commentary) matching this exact 
   ]
 }
 Requirements:
-- Generate exactly ${count} questions.
+- Generate exactly ${params.questionCount} questions.
 - Every question MUST have exactly 4 distinct options and only 1 unambiguously correct answer.
 - correctIndex MUST be an integer 0, 1, 2, or 3 (varying across questions).
-- Do NOT invent unsafe exact drug dosing regimens or fake citations.`;
+${groundingRule}`;
+}
 
+function parseQuizJsonReply(reply: string, fallbackTitle: string) {
+  const stripped = reply
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/```\s*$/i, "")
+    .trim();
+  const jsonStart = stripped.indexOf("{");
+  const jsonEnd = stripped.lastIndexOf("}");
+  if (jsonStart === -1 || jsonEnd === -1 || jsonEnd <= jsonStart) {
+    throw new Error("The AI did not return valid quiz JSON. Please try again.");
+  }
+  const parsedRaw: unknown = JSON.parse(stripped.slice(jsonStart, jsonEnd + 1));
+  return normalizeGeneratedQuizPayload(parsedRaw, fallbackTitle);
+}
+
+/**
+ * Generates a custom multiple-choice quiz pack from a topic, pasted content,
+ * or an attached PDF/image document.
+ */
+export async function generateCustomGamePack(params: {
+  topic?: string;
+  sourceContent?: string;
+  difficulty?: GameDifficulty;
+  questionCount: number;
+  language: SupportedGameLanguage;
+  attachment?: {
+    mimeType: string;
+    base64Data: string;
+    fileName: string;
+  };
+}): Promise<{ title: string; questions: GameQuestion[] }> {
+  const count = Math.min(Math.max(Math.round(params.questionCount), 4), 12);
+  const topic = (params.topic ?? "").trim().slice(0, 160);
+  const sourceContent = params.sourceContent
+    ? sanitizeSourceContent(params.sourceContent)
+    : undefined;
+  const difficulty: GameDifficulty = params.difficulty ?? "mixed";
+  const fallbackTitle =
+    topic ||
+    (params.attachment?.fileName
+      ? params.attachment.fileName.replace(/\.[^.]+$/, "").slice(0, 60)
+      : "Content Quiz");
+
+  const prompt = buildQuizPrompt({
+    topic,
+    questionCount: count,
+    language: params.language,
+    difficulty,
+    sourceContent,
+    hasAttachment: Boolean(params.attachment),
+  });
+
+  // PDF / image attachments use Gemini's native multimodal inlineData API.
+  if (params.attachment) {
+    const keys = getGeminiApiKeys();
+    if (keys.length === 0) {
+      throw new Error(
+        "File/PDF quiz generation requires a configured Gemini API key. Paste the text directly instead."
+      );
+    }
+    const candidateModels = getGeminiCandidateModels();
+    let lastError: unknown = null;
+
+    for (const model of candidateModels) {
+      for (const apiKey of keys) {
+        try {
+          const ai = new GoogleGenAI({ apiKey });
+          const thinkingConfig = getGeminiThinkingConfig(model);
+          const response = await ai.models.generateContent({
+            model,
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    inlineData: {
+                      mimeType: params.attachment.mimeType,
+                      data: params.attachment.base64Data,
+                    },
+                  },
+                  { text: prompt },
+                ],
+              },
+            ],
+            config: {
+              temperature: 0.3,
+              maxOutputTokens: 3200,
+              ...(thinkingConfig ? { thinkingConfig } : {}),
+            },
+          });
+          const text = response.text?.trim() || "";
+          if (!text) {
+            throw new Error("Gemini returned an empty quiz response.");
+          }
+          return parseQuizJsonReply(text, fallbackTitle);
+        } catch (err) {
+          lastError = err;
+        }
+      }
+    }
+    throw lastError instanceof Error
+      ? lastError
+      : new Error("Could not read the uploaded file to generate quiz questions.");
+  }
+
+  // Topic & pasted-text modes use Tinat's resilient multi-provider failover router.
   const result = await generateAIResponse({
     taskType: "general",
     maxTokens: 2800,
-    temperature: 0.35,
+    temperature: sourceContent ? 0.25 : 0.35,
     messages: [
       {
         role: "system",
@@ -311,16 +467,5 @@ Requirements:
     ],
   });
 
-  const stripped = result.reply
-    .replace(/^```(?:json)?\s*/i, "")
-    .replace(/```\s*$/i, "")
-    .trim();
-  const jsonStart = stripped.indexOf("{");
-  const jsonEnd = stripped.lastIndexOf("}");
-  if (jsonStart === -1 || jsonEnd === -1 || jsonEnd <= jsonStart) {
-    throw new Error("The AI did not return valid quiz JSON. Please try again.");
-  }
-
-  const parsedRaw: unknown = JSON.parse(stripped.slice(jsonStart, jsonEnd + 1));
-  return normalizeGeneratedQuizPayload(parsedRaw, topic);
+  return parseQuizJsonReply(result.reply, fallbackTitle);
 }
