@@ -6,7 +6,6 @@ import { ButtonLink } from "./components/ui/Button";
 import {
   ArrowRight,
   Stethoscope,
-  Coins,
   Activity,
   HeartPulse,
   Brain,
@@ -22,6 +21,7 @@ import {
   ClipboardList,
   MessageCircleQuestion,
   Wrench,
+  Gamepad2,
 } from "lucide-react";
 import type { Prisma } from "@/generated/prisma/client";
 import { getSession } from "@/lib/auth";
@@ -126,7 +126,7 @@ export default async function Home() {
               </h1>
 
               <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Run health surveys with verified participants across Ethiopia. Collect data online or in the field.
+                Free to publish for researchers. Collect clean survey data online or with in-person field enumerators across Ethiopia, then analyze and export in minutes.
               </p>
 
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
@@ -135,30 +135,30 @@ export default async function Home() {
                   size="lg"
                   className="group h-11 w-full rounded-sm bg-emerald-700 text-white hover:bg-emerald-800 px-6 text-sm font-semibold shadow-md shadow-emerald-900/10 sm:w-auto dark:bg-emerald-600 dark:hover:bg-emerald-700"
                 >
-                  Publish a Study
+                  Publish a Study — Free
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </ButtonLink>
                 <ButtonLink
-                  href="/participant/studies"
+                  href="/academy"
                   variant="outline"
                   size="lg"
                   className="h-11 w-full rounded-sm border-border bg-card px-6 text-sm font-semibold hover:bg-muted sm:w-auto"
                 >
-                  Browse Studies
+                  Try Academy (No Sign-in)
                 </ButtonLink>
                 <ViewDemoButton />
               </div>
 
-              {/* Feature Chips */}
+              {/* Core Trust Highlights */}
               <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2">
                 {[
-                  "Ground Field Enumerators (ETB)",
-                  "Collaborative Workspaces & Kanban",
-                  "Independent Tinat Forms",
-                  "Coded & Confidential Data",
+                  "Online & field collection",
+                  "Table 1, χ², t-tests & Odds Ratios",
+                  "SPSS, R & Stata exports",
+                  "Proclamation 1321/2024 aligned",
                 ].map((feature) => (
                   <span key={feature} className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                    <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600/70" />
                     {feature}
                   </span>
                 ))}
@@ -189,11 +189,11 @@ export default async function Home() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
                     <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white pointer-events-none">
-                      <span className="text-xs sm:text-xs font-bold uppercase tracking-wider bg-black/70 backdrop-blur-xs px-2.5 py-0.5 rounded shadow-2xs">
+                      <span className="text-xs font-bold uppercase tracking-wider bg-black/70 backdrop-blur-xs px-2.5 py-0.5 rounded shadow-2xs">
                         {featuredStudy?.category || "Medical Research"}
                       </span>
-                      <span className="text-xs sm:text-xs font-medium bg-black/50 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
-                        Verified Health Science
+                      <span className="text-xs font-medium bg-black/50 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
+                        Live on Tinat
                       </span>
                     </div>
                   </div>
@@ -205,8 +205,8 @@ export default async function Home() {
                           <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                             {featuredStudy.category || "Public Health"}
                           </span>
-                          <span className="text-xs font-semibold text-foreground">
-                            {featuredStudy.rewardCredits > 0 ? `${featuredStudy.rewardCredits} Credits` : "Open Data"}
+                          <span className="text-xs font-semibold text-foreground" title="Platform credits have no cash value">
+                            {featuredStudy.rewardCredits > 0 ? `${featuredStudy.rewardCredits} Credits` : "Voluntary"}
                           </span>
                         </div>
                         <p className="text-base font-semibold leading-snug text-foreground">
@@ -269,35 +269,71 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Clear 3-Role Orientation Strip */}
       <section
         aria-labelledby="about-tinat"
         className="border-b border-border bg-card/40 py-10 sm:py-12"
       >
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2
-            id="about-tinat"
-            className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
-          >
-            One ecosystem for the research lifecycle
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Tinat brings study management, participant engagement, field operations,
-            collaborative projects, literature discovery, learning resources,
-            analysis, and research outputs into one platform. Researchers and
-            institutions can organize work from study setup through collection
-            and export, while participants and field teams have dedicated tools
-            for engaging with research.
-          </p>
-          <div className="mt-6">
-            <h3 className="text-base font-semibold text-foreground">
-              AI-assisted research
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Tinat provides AI-assisted study and analysis workflows with Google
-              Gemini or Groq where configured. Researchers should review AI output,
-              follow study consent and ethics requirements, and avoid including
-              participant identifiers in AI prompts.
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2
+                id="about-tinat"
+                className="text-lg font-bold tracking-tight text-foreground sm:text-xl"
+              >
+                Who uses Tinat
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                One platform tailored for three distinct roles across the research workflow.
+              </p>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Tinat Credits are non-cash platform credits; field enumerators are paid in ETB per approved study terms.
             </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <Link
+              href="/register?role=RESEARCHER"
+              className="group rounded-md border border-border bg-card p-5 transition-colors hover:border-foreground/20"
+            >
+              <div className="flex items-center justify-between">
+                <Stethoscope className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <ArrowRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+              </div>
+              <h3 className="mt-3 text-base font-semibold text-foreground">Researchers &amp; Students</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                Publish studies free, run Table 1 and statistical tests, and export directly to SPSS, R, Stata, CSV, or Excel.
+              </p>
+            </Link>
+
+            <Link
+              href="/register?role=PARTICIPANT"
+              className="group rounded-md border border-border bg-card p-5 transition-colors hover:border-foreground/20"
+            >
+              <div className="flex items-center justify-between">
+                <Users className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <ArrowRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+              </div>
+              <h3 className="mt-3 text-base font-semibold text-foreground">Participants</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                Join health studies from your phone, track your contributions, earn non-cash Tinat Credits, and comment on studies.
+              </p>
+            </Link>
+
+            <Link
+              href="/participant/studies"
+              className="group rounded-md border border-border bg-card p-5 transition-colors hover:border-foreground/20"
+            >
+              <div className="flex items-center justify-between">
+                <MapPin className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <ArrowRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+              </div>
+              <h3 className="mt-3 text-base font-semibold text-foreground">Field Enumerators</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                Apply to collect in-person community interviews on mobile with offline support and approved ETB compensation.
+              </p>
+            </Link>
           </div>
         </div>
       </section>
@@ -308,13 +344,13 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              More than study collection
+              Built-in tools
             </span>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Explore the wider Tinat ecosystem
+              Everything else you need around a study
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Purpose-built tools support work before, during, and after data collection.
+              Companion tools for collaboration, literature review, classroom quizzes, and quick surveys.
             </p>
           </div>
 
@@ -323,37 +359,37 @@ export default async function Home() {
               {
                 icon: FolderKanban,
                 title: "Collaborative Projects",
-                description: "Coordinate project work, tasks, milestones, literature, and team members.",
+                description: "Coordinate team tasks, milestones, and shared literature references.",
                 href: "/projects",
               },
               {
                 icon: BookOpen,
                 title: "Literature Discovery",
-                description: "Search research sources and save references for projects and studies.",
+                description: "Search PubMed, ClinicalTrials.gov, and ScholarXiv and save citations.",
                 href: "/researcher/literature",
               },
               {
-                icon: GraduationCap,
-                title: "Tinat Academy",
-                description: "Learn research methods through open, practice-first modules and tools.",
-                href: "/academy",
+                icon: Gamepad2,
+                title: "Live Games",
+                description: "Host QR-code research and medical quiz races — players join with just a nickname.",
+                href: "/researcher/games",
               },
               {
                 icon: Wrench,
-                title: "Research Tools",
-                description: "Use statistical, sample-size, graph-building, and visualization tools.",
-                href: "/research-tools",
+                title: "Analysis & Graph Builder",
+                description: "Generate publication figures, sample-size estimates, and instant Python/D3 plots.",
+                href: "/research-tools/graph-builder",
               },
               {
                 icon: ClipboardList,
                 title: "Tinat Forms",
-                description: "Create private link-based forms for collection outside the public study directory.",
+                description: "Build standalone forms with skip logic outside the public study directory.",
                 href: "/forms",
               },
               {
                 icon: MessageCircleQuestion,
                 title: "Tinat Ask",
-                description: "Share a public or confidential research Q&A profile and respond to questions.",
+                description: "Share a public or confidential research Q&A link and visual answer cards.",
                 href: "/ask",
               },
             ].map((item) => (
@@ -510,30 +546,22 @@ export default async function Home() {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="p-2.5 rounded-sm bg-muted text-muted-foreground">
-                        <Coins className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-1 rounded-sm">
-                        Online Participants
-                      </span>
-                    </div>
                     <h3 className="text-xl font-bold text-foreground mb-2">Digital Studies</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-5">
                       Best for surveys, academic theses, and clinical questionnaires answered on phones or computers.
                     </p>
-                    <ul className="space-y-3 text-xs text-muted-foreground mb-8">
+                    <ul className="space-y-2.5 text-sm text-muted-foreground mb-7">
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-                        <span>Free to publish &mdash; no credit deposits or platform fees</span>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>Free to publish — no platform fees</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-                        <span>Participants earn platform credits automatically for their time</span>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>Participants earn non-cash Tinat Credits automatically</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-                        <span>Target by age, gender, or region to reach the participants you need</span>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>Target by age, gender, or region</span>
                       </li>
                     </ul>
                   </div>
@@ -570,29 +598,21 @@ export default async function Home() {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="p-2.5 rounded-sm bg-muted text-muted-foreground">
-                        <MapPin className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-1 rounded-sm">
-                        Field Enumerators &bull; Paid in ETB
-                      </span>
-                    </div>
                     <h3 className="text-xl font-bold text-foreground mb-2">Field Data Collection</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-5">
                       Best for clinics, health posts, and communities where participants don&apos;t have smartphones or internet.
                     </p>
-                    <ul className="space-y-3 text-xs text-muted-foreground mb-8">
+                    <ul className="space-y-2.5 text-sm text-muted-foreground mb-7">
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-                        <span>Assign trained enumerators to interview people face-to-face in local languages</span>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>Assign trained enumerators for in-person interviews in local languages</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-                        <span>Enumerators earn approved compensation in Ethiopian Birr (ETB)</span>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>Approved compensation paid in Ethiopian Birr (ETB)</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                         <span>Supports verbal consent recording directly on mobile</span>
                       </li>
                     </ul>
@@ -654,51 +674,44 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Frequently Asked Questions */}
       {/* Tinat Academy Feature Section */}
-      <section className="relative z-10 py-16 lg:py-24 bg-gradient-to-b from-muted/30 via-background to-muted/20 border-y border-border">
+      <section className="relative z-10 py-14 lg:py-16 bg-gradient-to-b from-muted/30 via-background to-muted/20 border-y border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
+          <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
             <span className="inline-flex items-center gap-2 rounded-sm border border-border bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
               <GraduationCap className="h-4 w-4 text-muted-foreground" />
-              TINAT ACADEMY • OPEN HEALTH RESEARCH EDUCATION
+              Tinat Academy · Open to Everyone
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-              Learn to conduct world-class health research in Africa.
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+              Learn health research by doing.
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-              A public, practice-first learning environment for medical, public health, and epidemiological research. Free and open to all students, clinicians, and researchers without mandatory sign-in.
+              13 open, practice-first modules built for medical students, clinicians, and public health teams — no sign-in required.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-10">
-            <div className="rounded-md border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-10 w-10 rounded-sm bg-muted flex items-center justify-center text-muted-foreground mb-4 font-bold text-sm">
-                01
-              </div>
-              <h3 className="text-lg font-bold text-foreground mb-2">Practice-First Curriculum</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                From formulating PICO hypotheses to biostatistics, epidemiological design, and WHO ethical review standards.
+          <div className="grid md:grid-cols-3 gap-5 mb-8">
+            <div className="rounded-md border border-border bg-card p-5 shadow-xs">
+              <div className="text-xs font-mono font-semibold text-muted-foreground mb-2">01</div>
+              <h3 className="text-base font-bold text-foreground mb-1.5">Practice-First Curriculum</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                PICO hypotheses, biostatistics, epidemiological design, and ethical review standards.
               </p>
             </div>
 
-            <div className="rounded-md border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-10 w-10 rounded-sm bg-muted flex items-center justify-center text-muted-foreground mb-4 font-bold text-sm">
-                02
-              </div>
-              <h3 className="text-lg font-bold text-foreground mb-2">Embedded Live Tools</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Live Sample Size &amp; Statistical Calculators built directly into lessons with real Ethiopian epidemiological scenarios.
+            <div className="rounded-md border border-border bg-card p-5 shadow-xs">
+              <div className="text-xs font-mono font-semibold text-muted-foreground mb-2">02</div>
+              <h3 className="text-base font-bold text-foreground mb-1.5">Embedded Live Tools</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Sample size and statistical calculators built directly into Ethiopian epidemiological scenarios.
               </p>
             </div>
 
-            <div className="rounded-md border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-10 w-10 rounded-sm bg-muted flex items-center justify-center text-muted-foreground mb-4 font-bold text-sm">
-                03
-              </div>
-              <h3 className="text-lg font-bold text-foreground mb-2">Instant Mastery Feedback</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Pass interactive module quizzes to test your understanding, review mistakes, and celebrate milestone achievements.
+            <div className="rounded-md border border-border bg-card p-5 shadow-xs">
+              <div className="text-xs font-mono font-semibold text-muted-foreground mb-2">03</div>
+              <h3 className="text-base font-bold text-foreground mb-1.5">Instant Mastery Feedback</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Interactive module quizzes with explanations to check understanding as you go.
               </p>
             </div>
           </div>
@@ -764,6 +777,9 @@ export default async function Home() {
                       Browse Active Studies
                     </ButtonLink>
                   </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed max-w-xl pt-1">
+                    AI-assisted study and analysis workflows use Google Gemini, Groq, or OpenRouter where configured. Always verify AI output and avoid including participant identifiers in prompts.
+                  </p>
                 </div>
                 <div className="relative h-64 sm:h-80 lg:h-full lg:min-h-[380px] lg:col-span-5 overflow-hidden">
                   <Image

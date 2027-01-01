@@ -27,6 +27,11 @@ const LANDING_NAV_ITEMS: NavItem[] = [
         href: "/ai",
       },
       {
+        title: "Live Games",
+        description: "Host QR research & medical quiz races",
+        href: "/researcher/games",
+      },
+      {
         title: "Research Projects",
         description: "Team workspaces, tasks & references",
         href: "/projects",
