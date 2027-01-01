@@ -6,6 +6,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ClipboardList,
   Database,
   Mail,
   ShieldAlert,
@@ -16,7 +17,7 @@ import {
 import { getSession } from "../../lib/auth";
 import { prisma } from "../../lib/prisma";
 import { getPlatformActivityTimeline } from "../../lib/admin/activity";
-import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
+import { NON_FORM_STUDY_WHERE, TINAT_FORM_WHERE } from "@/lib/forms/classification";
 import { REGISTERED_USER_WHERE } from "@/lib/users/registeredUsers";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/Card";
 import { AdminCharts } from "./AdminCharts";
@@ -59,6 +60,8 @@ export default async function AdminDashboard() {
     researcherCount,
     totalStudies,
     activeStudies,
+    totalForms,
+    activeForms,
     totalResponses,
     responsesToday,
     pendingVerifications,
@@ -86,6 +89,8 @@ export default async function AdminDashboard() {
     safeQuery(prisma.user.count({ where: { ...REGISTERED_USER_WHERE, role: "RESEARCHER" } }), 0),
     safeQuery(prisma.study.count({ where: NON_FORM_STUDY_WHERE }), 0),
     safeQuery(prisma.study.count({ where: { status: "ACTIVE", ...NON_FORM_STUDY_WHERE } }), 0),
+    safeQuery(prisma.study.count({ where: TINAT_FORM_WHERE }), 0),
+    safeQuery(prisma.study.count({ where: { status: "ACTIVE", ...TINAT_FORM_WHERE } }), 0),
     safeQuery(prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }), 0),
     safeQuery(prisma.response.count({ where: { submittedAt: { gte: startOfToday }, study: NON_FORM_STUDY_WHERE } }), 0),
     safeQuery(prisma.verification.count({ where: { status: "PENDING" } }), 0),
@@ -171,6 +176,14 @@ export default async function AdminDashboard() {
       accent: "text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-400",
     },
     {
+      label: "Forms",
+      value: totalForms,
+      detail: `${activeForms} currently active`,
+      href: "/admin/studies",
+      icon: ClipboardList,
+      accent: "text-cyan-700 bg-cyan-50 dark:bg-cyan-900/20 dark:text-cyan-400",
+    },
+    {
       label: "Responses",
       value: totalResponses,
       detail: `${responsesToday} submitted today`,
@@ -219,7 +232,7 @@ export default async function AdminDashboard() {
         }
       />
 
-      <section aria-label="Platform key metrics" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Platform key metrics" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {metrics.map((metric) => (
           <Link href={metric.href} key={metric.label} className="group block">
             <Card className="h-full transition-colors group-hover:border-primary/30">

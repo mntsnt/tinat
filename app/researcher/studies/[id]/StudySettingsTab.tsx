@@ -27,6 +27,7 @@ import { Button } from "../../../components/ui/Button";
 import { Badge } from "../../../components/ui/Badge";
 import { Input } from "../../../components/ui/Input";
 import { StudyDeleteButton } from "../../../components/StudyDeleteButton";
+import { StudyDuplicateButton } from "../../../components/studies/StudyDuplicateButton";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
 import { normalizeBannerAspect, type BannerAspectRatio } from "@/lib/studyBanners";
 import {
@@ -722,6 +723,41 @@ export function StudySettingsTab({ study }: StudySettingsTabProps) {
                 {study.status === "COMPLETED" ? "Study Completed" : "Complete Study"}
               </Button>
             </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* ── CARD 2.5: QUESTION STRUCTURE LOCK & VERSIONING ── */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Lock className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-base">Question Structure &amp; Versioning</CardTitle>
+          </div>
+          <CardDescription>
+            Protect SPSS, R, and Stata exports from silent variable mismatches during active collection.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex flex-col justify-between gap-4 rounded-md border border-border bg-muted/25 p-4 sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <p className="text-xs font-bold text-foreground">
+                {study.status !== "DRAFT" || study.responsesCount > 0
+                  ? `Structure locked (${study.responsesCount} ${
+                      study.responsesCount === 1 ? "response" : "responses"
+                    } recorded)`
+                  : "Draft mode — structure editable"}
+              </p>
+              <p className="max-w-lg text-xs leading-relaxed text-muted-foreground">
+                {study.status !== "DRAFT" || study.responsesCount > 0
+                  ? "Questions, types, and order cannot be altered after publishing or collecting responses so exported codebooks stay consistent. Clone this study as a new draft to launch a revised version safely."
+                  : "You can edit, reorder, or remove questions freely while this study remains a draft. Once published, clone the study to make structural revisions."}
+              </p>
+            </div>
+            <StudyDuplicateButton
+              studyId={study.id}
+              label="Duplicate as New Draft"
+            />
           </div>
         </CardContent>
       </Card>

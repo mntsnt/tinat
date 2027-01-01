@@ -8,6 +8,7 @@ import { ButtonLink } from "../../components/ui/Button";
 import { BookOpen, FilePlus, ArrowRight } from "lucide-react";
 import { StudyBanner } from "../../components/studies/StudyBanner";
 import { StudyDeleteButton } from "../../components/StudyDeleteButton";
+import { StudyDuplicateButton } from "../../components/studies/StudyDuplicateButton";
 import { NON_FORM_STUDY_WHERE } from "@/lib/forms/classification";
 import { StudyDescription } from "@/app/components/ui/StudyDescription";
 import { PageHeader } from "@/app/components/ui/PageHeader";
@@ -128,6 +129,7 @@ export default async function ResearcherStudiesPage() {
                 >
                   {study.status === "DRAFT" ? "Continue editing" : "Open study"} <ArrowRight className="w-3.5 h-3.5" />
                 </ButtonLink>
+                <StudyDuplicateButton studyId={study.id} iconOnly />
                 {study.status === "DRAFT" && (
                   <StudyDeleteButton
                     studyId={study.id}

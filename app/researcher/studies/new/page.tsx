@@ -70,6 +70,10 @@ import {
 import type { RecodeRule } from "../[id]/studyAnalysisHelpers";
 import { FormAiGeneratorModal } from "../../../forms/components/FormAiGeneratorModal";
 import { consumeAiDraftForBuilder } from "@/lib/forms/draftHandoff";
+import {
+  STUDY_STARTER_TEMPLATES,
+  type StudyStarterTemplate,
+} from "@/lib/studies/templates";
 
 type Question = {
   text: string;
@@ -722,6 +726,57 @@ function CreateStudyForm() {
           </Link>
         </div>
       </div>
+
+      {!draftId && (
+        <div className="mb-6 rounded-md border border-border bg-card p-4">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-xs font-semibold text-foreground">
+                Start from a starter template
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Load a ready-made questionnaire and customize it to fit your study.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {STUDY_STARTER_TEMPLATES.map((tpl: StudyStarterTemplate) => (
+              <button
+                key={tpl.id}
+                type="button"
+                onClick={() => {
+                  setTitle(tpl.title);
+                  setCategory(tpl.category);
+                  setDescription(tpl.description);
+                  setObjective(tpl.objective);
+                  setTargetPopulation(tpl.targetPopulation);
+                  setRecruitmentMethod(tpl.recruitmentMethod);
+                  setEstimatedMinutes(tpl.estimatedMinutes);
+                  setContainsSensitiveTopics(tpl.containsSensitiveTopics);
+                  setQuestions(
+                    tpl.questions.map((q) => ({
+                      text: q.text,
+                      type: q.type,
+                      required: q.required,
+                      options: [...q.options],
+                      scaleMin: q.scaleMin,
+                      scaleMax: q.scaleMax,
+                      scaleMinLabel: q.scaleMinLabel,
+                      scaleMaxLabel: q.scaleMaxLabel,
+                    }))
+                  );
+                }}
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:border-emerald-600/40 hover:bg-muted"
+              >
+                <span>{tpl.shortLabel}</span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  {tpl.questions.length}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {faydaVerified === false && (
         <div className="rounded-md p-4 bg-amber-500/10 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 leading-relaxed flex items-start justify-between gap-4 mb-6">
