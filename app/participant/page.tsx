@@ -95,6 +95,11 @@ export default async function ParticipantDashboard() {
   const assignedStudyIds = new Set(assignedCollectorRecords.map((r) => r.studyId));
   const bookmarkedStudyIds = new Set(allBookmarks.map((b) => b.studyId));
   const userCollectorApplications = new Map(userApplications.map((a) => [a.studyId, a.status]));
+  const pendingCollectorCount = userApplications.filter((a) => a.status === "PENDING").length;
+  const totalCreditsEarned = completedLinks.reduce(
+    (sum, item) => sum + (item.study.rewardCredits || 0),
+    0
+  );
   const resumeCollectorHref =
     assignedCollectorRecords.length === 1
       ? `/collector/studies/${assignedCollectorRecords[0].studyId}/collect`
@@ -103,7 +108,7 @@ export default async function ParticipantDashboard() {
   return (
     <PageShell>
       {/* Page Header */}
-      <div className="mb-8">
+      <div className="mb-6">
         <DashboardGreeting
           userId={user.id}
           firstName={user.name.split(" ")[0]}
@@ -111,6 +116,29 @@ export default async function ParticipantDashboard() {
           firstTimeSubtitle="Find a study that interests you."
           returningSubtitle="Your studies and activity, in one place."
         />
+        {(completedLinks.length > 0 || pendingCollectorCount > 0) && (
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+            <span>
+              <strong className="font-semibold text-foreground">{completedLinks.length}</strong>{" "}
+              {completedLinks.length === 1 ? "study completed" : "studies completed"}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              <strong className="font-semibold text-foreground">{totalCreditsEarned} TC</strong> earned
+            </span>
+            {pendingCollectorCount > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="rounded-sm bg-amber-500/10 px-2 py-0.5 font-medium text-amber-800 dark:text-amber-300">
+                  {pendingCollectorCount}{" "}
+                  {pendingCollectorCount === 1
+                    ? "collector application pending"
+                    : "collector applications pending"}
+                </span>
+              </>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Collector Banner */}
@@ -245,7 +273,7 @@ export default async function ParticipantDashboard() {
       </section>
 
       {/* Main Grid */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className={user.bookmarks.length > 0 ? "grid gap-6 lg:grid-cols-2" : "grid gap-6"}>
         {/* Recent Activity */}
         <Card>
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
@@ -260,7 +288,7 @@ export default async function ParticipantDashboard() {
                 icon={CheckCircle}
                 title="No submissions yet"
                 description="Completed studies will appear here."
-                className="min-h-48 border-0"
+                className="min-h-40 border-0"
               />
             ) : (
               <div className="space-y-3">
@@ -291,20 +319,13 @@ export default async function ParticipantDashboard() {
           </CardContent>
         </Card>
 
-        {/* Saved / Bookmarked Studies */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Saved Studies</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {user.bookmarks.length === 0 ? (
-              <EmptyState
-                icon={BookOpen}
-                title="No saved studies"
-                description="Studies you bookmark will appear here."
-                className="min-h-48 border-0"
-              />
-            ) : (
+        {/* Saved / Bookmarked Studies (shown once the participant saves at least one study) */}
+        {user.bookmarks.length > 0 && (
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base">Saved Studies</CardTitle>
+            </CardHeader>
+            <CardContent>
               <div className="space-y-3">
                 {user.bookmarks.map((bookmark) => (
                   <div
@@ -325,9 +346,9 @@ export default async function ParticipantDashboard() {
                   </div>
                 ))}
               </div>
-            )}
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
     </PageShell>

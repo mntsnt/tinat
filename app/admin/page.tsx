@@ -65,6 +65,7 @@ export default async function AdminDashboard() {
     totalResponses,
     responsesToday,
     pendingVerifications,
+    pendingPayoutRequests,
     openModerationReports,
     overdueModerationReports,
     failedPayments,
@@ -94,6 +95,7 @@ export default async function AdminDashboard() {
     safeQuery(prisma.response.count({ where: { study: NON_FORM_STUDY_WHERE } }), 0),
     safeQuery(prisma.response.count({ where: { submittedAt: { gte: startOfToday }, study: NON_FORM_STUDY_WHERE } }), 0),
     safeQuery(prisma.verification.count({ where: { status: "PENDING" } }), 0),
+    safeQuery(prisma.collectorWithdrawalRequest.count({ where: { status: "PENDING" } }), 0),
     safeQuery(
       prisma.moderationReport.count({
         where: { status: { in: ["OPEN", "INVESTIGATING"] } },
@@ -179,7 +181,7 @@ export default async function AdminDashboard() {
       label: "Forms",
       value: totalForms,
       detail: `${activeForms} currently active`,
-      href: "/admin/studies",
+      href: "/admin/studies?type=forms",
       icon: ClipboardList,
       accent: "text-cyan-700 bg-cyan-50 dark:bg-cyan-900/20 dark:text-cyan-400",
     },
@@ -269,6 +271,15 @@ export default async function AdminDashboard() {
               <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0" />
               <span className="flex-1 text-xs font-medium text-foreground">Identity verifications</span>
               <span className="text-xs text-muted-foreground">{pendingVerifications} pending</span>
+              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+            </Link>
+            <Link
+              href="/admin/withdrawals"
+              className="flex items-center gap-3 rounded-md border border-border p-3 transition-colors hover:bg-muted/50"
+            >
+              <ClipboardList className="h-4 w-4 text-emerald-600 shrink-0" />
+              <span className="flex-1 text-xs font-medium text-foreground">Collector payout requests</span>
+              <span className="text-xs text-muted-foreground">{pendingPayoutRequests} pending</span>
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
             <Link
