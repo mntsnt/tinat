@@ -71,7 +71,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
     const study = await prisma.study.findFirst({
       where: { id, ...NON_FORM_STUDY_WHERE },
-      select: { id: true, status: true, researcherId: true },
+      select: { id: true, title: true, status: true, researcherId: true },
     });
 
     if (!study) {
@@ -118,11 +118,22 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       }
     });
 
-    // Optional Telegram alerts (fire-and-forget, never block posting)
+    // In-app notifications + optional Telegram alerts (fire-and-forget, never block posting)
     const appBaseUrl = getAppBaseUrl();
     const snippet = text.trim().slice(0, 180);
     if (parentOwnerId) {
       if (parentOwnerId !== user.id) {
+        await prisma.notification
+          .create({
+            data: {
+              userId: parentOwnerId,
+              title: "New reply on your comment",
+              message: `${user.name} replied on ${study.title}: “${snippet}”`,
+              linkUrl: `/participant/studies/${id}`,
+            },
+          })
+          .catch((notifyErr) => console.error("In-app reply notification error:", notifyErr));
+
         void notifyUserByTelegram(
           parentOwnerId,
           `<b>New Reply to Your Comment</b>\n${escapeTelegramHtml(user.name)} replied:\n“${escapeTelegramHtml(snippet)}”`,
@@ -130,6 +141,17 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         );
       }
     } else if (study.researcherId !== user.id) {
+      await prisma.notification
+        .create({
+          data: {
+            userId: study.researcherId,
+            title: "New study comment",
+            message: `${user.name} commented on ${study.title}: “${snippet}”`,
+            linkUrl: `/researcher/studies/${id}?view=discussion`,
+          },
+        })
+        .catch((notifyErr) => console.error("In-app comment notification error:", notifyErr));
+
       void notifyUserByTelegram(
         study.researcherId,
         `<b>New Study Comment</b>\n${escapeTelegramHtml(user.name)} commented:\n“${escapeTelegramHtml(snippet)}”`,

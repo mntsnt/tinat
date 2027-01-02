@@ -7,7 +7,7 @@ import {
 } from "../components/ui/Card";
 import { ButtonLink } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
-import { CheckCircle, BookOpen, ArrowRight, ClipboardList, MessageSquare } from "lucide-react";
+import { CheckCircle, BookOpen, ArrowRight, ClipboardList } from "lucide-react";
 import { StudyBanner } from "../components/studies/StudyBanner";
 import { DashboardGreeting } from "../components/layout/DashboardGreeting";
 import { checkIsUserCollector } from "@/lib/collector/status";
@@ -77,8 +77,7 @@ export default async function ParticipantDashboard() {
         s.creditBudget - s.creditsSpent >= (s.creditPerResponse || s.rewardCredits))
   );
 
-  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-  const [isCollector, assignedCollectorRecords, userApplications, allBookmarks, commentReplies] = await Promise.all([
+  const [isCollector, assignedCollectorRecords, userApplications, allBookmarks] = await Promise.all([
     checkIsUserCollector(user.id),
     prisma.studyDataCollector.findMany({
       where: { userId: user.id },
@@ -91,24 +90,6 @@ export default async function ParticipantDashboard() {
     prisma.studyBookmark.findMany({
       where: { userId: user.id, study: { is: NON_FORM_STUDY_WHERE } },
       select: { studyId: true },
-    }),
-    prisma.studyComment.findMany({
-      where: {
-        parent: { userId: user.id },
-        userId: { not: user.id },
-        createdAt: { gte: sevenDaysAgo },
-        study: NON_FORM_STUDY_WHERE,
-      },
-      select: {
-        id: true,
-        text: true,
-        studyId: true,
-        createdAt: true,
-        study: { select: { title: true } },
-        user: { select: { name: true, role: true } },
-      },
-      orderBy: { createdAt: "desc" },
-      take: 3,
     }),
   ]);
   const assignedStudyIds = new Set(assignedCollectorRecords.map((r) => r.studyId));
@@ -161,57 +142,6 @@ export default async function ParticipantDashboard() {
             Resume collecting
           </ButtonLink>
         </div>
-      )}
-
-      {/* Comment Replies Notification */}
-      {commentReplies.length > 0 && (
-        <section
-          aria-label="Recent comment replies"
-          className="mb-6 rounded-md border border-border bg-card p-3.5"
-        >
-          <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>
-              {commentReplies.length}{" "}
-              {commentReplies.length === 1
-                ? "new reply on your comment"
-                : "new replies on your comments"}
-            </span>
-          </div>
-          <div className="divide-y divide-border/60">
-            {commentReplies.map((reply) => (
-              <div
-                key={reply.id}
-                className="flex flex-col gap-1.5 py-2 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="min-w-0 text-xs">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-semibold text-foreground">{reply.user.name}</span>
-                    {reply.user.role === "RESEARCHER" && (
-                      <span className="rounded-sm bg-emerald-500/10 px-1.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                        Researcher
-                      </span>
-                    )}
-                    <span className="text-muted-foreground truncate">
-                      replied on {reply.study.title}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 line-clamp-1 text-muted-foreground">
-                    &ldquo;{reply.text}&rdquo;
-                  </p>
-                </div>
-                <ButtonLink
-                  href={`/participant/studies/${reply.studyId}`}
-                  variant="ghost"
-                  size="sm"
-                  className="h-7 w-fit shrink-0 gap-1 px-2 text-xs text-emerald-700 dark:text-emerald-400"
-                >
-                  View study <ArrowRight className="h-3 w-3" />
-                </ButtonLink>
-              </div>
-            ))}
-          </div>
-        </section>
       )}
 
       {/* Available Studies */}
